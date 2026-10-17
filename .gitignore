@@ -1,0 +1,99 @@
+# ============================================================
+# VietTrust (repository reviewtrust-vn)
+# .gitignore is not a security control: run the release scan (SYSTEM_SPEC §6, §9.3).
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------- Environment / secrets ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+kaggle.json
+
+# ---------- IDE / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# ---------- Logs ----------
+*.log
+logs/
+tmp/
+
+# ---------- Data (research-only, never committed) ----------
+data/*
+!data/README.md
+*.csv
+*.zip
+*.parquet
+*.arrow
+*.feather
+*.jsonl
+!web/templates/batch_template.csv
+
+# ---------- Models / runs ----------
+models/*
+!models/README.md
+artifacts/
+checkpoints/
+runs/
+mlruns/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.npy
+*.npz
+*.pkl
+*.joblib
+*.jar
+
+# ---------- Generated outputs ----------
+predictions/
+outputs/
+
+# ---------- Caches ----------
+.cache/
+.huggingface/
+vncorenlp/
+
+# ---------- LaTeX build files ----------
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+missfont.log
+docs/proposal/main.pdf
+docs/proposal/main_en.pdf

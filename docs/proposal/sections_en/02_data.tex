@@ -1,0 +1,40 @@
+\section{Data}
+
+Three datasets, one per job; numbers below (except those quoted from papers) were counted by our scripts on SHA-256-checked files; research use only.
+
+\subsection{ViSpamReviews v2 -- training ReviewGuard}
+
+Downloaded from the authors' repository \cite{vispam_repo} (commit \texttt{01a965c}): Shopee and Tiki reviews with product description and category. The benchmark is the preprocessed set used in the paper (Table~\ref{tab:counts}); our models read the original text of these rows. The raw files have 19,870 rows (34 rows that became empty after the authors' stopword removal were dropped); the paper lists 10,490 \nospam{} and 2,480 \spamC{} Train rows, which differ from the files (10,507 and 2,463).
+
+\begin{table}[!htb]
+    \centering
+    \caption{Class distribution of the ViSpamReviews benchmark}
+    \label{tab:counts}
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Class} & \textbf{Train} & \textbf{Dev} & \textbf{Test} & \textbf{Total} \\
+        \midrule
+        \nospam & 10,507 & 1,182 & 2,911 & 14,600 \\
+        \spamA & 211 & 17 & 54 & 282 \\
+        \spamB & 1,103 & 120 & 309 & 1,532 \\
+        \spamC & 2,463 & 270 & 689 & 3,422 \\
+        \midrule
+        \textbf{Total} & \textbf{14,284} & \textbf{1,589} & \textbf{3,963} & \textbf{19,836} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Severe imbalance:} \spamA{} is 1.48\% of Train and Dev has only 17 \spamA{} examples; always predicting \nospam{} gives 73.45\% Test accuracy but only 21.17\% macro-F1.
+    \item \textbf{Products repeat:} 1,716 products (11.6 reviews on average); 99.3\% of Test rows belong to a product seen in Train and descriptions map almost one-to-one to products, so a description-reading model can ``memorize products''.
+    \item \textbf{Shortcuts and signals:} \spamC{} is 27.3\% of Shopee Train rows but 5.3\% of Tiki Train rows, so the platform is excluded from model inputs; in 10.4\% of \spamA{} reviews more than 80\% of the character n-grams occur in the description, versus 0.02\% of \nospam{}.
+\end{itemize}
+
+\subsection{UIT-ViSD4SA and VietTrust-Eval -- aspect analysis}
+
+\textbf{UIT-ViSD4SA} \cite{visd4sa}: 11,122 smartphone feedback comments (7,785/1,112/2,225), 35,396 spans labeled with 10 aspects (screen, camera, features, battery, performance, storage, design, price, general, service \& accessories) and three polarities; 515 Train comments carry two different polarities for the same aspect, so labels are multi-label per polarity. We do \emph{not} use UIT-ViSFD \cite{visfd}: the two corpora share 10,093 comments but only 5,398 have a copy in the same-named split, so combining them would leak Test data into training.
+
+\textbf{VietTrust-Eval} (team-annotated, since ViSpamReviews has no aspect labels and UIT-ViSD4SA is out of domain): a fixed sample (seed 2026) of 40 Train products in the category ``Điện Thoai - Máy Tính'' (phones and computers, spelled as in the data), all 386 of their Train reviews to be labeled with aspects (dev: 10 products, 84 reviews; test: 30 products, 302 reviews). Two annotators will work independently, \emph{without seeing spam labels or predictions}, then compute Cohen's $\kappa$ and adjudicate; the test set is annotated only after the design freeze. The original spam labels (test: 214 \nospam{}, 3 \spamA{}, 28 \spamB{}, 57 \spamC{}) act as a ``perfect filter''; ViSpamReviews Dev and Test are not used.
+
+\textbf{Preprocessing}, identical in training and serving: NFC and whitespace normalization; keep case, emoji, repeated characters, teencode (spam cues); no stopword removal (it destroys ``đúng quảng cáo'' = ``as advertised''); RDRSegmenter \cite{vncorenlp} for PhoBERT.

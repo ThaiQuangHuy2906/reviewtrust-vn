@@ -1,0 +1,92 @@
+% ==============================================================================
+% MACHINE LEARNING COURSE PROJECT PROPOSAL (ENGLISH) — VietTrust
+% Template: FIT-HCMUS report-template (https://github.com/lenbui/report-template)
+% Build: XeLaTeX (or LuaLaTeX)
+%   xelatex main_en.tex && bibtex main_en && xelatex main_en.tex && xelatex main_en.tex
+% Overleaf: Menu → Compiler = XeLaTeX, Main document = main_en.tex
+% ==============================================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage{scrextend}
+\changefontsizes{13pt}
+
+\usepackage[english]{fit_hcmus}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{url}
+\urlstyle{same}
+\usepackage{float}
+\usepackage{etoolbox}
+% Tables and figures use single spacing; body text keeps the 1.35 standard
+\AtBeginEnvironment{table}{\setstretch{1.0}}
+\AtBeginEnvironment{figure}{\setstretch{1.0}}
+% Keep section headings with their content
+\usepackage{needspace}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{3\baselineskip}}{}{}
+
+% ==============================================================================
+% PROJECT INFORMATION
+% ==============================================================================
+\courseid{}                       % Course code if any, e.g. \courseid{CSCxxxxx}; leave empty to hide
+\coursename{MACHINE LEARNING}
+\reportsubtitle{COURSE PROJECT PROPOSAL}
+\title{VietTrust: A Vietnamese Product Review Analysis\\and Summarization System with Spam Filtering\\and a Test of Product Context\par}
+\instructor{Dr. Bùi Tiến Lên}
+\classid{24KHMT2}
+\academicyear{Semester 1, 2026 -- 2027}
+
+\author{
+    \begin{tabular}{lll}
+        \textbf{Student ID} & \textbf{Full name} & \textbf{Email} \\
+        24127177 & Thái Quang Huy & tqhuy2435@clc.fitus.edu.vn \\
+        24127205 & Nguyễn Văn Minh & nvminh2428@clc.fitus.edu.vn
+    \end{tabular}
+}
+
+\newif\ifisprojectreport
+\isprojectreporttrue
+
+% Shared helpers
+\newcommand{\nospam}{\texttt{NO-SPAM}}
+\newcommand{\spamA}{\texttt{SPAM-1}}
+\newcommand{\spamB}{\texttt{SPAM-2}}
+\newcommand{\spamC}{\texttt{SPAM-3}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{1.5em}
+\hyphenation{ReviewGuard ReviewInsight ContextTrust VietTrust}
+
+\begin{document}
+
+\ifisprojectreport
+    \makecoverpage
+    % Table of contents omitted for a short proposal; uncomment the 4 lines below to add it:
+    % \pagestyle{plain}
+    % \pagenumbering{roman}
+    % \tableofcontents
+    % \newpage
+    \pagestyle{fancy}
+    \pagenumbering{arabic}
+\else
+    \pagestyle{fancy}
+    \makeassignmentheader
+    \pagenumbering{arabic}
+\fi
+
+\input{sections_en/01_introduction}
+\input{sections_en/02_data}
+\input{sections_en/03_method}
+\input{sections_en/04_application}
+\input{sections_en/05_plan}
+
+{\setstretch{1.0}\footnotesize
+\setlength{\parskip}{0pt}\raggedright
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{unsrt}
+\bibliography{references_en}}
+
+\end{document}

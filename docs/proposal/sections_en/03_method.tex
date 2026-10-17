@@ -1,0 +1,74 @@
+\section{Proposed Method}
+
+\subsection{VietTrust Architecture}
+
+Figure~\ref{fig:pipeline} summarizes the pipeline. Only ReviewGuard and ReviewInsight learn from data; routing and aggregation are fixed, tested rules, so every number in a report can be explained.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    font=\footnotesize,
+    box/.style={draw=HCMUSBlue, rounded corners=2pt, fill=LightBlueBg, align=center, minimum height=1.0cm, inner sep=3pt},
+    rule/.style={box, fill=gray!10, draw=gray!70},
+    side/.style={rule, minimum height=0.5cm, minimum width=4.2cm},
+    arr/.style={-{Stealth[length=2mm]}, thick, color=DarkNavy},
+    node distance=0.45cm]
+    \node[box] (in) {Product\\+ reviews};
+    \node[box, right=of in] (guard) {\textbf{ReviewGuard}\\M4 / M5};
+    \node[rule, right=of guard] (route) {Routing};
+    \node[box, right=1.7cm of route] (ins) {\textbf{ReviewInsight}\\aspect\#polarity};
+    \node[rule, right=of ins] (agg) {Aggregation\\($\geq 2$ reviews)};
+    \node[box, right=of agg, fill=HCMUSBlue!12] (out) {Product\\report};
+    \node[side, below=0.35cm of ins] (svc) {\spamB: ReviewInsight $\to$ service section};
+    \node[side, below=0.2cm of svc] (flag) {\spamA, \spamC, \texttt{MIXED}: counted only};
+    \draw[arr] (in) -- (guard); \draw[arr] (guard) -- (route);
+    \draw[arr] (route) -- node[above, font=\scriptsize]{\nospam} (ins);
+    \draw[arr] (ins) -- (agg); \draw[arr] (agg) -- (out);
+    \draw[arr] (route.south) |- (svc.west);
+    \draw[arr] (route.south) |- (flag.west);
+    \draw[thick, color=DarkNavy] (svc.east) -| (out.south |- svc.east);
+    \draw[thick, color=DarkNavy] (flag.east) -| (out.south |- svc.east);
+    \draw[arr] (out.south |- svc.east) -- (out.south);
+\end{tikzpicture}}
+\caption{VietTrust pipeline; gray blocks are deterministic rules, blue blocks are learned models}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{ReviewGuard: Spam Review Classification}
+
+We compare eight models under one protocol: \textbf{M0} always predicts \nospam{} (floor); \textbf{M1}, \textbf{M2} word and character TF-IDF n-grams + Logistic Regression / Linear SVM; \textbf{M3} 12 handcrafted features (length, emoji, repeated characters\ldots) + LightGBM \cite{lightgbm}; \textbf{M1c} M1 + copy signal + category (cheap context control); \textbf{M4} PhoBERT-base \cite{phobert} on the review only (application default); \textbf{M5} ContextTrust, the proposed model; \textbf{R1} the authors' PhoBERT recipe run with 3 seeds to reproduce the paper.
+
+\textbf{ContextTrust (M5).} The description is packed into windows of at most 254 tokens on word boundaries; if there are more than $K=4$, four evenly spaced windows are used (coverage is recorded). With only 1,669 distinct descriptions, the \emph{description encoder is frozen} and its vectors cached (cost close to M4, less capacity to memorize products). The review vector $r$ (fine-tuned PhoBERT) attends to the relevant parts of the description:
+\begin{equation}
+    a_j=\operatorname{softmax}_j\!\Big(\tfrac{r^\top d_j}{\sqrt{256}}\Big),\quad d=\sum_j a_j d_j,\quad
+    z=\big[r;\,d;\,|r-d|;\,r\odot d;\,c;\,s\big]\in\mathbb{R}^{1057},
+\end{equation}
+where $d_j$ is the projected vector of window $j$, $c$ the category embedding and $s$ the share of the review's n-grams found in the description; an MLP maps $z$ to four logits.
+
+\textbf{Class imbalance.} We compare five PhoBERT losses: cross-entropy (CE), CE with \texttt{balanced} weights as the authors used, CE with bounded square-root weights, Focal Loss \cite{focal} and Logit Adjustment \cite{logitadj}; selection by macro-F1, provided \spamA{} and \spamB{} F1 do not drop more than 0.05 below CE.
+
+\subsection{Routing, ReviewInsight and Aggregation}
+
+\textbf{Routing.} Each review lands in exactly one bucket: \nospam{} most likely and the three spam classes together $\leq 50\%$ $\to$ \emph{product}; \nospam{} most likely but the spam classes together $>50\%$ (\texttt{MIXED\_EVIDENCE}) $\to$ \emph{uncertain}; \spamB{} most likely $\to$ \emph{service}; \spamA{} or \spamC{} most likely $\to$ \emph{flagged}. No review is deleted; every bucket is counted and can be inspected.
+
+\textbf{ReviewInsight.} Three multi-label models (30 aspect\#polarity labels) trained on UIT-ViSD4SA: \textbf{I0} an aspect and sentiment lexicon mined from Train spans, with negation rules; \textbf{I1} TF-IDF + 30 Logistic Regressions; \textbf{I2} PhoBERT-base with 30 sigmoid outputs. Hyperparameters and a global threshold are chosen on UIT-ViSD4SA Dev; the runtime model on VietTrust-Eval dev. Reviews are split into clauses at punctuation and conjunctions (``nhưng'' = ``but''); for each predicted pair the highest-scoring clause is the \emph{evidence}.
+
+\textbf{Aggregation.} Let $P$ be the product bucket and $\hat Y_i$ the predicted pairs of review $i$. The number of reviews stating aspect $a$ with polarity $\pi$ is
+\begin{equation}
+    n(a,\pi)=\big|\{\,i\in P:(a,\pi)\in\hat Y_i\,\}\big|;
+\end{equation}
+The pair $(a,+)$ is a \emph{strength} when $n(a,+)\geq m_{\min}$ and $(a,-)$ a \emph{weakness} when $n(a,-)\geq m_{\min}$, with $m_{\min}=2$ fixed in advance. Each claim shows counts (``3/4 reviews''), up to three evidence reviews and a fixed-template sentence; the service \& accessories aspect, counted over the product and service buckets, appears only in the service section. The report warns when fewer than 5 reviews are usable, more than half are flagged or uncertain, or the category is not validated; there is no trust score.
+
+\subsection{Three-Tier Evaluation Protocol}
+\label{sec:protocol}
+
+\textbf{Tier A -- ReviewGuard.} The primary metric is
+\begin{equation}
+    \text{Macro-F1}=\frac{1}{4}\sum_{k=1}^{4}\frac{2P_kR_k}{P_k+R_k},
+\end{equation}
+with $P_k$, $R_k$ the precision and recall of class $k$, plus per-class F1, confusion matrix, NLL, Brier, ECE; the authors' notebook \cite{vispam_repo} uses this formula on the same 3,963 Test rows. All choices use Train CV split \emph{by row} and \emph{by product group}. M5 enters the app if its macro-F1 beats M4's by at least 0.01 under \emph{both} splits, \spamA{}/\spamB{} F1 drop by at most 0.03 and latency fits the budget; context is called helpful only if M5 also beats its shuffled-description version. After the freeze: Dev once for temperature scaling \cite{guo2017}, Test once; three seeds, product-cluster bootstrap, robustness tests.
+
+\textbf{Tier B -- ReviewInsight.} Micro-F1 over aspect\#polarity pairs (primary), macro-F1, per-aspect F1, and the rate at which evidence clauses overlap gold spans; on UIT-ViSD4SA Test and VietTrust-Eval test (primarily its 214 gold \nospam{} reviews), each once.
+
+\textbf{Tier C -- end to end.} On the 30 VietTrust-Eval test products: P0 no filtering; P1 routing with ReviewGuard (product-group out-of-fold predictions); P2 soft weights $w_i=p_{\text{NO}}(x_i)$; P* routing with the true spam labels (oracle). The reference holds claims made by at least two truly \nospam{} reviews; metrics: claim precision/recall, evidence support, share of evidence from spam, with product-bootstrap intervals.

@@ -1,0 +1,424 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fit_hcmus}[2026/09/29 v1.0 FIT-HCMUS Student Report & Assignment Template]
+
+% ==============================================================================
+% 0. NGÔN NGỮ / LANGUAGE: \usepackage{fit_hcmus} (tiếng Việt, mặc định)
+%                         \usepackage[english]{fit_hcmus} (English)
+% ==============================================================================
+\newif\iffit@english
+\DeclareOption{english}{\fit@englishtrue}
+\DeclareOption{vietnamese}{\fit@englishfalse}
+\ProcessOptions\relax
+\iffit@english
+    \def\fit@figure{Figure}\def\fit@table{Table}\def\fit@contents{Contents}
+    \def\fit@lof{List of Figures}\def\fit@lot{List of Tables}\def\fit@ref{References}
+    \def\fit@facshort{Faculty of IT -- HCMUS}\def\fit@page{Page}
+    \def\fit@algorithm{Algorithm}\def\fit@input{Input:}\def\fit@output{Output:}
+    \def\fit@note{Note}\def\fit@tip{Tip}\def\fit@warn{Warning}
+    \def\fit@vnu{VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY}
+    \def\fit@univ{UNIVERSITY OF SCIENCE}\def\fit@fac{FACULTY OF INFORMATION TECHNOLOGY}
+    \def\fit@univshort{UNIVERSITY OF SCIENCE -- VNU-HCM}
+    \def\fit@course{COURSE}\def\fit@coursesmall{Course}
+    \def\fit@instructor{Instructor:}\def\fit@instructorsmall{Instructor}
+    \def\fit@class{Class:}\def\fit@classsmall{Class}\def\fit@year{Academic year:}
+    \def\fit@students{Students:}\def\fit@studentname{Student:}
+\else
+    \def\fit@figure{Hình}\def\fit@table{Bảng}\def\fit@contents{Nội dung}
+    \def\fit@lof{Danh mục hình ảnh}\def\fit@lot{Danh mục bảng biểu}\def\fit@ref{Tài liệu tham khảo}
+    \def\fit@facshort{Khoa CNTT -- ĐHKHTN}\def\fit@page{Trang}
+    \def\fit@algorithm{Thuật toán}\def\fit@input{Đầu vào:}\def\fit@output{Đầu ra:}
+    \def\fit@note{Ghi chú}\def\fit@tip{Mẹo hay}\def\fit@warn{Cảnh báo / Lưu ý quan trọng}
+    \def\fit@vnu{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}
+    \def\fit@univ{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}\def\fit@fac{KHOA CÔNG NGHỆ THÔNG TIN}
+    \def\fit@univshort{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN - ĐHQG TP.HCM}
+    \def\fit@course{MÔN HỌC}\def\fit@coursesmall{Môn học}
+    \def\fit@instructor{Giảng viên hướng dẫn:}\def\fit@instructorsmall{Giảng viên}
+    \def\fit@class{Lớp:}\def\fit@classsmall{Lớp}\def\fit@year{Năm học:}
+    \def\fit@students{Sinh viên thực hiện:}\def\fit@studentname{Họ và tên sinh viên:}
+\fi
+
+% ==============================================================================
+% 1. CÁC GÓI CƠ BẢN VÀ THIẾT LẬP HỆ THỐNG (FONTSPEC, GEOMETRY, TIẾNG VIỆT)
+% ==============================================================================
+% Công thức toán dùng phông kiểu Times (mathptmx, có sẵn trong mọi bản TeX) để khớp với chữ thân bài;
+% phải nạp trước fontspec.
+\RequirePackage{mathptmx}
+\RequirePackage{fontspec}
+% Ưu tiên Times New Roman/Consolas theo quy chuẩn; nếu máy biên dịch không có
+% (ví dụ Linux/Overleaf), dùng phông tương thích kích thước: Liberation Serif
+% (cùng số đo chữ với Times New Roman) hoặc TeX Gyre Termes; DejaVu Sans Mono cho mã nguồn.
+\IfFontExistsTF{Times New Roman}{%
+    \setmainfont{Times New Roman}[
+        BoldFont = Times New Roman Bold,
+        ItalicFont = Times New Roman Italic,
+        BoldItalicFont = Times New Roman Bold Italic
+    ]%
+}{%
+    \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}%
+}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.92]}{%
+    \IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.85]}{\setmonofont{Latin Modern Mono}}%
+}
+
+% Lề trang theo quy chuẩn ĐHQG-HCM: Trái 30mm, Phải 20mm, Trên 20mm, Dưới 20mm
+\RequirePackage[a4paper, left=30mm, right=20mm, top=20mm, bottom=20mm]{geometry}
+
+% Dãn dòng 1.35 (tương đương chuẩn 1.3 - 1.5 của ĐHQG-HCM)
+\RequirePackage{setspace}
+\setstretch{1.35}
+
+% Khoảng cách đoạn văn và thụt đầu dòng
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{1.27cm} % Thụt đầu dòng 1 tab chuẩn (1.27 cm)
+
+% Màu sắc và đồ họa
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{multirow}
+\RequirePackage{lastpage}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+\RequirePackage{hyperref}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{listings}
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
+\RequirePackage{amsmath,amssymb}
+
+% ==============================================================================
+% 2. ĐỊNH NGHĨA MÀU SẮC CHUẨN NHẬN DIỆN THƯƠNG HIỆU FIT-HCMUS
+% ==============================================================================
+\definecolor{HCMUSBlue}{HTML}{003366}       % Xanh ĐHKHTN đậm
+\definecolor{FITBlue}{HTML}{005CA9}         % Xanh FIT tươi
+\definecolor{DarkNavy}{HTML}{1A2B4C}        % Màu chữ tiêu đề
+\definecolor{LightBlueBg}{HTML}{F0F5FA}     % Nền hộp Callout Note
+\definecolor{BorderBlue}{HTML}{B0C7DE}      % Viền hộp Note
+\definecolor{LightGreenBg}{HTML}{F2F9F4}    % Nền hộp Callout Tip
+\definecolor{BorderGreen}{HTML}{4CAF50}     % Viền hộp Tip
+\definecolor{LightOrangeBg}{HTML}{FFF9F2}   % Nền hộp Callout Warning
+\definecolor{BorderOrange}{HTML}{FF9800}    % Viền hộp Warning
+\definecolor{CodeBg}{HTML}{F6F8FA}          % Nền code
+\definecolor{CodeBorder}{HTML}{D0D7DE}      % Viền code
+\definecolor{CodeGreen}{HTML}{22863A}       % Màu comment code
+\definecolor{CodeBlue}{HTML}{005CC5}        % Màu từ khóa code
+\definecolor{CodePurple}{HTML}{6F42C1}      % Màu hàm số code
+\definecolor{CodeRed}{HTML}{D73A49}         % Màu chuỗi code
+
+% ==============================================================================
+% 3. CẤU HÌNH LIÊN KẾT (HYPERREF)
+% ==============================================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=HCMUSBlue,
+    citecolor=FITBlue,
+    urlcolor=FITBlue,
+    bookmarksnumbered=true
+}
+
+% ==============================================================================
+% 4. CẤU HÌNH TIÊU ĐỀ MỤC (TITLESEC)
+% ==============================================================================
+\titleformat{\section}
+    {\fontsize{15pt}{18pt}\bfseries\color{HCMUSBlue}}
+    {\thesection.}{0.8em}{}
+    [\vspace{-2pt}\rule{\textwidth}{0.8pt}]
+
+\titleformat{\subsection}
+    {\fontsize{13.5pt}{16pt}\bfseries\color{DarkNavy}}
+    {\thesubsection.}{0.6em}{}
+
+\titleformat{\subsubsection}
+    {\fontsize{13pt}{15pt}\bfseries\itshape\color{DarkNavy}}
+    {\thesubsubsection.}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% ==============================================================================
+% 5. CẤU HÌNH CAPTION CHO HÌNH ẢNH VÀ BẢNG BIỂU
+% ==============================================================================
+\captionsetup{
+    font={small,stretch=1.2},
+    labelfont={bf,color=HCMUSBlue},
+    labelsep=colon,
+    skip=6pt
+}
+\captionsetup[table]{position=above,skip=4pt}
+\captionsetup[figure]{position=below,skip=6pt}
+
+\renewcommand{\figurename}{\fit@figure}
+\renewcommand{\tablename}{\fit@table}
+\renewcommand{\contentsname}{\fit@contents}
+\renewcommand{\listfigurename}{\fit@lof}
+\renewcommand{\listtablename}{\fit@lot}
+\renewcommand{\refname}{\fit@ref}
+
+\AtBeginDocument{
+    \renewcommand{\contentsname}{\fit@contents}
+    \renewcommand{\listfigurename}{\fit@lof}
+    \renewcommand{\listtablename}{\fit@lot}
+    \renewcommand{\refname}{\fit@ref}
+}
+
+% ==============================================================================
+% 6. CẤU HÌNH HEADER VÀ FOOTER (FANCYHDR) - CHỐNG ĐÈ CHỮ HOÀN TOÀN
+% ==============================================================================
+\setlength{\headheight}{26pt}
+\setlength{\headsep}{16pt}
+
+\fancypagestyle{fancy}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0.6pt}
+    \renewcommand{\footrulewidth}{0.5pt}
+    
+    % Header phân tách theo 2 parbox cố định độ rộng, không bao giờ bị đè chữ
+    \fancyhead[L]{%
+        \parbox[b]{0.65\textwidth}{%
+            \raggedright\small\color{DarkNavy}\textbf{\ifx\@courseid\@empty\else\@courseid: \fi\@coursename}%
+        }%
+    }
+    \fancyhead[R]{%
+        \parbox[b]{0.32\textwidth}{%
+            \raggedleft\small\color{HCMUSBlue}\textbf{\fit@facshort}%
+        }%
+    }
+    
+    % Footer phân tách theo 2 parbox cố định độ rộng
+    \fancyfoot[L]{%
+        \parbox[t]{0.65\textwidth}{%
+            \raggedright\small\color{gray}\textit{\@reportsubtitle}%
+        }%
+    }
+    \fancyfoot[R]{%
+        \parbox[t]{0.32\textwidth}{%
+            \raggedleft\small\color{DarkNavy}\textbf{\fit@page{} \thepage/\pageref{LastPage}}%
+        }%
+    }
+}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+    \fancyfoot[R]{%
+        \small\color{DarkNavy}\textbf{\fit@page{} \thepage}%
+    }
+}
+
+\pagestyle{fancy}
+
+% ==============================================================================
+% 7. CẤU HÌNH HIỂN THỊ MÃ NGUỒN (LISTINGS) VỚI CONSOLAS
+% ==============================================================================
+\lstset{
+    backgroundcolor=\color{CodeBg},
+    basicstyle=\ttfamily\fontsize{10.5pt}{13pt}\selectfont,
+    breaklines=true,
+    breakatwhitespace=false,
+    captionpos=b,
+    commentstyle=\color{CodeGreen}\itshape,
+    keywordstyle=\color{CodeBlue}\bfseries,
+    stringstyle=\color{CodeRed},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    numbersep=8pt,
+    showstringspaces=false,
+    showspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{CodeBorder},
+    framesep=4pt,
+    xleftmargin=15pt,
+    framexleftmargin=15pt,
+    keepspaces=true
+}
+
+% ==============================================================================
+% 8. CẤU HÌNH MÃ GIẢ / THUẬT TOÁN (ALGORITHMICX) VIỆT HÓA
+% ==============================================================================
+\floatname{algorithm}{\fit@algorithm}
+\renewcommand{\algorithmicrequire}{\textbf{\fit@input}}
+\renewcommand{\algorithmicensure}{\textbf{\fit@output}}
+
+% ==============================================================================
+% 9. HỘP CHÚ THÍCH (CALLOUT BOXES: NOTE, TIP, WARNING)
+% ==============================================================================
+\newtcolorbox{calloutnote}[1][\fit@note]{
+    enhanced,
+    breakable,
+    colback=LightBlueBg,
+    colframe=FITBlue,
+    coltitle=white,
+    fonttitle=\bfseries\fontsize{11.5pt}{14pt}\selectfont,
+    title={#1},
+    arc=3pt,
+    boxrule=1.2pt,
+    leftrule=4pt,
+    top=4pt,
+    bottom=4pt,
+    left=8pt,
+    right=8pt
+}
+
+\newtcolorbox{callouttip}[1][\fit@tip]{
+    enhanced,
+    breakable,
+    colback=LightGreenBg,
+    colframe=BorderGreen,
+    coltitle=white,
+    fonttitle=\bfseries\fontsize{11.5pt}{14pt}\selectfont,
+    title={#1},
+    arc=3pt,
+    boxrule=1.2pt,
+    leftrule=4pt,
+    top=4pt,
+    bottom=4pt,
+    left=8pt,
+    right=8pt
+}
+
+\newtcolorbox{calloutwarning}[1][\fit@warn]{
+    enhanced,
+    breakable,
+    colback=LightOrangeBg,
+    colframe=BorderOrange,
+    coltitle=white,
+    fonttitle=\bfseries\fontsize{11.5pt}{14pt}\selectfont,
+    title={#1},
+    arc=3pt,
+    boxrule=1.2pt,
+    leftrule=4pt,
+    top=4pt,
+    bottom=4pt,
+    left=8pt,
+    right=8pt
+}
+
+% ==============================================================================
+% 10. KHAI BÁO CÁC BIẾN THÔNG TIN ĐỒ ÁN / BÀI TẬP
+% ==============================================================================
+\newcommand{\courseid}[1]{\def\@courseid{#1}}
+\newcommand{\coursename}[1]{\def\@coursename{#1}}
+\newcommand{\reportsubtitle}[1]{\def\@reportsubtitle{#1}}
+\newcommand{\instructor}[1]{\def\@instructor{#1}}
+\newcommand{\academicyear}[1]{\def\@academicyear{#1}}
+\newcommand{\semester}[1]{\def\@semester{#1}}
+\newcommand{\classid}[1]{\def\@classid{#1}}
+
+% Thiết lập mặc định
+\courseid{CSC10001}
+\coursename{TÊN MÔN HỌC}
+\reportsubtitle{BÁO CÁO ĐỒ ÁN MÔN HỌC}
+\instructor{TS. Giảng Viên Hướng Dẫn}
+\academicyear{2026 - 2027}
+\semester{Học kỳ II}
+\classid{21CNTN / 21CLC}
+
+% ==============================================================================
+% 11. TRANG BÌA HIỆN ĐẠI DÀNH CHO BÁO CÁO ĐỒ ÁN (PROJECT COVER PAGE)
+% ==============================================================================
+\newcommand{\makecoverpage}{
+    \begin{titlepage}
+        \thispagestyle{empty}
+        \begin{center}
+            % Header cơ quan
+            {\fontsize{13pt}{16pt}\selectfont \textbf{\fit@vnu}}\\[4pt]
+            {\fontsize{14pt}{17pt}\selectfont \textbf{\color{HCMUSBlue}\fit@univ}}\\[4pt]
+            {\fontsize{13pt}{16pt}\selectfont \textbf{\color{FITBlue}\fit@fac}}\\[8pt]
+            
+            % Đường line phân cách hiện đại
+            {\color{FITBlue}\rule{0.65\textwidth}{1.5pt}}\\[18pt]
+
+            % Biểu trưng Trường ĐH Khoa học Tự nhiên
+            \vspace{5pt}
+            {\centering\includegraphics[height=3.6cm]{figures/hcmus_logo.png}\par}
+            \vspace{18pt}
+
+            % Thông tin môn học & Loại báo cáo
+            {\fontsize{13pt}{16pt}\selectfont \textbf{\fit@course: \ifx\@courseid\@empty\else\@courseid\ - \fi\@coursename}}\\[6pt]
+            {\fontsize{14pt}{18pt}\selectfont \textbf{\color{DarkNavy}\@reportsubtitle}}\\[20pt]
+
+            % Tên đề tài lớn
+            \begin{tcolorbox}[
+                colback=white,
+                colframe=HCMUSBlue,
+                arc=4pt,
+                boxrule=1.5pt,
+                width=\textwidth,
+                halign=center,
+                top=12pt,
+                bottom=12pt
+            ]
+                {\fontsize{18pt}{24pt}\bfseries\color{HCMUSBlue} \@title}
+            \end{tcolorbox}
+            \vspace{25pt}
+
+            % Khung thông tin Giảng viên & Sinh viên
+            \begin{flushleft}
+            \hspace*{1.0cm}
+            \begin{tabular}{ll}
+                \textbf{\fontsize{13pt}{16pt}\selectfont \fit@instructor} & \fontsize{13pt}{16pt}\selectfont \@instructor \\[6pt]
+                \textbf{\fontsize{13pt}{16pt}\selectfont \fit@class} & \fontsize{13pt}{16pt}\selectfont \@classid \\[6pt]
+                \textbf{\fontsize{13pt}{16pt}\selectfont \fit@year} & \fontsize{13pt}{16pt}\selectfont \@academicyear \\[6pt]
+                \textbf{\fontsize{13pt}{16pt}\selectfont \fit@students} & \\[4pt]
+                \multicolumn{2}{l}{
+                    \hspace*{0.5cm}
+                    \begin{minipage}{0.85\textwidth}
+                        \@author
+                    \end{minipage}
+                }
+            \end{tabular}
+            \end{flushleft}
+            
+        \end{center}
+    \end{titlepage}
+}
+
+% ==============================================================================
+% 12. KHỐI HEADER BÀI TẬP CÁ NHÂN / LAB NGẮN GỌN (SHORT ASSIGNMENT HEADER)
+% ==============================================================================
+\newcommand{\makeassignmentheader}{
+    \thispagestyle{plain}
+    \noindent
+    \begin{minipage}[c]{0.18\textwidth}
+        \includegraphics[width=\linewidth]{figures/hcmus_logo.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.78\textwidth}
+        {\fontsize{11pt}{13pt}\selectfont \textbf{\fit@univshort}}\\[2pt]
+        {\fontsize{11pt}{13pt}\selectfont \textbf{\color{FITBlue}\fit@fac}}\\[2pt]
+        {\fontsize{10pt}{12pt}\selectfont \fit@coursesmall: \textbf{\@courseid\ - \@coursename}}\\[2pt]
+        {\fontsize{10pt}{12pt}\selectfont \fit@instructorsmall: \textbf{\@instructor}\ \textbar\ \fit@classsmall: \textbf{\@classid}}
+    \end{minipage}
+    
+    \vspace{4pt}
+    \noindent{\color{HCMUSBlue}\rule{\textwidth}{1.2pt}}
+    \vspace{8pt}
+
+    \begin{center}
+        {\fontsize{16pt}{20pt}\bfseries\color{HCMUSBlue} \@title}\\[3pt]
+        {\fontsize{12pt}{15pt}\selectfont \textit{\@reportsubtitle}}\\[6pt]
+        \begin{tcolorbox}[
+            colback=CodeBg,
+            colframe=CodeBorder,
+            arc=2pt,
+            boxrule=0.6pt,
+            width=\textwidth,
+            halign=center,
+            top=3pt,
+            bottom=3pt
+        ]
+            {\small \textbf{\fit@studentname} \@author \quad \textbar \quad \textbf{\fit@year} \@academicyear}
+        \end{tcolorbox}
+    \end{center}
+    \vspace{10pt}
+}
+
+\endinput

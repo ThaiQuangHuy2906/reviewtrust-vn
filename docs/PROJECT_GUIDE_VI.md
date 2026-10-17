@@ -1,0 +1,283 @@
+# Hướng dẫn toàn cảnh dự án VietTrust
+
+**Phiên bản:** 3.0.0 · **Ngày:** 17/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+
+Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
+
+---
+
+## 1. Dự án trong một phút
+
+- **Sản phẩm (VietTrust):** người dùng đưa vào một sản phẩm (tên, danh mục, mô tả nếu có) và các review của nó; hệ thống trả về **báo cáo sản phẩm**: điểm mạnh, điểm yếu theo từng khía cạnh (pin, màn hình, giá…), mỗi nhận định kèm review làm bằng chứng; phần dịch vụ/người bán tách riêng; thống kê review bị để riêng và lý do.
+- **Năm khâu:** ReviewGuard (phân loại spam) → Định tuyến → ReviewInsight (khía cạnh + cảm xúc) → Tổng hợp → Dashboard.
+- **Trọng tâm học máy:** ReviewGuard — phân loại review vào 4 loại của ViSpamReviews: bình thường (`NO-SPAM`), review giả (`SPAM-1`), chỉ nói về shop/giao hàng (`SPAM-2`), không phải review (`SPAM-3`); mô hình đề xuất **ContextTrust** đọc thêm mô tả sản phẩm.
+- **Ba bộ dữ liệu:** ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard; UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight; VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh) để kiểm tra trong miền và end-to-end.
+- **Điểm khoa học chính:** (1) thông tin sản phẩm *thật sự giúp* hay mô hình chỉ *ghi nhớ sản phẩm* (99,3% review Test thuộc sản phẩm đã có trong Train); (2) lọc spam có làm báo cáo sản phẩm *trung thực hơn* không, so với không lọc và với lọc "hoàn hảo" bằng nhãn thật.
+- **Sản phẩm phần mềm:** web tiếng Việt + REST API trên Google Cloud Run: phân tích sản phẩm, kiểm tra một review (xác suất + từ ảnh hưởng), phân tích hàng loạt bằng CSV.
+- **Nộp cuối kỳ:** báo cáo PDF, mã nguồn, mô hình, slide, đường dẫn web (xem [DELIVERABLES](DELIVERABLES.md)).
+
+VietTrust là công cụ **hỗ trợ đọc review**, không phải máy phát hiện nói dối và không chấm điểm sản phẩm. Mọi chữ trong báo cáo và giao diện phải giữ tinh thần đó.
+
+---
+
+## 2. Bản đồ tài liệu: cần gì thì đọc file nào
+
+| Bạn cần… | Đọc |
+|---|---|
+| Hiểu tổng thể, khái niệm, quy tắc vàng | Tài liệu này |
+| Việc cụ thể tuần này, ai làm, thế nào là xong | [ROADMAP](ROADMAP.md) |
+| Tên gọi, mục tiêu, câu hỏi nghiên cứu, quy tắc định tuyến và tổng hợp, mốc thời gian, quyết định đã chốt | [PROJECT_SPEC](PROJECT_SPEC.md) |
+| Số liệu ba bộ dữ liệu, cột, cách tải, rò rỉ, tiền xử lý, gán nhãn | [DATA_SPEC](DATA_SPEC.md) |
+| Mô hình, cách chia fold, chọn siêu tham số, hiệu chỉnh, Test, đánh giá end-to-end | [ML_SPEC](ML_SPEC.md) |
+| API, giao diện, dashboard, bảo mật, kiểm thử, triển khai | [SYSTEM_SPEC](SYSTEM_SPEC.md) |
+| Báo cáo, slide, demo, checklist chấm điểm | [DELIVERABLES](DELIVERABLES.md) |
+| Nguồn trích dẫn và những gì đã được kiểm chứng | [REFERENCES](REFERENCES.md) |
+| Cách làm việc nhóm với Git | [CONTRIBUTING](../CONTRIBUTING.md) |
+| Đề cương tuần 3 đã nộp | [proposal/](proposal/README.md) |
+| Cách gán nhãn VietTrust-Eval | [annotation/HUONG_DAN_GAN_NHAN.md](annotation/HUONG_DAN_GAN_NHAN.md) |
+| Ý tưởng VietTrust được gộp vào thế nào | [history/MERGE_v3.0.0_VI.md](history/MERGE_v3.0.0_VI.md) |
+| Vì sao thiết kế hiện tại khác bản cũ | [history/REVIEW_v2.0.0_VI.md](history/REVIEW_v2.0.0_VI.md) và [CHANGELOG](../CHANGELOG.md) |
+
+---
+
+## 3. Bài toán và dữ liệu — những điều phải nhớ
+
+### 3.1 Bốn nhãn spam (ReviewGuard)
+
+| Nhãn | Nghĩa | Ví dụ điển hình (Train) | VietTrust xử lý thế nào |
+|---|---|---|---|
+| `NO-SPAM` | Review thật về sản phẩm | Nhận xét chất lượng, kích cỡ, mùi vị | Đưa vào phân tích khía cạnh |
+| `SPAM-1` | Review giả, đánh lừa người mua | Lời khen khuôn mẫu; đoạn chép từ trang mô tả | "Cần thận trọng": đếm, không làm bằng chứng |
+| `SPAM-2` | Chỉ nói về thương hiệu, shop, giao hàng | "Giao hàng nhanh, đóng gói cẩn thận, ủng hộ shop" | Phần "Dịch vụ và người bán" (có thể hoàn toàn trung thực) |
+| `SPAM-3` | Không phải review | Ký tự loạn, chuỗi emoji, quảng cáo, một chữ cho có | "Cần thận trọng": đếm, không làm bằng chứng |
+
+Ba người gán nhãn, lấy đa số; độ đồng thuận κ = 0,68. Nghĩa là ngay cả con người cũng không đồng ý hoàn toàn — **không bao giờ tự sửa nhãn**. Khi mô hình phân vân (`MIXED_EVIDENCE`), review vào nhóm "Chưa rõ ràng", cũng không làm bằng chứng.
+
+### 3.2 Năm sự thật về ViSpamReviews (đã kiểm trên file thật)
+
+1. **Tải được công khai** từ GitHub của tác giả (commit `01a965c`). Kiểm tra SHA-256 trước khi dùng ([DATA_SPEC §2](DATA_SPEC.md#2-acquisition-and-fingerprints)).
+2. **Tập chuẩn là bản tiền xử lý của tác giả: 14.284 / 1.589 / 3.963 dòng.** File thô có 19.870 dòng; 34 dòng bị loại vì chỉ toàn stopword. Mô hình của nhóm vẫn đọc **văn bản gốc** (`comment`, `description`, `category`) của chính các dòng đó, không dùng cột `clean_*`.
+3. **Cực kỳ mất cân bằng:** `SPAM-1` chỉ có 211 mẫu Train, 17 Dev, 54 Test. Đoán toàn `NO-SPAM` được 73,45% accuracy nhưng macro-F1 chỉ 21,17% → **không bao giờ dùng accuracy để chọn mô hình**.
+4. **Sản phẩm lặp lại:** 99,3% dòng Test thuộc sản phẩm đã có trong Train; mỗi mô tả gần như ứng với đúng một sản phẩm. → Cần **CV theo nhóm sản phẩm**.
+5. **Lối tắt:** trong Train, Shopee có 27,3% `SPAM-3`, Tiki chỉ 5,3% → không dùng nền tảng làm đặc trưng. Ngược lại có một tín hiệu tốt: 10,4% review `SPAM-1` có hơn 80% n-gram 5 ký tự xuất hiện trong mô tả sản phẩm (0,02% ở `NO-SPAM`).
+
+### 3.3 Dữ liệu khía cạnh (ReviewInsight)
+
+1. **ViSpamReviews không có nhãn khía cạnh**, nên ReviewInsight học từ **UIT-ViSD4SA**: 11.122 bình luận về điện thoại, 35.396 đoạn (span) được gán `KHÍA_CẠNH#CỰC`, 10 khía cạnh (`SCREEN, CAMERA, FEATURES, BATTERY, PERFORMANCE, STORAGE, DESIGN, PRICE, GENERAL, SER&ACC`) × 3 cực (tích cực, trung tính, tiêu cực). Một bình luận có thể vừa khen vừa chê cùng một khía cạnh (515 bình luận Train như vậy).
+2. **Không dùng UIT-ViSFD**: hai bộ chung 10.093 bình luận nhưng chỉ 5.398 có bản nằm ở tập cùng tên; gộp lại là đưa dữ liệu Test vào huấn luyện ([DATA_SPEC §13.3](DATA_SPEC.md#133-why-uit-visd4sa-and-not-uit-visfd)).
+3. **Lệch miền:** UIT-ViSD4SA là phản hồi điện thoại ở một nhà bán lẻ; VietTrust đọc review Shopee/Tiki của nhiều loại sản phẩm. Vì vậy nhóm tự gán nhãn **VietTrust-Eval**: toàn bộ 386 review Train của 40 sản phẩm thuộc danh mục "Điện Thoai - Máy Tính" (đã rút mẫu cố định, seed 2026; 10 sản phẩm dev, 30 sản phẩm test) ([DATA_SPEC §14](DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)).
+4. Các review này **vẫn có nhãn spam gốc** → dùng làm "oracle" để biết bộ lọc hoàn hảo sẽ cho báo cáo tốt đến đâu.
+5. Hai người gán nhãn **độc lập, không xem nhãn spam hay dự đoán**, tính κ rồi mới thống nhất. Tập test chỉ gán nhãn **sau khi chốt thiết kế**, để không lựa chọn nào bị ảnh hưởng bởi nhãn test.
+
+---
+
+## 4. Bức tranh toàn cảnh
+
+```mermaid
+flowchart LR
+    P[Sản phẩm + danh sách review] --> G[ReviewGuard<br/>M4 hoặc M5 ContextTrust]
+    G --> R{routing_v1}
+    R -->|NO_SPAM_TOP| I[ReviewInsight<br/>khía cạnh + cảm xúc + mệnh đề bằng chứng]
+    R -->|SPAM-2| S[Phần dịch vụ / người bán<br/>ReviewInsight chỉ lấy SER&ACC]
+    R -->|SPAM-1, SPAM-3| F[Cần thận trọng: chỉ đếm]
+    R -->|MIXED_EVIDENCE| U[Chưa rõ ràng: chỉ đếm]
+    I --> A[aggregate_v1<br/>nhận định khi ≥ 2 review, kèm bằng chứng]
+    S --> D[Dashboard báo cáo sản phẩm]
+    F --> D
+    U --> D
+    A --> D
+```
+
+Phía nghiên cứu chạy song song ba nhánh:
+
+```mermaid
+flowchart LR
+    A[ViSpamReviews<br/>kiểm hash] --> C[Fold manifests] --> E[M0–M3, M1c CPU]
+    C --> F[M4, M5, R1<br/>Kaggle GPU]
+    B[UIT-ViSD4SA<br/>kiểm hash] --> H[I0 lexicon, I1 CPU, I2 GPU]
+    V[VietTrust-Eval<br/>gán nhãn 2 người] --> H
+    E --> Z[Chốt thiết kế G2]
+    F --> Z
+    H --> Z
+    Z --> T[Dev: nhiệt độ T → Test một lần<br/>3 tập Test]
+    T --> X[End-to-end P0/P1/P2/P*]
+    T --> K[Bundle → Docker → Cloud Run]
+    X --> L[Báo cáo, slide, demo]
+    K --> L
+```
+
+**Ứng dụng web được làm từ tuần 5 và có bản chạy thử ở tuần 6** (M1 + I0 ở phía sau), sau đó thay bằng mô hình tốt nhất.
+
+---
+
+## 5. Từng giai đoạn từ đầu đến cuối
+
+Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi". Danh sách việc chi tiết có mã số nằm trong [ROADMAP](ROADMAP.md).
+
+### Giai đoạn 0 — Đề cương (tuần 3)
+
+- **Mục tiêu:** thầy duyệt đề tài.
+- **Đầu ra:** `docs/proposal/VietTrust_Proposal.pdf` (và bản tiếng Anh; đã hoàn chỉnh, gồm thông tin nhóm — xem [proposal/README](proposal/README.md)).
+- **Xong khi:** đã nộp và nhận phản hồi.
+
+### Giai đoạn 1 — Dữ liệu (G0, tuần 4–5)
+
+- **Mục tiêu:** có dữ liệu đúng, kiểm chứng được, chia fold một lần và dùng mãi.
+- **Việc làm:** tải ViSpamReviews theo commit và UIT-ViSD4SA; chạy `scripts/data_facts.py` và `scripts/insight_data_facts.py`, so với hai tệp facts trong `reproducibility/`; sinh manifest VietTrust-Eval (riêng tư) và kiểm hash; viết bộ nạp dữ liệu trong `src/reviewtrust/data/`; tạo 4 fold manifest (`cv5_row`, `cv3_row`, `gcv5_product`, `gcv3_product`) bằng đúng phiên bản scikit-learn đã ghim ([ML_SPEC §5.1](ML_SPEC.md#51-frozen-fold-manifests-train-only)); EDA **chỉ trên Train** ([DATA_SPEC §8](DATA_SPEC.md#8-train-only-exploratory-facts)).
+- **Song song:** thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (A01), làm công cụ gán nhãn che nhãn spam, vòng hiệu chỉnh 50 bình luận, gán nhãn tập dev của VietTrust-Eval.
+- **Xong khi:** số liệu khớp DATA_SPEC; fold đã chốt và ghi hash vào `reproducibility/`.
+
+### Giai đoạn 2 — Baseline và web đầu tiên (G1, tuần 5–6)
+
+- **Mục tiêu:** có kết quả thật đầu tiên và một ứng dụng chạy được.
+- **Việc làm:** tiền xử lý `project_light_v1` + tách từ VnCoreNLP; M0, M1, M2, M3, M1c trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; I0 (từ điển) và I1 (TF-IDF) trên UIT-ViSD4SA Dev; module định tuyến + tổng hợp với fixture A1–A4; FastAPI + trang Phân tích sản phẩm (M1 + I0) và trang Kiểm tra một review; viết test cho metric, quyết định, tổng hợp, API.
+- **Đầu ra:** bảng kết quả baseline, ứng dụng chạy local, **báo cáo tiến độ 1**.
+- **Xong khi:** CI xanh, ứng dụng trả báo cáo cho một sản phẩm mẫu, bảng baseline có đủ F1 từng lớp.
+
+### Giai đoạn 3 — Mô hình neural (tuần 7–10)
+
+- **Mục tiêu:** trả lời RQ2, RQ3, RQ4 bằng bằng chứng CV; có I2.
+- **Việc làm (Kaggle):** đo thời gian một epoch trước; M4 chọn learning rate → so sánh 5 hàm loss → chạy thêm seed 13 và 2026; M4 trên `gcv3_product`; M5 trên cả hai cách chia + 4 đối chứng; R1 tái lập paper; I2 (3 learning rate + 2 seed). Theo đúng ngân sách 75 + 5 = 80 lần huấn luyện và thứ tự cắt giảm ([ML_SPEC §7.5](ML_SPEC.md#75-run-budget), [§16.7](ML_SPEC.md#167-budget)).
+- **Quyết định:** có đưa M5 vào ứng dụng không (ML_SPEC §7.4); ReviewInsight nào chạy thật (ML_SPEC §16.6).
+- **Đầu ra:** bảng CV hai chế độ, kết quả loss study, I2 trên Dev, **báo cáo tiến độ 2**, bản ghi **chốt thiết kế (G2)** kèm commit hash.
+- **Xong khi:** mọi thứ trong danh sách freeze của ML_SPEC §9 đã ghi lại.
+
+### Giai đoạn 4 — Hiệu chỉnh và Test (G3–G4)
+
+- **Mục tiêu:** con số cuối cùng, trung thực.
+- **Việc làm:** gán nhãn tập test VietTrust-Eval (chỉ sau khi chốt thiết kế); huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho cả ba tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test); đánh giá end-to-end P0/P1/P2/P*; bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
+- **Xong khi:** dự đoán Test đã lưu; mọi bảng trong báo cáo được sinh từ file đó.
+
+### Giai đoạn 5 — Đóng gói và triển khai (G5)
+
+- **Việc làm:** tạo bundle (`safetensors` + ReviewInsight + `aggregation.json` + tokenizer + segmenter + `calibration.json` + `manifest.json`); hoàn thiện dashboard; Docker (Python 3.11 + Java); deploy Cloud Run; đo p50/p95 (cả báo cáo 50 review), thời gian khởi động; quét dữ liệu/secret; quay video demo dự phòng.
+- **Xong khi:** `bundle_id` trên web trùng với bundle trong báo cáo; checklist SYSTEM_SPEC §10 đã tick hết.
+
+### Giai đoạn 6 — Báo cáo, slide, bảo vệ
+
+- Theo dàn ý, checklist và câu hỏi phản biện trong [DELIVERABLES](DELIVERABLES.md).
+
+---
+
+## 6. Các khái niệm quan trọng, giải thích dễ hiểu
+
+| Khái niệm | Hiểu đơn giản | Vì sao quan trọng ở đây |
+|---|---|---|
+| **Macro-F1** | Tính F1 riêng từng lớp rồi lấy trung bình, lớp nào cũng nặng như nhau | Lớp hiếm `SPAM-1` được tính ngang lớp lớn; tránh "đoán toàn NO-SPAM vẫn điểm cao" |
+| **Micro-F1 theo cặp** | Đếm chung mọi cặp `KHÍA_CẠNH#CỰC` đúng/sai trên toàn tập rồi tính F1 | Độ đo chính của ReviewInsight, ổn định hơn khi có khía cạnh rất hiếm (`STORAGE`) |
+| **Train / Dev / Test** | Train để học; Dev để hiệu chỉnh xác suất (1 lần); Test để chấm cuối (1 lần) | Dùng Test nhiều lần = tự lừa mình. Dev ViSpamReviews chỉ có 17 `SPAM-1` nên không dùng để chọn mô hình |
+| **Cross-validation (CV)** | Chia Train thành k phần, lần lượt học trên k−1 phần, chấm phần còn lại | Cách chọn mô hình và siêu tham số mà không đụng Dev/Test |
+| **CV theo nhóm sản phẩm** | Mọi review của một sản phẩm nằm cùng một fold | Đo được khả năng dùng cho **sản phẩm mới**; lật tẩy việc mô hình "học thuộc" sản phẩm |
+| **Dự đoán out-of-fold (OOF)** | Dự đoán cho một dòng bằng mô hình không học dòng đó | Dùng cho VietTrust-Eval: sản phẩm được dự đoán bởi mô hình chưa từng thấy nó |
+| **Rò rỉ dữ liệu (leakage)** | Thông tin của phần chấm điểm lọt vào lúc học | Ví dụ: fit TF-IDF trên toàn Train trước khi chia fold; gộp UIT-ViSFD với UIT-ViSD4SA |
+| **Tách từ (word segmentation)** | "điện thoại" là một từ gồm hai âm tiết → `điện_thoại` | PhoBERT được huấn luyện trên văn bản đã tách từ bằng RDRSegmenter, nên đầu vào phải tách giống vậy |
+| **PhoBERT** | Mô hình ngôn ngữ kiểu RoBERTa cho tiếng Việt, tối đa 256 token | Xương sống của M4, M5 và I2 |
+| **Phân loại đa nhãn** | Mỗi review có thể có nhiều nhãn cùng lúc (30 câu hỏi có/không) | "Pin tốt nhưng camera kém" = `BATTERY#POSITIVE` + `CAMERA#NEGATIVE` |
+| **Mất cân bằng lớp** | Lớp này nhiều gấp 50 lần lớp kia | So sánh 5 cách: CE, trọng số balanced, trọng số căn bậc hai, Focal Loss, Logit Adjustment |
+| **Calibration (hiệu chỉnh)** | Khi mô hình nói "80%", thực tế đúng khoảng 80% số lần | Ta hiển thị xác suất cho người dùng nên nó phải đáng tin; dùng temperature scaling trên Dev |
+| **`MIXED_EVIDENCE`** | `NO-SPAM` cao nhất nhưng tổng 3 lớp spam > 50% | Tránh hiện chữ "bình thường" màu xanh cạnh con số "60% spam"; review vào nhóm "Chưa rõ ràng" |
+| **Định tuyến (routing)** | Quy tắc cố định đưa mỗi review vào 1 trong 4 nhóm | Không xóa review nào; mọi nhóm đều được đếm và xem lại được |
+| **Nhận định (claim)** | "Pin: 3/4 review khen" — chỉ hiện khi ít nhất 2 review nói cùng ý | Không bịa ưu/nhược điểm từ một review lẻ; không có điểm số sản phẩm |
+| **Mệnh đề bằng chứng** | Đoạn câu trong review nói lên nhận định đó | Khác với **giải thích theo từ** (occlusion): cái sau nói từ nào làm mô hình spam đổi xác suất |
+| **Oracle (P\*)** | Định tuyến bằng nhãn spam thật thay vì dự đoán | Cho biết bộ lọc hoàn hảo giúp báo cáo tới đâu — mức trần để so với P1 |
+| **Occlusion** | Che từng từ, xem xác suất thay đổi bao nhiêu | Giải thích "từ nào ảnh hưởng", **không phải** "vì sao người viết spam" |
+| **Bootstrap theo cụm** | Lấy mẫu lại theo sản phẩm nhiều lần để ước lượng sai số | Cho khoảng tin cậy trung thực khi review cùng sản phẩm không độc lập |
+| **Cohen's κ** | Mức đồng ý giữa hai người gán nhãn sau khi trừ phần trùng do may rủi | Cho biết mức tin cậy của nhãn VietTrust-Eval |
+| **Seed** | Hạt giống ngẫu nhiên | Chạy 3 seed để biết kết quả dao động bao nhiêu; mô hình phát hành luôn dùng seed 42, không chọn seed "may mắn" |
+
+---
+
+## 7. Quy tắc vàng (vi phạm là hỏng kết quả)
+
+1. **Không đưa dữ liệu lên GitHub**: không CSV, không JSONL, không zip, không nhãn VietTrust-Eval, không dự đoán từng dòng, không trọng số. Dữ liệu chỉ dùng cho nghiên cứu.
+2. **Không nhìn Test** (cả ba tập) trước khi chốt thiết kế. Không chạy lại Test sau khi sửa mô hình mà coi như "chưa đụng".
+3. **Không chọn gì dựa trên Dev của ViSpamReviews**; Dev đó chỉ dùng một lần để hiệu chỉnh xác suất. (Dev của UIT-ViSD4SA thì được dùng để chọn ReviewInsight.)
+4. **Fit mọi thứ trong fold** (TF-IDF, từ vựng danh mục, trọng số lớp…).
+5. **Không dùng cột `clean_*`** của tác giả cho mô hình của nhóm (trừ R1). **Không dùng UIT-ViSFD.**
+6. **Không tự sửa nhãn, không xóa dòng** của tập chính thức.
+7. **Gán nhãn mù:** khi gán nhãn VietTrust-Eval, không xem nhãn spam, không xem dự đoán, không xem nhãn của bạn mình.
+8. **Không bịa số**: chưa đo thì ghi "chưa có". Mọi số trong báo cáo truy được về một lần chạy.
+9. **Không khẳng định "phát hiện review giả/nói dối"**, không chấm điểm sản phẩm, không câu tóm tắt nào không có review bằng chứng.
+10. Mọi quyết định thay đổi so với đặc tả → ghi vào [`reproducibility/decisions.md`](../reproducibility/decisions.md).
+
+---
+
+## 8. Cấu trúc kho mã khi hoàn thiện
+
+```text
+reviewtrust-vn/
+├── src/reviewtrust/        # data, text, features, models, training, evaluation, explain, insight, aggregation, product, serving
+├── web/                    # giao diện tĩnh tiếng Việt: index (phân tích sản phẩm), review, batch, model, about
+├── configs/                # YAML cho từng thí nghiệm; insight/lexicon_v1.yaml
+├── notebooks/              # notebook Kaggle, chỉ gọi src/
+├── scripts/                # data_facts, insight_data_facts, make_folds, build_bundle, smoke_test, validate_docs
+├── tests/                  # unit, api, e2e
+├── reproducibility/        # DATA_FACTS, INSIGHT_DATA_FACTS, decisions, agreement, run index, hash fold, metric tổng hợp
+├── docs/                   # đặc tả, hướng dẫn, hướng dẫn gán nhãn, đề cương, báo cáo
+├── data/  models/          # bị git bỏ qua
+└── Dockerfile  pyproject.toml  requirements.lock
+```
+
+Chi tiết: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout).
+
+---
+
+## 9. Môi trường và công cụ
+
+| Việc | Công cụ |
+|---|---|
+| Code, baseline, API, I0/I1 | Python 3.11, máy cá nhân (CPU đủ) |
+| Tách từ | Java 17 + `py_vncorenlp` (tải jar/model một lần, kiểm hash) |
+| PhoBERT, ContextTrust, I2 | Kaggle Notebook GPU (phiên tối đa 12 giờ; hạn mức tuần hiển thị trong tài khoản, thường khoảng 30 giờ) — lưu checkpoint mỗi epoch |
+| Gán nhãn VietTrust-Eval | Công cụ local che nhãn spam (HTML tĩnh hoặc Label Studio chạy trên máy) |
+| Lưu trọng số, nhãn | Kaggle Dataset **riêng tư** hoặc Google Drive giới hạn quyền |
+| Triển khai | Docker → Google Cloud Run (cần tài khoản thanh toán, đặt cảnh báo ngân sách) |
+| Đề cương, báo cáo | LaTeX theo mẫu FIT-HCMUS, biên dịch XeLaTeX (Overleaf hoặc máy cá nhân) |
+| Làm việc nhóm | GitHub: nhánh, pull request, review chéo ([CONTRIBUTING](../CONTRIBUTING.md)) |
+
+---
+
+## 10. Phân công gợi ý cho nhóm 2 người
+
+Nhóm: **SV1 = Thái Quang Huy (24127177)**, **SV2 = Nguyễn Văn Minh (24127205)**; lớp 24KHMT2; giảng viên hướng dẫn TS. Bùi Tiến Lên.
+
+| Mảng | Sinh viên 1 | Sinh viên 2 |
+|---|---|---|
+| Dữ liệu, EDA, fold, manifest VietTrust-Eval | Chính | Review |
+| ReviewGuard M0–M4, M1c, loss study, R1 | Chính | Hỗ trợ chạy Kaggle |
+| M5 ContextTrust, các đối chứng, probe ngữ cảnh | Hỗ trợ | Chính |
+| ReviewInsight I0–I2, mệnh đề bằng chứng | Chính | Review |
+| Gán nhãn VietTrust-Eval (cả hai gán độc lập) | Cùng làm | Cùng làm |
+| Định tuyến + tổng hợp, API, dashboard, Docker, Cloud Run | Review | Chính |
+| Thống kê, đánh giá end-to-end, phân tích lỗi | Chính | Cùng làm |
+| Báo cáo, slide, demo | Cùng làm | Cùng làm |
+
+Ai làm phần nào thì người kia review pull request. Đổi phân công thì cập nhật ROADMAP.
+
+---
+
+## 11. Câu hỏi thường gặp
+
+**Kết quả của mình thấp hơn 71,56 của paper thì sao?** Không sao. Paper dùng một seed, dừng sớm theo Dev và văn bản đã bỏ stopword. Mình báo cáo R1 (tái lập paper) với 3 seed để thấy độ dao động, rồi so sánh công bằng.
+
+**ContextTrust không thắng M4 thì sao?** Đó vẫn là kết quả khoa học có giá trị nếu được chứng minh bằng CV theo sản phẩm và phép đối chứng. Ứng dụng khi đó chạy M4.
+
+**Sao không có "điểm tin cậy" cho sản phẩm như 8,9/10?** Không có định nghĩa và dữ liệu chuẩn để kiểm chứng con số đó. Báo cáo chỉ đưa số đếm ("3/4 review") và review bằng chứng — ai cũng tự kiểm tra được.
+
+**Review SPAM-2 có bị vứt đi không?** Không. Nó nói về shop/giao hàng, có thể hoàn toàn đúng sự thật, nên được đưa vào phần "Dịch vụ và người bán", tách khỏi chất lượng sản phẩm. Khía cạnh `SER&ACC` của UIT-ViSD4SA cũng vào phần này.
+
+**Sao không dùng LLM viết tóm tắt cho hay?** Câu sinh tự do có thể nói điều không review nào nói. VietTrust dùng mẫu câu cố định gắn với số đếm và bằng chứng; phần học máy nằm ở ReviewGuard và ReviewInsight.
+
+**Mô hình có nhận ra review "màn hình 4K" bị gắn nhầm vào tai nghe không?** Không hứa. ViSpamReviews không có nhãn "review của sản phẩm khác". Nhóm chỉ đo độ nhạy của M5 khi đổi mô tả sang sản phẩm khác danh mục ([ML_SPEC §17.5](ML_SPEC.md#175-context-sensitivity-probe-m5-diagnostic)) và báo cáo như một chẩn đoán.
+
+**Sản phẩm không phải điện thoại/máy tính thì sao?** Vẫn có báo cáo, nhưng kèm cảnh báo "mô hình khía cạnh chưa được kiểm định cho danh mục này".
+
+**Có được dùng Test để chọn giữa hai mô hình gần bằng nhau không?** Không. Quy tắc chọn đã định sẵn trong ML_SPEC §7.3 và §16.6.
+
+**Hết GPU giữa chừng?** Cắt thí nghiệm theo đúng thứ tự trong ML_SPEC §7.5 và §16.7, ghi lại.
+
+**Hết thời gian?** Làm theo "Course floor" ở [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): M0–M4, I0–I1, định tuyến + tổng hợp, so sánh P0 với P1, web chạy công khai — vẫn đủ yêu cầu môn học.
+
+**Có cần làm UI đẹp trước không?** Không. Làm cho chạy đúng trước (tuần 6), làm đẹp sau khi có mô hình cuối.
+
+**Repo nên để public hay private?** Nên để **private** trong lúc làm: thư mục `docs/course/` chứa đề bài của giảng viên và dữ liệu chỉ dùng cho nghiên cứu. Khi công khai, bỏ đề bài nếu giảng viên không đồng ý và kiểm tra lại không có dữ liệu.

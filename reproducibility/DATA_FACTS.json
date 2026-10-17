@@ -1,0 +1,438 @@
+{
+ "generator": "scripts/data_facts.py (VietTrust)",
+ "pandas_version": "3.0.5",
+ "archives": {
+  "vispamdetectionv2.zip": "e1d2f7a89000de7d7df005562d8bdc090d581c4c4d51ed58ab59899d3da6eb67",
+  "full_meta_data.zip": "c2f6e3285cc9efe38ef8cbb9e3860eb7bdb027e4b64fec18f8974ebaa4554f01",
+  "vispamdetection_dataset.zip": "8a996af1150dacef142587c118abc03d7fa54111bdc8cf60bfef6e38351a1e55"
+ },
+ "files": {
+  "vispamdetectionv2.zip:train.csv": "a1e4e6345a51056a53db09c4fa904a8485379f4fea68e7eda99a2da66ad98855",
+  "vispamdetectionv2.zip:dev.csv": "41590b19b7fce166e67847007cd33c049b786d303221373b6c32896b7df9cf8b",
+  "vispamdetectionv2.zip:test.csv": "9ad8343ba356d5140f0445f6502ac476b97fff25bfd36eae0515fe6728612f97",
+  "full_meta_data.zip:full_meta_data/preprocessed/train.csv": "4513d5228fb24f49cf7153864846f9243224e3cc6f8f0625da617a698f0d32cc",
+  "full_meta_data.zip:full_meta_data/preprocessed/dev.csv": "c2b7fe1f65dcd4c1777f7bda545938734e4fe2324e948f308a92e4d8eb5cea29",
+  "full_meta_data.zip:full_meta_data/preprocessed/test.csv": "38a1bddb246d511098d98db798f79252e0d29e098be6be7b780e0e9ea66c38d1"
+ },
+ "raw_columns": [
+  "link",
+  "rating",
+  "comment",
+  "categories",
+  "category",
+  "product_name",
+  "description",
+  "num_sold",
+  "num_review",
+  "label",
+  "spam_label"
+ ],
+ "preprocessed_columns": [
+  "link",
+  "rating",
+  "comment",
+  "clean_comment",
+  "clean_tokenized_comment",
+  "categories",
+  "category",
+  "product_name",
+  "clean_product_name",
+  "clean_tokenized_product_name",
+  "description",
+  "clean_description",
+  "clean_tokenized_description",
+  "num_sold",
+  "num_review",
+  "label",
+  "spam_label"
+ ],
+ "counts_raw": {
+  "train": {
+   "NO-SPAM": 10512,
+   "SPAM-1": 211,
+   "SPAM-2": 1103,
+   "SPAM-3": 2480,
+   "total": 14306
+  },
+  "dev": {
+   "NO-SPAM": 1183,
+   "SPAM-1": 17,
+   "SPAM-2": 120,
+   "SPAM-3": 270,
+   "total": 1590
+  },
+  "test": {
+   "NO-SPAM": 2914,
+   "SPAM-1": 54,
+   "SPAM-2": 310,
+   "SPAM-3": 696,
+   "total": 3974
+  }
+ },
+ "counts_paper_population": {
+  "train": {
+   "NO-SPAM": 10507,
+   "SPAM-1": 211,
+   "SPAM-2": 1103,
+   "SPAM-3": 2463,
+   "total": 14284
+  },
+  "dev": {
+   "NO-SPAM": 1182,
+   "SPAM-1": 17,
+   "SPAM-2": 120,
+   "SPAM-3": 270,
+   "total": 1589
+  },
+  "test": {
+   "NO-SPAM": 2911,
+   "SPAM-1": 54,
+   "SPAM-2": 309,
+   "SPAM-3": 689,
+   "total": 3963
+  }
+ },
+ "counts_v1": {
+  "train": {
+   "NO-SPAM": 10585,
+   "SPAM-1": 195,
+   "SPAM-2": 1087,
+   "SPAM-3": 2439,
+   "total": 14306
+  },
+  "dev": {
+   "NO-SPAM": 1157,
+   "SPAM-1": 26,
+   "SPAM-2": 127,
+   "SPAM-3": 280,
+   "total": 1590
+  },
+  "test": {
+   "NO-SPAM": 2867,
+   "SPAM-1": 61,
+   "SPAM-2": 319,
+   "SPAM-3": 727,
+   "total": 3974
+  }
+ },
+ "label_binary_consistent": true,
+ "rows_absent_from_paper_population": {
+  "train": {
+   "n": 22,
+   "by_label": {
+    "NO-SPAM": 5,
+    "SPAM-1": 0,
+    "SPAM-2": 0,
+    "SPAM-3": 17,
+    "total": 22
+   },
+   "max_chars": 89
+  },
+  "dev": {
+   "n": 1,
+   "by_label": {
+    "NO-SPAM": 1,
+    "SPAM-1": 0,
+    "SPAM-2": 0,
+    "SPAM-3": 0,
+    "total": 1
+   },
+   "max_chars": 17
+  },
+  "test": {
+   "n": 11,
+   "by_label": {
+    "NO-SPAM": 3,
+    "SPAM-1": 0,
+    "SPAM-2": 1,
+    "SPAM-3": 7,
+    "total": 11
+   },
+   "max_chars": 299
+  }
+ },
+ "platform_rows": {
+  "shopee": 10843,
+  "tiki": 9027
+ },
+ "platform_products": {
+  "shopee": 766,
+  "tiki": 950
+ },
+ "train_only_platform_label_share": {
+  "shopee": {
+   "NO-SPAM": 0.6282,
+   "SPAM-1": 0.025,
+   "SPAM-2": 0.0737,
+   "SPAM-3": 0.2731
+  },
+  "tiki": {
+   "NO-SPAM": 0.8635,
+   "SPAM-1": 0.0026,
+   "SPAM-2": 0.0815,
+   "SPAM-3": 0.0525
+  }
+ },
+ "train_only_platform_rows": {
+  "shopee": 7765,
+  "tiki": 6519
+ },
+ "n_products": 1716,
+ "reviews_per_product": {
+  "count": 1716.0,
+  "mean": 11.58,
+  "std": 4.52,
+  "min": 1.0,
+  "25%": 9.0,
+  "50%": 14.0,
+  "75%": 15.0,
+  "max": 25.0
+ },
+ "n_unique_descriptions": 1669,
+ "products_per_description_max": 19,
+ "product_overlap_with_train": {
+  "dev": {
+   "rows_with_seen_product": 1579,
+   "rows": 1590,
+   "products_seen": 997,
+   "products": 1007
+  },
+  "test": {
+   "rows_with_seen_product": 3948,
+   "rows": 3974,
+   "products_seen": 1463,
+   "products": 1486
+  }
+ },
+ "description_overlap_with_train": {
+  "dev": 1579,
+  "test": 3948
+ },
+ "train_only_products_containing_class": {
+  "NO-SPAM": 1663,
+  "SPAM-1": 182,
+  "SPAM-2": 678,
+  "SPAM-3": 981
+ },
+ "train_only_product_majority_label_share_mean": 0.7768,
+ "paper_train_products": 1684,
+ "group_fold_support": {
+  "gcv3": [
+   [
+    3503,
+    70,
+    368,
+    821
+   ],
+   [
+    3502,
+    71,
+    367,
+    821
+   ],
+   [
+    3502,
+    70,
+    368,
+    821
+   ]
+  ],
+  "gcv5": [
+   [
+    2101,
+    43,
+    221,
+    493
+   ],
+   [
+    2102,
+    42,
+    220,
+    493
+   ],
+   [
+    2102,
+    42,
+    221,
+    492
+   ],
+   [
+    2101,
+    42,
+    220,
+    493
+   ],
+   [
+    2101,
+    42,
+    221,
+    492
+   ]
+  ]
+ },
+ "sklearn_version_for_folds": "1.9.1",
+ "paper_population_product_overlap_with_train": {
+  "dev": {
+   "rows_with_seen_product": 1578,
+   "rows": 1589,
+   "products": 1006,
+   "products_seen": 996
+  },
+  "test": {
+   "rows_with_seen_product": 3935,
+   "rows": 3963,
+   "products": 1484,
+   "products_seen": 1460
+  }
+ },
+ "paper_population_products_total": 1716,
+ "exact_dup_review_rows": 71,
+ "exact_dup_groups": 33,
+ "exact_dup_groups_with_label_conflict": 2,
+ "exact_dup_text_with_train": {
+  "dev": 5,
+  "test": 7
+ },
+ "empty_or_whitespace": {
+  "comment": 0,
+  "description": 0,
+  "category": 0,
+  "product_name": 0
+ },
+ "nan_like_strings": {
+  "comment": 0,
+  "description": 0,
+  "category": 0
+ },
+ "categories": {
+  "Thời Trang": 2965,
+  "Điện Tử": 2913,
+  "Khác": 2467,
+  "Điện Thoai - Máy Tính": 2313,
+  "Sắc Đẹp": 1893,
+  "Nhà Cửa - Đời Sống": 1840,
+  "Đồ Chơi": 1678,
+  "Thể Thao": 1087,
+  "Máy Ảnh": 806,
+  "Phương Tiện": 772,
+  "Giày Dép": 574,
+  "Sách": 562
+ },
+ "train_only_category_SPAM3_share_range": [
+  0.0755,
+  0.2879
+ ],
+ "train_only_rating_by_label": {
+  "1": {
+   "NO-SPAM": 219,
+   "SPAM-1": 3,
+   "SPAM-2": 21,
+   "SPAM-3": 8,
+   "total": 251
+  },
+  "2": {
+   "NO-SPAM": 98,
+   "SPAM-1": 1,
+   "SPAM-2": 8,
+   "SPAM-3": 3,
+   "total": 110
+  },
+  "3": {
+   "NO-SPAM": 187,
+   "SPAM-1": 1,
+   "SPAM-2": 14,
+   "SPAM-3": 15,
+   "total": 217
+  },
+  "4": {
+   "NO-SPAM": 303,
+   "SPAM-1": 0,
+   "SPAM-2": 26,
+   "SPAM-3": 55,
+   "total": 384
+  },
+  "5": {
+   "NO-SPAM": 9700,
+   "SPAM-1": 206,
+   "SPAM-2": 1034,
+   "SPAM-3": 2382,
+   "total": 13322
+  }
+ },
+ "train_only_review_chars": {
+  "p50": 93.0,
+  "p90": 262.0,
+  "p95": 300.0,
+  "p99": 499.9,
+  "p100": 1089.0
+ },
+ "train_only_review_syllables": {
+  "p50": 20.0,
+  "p90": 57.0,
+  "p95": 68.0,
+  "p99": 111.2,
+  "p100": 182.0
+ },
+ "train_only_description_chars": {
+  "p50": 1684.0,
+  "p90": 3255.6,
+  "p95": 4319.0,
+  "p99": 6385.0,
+  "p100": 17084.0
+ },
+ "train_only_description_syllables": {
+  "p50": 315.0,
+  "p90": 627.0,
+  "p95": 753.0,
+  "p99": 1133.0,
+  "p100": 2925.0
+ },
+ "train_only_review_syllables_gt_100_share": 0.0125,
+ "train_only_description_syllables_gt_200_share": 0.737,
+ "train_only_paper_clean_tokenized_comment_words": {
+  "p50": 14.0,
+  "p90": 36.0,
+  "p95": 45.0,
+  "p99": 70.0,
+  "p100": 215.0
+ },
+ "num_sold_max": 2600000,
+ "num_review_max": 377500,
+ "url_in_review_rows": 138,
+ "phone_like_in_review_rows": 55,
+ "v1_v2_same_text_label_agreement": {
+  "train": {
+   "joined_rows": 9301,
+   "spam_label_equal": 0.9998
+  },
+  "dev": {
+   "joined_rows": 129,
+   "spam_label_equal": 1.0
+  },
+  "test": {
+   "joined_rows": 1535,
+   "spam_label_equal": 1.0
+  }
+ },
+ "v1v2_train_text_overlap": 0.6495,
+ "v1v2_dev_text_overlap": 0.0811,
+ "v1v2_test_text_overlap": 0.3863,
+ "train_only_copy_containment": {
+  "NO-SPAM": {
+   "mean": 0.0916,
+   "share_gt_0_8": 0.0002
+  },
+  "SPAM-1": {
+   "mean": 0.2479,
+   "share_gt_0_8": 0.1043
+  },
+  "SPAM-2": {
+   "mean": 0.1024,
+   "share_gt_0_8": 0.0
+  },
+  "SPAM-3": {
+   "mean": 0.0583,
+   "share_gt_0_8": 0.0032
+  }
+ }
+}

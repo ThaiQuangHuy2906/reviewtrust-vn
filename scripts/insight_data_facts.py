@@ -1,0 +1,180 @@
+"""Regenerate reproducibility/INSIGHT_DATA_FACTS.json for the ReviewInsight (aspect-sentiment) layer.
+
+Usage:
+    python -I scripts/insight_data_facts.py <UIT-ViSD4SA clone> reproducibility/INSIGHT_DATA_FACTS.json \
+        [--visfd path/to/UIT-ViSFD.zip] [--vispam path/to/vispamdetection clone] \
+        [--eval-manifest data/manifests/viettrust_eval.json]
+
+Inputs (DATA_SPEC §13, §14):
+  * UIT-ViSD4SA clone: reads data/{train,dev,test}.jsonl (one JSON object per line: text, labels).
+  * --visfd: UIT-ViSFD.zip (Train.csv, Dev.csv, Test.csv); only used to measure text overlap with UIT-ViSD4SA.
+  * --vispam: ViSpamReviews author clone at the pinned commit; used for the cross-corpus overlap check and
+    to draw the VietTrust-Eval product sample from P_bench Train (category "Điện Thoai - Máy Tính").
+  * --eval-manifest: private output path for the VietTrust-Eval manifest (row IDs and subset). Only its
+    SHA-256 and aggregate counts go into the public JSON.
+
+Statistics that could influence modelling choices (pair counts, conflicting polarities, lengths) are computed on
+the UIT-ViSD4SA Train split only. For Dev and Test the script publishes only aggregate sizes and per-aspect comment
+counts (as DATA_SPEC does for ViSpamReviews class counts) and label-free checks.
+"""
+from __future__ import annotations
+
+import collections
+import hashlib
+import io
+import json
+import re
+import sys
+import unicodedata
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ARGS = sys.argv[1:]
+SRC, OUT = Path(ARGS[0]), Path(ARGS[1])
+
+
+def opt(name: str) -> str | None:
+    return ARGS[ARGS.index(name) + 1] if name in ARGS else None
+
+
+VISFD, VISPAM, EVAL_MANIFEST = opt("--visfd"), opt("--vispam"), opt("--eval-manifest")
+SPLITS = ["train", "dev", "test"]
+ASPECTS = ["SCREEN", "CAMERA", "FEATURES", "BATTERY", "PERFORMANCE", "STORAGE", "DESIGN", "PRICE", "GENERAL", "SER&ACC"]
+POLARITIES = ["POSITIVE", "NEUTRAL", "NEGATIVE"]
+EVAL_CATEGORY = "Điện Thoai - Máy Tính"   # spelling as in ViSpamReviews
+EVAL_MIN_TRAIN_ROWS, EVAL_N_PRODUCTS, EVAL_N_DEV, EVAL_SEED = 5, 40, 10, 2026
+
+
+def norm(t: str) -> str:
+    """NFC, lowercase, whitespace-collapsed text used only for overlap checks."""
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", str(t)).lower()).strip()
+
+
+def sha_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def pct(values, qs=(0.5, 0.9, 0.99, 1.0)) -> dict:
+    s = pd.Series(values, dtype="float64")
+    return {f"p{int(q * 100)}": round(float(s.quantile(q)), 1) for q in qs}
+
+
+F: dict = {"generator": "scripts/insight_data_facts.py (VietTrust)", "pandas_version": pd.__version__,
+           "numpy_version": np.__version__}
+
+# ---------------------------------------------------------------- UIT-ViSD4SA
+raw = {s: (SRC / "data" / f"{s}.jsonl").read_bytes() for s in SPLITS}
+F["visd4sa_files"] = {f"data/{s}.jsonl": sha_bytes(raw[s]) for s in SPLITS}
+rec = {s: [json.loads(l) for l in raw[s].decode("utf-8").split("\n") if l.strip()] for s in SPLITS}
+F["visd4sa_comments"] = {s: len(rec[s]) for s in SPLITS} | {"total": sum(len(rec[s]) for s in SPLITS)}
+F["visd4sa_comments_readme"] = {"train": 7784, "dev": 1113, "test": 2225, "total": 11122}
+F["visd4sa_spans"] = {s: sum(len(r["labels"]) for r in rec[s]) for s in SPLITS}
+F["visd4sa_spans"]["total"] = sum(F["visd4sa_spans"][s] for s in SPLITS)
+
+bad = {}
+for s in SPLITS:
+    bad[s] = sum(1 for r in rec[s] for a, b, _ in r["labels"] if not (0 <= a < b <= len(r["text"])))
+F["visd4sa_invalid_span_offsets"] = bad
+tags = {f"{a}#{p}" for a in ASPECTS for p in POLARITIES}
+F["visd4sa_unknown_tags"] = sorted({t for s in SPLITS for r in rec[s] for _, _, t in r["labels"]} - tags)
+F["visd4sa_comments_without_span"] = {s: sum(1 for r in rec[s] if not r["labels"]) for s in SPLITS}
+
+# Comment-level aspect presence per split (counts only)
+F["visd4sa_comment_aspect_presence"] = {
+    s: {a: sum(1 for r in rec[s] if any(t.split("#")[0] == a for _, _, t in r["labels"])) for a in ASPECTS}
+    for s in SPLITS}
+# Train-only label statistics
+tr = rec["train"]
+pair = collections.Counter(t for r in tr for t in {x[2] for x in r["labels"]})
+F["visd4sa_train_comment_pairs"] = {a: {p: pair.get(f"{a}#{p}", 0) for p in POLARITIES} for a in ASPECTS}
+F["visd4sa_train_comments_with_conflicting_polarity"] = sum(
+    1 for r in tr if len({x[2] for x in r["labels"]}) > len({x[2].split("#")[0] for x in r["labels"]}))
+F["visd4sa_train_aspects_per_comment"] = dict(sorted(collections.Counter(
+    len({x[2].split("#")[0] for x in r["labels"]}) for r in tr).items()))
+F["visd4sa_train_chars"] = pct([len(r["text"]) for r in tr])
+F["visd4sa_train_syllables"] = pct([len(r["text"].split()) for r in tr])
+F["visd4sa_train_span_chars"] = pct([b - a for r in tr for a, b, _ in r["labels"] if 0 <= a < b <= len(r["text"])])
+
+texts = {s: [norm(r["text"]) for r in rec[s]] for s in SPLITS}
+sets = {s: set(texts[s]) for s in SPLITS}
+F["visd4sa_cross_split_duplicate_texts"] = {"train_dev": len(sets["train"] & sets["dev"]),
+                                            "train_test": len(sets["train"] & sets["test"]),
+                                            "dev_test": len(sets["dev"] & sets["test"])}
+
+# ---------------------------------------------------------------- UIT-ViSFD overlap (not used for training)
+if VISFD:
+    zb = Path(VISFD).read_bytes()
+    F["visfd_archive"] = sha_bytes(zb)
+    with zipfile.ZipFile(io.BytesIO(zb)) as z:
+        vf = {s.lower(): pd.read_csv(io.BytesIO(z.read(f"{s}.csv")), keep_default_na=False) for s in ["Train", "Dev", "Test"]}
+    F["visfd_comments"] = {s: len(vf[s]) for s in SPLITS}
+    where: dict = collections.defaultdict(set)
+    labs: dict = collections.defaultdict(set)
+    for s in SPLITS:
+        for c, l in zip(vf[s].comment, vf[s].label):
+            k = norm(c)
+            where[k].add(s)
+            labs[k].add(frozenset(x.upper() for x in re.findall(r"\{([^}]*)\}", l) if x.upper() != "OTHERS"))
+    F["visfd_texts_in_several_splits"] = sum(1 for v in where.values() if len(v) > 1)
+    shared = same_split = same_labels = 0
+    leak = collections.Counter()
+    for s in SPLITS:
+        for r, k in zip(rec[s], texts[s]):
+            if k in where:
+                shared += 1
+                same_split += s in where[k]
+                same_labels += frozenset(x[2] for x in r["labels"]) in labs[k]
+                for other in sorted(where[k] - {s}):
+                    leak[f"visd4sa_{s}->visfd_{other}"] += 1
+    F["visd4sa_visfd_overlap"] = {"visd4sa_texts_found_in_visfd": shared, "same_split": same_split,
+                                  "same_comment_label_set": same_labels, "split_mismatches": dict(sorted(leak.items()))}
+
+# ---------------------------------------------------------------- ViSpamReviews: overlap + VietTrust-Eval sample
+if VISPAM:
+    ds = Path(VISPAM) / "dataset"
+    with zipfile.ZipFile(ds / "vispamdetectionv2.zip") as z:
+        vs = set()
+        for s in SPLITS:
+            vs |= set(pd.read_csv(io.BytesIO(z.read(f"{s}.csv")), keep_default_na=False).comment.map(norm))
+    allv = set().union(*sets.values())
+    F["visd4sa_vispam_exact_text_overlap"] = len(allv & vs)
+
+    with zipfile.ZipFile(ds / "full_meta_data.zip") as z:
+        t = pd.read_csv(io.BytesIO(z.read("full_meta_data/preprocessed/train.csv")), keep_default_na=False)
+    t["row_id"] = [f"train:{i}" for i in range(len(t))]
+    t["product_key"] = t.link.str.split("?").str[0].str.strip()
+    pool = t[t.category == EVAL_CATEGORY]
+    size = pool.groupby("product_key").size()
+    eligible = sorted(size[size >= EVAL_MIN_TRAIN_ROWS].index)
+    rng = np.random.default_rng(EVAL_SEED)
+    chosen = list(rng.choice(np.array(eligible, dtype=object), size=EVAL_N_PRODUCTS, replace=False))
+    subset = {k: ("dev" if i < EVAL_N_DEV else "test") for i, k in enumerate(chosen)}
+    ev = pool[pool.product_key.isin(subset)].assign(subset=lambda d: d.product_key.map(subset))
+    names = ["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3"]
+
+    def lab(d):
+        vc = d.spam_label.value_counts()
+        return {names[i]: int(vc.get(i, 0)) for i in range(4)} | {"total": int(len(d))}
+
+    F["viettrust_eval_design"] = {"source": "P_bench Train", "category": EVAL_CATEGORY,
+                                  "min_train_rows_per_product": EVAL_MIN_TRAIN_ROWS, "n_products": EVAL_N_PRODUCTS,
+                                  "n_dev_products": EVAL_N_DEV, "seed": EVAL_SEED,
+                                  "sampler": "numpy.random.default_rng(seed).choice(sorted eligible product keys, replace=False); first n_dev = dev"}
+    F["viettrust_eval_pool"] = {"rows": int(len(pool)), "products": int(len(size)),
+                                "eligible_products": len(eligible), "rows_in_eligible_products": int(size[eligible].sum()),
+                                "labels": lab(pool)}
+    F["viettrust_eval_sample"] = {s: lab(ev[ev.subset == s]) | {"products": int(ev[ev.subset == s].product_key.nunique())}
+                                  for s in ["dev", "test"]}
+    F["viettrust_eval_sample_products_with_any_spam"] = {
+        s: int(ev[ev.subset == s].groupby("product_key").spam_label.apply(lambda x: (x > 0).any()).sum()) for s in ["dev", "test"]}
+    manifest = json.dumps([{"row_id": r, "subset": s} for r, s in zip(ev.row_id, ev.subset)], ensure_ascii=False).encode()
+    F["viettrust_eval_manifest_sha256"] = sha_bytes(manifest)
+    if EVAL_MANIFEST:
+        Path(EVAL_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
+        Path(EVAL_MANIFEST).write_bytes(manifest)
+
+OUT.write_text(json.dumps(F, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+print(json.dumps({k: F[k] for k in F if not k.endswith("files")}, ensure_ascii=False)[:3000])

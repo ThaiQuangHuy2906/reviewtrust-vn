@@ -1,0 +1,300 @@
+"""Static checks for the VietTrust specification package (repository reviewtrust-vn).
+
+Usage:
+    python -I scripts/validate_docs.py . [--course-pdf PATH_TO_ORIGINAL_BRIEF] [--write OUTPUT.json]
+
+Checks Markdown structure, local links and anchors, JSON examples, version strings, stale
+terms, consistency between docs and reproducibility/{DATA_FACTS,INSIGHT_DATA_FACTS}.json, the decision and
+aggregation fixtures, and the arithmetic used in the specification. It does not test software (none exists yet).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(sys.argv[1]).resolve()
+ARGS = sys.argv[2:]
+COURSE_PDF = Path(ARGS[ARGS.index("--course-pdf") + 1]) if "--course-pdf" in ARGS else None
+WRITE = ARGS[ARGS.index("--write") + 1] if "--write" in ARGS else None
+VERSION = "3.0.0"
+CORE = ["README.md", "AGENTS.md", "docs/PROJECT_SPEC.md", "docs/DATA_SPEC.md",
+        "docs/ML_SPEC.md", "docs/SYSTEM_SPEC.md", "docs/DELIVERABLES.md", "docs/REFERENCES.md",
+        "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md"]
+results: list[dict] = []
+
+
+def check(name: str, ok: bool, details=None) -> None:
+    results.append({"check": name, "passed": bool(ok), "details": details})
+
+
+def slug(heading: str) -> str:
+    """GitHub-style anchor: lowercase, drop punctuation except hyphen/space, spaces to hyphens."""
+    h = heading.strip().lower()
+    h = re.sub(r"[`*_~]", "", h)
+    h = "".join(ch for ch in h if ch.isalnum() or ch in " -" or unicodedata.category(ch).startswith("M"))
+    return h.replace(" ", "-")
+
+
+md_files = sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts and "node_modules" not in p.parts)
+anchors: dict[Path, set[str]] = {}
+for p in md_files:
+    text = p.read_text(encoding="utf-8")
+    rel = p.relative_to(ROOT).as_posix()
+    check(f"utf8_no_replacement:{rel}", "�" not in text)
+    fences = [l for l in text.splitlines() if l.lstrip().startswith("```")]
+    check(f"balanced_fences:{rel}", len(fences) % 2 == 0, len(fences))
+    body = re.sub(r"```.*?```", "", text, flags=re.S)
+    anchors[p] = {slug(m.group(2)) for m in re.finditer(r"^(#{1,6})\s+(.*)$", body, flags=re.M)}
+
+for p in md_files:
+    text = re.sub(r"```.*?```", "", p.read_text(encoding="utf-8"), flags=re.S)
+    rel = p.relative_to(ROOT).as_posix()
+    for target in re.findall(r"\]\(([^)\s]+)\)", text):
+        if target.startswith(("http://", "https://", "mailto:")):
+            continue
+        path_part, _, anchor = target.partition("#")
+        dest = (p.parent / path_part).resolve() if path_part else p
+        ok = dest.exists()
+        if ok and anchor and dest.suffix == ".md":
+            ok = anchor in anchors.get(dest, set())
+        check(f"local_link:{rel}->{target}", ok)
+
+# Required repository files
+for rel in ["README.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md", ".gitignore",
+            "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md", "reproducibility/decisions.md",
+            "reproducibility/DATA_FACTS.json", "reproducibility/INSIGHT_DATA_FACTS.json", "scripts/data_facts.py",
+            "scripts/insight_data_facts.py", "docs/annotation/HUONG_DAN_GAN_NHAN.md", "docs/history/MERGE_v3.0.0_VI.md",
+            "docs/proposal/main.tex", "docs/proposal/main_en.tex",
+            "docs/proposal/VietTrust_Proposal.pdf", "docs/proposal/VietTrust_Proposal_EN.pdf",
+            "docs/course/course_requirements.pdf"]:
+    check(f"required_file:{rel}", (ROOT / rel).exists())
+
+# Section cross-references such as "ML_SPEC §7.4" must point to an existing numbered heading
+SPEC_DOCS = ["PROJECT_SPEC", "DATA_SPEC", "ML_SPEC", "SYSTEM_SPEC", "DELIVERABLES"]
+sections = {n: set(re.findall(r"^#{2,3} (\d+(?:\.\d+)?)\.? ", (ROOT / "docs" / f"{n}.md").read_text(encoding="utf-8"), flags=re.M))
+            for n in SPEC_DOCS}
+xref_pattern = re.compile(r"(PROJECT_SPEC|DATA_SPEC|ML_SPEC|SYSTEM_SPEC|DELIVERABLES)\]?(?:\([^)]*\))?\s?§\s?(\d+(?:\.\d+)?)((?:,\s?§?\d+(?:\.\d+)?)*)")
+bad_refs = []
+for p in md_files:
+    for m in xref_pattern.finditer(p.read_text(encoding="utf-8")):
+        for n in [m.group(2)] + re.findall(r"\d+(?:\.\d+)?", m.group(3)):
+            if n not in sections[m.group(1)]:
+                bad_refs.append(f"{p.relative_to(ROOT).as_posix()}: {m.group(1)} §{n}")
+check("cross_references_resolve", not bad_refs, bad_refs or None)
+
+# JSON examples
+for rel in ["docs/SYSTEM_SPEC.md"]:
+    text = (ROOT / rel).read_text(encoding="utf-8")
+    for i, block in enumerate(re.findall(r"```json\n(.*?)```", text, flags=re.S)):
+        try:
+            json.loads(block)
+            check(f"json_example:{rel}:{i}", True)
+        except json.JSONDecodeError as e:
+            check(f"json_example:{rel}:{i}", False, str(e))
+
+# Version strings
+for rel in CORE:
+    text = (ROOT / rel).read_text(encoding="utf-8")
+    check(f"version_present:{rel}", VERSION in text)
+
+# Stale v1.3.0 terms must not appear as live requirements
+allowed_stale = {"CHANGELOG.md", "docs/history/REVIEW_v2.0.0_VI.md"}
+stale_patterns = {
+    "CLEAR_NO_SPAM": r"CLEAR_NO_SPAM|CLEAR_SPAM_TYPE",
+    "expected_bundle_sha256": r"expected_bundle_sha256",
+    "job_token": r"job_token",
+    "10,490 Train count used as fact": r"\|\s*NO-SPAM\s*\|\s*10,490",
+}
+for name, pat in stale_patterns.items():
+    hits = [p.relative_to(ROOT).as_posix() for p in md_files
+            if re.search(pat, p.read_text(encoding="utf-8"))
+            and p.relative_to(ROOT).as_posix() not in allowed_stale]
+    check(f"no_stale_term:{name}", not hits, hits or None)
+
+# DATA_FACTS consistency
+facts = json.loads((ROOT / "reproducibility/DATA_FACTS.json").read_text(encoding="utf-8"))
+data_spec = (ROOT / "docs/DATA_SPEC.md").read_text(encoding="utf-8")
+for name, digest in facts["archives"].items():
+    check(f"archive_hash_in_DATA_SPEC:{name}", digest in data_spec)
+for name, digest in facts["files"].items():
+    if "preprocessed" in name:
+        check(f"benchmark_file_hash_in_DATA_SPEC:{name}", digest in data_spec)
+bench = facts["counts_paper_population"]
+for split in ["train", "dev", "test"]:
+    for label, n in bench[split].items():
+        check(f"bench_count_listed:{split}:{label}", f"{n:,}" in data_spec)
+totals = {lab: sum(bench[s][lab] for s in bench) for lab in ["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3", "total"]}
+check("bench_totals", totals == {"NO-SPAM": 14600, "SPAM-1": 282, "SPAM-2": 1532, "SPAM-3": 3422, "total": 19836}, totals)
+raw = facts["counts_raw"]
+check("raw_totals", sum(raw[s]["total"] for s in raw) == 19870)
+drop = facts["rows_absent_from_paper_population"]
+check("dropped_rows_34", sum(drop[s]["n"] for s in drop) == 34)
+ov = facts["paper_population_product_overlap_with_train"]["test"]
+check("test_product_overlap_99_3", round(100 * ov["rows_with_seen_product"] / ov["rows"], 1) == 99.3, ov)
+check("platform_rows", facts["platform_rows"] == {"shopee": 10843, "tiki": 9027})
+check("products_1716", facts["n_products"] == 1716 and facts["n_unique_descriptions"] == 1669)
+cc = facts["train_only_copy_containment"]
+check("copy_signal_spam1_10_4pct", round(100 * cc["SPAM-1"]["share_gt_0_8"], 1) == 10.4, cc["SPAM-1"])
+for k, folds in facts["group_fold_support"].items():
+    check(f"group_folds_have_all_classes:{k}", all(min(f) > 0 for f in folds), folds)
+
+# Arithmetic used in the docs
+t = bench["test"]
+acc0 = t["NO-SPAM"] / t["total"]
+f1_no = 2 * acc0 / (acc0 + 1)
+check("m0_accuracy_73_45", f"{100 * acc0:.2f}" == "73.45")
+check("m0_macro_f1_21_17", f"{100 * f1_no / 4:.2f}" == "21.17")
+check("spam1_recall_step_test", f"{100 / t['SPAM-1']:.2f}" == "1.85")
+tr = bench["train"]
+check("imbalance_ratio_49_8", f"{tr['NO-SPAM'] / tr['SPAM-1']:.1f}" == "49.8")
+check("spam1_share_1_48", f"{100 * tr['SPAM-1'] / tr['total']:.2f}" == "1.48")
+spam_share = (totals["total"] - totals["NO-SPAM"]) / totals["total"]
+check("spam_share_26_4", f"{100 * spam_share:.1f}" == "26.4")
+# Authors' notebook outputs: mean per-class F1 vs harmonic of macro P/R
+ro = dict(p=0.7185, r=0.7142, f=[0.9237, 0.5586, 0.5207, 0.8596])
+de = dict(p=0.7492, r=0.7241, f=[0.9265, 0.6000, 0.5521, 0.8610])
+for name, d, pub in [("review_only", ro, 0.7156), ("description", de, 0.7349)]:
+    mean_f1 = sum(d["f"]) / 4
+    harm = 2 * d["p"] * d["r"] / (d["p"] + d["r"])
+    check(f"paper_metric_is_mean_per_class_f1:{name}", abs(mean_f1 - pub) < 6e-5 and abs(harm - pub) > 5e-4,
+          {"mean_f1": round(mean_f1, 5), "harmonic": round(harm, 5)})
+
+
+def state(p):
+    c = max(range(4), key=lambda i: (p[i], -i))
+    q = 1 - p[0]
+    if c != 0:
+        return c, q, "SPAM_TOP"
+    return c, q, "MIXED_EVIDENCE" if q > 0.5 else "NO_SPAM_TOP"
+
+
+sysspec = (ROOT / "docs/SYSTEM_SPEC.md").read_text(encoding="utf-8")
+rows = re.findall(r"^\| \[([0-9., ]+)\] \| ([A-Z0-9-]+)[^|]*\| ([0-9.]+) \| `([A-Z_]+)` \|$", sysspec, flags=re.M)
+check("decision_fixtures_found", len(rows) == 6, len(rows))
+names = ["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3"]
+for vec, lab, q_txt, st in rows:
+    p = [float(x) for x in vec.split(",")]
+    c, q, s = state(p)
+    check(f"decision_fixture:{vec}", abs(sum(p) - 1) < 1e-9 and names[c] == lab and abs(q - float(q_txt)) < 1e-9 and s == st,
+          {"label": names[c], "q": round(q, 4), "state": s})
+
+
+def windows(J, K):
+    if J <= K:
+        return list(range(J))
+    if K == 1:
+        return [0]
+    return [math.floor(t * (J - 1) / (K - 1) + 0.5) for t in range(K)]
+
+
+check("window_policy_J6_K3", windows(6, 3) == [0, 3, 5])
+check("window_policy_K1", windows(9, 1) == [0])
+check("window_policy_J3_K4", windows(3, 4) == [0, 1, 2])
+check("window_policy_strictly_increasing", all(
+    windows(J, K) == sorted(set(windows(J, K))) for J in range(1, 40) for K in range(1, 5)))
+check("cloud_run_hours", 180000 / 2 / 3600 == 25.0 and 360000 / 4 / 3600 == 25.0)
+check("mixed_evidence_lower_bound", state([0.25, 0.25, 0.25, 0.25])[2] == "MIXED_EVIDENCE")
+budget = 9 + 12 + 6 + 9 + 18 + 12 + 6 + 3
+mlspec = (ROOT / "docs/ML_SPEC.md").read_text(encoding="utf-8")
+check("neural_budget_75", budget == 75 and "**75**" in mlspec)
+check("insight_budget_5_total_80", 3 + 2 == 5 and "**5**" in mlspec and "**80**" in mlspec)
+
+# ReviewInsight data facts (reproducibility/INSIGHT_DATA_FACTS.json) must match DATA_SPEC §13-§14
+ins = json.loads((ROOT / "reproducibility/INSIGHT_DATA_FACTS.json").read_text(encoding="utf-8"))
+for name, digest in ins["visd4sa_files"].items():
+    check(f"visd4sa_hash_in_DATA_SPEC:{name}", digest in data_spec)
+c = ins["visd4sa_comments"]
+check("visd4sa_counts", c == {"train": 7785, "dev": 1112, "test": 2225, "total": 11122}, c)
+check("visd4sa_counts_listed", all(f"{c[k]:,}" in data_spec for k in c))
+check("visd4sa_spans_35396", ins["visd4sa_spans"]["total"] == 35396 and "35,396" in data_spec)
+inv = ins["visd4sa_invalid_span_offsets"]
+check("visd4sa_invalid_offsets_listed", f"| {inv['train']} | {inv['dev']} | {inv['test']} | {sum(inv.values())} |" in data_spec, inv)
+check("visd4sa_no_unknown_tags", ins["visd4sa_unknown_tags"] == [])
+for a, pol in ins["visd4sa_train_comment_pairs"].items():
+    row = f"| {a} | {pol['POSITIVE']:,} | {pol['NEUTRAL']:,} | {pol['NEGATIVE']:,} |"
+    check(f"visd4sa_pair_row_listed:{a}", row in data_spec, row)
+check("visd4sa_conflicting_515", ins["visd4sa_train_comments_with_conflicting_polarity"] == 515 and "515" in data_spec)
+ov2 = ins["visd4sa_visfd_overlap"]
+check("visfd_overlap_listed", all(f"{ov2[k]:,}" in data_spec for k in ["visd4sa_texts_found_in_visfd", "same_split", "same_comment_label_set"]), ov2)
+check("visd4sa_vispam_no_overlap", ins["visd4sa_vispam_exact_text_overlap"] == 0)
+ev = ins["viettrust_eval_sample"]
+for sub in ["dev", "test"]:
+    e = ev[sub]
+    row = f"| {sub} | {e['products']} | {e['total']} | {e['NO-SPAM']} | {e['SPAM-1']} | {e['SPAM-2']} | {e['SPAM-3']} | {ins['viettrust_eval_sample_products_with_any_spam'][sub]} |"
+    check(f"viettrust_eval_row_listed:{sub}", row in data_spec, row)
+check("viettrust_eval_total_386", ev["dev"]["total"] + ev["test"]["total"] == 386)
+check("viettrust_eval_manifest_hash_listed", ins["viettrust_eval_manifest_sha256"] in data_spec)
+pool = ins["viettrust_eval_pool"]
+check("viettrust_eval_pool_listed", all(f"{pool[k]:,}" in data_spec for k in ["rows", "products", "eligible_products", "rows_in_eligible_products"]), pool)
+
+# Aggregation fixtures (aggregate_v1, PROJECT_SPEC §6.3) recomputed from their definition
+M_MIN = 2
+
+
+def aggregate(reviews):
+    prod = [r for r in reviews if r["bucket"] == "product"]
+    svc_pool = [r for r in reviews if r["bucket"] in ("product", "service")]
+
+    def count(pool, pair):
+        return sum(pair in r["pairs"] for r in pool)
+
+    def support(pool, aspect):
+        return sum(any(p.split("#")[0] == aspect for p in r["pairs"]) for r in pool)
+
+    order = ["SCREEN", "CAMERA", "FEATURES", "BATTERY", "PERFORMANCE", "STORAGE", "DESIGN", "PRICE", "GENERAL"]
+
+    def claims(pol):  # display order: count descending, then the fixed aspect order (PROJECT_SPEC §6.3)
+        found = [(-count(prod, f"{a}#{pol}"), i, a) for i, a in enumerate(order) if count(prod, f"{a}#{pol}") >= M_MIN]
+        return [a for _, _, a in sorted(found)]
+
+    strengths, weaknesses = claims("POSITIVE"), claims("NEGATIVE")
+    service = [f"SER&ACC#{pol}" for pol in ("POSITIVE", "NEGATIVE") if count(svc_pool, f"SER&ACC#{pol}") >= M_MIN]
+    low = [f"{a}#POSITIVE" for a in strengths if support(prod, a) < 5] + [f"{a}#NEGATIVE" for a in weaknesses if support(prod, a) < 5]
+    low += [p for p in service if support(svc_pool, "SER&ACC") < 5]
+    warnings = []
+    if len(prod) < 5:
+        warnings.append("FEW_USABLE_REVIEWS")
+    if sum(r["bucket"] in ("flagged", "uncertain") for r in reviews) > len(reviews) / 2:
+        warnings.append("HIGH_FILTER_SHARE")
+    if not strengths and not weaknesses:
+        warnings.append("NO_CLAIMS")
+    mixed = sorted(set(strengths) & set(weaknesses)) + (["SER&ACC"] if len(service) == 2 else [])
+    return {"strengths": strengths, "weaknesses": weaknesses, "mixed": mixed,
+            "service": service, "low_support": low, "warnings": warnings}
+
+
+fixture_blocks = [json.loads(b) for b in re.findall(r"```json\n(.*?)```", sysspec, flags=re.S)
+                  if "aggregation_fixtures" in b]
+fixtures = fixture_blocks[0]["aggregation_fixtures"] if fixture_blocks else []
+check("aggregation_fixtures_found", len(fixtures) == 4, len(fixtures))
+for fx in fixtures:
+    got = aggregate(fx["reviews"])
+    exp = fx["expected"]
+    ordered = ("strengths", "weaknesses", "service")  # display order matters; the rest are sets
+    same = all((got[k] == exp[k]) if k in ordered else (sorted(got[k]) == sorted(exp[k])) for k in exp)
+    check(f"aggregation_fixture:{fx['id']}", same and set(got) == set(exp), got)
+
+if COURSE_PDF:
+    a = hashlib.sha256((ROOT / "docs/course/course_requirements.pdf").read_bytes()).hexdigest()
+    b = hashlib.sha256(COURSE_PDF.read_bytes()).hexdigest()
+    check("course_pdf_identical_to_upload", a == b)
+
+passed = sum(r["passed"] for r in results)
+failed = [r for r in results if not r["passed"]]
+report = {
+    "artifact": f"VietTrust {VERSION} specification package (reviewtrust-vn)",
+    "scope": "Static documentation, link/anchor, JSON, consistency-with-DATA_FACTS and arithmetic checks. "
+             "No application, training, integration or deployment tests (no software exists yet).",
+    "passed": passed,
+    "failed": len(failed),
+    "checks": results,
+}
+print(json.dumps({"passed": passed, "failed": len(failed), "failures": failed}, ensure_ascii=False, indent=1))
+if WRITE:
+    (ROOT / WRITE).write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+sys.exit(1 if failed else 0)

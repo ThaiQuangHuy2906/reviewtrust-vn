@@ -1,0 +1,97 @@
+# Changelog
+
+## 3.0.0 — 2026-10-17
+
+The project becomes **VietTrust**: the VietTrust product idea (a product-level, evidence-backed review summary for shoppers) merged with the ReviewTrust VN specification (a rigorous four-class spam study). The ReviewGuard protocol of v2.1.0 is kept unchanged; the product, data, evaluation and application around it are extended. Still a specification: no code, models or deployment exist yet. Repository and package names are unchanged (D-12).
+
+### Added
+
+- **Product report** as the primary output (PROJECT_SPEC §3.1, §6.2–§6.3): deterministic `routing_v1` (product / service / flagged / uncertain buckets, nothing deleted, `SPAM-2` → service section) and `aggregate_v1` (a strength or weakness needs at least two reviews, counts instead of scores, up to three evidence reviews per claim, report warnings; no trust, product or star score; template sentences only).
+- **ReviewInsight** (ML_SPEC §16): aspect × sentiment as 30-label multi-label classification with evidence clauses; ladder I0 (lexicon), I1 (TF-IDF + LR), I2 (PhoBERT); selection on UIT-ViSD4SA Dev; runtime choice on VietTrust-Eval dev; 5 extra neural fits (80 in total).
+- **End-to-end evaluation** (ML_SPEC §17): policies P0 (no guard), P1 (runtime routing), P2 (soft weighting, research only), P* (oracle with gold spam labels) and gold-aspect variants; claim precision/recall, evidence support and contamination with product-bootstrap intervals; pre-registered comparison C4; M5 context-sensitivity probe.
+- **Data** (DATA_SPEC §13–§14): UIT-ViSD4SA verified and pinned by SHA-256 (11,122 comments, 35,396 spans; file/README split counts differ by one comment; 122 spans with invalid offsets); UIT-ViSFD rejected after measuring that 10,093 texts are shared but only 5,398 in the same split; VietTrust-Eval sample frozen (40 Train products of "Điện Thoai - Máy Tính", 386 reviews, 10 dev / 30 test products) with a double-blind annotation protocol.
+- `scripts/insight_data_facts.py` and `reproducibility/INSIGHT_DATA_FACTS.json`.
+- `docs/annotation/HUONG_DAN_GAN_NHAN.md`: VietTrust-Eval annotation guideline (UIT aspect definitions and span rule, project polarity and marketplace rules, blind procedure, agreement, JSON Lines format, practice examples).
+- `docs/history/MERGE_v3.0.0_VI.md`: how the two VietTrust discussion documents (S1–S10, checklist) map to the repository and what was changed.
+- API `POST /api/v1/product/analyze` with schema, limits, errors, invariants and aggregation fixtures A1–A4 (SYSTEM_SPEC §3.8, §4); product report dashboard as the home page (§5.4); bundle, performance, rate-limit and test additions.
+- RQ7 (aspect transfer) and RQ8 (does the guard make summaries more faithful); decisions D-12–D-21; new risks; roadmap tasks D08–D09, A01–A05, B07–B10, N13–N17, E07–E08, R08.
+- `validate_docs.py` checks the new facts file against DATA_SPEC and recomputes the aggregation fixtures.
+
+### Changed
+
+- Proposal rewritten for VietTrust in Vietnamese and English (still 2 to under 10 pages, D-19); PDFs renamed `VietTrust_Proposal.pdf` and `VietTrust_Proposal_EN.pdf`.
+- Home page `/` is the product report; the single-review page moves to `/review.html`. SYSTEM_SPEC §3.3 is renamed "Model choice and warnings" to avoid confusion with `routing_v1`.
+- Team assignment rebalanced: ReviewInsight to SV1; routing, aggregation and dashboard to SV2; both annotate.
+- Peak-memory budget 3.6 GiB and cold-start budget 120 s (up to four PhoBERT-base encoders may be loaded: M4, M5's two encoders, I2).
+
+## 2.1.0 — 2026-10-17
+
+Repository-ready layout for team implementation. No change to the scientific protocol.
+
+### Added
+
+- `docs/PROJECT_GUIDE_VI.md`: end-to-end guide in Vietnamese (phases, concepts, golden rules, FAQ).
+- `docs/ROADMAP.md`: 45 tasks by milestone with owners and done criteria, ready to become GitHub issues.
+- `CONTRIBUTING.md`: branches, commits, pull requests, data and code rules.
+- `docs/proposal/`: week-3 project proposal in Vietnamese and English (`main_en.tex`, `sections_en/`, `references_en.bib`; `fit_hcmus.sty` gained an `[english]` option) in LaTeX (FIT-HCMUS template, font fallbacks added) and its 9-page PDF, with team details, related work and expected contributions (no callout boxes; template callout titles fixed for readability; no orphaned headings); implementation details (health endpoints, bundle hashes, hosting comparison) kept out of the proposal.
+- `reproducibility/decisions.md` (decision log seeded with D-01–D-11) and `reproducibility/README.md`.
+- `.github/workflows/docs.yml` (runs `scripts/validate_docs.py` on every push/PR) and a pull-request template.
+- LaTeX build files in `.gitignore`.
+
+### Moved
+
+- `reports/DATA_FACTS.json` → `reproducibility/DATA_FACTS.json`; `reports/tools/data_facts.py` → `scripts/data_facts.py`; `reports/tools/validate_package.py` → `scripts/validate_docs.py`.
+- `reports/REVIEW_VI.md` → `docs/history/REVIEW_v2.0.0_VI.md`; `references/course_requirements.pdf` → `docs/course/course_requirements.pdf`.
+
+### Removed
+
+- `CLAUDE.md`: Claude Code reads `AGENTS.md` when no `CLAUDE.md` exists, so `AGENTS.md` is the single instruction file for every coding agent (its working rules were merged into `AGENTS.md`).
+- `SHA256SUMS` (Git already guarantees file integrity), `reports/VALIDATION.json` (regenerated by CI), and the 201-entry dataset catalog (dataset choice is final; the catalog is not needed to build the project).
+
+## 2.0.0 — 2026-10-17
+
+Base: v1.3.0 design package. This release replaces assumptions with facts verified on the real dataset and the authors' notebooks, simplifies the system to what a course project can build and defend, and adds the submission guide. Still a specification: no code, models or deployment exist yet.
+
+### Corrected facts
+
+- Data is downloadable from the author GitHub repository (pinned commit, archive and file SHA-256); Hugging Face copies are gated mirrors.
+- The benchmark is the authors' preprocessed set (19,836 rows); raw v2 has 19,870 rows. The 34-row difference is stopword-only reviews.
+- Train class counts corrected to the artifact (NO-SPAM 10,507, SPAM-3 2,463); paper Table 2 differs and the discrepancy is documented.
+- The published 71.56 / 73.49 are standard `sklearn` macro-F1 (verified in the notebooks), not the harmonic formula printed in the paper; the v1.3.0 "metric caveat" is withdrawn.
+- Authors' recipe documented from code: pooler output, max length 100, lr 2e-5, balanced class weights, Dev early stopping, single seed; paper/code mismatches in epochs recorded.
+- Product keys exist (`link`); 99.3% of Test rows share a product with Train; data covers Shopee and Tiki, not only Shopee.
+- v1 and v2 have equal split sizes but different row assignments.
+- Hugging Face Docker/Gradio Spaces now require a paid plan to create; deployment target changed.
+- `py_vncorenlp` behaviour (pyjnius, unpinned downloads, `os.chdir`) documented.
+
+### Protocol changes
+
+- Product-group CV (`gcv3_product`, `gcv5_product`) is mandatory; context claims need it plus a shuffled-description control.
+- M5 description encoder frozen with cached windows (was tied and fine-tuned), plus a copy-containment signal; M1c added as a cheap context control.
+- Loss study now includes the authors' balanced weighting (L1).
+- R1 reproduction of the authors' recipe with three seeds added to the Test registry.
+- Final registry refits M4/M5 with three seeds to show seed variation on Test; runtime stays seed 42.
+- Test bootstrap is clustered by product.
+- Robustness study defined (no diacritics, teencode, repetition, spacing).
+- Budget recomputed: 75 neural fits, with a documented cut order.
+
+### Product and system simplifications
+
+- ReviewTrust Score removed (D-07). Decision states renamed `NO_SPAM_TOP`, `SPAM_TOP`, `MIXED_EVIDENCE`.
+- Next.js replaced by static HTML/JS served by FastAPI in one container (D-08).
+- Async batch jobs with bearer tokens replaced by synchronous batch ≤ 200 rows (D-10).
+- Separate `/explain` endpoint; explanations on the segmented display text instead of raw offsets (D-11); `expected_bundle_sha256`/409 removed.
+- Deployment on Google Cloud Run with documented alternatives and a mandatory local/video backup.
+- Optional, flag-gated product-lookup integration with a terms-of-use check.
+
+### New documents
+
+- `docs/DELIVERABLES.md` (Vietnamese): five deliverables, proposal and progress-report contents, report and slide outlines, demo script, rubric checklist, defense Q&A.
+- `reports/DATA_FACTS.json` and `reports/tools/data_facts.py`: regenerable dataset facts.
+- `reports/tools/validate_package.py` and `reports/VALIDATION.json`: package checks.
+- `reports/REVIEW_VI.md` rewritten as the v1.3.0 → v2.0.0 audit.
+- Catalog entry 20 updated with verified facts.
+
+### Migration notes
+
+Nothing to migrate: no code existed. Any number produced under v1.3.0 assumptions (paper Train counts, Next.js, score gate) must not be reused.

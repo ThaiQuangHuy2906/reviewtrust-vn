@@ -1,0 +1,150 @@
+# VietTrust — Sản phẩm nộp, báo cáo, slide và demo
+
+**Phiên bản hợp đồng:** 3.0.0 · **Ngày:** 17/10/2026
+
+Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
+
+## 1. Năm sản phẩm bắt buộc
+
+| # | Sản phẩm | Định dạng | Nội dung tối thiểu | Kiểm tra trước khi nộp |
+|---|---|---|---|---|
+| 1 | Báo cáo đồ án | PDF | Đủ 7 bước theo §4, trích dẫn đầy đủ | Mọi bảng/hình có nguồn là run ID; không có số "TBD" |
+| 2 | Mã nguồn | ZIP | `src/`, `web/`, `configs/`, `notebooks/`, `scripts/`, `tests/`, `docs/annotation/`, `Dockerfile`, README hướng dẫn chạy | Không chứa dữ liệu thô, nhãn VietTrust-Eval, trọng số, token; `pytest` chạy được trên máy sạch |
+| 3 | Mô hình đã huấn luyện | Bundle `safetensors` + `manifest.json` | Đúng bundle đã đánh giá ở Test (ReviewGuard seed 42, ReviewInsight runtime, `aggregation.json`) | SHA-256 khớp `card.json`; gửi qua kênh riêng (Kaggle dataset riêng tư hoặc Drive giới hạn quyền) vì dữ liệu chỉ dùng cho nghiên cứu |
+| 4 | Slide bảo vệ | PDF và PPTX | Theo §5 | Có số liệu thật, có ảnh chụp ứng dụng đã che thông tin cá nhân |
+| 5 | URL ứng dụng | Đường dẫn công khai | Theo SYSTEM_SPEC §9 | Mở được từ mạng khác; `/readyz` = 200; `bundle_id` khớp báo cáo |
+
+## 2. Đề cương tuần 3
+
+Bản LaTeX theo mẫu FIT-HCMUS và PDF (tiếng Việt và tiếng Anh) đã có trong [`docs/proposal/`](proposal/README.md). Đề bài ghi 1–2 trang; giảng viên đã cho phép từ 2 đến dưới 10 trang (quyết định D-19), bản hiện tại 9 trang gồm bìa. Nội dung gồm:
+
+1. **Tên đề tài và vấn đề**: VietTrust — hệ thống phân tích và tổng hợp review sản phẩm tiếng Việt có lọc spam và kiểm chứng vai trò ngữ cảnh sản phẩm; vì sao cần (có trích dẫn nguồn).
+2. **Dữ liệu**: ViSpamReviews v2 (19.836 review, 4 nhãn, Shopee + Tiki, có mô tả sản phẩm) cho ReviewGuard; UIT-ViSD4SA (11.122 bình luận, 10 khía cạnh × 3 cực) cho ReviewInsight; VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn) cho đánh giá trong miền và end-to-end.
+3. **Câu hỏi nghiên cứu**: RQ1–RQ8 (mỗi câu một dòng).
+4. **Phương pháp**: pipeline 5 khâu; thang mô hình M0–M5 + R1 và I0–I2; CV trên Train, product-group CV; Dev chỉ để hiệu chỉnh; Test dùng một lần; đánh giá ba tầng.
+5. **Sản phẩm**: dashboard báo cáo sản phẩm + kiểm tra một review + REST API, triển khai Cloud Run.
+6. **Kế hoạch và phân công**: các mốc tuần 6, 10, cuối kỳ; vai trò của từng người.
+7. **Rủi ro chính**: SPAM-1 rất hiếm; context có thể chỉ "học thuộc" sản phẩm; mô hình khía cạnh lệch miền; thời gian gán nhãn; quota GPU.
+
+## 3. Báo cáo tiến độ
+
+**Tuần 6 (G0 + G1):** bảng kiểm dữ liệu cả hai corpus (hash, số dòng, so với paper/README), các hình EDA trên Train (DATA_SPEC §8, §13.2), phát hiện chồng lấn sản phẩm và chồng lấn UIT-ViSFD, kết quả M0–M3 trên `cv5_row` và `gcv5_product` (macro-F1 trung bình ± SD, F1 từng lớp), I0/I1 trên UIT-ViSD4SA Dev, κ của tập VietTrust-Eval dev, ảnh chụp API + trang Phân tích sản phẩm chạy M1 + I0.
+
+**Tuần 10 (G2):** bảng M4 theo learning rate, bảng loss study, M4/M5 trên `cv3_row` và `gcv3_product` với 3 seed, các control của M5, quyết định có promote M5 hay không (theo ML_SPEC §7.4), I2 trên UIT Dev, lựa chọn ReviewInsight runtime, bản ghi freeze (commit hash). Chưa có số Test ở mốc này; tập test của VietTrust-Eval chỉ được gán nhãn sau khi chốt thiết kế.
+
+## 4. Dàn ý báo cáo cuối kỳ
+
+Gợi ý 30–45 trang nội dung chính, tiếng Việt, có mục lục, danh mục hình/bảng, tài liệu tham khảo.
+
+| Chương | Nội dung | Bước môn học |
+|---|---|---|
+| 1. Giới thiệu | Bối cảnh Việt Nam (trích dẫn), bài toán cấp sản phẩm, người dùng, đóng góp, phạm vi và điều **không** làm | Bước 1 |
+| 2. Cơ sở lý thuyết và công trình liên quan | Opinion spam (Jindal & Liu 2008); ViSpamReviews v1/v2; ABSA (SemEval-2014, UIT-ViSFD, UIT-ViSD4SA); TF-IDF; Logistic Regression; SVM tuyến tính; LightGBM; Transformer, RoBERTa, PhoBERT, BPE và tách từ tiếng Việt; phân loại đa nhãn; mất cân bằng lớp (class weighting, focal loss, logit adjustment); calibration (temperature scaling, NLL, Brier, ECE); macro-/micro-F1; bootstrap; giải thích bằng occlusion | — |
+| 3. Dữ liệu | Ba bộ dữ liệu và vai trò; nguồn, cách gán nhãn của corpus (κ = 0,68), fingerprint, schema, quần thể `P_bench` và 34 dòng bị loại, sai lệch so với paper, chồng lấn sản phẩm, chồng lấn UIT-ViSFD/UIT-ViSD4SA, quy trình lấy mẫu và gán nhãn VietTrust-Eval (κ, thống nhất), quyền sử dụng | Bước 2 |
+| 4. Tiền xử lý và EDA | Pipeline `project_light_v1` và lý do không bỏ stopword; tách từ; độ dài; cửa sổ mô tả; tín hiệu copy-paste; phân bố khía cạnh; các hình EDA | Bước 3 |
+| 5. Phương pháp | Kiến trúc VietTrust (hình); ReviewGuard: M0–M5 + R1, ContextTrust, các hàm loss, CV hai chế độ, quy tắc chọn, calibration; `routing_v1`; ReviewInsight I0–I2 và mệnh đề bằng chứng; `aggregate_v1`; giao thức ba tầng, freeze, Test một lần, thống kê | Bước 4 |
+| 6. Thực nghiệm và kết quả | Tầng A: bảng CV, learning rate, loss study, M4 vs M5 (row vs group), các control, R1 (3 seed), Test đầy đủ với khoảng tin cậy, confusion matrix, calibration, robustness. Tầng B: I0–I2 trên UIT-ViSD4SA Test và VietTrust-Eval test, evidence hit. Tầng C: P0/P1/P2/P* và biến thể gold | Bước 5 |
+| 7. Phân tích lỗi và thảo luận | Lỗi theo lớp/nền tảng/danh mục/độ dài; lỗi khía cạnh do lệch miền; nhận định không được hỗ trợ và nguyên nhân; context có thật sự giúp không; giới hạn của nhãn; trả lời RQ1–RQ8 | Bước 5 |
+| 8. Hệ thống và triển khai | Kiến trúc, API (OpenAPI), dashboard, bảo mật/riêng tư, đo latency và tải, quy trình release | Bước 6–7 |
+| 9. Kết luận và hướng phát triển | Tóm tắt, đóng góp, hạn chế, hướng tiếp theo (span tagger, thêm danh mục, dữ liệu mới, active learning) | — |
+| Phụ lục | Cấu hình đầy đủ, danh sách run, hash, hướng dẫn gán nhãn, hướng dẫn tái lập, tuyên bố sử dụng công cụ AI | — |
+
+Bảng và hình bắt buộc:
+
+- Bảng số lớp `P_bench` (DATA_SPEC §5.1) và bảng sai lệch với paper; bảng UIT-ViSD4SA (DATA_SPEC §13.2); bảng thành phần VietTrust-Eval và κ.
+- Hình: phân bố lớp; độ dài theo lớp; nền tảng × lớp; copy containment theo lớp; review mỗi sản phẩm; phân bố khía cạnh × cực.
+- Bảng chính ReviewGuard: mọi mô hình × {macro-F1, F1 từng lớp, accuracy} trên row CV, group CV và Test.
+- Confusion matrix của mô hình tốt nhất cổ điển, M4 và M5 trên Test.
+- Hình reliability diagram trước/sau temperature scaling.
+- Bảng so sánh với paper (ML_SPEC §12.2) ghi rõ khác biệt giao thức.
+- Bảng robustness theo từng phép biến đổi.
+- Bảng ReviewInsight: I0–I2 × {pair micro/macro-F1, aspect F1, evidence hit} trên hai tập Test; F1 theo khía cạnh.
+- Bảng end-to-end: P0/P1/P2/P* × {claim precision/recall/F1, evidence support, contamination, coverage} với khoảng tin cậy.
+- Hình kiến trúc hệ thống và ảnh chụp dashboard.
+
+Quy tắc viết: mỗi kết luận đi kèm số và độ bất định; dùng "mô hình dự đoán", không dùng "phát hiện nói dối"; không gọi M5 là "state of the art" nếu chưa có bằng chứng cùng giao thức; báo cáo sản phẩm là "tổng hợp review đã cung cấp", không phải "đánh giá chất lượng sản phẩm".
+
+## 5. Dàn ý slide bảo vệ (khoảng 15 phút, 15–17 slide)
+
+1. Tên đề tài, nhóm.
+2. Vấn đề: người mua phải đọc nhiều review lẫn spam, review chỉ nói về shop; ví dụ (đã che PII).
+3. VietTrust trong một hình: sản phẩm + review → ReviewGuard → định tuyến → ReviewInsight → tổng hợp → dashboard.
+4. Dữ liệu: ba bộ và vai trò; ba phát hiện kiểm chứng (19.836 vs 19.870; 99,3% dòng Test có sản phẩm đã thấy; chồng lấn UIT-ViSFD).
+5. Thách thức: SPAM-1 chỉ 1,48%; tiếng Việt cần tách từ; teencode, không dấu; lệch miền khía cạnh.
+6. Thang mô hình ReviewGuard M0–M5 + R1 và kiến trúc ContextTrust.
+7. Giao thức đánh giá ba tầng: Train-CV, product-group CV, Dev chỉ để calibration, Test một lần; VietTrust-Eval.
+8. Kết quả ReviewGuard (bảng Test + khoảng tin cậy).
+9. Context có thật sự giúp không: row CV vs group CV, shuffled description.
+10. Mất cân bằng lớp và calibration, `MIXED_EVIDENCE`.
+11. Kết quả ReviewInsight: UIT-ViSD4SA vs VietTrust-Eval.
+12. End-to-end: có guard vs không guard vs oracle.
+13. Phân tích lỗi và robustness.
+14. Hệ thống: kiến trúc, API, triển khai.
+15. Demo trực tiếp.
+16. Hạn chế, đạo đức, hướng phát triển.
+17. Cảm ơn + tài liệu tham khảo chính.
+
+## 6. Kịch bản demo (khoảng 5 phút)
+
+1. Mở URL công khai, chỉ vào `bundle_id` ở chân trang và trang Mô hình (10 giây).
+2. Trang **Phân tích sản phẩm**, chọn sản phẩm mẫu do nhóm tự viết (một điện thoại, khoảng 12 review: ý kiến về pin/camera/giá, vài review chỉ khen shop, một chuỗi emoji, một review chép mô tả) → báo cáo: điểm mạnh/yếu theo khía cạnh, bấm "Xem bằng chứng", phần dịch vụ tách riêng, thanh bốn nhóm review.
+3. Chọn một review trong nhóm "Cần thận trọng" → mở sang **Kiểm tra một review** → xác suất bốn lớp, bấm "Giải thích dự đoán" (giải thích theo từ khác với bằng chứng của báo cáo).
+4. Xóa bớt review còn 3 → cảnh báo `FEW_USABLE_REVIEWS` / `NO_CLAIMS`, không bịa nhận định.
+5. Một sản phẩm khác danh mục → cảnh báo mô hình khía cạnh chưa kiểm định cho danh mục này.
+6. Một ví dụ `MIXED_EVIDENCE` đã chuẩn bị sẵn → giải thích vì sao không hiển thị màu xanh.
+7. Mở `/docs` để cho thấy API.
+
+Dự phòng: bật min-instances = 1 trước buổi bảo vệ ít nhất 30 phút; có `docker run` trên laptop; có video ghi sẵn toàn bộ kịch bản.
+
+## 7. Checklist theo rubric
+
+**Báo cáo khoa học (30%)**
+- [ ] Vấn đề có trích dẫn bối cảnh Việt Nam; RQ rõ ràng.
+- [ ] Cơ sở lý thuyết cho mọi phương pháp được dùng.
+- [ ] Đủ 7 bước, theo thứ tự, có minh chứng.
+- [ ] Phân tích kết quả có độ bất định, phân tích lỗi, trả lời từng RQ, nêu hạn chế.
+
+**Mã nguồn và mô hình (30%)**
+- [ ] Code sạch, có type hint, docstring, test, CI xanh.
+- [ ] Đầu tư dữ liệu: kiểm hash, audit chồng lấn, EDA, fold theo sản phẩm, 386 review gán nhãn hai người có κ.
+- [ ] Mô hình cuối vượt baseline cổ điển theo cùng giao thức (hoặc báo cáo trung thực nếu không).
+- [ ] Bundle mô hình nộp kèm, khớp hash.
+
+**Ứng dụng web (30%)**
+- [ ] API REST có tài liệu OpenAPI, xử lý lỗi rõ ràng, ổn định khi tải.
+- [ ] Giao diện tiếng Việt thân thiện, có trạng thái tải/lỗi/rỗng, dùng được trên điện thoại.
+- [ ] Giải quyết đúng bài toán: báo cáo sản phẩm có bằng chứng, kiểm tra một review, hàng loạt, giải thích.
+- [ ] Triển khai công khai, đo latency.
+
+**Sáng tạo (10%)**
+- [ ] Báo cáo sản phẩm có bằng chứng, tách dịch vụ khỏi chất lượng sản phẩm, không có điểm tin cậy.
+- [ ] Nghiên cứu end-to-end có/không guard và oracle.
+- [ ] Kiểm định "context hay học thuộc sản phẩm" bằng product-group CV và shuffled description.
+- [ ] Tín hiệu copy-paste review ↔ mô tả; `MIXED_EVIDENCE` và giải thích theo từ.
+- [ ] Nghiên cứu robustness không dấu/teencode.
+- [ ] (Tùy chọn) tra cứu thông tin sản phẩm từ link sau khi kiểm tra điều khoản.
+
+## 8. Liêm chính học thuật
+
+- Trích dẫn hai paper ViSpamReviews, paper UIT-ViSD4SA (và UIT-ViSFD khi nói về chồng lấn), PhoBERT, VnCoreNLP và mọi phương pháp dùng.
+- Nếu tái sử dụng hay chỉnh sửa code từ notebook tác giả hoặc nguồn khác, ghi rõ nguồn trong code và báo cáo.
+- Ghi rõ việc dùng công cụ AI trong phụ lục theo quy định của môn.
+- Không trình bày số liệu của paper như kết quả của nhóm.
+
+## 9. Câu hỏi phản biện nên chuẩn bị
+
+| Câu hỏi | Ý trả lời |
+|---|---|
+| Sao không dùng Accuracy? | "Luôn đoán NO-SPAM" đạt 73,45% accuracy nhưng chỉ 21,17% macro-F1 |
+| Sao không tinh chỉnh trên Dev? | Dev chỉ có 17 SPAM-1; dùng Train-CV để tránh overfit vào Dev |
+| Kết quả của nhóm so với paper thế nào? | Cùng tập Test và cùng metric (đã kiểm code tác giả), khác giao thức; trình bày R1 với 3 seed |
+| Context có thật sự giúp? | Trả lời bằng row CV vs group CV và shuffled description, không chỉ bằng Test |
+| Mô hình có phát hiện review giả không? | Không; dự đoán theo bộ nhãn với κ = 0,68; là công cụ hỗ trợ |
+| Sao không cho sản phẩm một "điểm tin cậy" như 8,9/10? | Không có định nghĩa hay dữ liệu chuẩn để kiểm chứng con số đó; báo cáo chỉ đưa số đếm và review bằng chứng, ai cũng tự kiểm được |
+| Review SPAM-2 bị bỏ đi à? | Không; nó vào phần "Dịch vụ và người bán", vì nói về shop/giao hàng chứ không nói về sản phẩm |
+| Sao không dùng LLM để viết tóm tắt? | Câu sinh tự do có thể nói điều không review nào nói; nhận định dùng mẫu câu cố định, gắn số đếm và bằng chứng |
+| Mô hình khía cạnh học trên điện thoại, dùng cho sản phẩm khác được không? | Đo trực tiếp trên VietTrust-Eval; ngoài danh mục đã kiểm định, giao diện cảnh báo |
+| Sao không gộp UIT-ViSFD với UIT-ViSD4SA cho nhiều dữ liệu hơn? | Hai bộ chung 10.093 bình luận nhưng chia tập khác nhau; gộp lại sẽ lọt dữ liệu Test vào huấn luyện |
+| Guard có thật sự làm báo cáo tốt hơn? | So sánh P0 (không guard), P1 (guard), P* (oracle) trên VietTrust-Eval test, có khoảng tin cậy; với 30 sản phẩm, khoảng sẽ rộng và nhóm nói rõ |
+| Vì sao không deploy lên Hugging Face? | Từ 2026 tạo Docker Space cần gói trả phí; Cloud Run có hạn mức miễn phí và scale về 0 |
+| Dữ liệu có được phép dùng? | Dùng cho nghiên cứu theo README/paper của tác giả; không tái phân phối; mô hình chia sẻ riêng |

@@ -1,0 +1,7 @@
+\section{Web Application and Deployment}
+
+One FastAPI container serves a static Vietnamese interface and a REST API (OpenAPI), using exactly the models evaluated on Test and showing their version. \textbf{Product analysis} (home page; API endpoint \texttt{product/analyze}): enter the product and paste reviews (or upload a CSV), or pick a sample product. The dashboard shows the four review buckets; \emph{Strengths} and \emph{Weaknesses} cards per aspect with counts, ``mixed opinions''/``little data'' badges and a ``Show evidence'' button that highlights the clause in the review; a separate \emph{Service and seller} section; and every review with its bucket and label.
+
+\textbf{Single-review check} (\texttt{/analyze}, \texttt{/explain}): four-class probabilities, the state (``Unclear result'' for \texttt{MIXED\_EVIDENCE}) and the words that raise or lower the probability --- kept apart from the report's \emph{evidence clauses}. CSV analysis and a model page complete the app; input is neither stored nor logged.
+
+\textbf{Deployment.} Training on Kaggle GPUs; a Docker image on Google Cloud Run (free allowance \cite{cloudrun}, scales to zero), measured p50/p95 latency (target p95 $\leq 20$ s for a 50-review report on 2 vCPU, 4 GiB), backup demo video.

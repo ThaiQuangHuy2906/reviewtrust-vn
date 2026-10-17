@@ -1,0 +1,48 @@
+# Quy trình làm việc nhóm
+
+Áp dụng cho mọi thành viên (và trợ lý AI viết code). Đọc [docs/PROJECT_GUIDE_VI.md](docs/PROJECT_GUIDE_VI.md) và [AGENTS.md](AGENTS.md) trước.
+
+## 1. Cài đặt lần đầu
+
+```bash
+git clone <repo-url> && cd reviewtrust-vn
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install pandas==3.0.5 numpy==2.5.3 scikit-learn==1.9.1   # đủ cho scripts/; đúng phiên bản đã sinh các tệp facts
+```
+
+Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cài bằng `pip install -e ".[dev]"`. Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).
+
+## 2. Nhánh và commit
+
+- `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR) có ít nhất một người review.
+- Tên nhánh: `<loại>/<mã-việc>-<mô-tả-ngắn>`, ví dụ `feat/D03-data-loader`, `fix/B04-api-422`, `feat/B09-aggregation`, `docs/W01-report-ch3`, `exp/N04-loss-study`.
+- Commit theo dạng `<loại>(<phạm vi>): <mô tả>`; loại gồm `feat`, `fix`, `docs`, `test`, `refactor`, `exp`, `chore`. Ví dụ: `feat(data): load benchmark CSVs from author zip`.
+- Một PR giải quyết một việc trong ROADMAP; ghi mã việc trong tiêu đề.
+
+## 3. Trước khi mở pull request
+
+- `ruff check .`, `mypy src`, `pytest` đều xanh (sau khi D02 hoàn thành).
+- `python -I scripts/validate_docs.py .` xanh nếu có sửa tài liệu.
+- Không có tệp dữ liệu, trọng số, khóa API, đầu ra notebook chứa văn bản review (`git status` sạch các tệp đó).
+- Thay đổi so với đặc tả đã ghi vào [reproducibility/decisions.md](reproducibility/decisions.md).
+- Thí nghiệm mới: cấu hình YAML trong `configs/`, bản ghi run theo [ML_SPEC §15](docs/ML_SPEC.md#15-run-records-and-reproducibility).
+
+## 4. Quy tắc về dữ liệu và kết quả
+
+1. Dữ liệu ViSpamReviews và UIT-ViSD4SA chỉ dùng cho nghiên cứu: không commit, không đính kèm vào issue/PR, không dán văn bản review vào mô tả PR. Ví dụ minh họa phải tự viết hoặc che thông tin cá nhân. Nhãn VietTrust-Eval cũng là dữ liệu riêng tư.
+2. Notebook: xóa output trước khi commit nếu output có văn bản review (`jupyter nbconvert --clear-output`).
+3. Không mở Dev của ViSpamReviews và các tập Test (ViSpamReviews, UIT-ViSD4SA) trước tag `design-freeze`; không gán nhãn khía cạnh hay chấm điểm VietTrust-Eval test trước tag đó; không chạy lại Test sau khi đã chạy. Khi gán nhãn VietTrust-Eval, không xem nhãn spam hay dự đoán của mô hình.
+4. Mọi số trong báo cáo phải truy được về run ID và commit.
+5. Trọng số và dự đoán lưu ở Kaggle Dataset riêng tư hoặc Drive giới hạn quyền, không lưu trong Git.
+
+## 5. Phong cách code
+
+- Python 3.11, có type hint cho hàm công khai, docstring ngắn nói "làm gì" và "vì sao" khi không hiển nhiên.
+- Logic dùng lại đặt trong `src/reviewtrust/`; notebook chỉ gọi hàm.
+- Hằng số (seed, đường dẫn, siêu tham số) lấy từ cấu hình, không viết cứng rải rác.
+- Mỗi tính năng có test; lỗi được báo bằng mã lỗi rõ ràng, không nuốt ngoại lệ.
+
+## 6. Sửa tài liệu đặc tả
+
+Các tệp trong `docs/` là hợp đồng chung. Sửa chúng bằng PR riêng, ghi lý do vào `reproducibility/decisions.md`, cập nhật [CHANGELOG.md](CHANGELOG.md) và chạy `scripts/validate_docs.py`. Không sửa đặc tả để hợp thức hóa một kết quả đã nhìn thấy trên Dev/Test.

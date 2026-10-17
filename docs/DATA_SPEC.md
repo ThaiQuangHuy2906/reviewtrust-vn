@@ -1,0 +1,355 @@
+# VietTrust — Data Specification
+
+**Contract version:** 3.0.0 · **Date:** 2026-10-17 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA and the VietTrust-Eval sample by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
+
+This file controls data facts. If a downloaded artifact disagrees with it, stop, record the discrepancy, regenerate the facts file and update this file before training.
+
+VietTrust uses three datasets, each for one job:
+
+| Dataset | Job | Sections |
+|---|---|---|
+| ViSpamReviews v2 | Train and evaluate ReviewGuard (four spam labels) | §1–§12 |
+| UIT-ViSD4SA | Train and evaluate ReviewInsight (aspect × sentiment) | §13 |
+| VietTrust-Eval (team-annotated, private) | In-domain evaluation of ReviewInsight and of the end-to-end product report | §14 |
+
+## 1. Sources
+
+| Item | Source |
+|---|---|
+| v1 paper | Van Dinh, Luu, Nguyen (2022), *Detecting Spam Reviews on Vietnamese E-Commerce Websites*, ACIIDS 2022 (Springer) — arXiv 2207.14636 |
+| v2 paper | Van Dinh, Luu (2024), *Metadata Integration for Spam Reviews Detection on Vietnamese E-Commerce Websites*, IJALP 34(1) — DOI 10.1142/S2717554524500024, arXiv 2405.13292 |
+| Data + code | <https://github.com/sonlam1102/vispamdetection> (`dataset/`, `baseline/`, `meta-data/`) |
+| Gated mirrors | Hugging Face `sonlam1102/vispamdetection` (v1) and `sonlam1102/vispamdetection2` (v2) |
+
+Use v2: it adds product metadata, which RQ3 needs. v1 is used only for literature context. Sources for the aspect layer are in §13.
+
+## 2. Acquisition and fingerprints
+
+Acquire from the author repository (verified commit `01a965c7dc67a1059153d2cfc26b681fc8b9cfb4`, 2026-01-28). Hugging Face requires accepting a gate; either route is acceptable if the files hash identically.
+
+```bash
+git clone https://github.com/sonlam1102/vispamdetection.git data/raw/vispamdetection
+git -C data/raw/vispamdetection checkout 01a965c7dc67a1059153d2cfc26b681fc8b9cfb4
+```
+
+✔ Archive SHA-256:
+
+| Archive | SHA-256 | Content |
+|---|---|---|
+| `dataset/vispamdetectionv2.zip` | `e1d2f7a89000de7d7df005562d8bdc090d581c4c4d51ed58ab59899d3da6eb67` | v2 raw `train/dev/test.csv` |
+| `dataset/full_meta_data.zip` | `c2f6e3285cc9efe38ef8cbb9e3860eb7bdb027e4b64fec18f8974ebaa4554f01` | v2 raw + `preprocessed/` + Arrow copies + old data |
+| `dataset/vispamdetection_dataset.zip` | `8a996af1150dacef142587c118abc03d7fa54111bdc8cf60bfef6e38351a1e55` | v1 `train/dev/test.csv` |
+
+✔ Benchmark file SHA-256 (inside `full_meta_data.zip`, folder `full_meta_data/preprocessed/`):
+
+| File | SHA-256 |
+|---|---|
+| `train.csv` | `4513d5228fb24f49cf7153864846f9243224e3cc6f8f0625da617a698f0d32cc` |
+| `dev.csv` | `c2b7fe1f65dcd4c1777f7bda545938734e4fe2324e948f308a92e4d8eb5cea29` |
+| `test.csv` | `38a1bddb246d511098d98db798f79252e0d29e098be6be7b780e0e9ea66c38d1` |
+
+Raw v2 file hashes are in `DATA_FACTS.json` (`files`). The zip contains macOS `__MACOSX/` and `.DS_Store` entries; exclude them when extracting.
+
+Read CSVs with `pandas.read_csv(path, keep_default_na=False)` so strings such as `NA` stay text. ✔ No `comment`, `description`, `category` or `product_name` value in the raw v2 files is empty, and none of the first three is a `nan`-like string (the columns checked by `scripts/data_facts.py`).
+
+## 3. Schema
+
+✔ Raw v2 columns (11): `link, rating, comment, categories, category, product_name, description, num_sold, num_review, label, spam_label`.
+
+✔ Preprocessed columns (17) add `clean_comment, clean_tokenized_comment, clean_product_name, clean_tokenized_product_name, clean_description, clean_tokenized_description`. They were produced by an unpublished script (stopword removal, lowercasing, VnCoreNLP segmentation). ✔ The stopword list removes meaning-bearing words: the first Train review "sản phẩm đúng quảng cáo. giao hàng hơi chậm nhg vẫn cho 5 sao" becomes "sản_phẩm quảng_cáo . giao hàng hơi chậm nhg 5" ("đúng", "vẫn cho" and "sao" are gone). This is one reason project models keep stopwords (§9.1).
+
+Canonical project fields (project-defined names; keep the private raw→canonical map in `data/manifests/schema_map.json`):
+
+| Canonical | Raw | Type | Rule |
+|---|---|---|---|
+| `row_id` | — | string | `"{split}:{zero-based row index in the benchmark file}"`; never a text hash |
+| `split` | file name | enum `train/dev/test` | Immutable |
+| `review_text` | `comment` | string | Required model input |
+| `label` | `spam_label` | int 0–3 | `0 NO-SPAM, 1 SPAM-1, 2 SPAM-2, 3 SPAM-3` ✔ |
+| `label_binary` | `label` | int 0–1 | ✔ Equals `spam_label > 0` on every row; never used as a separate target |
+| `product_key` | `link` | string | `link` with query string removed and whitespace stripped; contains the platform domain |
+| `platform` | `link` | enum `shopee/tiki` | Derived from the domain; audit field, **not** a model input |
+| `product_description` | `description` | string | Core context input |
+| `product_category` | `category` | string | Core context input (12 values ✔) |
+| `product_category_path` | `categories` | list | Stored as a Python-list string; parse with `ast.literal_eval`; ablation only |
+| `product_name` | `product_name` | string | Ablation only (identity shortcut) |
+| `rating` | `rating` | int 1–5 | Audit/ablation only |
+| `num_sold`, `num_review` | same | int ≥ 0 | Excluded from models (scale differs between platforms, per the v2 paper) |
+
+Never train a project model on the authors' `clean_*` columns: the script that produced them is not public, so the deployed app could not reproduce them. They are used only by the reproduction run R1.
+
+## 4. Labels
+
+Definitions from the v1 paper (ViSpamReviews annotation guideline):
+
+| Label | Meaning | Typical Train examples |
+|---|---|---|
+| `NO-SPAM` | Regular review true to the product | Opinion about quality, fit, taste |
+| `SPAM-1` | Fake review written to mislead buyers (the guideline cites misleading negative comments and praise or promotion unrelated to the actual product) | Template praise; text pasted from the product page |
+| `SPAM-2` | Review only about brand, manufacturer, seller or delivery | "Giao hàng nhanh, đóng gói cẩn thận, ủng hộ shop" |
+| `SPAM-3` | Not a review of the product | Random characters, emoji floods, promotions, one-word filler |
+
+Annotation: three annotators, majority vote; Cohen's κ after guideline training 0.72 (binary) and 0.68 (four-class). Treat κ ≈ 0.68 as a soft ceiling and a reason for humility in error analysis. Never relabel examples by intuition.
+
+## 5. Populations and counts
+
+### 5.1 Benchmark population `P_bench` (primary)
+
+`P_bench` = the rows of `full_meta_data/preprocessed/{train,dev,test}.csv`, in file order. It is the population behind the paper's tables. Model inputs come from its raw columns (`comment`, `description`, `category`), not from `clean_*`.
+
+✔ Class counts:
+
+| Class | Train | Dev | Test | Total |
+|---|---:|---:|---:|---:|
+| NO-SPAM | 10,507 | 1,182 | 2,911 | 14,600 |
+| SPAM-1 | 211 | 17 | 54 | 282 |
+| SPAM-2 | 1,103 | 120 | 309 | 1,532 |
+| SPAM-3 | 2,463 | 270 | 689 | 3,422 |
+| **Total** | **14,284** | **1,589** | **3,963** | **19,836** |
+
+Consequences: SPAM-1 is 1.48% of Train (imbalance ratio NO-SPAM:SPAM-1 ≈ 49.8:1); Dev has 17 SPAM-1 rows and cannot be a tuning target; one Test SPAM-1 example moves its recall by 1.85 points; "always NO-SPAM" reaches 73.45% Test accuracy but only 21.17% macro-F1.
+
+**Discrepancy with the paper.** v2 paper Table 2 lists Train NO-SPAM 10,490 and SPAM-3 2,480. The artifact has 10,507 and 2,463 (same totals; Dev and Test match exactly). Use the artifact and cite the discrepancy in the report.
+
+### 5.2 Raw population `P_raw` (supplementary)
+
+✔ Raw v2 files: 14,306 / 1,590 / 3,974 = 19,870 rows. `P_bench` ⊂ `P_raw` with identical labels and order. ✔ The 34 raw rows missing from `P_bench` (Train 22: 5 NO-SPAM, 17 SPAM-3; Dev 1: NO-SPAM; Test 11: 3 NO-SPAM, 1 SPAM-2, 7 SPAM-3) are comments that the authors' stopword removal reduced to empty text, mostly very short ("tốt", "được", "rất thích"; the longest, 299 characters, repeats "Tốt").
+
+Rules: never train on these 34 rows silently; report the 11 Test rows once as a supplementary slice after the main Test event; use them as API edge-case fixtures, because users will type such reviews.
+
+### 5.3 v1 relation
+
+✔ v1 files have the same split sizes as v2 raw (14,306/1,590/3,974) but a different row-to-split assignment: only 8.1% of v2 Dev texts and 38.6% of v2 Test texts appear in the v1 split of the same name. Where the same text occurs, labels agree (≥ 99.98%). v1 metrics (72.17 four-class macro-F1) and v2 metrics are therefore **not** a controlled comparison.
+
+## 6. Products, platforms and categories
+
+✔ `P_raw` contains 1,716 products (`product_key`): Shopee 766 products / 10,843 rows, Tiki 950 / 9,027. The v2 paper says metadata came from Shopee; the artifact shows both platforms. Record this discrepancy.
+
+✔ Reviews per product: median 14, mean 11.6, max 25. ✔ 1,669 unique descriptions for 1,716 products: a description identifies its product almost uniquely.
+
+✔ Product overlap in `P_bench` (no labels used):
+
+| Split | Rows whose product also appears in Train | Products seen in Train |
+|---|---:|---:|
+| Dev | 1,578 / 1,589 (99.3%) | 996 / 1,006 |
+| Test | 3,935 / 3,963 (99.3%) | 1,460 / 1,484 |
+
+The official split therefore measures **within-product generalization**. It cannot support a claim about unseen products, and a model with access to the description can learn per-product label priors. ML_SPEC §5 makes product-group cross-validation mandatory for this reason.
+
+✔ Train-only label shares by platform (`P_bench` Train):
+
+| Platform | Rows | NO-SPAM | SPAM-1 | SPAM-2 | SPAM-3 |
+|---|---:|---:|---:|---:|---:|
+| Shopee | 7,765 | 62.8% | 2.50% | 7.4% | 27.3% |
+| Tiki | 6,519 | 86.4% | 0.26% | 8.2% | 5.3% |
+
+Platform is a strong shortcut. It is excluded from model inputs, and every error analysis is broken down by platform.
+
+✔ Categories (12): Thời Trang, Điện Tử, Khác, Điện Thoai - Máy Tính, Sắc Đẹp, Nhà Cửa - Đời Sống, Đồ Chơi, Thể Thao, Máy Ảnh, Phương Tiện, Giày Dép, Sách (spelling as in the data). ✔ Train SPAM-3 share ranges from 7.6% to 28.8% across categories, so category is also a prior-shift variable.
+
+## 7. Data quality and leakage audit
+
+✔ Results on `P_raw` (no model decisions were made from labels outside Train):
+
+| Check | Result | Action |
+|---|---|---|
+| Empty `comment`/`description`/`category`/`product_name`; `nan`-like `comment`/`description`/`category` | 0 | Keep the check in the loader, for every column |
+| `label` vs `spam_label` consistency | Consistent on every row | Use `spam_label` only |
+| Exact duplicate review texts (NFC + whitespace-normalized) | 71 rows in 33 groups, mostly very short ("Hài lòng", "tốt") | Keep; flag in EDA |
+| Duplicate groups with conflicting labels | 2 ("Hài lòng": SPAM-2 vs SPAM-3; "rất hài lòng": SPAM-3 ×3 vs NO-SPAM) | Cite as annotation-noise evidence; never relabel |
+| Dev/Test texts also present in Train | Dev 5, Test 7 | Report; do not remove official rows |
+| Dev/Test descriptions also present in Train | Dev 1,579, Test 3,948 (same products) | Explains §6 overlap |
+| Reviews containing URLs | 138 | Keep as a feature; redact in screenshots |
+| Reviews containing phone-number-like strings | 55 | Redact in report figures and slides |
+
+Additional rules:
+
+- Near-duplicate detection (for example MinHash on character 5-grams) may be added as a Train-only EDA item with a recorded threshold. Never delete Dev/Test rows.
+- Product descriptions were collected after the reviews were written, so they may not describe the product at review time. Treat context results as retrospective.
+- The product-key fold manifest is the leakage control for CV (ML_SPEC §5).
+
+## 8. Train-only exploratory facts
+
+Statistics that could influence modelling choices are computed on `P_bench` Train only. ✔ Values:
+
+| Quantity | p50 | p90 | p95 | p99 | max |
+|---|---:|---:|---:|---:|---:|
+| Review length (characters) | 93 | 262 | 300 | 500 | 1,089 |
+| Review length (whitespace syllables) | 20 | 57 | 68 | 111 | 182 |
+| Description length (characters) | 1,684 | 3,256 | 4,319 | 6,385 | 17,084 |
+| Description length (whitespace syllables) | 315 | 627 | 753 | 1,133 | 2,925 |
+
+- 1.25% of Train reviews exceed 100 syllables; none exceeds 182. Review truncation at 256 PhoBERT tokens should be rare — confirm with the pinned tokenizer.
+- 73.7% of descriptions exceed 200 syllables, so most need more than one 256-token window (ML_SPEC §6.2).
+- ✔ **Copy-paste signal.** Share of the review's character 5-grams that also occur in its product description, mean by class: NO-SPAM 0.092, SPAM-1 0.248, SPAM-2 0.102, SPAM-3 0.058. Containment above 0.8 occurs in 10.4% of SPAM-1 reviews and 0.02% of NO-SPAM reviews. This motivates context features beyond product identity (ML_SPEC §4.3, §6).
+- ✔ Rating: 93.3% of Train reviews have 5 stars. Rating is not a core input.
+
+Required EDA figures for the report (Train only): class distribution; length histograms by class (log scale); platform × class and category × class bars; copy-containment by class; reviews per product; top n-grams per class after removing PII; examples per class (redacted).
+
+## 9. Preprocessing profiles
+
+### 9.1 `project_light_v1` (all project models M1–M5)
+
+Deterministic, versioned, identical in training and serving:
+
+1. Unicode NFC.
+2. Map every Unicode whitespace character to a space; collapse runs; strip ends.
+3. Remove C0/C1 control characters (except those already mapped to spaces).
+4. Keep case, emoji, punctuation, repeated characters, teencode, URLs and numbers. No stopword removal, no lowercasing.
+5. Tone normalization as recommended for PhoBERT, then VnCoreNLP RDRSegmenter word segmentation (`py_vncorenlp`, pinned version and model files). The segmented text feeds PhoBERT and the word n-gram branch of M1/M2; the step-3 text feeds character n-grams, M3 features and copy containment.
+
+Rejected input: after step 3 the review is empty, or (PhoBERT models) segmentation yields no token other than special tokens. Such inputs return HTTP 422 at serving time. None is expected in `P_bench` (no review is empty); the loader asserts it.
+
+### 9.2 `paper_reproduction` (R1 only)
+
+Use the authors' `clean_tokenized_comment` column as the input text, unchanged. This reproduces the paper's input exactly without guessing their script.
+
+### 9.3 Version control
+
+Store `preprocess_version`, segmenter version and model-file hashes, tone-normalization table hash, and the transform order in every run record and in the serving bundle.
+
+## 10. Context eligibility
+
+`E(x)` = description present and, after `project_light_v1` + segmentation, it contains at least one non-special PhoBERT token. It never depends on labels.
+
+✔ Every `P_bench` row has a non-empty description, so `E` is expected to hold for 100% of rows; verify after preprocessing and record the count. If it is 100%, M4 trained on all rows is the matched review-only control for M5 and no extra `M4_E` model is required. If it is below 100%, train `M4_E` on exactly the eligible rows (ML_SPEC §6.4).
+
+At serving time, missing or unusable descriptions route to M4 with a warning (SYSTEM_SPEC §3.3).
+
+## 11. Rights and privacy
+
+- The repository README states the data is for research purposes; the repository has no LICENSE file; the Hugging Face copies are gated. Use the data only for this course study, cite both papers, and do not redistribute rows.
+- The same rules apply to UIT-ViSD4SA (§13.4) and to VietTrust-Eval, whose annotations are derived from ViSpamReviews rows (§14.5).
+- Never commit raw or processed rows, row-level predictions, duplicate hashes or row-level product keys. Never bake data into the Docker image or frontend.
+- `vinai/phobert-base` is MIT-licensed. `vinai/phobert-base-v2` is AGPL-3.0 and must not be swapped in without a licensing decision.
+- Trained weights are derived from research-only data: share them privately with the instructor (private Kaggle dataset or private Drive link), not as a public model card.
+- Redact phone numbers, URLs, shop names and order codes in every screenshot, figure and slide.
+
+## 12. Public vs private artifacts
+
+| Public in the repository | Private (`data/`, `artifacts/` or private storage) |
+|---|---|
+| Schema description, aggregate counts, `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, fold- and sample-manifest **hashes**, annotation guideline, agreement statistics, configs, aggregate metrics, figures without raw text | Raw/processed rows, fold manifests with row IDs, the VietTrust-Eval manifest and annotations, product keys per row, predictions, logits, duplicate lists, access tokens |
+
+`.gitignore` is not a security control; run a secret and data scan before every release (SYSTEM_SPEC §6, §9.3).
+
+## 13. Aspect-sentiment data: UIT-ViSD4SA
+
+### 13.1 Source and acquisition
+
+| Item | Source |
+|---|---|
+| Paper | Kim Nguyen Thi Thanh, Sieu Huynh Khai, Phuc Pham Huynh, Luong Phan Luc, Duc-Vu Nguyen, Kiet Van Nguyen (2021), *Span Detection for Aspect-Based Sentiment Analysis in Vietnamese*, PACLIC 35, pp. 318–328 — <https://aclanthology.org/2021.paclic-1.34> |
+| Data | <https://github.com/kimkim00/UIT-ViSD4SA>, files `data/train.jsonl`, `data/dev.jsonl`, `data/test.jsonl` (JSON Lines: `text`, `labels` = list of `[start, end, "ASPECT#POLARITY"]` character spans) |
+
+```bash
+git clone https://github.com/kimkim00/UIT-ViSD4SA.git data/raw/UIT-ViSD4SA
+```
+
+No commit hash was recorded when these facts were computed, so the files are pinned by content. ✔ SHA-256:
+
+| File | SHA-256 |
+|---|---|
+| `data/train.jsonl` | `5c958ea9fea7ce200851d8e358596f98f423c6f80850e348772e820cda76c7a3` |
+| `data/dev.jsonl` | `b6c423509120eaa3e00e650c095fb8f05a55910e72cf6fdf3f7e502f1c5c12d0` |
+| `data/test.jsonl` | `81a4620c9551e6994cda0d55887ee8871e5733c9a62d31f240674050ba7d9e92` |
+
+Record the commit hash of the clone in `reproducibility/decisions.md` when the data is first downloaded (ROADMAP D08). Mismatching hashes → stop.
+
+### 13.2 Content
+
+Customer feedback about smartphones from a large Vietnamese e-commerce website (many comments mention the retailer's in-store staff), annotated with spans for ten aspects — `SCREEN, CAMERA, FEATURES, BATTERY, PERFORMANCE, STORAGE, DESIGN, PRICE, GENERAL, SER&ACC` (service and accessories) — and three polarities `POSITIVE, NEUTRAL, NEGATIVE`.
+
+✔ Counts:
+
+| | Train | Dev | Test | Total |
+|---|---:|---:|---:|---:|
+| Comments (files) | 7,785 | 1,112 | 2,225 | 11,122 |
+| Comments (README and paper) | 7,784 | 1,113 | 2,225 | 11,122 |
+| Spans | 24,771 | 3,582 | 7,043 | 35,396 |
+| Comments without any span | 160 | 26 | 39 | 225 |
+| Spans with invalid offsets (`end > len(text)` or `start ≥ end`) | 81 | 14 | 27 | 122 |
+
+Use the files; cite the one-comment Train/Dev discrepancy with the README. ✔ No unknown tag occurs. ✔ Duplicate normalized texts across splits: Train–Dev 1, Train–Test 2, Dev–Test 0 (keep; report).
+
+✔ Train comment-level pair counts (a comment counts once per pair):
+
+| Aspect | Positive | Neutral | Negative |
+|---|---:|---:|---:|
+| SCREEN | 501 | 41 | 393 |
+| CAMERA | 1,240 | 271 | 637 |
+| FEATURES | 829 | 98 | 1,633 |
+| BATTERY | 2,168 | 281 | 1,269 |
+| PERFORMANCE | 2,390 | 268 | 1,620 |
+| STORAGE | 57 | 18 | 18 |
+| DESIGN | 1,022 | 47 | 359 |
+| PRICE | 520 | 230 | 211 |
+| GENERAL | 3,617 | 254 | 850 |
+| SER&ACC | 1,355 | 35 | 395 |
+
+✔ Further Train facts: 515 comments carry the same aspect with two different polarities (mixed opinions), so labels are multi-label per polarity, not one polarity per aspect; median 3 aspects per comment; comment length p50 129 / p90 279 / p99 466 characters (29 / 64 / 106 whitespace syllables), so 256 PhoBERT tokens suffice; span length p50 22 / p90 65 characters.
+
+### 13.3 Why UIT-ViSD4SA and not UIT-ViSFD
+
+UIT-ViSFD (Phan et al., KSEM 2021; 11,122 comments, comment-level labels; `https://github.com/LuongPhan/UIT-ViSFD`, file `UIT-ViSFD.zip`, ✔ SHA-256 `d3c068814d23b11473c6bf774a81ffe1916b304501ac10e0c99fcd15f11a16a8`) comes from the same comment pool. Reproduce the check with `--visfd` (data/README.md). ✔ 10,093 UIT-ViSD4SA texts also occur in UIT-ViSFD, but only 5,398 of them have a UIT-ViSFD copy in the split with the same name and only 4,736 a copy with the same comment-level label set (for example 1,423 UIT-ViSD4SA Train texts are UIT-ViSFD Test texts; 8 UIT-ViSFD texts occur in more than one split). Mixing the two corpora, or pretraining on one and testing on the other, leaks test texts into training. Decision D-14: train and evaluate on UIT-ViSD4SA only; UIT-ViSFD is cited, not used. UIT-ViSD4SA is preferred because its spans allow the evidence-clause evaluation (ML_SPEC §16.4).
+
+✔ No UIT-ViSD4SA text occurs in ViSpamReviews (exact normalized match), so the two layers share no rows.
+
+### 13.4 Rules
+
+- Read with a JSON Lines parser; keep the files' split assignment; never move comments between splits.
+- Comment-level gold = the set of span tags of the comment (ML_SPEC §16.1). Spans with invalid offsets keep their tag for comment-level labels and are excluded from span-level evidence scoring (counts above).
+- Domain shift is expected: the corpus covers smartphones bought at one retailer, while VietTrust analyses marketplace reviews of many products. The in-domain check is VietTrust-Eval (§14).
+- Rights: the paper describes the data as freely available for research; the repository README carries no license file. Same handling as §11: research use only, cite the paper, do not redistribute rows.
+
+## 14. In-domain evaluation set: VietTrust-Eval
+
+### 14.1 Purpose
+
+ViSpamReviews has no aspect labels and UIT-ViSD4SA has no spam labels or product grouping. VietTrust-Eval adds aspect × sentiment labels to every Train review of a sample of ViSpamReviews products, so one set measures ReviewInsight on marketplace text (RQ7) and the effect of ReviewGuard on product summaries (RQ8) with the corpus's own spam labels as the routing oracle.
+
+### 14.2 Sample (frozen)
+
+✔ Drawn by `scripts/insight_data_facts.py` (seed 2026) from `P_bench` **Train** only, so no Dev or Test row is touched:
+
+| Step | Rule | Result |
+|---|---|---:|
+| Category | `category = "Điện Thoai - Máy Tính"` (phones, computers, accessories — the category closest to UIT-ViSD4SA) | 1,642 rows, 219 products |
+| Eligibility | products with ≥ 5 Train rows | 160 products, 1,500 rows |
+| Sample | `numpy.random.default_rng(2026).choice(sorted keys, 40, replace=False)` | 40 products |
+| Subsets | first 10 sampled products → `dev`, other 30 → `test` | below |
+
+✔ Composition (ViSpamReviews gold labels):
+
+| Subset | Products | Reviews | NO-SPAM | SPAM-1 | SPAM-2 | SPAM-3 | Products with ≥ 1 spam review |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| dev | 10 | 84 | 71 | 1 | 8 | 4 | 8 |
+| test | 30 | 302 | 214 | 3 | 28 | 57 | 24 |
+
+✔ Manifest SHA-256 (row IDs and subset, private file `data/manifests/viettrust_eval.json`): `bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d`.
+
+SPAM-1 appears only 4 times; VietTrust-Eval cannot evaluate SPAM-1 handling and the report must say so.
+
+### 14.3 Annotation protocol
+
+1. Guideline = the UIT-ViSFD/UIT-ViSD4SA aspect definitions and span rule, with project rules for polarity and for marketplace cases, written in Vietnamese with the team's own examples: [`docs/annotation/HUONG_DAN_GAN_NHAN.md`](annotation/HUONG_DAN_GAN_NHAN.md). Aspects that do not fit a product (for example `CAMERA` for a keyboard) are simply absent. The guideline is frozen once test annotation starts.
+2. Unit = one review. Label = set of `ASPECT#POLARITY` pairs plus, for each pair, one or more shortest character spans that express it.
+3. Calibration round: both annotators label the same 50 UIT-ViSD4SA **Train** comments and compare with the gold labels; discuss differences; repeat once if pair agreement with gold is below 0.7 F1.
+4. Main round: both annotators independently label the reviews **blind to the ViSpamReviews label, to every model prediction and to each other**; dev first (before G1), test only **after the design freeze** (G2), so no design choice can see test labels. The annotation tool shows only the review text and the product name and category. Every display of labelled Train examples (EDA example tables, top n-grams with examples, error-analysis samples) excludes VietTrust-Eval dev rows until dev annotation ends and test rows until test annotation ends, filtered by the manifest.
+5. Agreement: Cohen's κ per aspect on aspect presence and per pair on the 30 binary `ASPECT#POLARITY` labels (where both annotators have enough positives), plus the exact-match rate of polarity sets where both marked the aspect; report them with supports. Then adjudicate every disagreement together and store the adjudicated set; the adjudicated labels are the gold labels.
+6. Product-relevance flag (yes/no: "the review gives an opinion about this product") is recorded too, for error analysis only; it is not a target.
+
+Time estimate: about 30 seconds per review per annotator — 386 reviews ≈ 3.2 hours each (≈ 3.6 hours with the 50-comment calibration round) — plus adjudication.
+
+### 14.4 Use
+
+| Subset | Allowed use |
+|---|---|
+| dev (10 products, 84 reviews) | Lexicon sanity checks, choosing the runtime ReviewInsight model (ML_SPEC §16.6), debugging the report; may be inspected freely |
+| test (30 products, 302 reviews) | Evaluated **once** in the Test event (ML_SPEC §10.2, §17); never inspected for design |
+
+Because these rows belong to ViSpamReviews Train, the guard predictions used for them are product-group out-of-fold predictions (ML_SPEC §17.2), never predictions of a model that trained on the same product.
+
+### 14.5 Privacy
+
+The manifest, annotations and any per-review output are private (§12). Report only aggregate numbers and redacted, paraphrased examples.

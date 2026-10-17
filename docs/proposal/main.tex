@@ -1,0 +1,92 @@
+% ==============================================================================
+% ĐỀ CƯƠNG ĐỒ ÁN MÔN HỌC MÁY — VietTrust
+% Biểu mẫu: FIT-HCMUS report-template (https://github.com/lenbui/report-template)
+% Biên dịch: XeLaTeX (hoặc LuaLaTeX)
+%   xelatex main.tex && bibtex main && xelatex main.tex && xelatex main.tex
+% Overleaf: Menu → Compiler = XeLaTeX, Main document = main.tex
+% ==============================================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage{scrextend}
+\changefontsizes{13pt}
+
+\usepackage{fit_hcmus}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{url}
+\urlstyle{same}
+\usepackage{float}
+\usepackage{etoolbox}
+% Bảng và hình dùng dãn dòng 1.0 để gọn; văn bản chính giữ 1.35 theo quy chuẩn
+\AtBeginEnvironment{table}{\setstretch{1.0}}
+\AtBeginEnvironment{figure}{\setstretch{1.0}}
+% Không để tiêu đề mục nằm trơ trọi cuối trang
+\usepackage{needspace}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{3\baselineskip}}{}{}
+
+% ==============================================================================
+% THÔNG TIN ĐỒ ÁN
+% ==============================================================================
+\courseid{}                       % Điền mã môn nếu có, ví dụ \courseid{CSCxxxxx}; để trống thì không hiển thị
+\coursename{HỌC MÁY}
+\reportsubtitle{ĐỀ CƯƠNG ĐỒ ÁN MÔN HỌC (PROJECT PROPOSAL)}
+\title{VietTrust: Hệ thống phân tích và tổng hợp review\\sản phẩm tiếng Việt có lọc review spam\\và kiểm chứng vai trò ngữ cảnh sản phẩm\par}
+\instructor{TS. Bùi Tiến Lên}
+\classid{24KHMT2}
+\academicyear{Học kỳ I, 2026 -- 2027}
+
+\author{
+    \begin{tabular}{lll}
+        \textbf{MSSV} & \textbf{Họ và tên} & \textbf{Email sinh viên} \\
+        24127177 & Thái Quang Huy & tqhuy2435@clc.fitus.edu.vn \\
+        24127205 & Nguyễn Văn Minh & nvminh2428@clc.fitus.edu.vn
+    \end{tabular}
+}
+
+\newif\ifisprojectreport
+\isprojectreporttrue
+
+% Tiện ích dùng chung
+\newcommand{\nospam}{\texttt{NO-SPAM}}
+\newcommand{\spamA}{\texttt{SPAM-1}}
+\newcommand{\spamB}{\texttt{SPAM-2}}
+\newcommand{\spamC}{\texttt{SPAM-3}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{1.5em}
+\hyphenation{ReviewGuard ReviewInsight ContextTrust VietTrust}
+
+\begin{document}
+
+\ifisprojectreport
+    \makecoverpage
+    % Đề cương ngắn nên bỏ trang mục lục; muốn có mục lục thì bỏ chú thích 4 dòng sau:
+    % \pagestyle{plain}
+    % \pagenumbering{roman}
+    % \tableofcontents
+    % \newpage
+    \pagestyle{fancy}
+    \pagenumbering{arabic}
+\else
+    \pagestyle{fancy}
+    \makeassignmentheader
+    \pagenumbering{arabic}
+\fi
+
+\input{sections/01_gioithieu}
+\input{sections/02_dulieu}
+\input{sections/03_phuongphap}
+\input{sections/04_ungdung}
+\input{sections/05_kehoach}
+
+{\setstretch{1.0}\footnotesize
+\setlength{\parskip}{0pt}\raggedright
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{unsrt}
+\bibliography{references}}
+
+\end{document}

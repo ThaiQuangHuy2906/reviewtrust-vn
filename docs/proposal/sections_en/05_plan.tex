@@ -1,0 +1,15 @@
+\section{Work Plan}
+
+\begin{itemize}
+    \item \textbf{Week 3:} finalize the topic, verify the data, draw the VietTrust-Eval sample.
+    \item \textbf{Weeks 4--6:} CV folds, EDA; M0--M3, M1c; I0, I1; annotate the dev set; routing, aggregation; API and dashboard running M1 + I0 $\to$ \textbf{progress report 1} (EDA, baselines, $\kappa$, working prototype).
+    \item \textbf{Weeks 7--10:} M4 (learning rate, loss); M5 and controls; R1; I2; design freeze $\to$ \textbf{progress report 2} (CV under both splits, selected models).
+    \item \textbf{After week 10:} annotate the VietTrust-Eval test set (after the freeze); calibration on Dev; the three Test sets once; end-to-end P0--P*; error and robustness analysis $\to$ final results with confidence intervals.
+    \item \textbf{Report week:} finish the dashboard, Cloud Run, load tests; submit.
+\end{itemize}
+
+\textbf{Division of work.} Thái Quang Huy: data, CV folds, M0--M4, R1, I0--I2, statistics, end-to-end evaluation. Nguyễn Văn Minh: M5 and controls, routing, aggregation, API, dashboard, deployment. Both annotate independently, analyze errors, write the report and review each other's code.
+
+\textbf{Risks and mitigations.} Few \spamA{} examples, context gains that are only memorization: supports, intervals, seed variation, product-group CV, shuffled-description control. ReviewInsight domain shift: measure it on VietTrust-Eval, keep I0/I1 as fallbacks, warn for unvalidated categories. Lack of GPU or time: time one epoch first, predefined cut order, annotate dev early and reserve about 3.2 hours per person to annotate test right after the freeze; the minimum plan (M0--M4, I0--I1, routing, aggregation, P0 vs P1, app) meets the requirements.
+
+\textbf{Success criteria:} per-class F1, intervals and seed variation for every model; each Test set used once; $\kappa$ and P0/P1/P* reported; RQ1--RQ8 answered; a public app serving the evaluated models, with p50/p95. No numbers are promised.

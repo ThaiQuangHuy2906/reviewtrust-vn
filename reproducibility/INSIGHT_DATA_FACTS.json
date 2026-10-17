@@ -1,0 +1,231 @@
+{
+ "generator": "scripts/insight_data_facts.py (VietTrust)",
+ "pandas_version": "3.0.5",
+ "numpy_version": "2.5.3",
+ "visd4sa_files": {
+  "data/train.jsonl": "5c958ea9fea7ce200851d8e358596f98f423c6f80850e348772e820cda76c7a3",
+  "data/dev.jsonl": "b6c423509120eaa3e00e650c095fb8f05a55910e72cf6fdf3f7e502f1c5c12d0",
+  "data/test.jsonl": "81a4620c9551e6994cda0d55887ee8871e5733c9a62d31f240674050ba7d9e92"
+ },
+ "visd4sa_comments": {
+  "train": 7785,
+  "dev": 1112,
+  "test": 2225,
+  "total": 11122
+ },
+ "visd4sa_comments_readme": {
+  "train": 7784,
+  "dev": 1113,
+  "test": 2225,
+  "total": 11122
+ },
+ "visd4sa_spans": {
+  "train": 24771,
+  "dev": 3582,
+  "test": 7043,
+  "total": 35396
+ },
+ "visd4sa_invalid_span_offsets": {
+  "train": 81,
+  "dev": 14,
+  "test": 27
+ },
+ "visd4sa_unknown_tags": [],
+ "visd4sa_comments_without_span": {
+  "train": 160,
+  "dev": 26,
+  "test": 39
+ },
+ "visd4sa_comment_aspect_presence": {
+  "train": {
+   "SCREEN": 928,
+   "CAMERA": 2126,
+   "FEATURES": 2475,
+   "BATTERY": 3613,
+   "PERFORMANCE": 4093,
+   "STORAGE": 92,
+   "DESIGN": 1403,
+   "PRICE": 952,
+   "GENERAL": 4630,
+   "SER&ACC": 1765
+  },
+  "dev": {
+   "SCREEN": 141,
+   "CAMERA": 303,
+   "FEATURES": 337,
+   "BATTERY": 529,
+   "PERFORMANCE": 607,
+   "STORAGE": 18,
+   "DESIGN": 224,
+   "PRICE": 130,
+   "GENERAL": 664,
+   "SER&ACC": 224
+  },
+  "test": {
+   "SCREEN": 260,
+   "CAMERA": 588,
+   "FEATURES": 730,
+   "BATTERY": 1018,
+   "PERFORMANCE": 1169,
+   "STORAGE": 34,
+   "DESIGN": 376,
+   "PRICE": 252,
+   "GENERAL": 1337,
+   "SER&ACC": 494
+  }
+ },
+ "visd4sa_train_comment_pairs": {
+  "SCREEN": {
+   "POSITIVE": 501,
+   "NEUTRAL": 41,
+   "NEGATIVE": 393
+  },
+  "CAMERA": {
+   "POSITIVE": 1240,
+   "NEUTRAL": 271,
+   "NEGATIVE": 637
+  },
+  "FEATURES": {
+   "POSITIVE": 829,
+   "NEUTRAL": 98,
+   "NEGATIVE": 1633
+  },
+  "BATTERY": {
+   "POSITIVE": 2168,
+   "NEUTRAL": 281,
+   "NEGATIVE": 1269
+  },
+  "PERFORMANCE": {
+   "POSITIVE": 2390,
+   "NEUTRAL": 268,
+   "NEGATIVE": 1620
+  },
+  "STORAGE": {
+   "POSITIVE": 57,
+   "NEUTRAL": 18,
+   "NEGATIVE": 18
+  },
+  "DESIGN": {
+   "POSITIVE": 1022,
+   "NEUTRAL": 47,
+   "NEGATIVE": 359
+  },
+  "PRICE": {
+   "POSITIVE": 520,
+   "NEUTRAL": 230,
+   "NEGATIVE": 211
+  },
+  "GENERAL": {
+   "POSITIVE": 3617,
+   "NEUTRAL": 254,
+   "NEGATIVE": 850
+  },
+  "SER&ACC": {
+   "POSITIVE": 1355,
+   "NEUTRAL": 35,
+   "NEGATIVE": 395
+  }
+ },
+ "visd4sa_train_comments_with_conflicting_polarity": 515,
+ "visd4sa_train_aspects_per_comment": {
+  "0": 160,
+  "1": 1299,
+  "2": 2011,
+  "3": 1884,
+  "4": 1451,
+  "5": 664,
+  "6": 247,
+  "7": 57,
+  "8": 9,
+  "9": 3
+ },
+ "visd4sa_train_chars": {
+  "p50": 129.0,
+  "p90": 279.0,
+  "p99": 465.5,
+  "p100": 842.0
+ },
+ "visd4sa_train_syllables": {
+  "p50": 29.0,
+  "p90": 64.0,
+  "p99": 106.0,
+  "p100": 193.0
+ },
+ "visd4sa_train_span_chars": {
+  "p50": 22.0,
+  "p90": 65.0,
+  "p99": 139.0,
+  "p100": 406.0
+ },
+ "visd4sa_cross_split_duplicate_texts": {
+  "train_dev": 1,
+  "train_test": 2,
+  "dev_test": 0
+ },
+ "visfd_archive": "d3c068814d23b11473c6bf774a81ffe1916b304501ac10e0c99fcd15f11a16a8",
+ "visfd_comments": {
+  "train": 7786,
+  "dev": 1112,
+  "test": 2224
+ },
+ "visfd_texts_in_several_splits": 8,
+ "visd4sa_visfd_overlap": {
+  "visd4sa_texts_found_in_visfd": 10093,
+  "same_split": 5398,
+  "same_comment_label_set": 4736,
+  "split_mismatches": {
+   "visd4sa_dev->visfd_test": 218,
+   "visd4sa_dev->visfd_train": 701,
+   "visd4sa_test->visfd_dev": 206,
+   "visd4sa_test->visfd_train": 1440,
+   "visd4sa_train->visfd_dev": 720,
+   "visd4sa_train->visfd_test": 1423
+  }
+ },
+ "visd4sa_vispam_exact_text_overlap": 0,
+ "viettrust_eval_design": {
+  "source": "P_bench Train",
+  "category": "Điện Thoai - Máy Tính",
+  "min_train_rows_per_product": 5,
+  "n_products": 40,
+  "n_dev_products": 10,
+  "seed": 2026,
+  "sampler": "numpy.random.default_rng(seed).choice(sorted eligible product keys, replace=False); first n_dev = dev"
+ },
+ "viettrust_eval_pool": {
+  "rows": 1642,
+  "products": 219,
+  "eligible_products": 160,
+  "rows_in_eligible_products": 1500,
+  "labels": {
+   "NO-SPAM": 1241,
+   "SPAM-1": 11,
+   "SPAM-2": 125,
+   "SPAM-3": 265,
+   "total": 1642
+  }
+ },
+ "viettrust_eval_sample": {
+  "dev": {
+   "NO-SPAM": 71,
+   "SPAM-1": 1,
+   "SPAM-2": 8,
+   "SPAM-3": 4,
+   "total": 84,
+   "products": 10
+  },
+  "test": {
+   "NO-SPAM": 214,
+   "SPAM-1": 3,
+   "SPAM-2": 28,
+   "SPAM-3": 57,
+   "total": 302,
+   "products": 30
+  }
+ },
+ "viettrust_eval_sample_products_with_any_spam": {
+  "dev": 8,
+  "test": 24
+ },
+ "viettrust_eval_manifest_sha256": "bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d"
+}
