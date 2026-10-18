@@ -216,6 +216,15 @@
  },
  "train_only_product_majority_label_share_mean": 0.7768,
  "paper_train_products": 1684,
+ "product_groups": {
+  "rule": "connected components of product_key and normalized (NFC, whitespace) description, Train only",
+  "groups": 1637,
+  "multi_product_groups": 25,
+  "products_in_multi_product_groups": 72,
+  "rows_in_multi_product_groups": 530,
+  "max_products_per_group": 19,
+  "max_rows_per_group": 133
+ },
  "group_fold_support": {
   "gcv3": [
    [
@@ -226,14 +235,14 @@
    ],
    [
     3502,
-    71,
-    367,
+    70,
+    366,
     821
    ],
    [
     3502,
-    70,
-    368,
+    71,
+    369,
     821
    ]
   ],
@@ -241,26 +250,26 @@
    [
     2101,
     43,
-    221,
-    493
-   ],
-   [
-    2102,
-    42,
-    220,
-    493
-   ],
-   [
-    2102,
-    42,
-    221,
-    492
+    222,
+    494
    ],
    [
     2101,
     42,
     220,
+    492
+   ],
+   [
+    2103,
+    42,
+    220,
     493
+   ],
+   [
+    2101,
+    42,
+    220,
+    492
    ],
    [
     2101,

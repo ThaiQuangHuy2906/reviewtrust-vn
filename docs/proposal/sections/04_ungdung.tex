@@ -1,7 +1,22 @@
 \section{Ứng dụng web và triển khai}
 
-Một container FastAPI phục vụ giao diện tiếng Việt tĩnh và REST API (OpenAPI), dùng đúng các mô hình đã đánh giá trên Test. \textbf{Phân tích sản phẩm} (trang chính, API \texttt{/product/analyze}): nhập sản phẩm và dán review (hoặc tải CSV). Dashboard gồm thanh năm nhóm review (nhóm ``sản phẩm khác?'' kèm lý do); thẻ \emph{Điểm mạnh}, \emph{Điểm yếu} theo khía cạnh với số đếm, nhãn ``ý kiến trái chiều'', ``ít dữ liệu'', nút ``Xem bằng chứng'' tô sáng mệnh đề; phần \emph{Dịch vụ và người bán} riêng; danh sách mọi review.
+Một container FastAPI phục vụ giao diện tiếng Việt và REST API có tài liệu OpenAPI, dùng đúng các mô hình đã đánh giá trên tập kiểm tra (Bảng~\ref{tab:app}).
 
-\textbf{Kiểm tra một review} (\texttt{/analyze}, \texttt{/explain}): xác suất bốn lớp, trạng thái (``Kết quả chưa rõ ràng'' cho \texttt{MIXED\_EVIDENCE}) và các từ làm tăng hoặc giảm xác suất. Ngoài ra có phân tích CSV, trang mô hình; không lưu nội dung nhập.
+\begin{table}[!tbp]
+    \centering
+    \caption{Chức năng của ứng dụng}
+    \label{tab:app}
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} l Y}
+        \toprule
+        \textbf{Trang} & \textbf{API} & \textbf{Nội dung} \\
+        \midrule
+        Phân tích sản phẩm & \texttt{/product/analyze} & Nhập review (dán, CSV, đường dẫn sản phẩm); dashboard: năm nhóm review, thẻ \emph{Điểm mạnh}, \emph{Điểm yếu} kèm số đếm và nút ``Xem bằng chứng'', phần \emph{Dịch vụ}, danh sách review kèm lý do \\
+        (cùng trang) & \texttt{/product/import} & Lấy thông tin và tối đa 50 review mới của sản phẩm qua API công khai của sàn (khi điều khoản cho phép), không lưu \\
+        Kiểm tra một review & \texttt{/analyze}, \texttt{/explain} & Xác suất bốn lớp, cảnh báo khi mô hình phân vân, các từ ảnh hưởng tới dự đoán \\
+        Mô hình & \texttt{/model} & Kết quả đánh giá, giới hạn của mô hình, cách đọc báo cáo \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-\textbf{Triển khai.} Huấn luyện trên GPU Kaggle; ứng dụng đóng gói Docker, chạy trên Google Cloud Run (hạn mức miễn phí \cite{cloudrun}), đo p50/p95 độ trễ (mục tiêu p95 $\leq 20$ giây cho báo cáo 50 review trên 2 vCPU, 4 GiB), có video demo dự phòng.
+Giao diện luôn nhắc kết quả là dự đoán, không phải kết luận gian lận. \textbf{Triển khai:} huấn luyện trên GPU Kaggle; ảnh Docker chạy trên Google Cloud Run \cite{cloudrun} hoặc dịch vụ tương đương; mục tiêu báo cáo 50 review trong 20 giây (2 vCPU, 4 GiB), đo bằng kiểm thử tải; có video demo dự phòng.

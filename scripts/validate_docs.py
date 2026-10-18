@@ -21,7 +21,7 @@ ROOT = Path(sys.argv[1]).resolve()
 ARGS = sys.argv[2:]
 COURSE_PDF = Path(ARGS[ARGS.index("--course-pdf") + 1]) if "--course-pdf" in ARGS else None
 WRITE = ARGS[ARGS.index("--write") + 1] if "--write" in ARGS else None
-VERSION = "3.1.0"
+VERSION = "3.2.0"
 CORE = ["README.md", "AGENTS.md", "docs/PROJECT_SPEC.md", "docs/DATA_SPEC.md",
         "docs/ML_SPEC.md", "docs/SYSTEM_SPEC.md", "docs/DELIVERABLES.md", "docs/REFERENCES.md",
         "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md"]
@@ -113,6 +113,8 @@ stale_patterns = {
     "product_relevant flag (replaced by match in 3.1.0)": r"`product_relevant`",
     "eight research questions": r"RQ1[–-]RQ8\b",
     "four aggregation fixtures": r"A1[–-]A4\b",
+    "retired research questions RQ6-RQ9 (merged into RQ1-RQ5 in 3.2.0)": r"\bRQ[6-9]\b",
+    "nine research questions": r"RQ1[–-]RQ9\b",
 }
 for name, pat in stale_patterns.items():
     hits = [p.relative_to(ROOT).as_posix() for p in md_files
@@ -142,6 +144,9 @@ ov = facts["paper_population_product_overlap_with_train"]["test"]
 check("test_product_overlap_99_3", round(100 * ov["rows_with_seen_product"] / ov["rows"], 1) == 99.3, ov)
 check("platform_rows", facts["platform_rows"] == {"shopee": 10843, "tiki": 9027})
 check("products_1716", facts["n_products"] == 1716 and facts["n_unique_descriptions"] == 1669)
+pg = facts["product_groups"]
+check("product_groups_listed", pg["groups"] == 1637 and pg["max_products_per_group"] == 19
+      and all(f"{pg[k]:,}" in data_spec for k in ["groups", "multi_product_groups", "products_in_multi_product_groups", "rows_in_multi_product_groups", "max_rows_per_group"]), pg)
 cc = facts["train_only_copy_containment"]
 check("copy_signal_spam1_10_4pct", round(100 * cc["SPAM-1"]["share_gt_0_8"], 1) == 10.4, cc["SPAM-1"])
 for k, folds in facts["group_fold_support"].items():
@@ -203,10 +208,13 @@ check("window_policy_strictly_increasing", all(
     windows(J, K) == sorted(set(windows(J, K))) for J in range(1, 40) for K in range(1, 5)))
 check("cloud_run_hours", 180000 / 2 / 3600 == 25.0 and 360000 / 4 / 3600 == 25.0)
 check("mixed_evidence_lower_bound", state([0.25, 0.25, 0.25, 0.25])[2] == "MIXED_EVIDENCE")
-budget = 9 + 12 + 6 + 9 + 18 + 12 + 6 + 3
+# Run budget: recompute the Target total from the rows of the ML_SPEC §7.5 table itself
+budget_rows = re.findall(r"^\| (M4|M5|Final)[^|]*\| (\d+) \|$", (ROOT / "docs/ML_SPEC.md").read_text(encoding="utf-8"), flags=re.M)
+budget = sum(int(n) for _, n in budget_rows)
 mlspec = (ROOT / "docs/ML_SPEC.md").read_text(encoding="utf-8")
-check("neural_budget_75", budget == 75 and "**75**" in mlspec)
-check("insight_budget_5_total_80", 3 + 2 == 5 and "**5**" in mlspec and "**80**" in mlspec)
+check("neural_budget_rows_found", len(budget_rows) == 9, len(budget_rows))
+check("neural_budget_63", budget == 63 and "**63**" in mlspec, budget)
+check("insight_budget_5_total_68", 3 + 2 == 5 and "**5**" in mlspec and budget + 5 == 68 and "**68**" in mlspec)
 
 # ReviewInsight data facts (reproducibility/INSIGHT_DATA_FACTS.json) must match DATA_SPEC §13-§14
 ins = json.loads((ROOT / "reproducibility/INSIGHT_DATA_FACTS.json").read_text(encoding="utf-8"))
@@ -242,9 +250,9 @@ for sub in ["dev", "test"]:
 check("viettrust_swap_manifest_hash_listed", ins["viettrust_swap_manifest_sha256"] in data_spec)
 check("viettrust_swap_seed_2027", ins["viettrust_swap_design"]["seed"] == 2027 and "default_rng(2027)" in data_spec)
 # Annotation time (DATA_SPEC §14.3): 30 s per review, 10 s per swap pair, 50 calibration comments at 30 s
-hours = lambda n_rev, n_pair, calib=0: (30 * (n_rev + calib) + 10 * n_pair) / 3600
-check("annotation_hours", (f"{hours(386, 386):.1f}", f"{hours(386, 386, 50):.1f}", f"{hours(302, 302):.1f}") == ("4.3", "4.7", "3.4")
-      and "≈ 4.3 hours each (≈ 4.7 hours" in data_spec and "≈ 3.4 hours" in data_spec)
+hours = lambda n_rev, n_match, calib=0: (45 * (n_rev + calib) + 10 * n_match) / 3600
+check("annotation_hours", (f"{hours(386, 772):.1f}", f"{hours(386, 772, 50):.1f}", f"{hours(302, 604):.1f}", f"{300 * 15 / 3600:.2f}") == ("7.0", "7.6", "5.5", "1.25")
+      and "≈ 7.0 hours (≈ 7.6 hours" in data_spec and "≈ 5.5 hours" in data_spec and "≈ 1.25 hours" in data_spec)
 check("viettrust_eval_pool_listed", all(f"{pool[k]:,}" in data_spec for k in ["rows", "products", "eligible_products", "rows_in_eligible_products"]), pool)
 
 # Aggregation fixtures (aggregate_v1, PROJECT_SPEC §6.3) recomputed from their definition

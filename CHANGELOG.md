@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.2.0 — 2026-10-18
+
+Third independent review (course rubric, ML methodology, proposal readability) before submitting the proposal. Same three ideas (ReviewGuard, ReviewInsight, MatchGate), smaller committed scope, stronger controls, a small recent-review set, and a rewritten proposal. Still a specification; recorded before any data was used for modelling (D-23–D-27).
+
+### Added
+
+- **Product groups** for group cross-validation: products sharing a normalized description are one group (1,637 groups; 25 multi-product groups covering 72 products and 530 rows; max 19 products) — `scripts/data_facts.py`, `DATA_FACTS.json` `product_groups` (D-23).
+- **Scope tiers** Minimum / Target / Extension with a cut order; R1, P2, losses L3/L4 and extra M5 controls move to Extension; Target budget 63 ReviewGuard neural fits + 5 I2 = 68 (D-24).
+- **VietTrust-Live**: ≤ 300 reviews from 2025–2026 of 20 products through the marketplace's public API, only after a recorded terms-of-use and robots check; anonymized on ingestion; out-of-time test (RQ3) and demo only; `/product/import` for up to 50 recent reviews, nothing stored (D-25; DATA_SPEC §15; ROADMAP D10).
+- Early freeze **G2a** `insight-freeze` (week 8) so VietTrust-Eval test labelling happens in weeks 8–10 (D-26).
+- End-to-end controls: random filter **P_rand** (same removal count, 20 seeds), pooled claim precision as primary, product-evidence-only contamination, IB majority baseline for ReviewInsight; M5 gets its own LR grid and a shuffled-description control with the copy signal recomputed (D-27).
+
+### Changed
+
+- Research questions consolidated from RQ1–RQ9 to **RQ1–RQ5** (old 1, 2, 4 → RQ1; 3 → RQ2; 5, 6 + Live → RQ3; 7 → RQ4; 8, 9 → RQ5a/b).
+- MatchGate `relevance_v1`: head-type detection, bundle markers, diacritic-sensitive matching; dev rule on 5/5 products.
+- Annotation guideline 3.2.0; time estimates ≈ 7.0 h (7.6 h with calibration), 5.5 h, 1.25 h; ROADMAP rewritten by tier.
+- Proposal (VI/EN) rewritten for readability: new title, abstract, input/output example, RQ → experiment table, larger pipeline figure, longer web-app section, scope tiers, AI-use statement; 9 pages each (cover + 8).
+- `validate_docs.py` recomputes the budget and annotation hours from the specs and flags stale RQ6–RQ9 references.
+
 ## 3.1.0 — 2026-10-18
 
 Integrates the product-match addendum from the team (a review can be fluent and not spam yet be about another product). Lean version: one rule-based gate, its own labels and a stress test; the ReviewGuard benchmark, the four labels, M0–M5/R1 and P0–P* are unchanged. Still a specification.

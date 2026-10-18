@@ -4,7 +4,7 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `3.1.0` · **Date:** 2026-10-18 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample and its swap pairing are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
+**Version:** `3.2.0` · **Date:** 2026-10-18 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample and its swap pairing are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarises the submitted reviews; it does not certify the product or detect liars.
 
@@ -25,9 +25,9 @@ The grade depends on executing this plan; the table shows what each rubric item 
 
 | Rubric item (weight) | What VietTrust must deliver |
 |---|---|
-| Scientific report (30%) | Seven course steps, nine research questions, verified audits of two corpora, pre-registered comparisons, uncertainty, error analysis, an honest reproduction of the published spam baseline and a three-tier evaluation (guard, aspects, end-to-end summary with an oracle) |
-| Code & model (30%) | Reproducible `src/` package, frozen fold manifests, ReviewGuard ladder M0–M5 (with the M1c control) plus R1, ReviewInsight ladder I0–I2, 386 double-annotated in-domain reviews plus 386 swap pairs, imbalance study, calibration, tests and a saved model bundle |
-| Web application (30%) | Product report dashboard with evidence, single-review check with explanations, CSV batch, FastAPI REST API with OpenAPI docs, Vietnamese UI, one Docker image deployed publicly |
+| Scientific report (30%) | Seven course steps, five research questions in three scope tiers, verified audits of two corpora, pre-registered comparisons with a fixed testing plan, error analysis, a three-tier evaluation (guard, aspects, end-to-end summary with an oracle and a random-filter control) and an out-of-time check on recent reviews |
+| Code & model (30%) | Reproducible `src/` package, frozen fold manifests, ReviewGuard ladder M0–M5 (with the M1c control), ReviewInsight ladder I0–I2 with a majority baseline, 386 double-annotated in-domain reviews plus 386 swap pairs and a small recent review set the team collects itself, imbalance study, calibration, tests and a saved model bundle |
+| Web application (30%) | Product report dashboard with evidence, import of a product page through the marketplace's public API, single-review check with explanations, FastAPI REST API with OpenAPI docs, Vietnamese UI, one Docker image deployed publicly |
 | Creativity (10%) | Evidence-backed summary with product/service separation and no trust score, guard-versus-oracle summary study, product-match gate with a swap stress test, context model tested against **product memorization**, copy-paste signal, `MIXED_EVIDENCE` UX, no-diacritics robustness |
 
 ## Findings that shape the design (verified 2026-10-17)
@@ -38,7 +38,8 @@ The grade depends on executing this plan; the table shows what each rubric item 
 4. **Products repeat across splits.** 99.3% of Test rows belong to a product that also appears in Train, and product descriptions are almost one-to-one with products. A context model can score well by remembering products, so product-group cross-validation is mandatory.
 5. **ViSpamReviews has no aspect labels, and the two Vietnamese aspect corpora overlap.** UIT-ViSD4SA (11,122 smartphone comments, 35,396 labelled spans) trains ReviewInsight. UIT-ViSFD shares 10,093 of those texts but only 5,398 of them have a copy in the split with the same name, so mixing the two would leak test texts; it is not used.
 6. **An in-domain check is needed.** UIT-ViSD4SA is smartphone feedback from one retailer; VietTrust analyses marketplace reviews. VietTrust-Eval adds aspect labels to all 386 Train reviews of 40 sampled "Điện Thoai - Máy Tính" products, which also carry ViSpamReviews spam labels — an oracle for the end-to-end study. A three-way product-match label and VietTrust-Swap (each review re-paired with another product of its subset, seed 2027) test the product-match gate.
-7. **Free Hugging Face Docker Spaces are gone for new accounts.** Since 2026 the official docs require a paid plan to create Docker or Gradio Spaces, so the default deployment target is a portable container on Google Cloud Run.
+7. **Some products share one description.** A Tiki boilerplate text describes 19 products, so product-group cross-validation groups products that share a description (1,637 groups for 1,684 Train products); otherwise a description-reading model would see the same description in training and scoring.
+8. **Free Hugging Face Docker Spaces are gone for new accounts.** Since 2026 the official docs require a paid plan to create Docker or Gradio Spaces, so the default deployment target is a portable container on Google Cloud Run.
 
 Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENCES.md), [reproducibility/DATA_FACTS.json](reproducibility/DATA_FACTS.json), [reproducibility/INSIGHT_DATA_FACTS.json](reproducibility/INSIGHT_DATA_FACTS.json) and the Vietnamese audit of the previous design [docs/history/REVIEW_v2.0.0_VI.md](docs/history/REVIEW_v2.0.0_VI.md).
 
@@ -78,7 +79,7 @@ Reading order — humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTE
 | M1c | M1 + copy-paste signal + category | Cheap context control |
 | M4 | PhoBERT-base review-only | Neural baseline and default runtime model |
 | M5 | ContextTrust: PhoBERT review encoder + frozen, cached description windows + category + copy-paste signal | Proposed context-aware model |
-| R1 | Authors' published PhoBERT recipe on their preprocessed text | Reproduction check, research only |
+| R1 | Authors' published PhoBERT recipe on their preprocessed text | Reproduction check (Extension tier) |
 
 **ReviewInsight** (aspect × sentiment, UIT-ViSD4SA; in-domain test on VietTrust-Eval):
 

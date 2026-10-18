@@ -1,6 +1,6 @@
 # VietTrust — Machine Learning Specification
 
-**Contract version:** 3.1.0 · **Date:** 2026-10-18 · **Evidence status:** protocol only; no VietTrust model has been trained.
+**Contract version:** 3.2.0 · **Date:** 2026-10-18 · **Evidence status:** protocol only; no VietTrust model has been trained.
 
 This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). Data facts come from [DATA_SPEC](DATA_SPEC.md); serving behaviour from [SYSTEM_SPEC](SYSTEM_SPEC.md); user-facing semantics of routing and claims from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
 
@@ -45,16 +45,17 @@ Exception: R1 reproduces the authors' protocol, which uses Dev for early stoppin
 
 ReviewGuard models (the ReviewInsight ladder I0–I2 is in §16.3):
 
-| ID | Model | Input | Probabilities | Role |
-|---|---|---|---|---|
-| M0 | Majority class (`NO-SPAM`) | — | constant | Floor |
-| M1 | TF-IDF word(1–2) + char_wb(3–5) → Logistic Regression | Review | Yes | Classical, interpretable |
-| M2 | Same TF-IDF → LinearSVC | Review | No | Classical, strong |
-| M3 | 12 handcrafted features → LightGBM | Review | Yes | Non-linear features |
-| M1c | M1 features + copy containment + category one-hot | Review + context | Yes | Cheap context control for RQ3 |
-| M4 | PhoBERT-base, masked mean pooling, MLP head | Review | Yes | Neural baseline; default runtime |
-| M5 | ContextTrust (§6) | Review + description + category | Yes | Proposed context model |
-| R1 | Authors' PhoBERT recipe on `clean_tokenized_comment` | Review | Yes | Reproduction only |
+| ID | Model | Input | Probabilities | Role | Why this model | Tier |
+|---|---|---|---|---|---|---|
+| M0 | Majority class (`NO-SPAM`) | — | constant | Floor | Shows what accuracy means under 73% `NO-SPAM` | Minimum |
+| M1 | TF-IDF word(1–2) + char_wb(3–5) → Logistic Regression | Review | Yes | Classical, interpretable | Strong text baseline; coefficients explain which n-grams signal each class | Minimum |
+| M2 | Same TF-IDF → LinearSVC | Review | No | Classical, strong | Usually the strongest linear classifier on sparse n-grams | Minimum |
+| M1w, M2w | M1, M2 with `class_weight="balanced"` | Review | M1w only | Fair classical comparison | Gives the classical side the same imbalance treatment the neural side gets | Minimum |
+| M3 | 12 handcrafted features → LightGBM | Review | Yes | Non-linear features | Tests whether shallow style cues (emoji, repeats, length) alone separate spam | Minimum |
+| M1c | M1 features + copy containment + category one-hot | Review + context | Yes | Cheap context control for RQ2 | Tells whether a simple, interpretable context signal already explains a context gain | Target |
+| M4 | PhoBERT-base, masked mean pooling, MLP head | Review | Yes | Neural baseline; default runtime | PhoBERT is the standard pretrained encoder for Vietnamese and the authors' backbone | Minimum |
+| M5 | ContextTrust (§6) | Review + description + category | Yes | Proposed context model | Lets each review attend to the relevant part of the product description | Target |
+| R1 | Authors' PhoBERT recipe on `clean_tokenized_comment` | Review | Yes | Reproduction only | Checks the published 71.56 across seeds | Extension |
 
 LightGBM is not replaced silently; a replacement is a new model ID.
 
@@ -65,7 +66,7 @@ LightGBM is not replaced silently; a replacement is a new model ID.
 - Word branch: segmented `project_light_v1` text, `TfidfVectorizer(ngram_range=(1,2), min_df=2, sublinear_tf=True, lowercase=False, token_pattern=r"(?u)\b\w+\b")`.
 - Character branch: unsegmented normalized text, `TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5), min_df=2, sublinear_tf=True, lowercase=False)`.
 - Horizontal concatenation, then L2 row normalization. Both vectorizers are fit inside each training fold.
-- M1: `LogisticRegression(C ∈ {0.5, 1, 2}, solver="lbfgs", max_iter=2000)`; M2: `LinearSVC(C ∈ {0.5, 1, 2}, max_iter=5000)`. Canonical models use `class_weight=None`; `class_weight="balanced"` variants are separately named (`M1w`, `M2w`).
+- M1: `LogisticRegression(C ∈ {0.5, 1, 2}, solver="lbfgs", max_iter=2000)`; M2: `LinearSVC(C ∈ {0.5, 1, 2}, max_iter=5000)`. Canonical models use `class_weight=None`; the `class_weight="balanced"` variants `M1w` and `M2w` take part in classical selection (§7.3), so comparison C1 does not mix architecture with imbalance handling.
 
 ### 4.2 M3 features
 
@@ -86,11 +87,13 @@ M1's sparse features plus: `copy_containment` (share of the review's lowercase, 
 | Manifest | Splitter | Used by |
 |---|---|---|
 | `cv5_row` | `StratifiedKFold(5, shuffle=True, random_state=42)` | Classical screening |
-| `cv3_row` | `StratifiedKFold(3, shuffle=True, random_state=42)` | Neural screening and finalists; selected classical model re-run here for paired comparison |
-| `gcv5_product` | `StratifiedGroupKFold(5, shuffle=True, random_state=42)`, groups = `product_key` | Classical group evaluation |
-| `gcv3_product` | `StratifiedGroupKFold(3, shuffle=True, random_state=42)`, groups = `product_key` | Neural group evaluation |
+| `cv3_row` | `StratifiedKFold(3, shuffle=True, random_state=42)` | Neural screening and finalists; best classical model and M1c re-run here for paired comparisons |
+| `gcv5_product` | `StratifiedGroupKFold(5, shuffle=True, random_state=42)`, groups = product groups | Classical group evaluation |
+| `gcv3_product` | `StratifiedGroupKFold(3, shuffle=True, random_state=42)`, groups = product groups | Neural group evaluation; best classical model and M1c re-run here for paired comparisons |
 
-✔ Verified feasibility on `P_bench` Train with scikit-learn 1.9.1 (class supports per scoring fold, order NO/S1/S2/S3): `gcv3` ≈ [3502, 70, 368, 821] each; `gcv5` ≈ [2101, 42, 221, 493] each; no product appears in two folds. Exact supports are stored in `DATA_FACTS.json`. Regenerate the manifests with the pinned scikit-learn version and store their SHA-256; a different version may assign groups differently.
+**Product groups** (D-23): connected components of product keys that share a normalized description (NFC, whitespace-collapsed), computed on Train; ✔ 1,637 groups for 1,684 products (DATA_SPEC §6). A description-reading model therefore never meets the same description in its fitting and scoring folds.
+
+✔ Verified feasibility on `P_bench` Train with scikit-learn 1.9.1 (class supports per scoring fold, order NO/S1/S2/S3): `gcv3` ≈ [3502, 70, 368, 821] each; `gcv5` ≈ [2101, 42, 221, 493] each; no product group appears in two folds. Exact supports are stored in `DATA_FACTS.json`. Regenerate the manifests with the pinned scikit-learn version and store their SHA-256; a different version may assign groups differently.
 
 Manifests are created once, before any model comparison, and shared by all competing models.
 
@@ -155,19 +158,19 @@ If context eligibility `E(x)` (DATA_SPEC §10) holds for fewer than 100% of Trai
 
 ### 7.1 Recipe (M4, M5 and their controls)
 
-AdamW (betas 0.9/0.999, eps 1e-8, weight decay 0.01, no decay on bias/LayerNorm); learning rate grid `{1e-5, 2e-5, 3e-5}`; effective batch 16 (gradient accumulation allowed, recorded); max 10 epochs; linear decay with 10% warmup over optimizer steps; gradient clipping 1.0; mixed precision on CUDA for all paired runs; early stopping on unweighted NLL of unadjusted logits on the inner split, patience 2, restore best; dynamic padding; dataloader seeds fixed. Screening seed 42; finalist seeds {13, 42, 2026}.
+AdamW (betas 0.9/0.999, eps 1e-8, weight decay 0.01, no decay on bias/LayerNorm); learning rate grid `{1e-5, 2e-5, 3e-5}`, searched separately for M4 and for M5 (M5's fusion head is new, so reusing M4's rate could bias RQ2 against context); effective batch 16 (gradient accumulation allowed, recorded); max 10 epochs; linear decay with 10% warmup over optimizer steps; gradient clipping 1.0; mixed precision on CUDA for all paired runs; early stopping on unweighted NLL of unadjusted logits on the inner split, patience 2, restore best; dynamic padding; dataloader seeds fixed. Screening seed 42; finalist seeds {13, 42, 2026}.
 
-### 7.2 Imbalance study (RQ4)
+### 7.2 Imbalance study (RQ1b)
 
 All other settings fixed at the selected learning rate:
 
-| ID | Loss | Definition |
-|---|---|---|
-| L0 | CE | Plain cross-entropy |
-| L1 | CE + balanced weights | `w_k = N / (4·n_k)` from the fitting partition — the authors' recipe (`class_weight="balanced"`) |
-| L2 | CE + bounded sqrt weights | `w_k ∝ n_k^{-1/2}`, scaled to mean 1 over classes, clipped to [0.5, 5] |
-| L3 | Focal | `−(1−p_y)^γ log p_y`, γ = 2, α = 1 |
-| L4 | Logit adjustment | Train with `z_k + τ·log π_k` inside CE, τ = 1, `π_k` from the fitting partition; predict with unadjusted `z_k` |
+| ID | Loss | Definition | Tier |
+|---|---|---|---|
+| L0 | CE | Plain cross-entropy | Minimum |
+| L1 | CE + balanced weights | `w_k = N / (4·n_k)` from the fitting partition — the authors' recipe (`class_weight="balanced"`) | Target |
+| L2 | Logit adjustment | Train with `z_k + τ·log π_k` inside CE, τ = 1, `π_k` from the fitting partition; predict with unadjusted `z_k` | Target |
+| L3 | Focal | `−(1−p_y)^γ log p_y`, γ = 2, α = 1 | Extension |
+| L4 | CE + bounded sqrt weights | `w_k ∝ n_k^{-1/2}`, scaled to mean 1 over classes, clipped to [0.5, 5] | Extension |
 
 PyTorch's weighted `CrossEntropyLoss(reduction="mean")` divides by the sum of sample weights, so only relative weights matter. Weighting, focal loss and logit adjustment can distort probabilities; calibration is evaluated afterwards, not assumed.
 
@@ -175,43 +178,49 @@ PyTorch's weighted `CrossEntropyLoss(reduction="mean")` divides by the sum of sa
 
 Selection statistic: macro-F1 of pooled out-of-fold predictions (one value per seed), averaged over seeds where several exist. Fold-level scores are shown but not averaged into the selector.
 
-1. **Classical**: per model, choose `C` on `cv5_row`, smaller `C` on exact ties. Best classical = highest of M1, M2, M3 (ties: lower model ID). Re-run it on `cv3_row` for paired comparison with neural models.
-2. **Neural learning rate**: M4 under L0, seed 42, on `cv3_row`; highest score, smaller rate on ties. M5 reuses M4's rate and loss (no separate HPO).
-3. **Loss**: candidates whose SPAM-1 F1 and SPAM-2 F1 are each no more than 0.05 below L0's on the same rows; among them, those within 0.002 of the best are tied and resolved by the order L0 → L1 → L2 → L3 → L4. Store every candidate including failures.
-4. **Final epochs**: separately for M4 and M5, the median of the best epochs of the frozen recipe across the three finalist seeds × three `cv3_row` folds, rounded half-up, bounded to [1, 10].
-5. **Seed**: production seed 42, fixed in advance. No best-seed picking, no ensembles in this release.
+1. **Classical**: per model (M1, M2, M1w, M2w, M3), choose `C` on `cv5_row`, smaller `C` on exact ties. Best classical = highest of these (ties: the order M1, M1w, M2, M2w, M3). Re-run it, and M1c, on `cv3_row` and `gcv3_product` so that C1 and RQ2 use the same folds as the neural models.
+2. **Neural learning rate**: under L0, seed 42, on `cv3_row`, separately for M4 and M5; highest score, smaller rate on ties.
+3. **Seed variation first**: run M4 with L0 at seeds 13 and 2026 on `cv3_row`; `SD_L0` = standard deviation of the three seed-level pooled macro-F1 values.
+4. **Loss**: each Target candidate (L1, L2) is run with seed 42. It is eligible if its SPAM-1 F1 and SPAM-2 F1 are each no more than 0.05 below L0's (seed 42) on the same rows. The best eligible candidate replaces L0 only if its macro-F1 exceeds L0's (seed 42) by more than `max(0.005, SD_L0)`; otherwise L0 stays. If a loss replaces L0, M4 seeds 13 and 2026 are re-run with it (6 contingent fits). M5 uses the selected loss. Store every candidate including failures.
+5. **Final epochs**: separately for M4 and M5, the median of the best epochs of the frozen recipe across the three seeds × three `cv3_row` folds, rounded half-up, bounded to [1, 10]. The full-Train refit then makes about 1.7× as many optimizer steps per epoch (it sees all of Train instead of 60%) as a fold fit; this standard carry-over is stated as a limitation.
+6. **Seed**: production seed 42, fixed in advance. No best-seed picking, no ensembles in this release.
 
 ### 7.4 M5 promotion to runtime
 
-Promote M5 to the runtime bundle only if, before Dev is touched: its seed-averaged pooled macro-F1 exceeds M4's by ≥ 0.01 on **both** `cv3_row` and `gcv3_product`; its SPAM-1 and SPAM-2 F1 do not fall more than 0.03 below M4's on either; and its measured p95 CPU latency meets the SYSTEM_SPEC budget. Otherwise the runtime is M4 alone and M5 stays a research comparator evaluated at Test. These thresholds are engineering policy, not significance tests.
+Promote M5 to the runtime bundle only if, before Dev is touched: its seed-averaged pooled macro-F1 exceeds M4's by ≥ 0.01 on **both** `cv3_row` and `gcv3_product`; its SPAM-1 and SPAM-2 F1 do not fall more than 0.03 below M4's on either; and its measured p95 CPU latency meets the SYSTEM_SPEC budget. Otherwise the runtime is M4 alone and M5 stays a research comparator evaluated at Test. These thresholds are engineering policy, not significance tests; the RQ2 answer rests on the bootstrap of §12.1, not on this rule.
 
 If M5 helps only on `cv3_row`, the report concludes that the gain is consistent with product memorization.
 
 ### 7.5 Run budget
 
+Target tier (the Minimum tier is the M4 rows plus the M4 refits: 27 fits):
+
 | Block | Fits |
 |---|---:|
-| M4 learning rate (3 rates × 3 folds) | 9 |
-| M4 loss study (4 non-CE losses × 3 folds) | 12 |
-| M4 finalist seeds 13, 2026 (× 3 folds) | 6 |
+| M4 learning rate (3 rates × 3 folds, seed 42) | 9 |
+| M4 seeds 13, 2026 under L0 (× 3 folds) | 6 |
+| M4 loss study, seed 42 (L1, L2 × 3 folds) | 6 |
 | M4 on `gcv3_product` (3 seeds × 3 folds) | 9 |
-| M5 on `cv3_row` and `gcv3_product` (3 seeds × 3 folds × 2) | 18 |
-| M5 controls on `cv3_row`, seed 42: shuffled description, category only, description only, no copy signal (4 × 3) | 12 |
+| M5 learning rate on `cv3_row` (3 rates × 3 folds, seed 42) | 9 |
+| M5 seeds 13, 2026 on `cv3_row` (× 3 folds) | 6 |
+| M5 on `gcv3_product` (3 seeds × 3 folds) | 9 |
+| M5 shuffled-description control on `cv3_row`, seed 42 (× 3 folds) | 3 |
 | Final Train refits: M4 and M5 × 3 seeds | 6 |
-| R1 reproduction (3 seeds) | 3 |
-| **Total ReviewGuard neural fits** | **75** |
+| **Total ReviewGuard neural fits (Target)** | **63** |
 
-Classical: 35 fits on `cv5_row`, 15 on `gcv5_product`, 3 on `cv3_row`, 10 for M1c — CPU minutes.
+Contingent: +6 if a loss replaces L0 (§7.3), +9 per CV regime for `M4_E` (§6.4). Extension: R1 (3 seeds), L3/L4 (6), the M5 controls category-only, description-only and no-copy-signal (9), `M5-ft`.
 
-ReviewInsight adds 5 small neural fits (I2, §16.7), so the project total is **80** neural fits.
+Classical: about 100 CPU fits in total (5 models × 3 values of `C` × 5 folds on `cv5_row`, the selected `C` on `gcv5_product`, the best classical model and M1c on both 3-fold manifests) — minutes each.
 
-Before committing, time one M4 fold-epoch on the Kaggle GPU and one M5 fold-epoch, then estimate `Σ fits × mean epochs × epoch time` against the weekly quota (users report about 30 GPU hours/week; Kaggle publishes no fixed number). If short, cut in this order: L2 and L3 from the loss study; M5 controls to shuffled-description only; group-CV seeds to 42 only; R1 to one seed. Record every cut. Kaggle sessions stop after 12 hours, so checkpoint every epoch and make runs resumable.
+ReviewInsight adds 5 small neural fits (I2, §16.7), so the Target project total is **68** neural fits.
+
+Before committing, time one M4 fold-epoch on the Kaggle GPU and one M5 fold-epoch, then estimate `Σ fits × mean epochs × epoch time` against the weekly quota (users report about 30 GPU hours/week; Kaggle publishes no fixed number). If short, cut in this order: the M5 learning-rate grid to the M4 rate (state the bias in the RQ2 answer); group-CV seeds to 42 only; L2. Record every cut. Kaggle sessions stop after 12 hours, so checkpoint every epoch and make runs resumable.
 
 ### 7.6 Shuffled-description control
 
-Permute descriptions among Train products within the same category (fixed seed 42), keep labels and reviews. If M5 with shuffled descriptions scores close to real M5, the gain comes from category/product priors, not from description content. The control is a stress diagnostic, not a benchmark.
+Permute descriptions among Train product groups within the same category (fixed seed 42), keep labels and reviews, and **recompute the copy signal `s` against the shuffled description**, otherwise the real description would leak back through `s`. Pre-registered criterion, on `cv3_row` with seed 42 for both models: description content is said to help only if the 95% paired product-cluster bootstrap interval (§12.1) of macro-F1(M5) − macro-F1(M5 shuffled) lies above 0. Otherwise any M5 gain is attributed to category or product priors.
 
-## 8. Calibration (RQ6)
+## 8. Calibration (RQ3a)
 
 After the freeze, for M4 and M5 (if trained), seed 42, whether or not M5 is promoted (seeds 13 and 2026 report raw metrics only):
 
@@ -220,31 +229,34 @@ After the freeze, for M4 and M5 (if trained), seed 42, whether or not M5 is prom
 3. The fit is valid if the optimizer converged, `t` is not within 1e-4 of a bound, and Dev NLL at `T` ≤ NLL at `T = 1`. If invalid, use `T = 1` and set `calibration.applied = false`.
 4. Compute NLL from logits with log-sum-exp. Metrics that consume probabilities clip at 1e-12.
 
-`ECE15`: 15 equal-width bins `[b/15, (b+1)/15)`, last bin closed; empty bins skipped; gaps weighted by bin count. `ECE15_top` uses top-class confidence vs correctness; `ECE15_q` uses `q` vs any-spam outcome. Report reliability diagrams for Dev and Test.
+`ECE15`: 15 equal-width bins `[b/15, (b+1)/15)`, last bin closed; empty bins skipped; gaps weighted by bin count. `ECE15_top` uses top-class confidence vs correctness; `ECE15_q` uses `q` vs any-spam outcome. Report reliability diagrams for Dev (in-sample once `T` is fitted on Dev, and labelled so) and Test.
 
 A positive temperature preserves the argmax, but it changes `q` and can switch `MIXED_EVIDENCE` on or off. Temperature scaling does not fix class-specific bias or shift to new shops, years or platforms; say so in the report and UI.
 
 ## 9. Design freeze (gate G2)
 
-Freeze and record with a commit hash: preprocessing and segmenter versions; fold manifests; backbone revision; architectures; loss and all hyperparameters; `final_epochs`; window policy; calibration method; explanation method; API semantics; the Test registry (§10.1); the robustness transforms (§11); the bootstrap plan (§12); the ReviewInsight models, lexicon file, thresholds and runtime choice (§16); `routing_v1`, `relevance_v1` with `product_types_v1.yaml` and its runtime mode, `aggregate_v1` with `m_min`, the end-to-end policies and metrics (§17). After the freeze, no design change may use Dev or Test observations in the same cycle. If redesign is unavoidable, declare Dev/Test consumed and describe the new cycle honestly.
+Two freezes, each recorded with a commit hash.
+
+- **G2a (week 8), rules and ReviewInsight:** the ReviewInsight models, lexicon file, thresholds, clause rules and runtime choice (§16); `routing_v1`, `relevance_v1` with `product_types_v1.yaml` and its runtime mode, `aggregate_v1` with `m_min`; the end-to-end policies, references and metrics (§17). After G2a the VietTrust-Eval and VietTrust-Swap test items may be labelled.
+- **G2 (week 10), ReviewGuard:** preprocessing and segmenter versions; fold manifests; backbone revision; architectures; loss and all hyperparameters; `final_epochs`; window policy; calibration method; explanation method; API semantics; the Test registry (§10.1); the robustness transforms (§11); the bootstrap and testing plan (§12). After the freeze, no design change may use Dev or Test observations in the same cycle. If redesign is unavoidable, declare Dev/Test consumed and describe the new cycle honestly.
 
 ## 10. Final evaluation (gates G3–G4)
 
 ### 10.1 Registry
 
-M0; selected M1 and M2; M3; M1c; M4 (seeds 13/42/2026, runtime seed 42); M5 (seeds 13/42/2026) if trained; R1 (3 seeds). Each is refit on the full `P_bench` Train for its fixed `final_epochs` (classical models: one fit), except R1, which follows the authors' protocol.
+M0; M1, M1w, M2, M2w and M3 at their selected `C`; M1c; M4 (seeds 13/42/2026, runtime seed 42); M5 (seeds 13/42/2026) if trained; R1 (3 seeds) only if the Extension was done. Each is refit on the full `P_bench` Train for its fixed `final_epochs` (classical models: one fit), except R1, which follows the authors' protocol.
 
-ReviewInsight: I0; I1; I2 (seeds 13/42/2026, runtime seed 42), all as selected on UIT-ViSD4SA Dev (§16). End-to-end: policies P0, P1, P2, P* (§17.1).
+ReviewInsight: the majority-pair baseline; I0; I1; I2 (seeds 13/42/2026, runtime seed 42), all as selected on UIT-ViSD4SA Dev (§16). End-to-end: policies P0, P_rand, P1, P*, and P1+R, P1+R* if MatchGate was built (P2 only if the Extension was done) (§17.1).
 
 ### 10.2 Test event
 
-The Test event covers three held-out sets, each once: ViSpamReviews Test (ReviewGuard), UIT-ViSD4SA Test (ReviewInsight) and VietTrust-Eval test (ReviewInsight in-domain and the end-to-end policies, §17). Run every registered model once on Test in fp32 (no autocast, so CPU serving can reproduce it), store probabilities/labels once, compute every metric from the stored predictions. Report raw and calibrated metrics for M4/M5. Re-plotting from stored predictions is allowed; retraining, re-thresholding or re-selecting is not. Then evaluate the registered secondary slices: the 11 `P_raw`-only Test rows (DATA_SPEC §5.2), robustness transforms, platform/category/length breakdowns, and the 28 Test rows from products unseen in Train (descriptive only: too small for conclusions).
+The Test event covers four held-out sets, each once: ViSpamReviews Test (ReviewGuard), UIT-ViSD4SA Test (ReviewInsight), VietTrust-Eval test with VietTrust-Swap test (ReviewInsight in-domain, MatchGate and the end-to-end policies, §17) and, if collected, VietTrust-Live (runtime ReviewGuard only, RQ3c, DATA_SPEC §15). Run every registered model once on Test in fp32 (no autocast, so CPU serving can reproduce it), store probabilities/labels once, compute every metric from the stored predictions. Report raw and calibrated metrics for M4/M5. Re-plotting from stored predictions is allowed; retraining, re-thresholding or re-selecting is not. Then evaluate the registered secondary slices: the 11 `P_raw`-only Test rows (DATA_SPEC §5.2), robustness transforms, platform/category/length breakdowns, and the 28 Test rows from products unseen in Train (descriptive only: too small for conclusions).
 
 ### 10.3 What the runtime ships
 
 The exact seed-42 model(s) and temperature(s) evaluated in the Test event. A later Train+Dev refit would be a different, unevaluated model and is out of scope.
 
-## 11. Robustness study (RQ5)
+## 11. Robustness study (RQ3b)
 
 Frozen before Test, applied with fixed seeds to Test reviews:
 
@@ -252,7 +264,7 @@ Frozen before Test, applied with fixed seeds to Test reviews:
 |---|---|---|
 | No diacritics | Remove tone marks and vowel diacritics (ă, â → a; ê → e; ô, ơ → o; ư → u), map đ → d, keep case | Every character |
 | Teencode | Replace common words with teencode forms from a frozen dictionary ("không"→"ko", "được"→"dc", "quá"→"wa", …) | Every matching word |
-| Repeated characters | Lengthen the final vowel of 10% of words by 2 characters | 10% of words |
+| Repeated characters | Lengthen the final vowel of 10% of words by 2 characters; applied to gold-`NO-SPAM` rows only and reported separately (`NO-SPAM` recall), because long character runs are a `SPAM-3` cue and the transform may not preserve other labels | 10% of words |
 | Spacing/punctuation | Remove spaces after punctuation; double 10% of punctuation marks | As stated |
 
 Human spot-check 50 transformed examples per transform before the freeze (on Train) and reject any transform that could change the label. Report macro-F1 drop per transform for M2, M4 and M5. Do not add emoji insertion: emoji floods define SPAM-3.
@@ -263,7 +275,9 @@ Human spot-check 50 transformed examples per transform before the freeze (on Tra
 
 - CV: mean ± SD over folds × seeds plus the pooled-OOF selector; describe variability; no t-tests over correlated folds.
 - Test: paired **product-cluster bootstrap** (resample products with replacement, keep all their Test rows), 2,000 replicates, seed 2026, percentile 95% intervals for Δmacro-F1. Replicates missing a class are flagged; if fewer than 1,900 are valid, report `not_estimable`.
-- Pre-registered primary comparisons: **C1** M4 vs best classical; **C2** M5 vs M4; **C3** selected loss vs L0 (CV only); **C4** end-to-end policy P1 vs P0 on contamination and claim precision (§17.4). Holm–Bonferroni across C1–C2 if significance language is used. Everything else is exploratory.
+- Pre-registered primary comparisons: **C1** M4 vs best classical (Test); **C2** M5 vs M4 (Test, plus the CV analysis below); **C3** selected loss vs L0 (CV only, §7.3); **C4** end-to-end policy P1 vs P0 and P1 vs P_rand on product-evidence contamination and pooled claim precision (§17.4). Everything else is exploratory.
+- Testing plan, fixed now: the primary model in C1 and C2 is the seed-42 refit; the other seeds are secondary. For C1 and C2, a two-sided bootstrap p-value (twice the share of replicates on the other side of 0) at α = 0.05 with Holm–Bonferroni across C1–C2; the words "significant" and "better" are used only under this rule. C4 is reported with intervals only (30 products are too few for testing).
+- RQ2 under cross-validation: on pooled out-of-fold predictions averaged over the three seeds, a paired product-cluster bootstrap (resampling product groups, 2,000 replicates, seed 2026) of macro-F1(M5) − macro-F1(M4) in each regime and of the difference between the two regimes' gains. This, not the seed SD alone, decides whether "the gain shrinks on unseen products" is supported.
 - Per-class recall: Wilson 95% interval with its support.
 - Seed variation on Test: mean ± SD over the three seed refits of M4 and M5 (secondary).
 - Never claim superiority from a difference smaller than seed variation without supporting intervals.
@@ -276,7 +290,7 @@ Human spot-check 50 transformed examples per transform before the freeze (on Tra
 | v2 paper + notebook | `P_bench` Test | PhoBERT review-only | 71.56 | Single seed 42; balanced-weight CE; lr 2e-5; max length 100; Dev early stopping (patience 3) and best-Dev-loss checkpoint; pooler output |
 | v2 paper + notebook | `P_bench` Test | PhoBERT + SBERT description embedding | 73.49 | Same; description encoder trained with comment–description pairs and a softmax classification loss |
 
-Recipe differences found between paper and notebooks: classifier epochs 10 (paper) vs 20 (code), SBERT epochs 20 (paper) vs 10 (code), class weighting not mentioned in the paper. R1 follows the code. The published +1.93 is a single-run difference. In the notebooks' Test confusion matrices, SPAM-1 F1 rose from 0.5586 to 0.6000 because false positives fell from 26 to 16 while true positives fell from 31 to 30, and SPAM-2 true positives rose from 151 to 180. Changes of this size can come from seed variation alone, so the report must treat the gain as unproven until RQ3's multi-seed, product-group evidence exists.
+Recipe differences found between paper and notebooks: classifier epochs 10 (paper) vs 20 (code), SBERT epochs 20 (paper) vs 10 (code), class weighting not mentioned in the paper. R1 follows the code. The published +1.93 is a single-run difference. In the notebooks' Test confusion matrices, SPAM-1 F1 rose from 0.5586 to 0.6000 because false positives fell from 26 to 16 while true positives fell from 31 to 30, and SPAM-2 true positives rose from 151 to 180. Changes of this size can come from seed variation alone, so the report must treat the gain as unproven until RQ2's multi-seed, product-group evidence exists.
 
 ## 13. Error analysis
 
@@ -315,11 +329,12 @@ ReviewInsight never sees ViSpamReviews labels. ReviewGuard never sees UIT-ViSD4S
 
 | ID | Model | Training data | Role |
 |---|---|---|---|
+| IB | Majority pair: predict `GENERAL#POSITIVE` (the most frequent Train pair) for every comment; evidence = the whole review | None | Trivial baseline: shows how much any model adds |
 | I0 | Lexicon + rules: aspect terms and polarity words with negation, applied per clause | Lexicon mined from UIT-ViSD4SA Train spans, then reviewed by hand | Transparent floor, no GPU |
 | I1 | TF-IDF word(1–2) + char_wb(3–5), as in M1 → 30 one-vs-rest Logistic Regressions | UIT-ViSD4SA Train | Classical baseline |
 | I2 | PhoBERT-base → masked mean pooling → Dropout(0.1) → Linear(768, 30), sigmoid outputs | UIT-ViSD4SA Train | Neural model |
 
-**I0 lexicon (`lexicon_v1`).** On segmented Train text: an aspect term is a word or word bigram that occurs inside spans of aspect `a` at least 20 times with in-span precision ≥ 0.6 for `a`; polarity words are mined the same way per polarity. Both lists are reviewed by hand (remove names, numbers, store names) and stored in `configs/insight/lexicon_v1.yaml` with their hash. Edits prompted by UIT Dev or VietTrust-Eval dev are allowed until G2 and each gets a new version and hash; the final version is frozen at G2 and never edited after looking at a Test set. Rule per clause: an aspect term marks the aspect; polarity = sign of the summed polarity words in the clause, flipped by a negator (`không, chẳng, chả, chưa, ko, k, hông`) within the three preceding words; zero → neutral.
+**I0 lexicon (`lexicon_v1`).** On segmented Train text: an aspect term is a word or word bigram that occurs inside spans of aspect `a` at least 20 times with in-span precision ≥ 0.6 for `a`; polarity words are mined the same way per polarity. Both lists are reviewed by hand (remove names, numbers, store names) and stored in `configs/insight/lexicon_v1.yaml` with their hash. Edits may use UIT-ViSD4SA Train and Dev only — never VietTrust-Eval, which chooses the runtime model (§16.6) — and each gets a new version and hash; the final version is frozen at G2a. Rule per clause: an aspect term marks the aspect; polarity = sign of the summed polarity words in the clause, flipped by a negator (`không, chẳng, chả, chưa, ko, hông`, and `k` only as a standalone token not preceded by a digit, since "500k" means thousand) within the three preceding words; zero → neutral.
 
 **I1.** Vectorizers fit on Train only; `LogisticRegression(C ∈ {0.5, 1, 2}, solver="liblinear")` per label, `C` shared across labels and chosen on Dev.
 
@@ -337,7 +352,9 @@ Clause segmentation (`clauses_v1`, on the step-3 text of DATA_SPEC §9.1, keepin
 
 - **Primary:** pair micro-F1 over all 30 labels and all comments.
 - Pair macro-F1 over the 30 labels (`zero_division=0`); aspect-detection micro- and macro-F1 over the 10 aspects (a predicted aspect counts if any polarity of it is predicted); polarity-set exact match on correctly detected aspects (polarity is a set because an aspect can carry two); per-aspect precision/recall/F1 with supports; evidence hit rate.
-- VietTrust-Eval test is scored on its 214 gold-NO-SPAM reviews (primary for RQ7, so domain shift is not mixed with spam content) and on all 302 reviews (secondary).
+- VietTrust-Eval test is scored on its 214 gold-NO-SPAM reviews (primary for RQ4, so domain shift is not mixed with spam content) and on all 302 reviews (secondary).
+- Because the drop from UIT-ViSD4SA Test to VietTrust-Eval mixes domain shift with a different annotator team and a different label mix, RQ4 also reports per-aspect F1, pair micro-F1 without `GENERAL`, and as a ceiling the annotators' own pair F1 against UIT gold from the calibration round (DATA_SPEC §14.3).
+- Evidence hit rate is reported by number of clauses (1, 2–3, ≥ 4), next to the whole-review baseline IB, since a one-clause review is its own evidence.
 - Uncertainty: 95% bootstrap intervals (2,000 replicates, seed 2026) resampling comments for UIT-ViSD4SA and products for VietTrust-Eval.
 - Literature: the UIT-ViSD4SA paper reports span-detection scores and the UIT-ViSFD paper scores on overlapping texts in other splits; neither is comparable with these comment-level metrics, so no literature number is placed next to ours.
 
@@ -352,7 +369,7 @@ With 10 products the difference is noisy: report its product-bootstrap interval 
 
 ### 16.7 Budget
 
-I2: 3 learning rates × seed 42 + 2 extra seeds = **5** neural fits (about 7,800 short comments each; expected well under an hour each on a Kaggle GPU — measure first). I1: 3 CPU fits; I0: none. Cut order if short: I2 extra seeds, then I2 entirely (ship I1). RQ7 is then answered with I0 and I1.
+I2: 3 learning rates × seed 42 + 2 extra seeds = **5** neural fits (about 7,800 short comments each; expected well under an hour each on a Kaggle GPU — measure first). I1: 3 CPU fits; I0: none. Cut order if short: I2 extra seeds, then I2 entirely (ship I1). RQ4 is then answered with IB, I0 and I1.
 
 ## 17. Routing, aggregation and end-to-end evaluation
 
@@ -363,11 +380,12 @@ All policies use the same ReviewInsight runtime model and the same `aggregate_v1
 | ID | Policy | Role |
 |---|---|---|
 | P0 | No guard: every review goes to the product bucket | Baseline: summarise everything |
+| P_rand | Random filter: in each product, move a random subset of reviews out of the product bucket, of the same size as P1 moves there (flagged + uncertain + service), averaged over 20 seeds (seed 2026 + i) | Control: separates the effect of *which* reviews are removed from the effect of removing reviews at all (with `m_min = 2`, fewer reviews alone means fewer claims) |
 | P1 | `routing_v1` with ReviewGuard predictions (PROJECT_SPEC §6.2) | Runtime policy |
-| P2 | Soft weighting: no buckets; every review stays in one pool with weight `w_i = p_NO(x_i)` (calibrated); counts and supports become sums of weights; a claim needs a weighted count ≥ 2; `SER&ACC` still forms service claims; evidence = top 3 by `w_i × score` | Research only; not shown to users |
-| P* | Oracle routing with the ViSpamReviews gold label (NO-SPAM → product, SPAM-2 → service, SPAM-1/SPAM-3 → flagged) | Upper bound for a perfect guard — a spam-label oracle only, not a product-match oracle |
+| P2 | Soft weighting: no buckets; every review stays in one pool with weight `w_i = p_NO(x_i)` (calibrated); counts and supports become sums of weights; a claim needs a weighted count ≥ 2; `SER&ACC` still forms service claims; evidence = top 3 by `w_i × score` | Research only; Extension tier; not shown to users |
+| P* | Oracle routing with the ViSpamReviews gold label (NO-SPAM → product, SPAM-2 → service, SPAM-1/SPAM-3 → flagged) | Oracle reference for a perfect guard — not a guaranteed upper bound (with predicted aspects a guard error can occasionally raise precision), and a spam-label oracle only, not a product-match oracle |
 | P1+R | P1, then MatchGate `relevance_v1` on the product bucket (PROJECT_SPEC §6.2) | Runtime policy if the gate passes the dev rule of §17.7 |
-| P1+R* | P1, then gold `match_gold = MISMATCH` → `context_mismatch` | Upper bound for a perfect match check |
+| P1+R* | P1, then gold `match_gold = MISMATCH` → `context_mismatch` | Oracle reference for a perfect match check |
 
 Diagnostic variants P0-gold and P1-gold replace ReviewInsight predictions with the adjudicated gold aspect labels (evidence ties by input order), separating guard errors from aspect errors. P*-gold reproduces the reference by construction (§17.3) and is run only as an implementation check, never reported as a result.
 
@@ -381,32 +399,35 @@ For each VietTrust-Eval product: take the reviews whose ViSpamReviews gold label
 
 ### 17.4 Metrics
 
-Per product, then averaged over products (and pooled as a micro-average):
+Claims are product claims (strengths and weaknesses) unless stated; service claims are scored separately with the same definitions over the service section.
 
 | Metric | Definition |
 |---|---|
-| Claim precision | `|Ĉ ∩ C*| / |Ĉ|` over product claims (products with `Ĉ = ∅` are counted separately as abstentions) |
-| Claim recall | `|Ĉ ∩ C*| / |C*|` (products with `C* = ∅` skipped and counted) |
+| Claim precision (primary, pooled) | `Σ_p |Ĉ_p ∩ C*_p| / Σ_p |Ĉ_p|` over all test products (micro-average); the per-product mean is secondary |
+| Claim recall (pooled) | `Σ_p |Ĉ_p ∩ C*_p| / Σ_p |C*_p|` |
 | Claim F1 | Harmonic mean of the pooled precision and recall |
-| Evidence support | Share of displayed evidence reviews whose gold label is NO-SPAM **and** whose gold aspect labels contain the claimed pair |
-| Evidence contamination | Share of displayed evidence reviews whose gold label is SPAM-1, SPAM-2 or SPAM-3 |
+| Abstention rate | Share of products with `Ĉ_p = ∅`, per policy |
+| Evidence support | Share of displayed product-claim evidence reviews whose gold label is NO-SPAM **and** whose gold aspect labels contain the claimed pair |
+| Product-evidence contamination | Share of displayed **product-claim** evidence reviews whose gold label is SPAM-1, SPAM-2 or SPAM-3 (service-claim evidence is SPAM-2 by design and is not counted) |
 | Coverage | Share of valid reviews in the product bucket (P2: mean weight) |
 
-Uncertainty: product-cluster bootstrap (2,000 replicates, seed 2026) for each metric and for the paired differences P1 − P0 and P* − P1. With 30 products the intervals will be wide; report them as they are. Pre-registered comparison **C4**: P1 vs P0 on evidence contamination and claim precision (H8), with claim recall and F1 as secondary, reported with intervals only (no significance language: 30 products); everything else is exploratory. Error analysis: list (redacted, paraphrased) unsupported claims and their cause (guard miss, aspect error, `m_min` effect).
+Uncertainty: product-cluster bootstrap (2,000 replicates, seed 2026) for each metric and for the paired differences P1 − P0, P1 − P_rand and P* − P1. Paired differences in precision are computed on the products where both policies make at least one claim, with the abstention rates reported next to them. With 30 products the intervals will be wide; report them as they are. Pre-registered comparison **C4**: P1 vs P0 and P1 vs P_rand on product-evidence contamination and pooled claim precision (H5a), with claim recall and F1 as secondary, intervals only. Everything else is exploratory, including an `m_min` sensitivity check at `m_min ∈ {1, 3}`. Error analysis: list (redacted, paraphrased) unsupported claims and their cause (guard miss, aspect error, `m_min` effect).
 
-### 17.5 Context-sensitivity probe (M5, diagnostic)
+Interpretation limits stated in the report: the reference uses the corpus spam labels, so P* has zero contamination by construction; spam reviews rarely carry product aspects, so P0 and P1 may differ little on 30 products. `C*_rel` (§17.3) gives a second reference that does not rest on the spam labels.
+
+### 17.5 Context-sensitivity probe (M5, diagnostic, Extension)
 
 On the `gcv3_product` scoring folds of Train (pre-Test, seed 42 models): for every NO-SPAM review, replace its description and category with those of a random product from a different category (seed 42) and record the change in `p_S3` and `q` and the share of reviews whose decision state changes. M4 is unaffected by construction. This measures whether M5 reacts to a product mismatch; it is not an accuracy, because ViSpamReviews has no "review about another product" label. Mismatch detection with human labels is evaluated in §17.7.
 
 ### 17.6 Timing
 
-Routing, aggregation, `m_min`, policies and metrics are frozen at G2. The end-to-end evaluation runs after the Test event from stored predictions; nothing is tuned afterwards.
+Routing, MatchGate, aggregation, `m_min`, policies and metrics are frozen at G2a. The end-to-end evaluation runs after the Test event from stored predictions; nothing is tuned afterwards.
 
-### 17.7 Product-match gate (RQ9)
+### 17.7 Product-match gate (RQ5b)
 
 MatchGate (`relevance_v1`, PROJECT_SPEC §6.2) has no learned parameters. Its product-type list is built from Train product names outside VietTrust-Eval test and revised only on VietTrust-Eval dev (natural reviews and swap pairs) until G2; then it is frozen with its hash. Its type names are exactly those of the annotation guideline (§10 of `docs/annotation/HUONG_DAN_GAN_NHAN.md`). Gold labels: `match_gold` and the product types (DATA_SPEC §14.3, §14.6). Positive class = `MISMATCH`.
 
-**Runtime rule (decided on dev before G2).** With the gate run on every VietTrust-Eval dev item (84 natural reviews and 84 swap pairs, whatever the guard says), ship P1+R if the false-rejection rate on gold-`MATCH` items is ≤ 5% **and** mismatch recall on gold-`MISMATCH` swap pairs is ≥ 0.30; otherwise ship P1 with the gate in `display_only` mode. Both thresholds are engineering policy, not significance tests. The dev numbers are optimistic, because the type list was revised on the same dev set; the reported numbers are the test ones. The decision is recorded in `reproducibility/decisions.md`.
+**Runtime rule (decided on dev before G2a).** The type list may be revised on the first 5 dev products only; the rule is then applied, with the gate run on every item (natural reviews and swap pairs together, whatever the guard says), to the last 5 dev products. Ship P1+R if, on those items, the false-rejection rate on gold-`MATCH` items is ≤ 5%, there are at least 10 gold-`MISMATCH` swap pairs, **and** mismatch recall on them is ≥ 0.30; otherwise ship P1 with the gate in `display_only` mode. Both thresholds are engineering policy, not significance tests; with about 40 decision items the rule is coarse, and the reported numbers are the test ones. The decision is recorded in `reproducibility/decisions.md`.
 
 **Detection metrics** (gate run on every item, whatever the guard says, so detection is not mixed with routing):
 

@@ -1,40 +1,26 @@
 \section{Dữ liệu}
+\label{sec:data}
 
-Số liệu dưới đây (trừ số trích từ bài báo) do script của dự án đếm trên tệp đã kiểm SHA-256; dữ liệu chỉ dùng cho nghiên cứu.
+Nhóm dùng hai bộ dữ liệu công khai và tự xây dựng ba bộ nhỏ; số liệu do script của nhóm đếm trên tệp gốc, dữ liệu không đưa lên kho mã.
 
-\subsection{ViSpamReviews v2 -- huấn luyện ReviewGuard}
+\subsection{ViSpamReviews v2 --- huấn luyện ReviewGuard}
 
-Tải từ kho mã của tác giả \cite{vispam_repo} (commit \texttt{01a965c}): review Shopee và Tiki kèm mô tả, danh mục sản phẩm. Tập benchmark là bản tiền xử lý mà bài báo dùng (Bảng~\ref{tab:counts}); mô hình của nhóm đọc văn bản gốc của các dòng này. Tệp thô có 19.870 dòng (34 dòng rỗng bị loại); số Train của \nospam{}, \spamC{} trong bài báo (10.490, 2.480) lệch tệp.
-
-\begin{table}[!htb]
-    \centering
-    \caption{Phân bố lớp của tập benchmark ViSpamReviews}
-    \label{tab:counts}
-    \small
-    \begin{tabular}{lrrrr}
-        \toprule
-        \textbf{Lớp} & \textbf{Train} & \textbf{Dev} & \textbf{Test} & \textbf{Tổng} \\
-        \midrule
-        \nospam & 10.507 & 1.182 & 2.911 & 14.600 \\
-        \spamA & 211 & 17 & 54 & 282 \\
-        \spamB & 1.103 & 120 & 309 & 1.532 \\
-        \spamC & 2.463 & 270 & 689 & 3.422 \\
-        \midrule
-        \textbf{Tổng} & \textbf{14.284} & \textbf{1.589} & \textbf{3.963} & \textbf{19.836} \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+Review Shopee và Tiki kèm mô tả, danh mục sản phẩm, tải từ kho mã của tác giả \cite{vispam_repo}. Nhóm dùng đúng 19.836 dòng mà bài báo dùng (14.284 huấn luyện, 1.589 phát triển, 3.963 kiểm tra; gồm 14.600 \nospam{}, 282 \spamA{}, 1.532 \spamB{}, 3.422 \spamC{}) để so sánh được, nhưng đưa vào mô hình văn bản gốc.
 
 \begin{itemize}
-    \item \textbf{Mất cân bằng nặng:} \spamA{} chỉ chiếm 1{,}48\% Train, Dev chỉ có 17 mẫu; luôn đoán \nospam{} đạt 73{,}45\% accuracy trên Test nhưng macro-F1 chỉ 21{,}17\%.
-    \item \textbf{Sản phẩm lặp lại:} 1.716 sản phẩm (trung bình 11{,}6 review); 99{,}3\% dòng Test thuộc sản phẩm đã có trong Train, mô tả gần như trùng một--một với sản phẩm, nên mô hình đọc mô tả có thể ``ghi nhớ sản phẩm''.
-    \item \textbf{Lối tắt và tín hiệu:} \spamC{} chiếm 27{,}3\% dòng Train của Shopee nhưng chỉ 5{,}3\% của Tiki, nên nền tảng bị loại khỏi đầu vào; 10{,}4\% review \spamA{} có hơn 80\% n-gram ký tự xuất hiện trong mô tả, so với 0{,}02\% ở \nospam{}.
+    \item \textbf{Mất cân bằng nặng:} \spamA{} chỉ chiếm 1,48\% tập huấn luyện; luôn đoán \nospam{} đạt độ chính xác 73,45\% trên tập kiểm tra nhưng macro-F1 chỉ 21,17\%, nên mô hình được chọn theo macro-F1.
+    \item \textbf{Sản phẩm lặp lại:} 99,3\% review kiểm tra thuộc sản phẩm đã có khi huấn luyện, nên điểm cao chưa chứng minh mô hình dùng được cho sản phẩm mới. Một mô tả có thể dùng chung cho tới 19 sản phẩm, nên khi chia theo sản phẩm, các sản phẩm cùng mô tả được gộp thành một nhóm.
+    \item \textbf{Đặc trưng đi tắt:} \spamC{} chiếm 27,3\% review Shopee nhưng 5,3\% review Tiki, nên tên sàn không làm đầu vào. Tín hiệu hữu ích: 10,4\% review \spamA{} chép phần lớn nội dung từ mô tả, so với 0,02\% ở \nospam{}.
 \end{itemize}
 
-\subsection{UIT-ViSD4SA và VietTrust-Eval -- phân tích khía cạnh}
+\subsection{UIT-ViSD4SA --- huấn luyện ReviewInsight}
 
-\textbf{UIT-ViSD4SA} \cite{visd4sa}: 11.122 phản hồi về điện thoại (7.785/1.112/2.225), 35.396 span gán 10 khía cạnh (màn hình, camera, tính năng, pin, hiệu năng, bộ nhớ, thiết kế, giá, đánh giá chung, dịch vụ \& phụ kiện) với ba cực; 515 bình luận Train có hai cực cho cùng một khía cạnh, nên dùng đa nhãn theo cực. Nhóm \emph{không} dùng UIT-ViSFD \cite{visfd}: hai bộ chung 10.093 bình luận nhưng chỉ 5.398 có bản ở tập cùng tên, gộp lại sẽ đưa dữ liệu Test vào huấn luyện.
+UIT-ViSD4SA \cite{visd4sa} có 11.122 bình luận về điện thoại (7.785/1.112/2.225) với 35.396 đoạn văn bản được gán 10 khía cạnh (màn hình, camera, tính năng, pin, hiệu năng, bộ nhớ, thiết kế, giá, đánh giá chung, dịch vụ \& phụ kiện) và ba cực cảm xúc; một bình luận có thể vừa khen vừa chê cùng khía cạnh, nên đây là bài toán đa nhãn. Nhóm \emph{không} dùng UIT-ViSFD \cite{visfd}: hai bộ chung 10.093 bình luận nhưng chỉ 5.398 nằm ở tập cùng tên, gộp lại sẽ đưa dữ liệu kiểm tra vào huấn luyện.
 
-\textbf{VietTrust-Eval} (nhóm tự gán nhãn, vì ViSpamReviews không có nhãn khía cạnh và UIT-ViSD4SA lệch miền): 40 sản phẩm Train rút cố định (seed 2026) từ danh mục ``Điện Thoai - Máy Tính'', gán nhãn khía cạnh cho cả 386 review Train của chúng (dev: 10 sản phẩm, 84 review; test: 30 sản phẩm, 302 review). Hai người gán độc lập, \emph{không thấy nhãn spam hay dự đoán}, tính Cohen's $\kappa$ rồi thống nhất; tập test chỉ gán sau khi chốt thiết kế. Nhãn spam gốc (test: 214 \nospam{}, 3 \spamA{}, 28 \spamB{}, 57 \spamC{}) đóng vai ``bộ lọc hoàn hảo''; Dev, Test của ViSpamReviews không được dùng. Mỗi review còn có nhãn khớp sản phẩm (\texttt{MATCH}/\texttt{MISMATCH}/\texttt{NONE}); \textbf{VietTrust-Swap} ghép mỗi review với một sản phẩm khác cùng tập (seed 2027; 84/302 cặp) rồi gán nhãn khớp theo sản phẩm mới --- một stress test, không đo tần suất thật.
+\subsection{Dữ liệu nhóm tự xây dựng}
 
-\textbf{Tiền xử lý} giống hệt khi huấn luyện và chạy: chuẩn hóa NFC, khoảng trắng; giữ chữ hoa, emoji, ký tự lặp, teencode (dấu hiệu spam); không bỏ stopword (mất nghĩa ``đúng quảng cáo''); tách từ bằng RDRSegmenter \cite{vncorenlp} cho PhoBERT.
+\textbf{VietTrust-Eval.} Chưa có bộ dữ liệu nào vừa có nhãn spam vừa có nhãn khía cạnh, nên nhóm chọn ngẫu nhiên 40 sản phẩm điện thoại, máy tính, phụ kiện trong tập huấn luyện ViSpamReviews và gán nhãn khía cạnh cho cả 386 review của chúng (10 sản phẩm, 84 review để tinh chỉnh; 30 sản phẩm, 302 review để kiểm tra). Dự đoán của ReviewGuard trên các review này lấy từ mô hình chưa từng thấy sản phẩm đó, để tránh rò rỉ. Hai thành viên gán độc lập, không xem nhãn spam hay dự đoán, tính Cohen's $\kappa$ rồi thống nhất; mỗi review còn có nhãn khớp sản phẩm. \textbf{VietTrust-Swap} ghép mỗi review với một sản phẩm khác cùng tập rồi gán lại nhãn khớp, trộn lẫn với các mục thật: một phép thử có kiểm soát cho MatchGate, không đo tần suất thực tế.
+
+\textbf{VietTrust-Live.} ViSpamReviews được thu thập khoảng năm 2021, nên nhóm thu thập thêm tối đa 300 review năm 2025--2026 của 20 sản phẩm qua API công khai của sàn, chỉ khi điều khoản sử dụng và \texttt{robots.txt} cho phép. Tên, mã người dùng được bỏ ngay khi nhận; hai thành viên gán bốn lớp spam. Bộ này chỉ dùng để kiểm tra mô hình trên review mới (RQ3) và làm demo, không dùng huấn luyện.
+
+\textbf{Tiền xử lý} giống hệt khi huấn luyện và khi chạy: chuẩn hóa Unicode, khoảng trắng; giữ emoji, ký tự lặp, teencode vì đó là dấu hiệu spam; không bỏ từ dừng (mất nghĩa ``đúng quảng cáo''); tách từ bằng RDRSegmenter \cite{vncorenlp}.

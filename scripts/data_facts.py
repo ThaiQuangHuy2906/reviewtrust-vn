@@ -74,8 +74,24 @@ t=TR
 F['train_only_products_containing_class']={LABELS[k]:int(t[t.spam_label==k].product_key.nunique()) for k in range(4)}
 F['train_only_product_majority_label_share_mean']=round(float(TR.groupby('product_key').spam_label.agg(lambda x:x.value_counts(normalize=True).iloc[0]).mean()),4)
 from sklearn.model_selection import StratifiedGroupKFold
-gk=PT.link.str.split('?').str[0].str.strip(); yy=PT.spam_label.values
-F['paper_train_products']=int(gk.nunique())
+# Product groups for group CV (ML_SPEC 5.1): connected components of product keys that share a normalized
+# description, so a description-reading model never sees the same description in training and scoring.
+ndesc=PT.description.map(lambda x: re.sub(r'\s+',' ',unicodedata.normalize('NFC',x)).strip())
+pkey=PT.link.str.split('?').str[0].str.strip()
+_parent={}
+def _find(x):
+    while _parent.setdefault(x,x)!=x:
+        _parent[x]=_parent[_parent[x]]; x=_parent[x]
+    return x
+for p_,d_ in zip(pkey,ndesc):
+    _find('P:'+p_)
+    if d_: _parent[_find('P:'+p_)]=_find('D:'+d_)
+gk=pd.Series([_find('P:'+p_) for p_ in pkey]); yy=PT.spam_label.values
+_pc=pd.DataFrame({'p':pkey,'g':gk}).groupby('g').p.nunique(); _rc=gk.value_counts()
+F['paper_train_products']=int(pkey.nunique())
+F['product_groups']={'rule':'connected components of product_key and normalized (NFC, whitespace) description, Train only',
+    'groups':int(gk.nunique()),'multi_product_groups':int((_pc>1).sum()),'products_in_multi_product_groups':int(_pc[_pc>1].sum()),
+    'rows_in_multi_product_groups':int(_rc[_pc[_pc>1].index].sum()),'max_products_per_group':int(_pc.max()),'max_rows_per_group':int(_rc.max())}
 F['group_fold_support']={}
 for n in (3,5):
     sg=StratifiedGroupKFold(n_splits=n,shuffle=True,random_state=42)

@@ -1,40 +1,24 @@
 \section{Data}
+\label{sec:data}
 
-Numbers below (except those quoted from papers) were counted by our scripts on SHA-256-checked files; research use only.
+\subsection{ViSpamReviews v2 --- Training ReviewGuard}
 
-\subsection{ViSpamReviews v2 -- training ReviewGuard}
-
-Downloaded from the authors' repository \cite{vispam_repo} (commit \texttt{01a965c}): Shopee and Tiki reviews with product description and category. The benchmark is the preprocessed set used in the paper (Table~\ref{tab:counts}); our models read the original text of these rows. The raw files have 19,870 rows (34 rows left empty by stopword removal were dropped); the paper's Train counts for \nospam{} and \spamC{} (10,490, 2,480) differ from the files.
-
-\begin{table}[!htb]
-    \centering
-    \caption{Class distribution of the ViSpamReviews benchmark}
-    \label{tab:counts}
-    \small
-    \begin{tabular}{lrrrr}
-        \toprule
-        \textbf{Class} & \textbf{Train} & \textbf{Dev} & \textbf{Test} & \textbf{Total} \\
-        \midrule
-        \nospam & 10,507 & 1,182 & 2,911 & 14,600 \\
-        \spamA & 211 & 17 & 54 & 282 \\
-        \spamB & 1,103 & 120 & 309 & 1,532 \\
-        \spamC & 2,463 & 270 & 689 & 3,422 \\
-        \midrule
-        \textbf{Total} & \textbf{14,284} & \textbf{1,589} & \textbf{3,963} & \textbf{19,836} \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+Shopee and Tiki reviews with product description and category, from the authors' repository \cite{vispam_repo} (all counts are computed by our scripts; no data are committed). We use exactly the 19,836 rows used in the paper (14,284 train, 1,589 dev, 3,963 test; 14,600 \nospam{}, 282 \spamA{}, 1,532 \spamB{}, 3,422 \spamC{}) for comparability, but feed the original text to the models.
 
 \begin{itemize}
-    \item \textbf{Severe imbalance:} \spamA{} is 1.48\% of Train, with only 17 in Dev; always predicting \nospam{} gives 73.45\% Test accuracy but 21.17\% macro-F1.
-    \item \textbf{Products repeat:} 1,716 products (11.6 reviews on average); 99.3\% of Test rows belong to a product seen in Train and descriptions map almost one-to-one to products, so a description-reading model can ``memorize products''.
-    \item \textbf{Shortcuts and signals:} \spamC{} is 27.3\% of Shopee Train rows but 5.3\% of Tiki Train rows, so the platform is excluded from model inputs; in 10.4\% of \spamA{} reviews over 80\% of character n-grams occur in the description (\nospam{}: 0.02\%).
+    \item \textbf{Severe imbalance:} \spamA{} is only 1.48\% of the training set; always predicting \nospam{} gives 73.45\% accuracy on the test set but only 21.17\% macro-F1, so models are selected by macro-F1.
+    \item \textbf{Repeated products:} 99.3\% of test reviews belong to products seen in training, so high scores say little about new products. One description can be shared by up to 19 products, so the product split merges them into one group.
+    \item \textbf{Shortcut features:} \spamC{} is 27.3\% of Shopee reviews but 5.3\% of Tiki reviews, so the marketplace name is not an input. A useful signal: 10.4\% of \spamA{} reviews copy most of their text from the description, versus 0.02\% of \nospam{}.
 \end{itemize}
 
-\subsection{UIT-ViSD4SA and VietTrust-Eval -- aspect analysis}
+\subsection{UIT-ViSD4SA --- Training ReviewInsight}
 
-\textbf{UIT-ViSD4SA} \cite{visd4sa}: 11,122 smartphone feedback comments (7,785/1,112/2,225), 35,396 spans labeled with 10 aspects (screen, camera, features, battery, performance, storage, design, price, general, service \& accessories) and three polarities; 515 Train comments hold two polarities for one aspect, so labels are multi-label per polarity. We do \emph{not} use UIT-ViSFD \cite{visfd}: the two corpora share 10,093 comments but only 5,398 have a copy in the same-named split, so combining them would leak Test data into training.
+UIT-ViSD4SA \cite{visd4sa} has 11,122 phone comments (7,785/1,112/2,225) with 35,396 text spans labelled with 10 aspects (screen, camera, features, battery, performance, storage, design, price, general, service \& accessories) and three polarities; a comment may praise and criticise the same aspect, so the task is multi-label. We do \emph{not} use UIT-ViSFD \cite{visfd}: the two share 10,093 comments but only 5,398 sit in the same split, so merging them would leak test data into training.
 
-\textbf{VietTrust-Eval} (team-annotated, since ViSpamReviews has no aspect labels and UIT-ViSD4SA is out of domain): a fixed sample (seed 2026) of 40 Train products in the category ``Điện Thoai - Máy Tính'' (phones and computers), all 386 of their Train reviews to be labeled with aspects (dev: 10 products, 84 reviews; test: 30 products, 302 reviews). Two annotators work independently, \emph{blind to spam labels and predictions}, then compute Cohen's $\kappa$ and adjudicate; test is annotated only after the design freeze. The original spam labels (test: 214 \nospam{}, 3 \spamA{}, 28 \spamB{}, 57 \spamC{}) act as a ``perfect filter''; ViSpamReviews Dev and Test are not used. Each review also gets a product-match label (\texttt{MATCH}/\texttt{MISMATCH}/\texttt{NONE}); \textbf{VietTrust-Swap} pairs every review with another product of its subset (seed 2027; 84/302 pairs) and relabels it --- a stress test only.
+\subsection{Team-Built Data}
 
-\textbf{Preprocessing}, identical in training and serving: NFC and whitespace normalization; keep case, emoji, repeated characters, teencode (spam cues); no stopword removal (it destroys ``đúng quảng cáo'' = ``as advertised''); RDRSegmenter \cite{vncorenlp} for PhoBERT.
+\textbf{VietTrust-Eval.} No dataset has both spam and aspect labels, so we pick 40 phone, computer and accessory products from the ViSpamReviews training set and label aspects for all 386 of their reviews (10 products, 84 reviews for tuning; 30 products, 302 reviews for testing). Their ReviewGuard predictions come from a model that never saw that product. Two members label independently, without seeing spam labels or predictions, compute Cohen's $\kappa$ and then reconcile; each review also gets a product-match label. \textbf{VietTrust-Swap} pairs each review with another product from the same set and re-labels the match, mixed with the real items: a controlled test of MatchGate, not a measure of real-world frequency.
+
+\textbf{VietTrust-Live.} ViSpamReviews dates from about 2021, so we collect up to 300 more reviews from 2025--2026 for 20 products through the marketplace's public API, only if its terms of use and \texttt{robots.txt} allow it. User names and IDs are dropped on receipt; two members assign the four spam classes. It is used only for RQ3 and the demo, never for training.
+
+\textbf{Preprocessing} is identical in training and serving: Unicode and whitespace normalisation; emoji, repeated characters and teencode are kept because they are spam signals; stop words are not removed (that would lose the meaning of ``as advertised''); word segmentation with RDRSegmenter \cite{vncorenlp}.

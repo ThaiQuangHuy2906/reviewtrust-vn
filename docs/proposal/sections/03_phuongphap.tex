@@ -2,79 +2,74 @@
 
 \subsection{Kiến trúc VietTrust}
 
-Theo Hình~\ref{fig:pipeline}, chỉ ReviewGuard và ReviewInsight học từ dữ liệu; các khối còn lại là quy tắc cố định, có phiên bản và kiểm thử, nên mọi con số đều giải thích được.
+Trong Hình~\ref{fig:pipeline}, chỉ hai khối xanh học từ dữ liệu; khối xám là quy tắc cố định có kiểm thử, nên mỗi con số trong báo cáo đều truy được về review gốc.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
-\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
-    font=\footnotesize,
-    box/.style={draw=HCMUSBlue, rounded corners=2pt, fill=LightBlueBg, align=center, minimum height=1.0cm, inner sep=3pt},
+    font=\small,
+    box/.style={draw=HCMUSBlue, rounded corners=2pt, fill=LightBlueBg, align=center, minimum height=1.1cm, minimum width=2.5cm, inner sep=4pt},
     rule/.style={box, fill=gray!10, draw=gray!70},
-    side/.style={rule, minimum height=0.5cm, minimum width=4.2cm},
+    io/.style={box, fill=white, draw=gray!70},
+    note/.style={rule, minimum height=0.6cm, minimum width=0pt, font=\footnotesize},
     arr/.style={-{Stealth[length=2mm]}, thick, color=DarkNavy},
-    node distance=0.45cm]
-    \node[box] (in) {Sản phẩm\\+ review};
-    \node[box, right=of in] (guard) {\textbf{ReviewGuard}\\M4 / M5};
-    \node[rule, right=of guard] (route) {Định tuyến};
-    \node[box, right=1.45cm of route] (ins) {\textbf{ReviewInsight}\\khía cạnh\#cực};
-    \node[rule, right=of ins] (gate) {MatchGate\\khớp sản phẩm?};
-    \node[rule, right=of gate] (agg) {Tổng hợp\\($\geq 2$ review)};
-    \node[box, right=of agg, fill=HCMUSBlue!12] (out) {Báo cáo\\sản phẩm};
-    \node[side, below=0.35cm of ins] (svc) {\spamB: ReviewInsight $\to$ phần dịch vụ};
-    \node[side, below=0.2cm of svc] (flag) {\spamA, \spamC, \texttt{MIXED}: chỉ đếm};
-    \node[rule, minimum height=0.5cm, above=0.3cm of agg] (mis) {\texttt{MISMATCH}: chỉ đếm};
+    node distance=0.7cm]
+    \node[io] (in) {Sản phẩm\\+ các review};
+    \node[box, right=of in] (guard) {\textbf{ReviewGuard}\\lọc spam};
+    \node[rule, right=of guard] (route) {Phân nhóm\\review};
+    \node[box, right=1.3cm of route] (ins) {\textbf{ReviewInsight}\\khía cạnh, cảm xúc};
+    \node[rule, below=1.25cm of ins] (gate) {\textbf{MatchGate}\\khớp sản phẩm?};
+    \node[rule, left=of gate] (agg) {Tổng hợp\\($\geq 2$ review)};
+    \node[io, left=of agg] (out) {\textbf{Báo cáo}\\sản phẩm};
+    \node[note, above=0.45cm of route] (svc) {nhóm dịch vụ $\to$ phần dịch vụ; nhóm đáng ngờ, chưa rõ: chỉ đếm};
+    \node[note, below=0.45cm of gate] (mis) {review về sản phẩm khác: chỉ đếm};
     \draw[arr] (in) -- (guard); \draw[arr] (guard) -- (route);
-    \draw[arr] (route) -- node[above, font=\scriptsize]{\nospam} (ins);
+    \draw[arr] (route) -- node[above, font=\scriptsize]{nhóm SP} (ins);
     \draw[arr] (ins) -- (gate); \draw[arr] (gate) -- (agg); \draw[arr] (agg) -- (out);
-    \draw[arr] (gate.north) |- (mis.west);
-    \draw[arr] (mis.east) -| (out.north);
-    \draw[arr] (route.south) |- (svc.west);
-    \draw[arr] (route.south) |- (flag.west);
-    \draw[thick, color=DarkNavy] (svc.east) -| (out.south |- svc.east);
-    \draw[thick, color=DarkNavy] (flag.east) -| (out.south |- svc.east);
-    \draw[arr] (out.south |- svc.east) -- (out.south);
-\end{tikzpicture}}
-\caption{Luồng xử lý của VietTrust; khối xám là quy tắc tất định, khối xanh là mô hình học máy}
+    \draw[arr] (route) -- (svc);
+    \draw[arr] (gate) -- (mis);
+\end{tikzpicture}
+\caption{Luồng xử lý của VietTrust; khối xanh là mô hình học máy, khối xám là quy tắc cố định, khối trắng là đầu vào và đầu ra (SP: sản phẩm)}
 \label{fig:pipeline}
 \end{figure}
 
 \subsection{ReviewGuard: phân loại review spam}
 
-Nhóm so sánh tám mô hình trên cùng giao thức: \textbf{M0} luôn đoán \nospam{} (mức sàn); \textbf{M1}, \textbf{M2} TF-IDF n-gram từ và ký tự + Logistic Regression / Linear SVM; \textbf{M3} 12 đặc trưng thủ công (độ dài, emoji, ký tự lặp\ldots) + LightGBM \cite{lightgbm}; \textbf{M1c} M1 + tín hiệu chép mô tả + danh mục (đối chứng ngữ cảnh rẻ); \textbf{M4} PhoBERT-base \cite{phobert} chỉ đọc review (mặc định của ứng dụng); \textbf{M5} ContextTrust, mô hình đề xuất; \textbf{R1} công thức PhoBERT của tác giả chạy 3 seed để tái lập bài báo.
+Bảng~\ref{tab:models} liệt kê các mô hình từ đơn giản đến phức tạp, cùng một giao thức đánh giá (Mục~\ref{sec:protocol}).
 
-\textbf{ContextTrust (M5).} Mô tả được tách thành các cửa sổ tối đa 254 token không cắt ngang từ; nếu có hơn $K=4$ cửa sổ thì dùng 4 cửa sổ cách đều từ đầu tới cuối. Vì chỉ có 1.669 mô tả khác nhau, \emph{bộ mã hóa mô tả được đóng băng} và lưu sẵn vector (chi phí gần bằng M4, ít khả năng ghi nhớ sản phẩm). Vector review $r$ (PhoBERT tinh chỉnh) chọn phần mô tả liên quan bằng attention:
-\begin{equation}
-    a_j=\operatorname{softmax}_j\!\Big(\tfrac{r^\top d_j}{\sqrt{256}}\Big),\quad d=\sum_j a_j d_j,\quad
-    z=\big[r;\,d;\,|r-d|;\,r\odot d;\,c;\,s\big]\in\mathbb{R}^{1057},
-\end{equation}
-với $d_j$ là vector chiếu của cửa sổ $j$, $c$ là embedding danh mục, $s$ là tỉ lệ n-gram của review có trong mô tả; $z$ qua một MLP cho ra bốn logit.
+\begin{table}[!tbp]
+    \centering
+    \caption{Các mô hình ReviewGuard}
+    \label{tab:models}
+    \small
+    \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{7.2cm} Y}
+        \toprule
+        \textbf{Mã} & \textbf{Mô hình} & \textbf{Lý do chọn} \\
+        \midrule
+        M0 & Luôn đoán \nospam{} & Mức sàn \\
+        M1, M2 & TF-IDF (từ, ký tự) + Logistic Regression / Linear SVM, có và không có trọng số lớp & Mạnh với văn bản ngắn, giải thích được \\
+        M3 & 12 đặc trưng hình thức (độ dài, emoji, ký tự lặp\ldots) + LightGBM \cite{lightgbm} & Dấu hiệu hình thức có đủ không? \\
+        M4 & PhoBERT-base \cite{phobert} chỉ đọc review & Mô hình ngôn ngữ tiếng Việt chuẩn; mặc định của ứng dụng \\
+        M5 & ContextTrust: PhoBERT + mô tả + danh mục & Mô hình đề xuất cho RQ2 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-\textbf{Mất cân bằng lớp.} Nhóm so sánh năm hàm mất mát cho PhoBERT: cross-entropy (CE), CE có trọng số \texttt{balanced} như tác giả, CE có trọng số căn bậc hai có chặn, Focal Loss \cite{focal}, Logit Adjustment \cite{logitadj}; chọn theo macro-F1 với ràng buộc F1 của \spamA{}, \spamB{} không giảm quá 0{,}05 so với CE.
+\textbf{ContextTrust (M5).} Mô tả được chia thành tối đa bốn đoạn và mã hóa \emph{một lần} bằng PhoBERT đóng băng (chỉ có 1.669 mô tả khác nhau), nên M5 tốn gần như M4 và khó ghi nhớ sản phẩm hơn. Vector review $r$ chọn đoạn mô tả liên quan bằng cơ chế chú ý, $d=\sum_j \operatorname{softmax}_j(r^\top d_j/\sqrt{256})\,d_j$; bộ phân loại nhận $r$, $d$, $|r-d|$, $r\odot d$, vector danh mục và tỉ lệ chữ của review trùng mô tả.
 
-\subsection{Định tuyến, ReviewInsight, MatchGate và tổng hợp}
+\textbf{Mất cân bằng lớp.} Ngoài cross-entropy thường, nhóm thử trọng số ngược tần suất lớp (như tác giả) và logit adjustment \cite{logitadj}; một cách chỉ được chọn nếu macro-F1 tăng hơn mức dao động giữa các lần chạy.
 
-\textbf{Định tuyến.} Mỗi review vào đúng một nhóm: \nospam{} cao nhất và tổng ba lớp spam $\leq 50\%$ $\to$ \emph{sản phẩm}; \nospam{} cao nhất nhưng tổng ba lớp spam $>50\%$ (\texttt{MIXED\_EVIDENCE}) $\to$ \emph{chưa rõ ràng}; \spamB{} cao nhất $\to$ \emph{dịch vụ}; \spamA{} hoặc \spamC{} cao nhất $\to$ \emph{cần thận trọng}. Không review nào bị xóa; mọi nhóm đều được đếm.
+\subsection{Phân nhóm, ReviewInsight, MatchGate và tổng hợp}
 
-\textbf{ReviewInsight.} Ba mô hình đa nhãn (30 nhãn khía cạnh\#cực) học trên UIT-ViSD4SA: \textbf{I0} từ điển khía cạnh và từ cảm xúc khai thác từ span Train, kèm luật phủ định; \textbf{I1} TF-IDF + 30 Logistic Regression; \textbf{I2} PhoBERT-base với 30 đầu ra sigmoid. Siêu tham số, ngưỡng chọn trên Dev của UIT-ViSD4SA; mô hình chạy thật chọn trên VietTrust-Eval dev. Review được tách mệnh đề theo dấu câu và liên từ (``nhưng''\ldots); với mỗi cặp dự đoán, mệnh đề điểm cao nhất là \emph{bằng chứng}.
+\textbf{Phân nhóm.} Theo xác suất của ReviewGuard, mỗi review vào đúng một nhóm: \emph{sản phẩm} nếu xác suất \nospam{} từ 0,5 trở lên; \emph{chưa rõ} nếu \nospam{} cao nhất nhưng dưới 0,5; \emph{dịch vụ} nếu \spamB{} cao nhất; \emph{đáng ngờ} nếu \spamA{} hoặc \spamC{} cao nhất. Không review nào bị xóa; mọi nhóm đều được đếm và xem lại được.
 
-\textbf{MatchGate.} Review về sản phẩm khác (``màn hình 4K'' trên trang tai nghe) có thể không mang nhãn spam nào, và $p_{\text{NO}}$ không đo mức khớp với sản phẩm. MatchGate lấy loại sản phẩm từ tên hoặc mô tả (danh sách loại viết tay, đóng băng khi chốt thiết kế); review trong nhóm sản phẩm nhắc loại sản phẩm không liên quan, hoặc nói về khía cạnh mà loại này không thể có, là \texttt{MISMATCH} và được để riêng, chỉ đếm (nếu không đạt quy tắc trên dev thì chỉ hiển thị). Review còn lại vẫn được dùng; nhãn spam không đổi.
+\textbf{ReviewInsight.} Phân loại đa nhãn trên 30 nhãn (10 khía cạnh $\times$ 3 cực cảm xúc), ví dụ ``pin -- tích cực''. Nhóm so sánh mức nền (luôn đoán ``đánh giá chung -- tích cực''), từ điển khía cạnh kèm luật phủ định, TF-IDF + Logistic Regression và PhoBERT. Review được tách thành mệnh đề theo dấu câu, liên từ; với mỗi nhãn, mệnh đề điểm cao nhất là \emph{bằng chứng}.
 
-\textbf{Tổng hợp.} Gọi $P$ là nhóm sản phẩm và $\hat Y_i$ là các cặp dự đoán của review $i$. Số review nêu khía cạnh $a$ với cực $\pi$ là
-\begin{equation}
-    n(a,\pi)=\big|\{\,i\in P:(a,\pi)\in\hat Y_i\,\}\big|;
-\end{equation}
-Cặp $(a,+)$ là \emph{điểm mạnh} khi $n(a,+)\geq m_{\min}$, $(a,-)$ là \emph{điểm yếu} khi $n(a,-)\geq m_{\min}$, với $m_{\min}=2$ cố định trước. Mỗi nhận định hiện số đếm (``3/4 review''), tối đa ba review bằng chứng, câu theo mẫu cố định; khía cạnh dịch vụ \& phụ kiện đếm trên nhóm sản phẩm và nhóm dịch vụ, chỉ hiện ở phần dịch vụ. Cảnh báo khi dưới 5 review dùng được, hơn nửa số review bị để riêng, hoặc danh mục chưa kiểm định; không có điểm tin cậy.
+\textbf{MatchGate.} Review có thể không phải spam nhưng nói về sản phẩm khác (``màn hình 4K'' trên trang tai nghe); ReviewGuard không được huấn luyện cho trường hợp này. MatchGate lấy loại sản phẩm từ tên hoặc mô tả theo danh sách do nhóm soạn, cố định trước khi đánh giá, và để riêng review nhắc loại sản phẩm không liên quan hoặc khía cạnh mà loại này không thể có. Nếu không đạt yêu cầu trên tập tinh chỉnh, nó chỉ hiển thị cảnh báo.
 
-\subsection{Giao thức đánh giá ba tầng}
+\textbf{Tổng hợp.} Với $P$ là nhóm sản phẩm và $\hat Y_i$ là các nhãn dự đoán của review $i$, số review nêu khía cạnh $a$ với cực $\pi$ là $n(a,\pi)=|\{i\in P:(a,\pi)\in\hat Y_i\}|$; $(a,+)$ thành \emph{điểm mạnh} khi $n(a,+)\geq 2$ (tương tự cho \emph{điểm yếu}). Mỗi nhận định hiện số đếm (``3/4 review''), tối đa ba review bằng chứng và câu theo mẫu cố định; báo cáo cảnh báo khi dưới 5 review dùng được hoặc hơn nửa số review bị để riêng.
+
+\subsection{Giao thức đánh giá}
 \label{sec:protocol}
 
-\textbf{Tầng A -- ReviewGuard.} Độ đo chính
-\begin{equation}
-    \text{Macro-F1}=\frac{1}{4}\sum_{k=1}^{4}\frac{2P_kR_k}{P_k+R_k},
-\end{equation}
-với $P_k$, $R_k$ là precision, recall của lớp $k$; kèm F1 từng lớp, ma trận nhầm lẫn, NLL, Brier, ECE; notebook của tác giả \cite{vispam_repo} dùng đúng công thức này trên cùng 3.963 dòng Test. Mọi lựa chọn dựa trên CV trong Train, chia \emph{theo dòng} và \emph{theo nhóm sản phẩm}. M5 vào ứng dụng nếu hơn M4 ít nhất 0{,}01 macro-F1 ở \emph{cả hai} cách chia mà lớp hiếm không giảm quá 0{,}03; chỉ kết luận ngữ cảnh có ích khi M5 vẫn hơn bản dùng mô tả bị xáo trộn. Sau khi chốt thiết kế: Dev một lần để hiệu chỉnh (temperature scaling \cite{guo2017}), Test một lần; ba seed, bootstrap theo cụm sản phẩm, độ bền khi bỏ dấu, teencode.
-
-\textbf{Tầng B -- ReviewInsight.} Micro-F1 trên các cặp khía cạnh\#cực (chính), macro-F1, F1 từng khía cạnh, tỉ lệ mệnh đề bằng chứng trùng span gốc; trên UIT-ViSD4SA Test và VietTrust-Eval test (chấm chính trên 214 review \nospam{} thật), mỗi tập một lần.
-
-\textbf{Tầng C -- end-to-end.} Trên 30 sản phẩm VietTrust-Eval test: P0 không lọc; P1 định tuyến bằng ReviewGuard (dự đoán out-of-fold theo nhóm sản phẩm); P2 trọng số mềm $w_i=p_{\text{NO}}(x_i)$; P* định tuyến bằng nhãn spam thật (oracle của nhãn spam); P1+R thêm MatchGate vào P1. Bản chuẩn: nhận định mà ít nhất hai review \nospam{} thật cùng nêu; độ đo: precision/recall nhận định, tỉ lệ bằng chứng đúng và bằng chứng từ review spam, bootstrap theo sản phẩm. RQ9: recall, precision của \texttt{MISMATCH} trên VietTrust-Swap test, tỉ lệ loại nhầm, phần bắt thêm so với ReviewGuard; P1+R so với P1 khi chèn cặp \texttt{MISMATCH} vào báo cáo.
+Mọi lựa chọn mô hình dựa trên kiểm định chéo trong tập huấn luyện với hai cách chia: \emph{theo dòng} (như bộ dữ liệu) và \emph{theo nhóm sản phẩm} (sản phẩm kiểm tra chưa từng gặp khi huấn luyện). Tập phát triển chỉ dùng một lần để hiệu chỉnh xác suất (temperature scaling \cite{guo2017}); mỗi tập kiểm tra chỉ dùng một lần sau khi chốt thiết kế. Mô hình mạng nơ-ron chạy ba lần với ba hạt giống; khoảng tin cậy 95\% tính bằng bootstrap theo sản phẩm; so sánh chính kiểm định với $\alpha=0{,}05$, hiệu chỉnh Holm. Độ đo chính của ReviewGuard là macro-F1 (trung bình F1 của bốn lớp), kèm F1 từng lớp và ma trận nhầm lẫn; thí nghiệm cho từng câu hỏi ở Bảng~\ref{tab:rq}. Với RQ5, bản chuẩn là các nhận định được ít nhất hai review \nospam{} (nhãn thật) cùng nêu; lọc ngẫu nhiên đúng số review ReviewGuard loại là đối chứng bắt buộc, vì bỏ bớt review thôi cũng có thể làm precision tăng.

@@ -1,13 +1,13 @@
 # Hướng dẫn gán nhãn VietTrust-Eval
 
-**Phiên bản:** 3.1.0 · **Ngày:** 18/10/2026 · **Áp dụng cho:** vòng hiệu chỉnh (50 bình luận UIT-ViSD4SA Train), tập dev (84 review, 84 cặp ghép chéo) và tập test (302 review, 302 cặp ghép chéo) của VietTrust-Eval và VietTrust-Swap ([DATA_SPEC §14](../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)).
+**Phiên bản:** 3.2.0 · **Ngày:** 18/10/2026 · **Áp dụng cho:** vòng hiệu chỉnh (50 bình luận UIT-ViSD4SA Train), tập dev (84 review, 84 cặp ghép chéo) và tập test (302 review, 302 cặp ghép chéo) của VietTrust-Eval và VietTrust-Swap ([DATA_SPEC §14](../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)), và nhãn spam của VietTrust-Live ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live), §11).
 
 Định nghĩa khía cạnh lấy theo hướng dẫn của UIT-ViSFD/UIT-ViSD4SA (Phan và cộng sự, KSEM 2021; Nguyen và cộng sự, PACLIC 2021 — [REFERENCES](../REFERENCES.md) mục 25–26), để nhãn của nhóm so được với dữ liệu huấn luyện của ReviewInsight. Các mục ghi **[Dự án]** là quy tắc nhóm bổ sung vì bài báo không nói rõ hoặc vì review sàn TMĐT có nhiều loại sản phẩm hơn điện thoại. Sửa hướng dẫn thì tăng phiên bản và ghi vào `reproducibility/decisions.md`; **không sửa sau khi đã bắt đầu gán tập test**.
 
 ## 1. Ba quy tắc không được vi phạm
 
 1. **Gán nhãn mù.** Không xem nhãn spam ViSpamReviews, không xem dự đoán của bất kỳ mô hình nào, không xem nhãn của người kia cho đến khi cả hai nộp xong. Công cụ chỉ hiện: văn bản review, tên sản phẩm, danh mục.
-2. **Tập test chỉ gán sau tag `design-freeze`.** Tập dev gán trước tuần 6.
+2. **Tập test chỉ gán sau tag `insight-freeze`** (mốc G2a, tuần 8); VietTrust-Live chỉ gán sau tag `design-freeze` (G2, tuần 10). Tập dev gán trong tuần 4–7.
 3. **Không đưa văn bản review ra ngoài** (không chụp màn hình gửi nhóm chat, không dán vào issue/PR). Thảo luận bằng `row_id`.
 
 ## 2. Gán gì cho mỗi review
@@ -17,7 +17,7 @@ Với mỗi review, ghi:
 | Trường | Nội dung |
 |---|---|
 | `pairs` | Danh sách cặp `KHÍA_CẠNH#CỰC`, mỗi cặp kèm **span**: đoạn ký tự **ngắn nhất chứa ý kiến** về khía cạnh đó (quy tắc của UIT-ViSD4SA). Một cặp có thể có nhiều span |
-| `match` | Review có khớp với **sản phẩm đang xét** không — **[Dự án]**, xem §10: `MATCH` (có ý kiến về chính sản phẩm này hoặc về đặc tính nó có thể có, kể cả lời khen chung "sản phẩm tốt"), `MISMATCH` (rõ ràng nói về loại sản phẩm khác hoặc đặc tính sản phẩm này không thể có), `NONE` (không có ý kiến nào về sản phẩm: chỉ shop/giao hàng, ký tự loạn, quảng cáo; hoặc không thể quyết định). Dùng cho bản chuẩn phụ `C*_rel` và đánh giá MatchGate |
+| `match` | Gán trong **lượt khớp sản phẩm** riêng (§10), không gán trong lượt khía cạnh. Review có khớp với **sản phẩm đang xét** không — **[Dự án]**: `MATCH` (có ý kiến về chính sản phẩm này hoặc về đặc tính nó có thể có, kể cả lời khen chung "sản phẩm tốt"), `MISMATCH` (rõ ràng nói về loại sản phẩm khác hoặc đặc tính sản phẩm này không thể có), `NONE` (không có ý kiến nào về sản phẩm: chỉ shop/giao hàng, ký tự loạn, quảng cáo; hoặc không thể quyết định). Dùng cho bản chuẩn phụ `C*_rel` và đánh giá MatchGate |
 | `note` | Ghi chú tự do khi phân vân (không chép lại văn bản review) |
 
 Review không có khía cạnh nào thì để `pairs` rỗng. (UIT-ViSFD dùng nhãn `OTHERS` cho trường hợp này; nhóm không dùng nhãn đó.)
@@ -85,22 +85,24 @@ Bài báo chỉ đặt tên ba cực, không định nghĩa; nhóm dùng quy t�
 
 1. **Đọc hướng dẫn** và thống nhất các điểm chưa rõ trước khi bắt đầu.
 2. **Vòng hiệu chỉnh:** mỗi người gán độc lập 50 bình luận UIT-ViSD4SA Train (chọn bằng seed 2026), so với nhãn gốc bằng pair F1 cấp bình luận. Dưới 0,7 thì thảo luận các chỗ sai và làm thêm một vòng 50 bình luận khác. Ghi kết quả vào `reproducibility/agreement.md`.
-3. **Tập dev:** mỗi người gán độc lập 84 review (khía cạnh và `match`) và loại của 10 sản phẩm (§10); tính Cohen's κ cho sự có mặt của từng khía cạnh, κ cho từng cặp (khi đủ mẫu), tỉ lệ khớp tập cực và κ của `match`; rồi cùng thống nhất từng bất đồng (giữ cả hai bản gốc và bản thống nhất). Sau đó làm lượt ghép chéo 84 cặp (§10).
-4. **Tập test (sau `design-freeze`):** như bước 3 với 302 review, 30 sản phẩm và 302 cặp ghép chéo.
-5. Thời gian ước tính: khoảng 30 giây mỗi review và 10 giây mỗi cặp ghép chéo mỗi người (tổng ≈ 4,3 giờ mỗi người); nghỉ sau mỗi 50 mục để giữ chất lượng.
+3. **Tập dev, lượt khía cạnh:** mỗi người gán độc lập khía cạnh cho 84 review và loại của 10 sản phẩm (§10); tính Cohen's κ cho sự có mặt của từng khía cạnh, κ cho từng cặp (khi đủ mẫu), tỉ lệ khớp tập cực; rồi cùng thống nhất từng bất đồng (giữ cả hai bản gốc và bản thống nhất).
+4. **Tập dev, lượt khớp sản phẩm:** 84 mục tự nhiên và 84 mục ghép chéo được trộn ngẫu nhiên (§10); gán `match`, tính κ, thống nhất.
+5. **Tập test (sau `insight-freeze`, tuần 8–10):** như bước 3–4 với 302 review, 30 sản phẩm và 604 mục khớp sản phẩm.
+6. **VietTrust-Live (sau `design-freeze`):** gán nhãn spam theo §11.
+7. Thời gian ước tính mỗi người: khoảng 45 giây mỗi review ở lượt khía cạnh, 10 giây mỗi mục ở lượt khớp sản phẩm, 15 giây mỗi review VietTrust-Live — tổng khoảng 7,6 giờ (kể cả vòng hiệu chỉnh) cộng tối đa 1,25 giờ cho VietTrust-Live; nghỉ sau mỗi 50 mục để giữ chất lượng.
 
 ## 8. Định dạng lưu (riêng tư, trong `data/annotations/`)
 
 Một tệp JSON Lines cho mỗi người và mỗi tập, ví dụ `data/annotations/test.SV1.jsonl`; bản thống nhất là `test.adjudicated.jsonl`. Mỗi dòng (ví dụ minh họa với offset tự đặt):
 
 ```json
-{"row_id": "train:123", "annotator": "SV1", "guideline_version": "3.1.0",
+{"row_id": "train:123", "annotator": "SV1", "guideline_version": "3.2.0",
  "pairs": [{"pair": "FEATURES#POSITIVE", "spans": [[6, 18]]},
            {"pair": "FEATURES#NEGATIVE", "spans": [[25, 40]]}],
- "match": "MATCH", "note": ""}
+ "note": ""}
 ```
 
-Lượt ghép chéo lưu riêng, ví dụ `data/annotations/swap_test.SV1.jsonl`, mỗi dòng `{"row_id": …, "annotator": …, "guideline_version": "3.1.0", "match": "MISMATCH", "note": ""}` (sản phẩm đích lấy từ manifest riêng tư); loại sản phẩm lưu trong `products.SV1.jsonl` với `{"product_index": …, "type": …}`, trong đó `product_index` là thứ tự sản phẩm trong mẫu (0–39, theo manifest). Giá trị `match` sau khi thống nhất chính là `match_gold` trong đặc tả.
+Lượt khớp sản phẩm lưu riêng, ví dụ `data/annotations/match_test.SV1.jsonl`, mỗi dòng `{"item_id": …, "row_id": …, "pairing": "own" | "swap", "annotator": …, "guideline_version": "3.2.0", "match": "MISMATCH", "note": ""}` (sản phẩm đích của mục `swap` lấy từ manifest riêng tư; cột `pairing` bị ẩn trong công cụ, chỉ dùng khi tính kết quả); loại sản phẩm lưu trong `products.SV1.jsonl` với `{"product_index": …, "type": …}`, trong đó `product_index` là thứ tự sản phẩm trong mẫu (0–39, theo manifest). Giá trị `match` sau khi thống nhất chính là `match_gold` trong đặc tả.
 
 Offset là vị trí ký tự (Unicode code point, tính từ 0, `end` không bao gồm) trên **văn bản gốc** của review. Không lưu văn bản review trong tệp nhãn; công cụ đọc văn bản từ dữ liệu gốc qua `row_id`. Mọi tệp trong `data/` bị Git bỏ qua.
 
@@ -117,9 +119,9 @@ Offset là vị trí ký tự (Unicode code point, tính từ 0, `end` không ba
 | "🔥🔥🔥 mua đi mọi người" (bất kỳ) | không gán; `match = NONE` |
 | "Sản phẩm tốt, đáng tiền." (bất kỳ) | `GENERAL#POSITIVE`, `PRICE#POSITIVE`; `match = MATCH` (lời khen chung vẫn là ý kiến về sản phẩm này) |
 
-## 10. Khớp sản phẩm, loại sản phẩm và lượt ghép chéo **[Dự án]**
+## 10. Khớp sản phẩm, loại sản phẩm và lượt khớp sản phẩm **[Dự án]**
 
-Phần này phục vụ MatchGate ([PROJECT_SPEC §6.2](../PROJECT_SPEC.md#62-routing-and-product-match), [ML_SPEC §17.7](../ML_SPEC.md#177-product-match-gate-rq9)). Nhãn `match` **không phải nhãn spam**: một review nói về sản phẩm khác vẫn có thể là bình luận thật.
+Phần này phục vụ MatchGate ([PROJECT_SPEC §6.2](../PROJECT_SPEC.md#62-routing-and-product-match), [ML_SPEC §17.7](../ML_SPEC.md#177-product-match-gate-rq5b)). Nhãn `match` **không phải nhãn spam**: một review nói về sản phẩm khác vẫn có thể là bình luận thật.
 
 **Quy tắc `match`.**
 
@@ -129,4 +131,17 @@ Phần này phục vụ MatchGate ([PROJECT_SPEC §6.2](../PROJECT_SPEC.md#62-ro
 
 **Loại sản phẩm.** Mỗi sản phẩm của VietTrust-Eval được gán đúng một loại trong danh sách cố định: điện thoại; máy tính bảng, máy đọc sách; laptop, máy tính để bàn; màn hình máy tính; tai nghe, loa; sạc, cáp, pin dự phòng; ốp lưng, kính cường lực, miếng dán; giá đỡ, gậy chụp ảnh; chuột, bàn phím; thẻ nhớ, USB, ổ cứng; linh kiện máy tính khác; thiết bị mạng; máy in, mực in; đĩa CD/DVD; phần mềm; đồng hồ thông minh; khác. Danh sách loại trong `configs/relevance/product_types_v1.yaml` dùng đúng các tên này.
 
-**Lượt ghép chéo (VietTrust-Swap).** Làm sau lượt chính của cùng tập. Công cụ hiện một review kèm **tên và danh mục của một sản phẩm khác** trong cùng tập (theo manifest, seed 2027); người gán chỉ ghi `match` so với sản phẩm hiện trên màn hình, theo đúng quy tắc trên. Việc bị ghép chéo không có nghĩa là review sai sản phẩm: review khen pin điện thoại A ghép với điện thoại B vẫn là `MATCH`. Giữ nguyên ba quy tắc ở §1 (gán mù, tập test sau `design-freeze`, không đưa văn bản ra ngoài).
+**Lượt khớp sản phẩm.** Làm sau lượt khía cạnh của cùng tập. Công cụ trộn ngẫu nhiên (seed cố định) hai loại mục: review đi với **chính sản phẩm của nó** và review đi với **một sản phẩm khác** trong cùng tập (VietTrust-Swap, theo manifest, seed 2027). Màn hình chỉ hiện văn bản review kèm tên và danh mục của sản phẩm, không cho biết mục nào bị ghép chéo. Người gán ghi `match` so với sản phẩm hiện trên màn hình, theo đúng quy tắc trên. Việc bị ghép chéo không có nghĩa là review sai sản phẩm: review khen pin điện thoại A ghép với điện thoại B vẫn là `MATCH`. Hạn chế chọn `NONE` cho những trường hợp chỉ hơi khó; `NONE` dành cho review không có ý kiến về sản phẩm hoặc thật sự không quyết định được. Giữ nguyên ba quy tắc ở §1.
+
+## 11. Nhãn spam cho VietTrust-Live **[Dự án]**
+
+VietTrust-Live là bộ review gần đây nhóm tự thu thập ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live)). Mỗi review được gán đúng một trong bốn lớp của ViSpamReviews, theo định nghĩa của bộ dữ liệu ([DATA_SPEC §4](../DATA_SPEC.md#4-labels)); không xem dự đoán của mô hình.
+
+| Lớp | Khi nào | Ví dụ (nhóm tự viết) |
+|---|---|---|
+| `NO-SPAM` | Review bình thường, nói về sản phẩm, đúng với trải nghiệm thực tế | "Pin dùng được cả ngày, loa hơi nhỏ." |
+| `SPAM-1` | Review giả nhằm đánh lừa: khen/chê không liên quan sản phẩm thật, khen quá mức theo khuôn mẫu, chép nguyên đoạn mô tả | "Sản phẩm tuyệt vời 10 điểm, mọi người mua ngay đi" (không nói gì về sản phẩm) |
+| `SPAM-2` | Chỉ nói về thương hiệu, người bán, giao hàng, đóng gói | "Shop giao nhanh, đóng gói kỹ." |
+| `SPAM-3` | Không phải review: ký tự vô nghĩa, emoji, quảng cáo, link | "🔥🔥🔥 inbox shop để nhận mã giảm giá" |
+
+Phân vân giữa `NO-SPAM` và `SPAM-1` thì chọn `NO-SPAM` và ghi `note`: lớp `SPAM-1` chỉ dùng khi có dấu hiệu rõ. Sau khi cả hai gán xong: tính Cohen's κ bốn lớp, rồi thống nhất. Lưu trong `data/annotations/live.SV1.jsonl` với `{"live_id": …, "annotator": …, "guideline_version": "3.2.0", "spam_label": …, "note": ""}`.

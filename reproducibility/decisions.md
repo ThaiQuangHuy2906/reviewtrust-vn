@@ -5,7 +5,7 @@ Every decision that adds to, changes or interprets the specification is recorded
 Template for a new entry:
 
 ```markdown
-### D-22 — <short title>
+### D-28 — <short title>
 - Date / owner: YYYY-MM-DD / <name>
 - Context: <what forced the decision>
 - Decision: <what was decided>
@@ -51,11 +51,19 @@ Template for a new entry:
 ### D-22 — Product-match gate MatchGate (v3.1.0)
 - Date / owner: 2026-10-18 / Thái Quang Huy, Nguyễn Văn Minh
 - Context: a team member's addendum ("Context-Aware Product–Review Relevance") pointed out that a fluent review about another product is not one of the four ViSpamReviews labels and that `p_NO` is not a product-match probability. The ViSpamReviews guideline does put "praise unrelated to the actual product" under `SPAM-1`, so part of the problem is already covered by ReviewGuard, but not all of it. Recorded before any data was used for modelling.
-- Decision: add MatchGate `relevance_v1` (rule-based, no learned parameters, product-type list frozen at G2) on the product bucket; `MISMATCH` → new bucket `context_mismatch`, counted and shown, never evidence; `MATCH`/`UNCERTAIN` stay in the product bucket; runtime mode `active` only if the dev rule of ML_SPEC §17.7 passes, else `display_only`. Ground truth: a three-way `match_gold` label on the 386 VietTrust-Eval reviews and the VietTrust-Swap stress test (386 re-paired reviews, seed 2027). New RQ9, policies P1+R and P1+R*, exploratory end-to-end comparison; C4 stays the only pre-registered end-to-end comparison.
+- Decision: add MatchGate `relevance_v1` (rule-based, no learned parameters, product-type list frozen at G2) on the product bucket; `MISMATCH` → new bucket `context_mismatch`, counted and shown, never evidence; `MATCH`/`UNCERTAIN` stay in the product bucket; runtime mode `active` only if the dev rule of ML_SPEC §17.7 passes, else `display_only`. Ground truth: a three-way `match_gold` label on the 386 VietTrust-Eval reviews and the VietTrust-Swap stress test (386 re-paired reviews, seed 2027). New research question (number 9 in v3.1.0, RQ5b since v3.2.0), policies P1+R and P1+R*, exploratory end-to-end comparison; C4 stays the only pre-registered end-to-end comparison.
 - Not adopted from the addendum: a separate train/dev/test relevance corpus and a trained pairwise model (C2) — no labelled pairs at scale and beyond the two-person budget (kept under "Later"); sending `UNCERTAIN` reviews out of the product bucket — generic reviews would be lost and the report starved.
 - Alternatives considered: listed in PROJECT_SPEC §12 (D-22).
 - Affects: PROJECT_SPEC §0, §3.4, §4, §5, §6.2–§6.3, §7, §12–§13; DATA_SPEC §14; ML_SPEC §9, §17; SYSTEM_SPEC §1–§5, §8; annotation guideline 3.1.0; proposal.
 - Evidence: `reproducibility/INSIGHT_DATA_FACTS.json` (`viettrust_swap_*`), `docs/history/ADDENDUM_v3.1.0_VI.md`.
+
+### D-23 to D-27 — Third review: methodology fixes, scope tiers, own data (v3.2.0)
+- Date / owner: 2026-10-18 / Thái Quang Huy, Nguyễn Văn Minh
+- Context: an independent strict review (course rubric, ML methodology, proposal readability) before submitting the proposal. Recorded before any data was used for modelling.
+- Decision: product groups for group CV (D-23); five RQs and Minimum / Target / Extension tiers, with R1, P2, losses L3/L4 and three M5 controls moved to Extension (D-24); VietTrust-Live recent-review set and product-page import, gated by a terms check (D-25); early freeze G2a so test labelling happens in weeks 8–10 (D-26); product-evidence contamination, the P_rand control and pooled claim precision for C4 (D-27). Also: M5 gets its own learning-rate grid; M1w/M2w join classical selection; the best classical model and M1c run on the 3-fold manifests; loss replaces L0 only beyond seed variation; the shuffled-description control recomputes the copy signal and has a pre-registered bootstrap criterion; RQ2 gets a paired product-cluster bootstrap under CV; bootstrap p-values with α = 0.05 and Holm for C1–C2; the I0 lexicon is edited from UIT data only; a majority-pair baseline IB; MatchGate's type list and its runtime rule use separate halves of dev; match labels are given in one shuffled pass mixing natural and swap items; realistic annotation times.
+- Alternatives considered: listed per decision in PROJECT_SPEC §12; cutting MatchGate entirely was considered and rejected (it stays in Target, removable by the cut order).
+- Affects: PROJECT_SPEC §4–§5, §7–§13; DATA_SPEC §6, §14–§15; ML_SPEC §3, §5, §7–§12, §16–§17; SYSTEM_SPEC §3.6; annotation guideline 3.2.0; ROADMAP; proposal.
+- Evidence: `reproducibility/DATA_FACTS.json` (`product_groups`, regenerated group-fold supports).
 
 ### Pending entries (fill in when they happen)
 
@@ -65,4 +73,5 @@ Template for a new entry:
 - ROADMAP N10: M5 promotion decision with the numbers of ML_SPEC §7.4.
 - ROADMAP N15: runtime ReviewInsight model choice (ML_SPEC §16.6).
 - ROADMAP N19: MatchGate runtime mode (`active` or `display_only`) with the dev numbers of ML_SPEC §17.7.
-- ROADMAP T01: instructor feedback on the proposal.
+- ROADMAP T01: instructor feedback on the proposal, and a written copy of the page-limit permission (D-19).
+- ROADMAP D10: marketplace terms-of-use and robots check for VietTrust-Live and the product import (result, date, links).

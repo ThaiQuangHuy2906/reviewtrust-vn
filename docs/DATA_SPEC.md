@@ -1,16 +1,17 @@
 # VietTrust — Data Specification
 
-**Contract version:** 3.1.0 · **Date:** 2026-10-18 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample and the VietTrust-Swap pairing by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
+**Contract version:** 3.2.0 · **Date:** 2026-10-18 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample and the VietTrust-Swap pairing by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
 
 This file controls data facts. If a downloaded artifact disagrees with it, stop, record the discrepancy, regenerate the facts file and update this file before training.
 
-VietTrust uses three datasets, each for one job:
+VietTrust uses two public datasets and builds two of its own, each for one job:
 
 | Dataset | Job | Sections |
 |---|---|---|
 | ViSpamReviews v2 | Train and evaluate ReviewGuard (four spam labels) | §1–§12 |
 | UIT-ViSD4SA | Train and evaluate ReviewInsight (aspect × sentiment) | §13 |
 | VietTrust-Eval (team-annotated, private) | In-domain evaluation of ReviewInsight, of MatchGate and of the end-to-end product report; includes the VietTrust-Swap stress test | §14 |
+| VietTrust-Live (team-collected and annotated, private) | Out-of-time check of ReviewGuard on recent marketplace reviews; demo products | §15 |
 
 ## 1. Sources
 
@@ -21,7 +22,7 @@ VietTrust uses three datasets, each for one job:
 | Data + code | <https://github.com/sonlam1102/vispamdetection> (`dataset/`, `baseline/`, `meta-data/`) |
 | Gated mirrors | Hugging Face `sonlam1102/vispamdetection` (v1) and `sonlam1102/vispamdetection2` (v2) |
 
-Use v2: it adds product metadata, which RQ3 needs. v1 is used only for literature context. Sources for the aspect layer are in §13.
+Use v2: it adds product metadata, which RQ2 needs. v1 is used only for literature context. Sources for the aspect layer are in §13.
 
 ## 2. Acquisition and fingerprints
 
@@ -125,7 +126,7 @@ Rules: never train on these 34 rows silently; report the 11 Test rows once as a 
 
 ✔ `P_raw` contains 1,716 products (`product_key`): Shopee 766 products / 10,843 rows, Tiki 950 / 9,027. The v2 paper says metadata came from Shopee; the artifact shows both platforms. Record this discrepancy.
 
-✔ Reviews per product: median 14, mean 11.6, max 25. ✔ 1,669 unique descriptions for 1,716 products: a description identifies its product almost uniquely.
+✔ Reviews per product: median 14, mean 11.6, max 25. ✔ 1,669 unique descriptions for 1,716 products, but one description is shared by up to 19 products (a Tiki boilerplate text). ✔ In `P_bench` Train, joining products that share a normalized description gives 1,637 groups from 1,684 products; 25 groups hold several products (72 products, 530 rows; the largest has 19 products and 133 rows). Product-group CV uses these groups (ML_SPEC §5.1, D-23).
 
 ✔ Product overlap in `P_bench` (no labels used):
 
@@ -181,7 +182,7 @@ Statistics that could influence modelling choices are computed on `P_bench` Trai
 
 - 1.25% of Train reviews exceed 100 syllables; none exceeds 182. Review truncation at 256 PhoBERT tokens should be rare — confirm with the pinned tokenizer.
 - 73.7% of descriptions exceed 200 syllables, so most need more than one 256-token window (ML_SPEC §6.2).
-- ✔ **Copy-paste signal.** Share of the review's character 5-grams that also occur in its product description, mean by class: NO-SPAM 0.092, SPAM-1 0.248, SPAM-2 0.102, SPAM-3 0.058. Containment above 0.8 occurs in 10.4% of SPAM-1 reviews and 0.02% of NO-SPAM reviews. This motivates context features beyond product identity (ML_SPEC §4.3, §6).
+- ✔ **Copy-paste signal.** Share of the review's character 5-grams that also occur in its product description, mean by class: NO-SPAM 0.092, SPAM-1 0.248, SPAM-2 0.102, SPAM-3 0.058. Containment above 0.8 occurs in 10.4% of SPAM-1 reviews and 0.02% of NO-SPAM reviews. This motivates context features beyond product identity (ML_SPEC §4.3, §6). These facts are computed by `scripts/data_facts.py` on lowercased, whitespace-collapsed raw text; the model feature (ML_SPEC §4.3) uses the step-3 text of §9.1, so its values may differ slightly.
 - ✔ Rating: 93.3% of Train reviews have 5 stars. Rating is not a core input.
 
 Required EDA figures for the report (Train only): class distribution; length histograms by class (log scale); platform × class and category × class bars; copy-containment by class; reviews per product; top n-grams per class after removing PII; examples per class (redacted).
@@ -229,7 +230,7 @@ At serving time, missing or unusable descriptions route to M4 with a warning (SY
 
 | Public in the repository | Private (`data/`, `artifacts/` or private storage) |
 |---|---|
-| Schema description, aggregate counts, `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, fold- and sample-manifest **hashes**, annotation guideline, agreement statistics, configs, aggregate metrics, figures without raw text | Raw/processed rows, fold manifests with row IDs, the VietTrust-Eval and VietTrust-Swap manifests and annotations, product keys per row, predictions, logits, duplicate lists, access tokens |
+| Schema description, aggregate counts, `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, fold- and sample-manifest **hashes**, annotation guideline, agreement statistics, configs, aggregate metrics, figures without raw text | Raw/processed rows, fold manifests with row IDs, the VietTrust-Eval and VietTrust-Swap manifests and annotations, VietTrust-Live rows and labels, product keys per row, predictions, logits, duplicate lists, access tokens |
 
 `.gitignore` is not a security control; run a secret and data scan before every release (SYSTEM_SPEC §6, §9.3).
 
@@ -306,7 +307,7 @@ UIT-ViSFD (Phan et al., KSEM 2021; 11,122 comments, comment-level labels; `https
 
 ### 14.1 Purpose
 
-ViSpamReviews has no aspect labels and UIT-ViSD4SA has no spam labels or product grouping. VietTrust-Eval adds aspect × sentiment labels to every Train review of a sample of ViSpamReviews products, so one set measures ReviewInsight on marketplace text (RQ7) and the effect of ReviewGuard on product summaries (RQ8) with the corpus's own spam labels as the routing oracle. A three-way product-match label on the same reviews and the VietTrust-Swap pairs (§14.6) measure MatchGate (RQ9).
+ViSpamReviews has no aspect labels and UIT-ViSD4SA has no spam labels or product grouping. VietTrust-Eval adds aspect × sentiment labels to every Train review of a sample of ViSpamReviews products, so one set measures ReviewInsight on marketplace text (RQ4) and the effect of ReviewGuard on product summaries (RQ5a) with the corpus's own spam labels as the routing oracle. A three-way product-match label on the same reviews and the VietTrust-Swap pairs (§14.6) measure MatchGate (RQ5b).
 
 ### 14.2 Sample (frozen)
 
@@ -335,19 +336,19 @@ SPAM-1 appears only 4 times; VietTrust-Eval cannot evaluate SPAM-1 handling and 
 1. Guideline = the UIT-ViSFD/UIT-ViSD4SA aspect definitions and span rule, with project rules for polarity and for marketplace cases, written in Vietnamese with the team's own examples: [`docs/annotation/HUONG_DAN_GAN_NHAN.md`](annotation/HUONG_DAN_GAN_NHAN.md). Aspects that do not fit a product (for example `CAMERA` for a keyboard) are simply absent. The guideline is frozen once test annotation starts.
 2. Unit = one review. Label = set of `ASPECT#POLARITY` pairs plus, for each pair, one or more shortest character spans that express it.
 3. Calibration round: both annotators label the same 50 UIT-ViSD4SA **Train** comments and compare with the gold labels; discuss differences; repeat once if pair agreement with gold is below 0.7 F1.
-4. Main round: both annotators independently label the reviews **blind to the ViSpamReviews label, to every model prediction and to each other**; dev first (before G1), test only **after the design freeze** (G2), so no design choice can see test labels. The annotation tool shows only the review text and the product name and category. Every display of labelled Train examples (EDA example tables, top n-grams with examples, error-analysis samples) excludes VietTrust-Eval dev rows until dev annotation ends and test rows until test annotation ends, filtered by the manifest.
+4. Aspect pass: both annotators independently label the reviews **blind to the ViSpamReviews label, to every model prediction and to each other**; dev first (weeks 4–7), test only **after the rule and insight freeze G2a** (week 8, PROJECT_SPEC §10), so no ReviewInsight, MatchGate or aggregation choice can see test labels (ReviewGuard never uses VietTrust-Eval labels). The annotation tool shows only the review text and the product name and category. Every display of labelled Train examples (EDA example tables, top n-grams with examples, error-analysis samples) excludes VietTrust-Eval dev rows until dev annotation ends and test rows until test annotation ends, filtered by the manifest.
 5. Agreement: Cohen's κ per aspect on aspect presence and per pair on the 30 binary `ASPECT#POLARITY` labels (where both annotators have enough positives), plus the exact-match rate of polarity sets where both marked the aspect; report them with supports. Then adjudicate every disagreement together and store the adjudicated set; the adjudicated labels are the gold labels.
-6. Product-match label `match_gold` for every review, judged against its own product: `MATCH` (gives an opinion about this product or about a feature it can have, including short generic praise such as "sản phẩm tốt"), `MISMATCH` (clearly about another kind of product or a feature this product cannot have) or `NONE` (no product opinion at all — only shop or delivery, random characters, advertising — or undecidable). It is independent of the spam label: a `MISMATCH` review is not relabelled `SPAM-3`. Agreement: Cohen's κ on the three values; disagreements adjudicated like the aspect labels. It defines the reference `C*_rel` (ML_SPEC §17.3) and the natural MatchGate evaluation (ML_SPEC §17.7).
+6. Product-match label `match_gold`, given in a separate **match pass** (item 8), for every review judged against its own product: `MATCH` (gives an opinion about this product or about a feature it can have, including short generic praise such as "sản phẩm tốt"), `MISMATCH` (clearly about another kind of product or a feature this product cannot have) or `NONE` (no product opinion at all — only shop or delivery, random characters, advertising — or undecidable). It is independent of the spam label: a `MISMATCH` review is not relabelled `SPAM-3`. Agreement: Cohen's κ on the three values; disagreements adjudicated like the aspect labels. It defines the reference `C*_rel` (ML_SPEC §17.3) and the natural MatchGate evaluation (ML_SPEC §17.7).
 7. Product type: each of the 40 products gets one type from the guideline's fixed list (both annotators, adjudicated). It is the gold for MatchGate's target-type step and splits VietTrust-Swap into same-type and different-type pairs.
-8. VietTrust-Swap pass (§14.6), after the main pass of the same subset and under the same blinding.
+8. Match pass: for each subset, the natural items (each review with its own product) and the VietTrust-Swap items (§14.6) are mixed and shuffled with a fixed seed, so an annotator cannot tell which items are re-paired; each item shows only the review text and a product's name and category. Report the share of `NONE` labels and MatchGate's output on gold-`NONE` items, because `NONE` removes hard cases from both recall and false rejections. If a third person is available, they label a random 50 test items blind; report that κ as well.
 
-Time estimate: about 30 seconds per review and 10 seconds per swap pair per annotator — 386 reviews + 386 pairs ≈ 4.3 hours each (≈ 4.7 hours with the 50-comment calibration round); test alone (302 + 302) ≈ 3.4 hours — plus adjudication.
+Time estimate per annotator (realistic, not optimistic): about 45 seconds per review in the aspect pass and 10 seconds per item in the match pass. VietTrust-Eval: 386 × 45 s + 772 × 10 s ≈ 7.0 hours (≈ 7.6 hours with the 50-comment calibration round); the test part, done in weeks 8–10, is 302 × 45 s + 604 × 10 s ≈ 5.5 hours. Plus adjudication and VietTrust-Live (§15).
 
 ### 14.4 Use
 
 | Subset | Allowed use |
 |---|---|
-| dev (10 products, 84 reviews, 84 swap pairs) | Lexicon and product-type list checks, choosing the runtime ReviewInsight model (ML_SPEC §16.6), the MatchGate runtime rule (ML_SPEC §17.7), debugging the report; may be inspected freely |
+| dev (10 products, 84 reviews, 84 swap pairs) | Product-type list checks (first 5 dev products only), the MatchGate runtime rule (last 5 dev products, ML_SPEC §17.7), choosing the runtime ReviewInsight model (ML_SPEC §16.6), debugging the report; may be inspected freely. The I0 lexicon is never edited from these reviews |
 | test (30 products, 302 reviews, 302 swap pairs) | Evaluated **once** in the Test event (ML_SPEC §10.2, §17); never inspected for design |
 
 Because these rows belong to ViSpamReviews Train, the guard predictions used for them are product-group out-of-fold predictions (ML_SPEC §17.2), never predictions of a model that trained on the same product.
@@ -369,4 +370,30 @@ Natural wrong-product reviews are expected to be rare in 386 reviews, too rare t
 
 ✔ Manifest SHA-256 (row ID, subset, target product key; private file `data/manifests/viettrust_swap.json`): `48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f`.
 
-Annotation: each pair gets `match_gold` (§14.3 item 6) **judged against the target product**; the tool shows the review text with the target product's name and category only. Re-pairing does not make a pair a mismatch — a review of one phone often fits another phone — so only human `MISMATCH` labels count as mismatches. Rules: test pairs are annotated only after G2; no MatchGate resource is built from test products or test pairs; results on VietTrust-Swap are a **controlled stress test**, never an estimate of how often wrong-product reviews occur on marketplaces.
+Annotation: each pair gets `match_gold` (§14.3 item 6) **judged against the target product**, inside the shuffled match pass (§14.3 item 8); the tool shows the review text with the target product's name and category only. Re-pairing does not make a pair a mismatch — a review of one phone often fits another phone — so only human `MISMATCH` labels count as mismatches. Rules: test pairs are annotated only after G2a; no MatchGate resource is built from test products or test pairs; results on VietTrust-Swap are a **controlled stress test**, never an estimate of how often wrong-product reviews occur on marketplaces.
+
+## 15. Recent review set: VietTrust-Live
+
+### 15.1 Purpose
+
+ViSpamReviews was collected around 2021. VietTrust-Live is a small set of **recent** public reviews (2025–2026) that the team collects and labels itself, for two uses only: (1) an out-of-time check of ReviewGuard (RQ3c: does macro-F1 hold on today's reviews?); (2) realistic demo products and the product-page import of the app (SYSTEM_SPEC §3.6). It is never used for training, tuning or any design choice.
+
+### 15.2 Collection (gate: terms check first)
+
+1. **Terms check before any request.** Read the marketplace's terms of use and `robots.txt`, check whether its public product and review endpoints may be read for non-commercial research, and record the result, date and links in `reproducibility/decisions.md`. If reading is not allowed, stop: VietTrust-Live and the import feature are dropped and RQ3c is reported as untested (PROJECT_SPEC §5).
+2. **Scope.** 20 products from the category closest to "Điện Thoai - Máy Tính" (phones, computers, accessories), chosen by a fixed rule written before collection (for example the first 20 products of a public category listing on a recorded date, skipping duplicates); for each product, its name, category, description and at most 15 most recent reviews with text: at most 300 reviews.
+3. **Politeness.** Only public pages or endpoints that need no login; at most one request per second; a descriptive User-Agent; no circumvention of any limit; the raw responses are kept privately for reproducibility.
+4. **Personal data.** Keep only review text, star rating, date and product fields. Drop reviewer names, user IDs, avatars, images and order data on ingestion; replace phone numbers, emails and URLs in review text with placeholders. The same rule applies to the app's import feature, which keeps nothing after the response.
+5. **Fingerprint.** Store the SHA-256 of the cleaned set and the collection date in `reproducibility/LIVE_FACTS.json` (counts only, no text).
+
+### 15.3 Labels
+
+Both annotators label every review with one of the four ViSpamReviews classes, following the definitions in §4 and the class examples of the v1 paper, **blind to model predictions**; then Cohen's κ and adjudication. About 15 seconds per review: ≤ 300 reviews ≈ 1.25 hours per person. Labelling happens after G2 and before the Test event, like any test set.
+
+### 15.4 Use and limits
+
+Evaluated once in the Test event with the frozen runtime ReviewGuard: macro-F1 and per-class F1 with product-bootstrap intervals, compared with the Test-set result (RQ3c). The team's labels follow the same guideline as the corpus but are made by different people at a different time, so a drop mixes temporal shift with annotator shift; the report says so and reports κ. With at most 300 reviews and very few `SPAM-1`, per-class results for rare classes are descriptive only.
+
+### 15.5 Privacy and rights
+
+The collected reviews are private research data: never committed, never shown on the public demo page and never redistributed. The public demo uses team-written example products; the import feature processes a user-supplied product link on request and stores nothing.

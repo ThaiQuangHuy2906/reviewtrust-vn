@@ -1,15 +1,11 @@
-\section{Work Plan}
+\section{Project Plan}
 
-\begin{itemize}
-    \item \textbf{Week 3:} finalize the topic, verify the data, draw the VietTrust-Eval sample.
-    \item \textbf{Weeks 4--6:} CV folds, EDA; M0--M3, M1c; I0, I1; dev annotation; routing, aggregation; API, dashboard (M1 + I0) $\to$ \textbf{progress report 1} (baselines, $\kappa$, demo).
-    \item \textbf{Weeks 7--10:} M4 (learning rate, loss); M5 and controls; R1; I2; MatchGate; design freeze $\to$ \textbf{progress report 2} (CV under both splits, selected models).
-    \item \textbf{After week 10:} annotate the test set and swap pairs; calibration on Dev; the three Test sets once; end-to-end; error, robustness analysis $\to$ results with intervals.
-    \item \textbf{Report week:} finish the dashboard, Cloud Run, load tests; submit.
-\end{itemize}
+\textbf{Timeline.} \emph{Week 3:} finalise the topic, verify data, sample VietTrust-Eval. \emph{Weeks 4--6:} data splits, EDA, classical models, simple aspect model, marketplace terms check, single-review page $\to$ \textbf{progress report 1}. \emph{Weeks 6--10:} M4, M5, loss comparison, VietTrust-Live collection; weeks 7--8 aspect PhoBERT, rules, product page, tuning-set labels, rule freeze; weeks 8--10 test-set labels $\to$ design freeze, \textbf{progress report 2}. \emph{After week 10:} calibration, each test set run exactly once, end-to-end evaluation, error analysis, deployment and load testing, report, slides, demo.
 
-\textbf{Division of work.} Thái Quang Huy: data, CV folds, M0--M4, R1, I0--I2, statistics, end-to-end. Nguyễn Văn Minh: M5 and controls, routing, MatchGate, aggregation, API, dashboard, deployment. Both annotate, analyze errors and write the report.
+\textbf{Three scope tiers.} \emph{Minimum} (course requirements): M0--M4, simple aspect model, the rules, filter comparison, public web app. \emph{Target}: adds M5, loss functions, calibration, robustness, PhoBERT for aspects, MatchGate, VietTrust-Live. \emph{Extension}: reproducing the authors' configuration, extra controls. If time runs short, Extension items are cut first.
 
-\textbf{Risks and mitigations.} Few \spamA{} examples, context gains that are only memorization: supports, intervals, seed variation, product-group CV, shuffled-description control. ReviewInsight domain shift: measured on VietTrust-Eval; I0/I1 as fallbacks. MatchGate false rejections: set aside only on clear contradictions, checked on dev first. Lack of time: predefined cut order, 3.4 hours per person reserved for test annotation after the freeze; the minimum plan (M0--M4, I0--I1, routing, aggregation, P0 vs P1, app) is enough.
+\textbf{Division of work.} Thái Quang Huy: ViSpamReviews data, ReviewGuard (M0--M5), calibration, robustness, statistics. Nguyễn Văn Minh: ReviewInsight, the rules, MatchGate, VietTrust-Live, web app, deployment. Both: labelling, end-to-end evaluation, error analysis, report writing, reviewing each other's code.
 
-\textbf{Success criteria:} per-class F1, intervals and seed variation for every model; each Test set used once; $\kappa$, P0/P1/P* reported; RQ1--RQ9 answered; a public app serving the evaluated models, with p50/p95. No numbers are promised.
+\textbf{Risks and mitigation.} \spamA{} has very few samples: report confidence intervals. The aspect model is weak on marketplace reviews: keep the simple model as a fallback. Labelling takes about 9 hours per person: start in week 4. The marketplace does not allow collection: drop VietTrust-Live, demo with team-written sample products.
+
+\textbf{Success criteria:} per-class F1 and confidence intervals for every model; each test set run once; all five questions answered, even when the answer is ``no''; the public web app runs exactly the evaluated models. The team used AI tools to help draft and review documents and will declare this in the final report.

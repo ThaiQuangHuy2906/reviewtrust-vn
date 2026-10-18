@@ -1,4 +1,4 @@
-# AGENTS.md — VietTrust 3.1.0 implementation contract
+# AGENTS.md — VietTrust 3.2.0 implementation contract
 
 Repository `reviewtrust-vn`, Python package `reviewtrust`, product name **VietTrust** (PROJECT_SPEC §0).
 
@@ -18,14 +18,15 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 4. Read CSVs with `keep_default_na=False`. Never drop, relabel or deduplicate official rows of either corpus; keep UIT-ViSD4SA's split assignment.
 5. `platform`, `product_name`, `rating`, `num_sold`, `num_review` are not ReviewGuard inputs (ablations only, if registered).
 6. Never use UIT-ViSFD for training or evaluation (DATA_SPEC §13.3).
-7. VietTrust-Eval is drawn only from ViSpamReviews Train by `scripts/insight_data_facts.py` (manifest hashes in DATA_SPEC §14.2 and, for the VietTrust-Swap pairing, §14.6). Annotators never see spam labels or predictions; until annotation ends, no labelled-example display (EDA, error analysis) shows VietTrust-Eval rows. Its test subset and test swap pairs are annotated after G2 and scored once; no MatchGate resource is built from test products.
+7. VietTrust-Eval is drawn only from ViSpamReviews Train by `scripts/insight_data_facts.py` (manifest hashes in DATA_SPEC §14.2 and, for the VietTrust-Swap pairing, §14.6). Annotators never see spam labels or predictions; until annotation ends, no labelled-example display (EDA, error analysis) shows VietTrust-Eval rows. Its test subset and test swap pairs are annotated after G2a (`insight-freeze`) and scored once; no MatchGate resource or lexicon edit is built from VietTrust-Eval test, and the I0 lexicon is never edited from VietTrust-Eval at all.
 8. Never commit, log, print in notebooks' saved outputs, or bake into images any raw row, annotation, prediction or product key per row.
+8a. VietTrust-Live is collected only after the terms check of DATA_SPEC §15.2 is recorded; drop personal data on ingestion; never train or tune on it.
 
 ## Protocol rules
 
-9. ReviewGuard development happens with the frozen fold manifests on Train (`cv5_row`, `cv3_row`, `gcv5_product`, `gcv3_product`). Every learned object is fit inside the fitting partition.
-10. ViSpamReviews Dev: after the design freeze only, once per calibrated model (M4 and M5 if trained, seed 42; ML_SPEC §8), for raw metrics and temperature fitting. Test sets (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test): one coordinated event over the frozen registry. Test labels never influence any choice.
-11. R1 is the only exception to rule 10 (it reproduces the authors' Dev early stopping) and never informs design.
+9. ReviewGuard development happens with the frozen fold manifests on Train (`cv5_row`, `cv3_row`, `gcv5_product`, `gcv3_product`); group manifests use product groups (products sharing a description are one group, D-23). Every learned object is fit inside the fitting partition.
+10. ViSpamReviews Dev: after the design freeze only, once per calibrated model (M4 and M5 if trained, seed 42; ML_SPEC §8), for raw metrics and temperature fitting. Test sets (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live): one coordinated event over the frozen registry. Test labels never influence any choice.
+11. R1 (Extension tier) is the only exception to rule 10 (it reproduces the authors' Dev early stopping) and never informs design.
 12. Primary ReviewGuard metric: `f1_score(labels=[0,1,2,3], average="macro", zero_division=0)`. Primary ReviewInsight metric: pair micro-F1 over the 30 `ASPECT#POLARITY` labels (ML_SPEC §16.5).
 13. Selection, promotion, seeds (production seed 42), `final_epochs` and budget cuts follow ML_SPEC §7 and §16 exactly. No best-seed picking, no ensembles.
 14. Every context claim needs both `cv3_row` and `gcv3_product` evidence plus the shuffled-description control.
@@ -58,4 +59,4 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 
 ## Gates
 
-G0 data verified → G1 baselines + web slice → G2 design freeze (commit recorded) → G3 calibration → G4 Test event → G5 release. Do not start a stage before its gate passes (PROJECT_SPEC §10).
+G0 data verified → G1 baselines + web slice → G2a rule and ReviewInsight freeze (`insight-freeze`) → G2 design freeze (`design-freeze`) → G3 calibration → G4 Test event → G5 release. Do not start a stage before its gate passes (PROJECT_SPEC §10).

@@ -34,7 +34,9 @@ Mẫu yêu cầu Times New Roman 13 pt và Consolas. `fit_hcmus.sty` đã đư�
 
 ## Cấu trúc đề cương
 
-Bìa → 1. Giới thiệu (bối cảnh, bài toán cấp sản phẩm và ba bài toán con, RQ1–RQ9, công trình liên quan, đóng góp, phạm vi) → 2. Dữ liệu (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval và VietTrust-Swap, tiền xử lý) → 3. Phương pháp (kiến trúc VietTrust, ReviewGuard và ContextTrust, định tuyến, ReviewInsight, MatchGate, tổng hợp, đánh giá ba tầng) → 4. Ứng dụng web và triển khai → 5. Kế hoạch (tiến độ, phân công, rủi ro, tiêu chí thành công) → Tài liệu tham khảo (16 nguồn được trích).
+Bìa → 1. Giới thiệu (tóm tắt, bối cảnh, bài toán với ví dụ đầu vào/báo cáo ở Bảng 1, ReviewGuard và ReviewInsight, Bảng 2 RQ1–RQ5 kèm thí nghiệm và độ đo, công trình liên quan, đóng góp, phạm vi) → 2. Dữ liệu (ViSpamReviews, UIT-ViSD4SA, dữ liệu tự xây dựng: VietTrust-Eval, VietTrust-Swap, VietTrust-Live; tiền xử lý) → 3. Phương pháp (Hình 1 luồng xử lý, Bảng 3 các mô hình ReviewGuard, ContextTrust, mất cân bằng lớp, phân nhóm, ReviewInsight, MatchGate, tổng hợp, giao thức đánh giá) → 4. Ứng dụng web và triển khai (Bảng 4) → 5. Kế hoạch (tiến độ, ba mức phạm vi Tối thiểu/Mục tiêu/Mở rộng, phân công, rủi ro, tiêu chí thành công) → Tài liệu tham khảo (15 nguồn được trích).
+
+Tên đề tài từ 3.2.0: *VietTrust: Lọc review spam và tổng hợp ưu, nhược điểm sản phẩm từ review tiếng Việt* (EN: *Filtering Spam Reviews and Summarizing Product Strengths and Weaknesses from Vietnamese Reviews*). Câu khai báo dùng công cụ AI ở cuối mục 5 có thể bỏ nếu môn học không yêu cầu.
 
 ## Thay đổi so với mẫu gốc
 

@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 3.1.0 · **Date:** 2026-10-18 · **Evidence status:** design only; no application code exists yet.
+**Contract version:** 3.2.0 · **Date:** 2026-10-18 · **Evidence status:** design only; no application code exists yet.
 
 This file controls runtime, API, UI, testing and deployment behaviour.
 
@@ -182,13 +182,16 @@ Synchronous by design (D-10): stateless hosts may run several instances and lose
 
 | Endpoint | Purpose |
 |---|---|
+| `POST /api/v1/product/import` | Product-page import (§3.6, flag) |
 | `GET /api/v1/model` | Bundle ID, model IDs (ReviewGuard and ReviewInsight), modes, label and aspect definitions (vi/en), preprocessing and window policy, calibration status per model, routing, MatchGate (version and mode) and aggregation versions and `m_min`, Test metrics with supports (ReviewGuard, ReviewInsight, end-to-end), limits, rate limits |
 | `GET /healthz` | Liveness: 200 while the process runs |
 | `GET /readyz` | Readiness: 200 only after bundle hashes verified, segmenter and models warmed up with a fixed synthetic input; otherwise 503 |
 
-### 3.6 Optional external integration: product lookup (feature flag, default off)
+### 3.6 External integration: product-page import (Target tier; feature flag, on only after the terms check)
 
-`POST /api/v1/context/lookup` with `{"product_url": "..."}` fills `product_description` and `product_category` from a public product page API of an allow-listed marketplace domain. Enable it only after the team has checked the marketplace's terms of use and robots rules and recorded that check in `reproducibility/decisions.md`. Rules: allow-listed hosts only (no arbitrary URL fetch), HTTPS, 5-second timeout, response size cap, no cookies or credentials, no storage beyond an in-memory cache, at most 1 lookup per IP per 10 seconds, clear UI notice that the fetched text is unverified. Reviews are never scraped in bulk. If the flag is off or the lookup fails, the user pastes the description manually.
+`POST /api/v1/product/import` with `{"product_url": "..."}` reads, through the marketplace's public product and review interface, the product's name, category and description and at most 50 of its most recent text reviews, and returns them in the request shape of §3.8 so the page can run the report without manual pasting. This is the app's integration with an external API (course brief, step 6).
+
+Enable it only after the terms-of-use and robots check of DATA_SPEC §15.2 is recorded in `reproducibility/decisions.md`; otherwise the flag stays off and the endpoint returns 404. Rules: allow-listed hosts only, parsed product ID only (no arbitrary URL fetch), HTTPS, 5-second timeout per call, response size cap, no cookies or credentials, at most 1 import per IP per 10 seconds and 1 upstream request per second, reviewer names, IDs, avatars and images dropped on arrival, phone numbers, emails and URLs in review text masked, nothing stored beyond the response, clear UI notice that the reviews come from the marketplace and are not verified. Errors: 400 `UNSUPPORTED_URL`, 502 `LOOKUP_FAILED`, 504 `TIMEOUT`. If the flag is off or the import fails, the user pastes reviews or uploads a CSV.
 
 ### 3.7 Errors
 
@@ -204,7 +207,7 @@ Every error body: `{"request_id", "code", "message" (Vietnamese, safe), "retryab
 | 503 | `NOT_READY` |
 | 504 | `TIMEOUT` |
 | 500 | `INFERENCE_FAILED` (non-finite logits or probabilities, model error) |
-| 502 | `LOOKUP_FAILED` (optional product lookup only; the analysis endpoints never depend on it) |
+| 502 | `LOOKUP_FAILED` (product-page import only; the analysis endpoints never depend on it) |
 
 Product report codes: 413 `TOO_MANY_REVIEWS`; 422 `DUPLICATE_REVIEW_ID`, `BAD_REVIEW_ID`, `NO_VALID_REVIEW`; per-review `EMPTY_REVIEW` and `TEXT_TOO_LONG` are listed in the report's `errors` instead of failing the request.
 
@@ -421,9 +424,9 @@ Behavioural fixtures: whitespace-only review → 422 `EMPTY_REVIEW`; stopword-on
 
 | Page | Content |
 |---|---|
-| **Phân tích sản phẩm** (`/`) | Product form (name, category dropdown, optional description), review input (paste one review per line, or a CSV read in the browser), team-written example products, the product report (§5.4) |
+| **Phân tích sản phẩm** (`/`) | Product form (name, category dropdown, optional description), review input (paste one review per line, a CSV read in the browser, or "Nhập từ link sản phẩm" — the product-page import of §3.6 when enabled), team-written example products, the product report (§5.4) |
 | **Kiểm tra một review** (`/review.html`) | Review box (with character counter), optional "Thêm thông tin sản phẩm" panel (description, category dropdown with the 12 dataset categories, which already include "Khác", plus "Không rõ" → sent as null), example buttons, result card, "Giải thích dự đoán" button |
-| **Hàng loạt** (`/batch.html`) | CSV template download, upload, progress state, sortable table (by `P(spam)`), filters by state and mode, summary chart faceted by inference mode, CSV/JSON download |
+| **Hàng loạt** (`/batch.html`, Extension tier) | CSV template download, upload, progress state, sortable table (by `P(spam)`), filters by state and mode, summary chart faceted by inference mode, CSV/JSON download |
 | **Mô hình & Nghiên cứu** (`/model.html`) | Model card from `/api/v1/model`: datasets, metric definitions, ReviewGuard Test results with supports, confusion matrix, calibration status, comparison with the paper; ReviewInsight results on UIT-ViSD4SA and VietTrust-Eval; end-to-end results with and without the guard; limitations |
 | **Giới thiệu** (`/about.html`) | What the four labels and ten aspects mean, how VietTrust routes and summarises, how to read results, privacy note, team, citations |
 
@@ -462,7 +465,7 @@ Empty states: "Không có điểm mạnh/yếu nào được ít nhất 2 review
 
 - HTTPS (provided by the host), same-origin UI and API (no CORS needed; if split later, an explicit allow-list).
 - Headers: `Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store` on API responses.
-- Rate limits per client IP per instance: 20 analyze/min, 4 explain/min, 3 product reports/min, 2 batch/5 min, 6 lookup/min. Trust `X-Forwarded-For` only as set by the platform's front end. Instance-local limits are approximate when several instances run; cap `max-instances` accordingly.
+- Rate limits per client IP per instance: 20 analyze/min, 4 explain/min, 3 product reports/min, 2 batch/5 min, 1 product import/10 s. Trust `X-Forwarded-For` only as set by the platform's front end. Instance-local limits are approximate when several instances run; cap `max-instances` accordingly.
 - Logs contain request ID, route, status, durations, bundle ID, token/window counts and error codes — never review text, descriptions, CSV contents or IPs beyond what the platform logs itself.
 - No database, no user accounts, no persistent storage of user input.
 - Secrets (none needed for the core app) only via environment variables or the platform's secret manager.
@@ -542,5 +545,5 @@ Within the Cloud Run allowance, 2 vCPU × 4 GiB instances can be active for abou
 - [ ] All tests green; load test recorded; cold start measured.
 - [ ] No raw data, weights or secrets in Git; image contains only the approved bundle.
 - [ ] Wording review: no certainty or accusation language; no product score; every claim shows its evidence.
-- [ ] Optional lookup either disabled or its terms check recorded.
+- [ ] Product-page import either disabled or its terms check recorded; no imported review stored or logged.
 - [ ] Backup video and local run rehearsed.

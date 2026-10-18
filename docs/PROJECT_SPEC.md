@@ -1,6 +1,6 @@
 # VietTrust — Project Specification
 
-**Contract version:** 3.1.0 · **Date:** 2026-10-18 · **Evidence status:** both datasets verified (ViSpamReviews v2, UIT-ViSD4SA); in-domain evaluation sample drawn but not yet annotated; no model, code or deployment exists yet.
+**Contract version:** 3.2.0 · **Date:** 2026-10-18 · **Evidence status:** both datasets verified (ViSpamReviews v2, UIT-ViSD4SA); in-domain evaluation sample drawn but not yet annotated; no model, code or deployment exists yet.
 
 ## 0. Names
 
@@ -15,6 +15,8 @@
 | **ReviewInsight** | Module 2: aspect × sentiment analysis with evidence clauses (model ladder I0–I2, trained on UIT-ViSD4SA) |
 | **Aggregator** (`aggregate_v1`) | Deterministic rules that turn routed, analysed reviews into a product report (§6.3) |
 | **VietTrust-Eval** | Team-annotated in-domain evaluation set (DATA_SPEC §14) |
+| **VietTrust-Swap** | Reviews of VietTrust-Eval re-paired with another product and labelled for product match; a stress test for MatchGate (DATA_SPEC §14.6) |
+| **VietTrust-Live** | Small set of recent public marketplace reviews collected and labelled by the team for an out-of-time check and the demo (DATA_SPEC §15) |
 
 ## 1. Problem
 
@@ -31,7 +33,7 @@ Market and legal context in the proposal and report must be cited (REFERENCES §
 | Persona | Need | What VietTrust gives |
 |---|---|---|
 | **Shopper (primary)** | Understand a product's strengths and weaknesses from many reviews without being misled by spam, off-topic or service-only reviews | Product report: pros/cons per aspect with evidence reviews, service section, filter statistics, warnings |
-| Moderator / seller support (secondary) | Triage single reviews or many reviews | Single-review check with probabilities and word attributions; CSV batch sorted by `P(ANY-SPAM)` |
+| Moderator / seller support (secondary) | Triage single reviews or many reviews | Single-review check with probabilities and word attributions; CSV batch sorted by `P(ANY-SPAM)` (Extension) |
 | Analyst / researcher (secondary) | Study Vietnamese review spam and aspect opinions | Model cards, per-class metrics, error analysis, reproducible code |
 
 These are proposed personas. No user study has been done; the report must not claim measured user benefit.
@@ -40,7 +42,7 @@ These are proposed personas. No user study has been done; the report must not cl
 
 ### 3.1 Primary output: the product report
 
-Input: product name (optional), category (optional, one of the 12 dataset categories or unknown), description (optional) and 1–100 reviews. Output: the report defined in §6 and SYSTEM_SPEC §3.8. The report is a summary **of the submitted reviews**; it is not a quality test of the product.
+Input: product name (optional), category (optional, one of the 12 dataset categories or unknown), description (optional) and 1–100 reviews — typed or pasted, read from a CSV, or imported from a product page through the marketplace's public interface when that feature is enabled (Target, SYSTEM_SPEC §3.6). Output: the report defined in §6 and SYSTEM_SPEC §3.8. The report is a summary **of the submitted reviews**; it is not a quality test of the product.
 
 ### 3.2 T1 — ReviewGuard (primary ML task)
 
@@ -66,33 +68,30 @@ Deterministic, versioned rules with no learned parameters (§6.2, §6.3), evalua
 
 ## 4. Research questions and hypotheses
 
-| RQ | Question | Hypothesis | Evidence |
+Five questions, each with sub-hypotheses. The proposal uses the same numbering.
+
+| RQ | Question | Hypotheses | Evidence |
 |---|---|---|---|
-| RQ1 | How far do classical text models go? | — (descriptive) | M0–M3 on row CV, product-group CV and Test |
-| RQ2 | Does PhoBERT beat the best classical model, especially on SPAM-1/SPAM-2? | H2: yes on macro-F1 | M4 vs best of M1–M3, paired bootstrap |
-| RQ3 | Does product context help after controlling for product memorization? | H3: gain on the official split; smaller or no gain on unseen products | M5 vs M4 on row CV, product-group CV and Test; shuffled-description control |
-| RQ4 | Which imbalance treatment helps minority classes without hurting the rest? | H4: some reweighting or logit adjustment beats plain CE on SPAM-1/2 F1 | Loss study on row CV |
-| RQ5 | How robust are finalists to Vietnamese noise? | H5: removing diacritics hurts most | Label-preserving perturbations ([ML_SPEC §11](ML_SPEC.md#11-robustness-study-rq5)) |
-| RQ6 | Are probabilities well calibrated for display? | H6: temperature scaling lowers NLL/ECE without changing argmax | Dev-fitted temperature, Test reliability |
-| RQ7 | How well does aspect × sentiment analysis learned on smartphone feedback transfer to marketplace reviews? | H7: PhoBERT (I2) beats TF-IDF (I1) and the lexicon (I0); every model loses F1 on the gold-NO-SPAM reviews of VietTrust-Eval test relative to UIT-ViSD4SA Test | I0–I2 on UIT-ViSD4SA Test and VietTrust-Eval test ([ML_SPEC §16](ML_SPEC.md#16-reviewinsight-aspect--sentiment)) |
-| RQ8 | Does routing through ReviewGuard make product summaries more faithful than summarising every review? | H8: hard routing lowers evidence contamination and raises claim precision versus no guard; oracle routing bounds the gain. With the same aspect predictions P1's claims are a subset of P0's, so recall cannot rise — the question is whether the precision and contamination gains outweigh the recall loss | Policies P0/P1/P2/P* on VietTrust-Eval test ([ML_SPEC §17](ML_SPEC.md#17-routing-aggregation-and-end-to-end-evaluation)) |
-| RQ9 | Does an explicit product-match check catch wrong-product reviews that ReviewGuard lets through, without discarding valid reviews? | H9: on VietTrust-Swap the gate flags gold-MISMATCH pairs that P1 keeps, mostly pairs of different product types; same-type pairs stay hard; false rejections of gold-MATCH reviews stay rare | `relevance_v1` on VietTrust-Eval test and VietTrust-Swap test; P1+R vs P1 ([ML_SPEC §17.7](ML_SPEC.md#177-product-match-gate-rq9)) |
+| RQ1 | Does PhoBERT beat classical text models, and which imbalance treatment helps the rare spam classes? | H1a: M4 beats the best classical model (M1–M3 and the class-weighted M1w/M2w) on macro-F1. H1b: balanced class weights or logit adjustment raise SPAM-1 and SPAM-2 F1 over plain cross-entropy by more than the seed variation of M4 | M0–M3, M1w/M2w and M4 on row CV, product-group CV and Test (comparison C1); loss study (C3) ([ML_SPEC §7](ML_SPEC.md#7-training-selection-and-budget)) |
+| RQ2 | Does product context help once product memorization is controlled? | H2: M5 beats M4 on row CV, the gain shrinks or vanishes on product-group CV, and real descriptions beat shuffled ones | M5 vs M4 under both CV regimes with a paired product-cluster bootstrap; shuffled-description control; Test (C2) |
+| RQ3 | Are the predictions reliable enough to show to users? | H3a: temperature scaling lowers Test NLL and ECE (it cannot change the predicted class, so accuracy is not tested). H3b: removing diacritics costs the most macro-F1 among the noise transforms. H3c: macro-F1 is lower on recent marketplace reviews (VietTrust-Live) than on the 2021-era Test set | Dev-fitted temperature and Test reliability ([ML_SPEC §8](ML_SPEC.md#8-calibration-rq3a)); label-preserving perturbations (§11); VietTrust-Live ([DATA_SPEC §15](DATA_SPEC.md#15-recent-review-set-viettrust-live)) |
+| RQ4 | How well does aspect analysis learned on smartphone feedback transfer to marketplace reviews? | H4: PhoBERT (I2) beats TF-IDF (I1), the lexicon (I0) and the majority-pair baseline; every model loses F1 on the gold-NO-SPAM reviews of VietTrust-Eval test relative to UIT-ViSD4SA Test | I0–I2 on UIT-ViSD4SA Test and VietTrust-Eval test, with the annotators' own F1 against UIT gold as a ceiling ([ML_SPEC §16](ML_SPEC.md#16-reviewinsight-aspect--sentiment)) |
+| RQ5 | Does filtering make product reports more faithful? (a) spam routing; (b) the product-match check | H5a: P1 lowers product-evidence contamination and raises claim precision against both P0 and a random filter that removes the same share of reviews (P_rand); claim recall cannot rise (P1's claims are a subset of P0's), so the question is whether precision gains outweigh the recall loss. H5b: on VietTrust-Swap, MatchGate flags gold-MISMATCH pairs that P1 keeps, mostly pairs of different product types, while false rejections of gold-MATCH reviews stay rare | Policies P0, P_rand, P1, P* (and P1+R, P1+R*) on VietTrust-Eval test and VietTrust-Swap test ([ML_SPEC §17](ML_SPEC.md#17-routing-aggregation-and-end-to-end-evaluation)) |
 
-Plus one reproduction check: does the authors' recipe (R1) give a macro-F1 near 71.56 across seeds, and is the published +1.93 context gain larger than the seed variation measured for R1 and M4?
-
-Hypotheses are predictions to test, not promised results. A negative answer reported honestly is a valid result.
+Hypotheses are predictions to test, not promised results. A negative answer reported honestly is a valid result. The reproduction of the authors' recipe (R1: does it reach about 71.56 across seeds, and is the published +1.93 context gain larger than seed variation?) is an Extension item (§5), reported only if done.
 
 ## 5. Scope
 
-| Level | Must contain | May be dropped if blocked |
+| Tier | Contains | Answers |
 |---|---|---|
-| **Course floor** | Data audits; Train EDA; ReviewGuard M0–M4 with Test evaluation; ReviewInsight I0 and I1 on UIT-ViSD4SA; VietTrust-Eval annotated; `routing_v1` + `aggregate_v1`; end-to-end comparison P0 vs P1 (and the free oracle P*); product report page, single-review page and API deployed publicly; all five submission items | M5, I2, P2, MatchGate and VietTrust-Swap (RQ9 then reported as untested), explanations, robustness, context probe |
-| **Target (this plan)** | Floor + M5 with product-group control, loss study, calibration, robustness, R1 reproduction, I2, all end-to-end policies, context-sensitivity probe, MatchGate with VietTrust-Swap (RQ9), word explanations, CSV batch | — |
-| **Later** | Span tagger for ReviewInsight, more annotated categories, learned pairwise relevance model, fine-tuned description encoder, other backbones, multi-product comparison, marketplace import | Needs a new frozen protocol |
+| **Minimum** (must ship; the course requirements are met with this alone) | Data audits; Train EDA; ReviewGuard M0–M3, M1w/M2w and M4 with one Test event; ReviewInsight I0, I1 and the majority-pair baseline; VietTrust-Eval annotated; `routing_v1` + `aggregate_v1`; end-to-end P0, P_rand, P1 and the oracle P*; product report page, single-review page and REST API deployed publicly; the five deliverables | RQ1a, RQ4 (I0/I1), RQ5a |
+| **Target** (this plan) | Minimum + M5 with its own learning-rate grid, product-group CV and the shuffled-description control; loss study L1, L2; calibration; robustness; VietTrust-Live collection, its spam labels and the product-page import in the app; I2; MatchGate with VietTrust-Swap; word explanations | RQ1b, RQ2, RQ3, RQ4 (I2), RQ5b |
+| **Extension** (only after every Target item is done) | R1 reproduction; P2 soft weighting; losses L3 (focal) and L4 (bounded square-root weights); M5 controls category-only, description-only and no-copy-signal; the M5 context-sensitivity probe; the CSV batch page; `M5-ft` | — |
+| **Later** (not in this course) | Span tagger for ReviewInsight, more annotated categories, learned pairwise relevance model, other backbones, multi-product comparison | — |
 
-Rule: an honest smaller study beats an unfinished larger one. If M5 is late, ship M4 and report RQ3 as untested. If I2 is late, ship I1.
+Cut order when time runs short: all Extension items, then VietTrust-Live annotation (keep the import for the demo), MatchGate and VietTrust-Swap, I2, robustness, M5 (report RQ2 as untested). Rule: an honest smaller study beats an unfinished larger one. If M5 is late, ship M4; if I2 is late, ship I1.
 
-**Non-goals.** VietTrust does not prove that a review is false, identify reviewers, sanction users or sellers, rate or certify a product, verify a buyer, give causal explanations of intent, write free-text summaries with a generative model (D-20), or scrape personal data. It never rates a product from a single review.
+**Non-goals.** VietTrust does not prove that a review is false, identify reviewers, sanction users or sellers, rate or certify a product, verify a buyer, give causal explanations of intent, write free-text summaries with a generative model (D-20), or collect personal data. It never rates a product from a single review.
 
 ## 6. Decision semantics shown to users
 
@@ -157,7 +156,7 @@ Report disclaimer (always visible):
 
 ## 7. Success criteria
 
-**Scientific** — all of: for ReviewGuard, primary metric with per-class P/R/F1, support and confusion matrix for every model, CV mean ± SD across folds and seeds, one Test event after the design freeze, product-group results for M4 and M5, paired uncertainty for the pre-registered comparisons, error analysis by class, platform, category and length; for ReviewInsight, pair and aspect F1 with per-aspect supports on UIT-ViSD4SA Test and VietTrust-Eval test, annotator agreement, evidence hit rate; for the product report, claim precision/recall, evidence support and contamination for P0/P1/P2/P* with product-bootstrap intervals; for MatchGate, MISMATCH precision/recall, false-rejection rate and coverage on VietTrust-Eval test and VietTrust-Swap test, and P1+R vs P1; every number traceable to a stored run.
+**Scientific** — all of: for ReviewGuard, primary metric with per-class P/R/F1, support and confusion matrix for every model, CV mean ± SD across folds and seeds, one Test event after the design freeze, product-group results for M4 and M5, paired uncertainty for the pre-registered comparisons, error analysis by class, platform, category and length; for ReviewInsight, pair and aspect F1 with per-aspect supports on UIT-ViSD4SA Test and VietTrust-Eval test, annotator agreement, evidence hit rate; for the product report, claim precision/recall, evidence support and product-evidence contamination for P0, P_rand, P1 and P* with product-bootstrap intervals; for MatchGate (Target), MISMATCH precision/recall, false-rejection rate and coverage on VietTrust-Eval test and VietTrust-Swap test, and P1+R vs P1; for VietTrust-Live (Target), macro-F1 with agreement and intervals; every number traceable to a stored run.
 
 **Engineering** — all of: deterministic preprocessing, routing and aggregation with tests; `pytest` suite green in CI; strict API validation; no raw data, secrets or review text in Git, logs or the image; the deployed app loads exactly the evaluated bundle (hash shown in the UI); measured p50/p95 latency on the deployment hardware for every endpoint.
 
@@ -169,22 +168,22 @@ Source: course brief pages 2–3 ([course/course_requirements.pdf](course/course
 
 | Course step | Where specified | Evidence in the report |
 |---|---|---|
-| 1. Problem definition | §1–§4 | Product-level problem, Vietnamese context with citations, users, RQ1–RQ9 |
-| 2. Data acquisition & preparation | DATA_SPEC §2–§9, §13, §14 | Sources, fingerprints, schema maps, labelling of both corpora, VietTrust-Eval sampling and annotation with agreement |
+| 1. Problem definition | §1–§4 | Product-level problem, Vietnamese context with citations, users, RQ1–RQ5 |
+| 2. Data acquisition & preparation | DATA_SPEC §2–§9, §13–§15 | Public sources with fingerprints and schema maps; the team's own data: VietTrust-Eval annotation, VietTrust-Swap and VietTrust-Live (recent reviews collected through a marketplace's public interface after a terms check, anonymized, labelled) with agreement |
 | 3. Preprocessing & EDA | DATA_SPEC §8–§10, §13.2 | Train-only EDA figures, leakage audits (product overlap, UIT-ViSFD overlap), length/copy statistics |
-| 4. Model selection & training (≥3 models) | ML_SPEC §3–§7, §16 | ReviewGuard ladder M0–M5 + R1; ReviewInsight ladder I0–I2; configs, training curves |
+| 4. Model selection & training (≥3 models) | ML_SPEC §3–§7, §16 | ReviewGuard ladder M0–M5 with the reason for each model (ML_SPEC §3); ReviewInsight ladder I0–I2; configs, training curves |
 | 5. Evaluation & tuning | ML_SPEC §1, §8–§10, §16, §17 | CV tables, tuning grids, calibration, Test results, in-domain and end-to-end evaluation |
-| 6. Web application | SYSTEM_SPEC §2–§6 | Product report dashboard, single-review and batch pages, API contract, OpenAPI docs |
+| 6. Web application | SYSTEM_SPEC §2–§6 | Product report dashboard, product-page import through the marketplace's public API, single-review page, own REST API with OpenAPI docs |
 | 7. Deployment & demo | SYSTEM_SPEC §9 | Public URL, Dockerfile, load measurements |
 
 ## 9. Rubric mapping
 
 | Rubric (weight) | Evaluated on | Highest-value actions |
 |---|---|---|
-| Scientific report (30%) | Sharp problem analysis, theory, complete and logical steps, deep result analysis | Explain PhoBERT, segmentation, focal/logit adjustment, temperature scaling, multi-label aspect classification; product-memorization analysis; three-tier evaluation with an oracle; error taxonomy |
-| Code & model (30%) | Clean, efficient, commented code; data effort; performance vs baselines | `src/` package with tests, fold manifests, two model ladders under fixed protocols, 386 double-annotated reviews, deterministic routing/aggregation with fixtures |
-| Web application (30%) | Model + API integration, stability, friendly UI, solves the problem | Product report dashboard with evidence, single-review check, CSV batch, REST API + OpenAPI, Vietnamese UI, error states, readiness checks |
-| Creativity (10%) | Breakthrough, practical value | Evidence-backed product summary without a trust score, service/product separation, guard-vs-oracle summary study, product-match gate with a swap stress test, context vs memorization test, copy-paste signal, `MIXED_EVIDENCE`, no-diacritics robustness |
+| Scientific report (30%) | Sharp problem analysis, theory, complete and logical steps, deep result analysis | Explain PhoBERT, segmentation, class weighting and logit adjustment, temperature scaling, multi-label aspect classification; product-memorization analysis; three-tier evaluation with an oracle and a random-filter control; out-of-time check on recent reviews; error taxonomy |
+| Code & model (30%) | Clean, efficient, commented code; data effort; performance vs baselines | `src/` package with tests, fold manifests, two model ladders under fixed protocols, 386 double-annotated reviews plus swap pairs and a recent labelled review set, deterministic routing/aggregation with fixtures |
+| Web application (30%) | Model + API integration, stability, friendly UI, solves the problem | Product report dashboard with evidence; import of a product page and its reviews through the marketplace's public API (no manual pasting); single-review check; REST API + OpenAPI; Vietnamese UI; error states; readiness checks |
+| Creativity (10%) | Breakthrough, practical value | Evidence-backed product summary without a trust score, service/product separation, guard-vs-oracle summary study with a random-filter control, product-match gate with a swap stress test, context vs memorization test, out-of-time check on 2026 reviews, copy-paste signal, `MIXED_EVIDENCE`, no-diacritics robustness |
 
 Rubric weights are not a predicted grade.
 
@@ -195,14 +194,15 @@ Map course weeks to the real calendar at kickoff; the brief gives no final date.
 | When | Gate | Deliverable | Pass evidence |
 |---|---|---|---|
 | Week 3 | — | Proposal (2 to under 10 pages, per the instructor — D-19; done: `docs/proposal/`) | Product, data sources, RQs, both model ladders, evaluation tiers, plan ([DELIVERABLES §2](DELIVERABLES.md#2-đề-cương-tuần-3)) |
-| Week 6 | **G0 data**, **G1 baselines** | Progress report 1 | Both facts files regenerated, fold manifests frozen, Train EDA, M0–M3 CV table, I0/I1 on UIT-ViSD4SA Dev, VietTrust-Eval dev annotated, API+UI slice (single review with M1; product report with M1 + I0) |
-| Week 10 | **G2 design freeze** | Progress report 2 | M4/M5 CV and group-CV tables, loss study, I2 Dev results, runtime ReviewInsight choice, final lexicon, freeze record with commit hash |
-| Week 10 → final | **G3 calibration**, **G4 Test** | — | VietTrust-Eval test annotated **after** the freeze (so no design choice can see its labels); Dev temperatures; one Test event covering ViSpamReviews Test, UIT-ViSD4SA Test and VietTrust-Eval test; stored predictions |
+| Week 6 | **G0 data**, **G1 baselines** | Progress report 1 | Both facts files regenerated, fold manifests frozen, Train EDA, M0–M3 CV table, I0 on UIT-ViSD4SA Dev, VietTrust-Live terms check recorded, API slice (single review with M1) |
+| Week 8 | **G2a rule and insight freeze** | — | VietTrust-Eval dev annotated; I1/I2 Dev results; runtime ReviewInsight choice; lexicon, clause rules, `relevance_v1` with its type list and mode, `routing_v1`, `aggregate_v1`, end-to-end policies and metrics frozen with a commit hash; product report slice (M1 + I0) running |
+| Week 10 | **G2 design freeze** | Progress report 2 | M4/M5 CV and group-CV tables, loss study, ReviewGuard freeze record with commit hash |
+| Weeks 8 → final | **G3 calibration**, **G4 Test** | — | VietTrust-Eval test and VietTrust-Swap test annotated in weeks 8–10, **after** G2a (no rule or ReviewInsight choice can see them; ReviewGuard never uses VietTrust-Eval labels); VietTrust-Live labelled; Dev temperatures after G2; one Test event covering ViSpamReviews Test, UIT-ViSD4SA Test, VietTrust-Eval test and VietTrust-Live; stored predictions |
 | Final week | **G5 release** | Report, slides, code ZIP, model, URL | Deployed bundle hash = evaluated hash, load test, rehearsed demo |
 
-Gate failures stop the next stage: no neural HPO before G1, no ViSpamReviews Dev or any Test set before G2, no "production" wording before G5.
+Gate failures stop the next stage: no neural HPO before G1, no VietTrust-Eval test or VietTrust-Swap test labels before G2a, no ViSpamReviews Dev or any Test set before G2, no "production" wording before G5.
 
-The application slice (M1 and I0 behind the real API) is built in weeks 5–6 and delivered at G1, not after the research ends.
+The application is built alongside the research: single-review slice at G1 (week 6), product report slice at G2a (week 8), not after the research ends.
 
 ## 11. Roles
 
@@ -234,6 +234,11 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-20 | Template claim sentences only; no generative summary | Every sentence must be traceable to counts and evidence | LLM-written summary |
 | D-21 | Unvalidated categories still get a report, with `ASPECT_MODEL_UNVALIDATED_CATEGORY` | Generic aspects (general, price, design) still help; the warning keeps it honest | Refuse non-validated categories |
 | D-22 | MatchGate `relevance_v1`: rule-based product–review match check on the product bucket; `MISMATCH` → `context_mismatch`; evaluated on a three-way match label and the VietTrust-Swap stress test | Wrong-product reviews are not a ViSpamReviews label and `p_NO` is not a match probability; rules are explainable and need no training pairs; moving only on explicit contradiction protects recall | Relabel wrong-product reviews as `SPAM-3`; read `p_NO` as relevance; low text similarity as mismatch evidence; trained pairwise model (no labelled pairs at scale) |
+| D-23 | Product-group CV groups = connected components of product keys that share a normalized description | One description is shared by up to 19 products; grouping by product key alone would let M5 see the same description in fitting and scoring | Product key only; product name similarity (fuzzy, not reproducible) |
+| D-24 | Five research questions and three scope tiers (Minimum / Target / Extension); R1, P2 and three of the five losses move to Extension | Two people, one semester; the Minimum tier alone meets the course requirements | Nine separate RQs with every item required |
+| D-25 | VietTrust-Live: a small set of recent public reviews collected through a marketplace's public interface, used only for an out-of-time check and the demo, and a product-page import in the app | The brief asks for the team's own data collection and API integration; 2026 reviews test temporal shift | Bulk scraping; training on collected data; no collection |
+| D-26 | Early freeze G2a (week 8) for ReviewInsight, rules and end-to-end metrics, so VietTrust-Eval test is labelled in weeks 8–10 | ReviewGuard never uses VietTrust-Eval labels; labelling after week 10 put every Tier B/C result at the very end | One freeze at week 10 |
+| D-27 | End-to-end contamination counts product-claim evidence only; a random filter P_rand with P1's removal rate is a registered control; pooled claim precision is the C4 primary | Service evidence is SPAM-2 by design; removing reviews alone can raise precision when a claim needs two reviews | Contamination over all evidence; no matched-removal control |
 
 Every new decision gets an ID, reason, alternatives, date and owner in `reproducibility/decisions.md`.
 
@@ -242,11 +247,12 @@ Every new decision gets an ID, reason, alternatives, date and owner in `reproduc
 | Risk | Likelihood | Mitigation |
 |---|---|---|
 | SPAM-1 metrics swing with a few examples | High | Report support, Wilson intervals for recall, seed variation |
-| Context gain is product memorization | High | Product-group CV, shuffled-description control, honest RQ3 answer |
+| Context gain is product memorization | High | Product-group CV on product+description groups, shuffled-description control, paired bootstrap, honest RQ2 answer |
 | ReviewInsight transfers poorly from smartphone feedback to marketplace reviews | High | Measure on VietTrust-Eval; keep I0/I1 as transparent fallbacks; `ASPECT_MODEL_UNVALIDATED_CATEGORY` |
-| Annotation takes longer than planned or agreement is low | Medium | Calibration round first; 386 reviews + 386 swap pairs ≈ 4.3 h per person (≈ 4.7 h with calibration); report κ honestly; adjudicate |
+| Annotation takes longer than planned or agreement is low | Medium | Calibration round first; realistic budget ≈ 7.6 h per person for VietTrust-Eval and VietTrust-Swap with calibration, plus ≤ 1.25 h for VietTrust-Live (DATA_SPEC §14.3, §15); test labelling starts at G2a (week 8), not at the end; report κ honestly; adjudicate |
 | MatchGate rejects valid reviews or misses same-type mismatches | Medium | Moves a review only on an explicit contradiction; `display_only` unless the dev rule passes; false-rejection rate and same-type results reported (ML_SPEC §17.7) |
-| Scope grows beyond two people | Medium | Course floor in §5; deterministic routing/aggregation instead of new models; cut order in ML_SPEC §7.5 and §16.7 |
+| Scope grows beyond two people | Medium | Minimum / Target / Extension tiers and cut order in §5; deterministic routing/aggregation instead of new models; run budget in ML_SPEC §7.5 and §16.7 |
+| Marketplace terms or interface do not allow collecting recent reviews | Medium | Terms and robots check recorded before any request (DATA_SPEC §15); if not allowed, VietTrust-Live and the import feature are dropped, RQ3c is reported as untested and the demo uses team-written products |
 | Kaggle GPU quota runs out | Medium | Measure one fit first; budget in ML_SPEC §7.5; checkpoint every epoch |
 | Several PhoBERT models exceed the 4 GiB container | Medium | Memory budget in SYSTEM_SPEC §7; I1 replaces I2 at runtime if needed |
 | Java/VnCoreNLP issues in Docker | Medium | Bake models at build time; readiness check runs the segmenter |
