@@ -21,7 +21,7 @@ ROOT = Path(sys.argv[1]).resolve()
 ARGS = sys.argv[2:]
 COURSE_PDF = Path(ARGS[ARGS.index("--course-pdf") + 1]) if "--course-pdf" in ARGS else None
 WRITE = ARGS[ARGS.index("--write") + 1] if "--write" in ARGS else None
-VERSION = "3.2.0"
+VERSION = "4.0.0"
 CORE = ["README.md", "AGENTS.md", "docs/PROJECT_SPEC.md", "docs/DATA_SPEC.md",
         "docs/ML_SPEC.md", "docs/SYSTEM_SPEC.md", "docs/DELIVERABLES.md", "docs/REFERENCES.md",
         "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md"]
@@ -212,9 +212,12 @@ check("mixed_evidence_lower_bound", state([0.25, 0.25, 0.25, 0.25])[2] == "MIXED
 budget_rows = re.findall(r"^\| (M4|M5|Final)[^|]*\| (\d+) \|$", (ROOT / "docs/ML_SPEC.md").read_text(encoding="utf-8"), flags=re.M)
 budget = sum(int(n) for _, n in budget_rows)
 mlspec = (ROOT / "docs/ML_SPEC.md").read_text(encoding="utf-8")
-check("neural_budget_rows_found", len(budget_rows) == 9, len(budget_rows))
-check("neural_budget_63", budget == 63 and "**63**" in mlspec, budget)
-check("insight_budget_5_total_68", 3 + 2 == 5 and "**5**" in mlspec and budget + 5 == 68 and "**68**" in mlspec)
+check("neural_budget_rows_found", len(budget_rows) == 10, len(budget_rows))
+check("neural_budget_86", budget == 86 and "**86**" in mlspec, budget)
+# Minimum tier = every row except the loss study
+check("minimum_budget_80", budget - 6 == 80 and "except the loss study: 80 fits" in mlspec)
+insight = 3 * 3 + 2  # I2 backbone screen (3 backbones x 3 rates, seed 42) + 2 extra seeds
+check("insight_budget_11_total_97", insight == 11 and "**11**" in mlspec and budget + insight == 97 and "**97**" in mlspec)
 
 # ReviewInsight data facts (reproducibility/INSIGHT_DATA_FACTS.json) must match DATA_SPEC §13-§14
 ins = json.loads((ROOT / "reproducibility/INSIGHT_DATA_FACTS.json").read_text(encoding="utf-8"))

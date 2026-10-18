@@ -1,8 +1,6 @@
 \section{Dữ liệu}
 \label{sec:data}
 
-Nhóm dùng hai bộ dữ liệu công khai và tự xây dựng ba bộ nhỏ; số liệu do script của nhóm đếm trên tệp gốc, dữ liệu không đưa lên kho mã.
-
 \subsection{ViSpamReviews v2 --- huấn luyện ReviewGuard}
 
 Review Shopee và Tiki kèm mô tả, danh mục sản phẩm, tải từ kho mã của tác giả \cite{vispam_repo}. Nhóm dùng đúng 19.836 dòng mà bài báo dùng (14.284 huấn luyện, 1.589 phát triển, 3.963 kiểm tra; gồm 14.600 \nospam{}, 282 \spamA{}, 1.532 \spamB{}, 3.422 \spamC{}) để so sánh được, nhưng đưa vào mô hình văn bản gốc.
@@ -15,12 +13,12 @@ Review Shopee và Tiki kèm mô tả, danh mục sản phẩm, tải từ kho m�
 
 \subsection{UIT-ViSD4SA --- huấn luyện ReviewInsight}
 
-UIT-ViSD4SA \cite{visd4sa} có 11.122 bình luận về điện thoại (7.785/1.112/2.225) với 35.396 đoạn văn bản được gán 10 khía cạnh (màn hình, camera, tính năng, pin, hiệu năng, bộ nhớ, thiết kế, giá, đánh giá chung, dịch vụ \& phụ kiện) và ba cực cảm xúc; một bình luận có thể vừa khen vừa chê cùng khía cạnh, nên đây là bài toán đa nhãn. Nhóm \emph{không} dùng UIT-ViSFD \cite{visfd}: hai bộ chung 10.093 bình luận nhưng chỉ 5.398 nằm ở tập cùng tên, gộp lại sẽ đưa dữ liệu kiểm tra vào huấn luyện.
+UIT-ViSD4SA \cite{visd4sa} có 11.122 bình luận về điện thoại (7.785/1.112/2.225) với 35.396 đoạn văn bản được gán 10 khía cạnh (màn hình, pin, giá, thiết kế\ldots) và ba cực cảm xúc; một bình luận có thể vừa khen vừa chê cùng khía cạnh, nên đây là bài toán đa nhãn. Không gộp UIT-ViSFD \cite{visfd}: hai bộ chung 10.093 bình luận nhưng chia tập khác nhau, gộp sẽ rò rỉ dữ liệu kiểm tra.
 
 \subsection{Dữ liệu nhóm tự xây dựng}
 
-\textbf{VietTrust-Eval.} Chưa có bộ dữ liệu nào vừa có nhãn spam vừa có nhãn khía cạnh, nên nhóm chọn ngẫu nhiên 40 sản phẩm điện thoại, máy tính, phụ kiện trong tập huấn luyện ViSpamReviews và gán nhãn khía cạnh cho cả 386 review của chúng (10 sản phẩm, 84 review để tinh chỉnh; 30 sản phẩm, 302 review để kiểm tra). Dự đoán của ReviewGuard trên các review này lấy từ mô hình chưa từng thấy sản phẩm đó, để tránh rò rỉ. Hai thành viên gán độc lập, không xem nhãn spam hay dự đoán, tính Cohen's $\kappa$ rồi thống nhất; mỗi review còn có nhãn khớp sản phẩm. \textbf{VietTrust-Swap} ghép mỗi review với một sản phẩm khác cùng tập rồi gán lại nhãn khớp, trộn lẫn với các mục thật: một phép thử có kiểm soát cho MatchGate, không đo tần suất thực tế.
+\textbf{VietTrust-Eval.} Chưa có bộ dữ liệu nào vừa có nhãn spam vừa có nhãn khía cạnh, nên nhóm chọn ngẫu nhiên 40 sản phẩm điện thoại, máy tính, phụ kiện trong tập huấn luyện ViSpamReviews và gán nhãn khía cạnh cho cả 386 review của chúng (10 sản phẩm, 84 review để tinh chỉnh; 30 sản phẩm, 302 review để kiểm tra). Dự đoán ReviewGuard cho các review này lấy từ mô hình chưa thấy sản phẩm đó. Hai thành viên gán độc lập, không xem nhãn spam hay dự đoán, tính Cohen's $\kappa$ rồi thống nhất; mỗi review còn có nhãn khớp sản phẩm. \textbf{VietTrust-Swap} ghép mỗi review với một sản phẩm khác cùng tập rồi gán lại nhãn khớp: phép thử có kiểm soát cho MatchGate.
 
-\textbf{VietTrust-Live.} ViSpamReviews được thu thập khoảng năm 2021, nên nhóm thu thập thêm tối đa 300 review năm 2025--2026 của 20 sản phẩm qua API công khai của sàn, chỉ khi điều khoản sử dụng và \texttt{robots.txt} cho phép. Tên, mã người dùng được bỏ ngay khi nhận; hai thành viên gán bốn lớp spam. Bộ này chỉ dùng để kiểm tra mô hình trên review mới (RQ3) và làm demo, không dùng huấn luyện.
+\textbf{VietTrust-Live.} ViSpamReviews được thu thập khoảng năm 2021, nên nhóm thu thập thêm tối đa 300 review năm 2025--2026 của 20 sản phẩm qua API công khai của sàn, chỉ khi điều khoản sử dụng và \texttt{robots.txt} cho phép. Tên, mã người dùng được bỏ ngay khi nhận; hai thành viên gán bốn lớp spam. Bộ này chỉ dùng cho RQ3 và demo, không dùng huấn luyện.
 
-\textbf{Tiền xử lý} giống hệt khi huấn luyện và khi chạy: chuẩn hóa Unicode, khoảng trắng; giữ emoji, ký tự lặp, teencode vì đó là dấu hiệu spam; không bỏ từ dừng (mất nghĩa ``đúng quảng cáo''); tách từ bằng RDRSegmenter \cite{vncorenlp}.
+\textbf{Tiền xử lý} giống hệt khi huấn luyện và khi chạy: chuẩn hóa Unicode, khoảng trắng; giữ emoji, ký tự lặp, teencode (dấu hiệu spam) và từ dừng; tách từ bằng RDRSegmenter \cite{vncorenlp} cho PhoBERT và TF-IDF; ViSoBERT, BamiBERT đọc văn bản thô.

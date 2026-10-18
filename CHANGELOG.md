@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.0.0 — 2026-10-18
+
+Re-centres the project on the team's original idea — a **product-context-aware** ReviewGuard — and upgrades the model ladder for the strongest defensible final model. Major version because the research questions are renumbered and the ReviewGuard backbone is no longer fixed. Still a specification (D-28–D-30).
+
+### Added
+
+- **Backbone screen** (ML_SPEC §6.0, §7.3 step 2): PhoBERT-base, **ViSoBERT** (social-media pre-training; 79.06 vs 76.18 four-class macro-F1 for PhoBERT-base on ViSpamReviews in its paper) and **BamiBERT** (2026) on `cv3_row` with the same learning-rate grid; M4 and M5 use the winner `B*`; the two others get a seed-42 refit for an exploratory Test comparison and the robustness study. I2 screens the same three on UIT-ViSD4SA Dev. Word units, mask tokens, segmentation and licences per backbone; reasons for not using large encoders, LLMs or ensembles.
+- Selection safeguards from an independent review: PhoBERT-base stays the default unless a challenger wins by more than 0.005; the RQ1 cross-validation comparison and the shuffled-description control use seeds 13 and 2026, which chose nothing; edge rule at both ends of the learning-rate grid; per-backbone description coverage; ViSoBERT licence confirmation before public serving (ROADMAP D11) with a fallback; an early smoke deployment (ROADMAP B11).
+- REFERENCES 28–30 and ledger entries V19–V20; proposal cites ViSoBERT and BamiBERT.
+- Real dates from the faculty calendar 2026–2027 in PROJECT_SPEC §10, ROADMAP and PROJECT_GUIDE_VI (progress reports in weeks 6 and 10, Test event in week 11, reserve week 12, report in weeks 13–14).
+
+### Changed
+
+- **RQ1 is now the context question** (was RQ2); RQ2 covers model, backbone and imbalance choice (was RQ1) with the new exploratory H2c.
+- **M5 with its own learning-rate grid, product-group CV and shuffled-description control, plus M1c, move to the Minimum tier** and are never cut; budget: Minimum 80, Target 86 ReviewGuard fits + 11 I2 fits = 97 (validator recomputes these).
+- Proposal (VI/EN): new title naming the product-context-aware filter, abstract and contributions led by context, figure with a product-context input to ReviewGuard and "noise-controlled aggregation", backbone paragraph, app section as a list, real-date timeline; 9 pages each.
+- AGENTS rules 13 and 17, DATA_SPEC §9–§11, SYSTEM_SPEC bundle/memory/licence notes, DELIVERABLES defence answers.
+
 ## 3.2.0 — 2026-10-18
 
 Third independent review (course rubric, ML methodology, proposal readability) before submitting the proposal. Same three ideas (ReviewGuard, ReviewInsight, MatchGate), smaller committed scope, stronger controls, a small recent-review set, and a rewritten proposal. Still a specification; recorded before any data was used for modelling (D-23–D-27).

@@ -1,14 +1,14 @@
 \section{Introduction and Problem Statement}
 
-\textbf{Abstract.} VietTrust takes the reviews of one marketplace product, filters spam with machine learning and reports which aspects (battery, screen, price\ldots) are strong or weak, each claim backed by at least two reviews. We test how much PhoBERT beats classical models, whether product information really helps, and whether filtering makes the report more accurate.
+\textbf{Abstract.} VietTrust takes the reviews of one marketplace product, filters spam with machine learning and reports which aspects (battery, screen, price\ldots) are strong or weak, each claim backed by at least two reviews. Its key idea is a \emph{product-context-aware} filter that reads each review with the product's category and description. We test whether this context really helps, which model is strongest, and whether filtering improves the report.
 
 \subsection{Background and Motivation}
 
-Vietnam's e-commerce revenue in 2025 is estimated at about US\$31 billion, up 25.5\% (Ministry of Industry and Trade, via VnBusiness \cite{vnbusiness2026}). Genuine opinions are mixed with delivery-only comments, template praise, copied descriptions and gibberish: 26.4\% of ViSpamReviews is labelled spam \cite{vispam_v2}. The 2023 Law on Protection of Consumer Rights forbids platforms from displaying consumer reviews dishonestly (Article 10, clause 3, point c) \cite{luat19_2023}. Technically, Vietnamese needs word segmentation before PhoBERT \cite{phobert}; reviews are short, often without diacritics, with emoji or teencode (``ko'', ``dc''); and the most worrying type --- fake reviews meant to mislead --- is only 1.4\% of the data.
+Vietnam's e-commerce revenue in 2025 is estimated at about US\$31 billion, up 25.5\% \cite{vnbusiness2026}. Genuine opinions are mixed with delivery-only comments, template praise, copied text and gibberish: 26.4\% of ViSpamReviews is labelled spam \cite{vispam_v2}. The 2023 Law on Protection of Consumer Rights forbids platforms from displaying consumer reviews dishonestly (Article 10, clause 3, point c) \cite{luat19_2023}. Technically, reviews are short, often without diacritics, with emoji or teencode (``ko'', ``dc''); fake reviews meant to mislead are only 1.4\% of the data; and one sentence can fit one product yet be off-topic for another.
 
 \subsection{Problem}
 
-\textbf{Input:} a product (name, category, description if available) and 1--100 reviews, pasted by the user, uploaded as CSV or imported from a product URL. \textbf{Output:} strengths and weaknesses by aspect, each backed by at least two reviews; a separate service section; counts of used and set-aside reviews with reasons; a low-data warning. No product score is given. Table~\ref{tab:example} is a team-written example.
+\textbf{Input:} a product (name, category, description if available) and 1--100 reviews, pasted, uploaded as CSV or imported from a product URL. \textbf{Output:} strengths and weaknesses by aspect, each backed by at least two reviews; a separate service section; counts of used and set-aside reviews with reasons; a low-data warning. No product score is given. Table~\ref{tab:example} is a team-written example.
 
 \begin{table}[!tbp]
     \centering
@@ -30,11 +30,11 @@ Vietnam's e-commerce revenue in 2025 is estimated at about US\$31 billion, up 25
     \end{tabularx}
 \end{table}
 
-\textbf{ReviewGuard} (the main machine-learning part) assigns each review to the four ViSpamReviews classes \cite{vispam_v2,vispam_v1}: \nospam{} (normal), \spamA{} (fake review meant to mislead), \spamB{} (only about the seller or delivery), \spamC{} (not a review). \textbf{ReviewInsight} finds aspects and sentiment, with the evidence clause. Fixed rules route reviews, set aside reviews about another product (\textbf{MatchGate}) and aggregate. VietTrust only \emph{helps people read reviews}: it predicts the dataset's labels (annotator agreement $\kappa=0.68$ \cite{vispam_v1}), not fraud.
+\textbf{ReviewGuard} (the main machine-learning part) reads each review with its product context and assigns it to the four ViSpamReviews classes \cite{vispam_v2,vispam_v1}: \nospam{} (normal), \spamA{} (fake review meant to mislead), \spamB{} (only about the seller or delivery), \spamC{} (not a review). \textbf{ReviewInsight} finds aspects and sentiment with an evidence clause. Fixed rules route reviews, set aside off-product reviews (\textbf{MatchGate}) and aggregate with noise control. VietTrust only \emph{helps people read reviews}: it predicts the dataset's labels (annotator agreement $\kappa=0.68$ \cite{vispam_v1}), not fraud.
 
 \subsection{Research Questions}
 
-Table~\ref{tab:rq} lists the five research questions and the experiment that answers each.
+Table~\ref{tab:rq} lists the five research questions and the experiment that answers each; RQ1 is the main one.
 
 \begin{table}[!htb]
     \centering
@@ -45,15 +45,16 @@ Table~\ref{tab:rq} lists the five research questions and the experiment that ans
         \toprule
         & \textbf{Question} & \textbf{Experiment and main metric} \\
         \midrule
-        RQ1 & Is PhoBERT better than classical models; how should class imbalance be handled? & M0--M4, three loss functions. Macro-F1, F1 of \spamA{}, \spamB{} \\
-        RQ2 & Does product information really help, or does the model only memorise products? & M5 vs.\ M4 under row and product splits; shuffled descriptions \\
-        RQ3 & Are predictions reliable on reviews without diacritics and on new 2026 reviews? & Calibration; diacritic removal, teencode; VietTrust-Live. ECE, macro-F1 drop \\
-        RQ4 & Does an aspect model trained on phone data work on marketplace reviews? & Four models on UIT-ViSD4SA, VietTrust-Eval. Micro-F1 over 30 labels \\
-        RQ5 & Does filtering with ReviewGuard and MatchGate make the report more accurate? & 30 products: no filter, random filter, ReviewGuard, gold labels, MatchGate. Claim precision, recall \\
+        RQ1 & Does product context really help, or does the model only memorise products? & M5 vs.\ M4 under row and product splits; shuffled descriptions. Macro-F1 \\
+        RQ2 & Which model is strongest; how should class imbalance be handled? & M0--M4, three backbones, three losses. Macro-F1, F1 of \spamA{}, \spamB{} \\
+        RQ3 & Are predictions reliable on reviews without diacritics and on 2026 reviews? & Calibration; diacritic removal, teencode; VietTrust-Live. ECE, macro-F1 \\
+        RQ4 & Does an aspect model trained on phone data work on marketplace reviews? & Four models, UIT-ViSD4SA and VietTrust-Eval. Micro-F1 \\
+        RQ5 & Does filtering with ReviewGuard and MatchGate make the report more accurate? & 30 products: no filter, random filter, ReviewGuard, gold labels, MatchGate. Claim precision \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \subsection{Related Work, Contributions and Scope}
+\label{sec:related}
 
-With PhoBERT, ViSpamReviews reaches 72.17\% macro-F1 \cite{vispam_v1}; version 2 reports macro-F1 rising from 71.56\% to 73.49\% when the product description is added \cite{vispam_v2}, but from one run, while 99.3\% of test reviews belong to products seen in training, so the model may simply memorise products. Spam \cite{jindal2008} and aspect-based sentiment \cite{pontiki2014,visd4sa} are usually solved separately. \textbf{Expected contributions:} (1) a complete system whose report carries evidence and separates service from product; (2) a test of product information with product-grouped cross-validation, a shuffled-description control and multiple runs; (3) team-built data and a measurement of filtering's effect on the summary. \textbf{Out of scope:} proving fraud, identifying authors, scoring products, summaries generated by large language models.
+With PhoBERT, ViSpamReviews reaches 72.17\% macro-F1 \cite{vispam_v1}; version 2 reports macro-F1 rising from 71.56\% to 73.49\% when the product description is added \cite{vispam_v2}, but from one run, while 99.3\% of test reviews belong to products seen in training, so the model may simply memorise products. ViSoBERT, pre-trained on social-media text (teencode, emoji, missing diacritics), reaches 79.06\% macro-F1 against 76.18\% for PhoBERT-base on this dataset under the paper's own protocol \cite{visobert}; BamiBERT (2026) reports F1 78.20\% \cite{bamibert}. \textbf{Expected contributions:} (1) a product-context-aware spam filter on the strongest of three backbones, tested with product-grouped cross-validation, a shuffled-description control and multiple runs; (2) a complete system whose report carries evidence and separates service from product; (3) team-built data and a measurement of filtering's effect on the summary. \textbf{Out of scope:} proving fraud, identifying authors, scoring products, summaries generated by large language models.

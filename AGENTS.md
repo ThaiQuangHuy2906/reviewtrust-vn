@@ -1,4 +1,4 @@
-# AGENTS.md — VietTrust 3.2.0 implementation contract
+# AGENTS.md — VietTrust 4.0.0 implementation contract
 
 Repository `reviewtrust-vn`, Python package `reviewtrust`, product name **VietTrust** (PROJECT_SPEC §0).
 
@@ -25,17 +25,17 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 ## Protocol rules
 
 9. ReviewGuard development happens with the frozen fold manifests on Train (`cv5_row`, `cv3_row`, `gcv5_product`, `gcv3_product`); group manifests use product groups (products sharing a description are one group, D-23). Every learned object is fit inside the fitting partition.
-10. ViSpamReviews Dev: after the design freeze only, once per calibrated model (M4 and M5 if trained, seed 42; ML_SPEC §8), for raw metrics and temperature fitting. Test sets (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live): one coordinated event over the frozen registry. Test labels never influence any choice.
+10. ViSpamReviews Dev: after the design freeze only, once per calibrated model (M4 and M5, seed 42; ML_SPEC §8), for raw metrics and temperature fitting. Test sets (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live): one coordinated event over the frozen registry. Test labels never influence any choice.
 11. R1 (Extension tier) is the only exception to rule 10 (it reproduces the authors' Dev early stopping) and never informs design.
 12. Primary ReviewGuard metric: `f1_score(labels=[0,1,2,3], average="macro", zero_division=0)`. Primary ReviewInsight metric: pair micro-F1 over the 30 `ASPECT#POLARITY` labels (ML_SPEC §16.5).
-13. Selection, promotion, seeds (production seed 42), `final_epochs` and budget cuts follow ML_SPEC §7 and §16 exactly. No best-seed picking, no ensembles.
+13. Selection (including the backbone screen), promotion, seeds (production seed 42), `final_epochs` and budget cuts follow ML_SPEC §7 and §16 exactly. No best-seed picking, no ensembles. M5, its product-group CV and its shuffled control are Minimum tier and never cut.
 14. Every context claim needs both `cv3_row` and `gcv3_product` evidence plus the shuffled-description control.
 15. End-to-end guard predictions for VietTrust-Eval are product-group out-of-fold predictions (ML_SPEC §17.2), never predictions of a model trained on the same product.
 16. Report what happened, including failures and cut experiments. Never fill a missing number with a plausible one.
 
 ## Model rules
 
-17. PhoBERT: `vinai/phobert-base` (MIT) at a pinned revision, slow tokenizer, input word-segmented with the pinned RDRSegmenter, ≤ 256 tokens, whole-word truncation — for M4, M5 and I2.
+17. Backbones (ML_SPEC §6.0) at pinned revisions, ≤ 256 tokens, whole-word-unit truncation: `vinai/phobert-base` (MIT; slow tokenizer, input segmented with the pinned RDRSegmenter), `uitnlp/visobert` and `Qualcomm-AI-Research/BamiBERT` (raw normalized text). M4 and M5 use the backbone `B*` chosen by the screen of ML_SPEC §7.3; I2 uses its own Dev-selected backbone (§16.3). Record the backbone in every run.
 18. M5's description encoder is frozen and its window embeddings cached; window policy `L=254, K=4`, half-up index formula.
 19. One four-class distribution per review; `spam_probability = 1 − p_NO`; states `NO_SPAM_TOP`, `SPAM_TOP`, `MIXED_EVIDENCE` computed on unrounded calibrated probabilities. No second binary model.
 20. Missing/unusable description → M4 with the warning in SYSTEM_SPEC §3.3. An M5 failure is an error, never a silent fallback.

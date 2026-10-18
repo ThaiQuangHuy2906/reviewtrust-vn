@@ -1,6 +1,6 @@
 # VietTrust — References and Verification Ledger
 
-**Contract version:** 3.2.0 · **Checked:** 2026-10-18
+**Contract version:** 4.0.0 · **Checked:** 2026-10-18
 
 Every literature number carries its dataset version, population, metric definition and protocol. Never present an unrun project experiment as a result.
 
@@ -46,6 +46,12 @@ Every literature number carries its dataset version, population, metric definiti
 26. Luong Luc Phan, Phuc Huynh Pham, Kim Thi-Thanh Nguyen, Sieu Khai Huynh, Tham Thi Nguyen, Luan Thanh Nguyen, Tin Van Huynh, Kiet Van Nguyen. *SA2SL: From Aspect-Based Sentiment Analysis to Social Listening System for Business Intelligence.* KSEM 2021, Springer, pp. 647–658 (UIT-ViSFD). arXiv: <https://arxiv.org/abs/2105.15079> · data: <https://github.com/LuongPhan/UIT-ViSFD>
 27. Maria Pontiki, Dimitris Galanis, John Pavlopoulos, Harris Papageorgiou, Ion Androutsopoulos, Suresh Manandhar. *SemEval-2014 Task 4: Aspect Based Sentiment Analysis.* SemEval 2014, pp. 27–35.
 
+### Backbone candidates (added in v4.0.0)
+
+28. Quoc-Nam Nguyen, Thang Chau Phan, Duc-Vu Nguyen, Kiet Van Nguyen. *ViSoBERT: A Pre-Trained Language Model for Vietnamese Social Media Text Processing.* EMNLP 2023. <https://arxiv.org/abs/2310.11166> · <https://huggingface.co/uitnlp/visobert>
+29. Dat Quoc Nguyen, Thinh Pham, Chi Tran, Linh The Nguyen. *BamiBERT: A New BERT-based Language Model for Vietnamese.* arXiv:2607.02259, 2026. <https://arxiv.org/abs/2607.02259> · <https://huggingface.co/Qualcomm-AI-Research/BamiBERT>
+30. Alexis Conneau et al. *Unsupervised Cross-lingual Representation Learning at Scale* (XLM-R). ACL 2020. <https://arxiv.org/abs/1911.02116> (ViSoBERT's architecture; XLM-R-large discussed and not used)
+
 ## 5. Verification ledger
 
 | ID | Source checked | Finding | Limit |
@@ -67,6 +73,8 @@ Every literature number carries its dataset version, population, metric definiti
 | V15 | VnBusiness article, 29 Jan 2026 | 2025 e-commerce revenue ≈ US$31 billion, +25.5%, attributed to an MOIT press conference | Secondary source; no methodology |
 | V16 | UIT-ViSD4SA README and `data/*.jsonl`, downloaded and hashed 2026-10-17 | PACLIC 35 citation; 11,122 comments, 35,396 spans, 10 aspects × 3 polarities; files hold 7,785/1,112/2,225 comments vs README 7,784/1,113/2,225; 122 spans with invalid offsets; no LICENSE file (INSIGHT_DATA_FACTS.json) | Commit not recorded; pin by SHA-256 |
 | V17 | UIT-ViSFD README, paper (arXiv 2105.15079) and `UIT-ViSFD.zip`, hashed | KSEM 2021 citation; 7,786/1,112/2,224 comments; 10,093 texts shared with UIT-ViSD4SA, only 5,398 with a copy in the same-named split; 8 UIT-ViSFD texts sit in two splits (D-14) | Used only for the overlap check |
+| V19 | ViSoBERT paper HTML (arXiv 2310.11166v1), Table 4, and model card | ViSpamReviews four-class (no preprocessing): ViSoBERT Acc 90.99 / macro-F1 79.06; PhoBERT-base 89.83 / 76.18; PhoBERT-large 90.12 / 76.88; XLM-R-base 90.16 / 76.55; XLM-R-large 90.36 / 76.75; ≈ 97M parameters, 15K SentencePiece vocabulary, raw text; the paper says the model is for research purposes; no licence named on the card | Split and protocol are the paper's own; not stated as the v2 benchmark split |
+| V20 | BamiBERT paper HTML (arXiv 2607.02259) and model card | ViSpamReviews F1 78.20 (Acc 90.76), other models' numbers copied from earlier papers; UIT-ViSFD detection/classification F1 89.14/84.24 vs ViSoBERT 88.63/83.55 and PhoBERT 86.03/78.76; raw text, 20,481-token vocabulary; BSD-3-Clause-Clear + Qualcomm responsible-AI licence; ≈ 0.1B parameters | F1 averaging not stated; UIT-ViSD4SA not evaluated |
 | V18 | ViSpamReviews Train, category "Điện Thoai - Máy Tính" | 1,642 rows, 219 products, 160 with ≥ 5 Train rows; VietTrust-Eval sample of 40 products, 386 reviews (DATA_SPEC §14.2) | Sample drawn with seed 2026; annotations pending |
 
 ## 6. Citation policy for the report

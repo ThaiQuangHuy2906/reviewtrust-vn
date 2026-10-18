@@ -1,22 +1,10 @@
 \section{Web Application and Deployment}
 
-A FastAPI container serves a Vietnamese interface and a REST API with OpenAPI documentation, using exactly the models evaluated on the test sets (Table~\ref{tab:app}).
+A FastAPI container serves a Vietnamese interface and a REST API with OpenAPI docs, using exactly the models evaluated on the test sets. It has three pages:
+\begin{itemize}
+    \item \textbf{Product analysis} (\texttt{/product/analyze}, \texttt{/product/import}): paste reviews, upload a CSV or import up to 50 recent reviews from a product URL through the marketplace's public API (if its terms allow); shows \emph{Strengths} and \emph{Weaknesses} cards with counts and a ``Show evidence'' button, a \emph{Service} section and review groups with reasons.
+    \item \textbf{Single review} (\texttt{/analyze}, \texttt{/explain}): four-class probabilities, a warning when uncertain, the words that influenced the prediction.
+    \item \textbf{Model} (\texttt{/model}): evaluation results, model limits, how to read the report.
+\end{itemize}
 
-\begin{table}[!tbp]
-    \centering
-    \caption{Application features}
-    \label{tab:app}
-    \small
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} l Y}
-        \toprule
-        \textbf{Page} & \textbf{API} & \textbf{Content} \\
-        \midrule
-        Product analysis & \texttt{/product/analyze} & Review input (paste, CSV, product URL); dashboard: five review groups, \emph{Strengths} and \emph{Weaknesses} cards with counts and a ``Show evidence'' button, a \emph{Service} section, the review list with reasons \\
-        (same page) & \texttt{/product/import} & Fetches product details and up to 50 recent reviews through the marketplace's public API (when its terms allow), nothing stored \\
-        Single review & \texttt{/analyze}, \texttt{/explain} & Four-class probabilities, a warning when the model is uncertain, the words that influenced the prediction \\
-        Model & \texttt{/model} & Evaluation results, model limits, how to read the report \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-The interface always states that results are predictions, not findings of fraud. \textbf{Deployment:} training on Kaggle GPUs; the Docker image runs on Google Cloud Run \cite{cloudrun} or an equivalent service; target: a 50-review report in 20 seconds (2 vCPU, 4 GiB), measured by load testing; a backup demo video is prepared.
+\textbf{Deployment:} training on Kaggle GPUs; the Docker image runs on Google Cloud Run or an equivalent; target: a 50-review report in 20 seconds (2 vCPU, 4 GiB) under load testing; a backup demo video.

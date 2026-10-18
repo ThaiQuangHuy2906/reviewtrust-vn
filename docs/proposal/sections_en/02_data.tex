@@ -3,7 +3,7 @@
 
 \subsection{ViSpamReviews v2 --- Training ReviewGuard}
 
-Shopee and Tiki reviews with product description and category, from the authors' repository \cite{vispam_repo} (all counts are computed by our scripts; no data are committed). We use exactly the 19,836 rows used in the paper (14,284 train, 1,589 dev, 3,963 test; 14,600 \nospam{}, 282 \spamA{}, 1,532 \spamB{}, 3,422 \spamC{}) for comparability, but feed the original text to the models.
+Shopee and Tiki reviews with product description and category, from the authors' repository \cite{vispam_repo} (counts computed by our scripts; no data are committed). We use exactly the 19,836 rows used in the paper (14,284 train, 1,589 dev, 3,963 test; 14,600 \nospam{}, 282 \spamA{}, 1,532 \spamB{}, 3,422 \spamC{}) for comparability, but feed the original text to the models.
 
 \begin{itemize}
     \item \textbf{Severe imbalance:} \spamA{} is only 1.48\% of the training set; always predicting \nospam{} gives 73.45\% accuracy on the test set but only 21.17\% macro-F1, so models are selected by macro-F1.
@@ -13,12 +13,12 @@ Shopee and Tiki reviews with product description and category, from the authors'
 
 \subsection{UIT-ViSD4SA --- Training ReviewInsight}
 
-UIT-ViSD4SA \cite{visd4sa} has 11,122 phone comments (7,785/1,112/2,225) with 35,396 text spans labelled with 10 aspects (screen, camera, features, battery, performance, storage, design, price, general, service \& accessories) and three polarities; a comment may praise and criticise the same aspect, so the task is multi-label. We do \emph{not} use UIT-ViSFD \cite{visfd}: the two share 10,093 comments but only 5,398 sit in the same split, so merging them would leak test data into training.
+UIT-ViSD4SA \cite{visd4sa} has 11,122 phone comments (7,785/1,112/2,225) with 35,396 text spans labelled with 10 aspects (screen, battery, price, design\ldots) and three polarities; a comment may praise and criticise the same aspect, so the task is multi-label. We do not merge UIT-ViSFD \cite{visfd}: the two share 10,093 comments but split them differently, so merging would leak test data.
 
 \subsection{Team-Built Data}
 
-\textbf{VietTrust-Eval.} No dataset has both spam and aspect labels, so we pick 40 phone, computer and accessory products from the ViSpamReviews training set and label aspects for all 386 of their reviews (10 products, 84 reviews for tuning; 30 products, 302 reviews for testing). Their ReviewGuard predictions come from a model that never saw that product. Two members label independently, without seeing spam labels or predictions, compute Cohen's $\kappa$ and then reconcile; each review also gets a product-match label. \textbf{VietTrust-Swap} pairs each review with another product from the same set and re-labels the match, mixed with the real items: a controlled test of MatchGate, not a measure of real-world frequency.
+\textbf{VietTrust-Eval.} No dataset has both spam and aspect labels, so we pick 40 phone, computer and accessory products from the ViSpamReviews training set and label aspects for all 386 of their reviews (10 products, 84 reviews for tuning; 30 products, 302 reviews for testing). Their ReviewGuard predictions come from a model that never saw that product. Two members label blind to spam labels and predictions, compute Cohen's $\kappa$, then reconcile; each review also gets a product-match label. \textbf{VietTrust-Swap} pairs each review with another product from the same set and re-labels the match: a controlled test of MatchGate.
 
 \textbf{VietTrust-Live.} ViSpamReviews dates from about 2021, so we collect up to 300 more reviews from 2025--2026 for 20 products through the marketplace's public API, only if its terms of use and \texttt{robots.txt} allow it. User names and IDs are dropped on receipt; two members assign the four spam classes. It is used only for RQ3 and the demo, never for training.
 
-\textbf{Preprocessing} is identical in training and serving: Unicode and whitespace normalisation; emoji, repeated characters and teencode are kept because they are spam signals; stop words are not removed (that would lose the meaning of ``as advertised''); word segmentation with RDRSegmenter \cite{vncorenlp}.
+\textbf{Preprocessing} is identical in training and serving: Unicode and whitespace normalisation; emoji, repeated characters, teencode (spam signals) and stop words are kept; word segmentation with RDRSegmenter \cite{vncorenlp} for PhoBERT and TF-IDF; ViSoBERT and BamiBERT read raw text.

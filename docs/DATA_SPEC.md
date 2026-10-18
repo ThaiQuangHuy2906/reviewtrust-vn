@@ -1,6 +1,6 @@
 # VietTrust — Data Specification
 
-**Contract version:** 3.2.0 · **Date:** 2026-10-18 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample and the VietTrust-Swap pairing by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
+**Contract version:** 4.0.0 · **Date:** 2026-10-18 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample and the VietTrust-Swap pairing by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
 
 This file controls data facts. If a downloaded artifact disagrees with it, stop, record the discrepancy, regenerate the facts file and update this file before training.
 
@@ -22,7 +22,7 @@ VietTrust uses two public datasets and builds two of its own, each for one job:
 | Data + code | <https://github.com/sonlam1102/vispamdetection> (`dataset/`, `baseline/`, `meta-data/`) |
 | Gated mirrors | Hugging Face `sonlam1102/vispamdetection` (v1) and `sonlam1102/vispamdetection2` (v2) |
 
-Use v2: it adds product metadata, which RQ2 needs. v1 is used only for literature context. Sources for the aspect layer are in §13.
+Use v2: it adds product metadata, which RQ1 needs. v1 is used only for literature context. Sources for the aspect layer are in §13.
 
 ## 2. Acquisition and fingerprints
 
@@ -180,7 +180,7 @@ Statistics that could influence modelling choices are computed on `P_bench` Trai
 | Description length (characters) | 1,684 | 3,256 | 4,319 | 6,385 | 17,084 |
 | Description length (whitespace syllables) | 315 | 627 | 753 | 1,133 | 2,925 |
 
-- 1.25% of Train reviews exceed 100 syllables; none exceeds 182. Review truncation at 256 PhoBERT tokens should be rare — confirm with the pinned tokenizer.
+- 1.25% of Train reviews exceed 100 syllables; none exceeds 182. Review truncation at 256 tokens should be rare for every backbone — confirm with each pinned tokenizer.
 - 73.7% of descriptions exceed 200 syllables, so most need more than one 256-token window (ML_SPEC §6.2).
 - ✔ **Copy-paste signal.** Share of the review's character 5-grams that also occur in its product description, mean by class: NO-SPAM 0.092, SPAM-1 0.248, SPAM-2 0.102, SPAM-3 0.058. Containment above 0.8 occurs in 10.4% of SPAM-1 reviews and 0.02% of NO-SPAM reviews. This motivates context features beyond product identity (ML_SPEC §4.3, §6). These facts are computed by `scripts/data_facts.py` on lowercased, whitespace-collapsed raw text; the model feature (ML_SPEC §4.3) uses the step-3 text of §9.1, so its values may differ slightly.
 - ✔ Rating: 93.3% of Train reviews have 5 stars. Rating is not a core input.
@@ -197,9 +197,9 @@ Deterministic, versioned, identical in training and serving:
 2. Map every Unicode whitespace character to a space; collapse runs; strip ends.
 3. Remove C0/C1 control characters (except those already mapped to spaces).
 4. Keep case, emoji, punctuation, repeated characters, teencode, URLs and numbers. No stopword removal, no lowercasing.
-5. Tone normalization as recommended for PhoBERT, then VnCoreNLP RDRSegmenter word segmentation (`py_vncorenlp`, pinned version and model files). The segmented text feeds PhoBERT and the word n-gram branch of M1/M2; the step-3 text feeds character n-grams, M3 features and copy containment.
+5. Tone normalization as recommended for PhoBERT, then VnCoreNLP RDRSegmenter word segmentation (`py_vncorenlp`, pinned version and model files). The segmented text feeds PhoBERT and the word n-gram branch of M1/M2; ViSoBERT and BamiBERT read the step-3 text, without tone normalization or segmentation, as in their papers (ML_SPEC §6.0); the step-3 text feeds character n-grams, M3 features and copy containment.
 
-Rejected input: after step 3 the review is empty, or (PhoBERT models) segmentation yields no token other than special tokens. Such inputs return HTTP 422 at serving time. None is expected in `P_bench` (no review is empty); the loader asserts it.
+Rejected input: after step 3 the review is empty, or the backbone's tokenization yields no token other than special tokens. Such inputs return HTTP 422 at serving time. None is expected in `P_bench` (no review is empty); the loader asserts it.
 
 ### 9.2 `paper_reproduction` (R1 only)
 
@@ -211,7 +211,7 @@ Store `preprocess_version`, segmenter version and model-file hashes, tone-normal
 
 ## 10. Context eligibility
 
-`E(x)` = description present and, after `project_light_v1` + segmentation, it contains at least one non-special PhoBERT token. It never depends on labels.
+`E(x)` = description present and, after `project_light_v1` (+ segmentation for PhoBERT), it contains at least one non-special token of the backbone in use. It never depends on labels.
 
 ✔ Every `P_bench` row has a non-empty description, so `E` is expected to hold for 100% of rows; verify after preprocessing and record the count. If it is 100%, M4 trained on all rows is the matched review-only control for M5 and no extra `M4_E` model is required. If it is below 100%, train `M4_E` on exactly the eligible rows (ML_SPEC §6.4).
 
@@ -222,7 +222,7 @@ At serving time, missing or unusable descriptions route to M4 with a warning (SY
 - The repository README states the data is for research purposes; the repository has no LICENSE file; the Hugging Face copies are gated. Use the data only for this course study, cite both papers, and do not redistribute rows.
 - The same rules apply to UIT-ViSD4SA (§13.4) and to VietTrust-Eval, whose annotations are derived from ViSpamReviews rows (§14.5).
 - Never commit raw or processed rows, row-level predictions, duplicate hashes or row-level product keys. Never bake data into the Docker image or frontend.
-- `vinai/phobert-base` is MIT-licensed. `vinai/phobert-base-v2` is AGPL-3.0 and must not be swapped in without a licensing decision.
+- `vinai/phobert-base` is MIT-licensed. `vinai/phobert-base-v2` is AGPL-3.0 and must not be swapped in without a licensing decision. `Qualcomm-AI-Research/BamiBERT` is released under BSD-3-Clause-Clear plus the Qualcomm responsible-AI licence (research and educational use). `uitnlp/visobert` names no licence on its model card; its paper says it is available for research purposes. Training and evaluating it in this non-commercial study is research use; serving it in the public demo needs a recorded confirmation (ROADMAP D11: ask the authors, or record the card's terms). If that is not obtained, the deployed app ships the best evaluated model on a clearly licensed backbone (the seed-42 refits of §10.1 make this possible) and ViSoBERT stays a reported research result. The app's model page states the licence of the shipped backbone.
 - Trained weights are derived from research-only data: share them privately with the instructor (private Kaggle dataset or private Drive link), not as a public model card.
 - Redact phone numbers, URLs, shop names and order codes in every screenshot, figure and slide.
 

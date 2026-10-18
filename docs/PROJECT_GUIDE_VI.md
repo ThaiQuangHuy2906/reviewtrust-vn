@@ -1,6 +1,6 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**Phiên bản:** 3.2.0 · **Ngày:** 18/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+**Phiên bản:** 4.0.0 · **Ngày:** 18/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -10,11 +10,11 @@ Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo
 
 - **Sản phẩm (VietTrust):** người dùng đưa vào một sản phẩm (tên, danh mục, mô tả nếu có) và các review của nó; hệ thống trả về **báo cáo sản phẩm**: điểm mạnh, điểm yếu theo từng khía cạnh (pin, màn hình, giá…), mỗi nhận định kèm review làm bằng chứng; phần dịch vụ/người bán tách riêng; thống kê review bị để riêng và lý do.
 - **Sáu khâu:** ReviewGuard (phân loại spam) → Định tuyến → ReviewInsight (khía cạnh + cảm xúc) → MatchGate (review có khớp sản phẩm không) → Tổng hợp → Dashboard.
-- **Trọng tâm học máy:** ReviewGuard — phân loại review vào 4 loại của ViSpamReviews: bình thường (`NO-SPAM`), review giả (`SPAM-1`), chỉ nói về shop/giao hàng (`SPAM-2`), không phải review (`SPAM-3`); mô hình đề xuất **ContextTrust** đọc thêm mô tả sản phẩm.
+- **Trọng tâm học máy:** ReviewGuard — phân loại review vào 4 loại của ViSpamReviews: bình thường (`NO-SPAM`), review giả (`SPAM-1`), chỉ nói về shop/giao hàng (`SPAM-2`), không phải review (`SPAM-3`); điểm mới là ReviewGuard **nhận biết ngữ cảnh sản phẩm**: mô hình đề xuất **ContextTrust (M5)** đọc review cùng mô tả và danh mục sản phẩm. Xương sống mạnh nhất được chọn bằng một vòng so sánh PhoBERT-base, ViSoBERT và BamiBERT.
 - **Dữ liệu:** hai bộ công khai — ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard, UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight — và hai bộ nhóm tự làm: VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh và nhãn khớp sản phẩm, kèm 386 cặp ghép chéo VietTrust-Swap) để kiểm tra trong miền và end-to-end; VietTrust-Live (tối đa 300 review mới năm 2025–2026 nhóm tự thu thập qua giao diện công khai của sàn, sau khi kiểm tra điều khoản) để kiểm tra mô hình trên review đời thực.
-- **Điểm khoa học chính:** (1) thông tin sản phẩm *thật sự giúp* hay mô hình chỉ *ghi nhớ sản phẩm* (99,3% review Test thuộc sản phẩm đã có trong Train); (2) lọc spam có làm báo cáo sản phẩm *trung thực hơn* không, so với không lọc và với lọc "hoàn hảo" bằng nhãn thật.
+- **Điểm khoa học chính:** (1) ngữ cảnh sản phẩm *thật sự giúp* hay mô hình chỉ *ghi nhớ sản phẩm* (99,3% review Test thuộc sản phẩm đã có trong Train); (2) lọc spam có làm báo cáo sản phẩm *trung thực hơn* không, so với không lọc và với lọc "hoàn hảo" bằng nhãn thật.
 - **Sản phẩm phần mềm:** web tiếng Việt + REST API trên Google Cloud Run: phân tích sản phẩm (dán review, tải CSV hoặc nhập từ link sản phẩm), kiểm tra một review (xác suất + từ ảnh hưởng).
-- **Năm câu hỏi nghiên cứu** (PROJECT_SPEC §4): RQ1 PhoBERT so với mô hình cổ điển và cách xử lý mất cân bằng; RQ2 ngữ cảnh sản phẩm hay ghi nhớ sản phẩm; RQ3 độ tin cậy (xác suất, review không dấu, review mới); RQ4 mô hình khía cạnh chuyển sang review sàn; RQ5 lọc spam và MatchGate có làm báo cáo đúng hơn không.
+- **Năm câu hỏi nghiên cứu** (PROJECT_SPEC §4): RQ1 ngữ cảnh sản phẩm có giúp thật hay chỉ ghi nhớ sản phẩm (câu hỏi chính); RQ2 mô hình nào tốt nhất (cổ điển, PhoBERT, ViSoBERT, BamiBERT) và cách xử lý mất cân bằng; RQ3 độ tin cậy (xác suất, review không dấu, review mới); RQ4 mô hình khía cạnh chuyển sang review sàn; RQ5 lọc spam và MatchGate có làm báo cáo đúng hơn không.
 - **Ba mức phạm vi:** Tối thiểu (bắt buộc), Mục tiêu (kế hoạch chính), Mở rộng (chỉ khi dư thời gian) — xem PROJECT_SPEC §5 và cột Mức trong [ROADMAP](ROADMAP.md).
 - **Nộp cuối kỳ:** báo cáo PDF, mã nguồn, mô hình, slide, đường dẫn web (xem [DELIVERABLES](DELIVERABLES.md)).
 
@@ -120,51 +120,51 @@ flowchart LR
 
 Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi". Danh sách việc chi tiết có mã số nằm trong [ROADMAP](ROADMAP.md).
 
-### Giai đoạn 0 — Đề cương (tuần 3)
+### Giai đoạn 0 — Đề cương (tuần 3, 12–17/10)
 
 - **Mục tiêu:** thầy duyệt đề tài.
 - **Đầu ra:** `docs/proposal/VietTrust_Proposal.pdf` (và bản tiếng Anh; đã hoàn chỉnh, gồm thông tin nhóm — xem [proposal/README](proposal/README.md)).
 - **Xong khi:** đã nộp và nhận phản hồi.
 
-### Giai đoạn 1 — Dữ liệu (G0, tuần 4–5)
+### Giai đoạn 1 — Dữ liệu (G0, tuần 4–5, 19/10–31/10)
 
 - **Mục tiêu:** có dữ liệu đúng, kiểm chứng được, chia fold một lần và dùng mãi.
 - **Việc làm:** tải ViSpamReviews theo commit và UIT-ViSD4SA; chạy `scripts/data_facts.py` và `scripts/insight_data_facts.py`, so với hai tệp facts trong `reproducibility/`; sinh manifest VietTrust-Eval (riêng tư) và kiểm hash; viết bộ nạp dữ liệu trong `src/reviewtrust/data/`; tạo 4 fold manifest (`cv5_row`, `cv3_row`, `gcv5_product`, `gcv3_product`) bằng đúng phiên bản scikit-learn đã ghim ([ML_SPEC §5.1](ML_SPEC.md#51-frozen-fold-manifests-train-only)); EDA **chỉ trên Train** ([DATA_SPEC §8](DATA_SPEC.md#8-train-only-exploratory-facts)).
 - **Song song:** thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (A01), làm công cụ gán nhãn che nhãn spam, vòng hiệu chỉnh 50 bình luận, gán nhãn tập dev của VietTrust-Eval.
 - **Xong khi:** số liệu khớp DATA_SPEC; fold đã chốt và ghi hash vào `reproducibility/`.
 
-### Giai đoạn 2 — Baseline và web đầu tiên (G1, tuần 5–6)
+### Giai đoạn 2 — Baseline và web đầu tiên (G1, tuần 5–6, báo cáo tiến độ 1 tuần 02–07/11)
 
 - **Mục tiêu:** có kết quả thật đầu tiên và một ứng dụng chạy được.
-- **Việc làm:** tiền xử lý `project_light_v1` + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1; kiểm tra điều khoản của sàn cho VietTrust-Live; viết test cho metric và API.
+- **Việc làm:** tiền xử lý `project_light_v1` + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; M1c; đo thời gian một epoch của ba xương sống trên Kaggle; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1, triển khai thử lên Cloud Run (B11); kiểm tra điều khoản của sàn cho VietTrust-Live; viết test cho metric và API.
 - **Đầu ra:** bảng kết quả baseline, ứng dụng chạy local, **báo cáo tiến độ 1**.
 - **Xong khi:** CI xanh, trang Kiểm tra một review chạy, bảng baseline có đủ F1 từng lớp.
 
-### Giai đoạn 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a, tuần 7–8)
+### Giai đoạn 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a, tuần 7–8, chốt trước 21/11)
 
-- **Việc làm:** I1, I2 trên UIT-ViSD4SA; chọn ReviewInsight chạy thật trên VietTrust-Eval dev; module định tuyến, MatchGate và tổng hợp với fixture G1–G14, A1–A5; trang Phân tích sản phẩm (M1 + I0); **chốt G2a** (tag `insight-freeze`).
+- **Việc làm:** I1; I2 so ba xương sống trên UIT-ViSD4SA Dev; chọn ReviewInsight chạy thật trên VietTrust-Eval dev; module định tuyến, MatchGate và tổng hợp với fixture G1–G14, A1–A5; trang Phân tích sản phẩm (M1 + I0); **chốt G2a** (tag `insight-freeze`).
 - **Xong khi:** ứng dụng trả báo cáo cho một sản phẩm mẫu; tag `insight-freeze` có commit hash. Từ đây được gán nhãn tập test VietTrust-Eval.
 
-### Giai đoạn 3 — Mô hình neural ReviewGuard (tuần 6–10)
+### Giai đoạn 3 — Mô hình neural ReviewGuard (tuần 6–10, báo cáo tiến độ 2 tuần 30/11–05/12)
 
-- **Mục tiêu:** trả lời RQ1 và RQ2 bằng bằng chứng CV.
-- **Việc làm (Kaggle):** đo thời gian một epoch trước; M4 chọn learning rate → seed 13 và 2026 → thử loss L1, L2; M4 trên `gcv3_product`; M5 chọn learning rate riêng, chạy cả hai cách chia và đối chứng mô tả xáo; I2 làm ở giai đoạn 2b. Theo đúng ngân sách 63 + 5 = 68 lần huấn luyện (mức Mục tiêu) và thứ tự cắt giảm ([ML_SPEC §7.5](ML_SPEC.md#75-run-budget), [§16.7](ML_SPEC.md#167-budget)).
+- **Mục tiêu:** trả lời RQ2 và RQ1 bằng bằng chứng CV.
+- **Việc làm (Kaggle):** đo thời gian một epoch trước; **vòng chọn xương sống**: PhoBERT-base, ViSoBERT, BamiBERT × 3 learning rate trên `cv3_row` → chọn `B*`; M4 trên `B*` chạy seed 13 và 2026 → thử loss L1, L2; M4 trên `gcv3_product`; M5 trên `B*` chọn learning rate riêng, chạy cả hai cách chia và đối chứng mô tả xáo (bắt buộc, không bao giờ cắt); I2 làm ở giai đoạn 2b. Theo đúng ngân sách 86 + 11 = 97 lần huấn luyện (mức Mục tiêu; mức Tối thiểu 80, chưa tính I2) và thứ tự cắt giảm ([ML_SPEC §7.5](ML_SPEC.md#75-run-budget), [§16.7](ML_SPEC.md#167-budget)).
 - **Quyết định:** có đưa M5 vào ứng dụng không (ML_SPEC §7.4).
 - **Đầu ra:** bảng CV hai chế độ kèm khoảng tin cậy bootstrap, kết quả loss study, **báo cáo tiến độ 2**, bản ghi **chốt thiết kế (G2)** kèm commit hash.
 - **Xong khi:** mọi thứ trong danh sách freeze của ML_SPEC §9 đã ghi lại.
 
-### Giai đoạn 4 — Hiệu chỉnh và Test (G3–G4)
+### Giai đoạn 4 — Hiệu chỉnh và Test (G3–G4, tuần 11, 07–12/12)
 
 - **Mục tiêu:** con số cuối cùng, trung thực.
 - **Việc làm:** (tập test VietTrust-Eval đã gán ở tuần 8–10, sau G2a); gán nhãn spam VietTrust-Live; huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho mọi tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live); đánh giá end-to-end P0/P_rand/P1/P*, P1+R và MatchGate (RQ5, việc E08–E09); bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
 - **Xong khi:** dự đoán Test đã lưu; mọi bảng trong báo cáo được sinh từ file đó.
 
-### Giai đoạn 5 — Đóng gói và triển khai (G5)
+### Giai đoạn 5 — Đóng gói và triển khai (G5, tuần dự trữ 12, 14–19/12)
 
 - **Việc làm:** tạo bundle (`safetensors` + ReviewInsight + `aggregation.json` + tokenizer + segmenter + `calibration.json` + `manifest.json`); hoàn thiện dashboard; Docker (Python 3.11 + Java); deploy Cloud Run; đo p50/p95 (cả báo cáo 50 review), thời gian khởi động; quét dữ liệu/secret; quay video demo dự phòng.
 - **Xong khi:** `bundle_id` trên web trùng với bundle trong báo cáo; checklist SYSTEM_SPEC §10 đã tick hết.
 
-### Giai đoạn 6 — Báo cáo, slide, bảo vệ
+### Giai đoạn 6 — Báo cáo, slide, bảo vệ (tuần 13–14, 21/12/2026–02/01/2027; ngày cụ thể theo giảng viên)
 
 - Theo dàn ý, checklist và câu hỏi phản biện trong [DELIVERABLES](DELIVERABLES.md).
 
@@ -181,8 +181,8 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 | **CV theo nhóm sản phẩm** | Mọi review của một sản phẩm nằm cùng một fold | Đo được khả năng dùng cho **sản phẩm mới**; lật tẩy việc mô hình "học thuộc" sản phẩm |
 | **Dự đoán out-of-fold (OOF)** | Dự đoán cho một dòng bằng mô hình không học dòng đó | Dùng cho VietTrust-Eval: sản phẩm được dự đoán bởi mô hình chưa từng thấy nó |
 | **Rò rỉ dữ liệu (leakage)** | Thông tin của phần chấm điểm lọt vào lúc học | Ví dụ: fit TF-IDF trên toàn Train trước khi chia fold; gộp UIT-ViSFD với UIT-ViSD4SA |
-| **Tách từ (word segmentation)** | "điện thoại" là một từ gồm hai âm tiết → `điện_thoại` | PhoBERT được huấn luyện trên văn bản đã tách từ bằng RDRSegmenter, nên đầu vào phải tách giống vậy |
-| **PhoBERT** | Mô hình ngôn ngữ kiểu RoBERTa cho tiếng Việt, tối đa 256 token | Xương sống của M4, M5 và I2 |
+| **Tách từ (word segmentation)** | "điện thoại" là một từ gồm hai âm tiết → `điện_thoại` | PhoBERT được huấn luyện trên văn bản đã tách từ bằng RDRSegmenter, nên đầu vào phải tách giống vậy; ViSoBERT và BamiBERT đọc văn bản thô |
+| **Xương sống (backbone)** | Mô hình ngôn ngữ đã huấn luyện sẵn, ta tinh chỉnh thêm cho bài toán | Ba ứng viên: **PhoBERT-base** (chuẩn, tác giả dùng), **ViSoBERT** (học trên văn bản mạng xã hội: teencode, emoji, không dấu; điểm công bố cao nhất trên ViSpamReviews), **BamiBERT** (mới nhất, 2026). Chọn bằng CV, không chọn theo cảm tính |
 | **Phân loại đa nhãn** | Mỗi review có thể có nhiều nhãn cùng lúc (30 câu hỏi có/không) | "Pin tốt nhưng camera kém" = `BATTERY#POSITIVE` + `CAMERA#NEGATIVE` |
 | **Mất cân bằng lớp** | Lớp này nhiều gấp 50 lần lớp kia | So sánh 5 cách: CE, trọng số balanced, trọng số căn bậc hai, Focal Loss, Logit Adjustment |
 | **Calibration (hiệu chỉnh)** | Khi mô hình nói "80%", thực tế đúng khoảng 80% số lần | Ta hiển thị xác suất cho người dùng nên nó phải đáng tin; dùng temperature scaling trên Dev |
@@ -241,7 +241,7 @@ Chi tiết: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout).
 |---|---|
 | Code, baseline, API, I0/I1 | Python 3.11, máy cá nhân (CPU đủ) |
 | Tách từ | Java 17 + `py_vncorenlp` (tải jar/model một lần, kiểm hash) |
-| PhoBERT, ContextTrust, I2 | Kaggle Notebook GPU (phiên tối đa 12 giờ; hạn mức tuần hiển thị trong tài khoản, thường khoảng 30 giờ) — lưu checkpoint mỗi epoch |
+| Ba xương sống, ContextTrust, I2 | Kaggle Notebook GPU (phiên tối đa 12 giờ; hạn mức tuần hiển thị trong tài khoản, thường khoảng 30 giờ) — lưu checkpoint mỗi epoch |
 | Gán nhãn VietTrust-Eval | Công cụ local che nhãn spam (HTML tĩnh hoặc Label Studio chạy trên máy) |
 | Lưu trọng số, nhãn | Kaggle Dataset **riêng tư** hoặc Google Drive giới hạn quyền |
 | Triển khai | Docker → Google Cloud Run (cần tài khoản thanh toán, đặt cảnh báo ngân sách) |

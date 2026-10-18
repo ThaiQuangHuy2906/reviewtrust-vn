@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 3.2.0 · **Date:** 2026-10-18 · **Evidence status:** design only; no application code exists yet.
+**Contract version:** 4.0.0 · **Date:** 2026-10-18 · **Evidence status:** design only; no application code exists yet.
 
 This file controls runtime, API, UI, testing and deployment behaviour.
 
@@ -74,7 +74,7 @@ A bundle is an immutable directory with `manifest.json` listing SHA-256 for ever
 - segmenter jar and model files with their hashes and VnCoreNLP version;
 - `calibration.json` per model: `T`, `applied`, Dev NLL before/after;
 - `labels.json` (fixed order), `preprocess.json` (`project_light_v1`, window policy `L=254, K=4`);
-- `card.json`: dataset hashes, fold manifest hashes, seed 42, `final_epochs`, loss, Test metrics, limitations.
+- `card.json`: dataset hashes, fold manifest hashes, backbone of each shipped model with its Hugging Face ID, revision and licence, seed 42, `final_epochs`, loss, Test metrics, limitations.
 
 `bundle_id` = first 12 hex characters of the SHA-256 of `manifest.json`. The UI footer and every response show it. The app loads only the bundle baked into the image; no request can choose a path or upload a model. Weights load with `safetensors`; never unpickle untrusted files.
 
@@ -96,7 +96,7 @@ Request (Pydantic model with `extra="forbid"`, strict types):
 
 | Field | Rule |
 |---|---|
-| `review_text` | Required string; 1–3,000 Unicode code points after `project_light_v1` steps 1–3; must contain at least one segmented token |
+| `review_text` | Required string; 1–3,000 Unicode code points after `project_light_v1` steps 1–3; must contain at least one non-special token of the backbone |
 | `product_description` | Optional string or null; ≤ 20,000 code points |
 | `product_category` | Optional string or null; ≤ 100 code points; unknown values map to `UNK` |
 
@@ -152,7 +152,7 @@ Same request schema. Returns every field of the `analyze` response plus an `expl
 }
 ```
 
-`status` is `complete`, `partial` (more than 128 words; counts shown) or `unavailable` (with `reason`, for example `TIMEOUT`). The prediction stays valid when the explanation is unavailable. `word_index` is the zero-based position in the whitespace-split `display_text`; underscores join the syllables of one segmented word and the UI renders them as spaces. An underscore typed by the user cannot be told apart from a segmentation join in this view; this is a documented display limitation, not an error. For `MIXED_EVIDENCE` the target is `ANY-SPAM`. The endpoint has a stricter rate limit.
+`status` is `complete`, `partial` (more than 128 words; counts shown) or `unavailable` (with `reason`, for example `TIMEOUT`). The prediction stays valid when the explanation is unavailable. `word_index` is the zero-based position in the whitespace-split `display_text`; for PhoBERT, underscores join the syllables of one segmented word and the UI renders them as spaces; for raw-text backbones a word is a whitespace token. An underscore typed by the user cannot be told apart from a segmentation join in this view; this is a documented display limitation, not an error. For `MIXED_EVIDENCE` the target is `ANY-SPAM`. The endpoint has a stricter rate limit.
 
 ### 3.3 Model choice and warnings
 
@@ -484,7 +484,7 @@ Target hardware: 2 vCPU, 4 GiB RAM, no GPU. All values are budgets to measure be
 | `product/analyze`, 50 reviews, M4 + I2 | p95 ≤ 20 s; deadline 90 s → 504 `TIMEOUT` |
 | `product/analyze`, 50 reviews, M4 + I1 | p95 ≤ 8 s |
 | Cold start to `/readyz` = 200 | ≤ 120 s |
-| Peak memory (four PhoBERT-base encoders loaded: M4, M5 review encoder, M5 frozen description encoder, I2 — about 0.54 GB each in fp32) | ≤ 3.6 GiB; if exceeded, ship I1 (ML_SPEC §16.6) |
+| Peak memory (four base-size encoders loaded: M4, M5 review encoder, M5 frozen description encoder, I2 — about 0.4–0.54 GB each in fp32 depending on the backbone) | ≤ 3.6 GiB; if exceeded, ship I1 (ML_SPEC §16.6) |
 
 Settings: `torch.set_num_threads(2)`; one inference at a time per worker behind an `asyncio` semaphore with a bounded wait queue (excess → 429); CPU work runs in a thread pool so the event loop stays responsive; the segmenter JVM is shared behind a lock (thread safety of VnCoreNLP is not established). If budgets fail: cache description windows, reduce batch row limit, then consider ONNX/quantization as a **new** artifact that must be re-evaluated (ML_SPEC §10.3) — never silently truncate more text.
 
@@ -513,7 +513,7 @@ CI (GitHub Actions) runs lint (`ruff`), type check (`mypy` on `src/`), unit and 
 - Base: `python:3.11-slim` pinned by digest; install a headless JRE (OpenJDK 17) for VnCoreNLP.
 - `py_vncorenlp` 0.1.4 downloads the jar and models from the VnCoreNLP GitHub `master` branch with `wget` and loads them through `pyjnius`; its constructor calls `os.chdir(save_dir)`. Therefore: download during the image build from a pinned commit (or vendored files), verify SHA-256, use absolute paths everywhere, and only load the word segmenter (`annotators=["wseg"]`).
 - Copy the model bundle from private storage at build time; never from Git, never at request time.
-- PhoBERT tokenizer/backbone files come from the bundle, so no Hugging Face access is needed at runtime.
+- Tokenizer and backbone files of every shipped model come from the bundle, so no Hugging Face access is needed at runtime. The segmenter stays in the image because the I1/M1 word branch (and PhoBERT, if selected) uses it.
 - Run as non-root; single uvicorn worker; port from `$PORT`.
 
 ### 9.2 Hosting options
@@ -525,7 +525,7 @@ CI (GitHub Actions) runs lint (`ruff`), type check (`mypy` on `src/`), unit and 
 | Azure for Students / other credits | Credit-based | Container Apps or App Service with the same image |
 | Local `docker run` + recorded video | Free | Mandatory backup for the defense |
 
-Render-style free tiers with 512 MB RAM cannot hold PyTorch plus PhoBERT and are not suitable.
+Render-style free tiers with 512 MB RAM cannot hold PyTorch plus a base-size encoder and are not suitable.
 
 Within the Cloud Run allowance, 2 vCPU × 4 GiB instances can be active for about 25 hours per month (180,000 vCPU-s ÷ 2 vCPU = 90,000 s; 360,000 GiB-s ÷ 4 GiB = 90,000 s). Keep min-instances at 0 except on demo day and set a budget alert.
 

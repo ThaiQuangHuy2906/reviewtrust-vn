@@ -1,6 +1,6 @@
 # VietTrust — Machine Learning Specification
 
-**Contract version:** 3.2.0 · **Date:** 2026-10-18 · **Evidence status:** protocol only; no VietTrust model has been trained.
+**Contract version:** 4.0.0 · **Date:** 2026-10-18 · **Evidence status:** protocol only; no VietTrust model has been trained.
 
 This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). Data facts come from [DATA_SPEC](DATA_SPEC.md); serving behaviour from [SYSTEM_SPEC](SYSTEM_SPEC.md); user-facing semantics of routing and claims from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
 
@@ -52,12 +52,17 @@ ReviewGuard models (the ReviewInsight ladder I0–I2 is in §16.3):
 | M2 | Same TF-IDF → LinearSVC | Review | No | Classical, strong | Usually the strongest linear classifier on sparse n-grams | Minimum |
 | M1w, M2w | M1, M2 with `class_weight="balanced"` | Review | M1w only | Fair classical comparison | Gives the classical side the same imbalance treatment the neural side gets | Minimum |
 | M3 | 12 handcrafted features → LightGBM | Review | Yes | Non-linear features | Tests whether shallow style cues (emoji, repeats, length) alone separate spam | Minimum |
-| M1c | M1 features + copy containment + category one-hot | Review + context | Yes | Cheap context control for RQ2 | Tells whether a simple, interpretable context signal already explains a context gain | Target |
-| M4 | PhoBERT-base, masked mean pooling, MLP head | Review | Yes | Neural baseline; default runtime | PhoBERT is the standard pretrained encoder for Vietnamese and the authors' backbone | Minimum |
-| M5 | ContextTrust (§6) | Review + description + category | Yes | Proposed context model | Lets each review attend to the relevant part of the product description | Target |
+| M1c | M1 features + copy containment + category one-hot | Review + context | Yes | Cheap context control for RQ1 | Tells whether a simple, interpretable context signal already explains a context gain | Minimum |
+| M4-P | PhoBERT-base (word-segmented input), masked mean pooling, MLP head | Review | Yes | Backbone candidate | The standard Vietnamese encoder and the authors' backbone, so results stay comparable with the published 71.56 | Minimum |
+| M4-V | ViSoBERT (raw text), same head | Review | Yes | Backbone candidate | Pre-trained on Vietnamese social-media text, whose teencode, emoji and missing diacritics match marketplace reviews; best published four-class macro-F1 on ViSpamReviews (§12.2) | Minimum |
+| M4-B | BamiBERT (raw text, 2026), same head | Review | Yes | Backbone candidate | Newest Vietnamese BERT; close to ViSoBERT on ViSpamReviews and best on aspect sentiment in its paper (§12.2) | Minimum |
+| M4 | The selected backbone `B*` (§7.3, step 2), review only | Review | Yes | Neural baseline; runtime fallback when no description | The strongest review-only model under the project protocol | Minimum |
+| M5 | ContextTrust (§6) on `B*` | Review + description + category | Yes | Proposed context model; the project's main ML contribution (RQ1) | Lets each review attend to the relevant part of the product description | Minimum |
 | R1 | Authors' PhoBERT recipe on `clean_tokenized_comment` | Review | Yes | Reproduction only | Checks the published 71.56 across seeds | Extension |
 
 LightGBM is not replaced silently; a replacement is a new model ID.
+
+**Not in the ladder, and why.** PhoBERT-large and XLM-R-large: two to five times the parameters of the base candidates for at most +0.7 macro-F1 over PhoBERT-base on ViSpamReviews in the ViSoBERT paper, below ViSoBERT, and too slow for 2-vCPU serving (SYSTEM_SPEC §7). Generative LLMs: the task is four-class classification with 14k labelled rows, where fine-tuned encoders are the strong, cheap and servable choice; an LLM would also send user reviews to a third party. Ensembles: see §7.3, step 6.
 
 ## 4. Classical models
 
@@ -118,18 +123,28 @@ Hyperparameters are chosen by looking at the same outer folds, so CV scores are 
 
 ## 6. Neural architectures
 
-### 6.1 M4 — PhoBERT review-only
+### 6.0 Backbones
 
-`raw review → project_light_v1 → tone normalization → RDRSegmenter → PhoBERT tokenizer (slow, use_fast=False) → ≤ 256 tokens → vinai/phobert-base (pinned revision) → masked mean pooling over non-special tokens → Linear(768,256) → LayerNorm → GELU → Dropout(0.2) → Linear(256,4)`.
+| Backbone | Hugging Face ID (pinned revision) | Input | Tokenizer | Size | Licence and use |
+|---|---|---|---|---|---|
+| PhoBERT-base | `vinai/phobert-base` | Text segmented by RDRSegmenter | BPE, slow (`use_fast=False`) | 135M parameters | MIT |
+| ViSoBERT | `uitnlp/visobert` | Normalized raw text (no tone normalization, no segmentation) | SentencePiece trained on social-media text (needs `sentencepiece`) | ≈ 97M parameters | No licence on the model card; the paper says research use. Research use is fine; public serving needs the confirmation of DATA_SPEC §11 |
+| BamiBERT | `Qualcomm-AI-Research/BamiBERT` | Normalized raw text (no tone normalization, no segmentation) | Its own tokenizer (20,481-token vocabulary); pin a `transformers` version the model card supports | ≈ 0.1B parameters | BSD-3-Clause-Clear plus the Qualcomm responsible-AI licence; research and educational use |
 
-**Length policy.** Content capacity `L = 256 − 2`. If the segmented review is longer, keep the longest prefix of whole segmented words whose joint tokenization fits; a single word longer than `L` is truncated and flagged `PATHOLOGICAL_WORD_TRUNCATED`. Record the truncation rate (expected ≈ 0%, DATA_SPEC §8). If more than 1% of Train reviews are truncated, run a registered head+tail ablation before the freeze.
+All three have hidden size 768 and are used with at most 256 tokens. **Word unit:** for PhoBERT a segmented word, for ViSoBERT and BamiBERT a whitespace-delimited token of the normalized text. The length policy (§6.1), the description windows (§6.2) and word occlusion (§14) operate on word units. `B*` denotes the backbone selected in §7.3, step 2; M4, M5 and (separately selected) I2 name their backbone in every run record.
+
+### 6.1 M4 — review-only encoder
+
+`raw review → project_light_v1 → tone normalization → [RDRSegmenter, PhoBERT only] → backbone tokenizer → ≤ 256 tokens → backbone (pinned revision) → masked mean pooling over non-special tokens → Linear(768,256) → LayerNorm → GELU → Dropout(0.2) → Linear(256,4)`.
+
+**Length policy.** Content capacity `L = 256 − 2`. If the review is longer, keep the longest prefix of whole word units whose joint tokenization fits; a single word longer than `L` is truncated and flagged `PATHOLOGICAL_WORD_TRUNCATED`. Record the truncation rate (expected ≈ 0%, DATA_SPEC §8). If more than 1% of Train reviews are truncated, run a registered head+tail ablation before the freeze.
 
 ### 6.2 Description windows (M5)
 
-1. Segment the description with the same pipeline; treat segmented words `w_1…w_M` as units.
+1. Preprocess the description with the same pipeline as the review; its word units `w_1…w_M` (§6.0) are the units.
 2. Greedily pack consecutive whole words into windows, re-tokenizing the candidate window without special tokens, closing it before a word that would exceed `L`.
 3. Let `J` be the number of windows and `K = 4` the maximum used. If `J ≤ K` use all; otherwise use indices `q_t = floor(t·(J−1)/(K−1) + 0.5)`, `t = 0…K−1` (zero-based, half-up). For a `K = 1` ablation use index 0.
-4. Record `windows_total = J`, `windows_used = min(J,K)` and `token_coverage = encoded content tokens / total content tokens`. Never claim full coverage when `J > K`.
+4. Record `windows_total = J`, `windows_used = min(J,K)` and `token_coverage = encoded content tokens / total content tokens`. Never claim full coverage when `J > K`. Because tokenizers differ, report the Train distribution of `token_coverage` for each backbone at G1 (no labels needed) and state the coverage of `B*` as a limitation of the RQ1 answer.
 
 Example: `J = 6, K = 3` selects `[0, 3, 5]`.
 
@@ -137,8 +152,8 @@ Example: `J = 6, K = 3` selects `[0, 3, 5]`.
 
 | Component | Definition |
 |---|---|
-| Review branch | Same architecture as M4's encoder, initialized from pretrained `vinai/phobert-base` (never from a trained M4, which would leak scoring-fold information) and fine-tuned with M5 → masked mean `h_r ∈ R^768` → `r = Dropout(GELU(LN(W_r h_r + b_r))) ∈ R^256` |
-| Description branch | **Frozen** pretrained `vinai/phobert-base` (same revision) encodes each selected window → masked mean `h_{d,j} ∈ R^768`, cached per (description hash, preprocess version, encoder revision, window policy). Trainable projection `d_j = Dropout(GELU(LN(W_d h_{d,j} + b_d))) ∈ R^256` |
+| Review branch | Same architecture as M4's encoder, initialized from pretrained `B*` (never from a trained M4, which would leak scoring-fold information) and fine-tuned with M5 → masked mean `h_r ∈ R^768` → `r = Dropout(GELU(LN(W_r h_r + b_r))) ∈ R^256` |
+| Description branch | **Frozen** pretrained `B*` (same revision) encodes each selected window → masked mean `h_{d,j} ∈ R^768`, cached per (description hash, preprocess version, encoder revision, window policy). Trainable projection `d_j = Dropout(GELU(LN(W_d h_{d,j} + b_d))) ∈ R^256` |
 | Review-conditioned attention | `a_j = softmax_j(r·d_j / √256)`, `d = Σ_j a_j d_j` |
 | Category | Embedding table of size `|V_fold| + 1`, dimension 32; index 0 = missing/unseen, fixed zero vector excluded from updates |
 | Copy signal | `s = copy_containment ∈ [0,1]` (§4.3) |
@@ -158,9 +173,9 @@ If context eligibility `E(x)` (DATA_SPEC §10) holds for fewer than 100% of Trai
 
 ### 7.1 Recipe (M4, M5 and their controls)
 
-AdamW (betas 0.9/0.999, eps 1e-8, weight decay 0.01, no decay on bias/LayerNorm); learning rate grid `{1e-5, 2e-5, 3e-5}`, searched separately for M4 and for M5 (M5's fusion head is new, so reusing M4's rate could bias RQ2 against context); effective batch 16 (gradient accumulation allowed, recorded); max 10 epochs; linear decay with 10% warmup over optimizer steps; gradient clipping 1.0; mixed precision on CUDA for all paired runs; early stopping on unweighted NLL of unadjusted logits on the inner split, patience 2, restore best; dynamic padding; dataloader seeds fixed. Screening seed 42; finalist seeds {13, 42, 2026}.
+AdamW (betas 0.9/0.999, eps 1e-8, weight decay 0.01, no decay on bias/LayerNorm); learning rate grid `{1e-5, 2e-5, 3e-5}`, searched separately for every backbone candidate and for M5 (M5's fusion head is new, so reusing M4's rate could bias RQ1 against context); if the best rate is at an edge of the grid, also run the next rate beyond it (5e-5 above 3e-5, 5e-6 below 1e-5) for that model (edge rule, +3 fits each); effective batch 16 (gradient accumulation allowed, recorded); max 10 epochs; linear decay with 10% warmup over optimizer steps; gradient clipping 1.0; mixed precision on CUDA for all paired runs; early stopping on unweighted NLL of unadjusted logits on the inner split, patience 2, restore best; dynamic padding; dataloader seeds fixed. Screening seed 42; finalist seeds {13, 42, 2026}.
 
-### 7.2 Imbalance study (RQ1b)
+### 7.2 Imbalance study (RQ2b)
 
 All other settings fixed at the selected learning rate:
 
@@ -178,51 +193,52 @@ PyTorch's weighted `CrossEntropyLoss(reduction="mean")` divides by the sum of sa
 
 Selection statistic: macro-F1 of pooled out-of-fold predictions (one value per seed), averaged over seeds where several exist. Fold-level scores are shown but not averaged into the selector.
 
-1. **Classical**: per model (M1, M2, M1w, M2w, M3), choose `C` on `cv5_row`, smaller `C` on exact ties. Best classical = highest of these (ties: the order M1, M1w, M2, M2w, M3). Re-run it, and M1c, on `cv3_row` and `gcv3_product` so that C1 and RQ2 use the same folds as the neural models.
-2. **Neural learning rate**: under L0, seed 42, on `cv3_row`, separately for M4 and M5; highest score, smaller rate on ties.
+1. **Classical**: per model (M1, M2, M1w, M2w, M3), choose `C` on `cv5_row`, smaller `C` on exact ties. Best classical = highest of these (ties: the order M1, M1w, M2, M2w, M3). Re-run it, and M1c, on `cv3_row` and `gcv3_product` so that C1 and RQ1 use the same folds as the neural models.
+2. **Backbone screen and learning rate**: under L0, seed 42, on `cv3_row`, run M4-P, M4-V and M4-B over the learning-rate grid. PhoBERT-base is the default; a challenger (ViSoBERT, BamiBERT) replaces it only if its score at its best rate exceeds PhoBERT-base's by more than 0.005, the same minimum margin the loss study uses. If both challengers qualify, the higher one is `B*`, and ViSoBERT wins ties within 0.005 because of its published evidence. This favours the comparable, well-documented default and keeps a one-seed screen from switching backbones on noise. M4 from here on means M4 on `B*`; M5 is built on `B*` and searches its own rate. The non-selected candidates keep their screen results and get one seed-42 Train refit each for an exploratory Test comparison (§10.1). Highest score, smaller rate on ties, for every rate choice.
 3. **Seed variation first**: run M4 with L0 at seeds 13 and 2026 on `cv3_row`; `SD_L0` = standard deviation of the three seed-level pooled macro-F1 values.
 4. **Loss**: each Target candidate (L1, L2) is run with seed 42. It is eligible if its SPAM-1 F1 and SPAM-2 F1 are each no more than 0.05 below L0's (seed 42) on the same rows. The best eligible candidate replaces L0 only if its macro-F1 exceeds L0's (seed 42) by more than `max(0.005, SD_L0)`; otherwise L0 stays. If a loss replaces L0, M4 seeds 13 and 2026 are re-run with it (6 contingent fits). M5 uses the selected loss. Store every candidate including failures.
 5. **Final epochs**: separately for M4 and M5, the median of the best epochs of the frozen recipe across the three seeds × three `cv3_row` folds, rounded half-up, bounded to [1, 10]. The full-Train refit then makes about 1.7× as many optimizer steps per epoch (it sees all of Train instead of 60%) as a fold fit; this standard carry-over is stated as a limitation.
-6. **Seed**: production seed 42, fixed in advance. No best-seed picking, no ensembles in this release.
+6. **Seed**: production seed 42, fixed in advance. No best-seed picking. No ensembles: averaging three seeds would triple CPU latency for a gain the protocol could not separate from seed variation, and would make the evaluated and served model harder to keep identical.
 
 ### 7.4 M5 promotion to runtime
 
-Promote M5 to the runtime bundle only if, before Dev is touched: its seed-averaged pooled macro-F1 exceeds M4's by ≥ 0.01 on **both** `cv3_row` and `gcv3_product`; its SPAM-1 and SPAM-2 F1 do not fall more than 0.03 below M4's on either; and its measured p95 CPU latency meets the SYSTEM_SPEC budget. Otherwise the runtime is M4 alone and M5 stays a research comparator evaluated at Test. These thresholds are engineering policy, not significance tests; the RQ2 answer rests on the bootstrap of §12.1, not on this rule.
+Promote M5 to the runtime bundle only if, before Dev is touched: its seed-averaged pooled macro-F1 exceeds M4's by ≥ 0.01 on **both** `cv3_row` and `gcv3_product`; its SPAM-1 and SPAM-2 F1 do not fall more than 0.03 below M4's on either; and its measured p95 CPU latency meets the SYSTEM_SPEC budget. Otherwise the runtime is M4 alone and M5 stays a research comparator evaluated at Test. These thresholds are engineering policy, not significance tests; the RQ1 answer rests on the bootstrap of §12.1, not on this rule.
 
 If M5 helps only on `cv3_row`, the report concludes that the gain is consistent with product memorization.
 
 ### 7.5 Run budget
 
-Target tier (the Minimum tier is the M4 rows plus the M4 refits: 27 fits):
+Target tier (the Minimum tier is every row except the loss study: 80 fits):
 
 | Block | Fits |
 |---|---:|
-| M4 learning rate (3 rates × 3 folds, seed 42) | 9 |
+| M4 backbone screen (M4-P, M4-V, M4-B × 3 rates × 3 folds, seed 42) | 27 |
 | M4 seeds 13, 2026 under L0 (× 3 folds) | 6 |
 | M4 loss study, seed 42 (L1, L2 × 3 folds) | 6 |
 | M4 on `gcv3_product` (3 seeds × 3 folds) | 9 |
 | M5 learning rate on `cv3_row` (3 rates × 3 folds, seed 42) | 9 |
 | M5 seeds 13, 2026 on `cv3_row` (× 3 folds) | 6 |
 | M5 on `gcv3_product` (3 seeds × 3 folds) | 9 |
-| M5 shuffled-description control on `cv3_row`, seed 42 (× 3 folds) | 3 |
+| M5 shuffled-description control on `cv3_row`, seeds 13 and 2026 (× 3 folds) | 6 |
 | Final Train refits: M4 and M5 × 3 seeds | 6 |
-| **Total ReviewGuard neural fits (Target)** | **63** |
+| Final Train refits of the two non-selected backbones, seed 42 | 2 |
+| **Total ReviewGuard neural fits (Target)** | **86** |
 
-Contingent: +6 if a loss replaces L0 (§7.3), +9 per CV regime for `M4_E` (§6.4). Extension: R1 (3 seeds), L3/L4 (6), the M5 controls category-only, description-only and no-copy-signal (9), `M5-ft`.
+Contingent: +3 per model if the edge rule of §7.1 fires, +6 if a loss replaces L0 (§7.3), +9 per CV regime for `M4_E` (§6.4). Extension: R1 (3 seeds), L3/L4 (6), the M5 controls category-only, description-only and no-copy-signal (9), `M5-ft`.
 
 Classical: about 100 CPU fits in total (5 models × 3 values of `C` × 5 folds on `cv5_row`, the selected `C` on `gcv5_product`, the best classical model and M1c on both 3-fold manifests) — minutes each.
 
-ReviewInsight adds 5 small neural fits (I2, §16.7), so the Target project total is **68** neural fits.
+ReviewInsight adds 11 small neural fits (I2, §16.7), so the Target project total is **97** neural fits.
 
-Before committing, time one M4 fold-epoch on the Kaggle GPU and one M5 fold-epoch, then estimate `Σ fits × mean epochs × epoch time` against the weekly quota (users report about 30 GPU hours/week; Kaggle publishes no fixed number). If short, cut in this order: the M5 learning-rate grid to the M4 rate (state the bias in the RQ2 answer); group-CV seeds to 42 only; L2. Record every cut. Kaggle sessions stop after 12 hours, so checkpoint every epoch and make runs resumable.
+Before committing, time one fold-epoch of each backbone and of M5 on the Kaggle GPU, then estimate `Σ fits × mean epochs × epoch time` against the weekly quota (users report about 30 GPU hours/week; Kaggle publishes no fixed number). Reviews are short, so a base-size fold fit is expected to take minutes, not hours — measure before relying on it. If short, cut in this order: L2; then L1 (the whole loss study, as in PROJECT_SPEC §5); M4-B from the screen; the edge-rule runs. Never cut, because they answer RQ1: M5 with its learning-rate grid, M4 and M5 on `gcv3_product` with three seeds, M4's seeds 13 and 2026, and the shuffled control. Record every cut. Kaggle sessions stop after 12 hours, so checkpoint every epoch and make runs resumable.
 
 ### 7.6 Shuffled-description control
 
-Permute descriptions among Train product groups within the same category (fixed seed 42), keep labels and reviews, and **recompute the copy signal `s` against the shuffled description**, otherwise the real description would leak back through `s`. Pre-registered criterion, on `cv3_row` with seed 42 for both models: description content is said to help only if the 95% paired product-cluster bootstrap interval (§12.1) of macro-F1(M5) − macro-F1(M5 shuffled) lies above 0. Otherwise any M5 gain is attributed to category or product priors.
+Permute descriptions among Train product groups within the same category (fixed seed 42), keep labels and reviews, and **recompute the copy signal `s` against the shuffled description**, otherwise the real description would leak back through `s`. Pre-registered criterion, on `cv3_row` with seeds 13 and 2026 for both models (the seeds not used for any rate choice; predictions averaged over the two): description content is said to help only if the 95% paired product-cluster bootstrap interval (§12.1) of macro-F1(M5) − macro-F1(M5 shuffled) lies above 0. Otherwise any M5 gain is attributed to category or product priors.
 
 ## 8. Calibration (RQ3a)
 
-After the freeze, for M4 and M5 (if trained), seed 42, whether or not M5 is promoted (seeds 13 and 2026 report raw metrics only):
+After the freeze, for M4 and M5, seed 42, whether or not M5 is promoted (seeds 13 and 2026 report raw metrics only):
 
 1. Run it once on Dev in fp32 (all 1,589 rows; M5 on eligible rows) and store logits and uncalibrated metrics.
 2. Fit one scalar temperature `T = exp(t)` minimizing multiclass NLL on those logits with a bounded scalar optimizer over `t ∈ [log 0.05, log 20]` (`xatol ≤ 1e-6`).
@@ -244,9 +260,9 @@ Two freezes, each recorded with a commit hash.
 
 ### 10.1 Registry
 
-M0; M1, M1w, M2, M2w and M3 at their selected `C`; M1c; M4 (seeds 13/42/2026, runtime seed 42); M5 (seeds 13/42/2026) if trained; R1 (3 seeds) only if the Extension was done. Each is refit on the full `P_bench` Train for its fixed `final_epochs` (classical models: one fit), except R1, which follows the authors' protocol.
+M0; M1, M1w, M2, M2w and M3 at their selected `C`; M1c; M4 on `B*` (seeds 13/42/2026, runtime seed 42); the two non-selected backbone candidates (seed 42, exploratory); M5 (seeds 13/42/2026); R1 (3 seeds) only if the Extension was done. Each is refit on the full `P_bench` Train for its fixed `final_epochs` (classical models: one fit), except R1, which follows the authors' protocol.
 
-ReviewInsight: the majority-pair baseline; I0; I1; I2 (seeds 13/42/2026, runtime seed 42), all as selected on UIT-ViSD4SA Dev (§16). End-to-end: policies P0, P_rand, P1, P*, and P1+R, P1+R* if MatchGate was built (P2 only if the Extension was done) (§17.1).
+ReviewInsight: the majority-pair baseline; I0; I1; I2 on its selected backbone (seeds 13/42/2026, runtime seed 42), all as selected on UIT-ViSD4SA Dev (§16). End-to-end: policies P0, P_rand, P1, P*, and P1+R, P1+R* if MatchGate was built (P2 only if the Extension was done) (§17.1).
 
 ### 10.2 Test event
 
@@ -267,7 +283,7 @@ Frozen before Test, applied with fixed seeds to Test reviews:
 | Repeated characters | Lengthen the final vowel of 10% of words by 2 characters; applied to gold-`NO-SPAM` rows only and reported separately (`NO-SPAM` recall), because long character runs are a `SPAM-3` cue and the transform may not preserve other labels | 10% of words |
 | Spacing/punctuation | Remove spaces after punctuation; double 10% of punctuation marks | As stated |
 
-Human spot-check 50 transformed examples per transform before the freeze (on Train) and reject any transform that could change the label. Report macro-F1 drop per transform for M2, M4 and M5. Do not add emoji insertion: emoji floods define SPAM-3.
+Human spot-check 50 transformed examples per transform before the freeze (on Train) and reject any transform that could change the label. Report macro-F1 drop per transform for M2, M4 and M5, and (exploratory) for the two non-selected backbones, since a social-media vocabulary may be more robust to missing diacritics and teencode. Do not add emoji insertion: emoji floods define SPAM-3.
 
 ## 12. Statistical reporting
 
@@ -275,9 +291,9 @@ Human spot-check 50 transformed examples per transform before the freeze (on Tra
 
 - CV: mean ± SD over folds × seeds plus the pooled-OOF selector; describe variability; no t-tests over correlated folds.
 - Test: paired **product-cluster bootstrap** (resample products with replacement, keep all their Test rows), 2,000 replicates, seed 2026, percentile 95% intervals for Δmacro-F1. Replicates missing a class are flagged; if fewer than 1,900 are valid, report `not_estimable`.
-- Pre-registered primary comparisons: **C1** M4 vs best classical (Test); **C2** M5 vs M4 (Test, plus the CV analysis below); **C3** selected loss vs L0 (CV only, §7.3); **C4** end-to-end policy P1 vs P0 and P1 vs P_rand on product-evidence contamination and pooled claim precision (§17.4). Everything else is exploratory.
+- Pre-registered primary comparisons: **C1** M4 (on `B*`) vs best classical (Test); **C2** M5 vs M4 (Test, plus the CV analysis below); **C3** selected loss vs L0 (CV only, §7.3); **C4** end-to-end policy P1 vs P0 and P1 vs P_rand on product-evidence contamination and pooled claim precision (§17.4). Everything else is exploratory, including `B*` vs the other backbones on Test.
 - Testing plan, fixed now: the primary model in C1 and C2 is the seed-42 refit; the other seeds are secondary. For C1 and C2, a two-sided bootstrap p-value (twice the share of replicates on the other side of 0) at α = 0.05 with Holm–Bonferroni across C1–C2; the words "significant" and "better" are used only under this rule. C4 is reported with intervals only (30 products are too few for testing).
-- RQ2 under cross-validation: on pooled out-of-fold predictions averaged over the three seeds, a paired product-cluster bootstrap (resampling product groups, 2,000 replicates, seed 2026) of macro-F1(M5) − macro-F1(M4) in each regime and of the difference between the two regimes' gains. This, not the seed SD alone, decides whether "the gain shrinks on unseen products" is supported.
+- RQ1 under cross-validation: on pooled out-of-fold predictions averaged over seeds 13 and 2026 (primary: these seeds never chose a backbone or learning rate, so the comparison carries no selection advantage for M4's 9-setting screen or M5's 3-rate grid; the three-seed average is reported as secondary), a paired product-cluster bootstrap (resampling product groups, 2,000 replicates, seed 2026) of macro-F1(M5) − macro-F1(M4) in each regime and of the difference between the two regimes' gains. This, not the seed SD alone, decides whether "the gain shrinks on unseen products" is supported.
 - Per-class recall: Wilson 95% interval with its support.
 - Seed variation on Test: mean ± SD over the three seed refits of M4 and M5 (secondary).
 - Never claim superiority from a difference smaller than seed variation without supporting intervals.
@@ -289,8 +305,10 @@ Human spot-check 50 transformed examples per transform before the freeze (on Tra
 | v1 paper | v1 split (different rows) | PhoBERT | 72.17 | Not comparable with v2 |
 | v2 paper + notebook | `P_bench` Test | PhoBERT review-only | 71.56 | Single seed 42; balanced-weight CE; lr 2e-5; max length 100; Dev early stopping (patience 3) and best-Dev-loss checkpoint; pooler output |
 | v2 paper + notebook | `P_bench` Test | PhoBERT + SBERT description embedding | 73.49 | Same; description encoder trained with comment–description pairs and a softmax classification loss |
+| ViSoBERT paper (EMNLP 2023, Table 4) | ViSpamReviews, the paper's own split and protocol | ViSoBERT / PhoBERT-base / PhoBERT-large / XLM-R-large | 79.06 / 76.18 / 76.88 / 76.75 | Four-class, no preprocessing; the split is not stated as `P_bench`, so these motivate the backbone screen and are not placed next to our Test numbers |
+| BamiBERT paper (2026, Table 2) | Same numbers as the ViSoBERT paper for the other models | BamiBERT | 78.20 | F1 averaging not stated; same caveat |
 
-Recipe differences found between paper and notebooks: classifier epochs 10 (paper) vs 20 (code), SBERT epochs 20 (paper) vs 10 (code), class weighting not mentioned in the paper. R1 follows the code. The published +1.93 is a single-run difference. In the notebooks' Test confusion matrices, SPAM-1 F1 rose from 0.5586 to 0.6000 because false positives fell from 26 to 16 while true positives fell from 31 to 30, and SPAM-2 true positives rose from 151 to 180. Changes of this size can come from seed variation alone, so the report must treat the gain as unproven until RQ2's multi-seed, product-group evidence exists.
+Recipe differences found between paper and notebooks: classifier epochs 10 (paper) vs 20 (code), SBERT epochs 20 (paper) vs 10 (code), class weighting not mentioned in the paper. R1 follows the code. The published +1.93 is a single-run difference. In the notebooks' Test confusion matrices, SPAM-1 F1 rose from 0.5586 to 0.6000 because false positives fell from 26 to 16 while true positives fell from 31 to 30, and SPAM-2 true positives rose from 151 to 180. Changes of this size can come from seed variation alone, so the report must treat the gain as unproven until RQ1's multi-seed, product-group evidence exists.
 
 ## 13. Error analysis
 
@@ -299,8 +317,8 @@ On Train OOF predictions during development and on Test after the event: confusi
 ## 14. Explainability
 
 - **Classical**: top positive/negative n-grams per class from M1 coefficients; LightGBM gain importance for M3. SHAP only if actually used and cited.
-- **Neural (runtime)**: whole-word mask occlusion on the review. For each retained segmented word, replace all its subword IDs with `<mask>` (positions unchanged), recompute calibrated probabilities with the same temperature, attribution = original target probability − occluded target probability. Target: `p_NO` for `NO_SPAM_TOP`, the predicted class for `SPAM_TOP`, `q` for `MIXED_EVIDENCE` (the `NO-SPAM` effect is its exact negative and is not listed again). Evaluate at most 128 words in batches; if more exist, return `partial` with counts. Return up to 5 positive and 5 negative words. M5 caches description windows during occlusion but recomputes attention and fusion for every masked review.
-- Attributions refer to word positions in the normalized, segmented review returned as `display_text` (the UI renders underscores as spaces), not to raw character offsets (D-11).
+- **Neural (runtime)**: whole-word mask occlusion on the review. For each retained word unit (§6.0), replace all its subword IDs with the backbone's mask token (positions unchanged), recompute calibrated probabilities with the same temperature, attribution = original target probability − occluded target probability. Target: `p_NO` for `NO_SPAM_TOP`, the predicted class for `SPAM_TOP`, `q` for `MIXED_EVIDENCE` (the `NO-SPAM` effect is its exact negative and is not listed again). Evaluate at most 128 words in batches; if more exist, return `partial` with counts. Return up to 5 positive and 5 negative words. M5 caches description windows during occlusion but recomputes attention and fusion for every masked review.
+- Attributions refer to word-unit positions in the normalized review returned as `display_text` (segmented for PhoBERT; the UI renders underscores as spaces), not to raw character offsets (D-11).
 - Wording: "từ ảnh hưởng đến dự đoán của mô hình" — never "lý do người viết spam".
 
 ## 15. Run records and reproducibility
@@ -332,13 +350,13 @@ ReviewInsight never sees ViSpamReviews labels. ReviewGuard never sees UIT-ViSD4S
 | IB | Majority pair: predict `GENERAL#POSITIVE` (the most frequent Train pair) for every comment; evidence = the whole review | None | Trivial baseline: shows how much any model adds |
 | I0 | Lexicon + rules: aspect terms and polarity words with negation, applied per clause | Lexicon mined from UIT-ViSD4SA Train spans, then reviewed by hand | Transparent floor, no GPU |
 | I1 | TF-IDF word(1–2) + char_wb(3–5), as in M1 → 30 one-vs-rest Logistic Regressions | UIT-ViSD4SA Train | Classical baseline |
-| I2 | PhoBERT-base → masked mean pooling → Dropout(0.1) → Linear(768, 30), sigmoid outputs | UIT-ViSD4SA Train | Neural model |
+| I2 | Pretrained encoder (PhoBERT-base, ViSoBERT or BamiBERT, chosen on Dev) → masked mean pooling → Dropout(0.1) → Linear(768, 30), sigmoid outputs | UIT-ViSD4SA Train | Neural model |
 
 **I0 lexicon (`lexicon_v1`).** On segmented Train text: an aspect term is a word or word bigram that occurs inside spans of aspect `a` at least 20 times with in-span precision ≥ 0.6 for `a`; polarity words are mined the same way per polarity. Both lists are reviewed by hand (remove names, numbers, store names) and stored in `configs/insight/lexicon_v1.yaml` with their hash. Edits may use UIT-ViSD4SA Train and Dev only — never VietTrust-Eval, which chooses the runtime model (§16.6) — and each gets a new version and hash; the final version is frozen at G2a. Rule per clause: an aspect term marks the aspect; polarity = sign of the summed polarity words in the clause, flipped by a negator (`không, chẳng, chả, chưa, ko, hông`, and `k` only as a standalone token not preceded by a digit, since "500k" means thousand) within the three preceding words; zero → neutral.
 
 **I1.** Vectorizers fit on Train only; `LogisticRegression(C ∈ {0.5, 1, 2}, solver="liblinear")` per label, `C` shared across labels and chosen on Dev.
 
-**I2.** Same preprocessing, tokenizer, backbone revision and length policy as M4 (§6.1). Loss: `BCEWithLogitsLoss` (mean over the 30 labels). AdamW as in §7.1 with learning rate grid `{2e-5, 3e-5, 5e-5}`, batch 16, max 10 epochs, linear decay with 10% warmup, early stopping on Dev BCE (patience 2, restore best). Seed 42 for the grid; seeds 13 and 2026 for the selected rate.
+**I2.** Preprocessing, tokenizer and length policy of its backbone (§6.0, §6.1). Loss: `BCEWithLogitsLoss` (mean over the 30 labels). AdamW as in §7.1 with learning rate grid `{2e-5, 3e-5, 5e-5}`, batch 16, max 10 epochs, linear decay with 10% warmup, early stopping on Dev BCE (patience 2, restore best). **Backbone screen:** the three backbones of §6.0 × the grid at seed 42; the backbone and rate with the best Dev pair micro-F1 are selected (ties within 0.002 → order PhoBERT, ViSoBERT, BamiBERT), independently of `B*`, because aspect detection is a different task (BamiBERT reports the best aspect-sentiment scores, ViSoBERT the best spam scores). Seeds 13 and 2026 for the selected pair.
 
 **Threshold.** For I1 and I2 one global threshold `τ ∈ {0.3, 0.4, 0.5}` is chosen on Dev by pair micro-F1 (ties → 0.5). No per-label thresholds (too few positives for `STORAGE`).
 
@@ -369,7 +387,7 @@ With 10 products the difference is noisy: report its product-bootstrap interval 
 
 ### 16.7 Budget
 
-I2: 3 learning rates × seed 42 + 2 extra seeds = **5** neural fits (about 7,800 short comments each; expected well under an hour each on a Kaggle GPU — measure first). I1: 3 CPU fits; I0: none. Cut order if short: I2 extra seeds, then I2 entirely (ship I1). RQ4 is then answered with IB, I0 and I1.
+I2: 3 backbones × 3 learning rates × seed 42 + 2 extra seeds = **11** neural fits (about 7,800 short comments each; expected well under an hour each on a Kaggle GPU — measure first). I1: 3 CPU fits; I0: none. Cut order if short: I2 extra seeds, then the screen to one backbone (PhoBERT-base, or `B*` if already selected), then I2 entirely (ship I1). RQ4 is then answered with IB, I0 and I1.
 
 ## 17. Routing, aggregation and end-to-end evaluation
 

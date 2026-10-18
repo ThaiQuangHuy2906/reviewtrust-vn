@@ -1,6 +1,6 @@
 # VietTrust — Sản phẩm nộp, báo cáo, slide và demo
 
-**Phiên bản hợp đồng:** 3.2.0 · **Ngày:** 18/10/2026
+**Phiên bản hợp đồng:** 4.0.0 · **Ngày:** 18/10/2026
 
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
 
@@ -39,11 +39,11 @@ Gợi ý 30–45 trang nội dung chính, tiếng Việt, có mục lục, danh 
 | Chương | Nội dung | Bước môn học |
 |---|---|---|
 | 1. Giới thiệu | Bối cảnh Việt Nam (trích dẫn), bài toán cấp sản phẩm, người dùng, đóng góp, phạm vi và điều **không** làm | Bước 1 |
-| 2. Cơ sở lý thuyết và công trình liên quan | Opinion spam (Jindal & Liu 2008); ViSpamReviews v1/v2; ABSA (SemEval-2014, UIT-ViSFD, UIT-ViSD4SA); TF-IDF; Logistic Regression; SVM tuyến tính; LightGBM; Transformer, RoBERTa, PhoBERT, BPE và tách từ tiếng Việt; phân loại đa nhãn; mất cân bằng lớp (class weighting, focal loss, logit adjustment); calibration (temperature scaling, NLL, Brier, ECE); macro-/micro-F1; bootstrap; giải thích bằng occlusion | — |
+| 2. Cơ sở lý thuyết và công trình liên quan | Opinion spam (Jindal & Liu 2008); ViSpamReviews v1/v2; ABSA (SemEval-2014, UIT-ViSFD, UIT-ViSD4SA); TF-IDF; Logistic Regression; SVM tuyến tính; LightGBM; Transformer, RoBERTa/XLM-R, PhoBERT, ViSoBERT, BamiBERT, BPE/SentencePiece và tách từ tiếng Việt; phân loại đa nhãn; mất cân bằng lớp (class weighting, focal loss, logit adjustment); calibration (temperature scaling, NLL, Brier, ECE); macro-/micro-F1; bootstrap; giải thích bằng occlusion | — |
 | 3. Dữ liệu | Ba bộ dữ liệu và vai trò; nguồn, cách gán nhãn của corpus (κ = 0,68), fingerprint, schema, quần thể `P_bench` và 34 dòng bị loại, sai lệch so với paper, chồng lấn sản phẩm, chồng lấn UIT-ViSFD/UIT-ViSD4SA, quy trình lấy mẫu và gán nhãn VietTrust-Eval (κ, thống nhất), quyền sử dụng | Bước 2 |
 | 4. Tiền xử lý và EDA | Pipeline `project_light_v1` và lý do không bỏ stopword; tách từ; độ dài; cửa sổ mô tả; tín hiệu copy-paste; phân bố khía cạnh; các hình EDA | Bước 3 |
 | 5. Phương pháp | Kiến trúc VietTrust (hình); ReviewGuard: M0–M5 (R1 nếu làm phần mở rộng), ContextTrust, các hàm loss, CV hai chế độ, quy tắc chọn, calibration; `routing_v1`; ReviewInsight I0–I2 và mệnh đề bằng chứng; MatchGate `relevance_v1`; `aggregate_v1`; giao thức ba tầng, freeze, Test một lần, thống kê | Bước 4 |
-| 6. Thực nghiệm và kết quả | Tầng A: bảng CV, learning rate, loss study, M4 vs M5 (row vs group), đối chứng mô tả xáo kèm bootstrap, R1 nếu có, Test đầy đủ với khoảng tin cậy, confusion matrix, calibration, robustness. Tầng B: I0–I2 trên UIT-ViSD4SA Test và VietTrust-Eval test, evidence hit. Tầng C: P0/P1/P2/P* và biến thể gold; MatchGate (RQ5b): recall/precision `MISMATCH`, tỉ lệ loại nhầm, P1+R và P1+R* so với P1 | Bước 5 |
+| 6. Thực nghiệm và kết quả | Tầng A: bảng CV, vòng chọn xương sống (PhoBERT-base, ViSoBERT, BamiBERT), learning rate, loss study, M5 vs M4 (row vs group), đối chứng mô tả xáo kèm bootstrap, R1 nếu có, Test đầy đủ với khoảng tin cậy, confusion matrix, calibration, robustness. Tầng B: I0–I2 trên UIT-ViSD4SA Test và VietTrust-Eval test, evidence hit. Tầng C: P0/P1/P2/P* và biến thể gold; MatchGate (RQ5b): recall/precision `MISMATCH`, tỉ lệ loại nhầm, P1+R và P1+R* so với P1 | Bước 5 |
 | 7. Phân tích lỗi và thảo luận | Lỗi theo lớp/nền tảng/danh mục/độ dài; lỗi khía cạnh do lệch miền; nhận định không được hỗ trợ và nguyên nhân; context có thật sự giúp không; MatchGate bắt được và loại nhầm những gì (khác loại / cùng loại); giới hạn của nhãn; trả lời RQ1–RQ5 | Bước 5 |
 | 8. Hệ thống và triển khai | Kiến trúc, API (OpenAPI), dashboard, bảo mật/riêng tư, đo latency và tải, quy trình release | Bước 6–7 |
 | 9. Kết luận và hướng phát triển | Tóm tắt, đóng góp, hạn chế, hướng tiếp theo (span tagger, thêm danh mục, dữ liệu mới, active learning) | — |
@@ -107,7 +107,7 @@ Dự phòng: bật min-instances = 1 trước buổi bảo vệ ít nhất 30 ph
 **Mã nguồn và mô hình (30%)**
 - [ ] Code sạch, có type hint, docstring, test, CI xanh.
 - [ ] Đầu tư dữ liệu: kiểm hash, audit chồng lấn, EDA, fold theo sản phẩm, 386 review gán nhãn hai người có κ.
-- [ ] Mô hình cuối vượt baseline cổ điển theo cùng giao thức (hoặc báo cáo trung thực nếu không).
+- [ ] Mô hình cuối vượt baseline cổ điển theo cùng giao thức (hoặc báo cáo trung thực nếu không); so thêm với hai xương sống còn lại và với số công bố 71,56/73,49 (nêu rõ khác giao thức).
 - [ ] Bundle mô hình nộp kèm, khớp hash.
 
 **Ứng dụng web (30%)**
@@ -141,6 +141,8 @@ Dự phòng: bật min-instances = 1 trước buổi bảo vệ ít nhất 30 ph
 | Dữ liệu nhóm tự thu thập là gì? | VietTrust-Live: tối đa 300 review năm 2025–2026 lấy qua giao diện công khai của sàn sau khi kiểm tra điều khoản, đã bỏ thông tin cá nhân; chỉ dùng để kiểm tra mô hình trên review mới (RQ3c) và làm demo, không dùng huấn luyện |
 | Lọc spam làm báo cáo tốt hơn hay chỉ vì bỏ bớt review? | So với P_rand: bỏ ngẫu nhiên đúng số review mà ReviewGuard bỏ. Nếu P1 không hơn P_rand thì lợi ích chỉ đến từ việc bỏ bớt |
 | Context có thật sự giúp? | Trả lời bằng row CV vs group CV và shuffled description, không chỉ bằng Test |
+| Sao chọn ViSoBERT/BamiBERT mà không chỉ PhoBERT? | Không chọn trước: ba xương sống được so trên cùng fold, cùng lưới learning rate, chọn theo macro-F1 CV. Lý do đưa vào vòng chọn: ViSoBERT học trên văn bản mạng xã hội (teencode, emoji, không dấu) và có macro-F1 công bố 79,06 so với 76,18 của PhoBERT-base trên ViSpamReviews; BamiBERT mới nhất (2026) |
+| Sao không dùng mô hình lớn hơn (PhoBERT-large, XLM-R-large) hay LLM? | Mô hình lớn gấp 2–5 lần nhưng chỉ hơn PhoBERT-base tối đa 0,7 điểm và thua ViSoBERT trong paper, lại quá chậm trên 2 vCPU. LLM: bài toán phân loại có 14 nghìn nhãn, mô hình encoder tinh chỉnh vừa mạnh vừa rẻ, và không phải gửi review của người dùng ra bên thứ ba |
 | Mô hình có phát hiện review giả không? | Không; dự đoán theo bộ nhãn với κ = 0,68; là công cụ hỗ trợ |
 | Sao không cho sản phẩm một "điểm tin cậy" như 8,9/10? | Không có định nghĩa hay dữ liệu chuẩn để kiểm chứng con số đó; báo cáo chỉ đưa số đếm và review bằng chứng, ai cũng tự kiểm được |
 | Review SPAM-2 bị bỏ đi à? | Không; nó vào phần "Dịch vụ và người bán", vì nói về shop/giao hàng chứ không nói về sản phẩm |

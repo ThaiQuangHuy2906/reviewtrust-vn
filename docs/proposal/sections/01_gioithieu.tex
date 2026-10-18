@@ -1,10 +1,10 @@
 \section{Giới thiệu và phát biểu bài toán}
 
-\textbf{Tóm tắt.} VietTrust nhận các review (bài nhận xét của người mua) của một sản phẩm trên sàn thương mại điện tử, lọc review spam bằng học máy, rồi trả về báo cáo ngắn: sản phẩm mạnh, yếu ở khía cạnh nào (pin, màn hình, giá\ldots), mỗi nhận định kèm ít nhất hai review làm bằng chứng. Đề tài kiểm chứng PhoBERT hơn mô hình cổ điển đến đâu, thông tin sản phẩm có thật sự giúp, và việc lọc có làm báo cáo đúng hơn.
+\textbf{Tóm tắt.} VietTrust nhận các review (bài nhận xét của người mua) của một sản phẩm trên sàn thương mại điện tử, lọc review spam bằng học máy, rồi trả về báo cáo ngắn: sản phẩm mạnh, yếu ở khía cạnh nào (pin, màn hình, giá\ldots), mỗi nhận định kèm ít nhất hai review làm bằng chứng. Điểm mới là bộ lọc \emph{nhận biết ngữ cảnh sản phẩm}: nó đọc review cùng danh mục và mô tả sản phẩm thay vì chỉ đọc review. Đề tài kiểm chứng ngữ cảnh này có giúp thật không, mô hình nào mạnh nhất, và việc lọc có làm báo cáo đúng hơn không.
 
 \subsection{Bối cảnh và vấn đề}
 
-Doanh thu thương mại điện tử Việt Nam năm 2025 ước đạt khoảng 31 tỷ USD, tăng 25,5\% (Bộ Công Thương, qua VnBusiness \cite{vnbusiness2026}). Người mua dựa nhiều vào review, nhưng ý kiến thật lẫn với bình luận chỉ về giao hàng, lời khen khuôn mẫu, đoạn chép từ mô tả và ký tự vô nghĩa: trong bộ ViSpamReviews, 26,4\% review mang nhãn spam \cite{vispam_v2}. Luật Bảo vệ quyền lợi người tiêu dùng 2023 cấm nền tảng hiển thị không trung thực đánh giá của người tiêu dùng (Điều 10, khoản 3, điểm c) \cite{luat19_2023}. Về học máy, tiếng Việt cần tách từ trước khi đưa vào PhoBERT \cite{phobert}; review thường rất ngắn, viết không dấu, dùng emoji hoặc teencode (lối viết tắt như ``ko'', ``dc''); và loại spam đáng ngại nhất --- review giả nhằm đánh lừa người mua --- chỉ chiếm 1,4\% dữ liệu.
+Doanh thu thương mại điện tử Việt Nam năm 2025 ước đạt khoảng 31 tỷ USD, tăng 25,5\% \cite{vnbusiness2026}. Người mua dựa nhiều vào review, nhưng ý kiến thật lẫn với bình luận chỉ về giao hàng, lời khen khuôn mẫu, đoạn chép từ mô tả, ký tự vô nghĩa: trong bộ ViSpamReviews, 26,4\% review mang nhãn spam \cite{vispam_v2}. Luật Bảo vệ quyền lợi người tiêu dùng 2023 cấm nền tảng hiển thị không trung thực đánh giá của người tiêu dùng (Điều 10, khoản 3, điểm c) \cite{luat19_2023}. Về học máy, review thường rất ngắn, không dấu, có emoji hoặc teencode (``ko'', ``dc''); review giả nhằm đánh lừa chỉ chiếm 1,4\% dữ liệu; và cùng một câu có thể hợp lệ với sản phẩm này nhưng lạc đề với sản phẩm khác.
 
 \subsection{Bài toán}
 
@@ -30,11 +30,11 @@ Doanh thu thương mại điện tử Việt Nam năm 2025 ước đạt khoản
     \end{tabularx}
 \end{table}
 
-\textbf{ReviewGuard} (phần học máy chính) xếp mỗi review vào bốn lớp của ViSpamReviews \cite{vispam_v2,vispam_v1}: \nospam{} (bình thường), \spamA{} (review giả nhằm đánh lừa), \spamB{} (chỉ nói về người bán, giao hàng), \spamC{} (không phải review). \textbf{ReviewInsight} tìm khía cạnh và cảm xúc trong review, kèm mệnh đề làm bằng chứng. Các quy tắc cố định phân nhóm review, để riêng review nói về sản phẩm khác (\textbf{MatchGate}) và tổng hợp. VietTrust chỉ \emph{hỗ trợ đọc review}: nó dự đoán theo nhãn của dữ liệu (chính người gán nhãn chỉ đồng thuận vừa phải, $\kappa=0{,}68$ \cite{vispam_v1}), không kết luận gian lận.
+\textbf{ReviewGuard} (phần học máy chính) đọc review cùng ngữ cảnh sản phẩm và xếp nó vào bốn lớp của ViSpamReviews \cite{vispam_v2,vispam_v1}: \nospam{} (bình thường), \spamA{} (review giả nhằm đánh lừa), \spamB{} (chỉ nói về người bán, giao hàng), \spamC{} (không phải review). \textbf{ReviewInsight} tìm khía cạnh và cảm xúc trong review, kèm mệnh đề làm bằng chứng. Các quy tắc cố định phân nhóm review, để riêng review nói về sản phẩm khác (\textbf{MatchGate}) và tổng hợp có kiểm soát nhiễu. VietTrust chỉ \emph{hỗ trợ đọc review}: nó dự đoán theo nhãn của dữ liệu (chính người gán nhãn chỉ đồng thuận vừa phải, $\kappa=0{,}68$ \cite{vispam_v1}), không kết luận gian lận.
 
 \subsection{Câu hỏi nghiên cứu}
 
-Bảng~\ref{tab:rq} nêu năm câu hỏi nghiên cứu và thí nghiệm trả lời từng câu.
+Bảng~\ref{tab:rq} nêu năm câu hỏi nghiên cứu và thí nghiệm trả lời từng câu; RQ1 là câu hỏi chính.
 
 \begin{table}[!htb]
     \centering
@@ -45,15 +45,16 @@ Bảng~\ref{tab:rq} nêu năm câu hỏi nghiên cứu và thí nghiệm trả l
         \toprule
         & \textbf{Câu hỏi} & \textbf{Thí nghiệm và độ đo chính} \\
         \midrule
-        RQ1 & PhoBERT có tốt hơn mô hình cổ điển; xử lý mất cân bằng lớp thế nào? & M0--M4, ba hàm mất mát. Macro-F1, F1 của \spamA{}, \spamB{} \\
-        RQ2 & Thông tin sản phẩm giúp thật, hay mô hình chỉ ghi nhớ sản phẩm? & M5 so với M4 khi chia theo dòng và theo sản phẩm; mô tả bị xáo trộn \\
-        RQ3 & Dự đoán có tin cậy với review không dấu, review mới năm 2026? & Hiệu chỉnh; bỏ dấu, teencode; VietTrust-Live. ECE, mức giảm macro-F1 \\
-        RQ4 & Mô hình khía cạnh học từ dữ liệu điện thoại dùng được cho review sàn? & Bốn mô hình trên UIT-ViSD4SA, VietTrust-Eval. Micro-F1 30 nhãn \\
-        RQ5 & Lọc bằng ReviewGuard, MatchGate có làm báo cáo đúng hơn? & 30 sản phẩm: không lọc, lọc ngẫu nhiên, ReviewGuard, nhãn thật, MatchGate. Precision, recall nhận định \\
+        RQ1 & Ngữ cảnh sản phẩm giúp thật, hay mô hình chỉ ghi nhớ sản phẩm? & M5 so với M4, chia theo dòng và theo sản phẩm; mô tả xáo trộn. Macro-F1 \\
+        RQ2 & Mô hình nào mạnh nhất; xử lý mất cân bằng lớp thế nào? & M0--M4, ba xương sống, ba hàm mất mát. Macro-F1, F1 \spamA{}, \spamB{} \\
+        RQ3 & Dự đoán có tin cậy với review không dấu, review năm 2026? & Hiệu chỉnh; bỏ dấu, teencode; VietTrust-Live. ECE, macro-F1 \\
+        RQ4 & Mô hình khía cạnh học từ dữ liệu điện thoại dùng được cho review sàn? & Bốn mô hình, UIT-ViSD4SA và VietTrust-Eval. Micro-F1 \\
+        RQ5 & Lọc bằng ReviewGuard, MatchGate có làm báo cáo đúng hơn? & 30 sản phẩm: không lọc, lọc ngẫu nhiên, ReviewGuard, nhãn thật, MatchGate. Precision nhận định \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \subsection{Công trình liên quan, đóng góp và phạm vi}
+\label{sec:related}
 
-Với PhoBERT, ViSpamReviews đạt macro-F1 72,17\% \cite{vispam_v1}; phiên bản 2 báo cáo macro-F1 tăng từ 71,56\% lên 73,49\% khi thêm mô tả sản phẩm \cite{vispam_v2}, nhưng từ một lần chạy, trong khi 99,3\% review kiểm tra thuộc sản phẩm đã có khi huấn luyện, nên chưa rõ mô hình dùng nội dung mô tả hay chỉ nhớ sản phẩm. Spam \cite{jindal2008} và cảm xúc theo khía cạnh \cite{pontiki2014,visd4sa} thường được giải riêng. \textbf{Đóng góp dự kiến:} (1) hệ thống VietTrust hoàn chỉnh, báo cáo có bằng chứng, tách dịch vụ khỏi sản phẩm; (2) kiểm chứng vai trò thông tin sản phẩm bằng kiểm định chéo theo sản phẩm, đối chứng mô tả xáo trộn và nhiều lần chạy; (3) dữ liệu tự xây dựng và phép đo tác dụng của việc lọc lên bản tổng hợp. \textbf{Ngoài phạm vi:} chứng minh gian lận, định danh người viết, chấm điểm sản phẩm, tóm tắt do mô hình ngôn ngữ lớn sinh ra.
+Với PhoBERT, ViSpamReviews đạt macro-F1 72,17\% \cite{vispam_v1}; phiên bản 2 báo cáo macro-F1 tăng từ 71,56\% lên 73,49\% khi thêm mô tả sản phẩm \cite{vispam_v2}, nhưng từ một lần chạy, trong khi 99,3\% review kiểm tra thuộc sản phẩm đã có khi huấn luyện, nên chưa rõ mô hình dùng nội dung mô tả hay chỉ nhớ sản phẩm. ViSoBERT, học trên văn bản mạng xã hội (teencode, emoji, không dấu), đạt macro-F1 79,06\% so với 76,18\% của PhoBERT-base trên bộ này theo giao thức riêng của bài báo \cite{visobert}; BamiBERT (2026) đạt F1 78,20\% \cite{bamibert}. \textbf{Đóng góp dự kiến:} (1) bộ lọc spam nhận biết ngữ cảnh sản phẩm trên xương sống mạnh nhất trong ba ứng viên, kiểm chứng bằng kiểm định chéo theo sản phẩm, đối chứng mô tả xáo trộn và nhiều lần chạy; (2) hệ thống VietTrust hoàn chỉnh, báo cáo có bằng chứng, tách dịch vụ khỏi sản phẩm; (3) dữ liệu tự xây dựng và phép đo tác dụng của việc lọc lên bản tổng hợp. \textbf{Ngoài phạm vi:} chứng minh gian lận, định danh người viết, chấm điểm sản phẩm, tóm tắt do mô hình ngôn ngữ lớn sinh ra.

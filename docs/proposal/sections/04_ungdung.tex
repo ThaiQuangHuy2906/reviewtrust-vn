@@ -1,22 +1,10 @@
 \section{Ứng dụng web và triển khai}
 
-Một container FastAPI phục vụ giao diện tiếng Việt và REST API có tài liệu OpenAPI, dùng đúng các mô hình đã đánh giá trên tập kiểm tra (Bảng~\ref{tab:app}).
+Một container FastAPI phục vụ giao diện tiếng Việt và REST API có tài liệu OpenAPI, dùng đúng các mô hình đã đánh giá trên tập kiểm tra. Ứng dụng có ba trang:
+\begin{itemize}
+    \item \textbf{Phân tích sản phẩm} (\texttt{/product/analyze}, \texttt{/product/import}): dán review, tải CSV hoặc nhập tối đa 50 review mới từ đường dẫn sản phẩm qua API công khai của sàn (nếu điều khoản cho phép); hiển thị thẻ \emph{Điểm mạnh}, \emph{Điểm yếu} kèm số đếm và nút ``Xem bằng chứng'', phần \emph{Dịch vụ}, các nhóm review kèm lý do.
+    \item \textbf{Kiểm tra một review} (\texttt{/analyze}, \texttt{/explain}): xác suất bốn lớp, cảnh báo khi phân vân, các từ ảnh hưởng tới dự đoán.
+    \item \textbf{Mô hình} (\texttt{/model}): kết quả đánh giá, giới hạn của mô hình, cách đọc báo cáo.
+\end{itemize}
 
-\begin{table}[!tbp]
-    \centering
-    \caption{Chức năng của ứng dụng}
-    \label{tab:app}
-    \small
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} l Y}
-        \toprule
-        \textbf{Trang} & \textbf{API} & \textbf{Nội dung} \\
-        \midrule
-        Phân tích sản phẩm & \texttt{/product/analyze} & Nhập review (dán, CSV, đường dẫn sản phẩm); dashboard: năm nhóm review, thẻ \emph{Điểm mạnh}, \emph{Điểm yếu} kèm số đếm và nút ``Xem bằng chứng'', phần \emph{Dịch vụ}, danh sách review kèm lý do \\
-        (cùng trang) & \texttt{/product/import} & Lấy thông tin và tối đa 50 review mới của sản phẩm qua API công khai của sàn (khi điều khoản cho phép), không lưu \\
-        Kiểm tra một review & \texttt{/analyze}, \texttt{/explain} & Xác suất bốn lớp, cảnh báo khi mô hình phân vân, các từ ảnh hưởng tới dự đoán \\
-        Mô hình & \texttt{/model} & Kết quả đánh giá, giới hạn của mô hình, cách đọc báo cáo \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-Giao diện luôn nhắc kết quả là dự đoán, không phải kết luận gian lận. \textbf{Triển khai:} huấn luyện trên GPU Kaggle; ảnh Docker chạy trên Google Cloud Run \cite{cloudrun} hoặc dịch vụ tương đương; mục tiêu báo cáo 50 review trong 20 giây (2 vCPU, 4 GiB), đo bằng kiểm thử tải; có video demo dự phòng.
+\textbf{Triển khai:} huấn luyện trên GPU Kaggle; ảnh Docker chạy trên Google Cloud Run hoặc dịch vụ tương đương; mục tiêu báo cáo 50 review trong 20 giây (2 vCPU, 4 GiB) khi kiểm thử tải; có video demo dự phòng.

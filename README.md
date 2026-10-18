@@ -4,13 +4,13 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `3.2.0` · **Date:** 2026-10-18 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample and its swap pairing are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
+**Version:** `4.0.0` · **Date:** 2026-10-18 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample and its swap pairing are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarises the submitted reviews; it does not certify the product or detect liars.
 
 ## The pipeline in one paragraph
 
-Input: product name, category and description (optional) and up to 100 reviews. **ReviewGuard** (the core ML study) classifies each review into the four ViSpamReviews types `NO-SPAM`, `SPAM-1` (fake/misleading), `SPAM-2` (only about brand, seller or delivery), `SPAM-3` (not a review) with one calibrated distribution; the proposed model **ContextTrust** also reads the product description. A deterministic **router** sends each review to the product, service, flagged or uncertain bucket. **ReviewInsight** finds which of ten aspects (battery, screen, price, design, …) each kept review talks about and with which polarity, and picks the clause that says so. **MatchGate**, a rule-based product-match check, sets aside product-bucket reviews that clearly concern another product (a "4K screen" review on an earphone page) — a fluent wrong-product review need not carry a spam label. The **aggregator** keeps a strength or weakness only when at least two reviews state it and attaches up to three evidence reviews. The same models also serve a single-review check (probabilities, word attributions) and a CSV batch for moderators.
+Input: product name, category and description (optional) and up to 100 reviews. **ReviewGuard** (the core ML study) classifies each review into the four ViSpamReviews types `NO-SPAM`, `SPAM-1` (fake/misleading), `SPAM-2` (only about brand, seller or delivery), `SPAM-3` (not a review) with one calibrated distribution. Its main idea is to read each review **together with its product context**: the proposed model **ContextTrust** (M5) also reads the product description and category, and the project tests whether that context really helps or only lets the model memorize products (RQ1). The backbone is chosen by a screen of PhoBERT-base, ViSoBERT and BamiBERT under the same folds. A deterministic **router** sends each review to the product, service, flagged or uncertain bucket. **ReviewInsight** finds which of ten aspects (battery, screen, price, design, …) each kept review talks about and with which polarity, and picks the clause that says so. **MatchGate**, a rule-based product-match check, sets aside product-bucket reviews that clearly concern another product (a "4K screen" review on an earphone page) — a fluent wrong-product review need not carry a spam label. The **aggregator** keeps a strength or weakness only when at least two reviews state it and attaches up to three evidence reviews. The same models also serve a single-review check (probabilities, word attributions) and a CSV batch for moderators.
 
 ```text
 product + reviews → ReviewGuard (M4 / M5 ContextTrust) → routing_v1 → ReviewInsight (I0–I2) → MatchGate (relevance_v1) → aggregate_v1 → product report
@@ -26,11 +26,11 @@ The grade depends on executing this plan; the table shows what each rubric item 
 | Rubric item (weight) | What VietTrust must deliver |
 |---|---|
 | Scientific report (30%) | Seven course steps, five research questions in three scope tiers, verified audits of two corpora, pre-registered comparisons with a fixed testing plan, error analysis, a three-tier evaluation (guard, aspects, end-to-end summary with an oracle and a random-filter control) and an out-of-time check on recent reviews |
-| Code & model (30%) | Reproducible `src/` package, frozen fold manifests, ReviewGuard ladder M0–M5 (with the M1c control), ReviewInsight ladder I0–I2 with a majority baseline, 386 double-annotated in-domain reviews plus 386 swap pairs and a small recent review set the team collects itself, imbalance study, calibration, tests and a saved model bundle |
+| Code & model (30%) | Reproducible `src/` package, frozen fold manifests, ReviewGuard ladder M0–M5 (with the M1c control and a three-backbone screen), final model compared with every baseline and the published numbers, ReviewInsight ladder I0–I2 with a majority baseline, 386 double-annotated in-domain reviews plus 386 swap pairs and a small recent review set the team collects itself, imbalance study, calibration, tests and a saved model bundle |
 | Web application (30%) | Product report dashboard with evidence, import of a product page through the marketplace's public API, single-review check with explanations, FastAPI REST API with OpenAPI docs, Vietnamese UI, one Docker image deployed publicly |
 | Creativity (10%) | Evidence-backed summary with product/service separation and no trust score, guard-versus-oracle summary study, product-match gate with a swap stress test, context model tested against **product memorization**, copy-paste signal, `MIXED_EVIDENCE` UX, no-diacritics robustness |
 
-## Findings that shape the design (verified 2026-10-17)
+## Findings that shape the design (verified 2026-10-17 and 2026-10-18)
 
 1. **The spam data is downloadable.** The ViSpamReviews authors' GitHub repository ships the v1, v2-raw and v2-preprocessed files (commit `01a965c`).
 2. **The paper's benchmark is the preprocessed subset**: 14,284 / 1,589 / 3,963 = 19,836 rows. The raw v2 files have 19,870 rows; preprocessing removed 34 stopword-only reviews. The paper's Train counts for NO-SPAM/SPAM-3 (10,490/2,480) do not match the artifact (10,507/2,463).
@@ -39,7 +39,8 @@ The grade depends on executing this plan; the table shows what each rubric item 
 5. **ViSpamReviews has no aspect labels, and the two Vietnamese aspect corpora overlap.** UIT-ViSD4SA (11,122 smartphone comments, 35,396 labelled spans) trains ReviewInsight. UIT-ViSFD shares 10,093 of those texts but only 5,398 of them have a copy in the split with the same name, so mixing the two would leak test texts; it is not used.
 6. **An in-domain check is needed.** UIT-ViSD4SA is smartphone feedback from one retailer; VietTrust analyses marketplace reviews. VietTrust-Eval adds aspect labels to all 386 Train reviews of 40 sampled "Điện Thoai - Máy Tính" products, which also carry ViSpamReviews spam labels — an oracle for the end-to-end study. A three-way product-match label and VietTrust-Swap (each review re-paired with another product of its subset, seed 2027) test the product-match gate.
 7. **Some products share one description.** A Tiki boilerplate text describes 19 products, so product-group cross-validation groups products that share a description (1,637 groups for 1,684 Train products); otherwise a description-reading model would see the same description in training and scoring.
-8. **Free Hugging Face Docker Spaces are gone for new accounts.** Since 2026 the official docs require a paid plan to create Docker or Gradio Spaces, so the default deployment target is a portable container on Google Cloud Run.
+8. **A stronger backbone than PhoBERT is likely available.** The ViSoBERT paper (EMNLP 2023) reports 79.06 four-class macro-F1 on ViSpamReviews for ViSoBERT, pre-trained on Vietnamese social-media text, against 76.18 for PhoBERT-base under its own protocol; BamiBERT (2026) reports 78.20. VietTrust therefore screens all three on its own folds before building M5.
+9. **Free Hugging Face Docker Spaces are gone for new accounts.** Since 2026 the official docs require a paid plan to create Docker or Gradio Spaces, so the default deployment target is a portable container on Google Cloud Run.
 
 Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENCES.md), [reproducibility/DATA_FACTS.json](reproducibility/DATA_FACTS.json), [reproducibility/INSIGHT_DATA_FACTS.json](reproducibility/INSIGHT_DATA_FACTS.json) and the Vietnamese audit of the previous design [docs/history/REVIEW_v2.0.0_VI.md](docs/history/REVIEW_v2.0.0_VI.md).
 
@@ -77,8 +78,8 @@ Reading order — humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTE
 | M2 | TF-IDF (word + char) + Linear SVM | Strong classical baseline |
 | M3 | Handcrafted review features + LightGBM | Non-linear feature baseline |
 | M1c | M1 + copy-paste signal + category | Cheap context control |
-| M4 | PhoBERT-base review-only | Neural baseline and default runtime model |
-| M5 | ContextTrust: PhoBERT review encoder + frozen, cached description windows + category + copy-paste signal | Proposed context-aware model |
+| M4 | Review-only encoder on the backbone chosen by a screen of PhoBERT-base, ViSoBERT and BamiBERT | Neural baseline; runtime fallback without a description |
+| M5 | ContextTrust: the same backbone as review encoder + frozen, cached description windows + category + copy-paste signal | Proposed context-aware model — the main ML contribution |
 | R1 | Authors' published PhoBERT recipe on their preprocessed text | Reproduction check (Extension tier) |
 
 **ReviewInsight** (aspect × sentiment, UIT-ViSD4SA; in-domain test on VietTrust-Eval):
@@ -87,11 +88,11 @@ Reading order — humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTE
 |---|---|---|
 | I0 | Aspect and polarity lexicon mined from Train spans + negation rules, per clause | Transparent floor |
 | I1 | TF-IDF (word + char) + 30 one-vs-rest Logistic Regressions | Classical baseline |
-| I2 | PhoBERT-base multi-label head (30 sigmoids) | Neural model |
+| I2 | Encoder multi-label head (30 sigmoids); backbone chosen among the same three on UIT-ViSD4SA Dev | Neural model |
 
 ## Technology decisions
 
-Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM · `vinai/phobert-base` (MIT) · VnCoreNLP RDRSegmenter via `py_vncorenlp` (Java) · FastAPI + static HTML/CSS/JS (no build step) · one Docker image · training on Kaggle GPU notebooks · deployment on Google Cloud Run (alternatives in SYSTEM_SPEC §9).
+Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM · `vinai/phobert-base` (MIT), `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` (research and educational use) · VnCoreNLP RDRSegmenter via `py_vncorenlp` (Java; PhoBERT and the TF-IDF word branch) · FastAPI + static HTML/CSS/JS (no build step) · one Docker image · training on Kaggle GPU notebooks · deployment on Google Cloud Run (alternatives in SYSTEM_SPEC §9).
 
 ## Repository layout
 
