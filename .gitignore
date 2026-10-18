@@ -97,3 +97,6 @@ vncorenlp/
 missfont.log
 docs/proposal/main.pdf
 docs/proposal/main_en.pdf
+
+# Local scratch exports (not part of the repo)
+Claude outputs/
