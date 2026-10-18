@@ -4,18 +4,19 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `3.0.0` · **Date:** 2026-10-17 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample is drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
+**Version:** `3.1.0` · **Date:** 2026-10-18 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample and its swap pairing are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarises the submitted reviews; it does not certify the product or detect liars.
 
 ## The pipeline in one paragraph
 
-Input: product name, category and description (optional) and up to 100 reviews. **ReviewGuard** (the core ML study) classifies each review into the four ViSpamReviews types `NO-SPAM`, `SPAM-1` (fake/misleading), `SPAM-2` (only about brand, seller or delivery), `SPAM-3` (not a review) with one calibrated distribution; the proposed model **ContextTrust** also reads the product description. A deterministic **router** sends each review to the product, service, flagged or uncertain bucket. **ReviewInsight** finds which of ten aspects (battery, screen, price, design, …) each kept review talks about and with which polarity, and picks the clause that says so. The **aggregator** keeps a strength or weakness only when at least two reviews state it and attaches up to three evidence reviews. The same models also serve a single-review check (probabilities, word attributions) and a CSV batch for moderators.
+Input: product name, category and description (optional) and up to 100 reviews. **ReviewGuard** (the core ML study) classifies each review into the four ViSpamReviews types `NO-SPAM`, `SPAM-1` (fake/misleading), `SPAM-2` (only about brand, seller or delivery), `SPAM-3` (not a review) with one calibrated distribution; the proposed model **ContextTrust** also reads the product description. A deterministic **router** sends each review to the product, service, flagged or uncertain bucket. **ReviewInsight** finds which of ten aspects (battery, screen, price, design, …) each kept review talks about and with which polarity, and picks the clause that says so. **MatchGate**, a rule-based product-match check, sets aside product-bucket reviews that clearly concern another product (a "4K screen" review on an earphone page) — a fluent wrong-product review need not carry a spam label. The **aggregator** keeps a strength or weakness only when at least two reviews state it and attaches up to three evidence reviews. The same models also serve a single-review check (probabilities, word attributions) and a CSV batch for moderators.
 
 ```text
-product + reviews → ReviewGuard (M4 / M5 ContextTrust) → routing_v1 → ReviewInsight (I0–I2) → aggregate_v1 → product report
+product + reviews → ReviewGuard (M4 / M5 ContextTrust) → routing_v1 → ReviewInsight (I0–I2) → MatchGate (relevance_v1) → aggregate_v1 → product report
                                                         ├─ service bucket → service section
-                                                        └─ flagged / uncertain → counted, shown collapsed
+                                                        ├─ flagged / uncertain → counted, shown collapsed
+                                                        └─ (after MatchGate) context_mismatch → counted, shown collapsed
 ```
 
 ## How the design targets every rubric item
@@ -24,10 +25,10 @@ The grade depends on executing this plan; the table shows what each rubric item 
 
 | Rubric item (weight) | What VietTrust must deliver |
 |---|---|
-| Scientific report (30%) | Seven course steps, eight research questions, verified audits of two corpora, pre-registered comparisons, uncertainty, error analysis, an honest reproduction of the published spam baseline and a three-tier evaluation (guard, aspects, end-to-end summary with an oracle) |
-| Code & model (30%) | Reproducible `src/` package, frozen fold manifests, ReviewGuard ladder M0–M5 (with the M1c control) plus R1, ReviewInsight ladder I0–I2, 386 double-annotated in-domain reviews, imbalance study, calibration, tests and a saved model bundle |
+| Scientific report (30%) | Seven course steps, nine research questions, verified audits of two corpora, pre-registered comparisons, uncertainty, error analysis, an honest reproduction of the published spam baseline and a three-tier evaluation (guard, aspects, end-to-end summary with an oracle) |
+| Code & model (30%) | Reproducible `src/` package, frozen fold manifests, ReviewGuard ladder M0–M5 (with the M1c control) plus R1, ReviewInsight ladder I0–I2, 386 double-annotated in-domain reviews plus 386 swap pairs, imbalance study, calibration, tests and a saved model bundle |
 | Web application (30%) | Product report dashboard with evidence, single-review check with explanations, CSV batch, FastAPI REST API with OpenAPI docs, Vietnamese UI, one Docker image deployed publicly |
-| Creativity (10%) | Evidence-backed summary with product/service separation and no trust score, guard-versus-oracle summary study, context model tested against **product memorization**, copy-paste signal, `MIXED_EVIDENCE` UX, no-diacritics robustness |
+| Creativity (10%) | Evidence-backed summary with product/service separation and no trust score, guard-versus-oracle summary study, product-match gate with a swap stress test, context model tested against **product memorization**, copy-paste signal, `MIXED_EVIDENCE` UX, no-diacritics robustness |
 
 ## Findings that shape the design (verified 2026-10-17)
 
@@ -36,7 +37,7 @@ The grade depends on executing this plan; the table shows what each rubric item 
 3. **The published scores are standard macro-F1.** The authors' code calls `sklearn.metrics.f1_score(average="macro")`, so 71.56 (review-only) and 73.49 (+description) are directly comparable with this project's metric — although they come from a single seed with Dev-based early stopping.
 4. **Products repeat across splits.** 99.3% of Test rows belong to a product that also appears in Train, and product descriptions are almost one-to-one with products. A context model can score well by remembering products, so product-group cross-validation is mandatory.
 5. **ViSpamReviews has no aspect labels, and the two Vietnamese aspect corpora overlap.** UIT-ViSD4SA (11,122 smartphone comments, 35,396 labelled spans) trains ReviewInsight. UIT-ViSFD shares 10,093 of those texts but only 5,398 of them have a copy in the split with the same name, so mixing the two would leak test texts; it is not used.
-6. **An in-domain check is needed.** UIT-ViSD4SA is smartphone feedback from one retailer; VietTrust analyses marketplace reviews. VietTrust-Eval adds aspect labels to all 386 Train reviews of 40 sampled "Điện Thoai - Máy Tính" products, which also carry ViSpamReviews spam labels — an oracle for the end-to-end study.
+6. **An in-domain check is needed.** UIT-ViSD4SA is smartphone feedback from one retailer; VietTrust analyses marketplace reviews. VietTrust-Eval adds aspect labels to all 386 Train reviews of 40 sampled "Điện Thoai - Máy Tính" products, which also carry ViSpamReviews spam labels — an oracle for the end-to-end study. A three-way product-match label and VietTrust-Swap (each review re-paired with another product of its subset, seed 2027) test the product-match gate.
 7. **Free Hugging Face Docker Spaces are gone for new accounts.** Since 2026 the official docs require a paid plan to create Docker or Gradio Spaces, so the default deployment target is a portable container on Google Cloud Run.
 
 Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENCES.md), [reproducibility/DATA_FACTS.json](reproducibility/DATA_FACTS.json), [reproducibility/INSIGHT_DATA_FACTS.json](reproducibility/INSIGHT_DATA_FACTS.json) and the Vietnamese audit of the previous design [docs/history/REVIEW_v2.0.0_VI.md](docs/history/REVIEW_v2.0.0_VI.md).
@@ -55,8 +56,8 @@ Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENC
 | [`docs/REFERENCES.md`](docs/REFERENCES.md) | Sources and the verification ledger |
 | [`docs/proposal/`](docs/proposal/README.md) | Week-3 project proposal in Vietnamese and English: LaTeX source (FIT-HCMUS template) and PDFs |
 | [`docs/course/course_requirements.pdf`](docs/course/course_requirements.pdf) | Course brief from the instructor |
-| [`docs/annotation/`](docs/annotation/HUONG_DAN_GAN_NHAN.md) | VietTrust-Eval annotation guideline (Vietnamese): aspects, polarities, spans, blind procedure, file format |
-| [`docs/history/`](docs/history/MERGE_v3.0.0_VI.md) | How the VietTrust idea was merged in v3.0.0, the audit of v1.3.0 and the v2.0.0 changes (Vietnamese) |
+| [`docs/annotation/`](docs/annotation/HUONG_DAN_GAN_NHAN.md) | VietTrust-Eval annotation guideline (Vietnamese): aspects, polarities, spans, product match, swap pass, blind procedure, file format |
+| [`docs/history/`](docs/history/MERGE_v3.0.0_VI.md) | How the VietTrust idea was merged in v3.0.0, how the product-match addendum was integrated in v3.1.0 ([ADDENDUM_v3.1.0_VI.md](docs/history/ADDENDUM_v3.1.0_VI.md)), the audit of v1.3.0 and the v2.0.0 changes (Vietnamese) |
 | [`AGENTS.md`](AGENTS.md) | Implementation contract for coding agents (Claude Code, Codex and others read it automatically) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Team workflow: branches, commits, pull requests, data rules |
 | [`reproducibility/`](reproducibility/README.md) | `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json` (dataset facts with SHA-256), `decisions.md` (decision log), later run index and aggregate metrics |
@@ -117,7 +118,8 @@ python -I scripts/data_facts.py data/raw/vispamdetection data/DATA_FACTS.check.j
 curl -L -o data/raw/UIT-ViSFD.zip https://raw.githubusercontent.com/LuongPhan/UIT-ViSFD/main/UIT-ViSFD.zip   # only for the overlap check (DATA_SPEC §13.3)
 python -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_FACTS.check.json \
     --visfd data/raw/UIT-ViSFD.zip --vispam data/raw/vispamdetection \
-    --eval-manifest data/manifests/viettrust_eval.json                              # must match reproducibility/INSIGHT_DATA_FACTS.json
+    --eval-manifest data/manifests/viettrust_eval.json \
+    --swap-manifest data/manifests/viettrust_swap.json                              # must match reproducibility/INSIGHT_DATA_FACTS.json
 python -I scripts/validate_docs.py .                                                  # documentation checks
 ```
 
@@ -129,6 +131,7 @@ Then follow [`docs/ROADMAP.md`](docs/ROADMAP.md): freeze the fold manifests, tra
 - SPAM-1 has only 211 Train, 17 Dev and 54 Test examples (and 4 in VietTrust-Eval). One Test example moves SPAM-1 recall by 1.85 points.
 - A context gain measured only on the official split may be product memorization; claim it only if it survives product-group evaluation.
 - ReviewInsight learns from smartphone feedback; outside "Điện Thoai - Máy Tính" its output is unvalidated and the report says so.
+- A MatchGate "other product" flag is a rule-based reading aid, not a spam label or proof of fraud; VietTrust-Swap results are a controlled stress test, not a measure of how often wrong-product reviews occur.
 - A product report summarises the submitted reviews. It is not a quality test of the product, and it shows no trust or product score.
 - The datasets are for research use; raw rows and annotations are never committed, redistributed or bundled into the public image.
 

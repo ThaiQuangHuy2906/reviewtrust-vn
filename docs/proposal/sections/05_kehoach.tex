@@ -2,14 +2,14 @@
 
 \begin{itemize}
     \item \textbf{Tuần 3:} chốt đề tài, kiểm chứng dữ liệu, rút mẫu VietTrust-Eval.
-    \item \textbf{Tuần 4--6:} fold CV, EDA; M0--M3, M1c; I0, I1; gán nhãn tập dev; định tuyến, tổng hợp; API và dashboard chạy M1 + I0 $\to$ \textbf{báo cáo tiến độ 1} (EDA, baseline, $\kappa$, ứng dụng chạy thử).
-    \item \textbf{Tuần 7--10:} M4 (learning rate, hàm mất mát); M5 và đối chứng; R1; I2; chốt thiết kế $\to$ \textbf{báo cáo tiến độ 2} (CV hai cách chia, mô hình được chọn).
-    \item \textbf{Sau tuần 10:} gán nhãn tập test VietTrust-Eval; hiệu chỉnh trên Dev; ba tập Test một lần; end-to-end P0--P*; phân tích lỗi, độ bền $\to$ kết quả có khoảng tin cậy.
+    \item \textbf{Tuần 4--6:} fold CV, EDA; M0--M3, M1c; I0, I1; gán nhãn dev; định tuyến, tổng hợp; API, dashboard (M1 + I0) $\to$ \textbf{báo cáo tiến độ 1} (EDA, baseline, $\kappa$, bản thử).
+    \item \textbf{Tuần 7--10:} M4 (learning rate, loss); M5 và đối chứng; R1; I2; MatchGate; chốt thiết kế $\to$ \textbf{báo cáo tiến độ 2} (CV hai cách chia, mô hình chọn).
+    \item \textbf{Sau tuần 10:} gán nhãn tập test và cặp ghép chéo; hiệu chỉnh trên Dev; ba tập Test một lần; end-to-end; phân tích lỗi, độ bền $\to$ kết quả có khoảng tin cậy.
     \item \textbf{Tuần báo cáo:} hoàn thiện dashboard, Cloud Run, kiểm thử tải; nộp năm hạng mục.
 \end{itemize}
 
-\textbf{Phân công.} Thái Quang Huy: dữ liệu, fold CV, M0--M4, R1, I0--I2, thống kê, end-to-end. Nguyễn Văn Minh: M5 và đối chứng, định tuyến, tổng hợp, API, dashboard, triển khai. Cả hai gán nhãn độc lập, phân tích lỗi, viết báo cáo, review chéo mã.
+\textbf{Phân công.} Thái Quang Huy: dữ liệu, fold CV, M0--M4, R1, I0--I2, thống kê, end-to-end. Nguyễn Văn Minh: M5 và đối chứng, định tuyến, MatchGate, tổng hợp, API, dashboard, triển khai. Cả hai gán nhãn, phân tích lỗi, viết báo cáo, review chéo mã.
 
-\textbf{Rủi ro và phương án.} \spamA{} ít mẫu, ngữ cảnh chỉ là ghi nhớ sản phẩm: báo cáo số mẫu, khoảng tin cậy, độ dao động seed, CV theo nhóm sản phẩm, đối chứng xáo trộn mô tả. ReviewInsight lệch miền: đo trên VietTrust-Eval, giữ I0, I1 dự phòng, cảnh báo danh mục chưa kiểm định. Thiếu GPU hoặc thời gian: đo một epoch trước, thứ tự cắt giảm định sẵn, gán tập dev sớm và dành sẵn khoảng 3,2 giờ mỗi người để gán tập test ngay sau khi chốt; phương án tối thiểu (M0--M4, I0--I1, định tuyến, tổng hợp, P0 so với P1, web) vẫn đủ yêu cầu.
+\textbf{Rủi ro và phương án.} \spamA{} ít mẫu, ngữ cảnh chỉ là ghi nhớ sản phẩm: số mẫu, khoảng tin cậy, seed, CV theo nhóm sản phẩm, đối chứng xáo trộn mô tả. ReviewInsight lệch miền: đo trên VietTrust-Eval, giữ I0, I1 dự phòng. MatchGate loại nhầm: chỉ để riêng khi mâu thuẫn rõ, kiểm trước trên dev. Thiếu thời gian: thứ tự cắt giảm định sẵn, dành khoảng 3,4 giờ mỗi người gán tập test ngay sau khi chốt; phương án tối thiểu (M0--M4, I0--I1, định tuyến, tổng hợp, P0 so với P1, web) đủ yêu cầu.
 
-\textbf{Tiêu chí thành công:} mọi mô hình có F1 từng lớp, khoảng tin cậy, độ dao động seed; mỗi tập Test chạy đúng một lần; có $\kappa$ và so sánh P0/P1/P*; trả lời RQ1--RQ8; web công khai chạy đúng bộ mô hình đã đánh giá, có p50/p95. Không hứa trước số liệu.
+\textbf{Tiêu chí thành công:} mọi mô hình có F1 từng lớp, khoảng tin cậy, độ dao động seed; mỗi tập Test chạy một lần; có $\kappa$, P0/P1/P*; trả lời RQ1--RQ9; web công khai chạy đúng bộ mô hình đã đánh giá, có p50/p95. Không hứa trước số liệu.

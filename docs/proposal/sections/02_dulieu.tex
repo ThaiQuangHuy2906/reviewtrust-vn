@@ -1,10 +1,10 @@
 \section{Dữ liệu}
 
-Ba bộ dữ liệu, mỗi bộ một việc; số liệu dưới đây (trừ số trích từ bài báo) do script của dự án đếm trên tệp đã kiểm SHA-256. Dữ liệu chỉ dùng cho nghiên cứu.
+Số liệu dưới đây (trừ số trích từ bài báo) do script của dự án đếm trên tệp đã kiểm SHA-256; dữ liệu chỉ dùng cho nghiên cứu.
 
 \subsection{ViSpamReviews v2 -- huấn luyện ReviewGuard}
 
-Tải từ kho mã của tác giả \cite{vispam_repo} (commit \texttt{01a965c}): review Shopee và Tiki kèm mô tả, danh mục sản phẩm. Tập benchmark là bản tiền xử lý mà bài báo dùng (Bảng~\ref{tab:counts}); mô hình của nhóm đọc văn bản gốc của các dòng này. Tệp thô có 19.870 dòng (tác giả loại 34 dòng bị rỗng sau khi bỏ stopword); bài báo ghi Train có 10.490 \nospam{} và 2.480 \spamC{}, khác với tệp (10.507 và 2.463).
+Tải từ kho mã của tác giả \cite{vispam_repo} (commit \texttt{01a965c}): review Shopee và Tiki kèm mô tả, danh mục sản phẩm. Tập benchmark là bản tiền xử lý mà bài báo dùng (Bảng~\ref{tab:counts}); mô hình của nhóm đọc văn bản gốc của các dòng này. Tệp thô có 19.870 dòng (34 dòng rỗng bị loại); số Train của \nospam{}, \spamC{} trong bài báo (10.490, 2.480) lệch tệp.
 
 \begin{table}[!htb]
     \centering
@@ -26,15 +26,15 @@ Tải từ kho mã của tác giả \cite{vispam_repo} (commit \texttt{01a965c})
 \end{table}
 
 \begin{itemize}
-    \item \textbf{Mất cân bằng nặng:} \spamA{} chỉ chiếm 1{,}48\% Train và Dev chỉ có 17 mẫu \spamA{}; luôn đoán \nospam{} đạt 73{,}45\% accuracy trên Test nhưng macro-F1 chỉ 21{,}17\%.
+    \item \textbf{Mất cân bằng nặng:} \spamA{} chỉ chiếm 1{,}48\% Train, Dev chỉ có 17 mẫu; luôn đoán \nospam{} đạt 73{,}45\% accuracy trên Test nhưng macro-F1 chỉ 21{,}17\%.
     \item \textbf{Sản phẩm lặp lại:} 1.716 sản phẩm (trung bình 11{,}6 review); 99{,}3\% dòng Test thuộc sản phẩm đã có trong Train, mô tả gần như trùng một--một với sản phẩm, nên mô hình đọc mô tả có thể ``ghi nhớ sản phẩm''.
     \item \textbf{Lối tắt và tín hiệu:} \spamC{} chiếm 27{,}3\% dòng Train của Shopee nhưng chỉ 5{,}3\% của Tiki, nên nền tảng bị loại khỏi đầu vào; 10{,}4\% review \spamA{} có hơn 80\% n-gram ký tự xuất hiện trong mô tả, so với 0{,}02\% ở \nospam{}.
 \end{itemize}
 
 \subsection{UIT-ViSD4SA và VietTrust-Eval -- phân tích khía cạnh}
 
-\textbf{UIT-ViSD4SA} \cite{visd4sa}: 11.122 phản hồi về điện thoại (7.785/1.112/2.225), 35.396 span gán 10 khía cạnh (màn hình, camera, tính năng, pin, hiệu năng, bộ nhớ, thiết kế, giá, đánh giá chung, dịch vụ \& phụ kiện) với ba cực; 515 bình luận Train gán hai cực khác nhau cho cùng một khía cạnh, nên nhãn được xử lý đa nhãn theo cực. Nhóm \emph{không} dùng UIT-ViSFD \cite{visfd}: hai bộ chung 10.093 bình luận nhưng chỉ 5.398 có bản nằm ở tập cùng tên, gộp lại sẽ đưa dữ liệu Test vào huấn luyện.
+\textbf{UIT-ViSD4SA} \cite{visd4sa}: 11.122 phản hồi về điện thoại (7.785/1.112/2.225), 35.396 span gán 10 khía cạnh (màn hình, camera, tính năng, pin, hiệu năng, bộ nhớ, thiết kế, giá, đánh giá chung, dịch vụ \& phụ kiện) với ba cực; 515 bình luận Train có hai cực cho cùng một khía cạnh, nên dùng đa nhãn theo cực. Nhóm \emph{không} dùng UIT-ViSFD \cite{visfd}: hai bộ chung 10.093 bình luận nhưng chỉ 5.398 có bản ở tập cùng tên, gộp lại sẽ đưa dữ liệu Test vào huấn luyện.
 
-\textbf{VietTrust-Eval} (nhóm tự gán nhãn, vì ViSpamReviews không có nhãn khía cạnh và UIT-ViSD4SA lệch miền): 40 sản phẩm Train rút cố định (seed 2026) từ danh mục ``Điện Thoai - Máy Tính'' (chính tả của dữ liệu), gán nhãn khía cạnh cho cả 386 review Train của chúng (dev: 10 sản phẩm, 84 review; test: 30 sản phẩm, 302 review). Hai người gán độc lập, \emph{không thấy nhãn spam hay dự đoán}, tính Cohen's $\kappa$ rồi thống nhất; tập test chỉ gán sau khi chốt thiết kế. Nhãn spam gốc (test: 214 \nospam{}, 3 \spamA{}, 28 \spamB{}, 57 \spamC{}) đóng vai ``bộ lọc hoàn hảo''; Dev, Test của ViSpamReviews không được dùng.
+\textbf{VietTrust-Eval} (nhóm tự gán nhãn, vì ViSpamReviews không có nhãn khía cạnh và UIT-ViSD4SA lệch miền): 40 sản phẩm Train rút cố định (seed 2026) từ danh mục ``Điện Thoai - Máy Tính'', gán nhãn khía cạnh cho cả 386 review Train của chúng (dev: 10 sản phẩm, 84 review; test: 30 sản phẩm, 302 review). Hai người gán độc lập, \emph{không thấy nhãn spam hay dự đoán}, tính Cohen's $\kappa$ rồi thống nhất; tập test chỉ gán sau khi chốt thiết kế. Nhãn spam gốc (test: 214 \nospam{}, 3 \spamA{}, 28 \spamB{}, 57 \spamC{}) đóng vai ``bộ lọc hoàn hảo''; Dev, Test của ViSpamReviews không được dùng. Mỗi review còn có nhãn khớp sản phẩm (\texttt{MATCH}/\texttt{MISMATCH}/\texttt{NONE}); \textbf{VietTrust-Swap} ghép mỗi review với một sản phẩm khác cùng tập (seed 2027; 84/302 cặp) rồi gán nhãn khớp theo sản phẩm mới --- một stress test, không đo tần suất thật.
 
 \textbf{Tiền xử lý} giống hệt khi huấn luyện và chạy: chuẩn hóa NFC, khoảng trắng; giữ chữ hoa, emoji, ký tự lặp, teencode (dấu hiệu spam); không bỏ stopword (mất nghĩa ``đúng quảng cáo''); tách từ bằng RDRSegmenter \cite{vncorenlp} cho PhoBERT.

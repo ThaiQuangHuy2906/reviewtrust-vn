@@ -48,6 +48,15 @@ Template for a new entry:
 - Affects: `docs/proposal/`, PROJECT_SPEC §10, DELIVERABLES §2.
 - Evidence: the instructor's reply to the team (keep the message or email for the record).
 
+### D-22 — Product-match gate MatchGate (v3.1.0)
+- Date / owner: 2026-10-18 / Thái Quang Huy, Nguyễn Văn Minh
+- Context: a team member's addendum ("Context-Aware Product–Review Relevance") pointed out that a fluent review about another product is not one of the four ViSpamReviews labels and that `p_NO` is not a product-match probability. The ViSpamReviews guideline does put "praise unrelated to the actual product" under `SPAM-1`, so part of the problem is already covered by ReviewGuard, but not all of it. Recorded before any data was used for modelling.
+- Decision: add MatchGate `relevance_v1` (rule-based, no learned parameters, product-type list frozen at G2) on the product bucket; `MISMATCH` → new bucket `context_mismatch`, counted and shown, never evidence; `MATCH`/`UNCERTAIN` stay in the product bucket; runtime mode `active` only if the dev rule of ML_SPEC §17.7 passes, else `display_only`. Ground truth: a three-way `match_gold` label on the 386 VietTrust-Eval reviews and the VietTrust-Swap stress test (386 re-paired reviews, seed 2027). New RQ9, policies P1+R and P1+R*, exploratory end-to-end comparison; C4 stays the only pre-registered end-to-end comparison.
+- Not adopted from the addendum: a separate train/dev/test relevance corpus and a trained pairwise model (C2) — no labelled pairs at scale and beyond the two-person budget (kept under "Later"); sending `UNCERTAIN` reviews out of the product bucket — generic reviews would be lost and the report starved.
+- Alternatives considered: listed in PROJECT_SPEC §12 (D-22).
+- Affects: PROJECT_SPEC §0, §3.4, §4, §5, §6.2–§6.3, §7, §12–§13; DATA_SPEC §14; ML_SPEC §9, §17; SYSTEM_SPEC §1–§5, §8; annotation guideline 3.1.0; proposal.
+- Evidence: `reproducibility/INSIGHT_DATA_FACTS.json` (`viettrust_swap_*`), `docs/history/ADDENDUM_v3.1.0_VI.md`.
+
 ### Pending entries (fill in when they happen)
 
 - ROADMAP D08: commit hash of the UIT-ViSD4SA clone.
@@ -55,4 +64,5 @@ Template for a new entry:
 - ROADMAP N02: measured epoch times and any budget cut.
 - ROADMAP N10: M5 promotion decision with the numbers of ML_SPEC §7.4.
 - ROADMAP N15: runtime ReviewInsight model choice (ML_SPEC §16.6).
+- ROADMAP N19: MatchGate runtime mode (`active` or `display_only`) with the dev numbers of ML_SPEC §17.7.
 - ROADMAP T01: instructor feedback on the proposal.

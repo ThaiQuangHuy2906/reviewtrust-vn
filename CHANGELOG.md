@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.1.0 — 2026-10-18
+
+Integrates the product-match addendum from the team (a review can be fluent and not spam yet be about another product). Lean version: one rule-based gate, its own labels and a stress test; the ReviewGuard benchmark, the four labels, M0–M5/R1 and P0–P* are unchanged. Still a specification.
+
+### Added
+
+- **MatchGate** `relevance_v1` (PROJECT_SPEC §6.2, D-22): product–review match check on the product bucket from a hand-written product-type list (terms, possible aspects, types a review may name); statuses `MATCH` / `MISMATCH` / `UNCERTAIN` / `NOT_CHECKED` with reasons; `MISMATCH` → new bucket `context_mismatch`; report warning `CONTEXT_NOT_CHECKED`; `HIGH_FILTER_SHARE` now counts `context_mismatch`; runtime mode decided on dev (`active` or `display_only`).
+- **RQ9** and ML_SPEC §17.7: mismatch recall/precision, false-rejection rate, coverage, "beyond the guard" share; policies P1+R and P1+R*; natural and injected end-to-end comparisons (exploratory).
+- **Data** (DATA_SPEC §14.3, §14.6): three-way `match_gold` label and product type in the VietTrust-Eval annotation; **VietTrust-Swap** — each of the 386 reviews re-paired with another product of its subset (seed 2027; 84 dev / 302 test pairs), manifest hash published; annotation time now ≈ 4.3 h per person.
+- `scripts/insight_data_facts.py --swap-manifest`; `INSIGHT_DATA_FACTS.json` gains `viettrust_swap_*` (all other facts unchanged).
+- API: `match` object per review, `context_mismatch` count, `relevance` version and mode (SYSTEM_SPEC §3.8); dashboard list "Có thể nói về sản phẩm khác"; MatchGate fixtures G1–G14 and aggregation fixture A5, recomputed by `validate_docs.py`.
+- Annotation guideline 3.1.0 (`match` replaces `product_relevant`; product-type list; swap pass); roadmap tasks N19, E09; `docs/history/ADDENDUM_v3.1.0_VI.md`.
+
+### Changed
+
+- Proposal (VI/EN): T3 includes the gate, RQ9, VietTrust-Swap, Tier C adds P1+R; still 9 pages.
+
 ## 3.0.0 — 2026-10-17
 
 The project becomes **VietTrust**: the VietTrust product idea (a product-level, evidence-backed review summary for shoppers) merged with the ReviewTrust VN specification (a rigorous four-class spam study). The ReviewGuard protocol of v2.1.0 is kept unchanged; the product, data, evaluation and application around it are extended. Still a specification: no code, models or deployment exist yet. Repository and package names are unchanged (D-12).

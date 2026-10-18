@@ -34,12 +34,12 @@ Mẫu yêu cầu Times New Roman 13 pt và Consolas. `fit_hcmus.sty` đã đư�
 
 ## Cấu trúc đề cương
 
-Bìa → 1. Giới thiệu (bối cảnh, bài toán cấp sản phẩm và ba bài toán con, RQ1–RQ8, công trình liên quan, đóng góp, phạm vi) → 2. Dữ liệu (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval, tiền xử lý) → 3. Phương pháp (kiến trúc VietTrust, ReviewGuard và ContextTrust, định tuyến, ReviewInsight, tổng hợp, đánh giá ba tầng) → 4. Ứng dụng web và triển khai → 5. Kế hoạch (tiến độ, phân công, rủi ro, tiêu chí thành công) → Tài liệu tham khảo (15 nguồn được trích).
+Bìa → 1. Giới thiệu (bối cảnh, bài toán cấp sản phẩm và ba bài toán con, RQ1–RQ9, công trình liên quan, đóng góp, phạm vi) → 2. Dữ liệu (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval và VietTrust-Swap, tiền xử lý) → 3. Phương pháp (kiến trúc VietTrust, ReviewGuard và ContextTrust, định tuyến, ReviewInsight, MatchGate, tổng hợp, đánh giá ba tầng) → 4. Ứng dụng web và triển khai → 5. Kế hoạch (tiến độ, phân công, rủi ro, tiêu chí thành công) → Tài liệu tham khảo (16 nguồn được trích).
 
 ## Thay đổi so với mẫu gốc
 
-- `fit_hcmus.sty`: thêm tùy chọn ngôn ngữ `[english]`; thêm phương án phông dự phòng; ẩn mã môn khi `\courseid{}` để trống; sửa màu tiêu đề hộp chú thích (mẫu gốc in chữ xanh đậm/cam trên nền viền cùng màu nên không đọc được, nay là chữ trắng) để dùng lại cho báo cáo cuối kỳ.
-- `main.tex`, `main_en.tex`: không để tiêu đề mục nằm cuối trang (`needspace`); bỏ trang mục lục (bật lại bằng cách bỏ chú thích 4 dòng; khi đó PDF thành 10 trang, vượt giới hạn); bảng và hình dùng dãn dòng 1.0; tài liệu tham khảo theo thứ tự trích dẫn (`unsrt`) với cỡ chữ nhỏ; `\par` ở cuối `\title` để các dòng tên đề tài cách đều. `references*.bib` còn vài mục không được trích (`roberta`, `zeiler2014`, `cloudrun`) để dùng lại cho báo cáo cuối; `unsrt` chỉ in mục được trích.
+- `fit_hcmus.sty`: thêm tùy chọn ngôn ngữ `[english]`; thêm phương án phông dự phòng; công thức toán dùng `mathptmx` (kiểu Times) cho khớp chữ thân bài; ẩn mã môn khi `\courseid{}` để trống; sửa màu tiêu đề hộp chú thích (mẫu gốc in chữ xanh đậm/cam trên nền viền cùng màu nên không đọc được, nay là chữ trắng) để dùng lại cho báo cáo cuối kỳ.
+- `main.tex`, `main_en.tex`: không để tiêu đề mục nằm cuối trang (`needspace`); bỏ trang mục lục (bật lại bằng cách bỏ chú thích 4 dòng; khi đó PDF thành 10 trang, vượt giới hạn); bảng và hình dùng dãn dòng 1.0; tài liệu tham khảo theo thứ tự trích dẫn (`unsrt`) với cỡ chữ nhỏ; `\par` ở cuối `\title` để các dòng tên đề tài cách đều; không ngắt dòng giữa các tên riêng (`\hyphenation`). `references*.bib` còn vài mục không được trích (`roberta`, `zeiler2014`) để dùng lại cho báo cáo cuối; `unsrt` chỉ in mục được trích.
 - Nội dung: `sections/01`–`05`, `references.bib`.
 
 Mọi số liệu trong đề cương lấy từ [`reproducibility/DATA_FACTS.json`](../../reproducibility/DATA_FACTS.json), [`reproducibility/INSIGHT_DATA_FACTS.json`](../../reproducibility/INSIGHT_DATA_FACTS.json) và các đặc tả trong `docs/`. Khi sửa nội dung phải giữ dưới 10 trang: biên dịch lại và kiểm tra số trang.

@@ -3,7 +3,7 @@
 Usage:
     python -I scripts/insight_data_facts.py <UIT-ViSD4SA clone> reproducibility/INSIGHT_DATA_FACTS.json \
         [--visfd path/to/UIT-ViSFD.zip] [--vispam path/to/vispamdetection clone] \
-        [--eval-manifest data/manifests/viettrust_eval.json]
+        [--eval-manifest data/manifests/viettrust_eval.json] [--swap-manifest data/manifests/viettrust_swap.json]
 
 Inputs (DATA_SPEC §13, §14):
   * UIT-ViSD4SA clone: reads data/{train,dev,test}.jsonl (one JSON object per line: text, labels).
@@ -12,6 +12,8 @@ Inputs (DATA_SPEC §13, §14):
     to draw the VietTrust-Eval product sample from P_bench Train (category "Điện Thoai - Máy Tính").
   * --eval-manifest: private output path for the VietTrust-Eval manifest (row IDs and subset). Only its
     SHA-256 and aggregate counts go into the public JSON.
+  * --swap-manifest: private output path for the VietTrust-Swap pairing (DATA_SPEC §14.6): every sampled review
+    paired with one other product of the same subset. Only its SHA-256 and label-free counts are published.
 
 Statistics that could influence modelling choices (pair counts, conflicting polarities, lengths) are computed on
 the UIT-ViSD4SA Train split only. For Dev and Test the script publishes only aggregate sizes and per-aspect comment
@@ -40,12 +42,14 @@ def opt(name: str) -> str | None:
     return ARGS[ARGS.index(name) + 1] if name in ARGS else None
 
 
-VISFD, VISPAM, EVAL_MANIFEST = opt("--visfd"), opt("--vispam"), opt("--eval-manifest")
+VISFD, VISPAM = opt("--visfd"), opt("--vispam")
+EVAL_MANIFEST, SWAP_MANIFEST = opt("--eval-manifest"), opt("--swap-manifest")
 SPLITS = ["train", "dev", "test"]
 ASPECTS = ["SCREEN", "CAMERA", "FEATURES", "BATTERY", "PERFORMANCE", "STORAGE", "DESIGN", "PRICE", "GENERAL", "SER&ACC"]
 POLARITIES = ["POSITIVE", "NEUTRAL", "NEGATIVE"]
 EVAL_CATEGORY = "Điện Thoai - Máy Tính"   # spelling as in ViSpamReviews
 EVAL_MIN_TRAIN_ROWS, EVAL_N_PRODUCTS, EVAL_N_DEV, EVAL_SEED = 5, 40, 10, 2026
+SWAP_SEED = 2027
 
 
 def norm(t: str) -> str:
@@ -175,6 +179,29 @@ if VISPAM:
     if EVAL_MANIFEST:
         Path(EVAL_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
         Path(EVAL_MANIFEST).write_bytes(manifest)
+
+    # VietTrust-Swap (DATA_SPEC §14.6): in manifest order, each review gets one other product of its own subset,
+    # drawn uniformly with a separate generator, so dev and test never mix and the eval sample is unchanged.
+    swap_rng = np.random.default_rng(SWAP_SEED)
+    by_subset = {s: [k for k in chosen if subset[k] == s] for s in ["dev", "test"]}
+    swaps = []
+    for r, s, k in zip(ev.row_id, ev.subset, ev.product_key):
+        cands = [p for p in by_subset[s] if p != k]
+        swaps.append({"row_id": r, "subset": s, "target_product_key": cands[int(swap_rng.integers(len(cands)))]})
+    received = collections.Counter((w["subset"], w["target_product_key"]) for w in swaps)
+    F["viettrust_swap_design"] = {"seed": SWAP_SEED, "pairs_per_review": 1,
+                                  "sampler": "for each manifest row in order: numpy.random.default_rng(seed).integers over the other products of the same subset (sample order)"}
+    F["viettrust_swap_pairs"] = {}
+    for s in ["dev", "test"]:
+        got = [received.get((s, k), 0) for k in by_subset[s]]
+        F["viettrust_swap_pairs"][s] = {"pairs": sum(got), "received_per_product_min": min(got),
+                                        "received_per_product_median": float(np.median(got)),
+                                        "received_per_product_max": max(got)}
+    swap_manifest = json.dumps(swaps, ensure_ascii=False).encode()
+    F["viettrust_swap_manifest_sha256"] = sha_bytes(swap_manifest)
+    if SWAP_MANIFEST:
+        Path(SWAP_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
+        Path(SWAP_MANIFEST).write_bytes(swap_manifest)
 
 OUT.write_text(json.dumps(F, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(json.dumps({k: F[k] for k in F if not k.endswith("files")}, ensure_ascii=False)[:3000])

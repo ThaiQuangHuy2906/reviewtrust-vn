@@ -4,8 +4,8 @@ Usage:
     python -I scripts/validate_docs.py . [--course-pdf PATH_TO_ORIGINAL_BRIEF] [--write OUTPUT.json]
 
 Checks Markdown structure, local links and anchors, JSON examples, version strings, stale
-terms, consistency between docs and reproducibility/{DATA_FACTS,INSIGHT_DATA_FACTS}.json, the decision and
-aggregation fixtures, and the arithmetic used in the specification. It does not test software (none exists yet).
+terms, consistency between docs and reproducibility/{DATA_FACTS,INSIGHT_DATA_FACTS}.json, the decision,
+MatchGate and aggregation fixtures, and the arithmetic used in the specification. It does not test software (none exists yet).
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ ROOT = Path(sys.argv[1]).resolve()
 ARGS = sys.argv[2:]
 COURSE_PDF = Path(ARGS[ARGS.index("--course-pdf") + 1]) if "--course-pdf" in ARGS else None
 WRITE = ARGS[ARGS.index("--write") + 1] if "--write" in ARGS else None
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 CORE = ["README.md", "AGENTS.md", "docs/PROJECT_SPEC.md", "docs/DATA_SPEC.md",
         "docs/ML_SPEC.md", "docs/SYSTEM_SPEC.md", "docs/DELIVERABLES.md", "docs/REFERENCES.md",
         "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md"]
@@ -103,12 +103,16 @@ for rel in CORE:
     check(f"version_present:{rel}", VERSION in text)
 
 # Stale v1.3.0 terms must not appear as live requirements
-allowed_stale = {"CHANGELOG.md", "docs/history/REVIEW_v2.0.0_VI.md"}
+allowed_stale = {"CHANGELOG.md", "docs/history/REVIEW_v2.0.0_VI.md", "docs/history/MERGE_v3.0.0_VI.md",
+                 "docs/history/ADDENDUM_v3.1.0_VI.md"}
 stale_patterns = {
     "CLEAR_NO_SPAM": r"CLEAR_NO_SPAM|CLEAR_SPAM_TYPE",
     "expected_bundle_sha256": r"expected_bundle_sha256",
     "job_token": r"job_token",
     "10,490 Train count used as fact": r"\|\s*NO-SPAM\s*\|\s*10,490",
+    "product_relevant flag (replaced by match in 3.1.0)": r"`product_relevant`",
+    "eight research questions": r"RQ1[–-]RQ8\b",
+    "four aggregation fixtures": r"A1[–-]A4\b",
 }
 for name, pat in stale_patterns.items():
     hits = [p.relative_to(ROOT).as_posix() for p in md_files
@@ -230,6 +234,17 @@ for sub in ["dev", "test"]:
 check("viettrust_eval_total_386", ev["dev"]["total"] + ev["test"]["total"] == 386)
 check("viettrust_eval_manifest_hash_listed", ins["viettrust_eval_manifest_sha256"] in data_spec)
 pool = ins["viettrust_eval_pool"]
+sw = ins["viettrust_swap_pairs"]
+for sub in ["dev", "test"]:
+    w = sw[sub]
+    row = f"| {sub} | {w['pairs']} | {w['received_per_product_min']} / {w['received_per_product_median']} / {w['received_per_product_max']} |"
+    check(f"viettrust_swap_row_listed:{sub}", row in data_spec and w["pairs"] == ev[sub]["total"], row)
+check("viettrust_swap_manifest_hash_listed", ins["viettrust_swap_manifest_sha256"] in data_spec)
+check("viettrust_swap_seed_2027", ins["viettrust_swap_design"]["seed"] == 2027 and "default_rng(2027)" in data_spec)
+# Annotation time (DATA_SPEC §14.3): 30 s per review, 10 s per swap pair, 50 calibration comments at 30 s
+hours = lambda n_rev, n_pair, calib=0: (30 * (n_rev + calib) + 10 * n_pair) / 3600
+check("annotation_hours", (f"{hours(386, 386):.1f}", f"{hours(386, 386, 50):.1f}", f"{hours(302, 302):.1f}") == ("4.3", "4.7", "3.4")
+      and "≈ 4.3 hours each (≈ 4.7 hours" in data_spec and "≈ 3.4 hours" in data_spec)
 check("viettrust_eval_pool_listed", all(f"{pool[k]:,}" in data_spec for k in ["rows", "products", "eligible_products", "rows_in_eligible_products"]), pool)
 
 # Aggregation fixtures (aggregate_v1, PROJECT_SPEC §6.3) recomputed from their definition
@@ -259,7 +274,7 @@ def aggregate(reviews):
     warnings = []
     if len(prod) < 5:
         warnings.append("FEW_USABLE_REVIEWS")
-    if sum(r["bucket"] in ("flagged", "uncertain") for r in reviews) > len(reviews) / 2:
+    if sum(r["bucket"] in ("flagged", "uncertain", "context_mismatch") for r in reviews) > len(reviews) / 2:
         warnings.append("HIGH_FILTER_SHARE")
     if not strengths and not weaknesses:
         warnings.append("NO_CLAIMS")
@@ -271,13 +286,85 @@ def aggregate(reviews):
 fixture_blocks = [json.loads(b) for b in re.findall(r"```json\n(.*?)```", sysspec, flags=re.S)
                   if "aggregation_fixtures" in b]
 fixtures = fixture_blocks[0]["aggregation_fixtures"] if fixture_blocks else []
-check("aggregation_fixtures_found", len(fixtures) == 4, len(fixtures))
+check("aggregation_fixtures_found", len(fixtures) == 5, len(fixtures))
 for fx in fixtures:
     got = aggregate(fx["reviews"])
     exp = fx["expected"]
     ordered = ("strengths", "weaknesses", "service")  # display order matters; the rest are sets
     same = all((got[k] == exp[k]) if k in ordered else (sorted(got[k]) == sorted(exp[k])) for k in exp)
     check(f"aggregation_fixture:{fx['id']}", same and set(got) == set(exp), got)
+
+
+
+# MatchGate fixtures (relevance_v1, PROJECT_SPEC §6.2) recomputed from the rule
+def strip_marks(t: str) -> str:
+    t = unicodedata.normalize("NFD", t.lower()).replace("đ", "d").replace("\u0111", "d")
+    return unicodedata.normalize("NFC", "".join(ch for ch in t if not unicodedata.category(ch).startswith("M")))
+
+
+def has_marks(text: str) -> bool:
+    return strip_marks(text) != unicodedata.normalize("NFC", text.lower())
+
+
+def term_positions(text, types):
+    """Earliest whole-word position of each type's terms; diacritic-free matching only for diacritic-free text
+    and terms of two or more syllables (PROJECT_SPEC §6.2)."""
+    if not text:
+        return {}
+    low = unicodedata.normalize("NFC", text.lower())
+    bare_ok = not has_marks(text)
+    found = {}
+    for k, v in types.items():
+        for term in v["terms"]:
+            pats = [(term.lower(), low)]
+            if bare_ok and " " in term.strip():
+                pats.append((strip_marks(term), strip_marks(text)))
+            for t, hay in pats:
+                m = re.search(rf"(?<!\w){re.escape(t)}(?!\w)", hay)
+                if m and (k not in found or m.start() < found[k]):
+                    found[k] = m.start()
+    return found
+
+
+def target_type(case, types):
+    for field in ("product_name", "description"):
+        text = case.get(field)
+        if not text:
+            continue
+        text = re.split(r"(?<!\w)(?:tặng|kèm|quà)(?!\w)|\+", text.lower())[0]
+        pos = term_positions(text, types)
+        if pos:
+            return min(pos, key=lambda k: (pos[k], k))
+    return None
+
+
+def gate(case, types):
+    tau = target_type(case, types)
+    if tau is None:
+        return ["NOT_CHECKED", "PRODUCT_TYPE_UNKNOWN"]
+    allowed = {tau} | set(types[tau]["may_name"])
+    aspects_ok = set(types[tau]["aspects"])
+    M = set(term_positions(case["review"], types))
+    if tau in M:
+        return ["MATCH", "TYPE_MENTIONED"]
+    if M - allowed:
+        return ["MISMATCH", "OTHER_PRODUCT_TYPE"]
+    if any(x["lexicon_term"] and x["aspect"] not in aspects_ok for x in case["aspects"]):
+        return ["MISMATCH", "INCOMPATIBLE_ASPECT"]
+    if any(x["aspect"] in aspects_ok - {"GENERAL", "PRICE", "DESIGN", "SER&ACC"} for x in case["aspects"]):
+        return ["MATCH", "COMPATIBLE_ASPECT"]
+    return ["UNCERTAIN", "NO_SIGNAL"]
+
+
+rel_blocks = [json.loads(b)["relevance_fixtures"] for b in re.findall(r"```json\n(.*?)```", sysspec, flags=re.S)
+              if "relevance_fixtures" in b]
+rel = rel_blocks[0] if rel_blocks else {"types": {}, "cases": []}
+check("relevance_fixtures_found", len(rel["cases"]) == 14, len(rel["cases"]))
+always = {"GENERAL", "PRICE", "DESIGN", "SER&ACC"}
+check("relevance_types_include_always_aspects", all(always <= set(v["aspects"]) for v in rel["types"].values()))
+for case in rel["cases"]:
+    got = gate(case, rel["types"])
+    check(f"relevance_fixture:{case['id']}", got == case["expected"], got)
 
 if COURSE_PDF:
     a = hashlib.sha256((ROOT / "docs/course/course_requirements.pdf").read_bytes()).hexdigest()

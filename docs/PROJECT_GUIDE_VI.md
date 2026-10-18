@@ -1,6 +1,6 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**Phiên bản:** 3.0.0 · **Ngày:** 17/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+**Phiên bản:** 3.1.0 · **Ngày:** 18/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -9,9 +9,9 @@ Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo
 ## 1. Dự án trong một phút
 
 - **Sản phẩm (VietTrust):** người dùng đưa vào một sản phẩm (tên, danh mục, mô tả nếu có) và các review của nó; hệ thống trả về **báo cáo sản phẩm**: điểm mạnh, điểm yếu theo từng khía cạnh (pin, màn hình, giá…), mỗi nhận định kèm review làm bằng chứng; phần dịch vụ/người bán tách riêng; thống kê review bị để riêng và lý do.
-- **Năm khâu:** ReviewGuard (phân loại spam) → Định tuyến → ReviewInsight (khía cạnh + cảm xúc) → Tổng hợp → Dashboard.
+- **Sáu khâu:** ReviewGuard (phân loại spam) → Định tuyến → ReviewInsight (khía cạnh + cảm xúc) → MatchGate (review có khớp sản phẩm không) → Tổng hợp → Dashboard.
 - **Trọng tâm học máy:** ReviewGuard — phân loại review vào 4 loại của ViSpamReviews: bình thường (`NO-SPAM`), review giả (`SPAM-1`), chỉ nói về shop/giao hàng (`SPAM-2`), không phải review (`SPAM-3`); mô hình đề xuất **ContextTrust** đọc thêm mô tả sản phẩm.
-- **Ba bộ dữ liệu:** ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard; UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight; VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh) để kiểm tra trong miền và end-to-end.
+- **Ba bộ dữ liệu:** ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard; UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight; VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh và nhãn khớp sản phẩm, kèm 386 cặp ghép chéo VietTrust-Swap) để kiểm tra trong miền, kiểm tra MatchGate và end-to-end.
 - **Điểm khoa học chính:** (1) thông tin sản phẩm *thật sự giúp* hay mô hình chỉ *ghi nhớ sản phẩm* (99,3% review Test thuộc sản phẩm đã có trong Train); (2) lọc spam có làm báo cáo sản phẩm *trung thực hơn* không, so với không lọc và với lọc "hoàn hảo" bằng nhãn thật.
 - **Sản phẩm phần mềm:** web tiếng Việt + REST API trên Google Cloud Run: phân tích sản phẩm, kiểm tra một review (xác suất + từ ảnh hưởng), phân tích hàng loạt bằng CSV.
 - **Nộp cuối kỳ:** báo cáo PDF, mã nguồn, mô hình, slide, đường dẫn web (xem [DELIVERABLES](DELIVERABLES.md)).
@@ -68,6 +68,7 @@ Ba người gán nhãn, lấy đa số; độ đồng thuận κ = 0,68. Nghĩa 
 3. **Lệch miền:** UIT-ViSD4SA là phản hồi điện thoại ở một nhà bán lẻ; VietTrust đọc review Shopee/Tiki của nhiều loại sản phẩm. Vì vậy nhóm tự gán nhãn **VietTrust-Eval**: toàn bộ 386 review Train của 40 sản phẩm thuộc danh mục "Điện Thoai - Máy Tính" (đã rút mẫu cố định, seed 2026; 10 sản phẩm dev, 30 sản phẩm test) ([DATA_SPEC §14](DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)).
 4. Các review này **vẫn có nhãn spam gốc** → dùng làm "oracle" để biết bộ lọc hoàn hảo sẽ cho báo cáo tốt đến đâu.
 5. Hai người gán nhãn **độc lập, không xem nhãn spam hay dự đoán**, tính κ rồi mới thống nhất. Tập test chỉ gán nhãn **sau khi chốt thiết kế**, để không lựa chọn nào bị ảnh hưởng bởi nhãn test.
+6. **Review sai sản phẩm** (ví dụ khen "màn hình 4K" trên trang tai nghe) không phải một nhãn của ViSpamReviews, và `p_NO` không phải xác suất "đúng sản phẩm". Vì vậy mỗi review còn được gán nhãn khớp sản phẩm `MATCH` / `MISMATCH` / `NONE`, và mỗi review được **ghép chéo** với một sản phẩm khác cùng tập (**VietTrust-Swap**, seed 2027) rồi gán lại nhãn đó. Bộ kiểm tra quy tắc **MatchGate** được đo trên hai tập này (RQ9) ([DATA_SPEC §14.6](DATA_SPEC.md#146-viettrust-swap-controlled-product-mismatch-pairs)). Ghép chéo chỉ là stress test, không đo tần suất review sai sản phẩm ngoài thực tế.
 
 ---
 
@@ -81,10 +82,13 @@ flowchart LR
     R -->|SPAM-2| S[Phần dịch vụ / người bán<br/>ReviewInsight chỉ lấy SER&ACC]
     R -->|SPAM-1, SPAM-3| F[Cần thận trọng: chỉ đếm]
     R -->|MIXED_EVIDENCE| U[Chưa rõ ràng: chỉ đếm]
-    I --> A[aggregate_v1<br/>nhận định khi ≥ 2 review, kèm bằng chứng]
+    I --> M{MatchGate<br/>relevance_v1}
+    M -->|MATCH / UNCERTAIN| A[aggregate_v1<br/>nhận định khi ≥ 2 review, kèm bằng chứng]
+    M -->|MISMATCH| W[Có thể nói về sản phẩm khác: chỉ đếm]
     S --> D[Dashboard báo cáo sản phẩm]
     F --> D
     U --> D
+    W --> D
     A --> D
 ```
 
@@ -100,7 +104,7 @@ flowchart LR
     F --> Z
     H --> Z
     Z --> T[Dev: nhiệt độ T → Test một lần<br/>3 tập Test]
-    T --> X[End-to-end P0/P1/P2/P*]
+    T --> X[End-to-end P0/P1/P2/P*, P1+R]
     T --> K[Bundle → Docker → Cloud Run]
     X --> L[Báo cáo, slide, demo]
     K --> L
@@ -130,7 +134,7 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 ### Giai đoạn 2 — Baseline và web đầu tiên (G1, tuần 5–6)
 
 - **Mục tiêu:** có kết quả thật đầu tiên và một ứng dụng chạy được.
-- **Việc làm:** tiền xử lý `project_light_v1` + tách từ VnCoreNLP; M0, M1, M2, M3, M1c trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; I0 (từ điển) và I1 (TF-IDF) trên UIT-ViSD4SA Dev; module định tuyến + tổng hợp với fixture A1–A4; FastAPI + trang Phân tích sản phẩm (M1 + I0) và trang Kiểm tra một review; viết test cho metric, quyết định, tổng hợp, API.
+- **Việc làm:** tiền xử lý `project_light_v1` + tách từ VnCoreNLP; M0, M1, M2, M3, M1c trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; I0 (từ điển) và I1 (TF-IDF) trên UIT-ViSD4SA Dev; module định tuyến, MatchGate và tổng hợp với fixture G1–G14, A1–A5; FastAPI + trang Phân tích sản phẩm (M1 + I0) và trang Kiểm tra một review; viết test cho metric, quyết định, tổng hợp, API.
 - **Đầu ra:** bảng kết quả baseline, ứng dụng chạy local, **báo cáo tiến độ 1**.
 - **Xong khi:** CI xanh, ứng dụng trả báo cáo cho một sản phẩm mẫu, bảng baseline có đủ F1 từng lớp.
 
@@ -145,7 +149,7 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 ### Giai đoạn 4 — Hiệu chỉnh và Test (G3–G4)
 
 - **Mục tiêu:** con số cuối cùng, trung thực.
-- **Việc làm:** gán nhãn tập test VietTrust-Eval (chỉ sau khi chốt thiết kế); huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho cả ba tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test); đánh giá end-to-end P0/P1/P2/P*; bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
+- **Việc làm:** gán nhãn tập test VietTrust-Eval và 302 cặp ghép chéo (chỉ sau khi chốt thiết kế); huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho cả ba tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test); đánh giá end-to-end P0/P1/P2/P*, P1+R và MatchGate (RQ9, việc E09); bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
 - **Xong khi:** dự đoán Test đã lưu; mọi bảng trong báo cáo được sinh từ file đó.
 
 ### Giai đoạn 5 — Đóng gói và triển khai (G5)
@@ -176,10 +180,12 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 | **Mất cân bằng lớp** | Lớp này nhiều gấp 50 lần lớp kia | So sánh 5 cách: CE, trọng số balanced, trọng số căn bậc hai, Focal Loss, Logit Adjustment |
 | **Calibration (hiệu chỉnh)** | Khi mô hình nói "80%", thực tế đúng khoảng 80% số lần | Ta hiển thị xác suất cho người dùng nên nó phải đáng tin; dùng temperature scaling trên Dev |
 | **`MIXED_EVIDENCE`** | `NO-SPAM` cao nhất nhưng tổng 3 lớp spam > 50% | Tránh hiện chữ "bình thường" màu xanh cạnh con số "60% spam"; review vào nhóm "Chưa rõ ràng" |
-| **Định tuyến (routing)** | Quy tắc cố định đưa mỗi review vào 1 trong 4 nhóm | Không xóa review nào; mọi nhóm đều được đếm và xem lại được |
+| **Định tuyến (routing)** | Quy tắc cố định đưa mỗi review vào 1 trong 4 nhóm theo ReviewGuard (MatchGate có thể chuyển review từ nhóm sản phẩm sang nhóm thứ năm) | Không xóa review nào; mọi nhóm đều được đếm và xem lại được |
+| **MatchGate** | Quy tắc cố định kiểm tra review trong nhóm sản phẩm có nói về đúng loại sản phẩm không (dựa trên danh sách loại sản phẩm và khía cạnh mà loại đó có thể có) | Chỉ để riêng review khi có mâu thuẫn rõ ("màn hình 4K" cho tai nghe) — thành nhóm thứ năm "có thể nói về sản phẩm khác"; không đổi nhãn spam, không phải kết luận gian lận |
+| **Ghép chéo (VietTrust-Swap)** | Gắn review của sản phẩm A vào sản phẩm B cùng tập rồi cho người gán nhãn xem có khớp không | Tạo đủ ví dụ sai sản phẩm để đo MatchGate; chỉ là stress test, không đo tần suất thật |
 | **Nhận định (claim)** | "Pin: 3/4 review khen" — chỉ hiện khi ít nhất 2 review nói cùng ý | Không bịa ưu/nhược điểm từ một review lẻ; không có điểm số sản phẩm |
 | **Mệnh đề bằng chứng** | Đoạn câu trong review nói lên nhận định đó | Khác với **giải thích theo từ** (occlusion): cái sau nói từ nào làm mô hình spam đổi xác suất |
-| **Oracle (P\*)** | Định tuyến bằng nhãn spam thật thay vì dự đoán | Cho biết bộ lọc hoàn hảo giúp báo cáo tới đâu — mức trần để so với P1 |
+| **Oracle (P\*)** | Định tuyến bằng nhãn spam thật thay vì dự đoán | Cho biết bộ lọc hoàn hảo giúp báo cáo tới đâu — mức trần để so với P1; chỉ là oracle của nhãn spam, oracle của khớp sản phẩm là P1+R\* |
 | **Occlusion** | Che từng từ, xem xác suất thay đổi bao nhiêu | Giải thích "từ nào ảnh hưởng", **không phải** "vì sao người viết spam" |
 | **Bootstrap theo cụm** | Lấy mẫu lại theo sản phẩm nhiều lần để ước lượng sai số | Cho khoảng tin cậy trung thực khi review cùng sản phẩm không độc lập |
 | **Cohen's κ** | Mức đồng ý giữa hai người gán nhãn sau khi trừ phần trùng do may rủi | Cho biết mức tin cậy của nhãn VietTrust-Eval |
@@ -208,7 +214,7 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 reviewtrust-vn/
 ├── src/reviewtrust/        # data, text, features, models, training, evaluation, explain, insight, aggregation, product, serving
 ├── web/                    # giao diện tĩnh tiếng Việt: index (phân tích sản phẩm), review, batch, model, about
-├── configs/                # YAML cho từng thí nghiệm; insight/lexicon_v1.yaml
+├── configs/                # YAML cho từng thí nghiệm; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml
 ├── notebooks/              # notebook Kaggle, chỉ gọi src/
 ├── scripts/                # data_facts, insight_data_facts, make_folds, build_bundle, smoke_test, validate_docs
 ├── tests/                  # unit, api, e2e

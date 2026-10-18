@@ -1,10 +1,10 @@
-# AGENTS.md — VietTrust 3.0.0 implementation contract
+# AGENTS.md — VietTrust 3.1.0 implementation contract
 
 Repository `reviewtrust-vn`, Python package `reviewtrust`, product name **VietTrust** (PROJECT_SPEC §0).
 
 ## Mission
 
-Build the project described in `docs/`: a product-review report (ReviewGuard → routing → ReviewInsight → aggregation) with ReviewGuard as the core ML study. Scientific validity outranks benchmark score, which outranks UI polish. When a rule blocks you, stop and record the conflict in `reproducibility/decisions.md`; do not work around it.
+Build the project described in `docs/`: a product-review report (ReviewGuard → routing → ReviewInsight → MatchGate → aggregation) with ReviewGuard as the core ML study. Scientific validity outranks benchmark score, which outranks UI polish. When a rule blocks you, stop and record the conflict in `reproducibility/decisions.md`; do not work around it.
 
 ## Read first
 
@@ -18,7 +18,7 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 4. Read CSVs with `keep_default_na=False`. Never drop, relabel or deduplicate official rows of either corpus; keep UIT-ViSD4SA's split assignment.
 5. `platform`, `product_name`, `rating`, `num_sold`, `num_review` are not ReviewGuard inputs (ablations only, if registered).
 6. Never use UIT-ViSFD for training or evaluation (DATA_SPEC §13.3).
-7. VietTrust-Eval is drawn only from ViSpamReviews Train by `scripts/insight_data_facts.py` (manifest hash in DATA_SPEC §14.2). Annotators never see spam labels or predictions; until annotation ends, no labelled-example display (EDA, error analysis) shows VietTrust-Eval rows. Its test subset is annotated after G2 and scored once.
+7. VietTrust-Eval is drawn only from ViSpamReviews Train by `scripts/insight_data_facts.py` (manifest hashes in DATA_SPEC §14.2 and, for the VietTrust-Swap pairing, §14.6). Annotators never see spam labels or predictions; until annotation ends, no labelled-example display (EDA, error analysis) shows VietTrust-Eval rows. Its test subset and test swap pairs are annotated after G2 and scored once; no MatchGate resource is built from test products.
 8. Never commit, log, print in notebooks' saved outputs, or bake into images any raw row, annotation, prediction or product key per row.
 
 ## Protocol rules
@@ -38,7 +38,7 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 18. M5's description encoder is frozen and its window embeddings cached; window policy `L=254, K=4`, half-up index formula.
 19. One four-class distribution per review; `spam_probability = 1 − p_NO`; states `NO_SPAM_TOP`, `SPAM_TOP`, `MIXED_EVIDENCE` computed on unrounded calibrated probabilities. No second binary model.
 20. Missing/unusable description → M4 with the warning in SYSTEM_SPEC §3.3. An M5 failure is an error, never a silent fallback.
-21. Routing (`routing_v1`) and aggregation (`aggregate_v1`, `m_min = 2`) are deterministic code that implements PROJECT_SPEC §6.2–§6.3 and passes the fixtures in SYSTEM_SPEC §4. No numeric trust, product or star score anywhere. No generated free-text summary; claims use fixed templates.
+21. Routing (`routing_v1`), MatchGate (`relevance_v1` with `configs/relevance/product_types_v1.yaml`) and aggregation (`aggregate_v1`, `m_min = 2`) are deterministic code that implements PROJECT_SPEC §6.2–§6.3 and passes the fixtures in SYSTEM_SPEC §4. A MatchGate status never changes a spam label, and `p_NO` is never presented as a product-match probability. No numeric trust, product or star score anywhere. No generated free-text summary; claims use fixed templates.
 22. Word explanations (whole-word mask occlusion, same temperature, `display_text` view, never called causal) and evidence clauses (ReviewInsight) are separate outputs; never present one as the other.
 
 ## Engineering rules

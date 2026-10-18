@@ -227,5 +227,25 @@
   "dev": 8,
   "test": 24
  },
- "viettrust_eval_manifest_sha256": "bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d"
+ "viettrust_eval_manifest_sha256": "bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d",
+ "viettrust_swap_design": {
+  "seed": 2027,
+  "pairs_per_review": 1,
+  "sampler": "for each manifest row in order: numpy.random.default_rng(seed).integers over the other products of the same subset (sample order)"
+ },
+ "viettrust_swap_pairs": {
+  "dev": {
+   "pairs": 84,
+   "received_per_product_min": 6,
+   "received_per_product_median": 7.5,
+   "received_per_product_max": 14
+  },
+  "test": {
+   "pairs": 302,
+   "received_per_product_min": 4,
+   "received_per_product_median": 10.0,
+   "received_per_product_max": 16
+  }
+ },
+ "viettrust_swap_manifest_sha256": "48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f"
 }

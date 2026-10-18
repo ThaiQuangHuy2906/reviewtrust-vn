@@ -1,6 +1,6 @@
 # VietTrust — References and Verification Ledger
 
-**Contract version:** 3.0.0 · **Checked:** 2026-10-17
+**Contract version:** 3.1.0 · **Checked:** 2026-10-18
 
 Every literature number carries its dataset version, population, metric definition and protocol. Never present an unrun project experiment as a result.
 

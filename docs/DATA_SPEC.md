@@ -1,6 +1,6 @@
 # VietTrust — Data Specification
 
-**Contract version:** 3.0.0 · **Date:** 2026-10-17 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA and the VietTrust-Eval sample by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
+**Contract version:** 3.1.0 · **Date:** 2026-10-18 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample and the VietTrust-Swap pairing by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
 
 This file controls data facts. If a downloaded artifact disagrees with it, stop, record the discrepancy, regenerate the facts file and update this file before training.
 
@@ -10,7 +10,7 @@ VietTrust uses three datasets, each for one job:
 |---|---|---|
 | ViSpamReviews v2 | Train and evaluate ReviewGuard (four spam labels) | §1–§12 |
 | UIT-ViSD4SA | Train and evaluate ReviewInsight (aspect × sentiment) | §13 |
-| VietTrust-Eval (team-annotated, private) | In-domain evaluation of ReviewInsight and of the end-to-end product report | §14 |
+| VietTrust-Eval (team-annotated, private) | In-domain evaluation of ReviewInsight, of MatchGate and of the end-to-end product report; includes the VietTrust-Swap stress test | §14 |
 
 ## 1. Sources
 
@@ -229,7 +229,7 @@ At serving time, missing or unusable descriptions route to M4 with a warning (SY
 
 | Public in the repository | Private (`data/`, `artifacts/` or private storage) |
 |---|---|
-| Schema description, aggregate counts, `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, fold- and sample-manifest **hashes**, annotation guideline, agreement statistics, configs, aggregate metrics, figures without raw text | Raw/processed rows, fold manifests with row IDs, the VietTrust-Eval manifest and annotations, product keys per row, predictions, logits, duplicate lists, access tokens |
+| Schema description, aggregate counts, `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, fold- and sample-manifest **hashes**, annotation guideline, agreement statistics, configs, aggregate metrics, figures without raw text | Raw/processed rows, fold manifests with row IDs, the VietTrust-Eval and VietTrust-Swap manifests and annotations, product keys per row, predictions, logits, duplicate lists, access tokens |
 
 `.gitignore` is not a security control; run a secret and data scan before every release (SYSTEM_SPEC §6, §9.3).
 
@@ -306,7 +306,7 @@ UIT-ViSFD (Phan et al., KSEM 2021; 11,122 comments, comment-level labels; `https
 
 ### 14.1 Purpose
 
-ViSpamReviews has no aspect labels and UIT-ViSD4SA has no spam labels or product grouping. VietTrust-Eval adds aspect × sentiment labels to every Train review of a sample of ViSpamReviews products, so one set measures ReviewInsight on marketplace text (RQ7) and the effect of ReviewGuard on product summaries (RQ8) with the corpus's own spam labels as the routing oracle.
+ViSpamReviews has no aspect labels and UIT-ViSD4SA has no spam labels or product grouping. VietTrust-Eval adds aspect × sentiment labels to every Train review of a sample of ViSpamReviews products, so one set measures ReviewInsight on marketplace text (RQ7) and the effect of ReviewGuard on product summaries (RQ8) with the corpus's own spam labels as the routing oracle. A three-way product-match label on the same reviews and the VietTrust-Swap pairs (§14.6) measure MatchGate (RQ9).
 
 ### 14.2 Sample (frozen)
 
@@ -337,19 +337,36 @@ SPAM-1 appears only 4 times; VietTrust-Eval cannot evaluate SPAM-1 handling and 
 3. Calibration round: both annotators label the same 50 UIT-ViSD4SA **Train** comments and compare with the gold labels; discuss differences; repeat once if pair agreement with gold is below 0.7 F1.
 4. Main round: both annotators independently label the reviews **blind to the ViSpamReviews label, to every model prediction and to each other**; dev first (before G1), test only **after the design freeze** (G2), so no design choice can see test labels. The annotation tool shows only the review text and the product name and category. Every display of labelled Train examples (EDA example tables, top n-grams with examples, error-analysis samples) excludes VietTrust-Eval dev rows until dev annotation ends and test rows until test annotation ends, filtered by the manifest.
 5. Agreement: Cohen's κ per aspect on aspect presence and per pair on the 30 binary `ASPECT#POLARITY` labels (where both annotators have enough positives), plus the exact-match rate of polarity sets where both marked the aspect; report them with supports. Then adjudicate every disagreement together and store the adjudicated set; the adjudicated labels are the gold labels.
-6. Product-relevance flag (yes/no: "the review gives an opinion about this product") is recorded too, for error analysis only; it is not a target.
+6. Product-match label `match_gold` for every review, judged against its own product: `MATCH` (gives an opinion about this product or about a feature it can have, including short generic praise such as "sản phẩm tốt"), `MISMATCH` (clearly about another kind of product or a feature this product cannot have) or `NONE` (no product opinion at all — only shop or delivery, random characters, advertising — or undecidable). It is independent of the spam label: a `MISMATCH` review is not relabelled `SPAM-3`. Agreement: Cohen's κ on the three values; disagreements adjudicated like the aspect labels. It defines the reference `C*_rel` (ML_SPEC §17.3) and the natural MatchGate evaluation (ML_SPEC §17.7).
+7. Product type: each of the 40 products gets one type from the guideline's fixed list (both annotators, adjudicated). It is the gold for MatchGate's target-type step and splits VietTrust-Swap into same-type and different-type pairs.
+8. VietTrust-Swap pass (§14.6), after the main pass of the same subset and under the same blinding.
 
-Time estimate: about 30 seconds per review per annotator — 386 reviews ≈ 3.2 hours each (≈ 3.6 hours with the 50-comment calibration round) — plus adjudication.
+Time estimate: about 30 seconds per review and 10 seconds per swap pair per annotator — 386 reviews + 386 pairs ≈ 4.3 hours each (≈ 4.7 hours with the 50-comment calibration round); test alone (302 + 302) ≈ 3.4 hours — plus adjudication.
 
 ### 14.4 Use
 
 | Subset | Allowed use |
 |---|---|
-| dev (10 products, 84 reviews) | Lexicon sanity checks, choosing the runtime ReviewInsight model (ML_SPEC §16.6), debugging the report; may be inspected freely |
-| test (30 products, 302 reviews) | Evaluated **once** in the Test event (ML_SPEC §10.2, §17); never inspected for design |
+| dev (10 products, 84 reviews, 84 swap pairs) | Lexicon and product-type list checks, choosing the runtime ReviewInsight model (ML_SPEC §16.6), the MatchGate runtime rule (ML_SPEC §17.7), debugging the report; may be inspected freely |
+| test (30 products, 302 reviews, 302 swap pairs) | Evaluated **once** in the Test event (ML_SPEC §10.2, §17); never inspected for design |
 
 Because these rows belong to ViSpamReviews Train, the guard predictions used for them are product-group out-of-fold predictions (ML_SPEC §17.2), never predictions of a model that trained on the same product.
 
 ### 14.5 Privacy
 
 The manifest, annotations and any per-review output are private (§12). Report only aggregate numbers and redacted, paraphrased examples.
+
+### 14.6 VietTrust-Swap: controlled product-mismatch pairs
+
+Natural wrong-product reviews are expected to be rare in 386 reviews, too rare to measure a mismatch detector. VietTrust-Swap re-pairs every VietTrust-Eval review with **one other product of the same subset**, so dev and test never mix and every pair stays inside one category of related products (phones, accessories, storage, software…), which yields both easy (different-type) and hard (same-type) pairs.
+
+✔ Drawn by `scripts/insight_data_facts.py`: for each manifest row in order, `numpy.random.default_rng(2027).integers` picks a target among the other products of the row's subset.
+
+| Subset | Pairs | Pairs received per product (min / median / max) |
+|---|---:|---|
+| dev | 84 | 6 / 7.5 / 14 |
+| test | 302 | 4 / 10.0 / 16 |
+
+✔ Manifest SHA-256 (row ID, subset, target product key; private file `data/manifests/viettrust_swap.json`): `48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f`.
+
+Annotation: each pair gets `match_gold` (§14.3 item 6) **judged against the target product**; the tool shows the review text with the target product's name and category only. Re-pairing does not make a pair a mismatch — a review of one phone often fits another phone — so only human `MISMATCH` labels count as mismatches. Rules: test pairs are annotated only after G2; no MatchGate resource is built from test products or test pairs; results on VietTrust-Swap are a **controlled stress test**, never an estimate of how often wrong-product reviews occur on marketplaces.

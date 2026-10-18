@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 3.0.0 · **Date:** 2026-10-17 · **Evidence status:** design only; no application code exists yet.
+**Contract version:** 3.1.0 · **Date:** 2026-10-18 · **Evidence status:** design only; no application code exists yet.
 
 This file controls runtime, API, UI, testing and deployment behaviour.
 
@@ -24,6 +24,7 @@ FastAPI app (one container, one process, uvicorn)
    └── ProductReportService
          validate product + reviews → ReviewGuard on every review (one model for the whole request)
          → routing_v1 (PROJECT_SPEC §6.2) → ReviewInsight on product and service buckets
+         → MatchGate relevance_v1 on the product bucket (PROJECT_SPEC §6.2; active or display_only)
          → aggregate_v1 (PROJECT_SPEC §6.3) → report
 ```
 
@@ -45,11 +46,11 @@ reviewtrust-vn/
 │   ├── evaluation/          # metrics, calibration, bootstrap, reports
 │   ├── explain/             # occlusion, coefficients
 │   ├── insight/             # I0 lexicon rules, I1, I2, clause segmentation, evidence selection
-│   ├── aggregation/         # routing_v1, aggregate_v1, report warnings
+│   ├── aggregation/         # routing_v1, relevance_v1 (MatchGate), aggregate_v1, report warnings
 │   ├── product/             # product report schema and orchestration
 │   └── serving/             # FastAPI app, schemas, bundle loader, rate limit
 ├── web/                     # index.html (product report), review.html, batch.html, model.html, about.html, css/, js/, vendor/, templates/
-├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml
+├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml
 ├── notebooks/               # Kaggle notebooks that only call src/
 ├── scripts/                 # data_facts, insight_data_facts, validate_docs (present); make_folds, build_bundle, smoke_test
 ├── tests/                   # unit, api, e2e
@@ -68,7 +69,7 @@ A bundle is an immutable directory with `manifest.json` listing SHA-256 for ever
 - `review_only/` (M4 weights as `safetensors`, head config) — mandatory;
 - `context/` (M5 trainable weights, category vocabulary) — only if promoted (ML_SPEC §7.4);
 - `insight/` — the runtime ReviewInsight model (ML_SPEC §16.6): I2 weights as `safetensors` with head config, or I1 as `vocabulary.json` plus `.npy` arrays (IDF, coefficients, intercepts; loaded with `allow_pickle=False`), or I0's `lexicon_v1.yaml`; plus `insight.json` (model ID, threshold `τ`, `clauses_v1`, aspect names in Vietnamese);
-- `aggregation.json`: `routing_v1`, `aggregate_v1`, `m_min = 2`, supported category list;
+- `aggregation.json`: `routing_v1`, `relevance_v1` with its mode (`active` or `display_only`, ML_SPEC §17.7) and the hash of `product_types_v1.yaml` (bundled), `aggregate_v1`, `m_min = 2`, supported category list;
 - tokenizer files and backbone revision ID;
 - segmenter jar and model files with their hashes and VnCoreNLP version;
 - `calibration.json` per model: `T`, `applied`, Dev NLL before/after;
@@ -181,7 +182,7 @@ Synchronous by design (D-10): stateless hosts may run several instances and lose
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /api/v1/model` | Bundle ID, model IDs (ReviewGuard and ReviewInsight), modes, label and aspect definitions (vi/en), preprocessing and window policy, calibration status per model, routing/aggregation versions and `m_min`, Test metrics with supports (ReviewGuard, ReviewInsight, end-to-end), limits, rate limits |
+| `GET /api/v1/model` | Bundle ID, model IDs (ReviewGuard and ReviewInsight), modes, label and aspect definitions (vi/en), preprocessing and window policy, calibration status per model, routing, MatchGate (version and mode) and aggregation versions and `m_min`, Test metrics with supports (ReviewGuard, ReviewInsight, end-to-end), limits, rate limits |
 | `GET /healthz` | Liveness: 200 while the process runs |
 | `GET /readyz` | Readiness: 200 only after bundle hashes verified, segmenter and models warmed up with a fixed synthetic input; otherwise 503 |
 
@@ -221,7 +222,8 @@ The primary endpoint: one product and its reviews in, one product report out. Re
   "reviews": [
     {"review_id": "r1", "text": "Đeo êm, chống ồn tốt nhưng micro hơi nhỏ."},
     {"review_id": "r2", "text": "Pin trâu, dùng vài ngày mới sạc."},
-    {"review_id": "r3", "text": "Shop giao nhanh, đóng gói cẩn thận."}
+    {"review_id": "r3", "text": "Shop giao nhanh, đóng gói cẩn thận."},
+    {"review_id": "r4", "text": "Màn hình 4K rất nét, màu chuẩn."}
   ]
 }
 ```
@@ -242,11 +244,12 @@ Response (illustrative values, not model results):
   "request_id": "0b7c9a52-8f61-4d0e-9f3a-2d6c1e4b7a90",
   "bundle_id": "a1b2c3d4e5f6",
   "versions": {"guard_model_id": "M4", "inference_mode": "review_only", "insight_model_id": "I1",
-               "routing": "routing_v1", "aggregation": "aggregate_v1", "m_min": 2},
+               "routing": "routing_v1", "relevance": "relevance_v1", "relevance_mode": "active",
+               "aggregation": "aggregate_v1", "m_min": 2},
   "product": {"name": "Tai nghe Bluetooth XYZ", "category": "Điện Tử"},
-  "counts": {"submitted": 3, "valid": 3, "product": 2, "service": 1, "flagged": 0, "uncertain": 0,
-             "no_aspect_evidence": 0},
-  "guard_classes": {"NO-SPAM": 2, "SPAM-1": 0, "SPAM-2": 1, "SPAM-3": 0},
+  "counts": {"submitted": 4, "valid": 4, "product": 2, "service": 1, "flagged": 0, "uncertain": 0,
+             "context_mismatch": 1, "no_aspect_evidence": 0},
+  "guard_classes": {"NO-SPAM": 3, "SPAM-1": 0, "SPAM-2": 1, "SPAM-3": 0},
   "strengths": [],
   "weaknesses": [],
   "aspects": [
@@ -257,14 +260,20 @@ Response (illustrative values, not model results):
   "reviews": [
     {"review_id": "r1", "bucket": "product", "label": "NO-SPAM", "decision_state": "NO_SPAM_TOP",
      "spam_probability": 0.09,
+     "match": {"status": "MATCH", "reason": "COMPATIBLE_ASPECT", "evidence": "chống ồn tốt"},
      "pairs": [{"pair": "FEATURES#POSITIVE", "score": 0.71, "clause": "chống ồn tốt"},
                {"pair": "FEATURES#NEGATIVE", "score": 0.64, "clause": "nhưng micro hơi nhỏ."}]},
     {"review_id": "r2", "bucket": "product", "label": "NO-SPAM", "decision_state": "NO_SPAM_TOP",
      "spam_probability": 0.05,
+     "match": {"status": "MATCH", "reason": "COMPATIBLE_ASPECT", "evidence": "Pin trâu"},
      "pairs": [{"pair": "BATTERY#POSITIVE", "score": 0.93, "clause": "Pin trâu"}]},
     {"review_id": "r3", "bucket": "service", "label": "SPAM-2", "decision_state": "SPAM_TOP",
-     "spam_probability": 0.88,
-     "pairs": [{"pair": "SER&ACC#POSITIVE", "score": 0.90, "clause": "Shop giao nhanh"}]}
+     "spam_probability": 0.88, "match": null,
+     "pairs": [{"pair": "SER&ACC#POSITIVE", "score": 0.90, "clause": "Shop giao nhanh"}]},
+    {"review_id": "r4", "bucket": "context_mismatch", "label": "NO-SPAM", "decision_state": "NO_SPAM_TOP",
+     "spam_probability": 0.12,
+     "match": {"status": "MISMATCH", "reason": "INCOMPATIBLE_ASPECT", "evidence": "Màn hình 4K rất nét"},
+     "pairs": [{"pair": "SCREEN#POSITIVE", "score": 0.95, "clause": "Màn hình 4K rất nét"}]}
   ],
   "errors": [],
   "warnings": ["CONTEXT_MODEL_NOT_DEPLOYED", "FEW_USABLE_REVIEWS", "NO_CLAIMS",
@@ -272,6 +281,8 @@ Response (illustrative values, not model results):
   "timing_ms": 2140
 }
 ```
+
+`match` is MatchGate's result for reviews that reached the product step (`null` for service, flagged and uncertain reviews): `status` (`MATCH`, `MISMATCH`, `UNCERTAIN`, `NOT_CHECKED`), `reason` (`TYPE_MENTIONED`, `COMPATIBLE_ASPECT`, `OTHER_PRODUCT_TYPE`, `INCOMPATIBLE_ASPECT`, `NO_SIGNAL`, `PRODUCT_TYPE_UNKNOWN`) and `evidence` (the matched term or clause, or null). In `display_only` mode statuses are shown but no review moves to `context_mismatch`. In the example the earphones type has no `SCREEN` among its aspects, so r4 is set aside although its spam label is `NO-SPAM`; its pairs never reach the aspect table.
 
 `service` holds the service-bucket size, the `SER&ACC` positive/negative counts over `product ∪ service`, and the service claims. A claim object in `strengths`, `weaknesses` or `service.strengths`/`service.weaknesses` has the form `{"aspect", "aspect_vi", "polarity", "count", "support", "mixed", "warnings", "evidence": [{"review_id", "clause", "score"}]}` with at most three evidence items (PROJECT_SPEC §6.3). Evidence clauses are substrings of the submitted reviews, returned only to the caller, never logged. Every review appears once in `reviews` with its bucket, so the UI can show why it was or was not used. In the example every count stays below `m_min = 2`, hence `NO_CLAIMS`. `score` is the ReviewInsight probability (I1, I2) or 1 (I0). The per-review probabilities are the same calibrated values as `/analyze`; word explanations are not computed here (use `/explain` on one review).
 
@@ -292,7 +303,7 @@ Synthetic fixtures (order NO, S1, S2, S3):
 | [0.18, 0.08, 0.61, 0.13] | SPAM-2 | 0.82 | `SPAM_TOP` |
 | [0.30, 0.30, 0.20, 0.20] | NO-SPAM (tie) | 0.70 | `MIXED_EVIDENCE` |
 
-Report invariants checked before sending: bucket counts sum to `valid`; `valid + len(errors) = submitted`; every claim has `count ≥ m_min` and exactly `min(count, 3)` evidence items, all from the right bucket (product claims: `product`; service claims: `product` or `service`); no `flagged` or `uncertain` review is evidence; `support ≥ count`; a violation returns 500 `INFERENCE_FAILED`.
+Report invariants checked before sending: bucket counts sum to `valid`; `valid + len(errors) = submitted`; every claim has `count ≥ m_min` and exactly `min(count, 3)` evidence items, all from the right bucket (product claims: `product`; service claims: `product` or `service`); no `flagged`, `uncertain` or `context_mismatch` review is evidence; a `context_mismatch` review has `match.status = MISMATCH` and `decision_state = NO_SPAM_TOP`; `support ≥ count`; a violation returns 500 `INFERENCE_FAILED`.
 
 Aggregation fixtures (`aggregate_v1`, `m_min = 2`; pairs abbreviated `ASPECT#POLARITY`). `scripts/validate_docs.py` recomputes the claims in their display order, the mixed badges, `LOW_SUPPORT` and the report warnings; evidence selection and the percentage rule are covered by the unit tests (§8):
 
@@ -332,12 +343,75 @@ Aggregation fixtures (`aggregate_v1`, `m_min = 2`; pairs abbreviated `ASPECT#POL
                  {"bucket": "product", "pairs": ["DESIGN#POSITIVE"]},
                  {"bucket": "product", "pairs": ["DESIGN#POSITIVE"]}],
      "expected": {"strengths": ["DESIGN"], "weaknesses": [], "mixed": [], "service": [],
-                  "low_support": [], "warnings": []}}
+                  "low_support": [], "warnings": []}},
+    {"id": "A5",
+     "reviews": [{"bucket": "product", "pairs": ["BATTERY#POSITIVE"]},
+                 {"bucket": "product", "pairs": ["BATTERY#POSITIVE"]},
+                 {"bucket": "context_mismatch", "pairs": ["SCREEN#POSITIVE"]},
+                 {"bucket": "context_mismatch", "pairs": ["SCREEN#POSITIVE"]},
+                 {"bucket": "context_mismatch", "pairs": ["SCREEN#POSITIVE", "BATTERY#NEGATIVE"]}],
+     "expected": {"strengths": ["BATTERY"], "weaknesses": [], "mixed": [], "service": [],
+                  "low_support": ["BATTERY#POSITIVE"], "warnings": ["FEW_USABLE_REVIEWS", "HIGH_FILTER_SHARE"]}}
   ]
 }
 ```
 
-In A3 the two `PRICE#POSITIVE` pairs outside the product bucket do not count, so only one product review mentions price and no product claim exists (`NO_CLAIMS` ignores the service claim); four of seven reviews are flagged or uncertain (> 50%), while the service review is not counted as filtered. Fixtures leave out the category warning (`ASPECT_MODEL_UNVALIDATED_CATEGORY`), which depends only on the request.
+MatchGate fixtures (`relevance_v1`, PROJECT_SPEC §6.2) use a toy type list, not the real `product_types_v1.yaml`; `aspects` are ReviewInsight's predicted aspects with a flag saying whether the evidence clause contains a `lexicon_v1` term of that aspect. `scripts/validate_docs.py` recomputes every status and reason:
+
+```json
+{
+  "relevance_fixtures": {
+    "types": {
+      "earphones": {"terms": ["tai nghe", "earbuds"], "may_name": ["phone", "charger"],
+                    "aspects": ["FEATURES", "BATTERY", "PERFORMANCE", "DESIGN", "PRICE", "GENERAL", "SER&ACC"]},
+      "phone": {"terms": ["điện thoại", "iphone"], "may_name": ["phone_case", "earphones", "charger"],
+                "aspects": ["SCREEN", "CAMERA", "FEATURES", "BATTERY", "PERFORMANCE", "STORAGE", "DESIGN", "PRICE", "GENERAL", "SER&ACC"]},
+      "phone_case": {"terms": ["ốp lưng", "ốp"], "may_name": ["phone"],
+                     "aspects": ["DESIGN", "PRICE", "GENERAL", "SER&ACC"]},
+      "charger": {"terms": ["củ sạc"], "may_name": ["phone", "earphones", "laptop"],
+                  "aspects": ["FEATURES", "PERFORMANCE", "DESIGN", "PRICE", "GENERAL", "SER&ACC"]},
+      "laptop": {"terms": ["laptop"], "may_name": ["charger"],
+                 "aspects": ["SCREEN", "CAMERA", "FEATURES", "BATTERY", "PERFORMANCE", "STORAGE", "DESIGN", "PRICE", "GENERAL", "SER&ACC"]}
+    },
+    "cases": [
+      {"id": "G1", "product_name": "Tai nghe Bluetooth XYZ", "review": "Tai nghe đeo êm",
+       "aspects": [{"aspect": "DESIGN", "lexicon_term": true}], "expected": ["MATCH", "TYPE_MENTIONED"]},
+      {"id": "G2", "product_name": "Tai nghe Bluetooth XYZ", "review": "Màn hình 4K rất nét",
+       "aspects": [{"aspect": "SCREEN", "lexicon_term": true}], "expected": ["MISMATCH", "INCOMPATIBLE_ASPECT"]},
+      {"id": "G3", "product_name": "Ốp lưng iPhone 12", "review": "Vừa khít iphone, ốp đẹp",
+       "aspects": [{"aspect": "DESIGN", "lexicon_term": true}], "expected": ["MATCH", "TYPE_MENTIONED"]},
+      {"id": "G4", "product_name": "Ốp lưng iPhone 12", "review": "Laptop chạy nhanh, màn hình đẹp",
+       "aspects": [{"aspect": "PERFORMANCE", "lexicon_term": true}, {"aspect": "SCREEN", "lexicon_term": true}],
+       "expected": ["MISMATCH", "OTHER_PRODUCT_TYPE"]},
+      {"id": "G5", "product_name": "Tai nghe Bluetooth XYZ", "review": "Sản phẩm tốt",
+       "aspects": [{"aspect": "GENERAL", "lexicon_term": true}], "expected": ["UNCERTAIN", "NO_SIGNAL"]},
+      {"id": "G6", "product_name": "Tai nghe Bluetooth XYZ", "review": "Pin trâu",
+       "aspects": [{"aspect": "BATTERY", "lexicon_term": true}], "expected": ["MATCH", "COMPATIBLE_ASPECT"]},
+      {"id": "G7", "product_name": "Phụ kiện XYZ", "review": "Màn hình đẹp",
+       "aspects": [{"aspect": "SCREEN", "lexicon_term": true}], "expected": ["NOT_CHECKED", "PRODUCT_TYPE_UNKNOWN"]},
+      {"id": "G8", "product_name": "Tai nghe Bluetooth XYZ", "review": "Hơi mờ",
+       "aspects": [{"aspect": "CAMERA", "lexicon_term": false}], "expected": ["UNCERTAIN", "NO_SIGNAL"]},
+      {"id": "G9", "product_name": null, "description": "Điện thoại Nokia 6300 4G, 2 sim", "review": "dien thoai dung on",
+       "aspects": [], "expected": ["MATCH", "TYPE_MENTIONED"]},
+      {"id": "G10", "product_name": "Điện thoại iPhone 12 tặng ốp lưng", "review": "Pin trâu, máy mượt",
+       "aspects": [{"aspect": "BATTERY", "lexicon_term": true}, {"aspect": "PERFORMANCE", "lexicon_term": true}],
+       "expected": ["MATCH", "COMPATIBLE_ASPECT"]},
+      {"id": "G11", "product_name": "Điện thoại Nokia 6300", "review": "Máy mượt, tặng kèm ốp lưng",
+       "aspects": [{"aspect": "PERFORMANCE", "lexicon_term": true}], "expected": ["MATCH", "COMPATIBLE_ASPECT"]},
+      {"id": "G12", "product_name": "Tai nghe Bluetooth XYZ", "review": "Thiết kế đẹp",
+       "aspects": [{"aspect": "DESIGN", "lexicon_term": true}], "expected": ["UNCERTAIN", "NO_SIGNAL"]},
+      {"id": "G13", "product_name": "Tai nghe Bluetooth XYZ", "review": "deo em, op dep",
+       "aspects": [{"aspect": "DESIGN", "lexicon_term": false}], "expected": ["UNCERTAIN", "NO_SIGNAL"]},
+      {"id": "G14", "product_name": "Laptop ABC 14 inch", "review": "Dùng củ sạc nhanh, máy mát",
+       "aspects": [{"aspect": "PERFORMANCE", "lexicon_term": true}], "expected": ["MATCH", "COMPATIBLE_ASPECT"]}
+    ]
+  }
+}
+```
+
+G3: "Ốp lưng" starts the name, so the target is the case and naming the iPhone is allowed; G4: a laptop is neither the case nor a type it may name, and that reason is checked before the screen aspect; G7: no type in the name or description, so nothing is checked; G8: the predicted camera aspect has no explicit camera term, so it neither conflicts nor matches; G9: no name, the description gives the type, and the review without diacritics matches "điện thoại"; G10: the bundle marker "tặng" hides the case, so the target is the phone; G11, G14: a device review may name its accessory; G12: `DESIGN` fits every type, so it is no evidence of a match; G13: a one-syllable term ("ốp") is never matched without diacritics.
+
+In A3 the two `PRICE#POSITIVE` pairs outside the product bucket do not count, so only one product review mentions price and no product claim exists (`NO_CLAIMS` ignores the service claim); four of seven reviews are flagged or uncertain (> 50%), while the service review is not counted as filtered. In A5 the three reviews set aside by MatchGate add no claim (no `SCREEN` strength, no `BATTERY` weakness) and count towards `HIGH_FILTER_SHARE`. Fixtures leave out the category warning (`ASPECT_MODEL_UNVALIDATED_CATEGORY`), which depends only on the request.
 
 Behavioural fixtures: whitespace-only review → 422 `EMPTY_REVIEW`; stopword-only review "tốt" → valid prediction (DATA_SPEC §5.2); description absent → M4 + `CONTEXT_MISSING`; `J = 6, K = 3` → windows `[0, 3, 5]`; M5 raises → 500, no rerouting; CSV with good and bad rows → one result per row in order; formula-like `row_id` → prefixed in CSV; product report with 100 reviews → 200, with 101 → 413; duplicate `review_id` → 422; one empty review among valid ones → listed in `errors`, report built from the rest.
 
@@ -376,13 +450,13 @@ Explanation view: the `display_text` with words shaded by signed `delta` (two co
 Order on screen:
 
 1. **Header**: product name and category, `submitted / valid` counts, versions and `bundle_id` in small type, the report disclaimer (PROJECT_SPEC §6.3).
-2. **Review quality**: one stacked bar of the four buckets with counts and Vietnamese labels (PROJECT_SPEC §6.2), predicted-class counts, the report warnings in plain Vietnamese.
+2. **Review quality**: one stacked bar of the five buckets with counts and Vietnamese labels (PROJECT_SPEC §6.2), predicted-class counts, the report warnings in plain Vietnamese. Reviews set aside by MatchGate get their own collapsed list "Có thể nói về sản phẩm khác" with the reason and the highlighted term or clause, and the note "Đây là kiểm tra tự động theo loại sản phẩm, không phải kết luận review gian lận".
 3. **Điểm mạnh** and **Điểm yếu**: one card per claim — aspect name, template sentence, "n/m review", badges ("ý kiến trái chiều", "ít dữ liệu"), and a "Xem bằng chứng" toggle that shows up to three evidence reviews with the evidence clause highlighted (highlight = background plus underline, so it does not rely on color).
 4. **Theo khía cạnh**: table of positive/neutral/negative counts per aspect (counts, not percentages, unless `support ≥ 10`).
 5. **Dịch vụ và người bán**: the service bucket count, service claims and their evidence — visibly separate from product quality.
-6. **Tất cả review**: a filterable list (by bucket) showing each review with its bucket, predicted label, decision state and detected pairs; clicking one opens it in `/review.html` for probabilities and word explanations.
+6. **Tất cả review**: a filterable list (by bucket) showing each review with its bucket, predicted label, decision state, MatchGate status and detected pairs; clicking one opens it in `/review.html` for probabilities and word explanations.
 
-Empty states: "Không có điểm mạnh/yếu nào được ít nhất 2 review cùng nêu" for `NO_CLAIMS`; "Mô hình khía cạnh chưa được kiểm định cho danh mục này" for `ASPECT_MODEL_UNVALIDATED_CATEGORY`. No gauge, score, stars or traffic-light verdict for the product.
+Empty states: "Không có điểm mạnh/yếu nào được ít nhất 2 review cùng nêu" for `NO_CLAIMS`; "Mô hình khía cạnh chưa được kiểm định cho danh mục này" for `ASPECT_MODEL_UNVALIDATED_CATEGORY`; "Chưa kiểm tra review có khớp sản phẩm không (không nhận ra loại sản phẩm từ tên hoặc mô tả)" for `CONTEXT_NOT_CHECKED`. No gauge, score, stars or traffic-light verdict for the product.
 
 ## 6. Security and privacy
 
@@ -421,10 +495,10 @@ Measure and report p50/p95 per endpoint and mode, cold start, peak RSS and throu
 | Unit — ML | macro-F1 equals `mean(per-class F1)` and differs from harmonic macro-P/R on a known case; fold-local fitting (vectorizer never sees scoring rows); fold manifests reproducible from seed and pinned version; losses (balanced weights, logit adjustment uses unadjusted logits at inference); temperature fit validity rules; ECE bin edges; bootstrap reproducible with seed |
 | Unit — decision | Every fixture in §4; ties; invariant violations raise |
 | Unit — insight | Clause segmentation (`clauses_v1`) on punctuation and conjunctions; lexicon negation window; threshold application; two polarities for one aspect allowed; evidence clause is a substring of the input |
-| Unit — routing/aggregation | Bucket table of PROJECT_SPEC §6.2 for all four states; aggregation fixtures A1–A4; report invariants; `m_min` boundary (1 vs 2); percentages only at `support ≥ 10` |
+| Unit — routing/aggregation | Bucket table of PROJECT_SPEC §6.2 for every decision state and MatchGate mode; MatchGate fixtures G1–G14 and `display_only` mode; aggregation fixtures A1–A5; report invariants; `m_min` boundary (1 vs 2); percentages only at `support ≥ 10` |
 | API | Schema strictness, limits, duplicate keys, 422/413/415/429/503 paths, model-choice table §3.3, batch order and per-row errors, CSV prefixing, product report codes (§3.8) and per-review errors, no text in logs (capture logs in tests) |
 | Model smoke | Bundle hash verification; synthetic input gives a valid distribution; the bundle on CPU reproduces the stored fp32 Test-event probabilities on a small private sample within 1e-4 absolute, with identical argmax |
-| End-to-end | Playwright: example product → report with strengths, weaknesses, service section and evidence toggle; `NO_CLAIMS` empty state; analyze → result card; mixed-evidence rendering (mocked model); explanation; batch upload and download; not-ready state |
+| End-to-end | Playwright: example product → report with strengths, weaknesses, service section, evidence toggle and the "sản phẩm khác" list; `NO_CLAIMS` empty state; analyze → result card; mixed-evidence rendering (mocked model); explanation; batch upload and download; not-ready state |
 | Load | §7 scenario on the deployed URL |
 
 CI (GitHub Actions) runs lint (`ruff`), type check (`mypy` on `src/`), unit and API tests with a tiny random-weight model, and `scripts/validate_docs.py`, on every push and pull request.

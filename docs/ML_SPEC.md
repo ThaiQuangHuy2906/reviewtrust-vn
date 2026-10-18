@@ -1,8 +1,8 @@
 # VietTrust — Machine Learning Specification
 
-**Contract version:** 3.0.0 · **Date:** 2026-10-17 · **Evidence status:** protocol only; no VietTrust model has been trained.
+**Contract version:** 3.1.0 · **Date:** 2026-10-18 · **Evidence status:** protocol only; no VietTrust model has been trained.
 
-This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing/aggregation and end-to-end evaluation (§17). Data facts come from [DATA_SPEC](DATA_SPEC.md); serving behaviour from [SYSTEM_SPEC](SYSTEM_SPEC.md); user-facing semantics of routing and claims from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
+This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). Data facts come from [DATA_SPEC](DATA_SPEC.md); serving behaviour from [SYSTEM_SPEC](SYSTEM_SPEC.md); user-facing semantics of routing and claims from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
 
 Sections 1–15 concern ReviewGuard unless they say otherwise.
 
@@ -226,7 +226,7 @@ A positive temperature preserves the argmax, but it changes `q` and can switch `
 
 ## 9. Design freeze (gate G2)
 
-Freeze and record with a commit hash: preprocessing and segmenter versions; fold manifests; backbone revision; architectures; loss and all hyperparameters; `final_epochs`; window policy; calibration method; explanation method; API semantics; the Test registry (§10.1); the robustness transforms (§11); the bootstrap plan (§12); the ReviewInsight models, lexicon file, thresholds and runtime choice (§16); `routing_v1`, `aggregate_v1` with `m_min`, the end-to-end policies and metrics (§17). After the freeze, no design change may use Dev or Test observations in the same cycle. If redesign is unavoidable, declare Dev/Test consumed and describe the new cycle honestly.
+Freeze and record with a commit hash: preprocessing and segmenter versions; fold manifests; backbone revision; architectures; loss and all hyperparameters; `final_epochs`; window policy; calibration method; explanation method; API semantics; the Test registry (§10.1); the robustness transforms (§11); the bootstrap plan (§12); the ReviewInsight models, lexicon file, thresholds and runtime choice (§16); `routing_v1`, `relevance_v1` with `product_types_v1.yaml` and its runtime mode, `aggregate_v1` with `m_min`, the end-to-end policies and metrics (§17). After the freeze, no design change may use Dev or Test observations in the same cycle. If redesign is unavoidable, declare Dev/Test consumed and describe the new cycle honestly.
 
 ## 10. Final evaluation (gates G3–G4)
 
@@ -365,7 +365,9 @@ All policies use the same ReviewInsight runtime model and the same `aggregate_v1
 | P0 | No guard: every review goes to the product bucket | Baseline: summarise everything |
 | P1 | `routing_v1` with ReviewGuard predictions (PROJECT_SPEC §6.2) | Runtime policy |
 | P2 | Soft weighting: no buckets; every review stays in one pool with weight `w_i = p_NO(x_i)` (calibrated); counts and supports become sums of weights; a claim needs a weighted count ≥ 2; `SER&ACC` still forms service claims; evidence = top 3 by `w_i × score` | Research only; not shown to users |
-| P* | Oracle routing with the ViSpamReviews gold label (NO-SPAM → product, SPAM-2 → service, SPAM-1/SPAM-3 → flagged) | Upper bound for a perfect guard |
+| P* | Oracle routing with the ViSpamReviews gold label (NO-SPAM → product, SPAM-2 → service, SPAM-1/SPAM-3 → flagged) | Upper bound for a perfect guard — a spam-label oracle only, not a product-match oracle |
+| P1+R | P1, then MatchGate `relevance_v1` on the product bucket (PROJECT_SPEC §6.2) | Runtime policy if the gate passes the dev rule of §17.7 |
+| P1+R* | P1, then gold `match_gold = MISMATCH` → `context_mismatch` | Upper bound for a perfect match check |
 
 Diagnostic variants P0-gold and P1-gold replace ReviewInsight predictions with the adjudicated gold aspect labels (evidence ties by input order), separating guard errors from aspect errors. P*-gold reproduces the reference by construction (§17.3) and is run only as an implementation check, never reported as a result.
 
@@ -375,7 +377,7 @@ VietTrust-Eval rows are ViSpamReviews Train rows. Their guard predictions come f
 
 ### 17.3 Gold product summary
 
-For each VietTrust-Eval product: take the reviews whose ViSpamReviews gold label is NO-SPAM, apply `aggregate_v1` to their adjudicated gold aspect labels (`SER&ACC` → service) with `m_min = 2`. The resulting set of product claims `C*` is the reference. This reference encodes the project's definition of a faithful summary — "claims that at least two genuine product reviews make" — and the report states it as a definition, not as ground truth about the product. A second reference `C*_rel` uses the annotators' adjudicated product-relevance flag (DATA_SPEC §14.3) instead of the spam label, so the conclusion does not rest on the ViSpamReviews labels alone; every metric is reported against both.
+For each VietTrust-Eval product: take the reviews whose ViSpamReviews gold label is NO-SPAM, apply `aggregate_v1` to their adjudicated gold aspect labels (`SER&ACC` → service) with `m_min = 2`. The resulting set of product claims `C*` is the reference. This reference encodes the project's definition of a faithful summary — "claims that at least two genuine product reviews make" — and the report states it as a definition, not as ground truth about the product. A second reference `C*_rel` uses the reviews whose adjudicated `match_gold` is `MATCH` (DATA_SPEC §14.3) instead of the spam label, so the conclusion does not rest on the ViSpamReviews labels alone; every metric is reported against both.
 
 ### 17.4 Metrics
 
@@ -394,9 +396,35 @@ Uncertainty: product-cluster bootstrap (2,000 replicates, seed 2026) for each me
 
 ### 17.5 Context-sensitivity probe (M5, diagnostic)
 
-On the `gcv3_product` scoring folds of Train (pre-Test, seed 42 models): for every NO-SPAM review, replace its description and category with those of a random product from a different category (seed 42) and record the change in `p_S3` and `q` and the share of reviews whose decision state changes. M4 is unaffected by construction. This measures whether M5 reacts to a product mismatch; it is not an accuracy, because ViSpamReviews has no "review about another product" label.
+On the `gcv3_product` scoring folds of Train (pre-Test, seed 42 models): for every NO-SPAM review, replace its description and category with those of a random product from a different category (seed 42) and record the change in `p_S3` and `q` and the share of reviews whose decision state changes. M4 is unaffected by construction. This measures whether M5 reacts to a product mismatch; it is not an accuracy, because ViSpamReviews has no "review about another product" label. Mismatch detection with human labels is evaluated in §17.7.
 
 ### 17.6 Timing
 
 Routing, aggregation, `m_min`, policies and metrics are frozen at G2. The end-to-end evaluation runs after the Test event from stored predictions; nothing is tuned afterwards.
 
+### 17.7 Product-match gate (RQ9)
+
+MatchGate (`relevance_v1`, PROJECT_SPEC §6.2) has no learned parameters. Its product-type list is built from Train product names outside VietTrust-Eval test and revised only on VietTrust-Eval dev (natural reviews and swap pairs) until G2; then it is frozen with its hash. Its type names are exactly those of the annotation guideline (§10 of `docs/annotation/HUONG_DAN_GAN_NHAN.md`). Gold labels: `match_gold` and the product types (DATA_SPEC §14.3, §14.6). Positive class = `MISMATCH`.
+
+**Runtime rule (decided on dev before G2).** With the gate run on every VietTrust-Eval dev item (84 natural reviews and 84 swap pairs, whatever the guard says), ship P1+R if the false-rejection rate on gold-`MATCH` items is ≤ 5% **and** mismatch recall on gold-`MISMATCH` swap pairs is ≥ 0.30; otherwise ship P1 with the gate in `display_only` mode. Both thresholds are engineering policy, not significance tests. The dev numbers are optimistic, because the type list was revised on the same dev set; the reported numbers are the test ones. The decision is recorded in `reproducibility/decisions.md`.
+
+**Detection metrics** (gate run on every item, whatever the guard says, so detection is not mixed with routing):
+
+| Metric | Set | Definition |
+|---|---|---|
+| Mismatch recall | VietTrust-Swap test | Share of gold-`MISMATCH` pairs marked `MISMATCH`; also split into different-type and same-type pairs |
+| Mismatch precision | VietTrust-Swap test; VietTrust-Eval test separately | Share of items marked `MISMATCH` whose gold is `MISMATCH`, never pooled across the two sets (the swap set's mismatch share is artificial) |
+| False-rejection rate | Each set separately | Share of gold-`MATCH` items marked `MISMATCH` |
+| Coverage | Each set separately | Share of items not `NOT_CHECKED`; target-type accuracy against the annotated product type (40 products) |
+| Beyond the guard | VietTrust-Swap test | Share of gold-`MISMATCH` pairs already routed out of `product` by P1 alone vs by P1+R |
+
+**Guard scores for swap pairs** (one rule for every use, including the injected stress test below): the review-only runtime recipe (M4) gives the source review's out-of-fold prediction of §17.2 unchanged, since it never reads the product. If M5 is deployed, the pair is scored by the `gcv3_product` fold model that did not see the **source** product, with the target product's description and category; when that model trained on the target product (source and target in different folds), the pair is flagged and its results are also reported without the flagged pairs.
+
+Baseline: no gate (recall 0, false-rejection rate 0). Natural `MISMATCH` reviews are reported as a count with their share of VietTrust-Eval test; if fewer than 10, no natural precision or recall is computed.
+
+**End-to-end** (exploratory; C4 stays the only pre-registered end-to-end comparison):
+
+1. **Natural:** P1+R and P1+R* vs P1 on the §17.4 metrics over the 30 test products, to measure what the gate costs (coverage, claim recall) and gains.
+2. **Injected stress test:** for each test product, add the gold-`MISMATCH` swap pairs whose target is that product as extra reviews (guard scores as above), keep the reference `C*` unchanged, and run P0, P1, P1+R and P1+R*. Metrics: **wrong-product evidence share** (share of displayed evidence reviews that are injected pairs) and claim precision, with product-cluster bootstrap intervals for P1+R − P1.
+
+Reporting rules: VietTrust-Swap results are a controlled stress test, not a prevalence estimate; a `MISMATCH` flag is not a spam label and not proof of fraud. Timing follows §17.6. Cost: CPU only, no GPU run.
