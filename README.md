@@ -4,7 +4,7 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.0.0` · **Date:** 2026-10-18 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample and its swap pairing are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
+**Version:** `4.1.0` · **Date:** 2026-10-18 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample and its swap pairing are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarises the submitted reviews; it does not certify the product or detect liars.
 
@@ -50,6 +50,7 @@ Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENC
 |---|---|
 | [`docs/PROJECT_GUIDE_VI.md`](docs/PROJECT_GUIDE_VI.md) | **Start here.** End-to-end guide in Vietnamese: what the project does, every phase, key concepts, golden rules |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Task checklist by milestone with owners and done criteria (Vietnamese) |
+| [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) | Step-by-step implementation plan for weeks 4–14 (Vietnamese): module interfaces, files, tests, commands, prompts for AI coding tools, freeze/Test/release runbooks, decision points; never overrides the specs |
 | [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) | Names, problem, users, research questions, scope, routing and claim semantics, milestones, decisions, definition of done |
 | [`docs/DATA_SPEC.md`](docs/DATA_SPEC.md) | Verified facts for ViSpamReviews, UIT-ViSD4SA and VietTrust-Eval; schema, splits, leakage, preprocessing, annotation, rights — **controls data facts** |
 | [`docs/ML_SPEC.md`](docs/ML_SPEC.md) | Metrics, both model ladders, cross-validation, imbalance, calibration, Test protocol, end-to-end evaluation, statistics, explanation — **controls ML protocol** |
@@ -65,7 +66,7 @@ Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENC
 | [`reproducibility/`](reproducibility/README.md) | `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json` (dataset facts with SHA-256), `decisions.md` (decision log), later run index and aggregate metrics |
 | [`scripts/`](scripts/data_facts.py) | `data_facts.py` and `insight_data_facts.py` regenerate the dataset facts; `validate_docs.py` checks this documentation (run in CI) |
 
-Reading order — humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTEM → DELIVERABLES → ROADMAP. Agents: AGENTS → PROJECT → DATA → ML → SYSTEM.
+Reading order — humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTEM → DELIVERABLES → ROADMAP → IMPLEMENTATION_PLAN. Agents: AGENTS → PROJECT → DATA → ML → SYSTEM.
 
 ## Model ladders
 

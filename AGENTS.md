@@ -1,4 +1,4 @@
-# AGENTS.md — VietTrust 4.0.0 implementation contract
+# AGENTS.md — VietTrust 4.1.0 implementation contract
 
 Repository `reviewtrust-vn`, Python package `reviewtrust`, product name **VietTrust** (PROJECT_SPEC §0).
 
@@ -8,7 +8,7 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 
 ## Read first
 
-`docs/PROJECT_SPEC.md` → `docs/DATA_SPEC.md` → `docs/ML_SPEC.md` → `docs/SYSTEM_SPEC.md`. On conflict: DATA_SPEC controls data facts, ML_SPEC the ML protocol, SYSTEM_SPEC runtime behaviour, PROJECT_SPEC §6 the user-facing semantics of states, routing and claims.
+`docs/PROJECT_SPEC.md` → `docs/DATA_SPEC.md` → `docs/ML_SPEC.md` → `docs/SYSTEM_SPEC.md`. Step-by-step tasks, the agreed module interfaces and the freeze/Test/release runbooks are in `docs/IMPLEMENTATION_PLAN.md` (Vietnamese); it never overrides the specs. On conflict: DATA_SPEC controls data facts, ML_SPEC the ML protocol, SYSTEM_SPEC runtime behaviour, PROJECT_SPEC §6 the user-facing semantics of states, routing and claims.
 
 ## Data rules
 

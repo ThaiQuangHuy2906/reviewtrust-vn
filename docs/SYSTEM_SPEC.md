@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.0.0 · **Date:** 2026-10-18 · **Evidence status:** design only; no application code exists yet.
+**Contract version:** 4.1.0 · **Date:** 2026-10-18 · **Evidence status:** design only; no application code exists yet.
 
 This file controls runtime, API, UI, testing and deployment behaviour.
 
@@ -15,7 +15,7 @@ FastAPI app (one container, one process, uvicorn)
    ├── /api/v1/*         REST API, OpenAPI docs at /docs
    ├── InferenceService  (ReviewGuard, loaded once at startup)
    │     preprocess (project_light_v1)
-   │     → Segmenter (VnCoreNLP RDRSegmenter, in-process JVM, guarded by a lock)
+   │     → Segmenter (VnCoreNLP RDRSegmenter, in-process JVM, guarded by a lock; used when the shipped backbone is PhoBERT and by the I1 word branch)
    │     → Model choice: context mode iff M5 is in the bundle and E(x) holds; else review-only
    │     → M4 or M5 (PyTorch, CPU, eval mode, no grad)
    │     → temperature scaling → decision state
@@ -510,7 +510,7 @@ CI (GitHub Actions) runs lint (`ruff`), type check (`mypy` on `src/`), unit and 
 
 ### 9.1 Container
 
-- Base: `python:3.11-slim` pinned by digest; install a headless JRE (OpenJDK 17) for VnCoreNLP.
+- Base: `python:3.11-slim-bookworm` pinned by digest (Debian 12 packages `openjdk-17-jre-headless`; the plain `slim` tag moves to newer Debian releases whose Java packages differ), or another pinned base with Eclipse Temurin 17; install a headless JRE 17 for VnCoreNLP.
 - `py_vncorenlp` 0.1.4 downloads the jar and models from the VnCoreNLP GitHub `master` branch with `wget` and loads them through `pyjnius`; its constructor calls `os.chdir(save_dir)`. Therefore: download during the image build from a pinned commit (or vendored files), verify SHA-256, use absolute paths everywhere, and only load the word segmenter (`annotators=["wseg"]`).
 - Copy the model bundle from private storage at build time; never from Git, never at request time.
 - Tokenizer and backbone files of every shipped model come from the bundle, so no Hugging Face access is needed at runtime. The segmenter stays in the image because the I1/M1 word branch (and PhoBERT, if selected) uses it.

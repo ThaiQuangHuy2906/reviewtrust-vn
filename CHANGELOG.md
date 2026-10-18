@@ -1,5 +1,25 @@
 # Changelog
 
+## 4.1.0 — 2026-10-18
+
+Adds the step-by-step implementation plan and fixes the inconsistencies found while writing it and in two independent reviews. The research design is unchanged; the spec edits below clarify procedures that were ambiguous.
+
+### Added
+
+- `docs/IMPLEMENTATION_PLAN.md` (Vietnamese): weeks 4–14 with real dates; the team's agreed module and function interfaces; for every ROADMAP task its steps, files, tests, commands, done criteria and, where useful, a prompt for AI coding tools; a working loop and review checklist for AI-written code; Kaggle, Google Cloud and local setup; runbooks for G2a, G2, the Test event and release; decision points; final checklist.
+- `validate_docs.py` checks that ROADMAP task IDs are unique, that every task has a section and an index entry in the plan, and that the plan's week dates match the faculty calendar.
+
+### Fixed
+
+- ROADMAP had two tasks numbered D11; the ViSoBERT licence check is now **D12** (references updated in DATA_SPEC §11, models/README, decisions).
+- CONTRIBUTING rule 3 said VietTrust-Eval test labelling waits for `design-freeze`; it waits for `insight-freeze` (G2a), as in DATA_SPEC §14.3; VietTrust-Live labelling waits for `design-freeze`.
+- DELIVERABLES §3: progress report 1 shows the single-review page (the product page comes at G2a); report 2 lists the backbone screen and no longer says the test set is labelled after the design freeze.
+- data/README step 5 includes `--swap-manifest`; SYSTEM_SPEC §1 notes when the segmenter is used.
+- ROADMAP D11 (VietTrust-Live collection) moved to milestone 2b, done before week 10; new task **B12** (`evaluation/endtoend.py`, end-to-end policies and metrics coded and tested before G2a, as PROJECT_SPEC §10 requires); D05 also builds the segmentation cache used on Kaggle; the week-12 heading no longer calls week 12 the G5 gate (G5 passes in weeks 13–14, PROJECT_SPEC §10).
+- ML_SPEC: §7.3 step 5 gives `final_epochs` for the two non-selected backbones; §7.6 makes the description permutation deterministic; §8 and §9 (G2) record and calibrate the licence-fallback model; §16.3 chooses I1's `C` and `τ`, and I2's backbone, rate and `τ`, jointly on Dev; §17.1 P_rand seeds `2026 + i`, i = 0…19; §17.2 stores unscaled logits, applies `T` after the freeze and keeps the seed-42 `gcv3_product` fold weights; §17.7 freezes the product-type list at G2a and names dev products 0–4 (edit) and 5–9 (rule).
+- DATA_SPEC §11 fallback rule and §14.2 sample order (`product_index`); PROJECT_SPEC §6.2 G2a wording; SYSTEM_SPEC §9.1 base image `python:3.11-slim-bookworm`; REFERENCES V20 note on BamiBERT's `transformers` example; annotation guideline 3.2.1 defines `product_index`.
+- `scripts/data_facts.py` and `scripts/insight_data_facts.py` write UTF-8 with LF line endings on every OS, so regenerated facts and manifests are byte-identical on Windows (hashes unchanged).
+
 ## 4.0.0 — 2026-10-18
 
 Re-centres the project on the team's original idea — a **product-context-aware** ReviewGuard — and upgrades the model ladder for the strongest defensible final model. Major version because the research questions are renumbered and the ReviewGuard backbone is no longer fixed. Still a specification (D-28–D-30).
@@ -7,7 +27,7 @@ Re-centres the project on the team's original idea — a **product-context-aware
 ### Added
 
 - **Backbone screen** (ML_SPEC §6.0, §7.3 step 2): PhoBERT-base, **ViSoBERT** (social-media pre-training; 79.06 vs 76.18 four-class macro-F1 for PhoBERT-base on ViSpamReviews in its paper) and **BamiBERT** (2026) on `cv3_row` with the same learning-rate grid; M4 and M5 use the winner `B*`; the two others get a seed-42 refit for an exploratory Test comparison and the robustness study. I2 screens the same three on UIT-ViSD4SA Dev. Word units, mask tokens, segmentation and licences per backbone; reasons for not using large encoders, LLMs or ensembles.
-- Selection safeguards from an independent review: PhoBERT-base stays the default unless a challenger wins by more than 0.005; the RQ1 cross-validation comparison and the shuffled-description control use seeds 13 and 2026, which chose nothing; edge rule at both ends of the learning-rate grid; per-backbone description coverage; ViSoBERT licence confirmation before public serving (ROADMAP D11) with a fallback; an early smoke deployment (ROADMAP B11).
+- Selection safeguards from an independent review: PhoBERT-base stays the default unless a challenger wins by more than 0.005; the RQ1 cross-validation comparison and the shuffled-description control use seeds 13 and 2026, which chose nothing; edge rule at both ends of the learning-rate grid; per-backbone description coverage; ViSoBERT licence confirmation before public serving (ROADMAP D12) with a fallback; an early smoke deployment (ROADMAP B11).
 - REFERENCES 28–30 and ledger entries V19–V20; proposal cites ViSoBERT and BamiBERT.
 - Real dates from the faculty calendar 2026–2027 in PROJECT_SPEC §10, ROADMAP and PROJECT_GUIDE_VI (progress reports in weeks 6 and 10, Test event in week 11, reserve week 12, report in weeks 13–14).
 

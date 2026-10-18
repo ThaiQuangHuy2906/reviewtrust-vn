@@ -1,6 +1,6 @@
 # Hướng dẫn gán nhãn VietTrust-Eval
 
-**Phiên bản:** 3.2.0 · **Ngày:** 18/10/2026 · **Áp dụng cho:** vòng hiệu chỉnh (50 bình luận UIT-ViSD4SA Train), tập dev (84 review, 84 cặp ghép chéo) và tập test (302 review, 302 cặp ghép chéo) của VietTrust-Eval và VietTrust-Swap ([DATA_SPEC §14](../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)), và nhãn spam của VietTrust-Live ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live), §11).
+**Phiên bản:** 3.2.1 · **Ngày:** 18/10/2026 · **Áp dụng cho:** vòng hiệu chỉnh (50 bình luận UIT-ViSD4SA Train), tập dev (84 review, 84 cặp ghép chéo) và tập test (302 review, 302 cặp ghép chéo) của VietTrust-Eval và VietTrust-Swap ([DATA_SPEC §14](../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)), và nhãn spam của VietTrust-Live ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live), §11).
 
 Định nghĩa khía cạnh lấy theo hướng dẫn của UIT-ViSFD/UIT-ViSD4SA (Phan và cộng sự, KSEM 2021; Nguyen và cộng sự, PACLIC 2021 — [REFERENCES](../REFERENCES.md) mục 25–26), để nhãn của nhóm so được với dữ liệu huấn luyện của ReviewInsight. Các mục ghi **[Dự án]** là quy tắc nhóm bổ sung vì bài báo không nói rõ hoặc vì review sàn TMĐT có nhiều loại sản phẩm hơn điện thoại. Sửa hướng dẫn thì tăng phiên bản và ghi vào `reproducibility/decisions.md`; **không sửa sau khi đã bắt đầu gán tập test**.
 
@@ -96,13 +96,13 @@ Bài báo chỉ đặt tên ba cực, không định nghĩa; nhóm dùng quy t�
 Một tệp JSON Lines cho mỗi người và mỗi tập, ví dụ `data/annotations/test.SV1.jsonl`; bản thống nhất là `test.adjudicated.jsonl`. Mỗi dòng (ví dụ minh họa với offset tự đặt):
 
 ```json
-{"row_id": "train:123", "annotator": "SV1", "guideline_version": "3.2.0",
+{"row_id": "train:123", "annotator": "SV1", "guideline_version": "3.2.1",
  "pairs": [{"pair": "FEATURES#POSITIVE", "spans": [[6, 18]]},
            {"pair": "FEATURES#NEGATIVE", "spans": [[25, 40]]}],
  "note": ""}
 ```
 
-Lượt khớp sản phẩm lưu riêng, ví dụ `data/annotations/match_test.SV1.jsonl`, mỗi dòng `{"item_id": …, "row_id": …, "pairing": "own" | "swap", "annotator": …, "guideline_version": "3.2.0", "match": "MISMATCH", "note": ""}` (sản phẩm đích của mục `swap` lấy từ manifest riêng tư; cột `pairing` bị ẩn trong công cụ, chỉ dùng khi tính kết quả); loại sản phẩm lưu trong `products.SV1.jsonl` với `{"product_index": …, "type": …}`, trong đó `product_index` là thứ tự sản phẩm trong mẫu (0–39, theo manifest). Giá trị `match` sau khi thống nhất chính là `match_gold` trong đặc tả.
+Lượt khớp sản phẩm lưu riêng, ví dụ `data/annotations/match_test.SV1.jsonl`, mỗi dòng `{"item_id": …, "row_id": …, "pairing": "own" | "swap", "annotator": …, "guideline_version": "3.2.1", "match": "MISMATCH", "note": ""}` (sản phẩm đích của mục `swap` lấy từ manifest riêng tư; cột `pairing` bị ẩn trong công cụ, chỉ dùng khi tính kết quả); loại sản phẩm lưu trong `products.SV1.jsonl` với `{"product_index": …, "type": …}`, trong đó `product_index` là thứ tự rút mẫu của sản phẩm (0–39): thứ tự của danh sách `chosen` trong `scripts/insight_data_facts.py` (seed 2026), tức 0–9 là tập dev và 10–39 là tập test; manifest chỉ chứa `row_id` và tập con, nên thứ tự này được tính lại bằng `sample_product_order()` (`src/reviewtrust/data/eval_sets.py`), hàm kiểm rằng nó khớp manifest. Giá trị `match` sau khi thống nhất chính là `match_gold` trong đặc tả.
 
 Offset là vị trí ký tự (Unicode code point, tính từ 0, `end` không bao gồm) trên **văn bản gốc** của review. Không lưu văn bản review trong tệp nhãn; công cụ đọc văn bản từ dữ liệu gốc qua `row_id`. Mọi tệp trong `data/` bị Git bỏ qua.
 
@@ -144,4 +144,4 @@ VietTrust-Live là bộ review gần đây nhóm tự thu thập ([DATA_SPEC §1
 | `SPAM-2` | Chỉ nói về thương hiệu, người bán, giao hàng, đóng gói | "Shop giao nhanh, đóng gói kỹ." |
 | `SPAM-3` | Không phải review: ký tự vô nghĩa, emoji, quảng cáo, link | "🔥🔥🔥 inbox shop để nhận mã giảm giá" |
 
-Phân vân giữa `NO-SPAM` và `SPAM-1` thì chọn `NO-SPAM` và ghi `note`: lớp `SPAM-1` chỉ dùng khi có dấu hiệu rõ. Sau khi cả hai gán xong: tính Cohen's κ bốn lớp, rồi thống nhất. Lưu trong `data/annotations/live.SV1.jsonl` với `{"live_id": …, "annotator": …, "guideline_version": "3.2.0", "spam_label": …, "note": ""}`.
+Phân vân giữa `NO-SPAM` và `SPAM-1` thì chọn `NO-SPAM` và ghi `note`: lớp `SPAM-1` chỉ dùng khi có dấu hiệu rõ. Sau khi cả hai gán xong: tính Cohen's κ bốn lớp, rồi thống nhất. Lưu trong `data/annotations/live.SV1.jsonl` với `{"live_id": …, "annotator": …, "guideline_version": "3.2.1", "spam_label": …, "note": ""}`.

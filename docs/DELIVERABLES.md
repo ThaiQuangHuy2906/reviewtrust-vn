@@ -1,6 +1,6 @@
 # VietTrust — Sản phẩm nộp, báo cáo, slide và demo
 
-**Phiên bản hợp đồng:** 4.0.0 · **Ngày:** 18/10/2026
+**Phiên bản hợp đồng:** 4.1.0 · **Ngày:** 18/10/2026
 
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
 
@@ -28,9 +28,9 @@ Bản LaTeX theo mẫu FIT-HCMUS và PDF (tiếng Việt và tiếng Anh) đã c
 
 ## 3. Báo cáo tiến độ
 
-**Tuần 6 (G0 + G1):** bảng kiểm dữ liệu cả hai corpus (hash, số dòng, so với paper/README), các hình EDA trên Train (DATA_SPEC §8, §13.2), phát hiện chồng lấn sản phẩm và chồng lấn UIT-ViSFD, kết quả M0–M3 trên `cv5_row` và `gcv5_product` (macro-F1 trung bình ± SD, F1 từng lớp), I0/I1 trên UIT-ViSD4SA Dev, κ của tập VietTrust-Eval dev, ảnh chụp API + trang Phân tích sản phẩm chạy M1 + I0.
+**Tuần 6 (G0 + G1):** bảng kiểm dữ liệu cả hai corpus (hash, số dòng, so với paper/README), các hình EDA trên Train (DATA_SPEC §8, §13.2), phát hiện chồng lấn sản phẩm và chồng lấn UIT-ViSFD, kết quả M0–M3 trên `cv5_row` và `gcv5_product` (macro-F1 trung bình ± SD, F1 từng lớp), M1c, IB/I0/I1 trên UIT-ViSD4SA Dev, kết quả vòng hiệu chỉnh gán nhãn và tiến độ gán nhãn tập dev VietTrust-Eval (κ nếu đã xong), thời gian đo được của ba xương sống, ảnh chụp API + trang Kiểm tra một review chạy M1 đã triển khai thử trên Cloud Run, kết quả kiểm tra điều khoản của sàn.
 
-**Tuần 10 (G2):** bảng M4 theo learning rate, bảng loss study, M4/M5 trên `cv3_row` và `gcv3_product` với 3 seed, các control của M5, quyết định có promote M5 hay không (theo ML_SPEC §7.4), I2 trên UIT Dev, lựa chọn ReviewInsight runtime, bản ghi freeze (commit hash). Chưa có số Test ở mốc này; tập test của VietTrust-Eval chỉ được gán nhãn sau khi chốt thiết kế.
+**Tuần 10 (G2):** bảng vòng chọn xương sống (ba xương sống × learning rate) và `B*`, bảng loss study, M4/M5 trên `cv3_row` và `gcv3_product` với 3 seed, đối chứng mô tả xáo, quyết định có promote M5 hay không (theo ML_SPEC §7.4), I2 trên UIT Dev, lựa chọn ReviewInsight runtime và chế độ MatchGate (đã chốt ở G2a), trang Phân tích sản phẩm chạy M1 + I0, bản ghi hai lần chốt (commit hash). Chưa có số Test ở mốc này; tập test VietTrust-Eval được gán nhãn sau G2a (tuần 8–10) nhưng chưa được chấm điểm.
 
 ## 4. Dàn ý báo cáo cuối kỳ
 

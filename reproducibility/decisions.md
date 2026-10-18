@@ -69,7 +69,7 @@ Template for a new entry:
 - Date / owner: 2026-10-18 / Thái Quang Huy, Nguyễn Văn Minh
 - Context: comparison with the team's two VietTrust idea documents showed that v3.2.0 had moved the main ML contribution (context-aware ReviewGuard) to the Target tier and to RQ2; the course brief grades "performance of the final model against baselines"; a literature check found stronger Vietnamese backbones than PhoBERT-base for this dataset. Recorded before any data was used for modelling.
 - Decision: (D-28) screen PhoBERT-base, ViSoBERT and BamiBERT for M4 on `cv3_row` (seed 42, same learning-rate grid), build M5 on the winner `B*`, screen the same three for I2 on UIT-ViSD4SA Dev; (D-29) RQ1 becomes the context question, RQ2 the model/backbone/imbalance question, M5 with product-group CV and the shuffled control moves to the Minimum tier and is never cut, the proposal title names product context; (D-30) milestones mapped to the faculty calendar 2026–2027.
-- Safeguards (independent review, same day): PhoBERT-base stays unless a challenger wins by more than 0.005; RQ1's CV comparison and the shuffled control use seeds 13 and 2026; ViSoBERT is served publicly only after the licence confirmation of ROADMAP D11.
+- Safeguards (independent review, same day): PhoBERT-base stays unless a challenger wins by more than 0.005; RQ1's CV comparison and the shuffled control use seeds 13 and 2026; ViSoBERT is served publicly only after the licence confirmation of ROADMAP D12.
 - Alternatives considered: PhoBERT only; large encoders; LLMs; ensembles (PROJECT_SPEC §12, D-28); keeping context as RQ2 in Target.
 - Affects: PROJECT_SPEC §0, §4, §5, §8–§10, §12; ML_SPEC §3, §6, §7, §10–§12, §14, §16; DATA_SPEC §9–§11; SYSTEM_SPEC §2, §7, §9; AGENTS rules 13 and 17; ROADMAP; PROJECT_GUIDE_VI; DELIVERABLES; proposal.
 - Evidence: ViSoBERT paper Table 4 and BamiBERT paper Table 2 (REFERENCES V19–V20); faculty calendar "Kế hoạch năm học 2026-2027".
@@ -79,7 +79,7 @@ Template for a new entry:
 - ROADMAP D08: commit hash of the UIT-ViSD4SA clone.
 - ROADMAP D07: context-eligibility count `E(x)` after preprocessing.
 - ROADMAP N02: measured epoch times and any budget cut.
-- ROADMAP D11: ViSoBERT public-serving confirmation (or the fallback taken).
+- ROADMAP D12: ViSoBERT public-serving confirmation (or the fallback taken).
 - ROADMAP N03 and N13: the selected ReviewGuard backbone `B*` and the I2 backbone, with their learning rates and screen tables.
 - ROADMAP N10: M5 promotion decision with the numbers of ML_SPEC §7.4.
 - ROADMAP N15: runtime ReviewInsight model choice (ML_SPEC §16.6).

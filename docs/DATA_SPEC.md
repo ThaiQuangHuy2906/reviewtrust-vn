@@ -1,6 +1,6 @@
 # VietTrust — Data Specification
 
-**Contract version:** 4.0.0 · **Date:** 2026-10-18 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample and the VietTrust-Swap pairing by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
+**Contract version:** 4.1.0 · **Date:** 2026-10-18 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample and the VietTrust-Swap pairing by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
 
 This file controls data facts. If a downloaded artifact disagrees with it, stop, record the discrepancy, regenerate the facts file and update this file before training.
 
@@ -222,7 +222,7 @@ At serving time, missing or unusable descriptions route to M4 with a warning (SY
 - The repository README states the data is for research purposes; the repository has no LICENSE file; the Hugging Face copies are gated. Use the data only for this course study, cite both papers, and do not redistribute rows.
 - The same rules apply to UIT-ViSD4SA (§13.4) and to VietTrust-Eval, whose annotations are derived from ViSpamReviews rows (§14.5).
 - Never commit raw or processed rows, row-level predictions, duplicate hashes or row-level product keys. Never bake data into the Docker image or frontend.
-- `vinai/phobert-base` is MIT-licensed. `vinai/phobert-base-v2` is AGPL-3.0 and must not be swapped in without a licensing decision. `Qualcomm-AI-Research/BamiBERT` is released under BSD-3-Clause-Clear plus the Qualcomm responsible-AI licence (research and educational use). `uitnlp/visobert` names no licence on its model card; its paper says it is available for research purposes. Training and evaluating it in this non-commercial study is research use; serving it in the public demo needs a recorded confirmation (ROADMAP D11: ask the authors, or record the card's terms). If that is not obtained, the deployed app ships the best evaluated model on a clearly licensed backbone (the seed-42 refits of §10.1 make this possible) and ViSoBERT stays a reported research result. The app's model page states the licence of the shipped backbone.
+- `vinai/phobert-base` is MIT-licensed. `vinai/phobert-base-v2` is AGPL-3.0 and must not be swapped in without a licensing decision. `Qualcomm-AI-Research/BamiBERT` is released under BSD-3-Clause-Clear plus the Qualcomm responsible-AI licence (research and educational use). `uitnlp/visobert` names no licence on its model card; its paper says it is available for research purposes. Training and evaluating it in this non-commercial study is research use; serving it in the public demo needs a recorded confirmation (ROADMAP D12: ask the authors, or record the card's terms). If that is not obtained, the deployed app ships M4 on the clearly licensed backbone with the higher `cv3_row` screen score (PhoBERT-base or BamiBERT; its seed-42 refit is in the Test registry, ML_SPEC §10.1). This fallback is fixed and recorded at the design freeze G2, never chosen from Test results; it is then calibrated on Dev like M4 (ML_SPEC §8), and ViSoBERT stays a reported research result. The app's model page states the licence of the shipped backbone.
 - Trained weights are derived from research-only data: share them privately with the instructor (private Kaggle dataset or private Drive link), not as a public model card.
 - Redact phone numbers, URLs, shop names and order codes in every screenshot, figure and slide.
 
@@ -318,7 +318,7 @@ ViSpamReviews has no aspect labels and UIT-ViSD4SA has no spam labels or product
 | Category | `category = "Điện Thoai - Máy Tính"` (phones, computers, accessories — the category closest to UIT-ViSD4SA) | 1,642 rows, 219 products |
 | Eligibility | products with ≥ 5 Train rows | 160 products, 1,500 rows |
 | Sample | `numpy.random.default_rng(2026).choice(sorted keys, 40, replace=False)` | 40 products |
-| Subsets | first 10 sampled products → `dev`, other 30 → `test` | below |
+| Subsets | first 10 sampled products → `dev`, other 30 → `test` (the sample order of `chosen` is the product order `product_index` 0–39 used by the annotation files and by ML_SPEC §17.7; the manifest stores only row IDs and subsets, so the order is recomputed from the same sampler and checked against the manifest) | below |
 
 ✔ Composition (ViSpamReviews gold labels):
 

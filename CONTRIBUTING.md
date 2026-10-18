@@ -11,7 +11,7 @@ source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install pandas==3.0.5 numpy==2.5.3 scikit-learn==1.9.1   # đủ cho scripts/; đúng phiên bản đã sinh các tệp facts
 ```
 
-Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cài bằng `pip install -e ".[dev]"`. Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).
+Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cài bằng `pip install -e ".[ml,serve,dev]"` (xem IMPLEMENTATION_PLAN mục 3.1 và việc D02). Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).
 
 ## 2. Nhánh và commit
 
@@ -32,7 +32,7 @@ Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cà
 
 1. Dữ liệu ViSpamReviews và UIT-ViSD4SA chỉ dùng cho nghiên cứu: không commit, không đính kèm vào issue/PR, không dán văn bản review vào mô tả PR. Ví dụ minh họa phải tự viết hoặc che thông tin cá nhân. Nhãn VietTrust-Eval cũng là dữ liệu riêng tư.
 2. Notebook: xóa output trước khi commit nếu output có văn bản review (`jupyter nbconvert --clear-output`).
-3. Không mở Dev của ViSpamReviews và các tập Test (ViSpamReviews, UIT-ViSD4SA) trước tag `design-freeze`; không gán nhãn khía cạnh hay chấm điểm VietTrust-Eval test trước tag đó; không chạy lại Test sau khi đã chạy. Khi gán nhãn VietTrust-Eval, không xem nhãn spam hay dự đoán của mô hình.
+3. Không mở Dev của ViSpamReviews và các tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live) trước tag `design-freeze`; không gán nhãn tập test VietTrust-Eval/VietTrust-Swap trước tag `insight-freeze` (G2a), không gán nhãn VietTrust-Live trước tag `design-freeze` (G2), và không chấm điểm bất kỳ tập test nào trước sự kiện Test; không chạy lại Test sau khi đã chạy. Khi gán nhãn VietTrust-Eval, không xem nhãn spam hay dự đoán của mô hình.
 4. Mọi số trong báo cáo phải truy được về run ID và commit.
 5. Trọng số và dự đoán lưu ở Kaggle Dataset riêng tư hoặc Drive giới hạn quyền, không lưu trong Git.
 

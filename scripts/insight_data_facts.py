@@ -203,5 +203,5 @@ if VISPAM:
         Path(SWAP_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
         Path(SWAP_MANIFEST).write_bytes(swap_manifest)
 
-OUT.write_text(json.dumps(F, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+OUT.write_text(json.dumps(F, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")  # LF on every OS
 print(json.dumps({k: F[k] for k in F if not k.endswith("files")}, ensure_ascii=False)[:3000])

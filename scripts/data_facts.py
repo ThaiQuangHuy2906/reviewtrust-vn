@@ -139,5 +139,6 @@ def _cont(r,d):
     g=_grams(r); return len(g & _grams(d))/len(g) if g else 0.0
 trn=pre['train'].copy(); trn['cont']=[_cont(a,b) for a,b in zip(trn.comment,trn.description)]
 F['train_only_copy_containment']={LABELS[k]:{'mean':round(float(g.cont.mean()),4),'share_gt_0_8':round(float((g.cont>0.8).mean()),4)} for k,g in trn.groupby('spam_label')}
-json.dump(F,open(out,'w'),ensure_ascii=False,indent=1)
+with open(out,'w',encoding='utf-8',newline='\n') as _fh:  # UTF-8 and LF on every OS, so the file is byte-identical
+    json.dump(F,_fh,ensure_ascii=False,indent=1)
 print(json.dumps(F,ensure_ascii=False,indent=1))

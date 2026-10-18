@@ -21,10 +21,10 @@ ROOT = Path(sys.argv[1]).resolve()
 ARGS = sys.argv[2:]
 COURSE_PDF = Path(ARGS[ARGS.index("--course-pdf") + 1]) if "--course-pdf" in ARGS else None
 WRITE = ARGS[ARGS.index("--write") + 1] if "--write" in ARGS else None
-VERSION = "4.0.0"
+VERSION = "4.1.0"
 CORE = ["README.md", "AGENTS.md", "docs/PROJECT_SPEC.md", "docs/DATA_SPEC.md",
         "docs/ML_SPEC.md", "docs/SYSTEM_SPEC.md", "docs/DELIVERABLES.md", "docs/REFERENCES.md",
-        "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md"]
+        "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md", "docs/IMPLEMENTATION_PLAN.md"]
 results: list[dict] = []
 
 
@@ -66,7 +66,7 @@ for p in md_files:
 
 # Required repository files
 for rel in ["README.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md", ".gitignore",
-            "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md", "reproducibility/decisions.md",
+            "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md", "docs/IMPLEMENTATION_PLAN.md", "reproducibility/decisions.md",
             "reproducibility/DATA_FACTS.json", "reproducibility/INSIGHT_DATA_FACTS.json", "scripts/data_facts.py",
             "scripts/insight_data_facts.py", "docs/annotation/HUONG_DAN_GAN_NHAN.md", "docs/history/MERGE_v3.0.0_VI.md",
             "docs/proposal/main.tex", "docs/proposal/main_en.tex",
@@ -376,6 +376,32 @@ check("relevance_types_include_always_aspects", all(always <= set(v["aspects"]) 
 for case in rel["cases"]:
     got = gate(case, rel["types"])
     check(f"relevance_fixture:{case['id']}", got == case["expected"], got)
+
+# Implementation plan (docs/IMPLEMENTATION_PLAN.md) stays aligned with the ROADMAP and the faculty calendar
+roadmap_text = (ROOT / "docs/ROADMAP.md").read_text(encoding="utf-8")
+plan_text = (ROOT / "docs/IMPLEMENTATION_PLAN.md").read_text(encoding="utf-8")
+roadmap_ids = re.findall(r"^\| ([A-Z]\d{2}) \|", roadmap_text, flags=re.M)
+check("roadmap_task_ids_unique", len(roadmap_ids) == len(set(roadmap_ids)),
+      sorted({i for i in roadmap_ids if roadmap_ids.count(i) > 1}) or None)
+index_part = plan_text.split("### 9.2 Chỉ mục việc theo tuần", 1)[-1]
+index_ids = re.findall(r"\b([A-Z]\d{2})\b", index_part.split("\n\nT00", 1)[0])
+check("plan_index_covers_roadmap", set(roadmap_ids) - {"T00"} == set(index_ids),
+      {"missing": sorted(set(roadmap_ids) - {"T00"} - set(index_ids)),
+       "unknown": sorted(set(index_ids) - set(roadmap_ids))})
+plan_headings = set(re.findall(r"^#### ([A-Z]\d{2})\b", plan_text, flags=re.M))
+plan_headings |= {i for h in re.findall(r"^#### ((?:[A-Z]\d{2}, )+[A-Z]\d{2})\b", plan_text, flags=re.M)
+                  for i in h.split(", ")}
+check("plan_has_section_per_task", set(roadmap_ids) - {"T00"} <= plan_headings,
+      sorted(set(roadmap_ids) - {"T00"} - plan_headings) or None)
+import datetime as _dt
+_week1 = _dt.date(2026, 9, 28)
+bad_weeks = []
+for wk, d1, d2, m in re.findall(r"^### Tuần (\d+) \((\d{2})–(\d{2})/(\d{2})\)", plan_text, flags=re.M):
+    start = _week1 + _dt.timedelta(weeks=int(wk) - 1)
+    end = start + _dt.timedelta(days=5)
+    if (start.day, end.day, end.month) != (int(d1), int(d2), int(m)):
+        bad_weeks.append(wk)
+check("plan_week_dates_match_calendar", not bad_weeks, bad_weeks or None)
 
 if COURSE_PDF:
     a = hashlib.sha256((ROOT / "docs/course/course_requirements.pdf").read_bytes()).hexdigest()

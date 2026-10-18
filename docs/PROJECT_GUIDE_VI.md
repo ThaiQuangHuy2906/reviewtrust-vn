@@ -1,6 +1,6 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**Phiên bản:** 4.0.0 · **Ngày:** 18/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+**Phiên bản:** 4.1.0 · **Ngày:** 18/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -28,6 +28,7 @@ VietTrust là công cụ **hỗ trợ đọc review**, không phải máy phát 
 |---|---|
 | Hiểu tổng thể, khái niệm, quy tắc vàng | Tài liệu này |
 | Việc cụ thể tuần này, ai làm, thế nào là xong | [ROADMAP](ROADMAP.md) |
+| Làm từng việc thế nào: file, hàm, test, lệnh, câu lệnh cho AI, quy trình chốt và Test | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) |
 | Tên gọi, mục tiêu, câu hỏi nghiên cứu, quy tắc định tuyến và tổng hợp, mốc thời gian, quyết định đã chốt | [PROJECT_SPEC](PROJECT_SPEC.md) |
 | Số liệu ba bộ dữ liệu, cột, cách tải, rò rỉ, tiền xử lý, gán nhãn | [DATA_SPEC](DATA_SPEC.md) |
 | Mô hình, cách chia fold, chọn siêu tham số, hiệu chỉnh, Test, đánh giá end-to-end | [ML_SPEC](ML_SPEC.md) |
@@ -159,7 +160,7 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 - **Việc làm:** (tập test VietTrust-Eval đã gán ở tuần 8–10, sau G2a); gán nhãn spam VietTrust-Live; huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho mọi tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live); đánh giá end-to-end P0/P_rand/P1/P*, P1+R và MatchGate (RQ5, việc E08–E09); bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
 - **Xong khi:** dự đoán Test đã lưu; mọi bảng trong báo cáo được sinh từ file đó.
 
-### Giai đoạn 5 — Đóng gói và triển khai (G5, tuần dự trữ 12, 14–19/12)
+### Giai đoạn 5 — Đóng gói và triển khai (tuần dự trữ 12, 14–19/12; cổng G5 qua ở tuần 13–14 sau khi đã diễn tập demo)
 
 - **Việc làm:** tạo bundle (`safetensors` + ReviewInsight + `aggregation.json` + tokenizer + segmenter + `calibration.json` + `manifest.json`); hoàn thiện dashboard; Docker (Python 3.11 + Java); deploy Cloud Run; đo p50/p95 (cả báo cáo 50 review), thời gian khởi động; quét dữ liệu/secret; quay video demo dự phòng.
 - **Xong khi:** `bundle_id` trên web trùng với bundle trong báo cáo; checklist SYSTEM_SPEC §10 đã tick hết.

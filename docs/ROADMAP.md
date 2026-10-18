@@ -1,8 +1,8 @@
 # Lộ trình thực hiện VietTrust
 
-**Phiên bản:** 4.0.0 · **Ngày:** 18/10/2026
+**Phiên bản:** 4.1.0 · **Ngày:** 18/10/2026
 
-Danh sách việc theo từng mốc, có mã số để tạo GitHub Issue (mỗi dòng một issue, gắn nhãn mốc và nhãn mức, theo dõi trên GitHub Projects). **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard; **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng và dữ liệu mới (xem [PROJECT_GUIDE_VI §10](PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người)). Đổi theo thực tế của nhóm. Chỉ đóng issue khi đạt cột "Xong khi".
+Danh sách việc theo từng mốc, có mã số để tạo GitHub Issue (mỗi dòng một issue, gắn nhãn mốc và nhãn mức, theo dõi trên GitHub Projects). **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard; **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng và dữ liệu mới (xem [PROJECT_GUIDE_VI §10](PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người)). Đổi theo thực tế của nhóm. Chỉ đóng issue khi đạt cột "Xong khi". Cách làm từng việc (file, hàm, test, lệnh, câu lệnh cho AI) nằm trong [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
 
 Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối thiểu (bắt buộc phải xong), **MT** = Mục tiêu, **MR** = Mở rộng (chỉ làm khi mọi việc MT đã xong). Hết thời gian thì bỏ MR trước, rồi bỏ MT theo thứ tự cắt giảm trong PROJECT_SPEC §5.
 
@@ -24,20 +24,19 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 | D02 | Tạo `pyproject.toml`, `requirements.lock`, khung `src/reviewtrust/`, `tests/`, CI chạy `ruff`, `mypy`, `pytest` | SV2 | TT | CI xanh trên `main` |
 | D03 | `src/reviewtrust/data/`: đọc 3 tệp benchmark từ zip, ánh xạ cột chuẩn, sinh `row_id`, `product_key`, **nhóm sản phẩm** (sản phẩm dùng chung mô tả, D-23); đọc UIT-ViSD4SA; test số dòng/nhãn | SV1 | TT | Test khớp DATA_SPEC §5.1, §6 và §13.2 |
 | D04 | `scripts/make_folds.py`: 4 fold manifest (nhóm theo nhóm sản phẩm); lưu riêng tư vào `data/manifests/`, ghi SHA-256 vào `reproducibility/folds.md` | SV1 | TT | Chạy lại ra cùng hash |
-| D05 | `src/reviewtrust/text/`: `project_light_v1`, wrapper VnCoreNLP (đường dẫn tuyệt đối, khóa luồng), copy containment, tách mệnh đề `clauses_v1`; test Unicode/emoji | SV2 | TT | Test DATA_SPEC §9.1 và SYSTEM_SPEC §8 xanh |
+| D05 | `src/reviewtrust/text/`: `project_light_v1`, wrapper VnCoreNLP (đường dẫn tuyệt đối, khóa luồng), copy containment, tách mệnh đề `clauses_v1`; cache tách từ `segmented_v1` cho Kaggle; test Unicode/emoji | SV2 | TT | Test DATA_SPEC §9.1 và SYSTEM_SPEC §8 xanh |
 | D06 | Notebook EDA **chỉ trên Train** của cả hai corpus: các hình bắt buộc trong DATA_SPEC §8, phân bố khía cạnh UIT-ViSD4SA, che PII | SV1 | TT | Hình lưu trong `docs/figures/` (không có văn bản thô) |
 | D07 | Kiểm tra tỉ lệ đủ điều kiện ngữ cảnh `E(x)` sau tiền xử lý | SV1 | MT | Ghi số vào `decisions.md`; nếu < 100% thì thêm M4_E |
 | D08 | Clone UIT-ViSD4SA, kiểm SHA-256 (DATA_SPEC §13.1), chạy `scripts/insight_data_facts.py`, ghi commit hash vào `decisions.md` | SV2 | TT | Khớp `reproducibility/INSIGHT_DATA_FACTS.json` |
 | D09 | Sinh manifest VietTrust-Eval (`--eval-manifest`) và VietTrust-Swap (`--swap-manifest`), riêng tư, kiểm hash | SV2 | TT | Hash khớp DATA_SPEC §14.2 và §14.6 |
 | D10 | Kiểm tra điều khoản sử dụng và `robots.txt` của sàn trước khi gửi bất kỳ yêu cầu nào (DATA_SPEC §15.2); ghi kết quả, ngày, đường dẫn vào `decisions.md` | SV2 | MT | Có quyết định "được phép" hoặc "bỏ VietTrust-Live" |
-| D11 | Xác nhận điều kiện dùng ViSoBERT cho web công khai: model card không ghi giấy phép, paper ghi "dùng cho nghiên cứu"; email nhóm tác giả (UIT) hỏi việc dùng trong demo môn học phi thương mại, lưu phản hồi (DATA_SPEC §11) | SV1 | TT | Ghi vào `decisions.md`; nếu không xác nhận được, web dùng mô hình tốt nhất trên xương sống có giấy phép rõ |
-| D11 | Nếu được phép: script thu thập VietTrust-Live (20 sản phẩm × tối đa 15 review mới nhất), bỏ dữ liệu cá nhân ngay khi nhận, che số điện thoại/email/link, ghi `reproducibility/LIVE_FACTS.json` (chỉ số đếm và hash) | SV2 | MT | Tệp riêng tư + hash; không có văn bản trong Git |
+| D12 | Xác nhận điều kiện dùng ViSoBERT cho web công khai: model card không ghi giấy phép, paper ghi "dùng cho nghiên cứu"; email nhóm tác giả (UIT) hỏi việc dùng trong demo môn học phi thương mại, lưu phản hồi (DATA_SPEC §11) | SV1 | TT | Ghi vào `decisions.md`; nếu không xác nhận được, web dùng mô hình tốt nhất trên xương sống có giấy phép rõ |
 
 ## Mốc 1b — Gán nhãn (dev tuần 4–7; test tuần 8–10 sau G2a)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| A01 | Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (bản 3.2.0: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
+| A01 | Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (bản 3.2.1: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
 | A02 | Công cụ gán nhãn chạy local: chỉ hiện review + tên + danh mục sản phẩm, **ẩn nhãn spam và mọi dự đoán**; lượt khớp sản phẩm trộn mục tự nhiên và mục ghép chéo (ẩn cột `pairing`); màn hình gán loại sản phẩm; bộ lọc loại các dòng VietTrust-Eval khỏi mọi bảng ví dụ EDA/phân tích lỗi | SV2 | TT | Xuất JSON nhãn + span, không có văn bản trong Git; test bộ lọc |
 | A03 | Vòng hiệu chỉnh: hai người gán 50 bình luận UIT-ViSD4SA **Train**, so với nhãn gốc, thảo luận | SV1+SV2 | TT | Pair F1 với nhãn gốc ≥ 0,7 (hoặc đã làm lại một vòng); số này là mức trần cho RQ4 |
 | A04 | Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
@@ -50,7 +49,7 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 |---|---|---|---|---|
 | B01 | `src/reviewtrust/evaluation/metrics.py`: macro-F1, per-class, confusion, NLL, Brier, ECE15, AP; pair/aspect micro- và macro-F1, evidence hit; bootstrap theo cụm, p-value bootstrap; test so với công thức | SV1 | TT | Test ML xanh |
 | B02 | M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`, chọn `C` theo ML_SPEC §7.3 | SV1 | TT | Bảng pooled-OOF + per-fold |
-| B03 | Chạy lại mô hình cổ điển tốt nhất và M1c trên `cv3_row` và `gcv3_product` | SV1 | TT (M1c: MT) | Có dự đoán OOF để so cặp với M4/M5 |
+| B03 | Chạy lại mô hình cổ điển tốt nhất và M1c trên `cv3_row` và `gcv3_product` | SV1 | TT | Có dự đoán OOF để so cặp với M4/M5 |
 | B04 | `src/reviewtrust/serving/`: FastAPI `/analyze`, `/model`, `/healthz`, `/readyz` với M1; schema strict; lỗi chuẩn | SV2 | TT | Test API xanh |
 | B05 | `web/`: trang Kiểm tra một review + Giới thiệu, gọi API, trạng thái tải/lỗi | SV2 | TT | Chạy local, dùng được trên điện thoại |
 | B11 | **Triển khai thử sớm** lát cắt M1 (trang Kiểm tra một review) lên Cloud Run bằng Dockerfile tạm, để phát hiện sớm lỗi Java/VnCoreNLP, bộ nhớ, thanh toán | SV2 | TT | URL công khai chạy trước báo cáo tiến độ 1 |
@@ -64,10 +63,12 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 |---|---|---|---|---|
 | B09 | `src/reviewtrust/aggregation/`: `routing_v1`, `relevance_v1` (MatchGate), `aggregate_v1`, cảnh báo báo cáo; test fixture G1–G14, A1–A5 và bất biến (SYSTEM_SPEC §4) | SV2 | TT (MatchGate: MT) | Test xanh |
 | B10 | `/api/v1/product/analyze` với M1 + I0 và trang **Phân tích sản phẩm** bản đầu (sản phẩm mẫu do nhóm tự viết) | SV2 | TT | Demo local: sản phẩm mẫu → báo cáo có điểm mạnh/yếu, bằng chứng |
-| N13 | I2: 3 xương sống (PhoBERT-base, ViSoBERT, BamiBERT) × 3 learning rate (seed 42) + seed 13, 2026 cho cặp được chọn trên UIT-ViSD4SA; ngưỡng `τ` trên Dev | SV2 | MT | Bảng Dev; trọng số lưu riêng tư |
+| N13 | I2: 3 xương sống (PhoBERT-base, ViSoBERT, BamiBERT) × 3 learning rate (seed 42) + seed 13, 2026 cho cấu hình được chọn trên UIT-ViSD4SA; xương sống, rate và ngưỡng `τ` chọn cùng lúc trên Dev | SV2 | MT | Bảng Dev; trọng số lưu riêng tư |
 | N14 | Mệnh đề bằng chứng (ML_SPEC §16.4) cho IB, I0–I2, evidence hit trên UIT Dev theo số mệnh đề | SV2 | TT | Bảng hit rate |
 | N15 | Chọn ReviewInsight runtime trên VietTrust-Eval dev (ML_SPEC §16.6) | SV2 | TT | Ghi vào `decisions.md` |
 | N19 | Danh sách loại sản phẩm `configs/relevance/product_types_v1.yaml` (từ tên sản phẩm Train ngoài tập test, rà trên 5 sản phẩm dev đầu); quy tắc runtime của MatchGate trên 5 sản phẩm dev sau (ML_SPEC §17.7) | SV2 | MT | Có hash; `active`/`display_only` ghi vào `decisions.md` |
+| D11 | Nếu được phép: script thu thập VietTrust-Live (20 sản phẩm × tối đa 15 review mới nhất), bỏ dữ liệu cá nhân ngay khi nhận, che số điện thoại/email/link, ghi `reproducibility/LIVE_FACTS.json` (chỉ số đếm và hash) | SV2 | MT | Tệp riêng tư + hash; không có văn bản trong Git; xong trước tuần 10 |
+| B12 | `src/reviewtrust/evaluation/endtoend.py`: chính sách P0, P_rand, P1, P*, P1+R, P1+R* và biến thể gold, tham chiếu `C*`, `C*_rel`, metric nhận định và MatchGate (ML_SPEC §17); test trên dữ liệu giả — phải xong **trước** G2a vì G2a chốt cả phần này | SV1+SV2 | TT (MatchGate: MT) | Test xanh; có trong danh sách chốt G2a |
 | N20 | **Chốt G2a**: ReviewInsight, lexicon, mệnh đề, `routing_v1`, `relevance_v1` + danh sách loại, `aggregate_v1`, chính sách và độ đo end-to-end (ML_SPEC §9); commit hash | SV1+SV2 | TT | Tag `insight-freeze` trên Git |
 
 ## Mốc 3 — Mô hình neural ReviewGuard (tuần 6–10; báo cáo tiến độ 2 tuần 10, 30/11–05/12)
@@ -79,7 +80,7 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 | N03 | **Vòng chọn xương sống**: M4-P, M4-V, M4-B × 3 learning rate × `cv3_row` (seed 42) → chọn `B*` (ML_SPEC §7.3 bước 2); rồi M4 trên `B*` seed 13 và 2026 với L0 | SV1 | TT | Bảng ba xương sống; `B*` và learning rate ghi vào `decisions.md`; có `SD_L0` |
 | N04 | M4: loss L1, L2 (seed 42), quy tắc thay L0 của ML_SPEC §7.3 | SV1 | MT | Ghi loss được chọn và lý do |
 | N05 | M4 trên `gcv3_product` 3 seed | SV1 | TT | Bảng mean ± SD hai chế độ |
-| N06 | Cache cửa sổ mô tả bằng `B*` đóng băng (1.669 mô tả) | SV1 | TT | File cache + hash, test chọn cửa sổ `[0,3,5]` |
+| N06 | Cache cửa sổ mô tả bằng `B*` đóng băng cho các mô tả của Train (mô tả của Dev/Test được mã hóa ở E02/E03) | SV1 | TT | File cache + hash, test chọn cửa sổ `[0,3,5]` |
 | N07 | M5 trên `B*`: 3 learning rate trên `cv3_row` (seed 42), seed 13, 2026; `gcv3_product` 3 seed | SV1 | TT | Bảng hai chế độ |
 | N08 | M5 với mô tả bị xáo, seed 13 và 2026 (tính lại tín hiệu chép); bootstrap theo cặp M5 − M4 và M5 − M5 xáo (ML_SPEC §7.6, §12.1) | SV1 | TT | Bảng đối chứng có khoảng tin cậy |
 | N10 | Quyết định promote M5 (ML_SPEC §7.4), đo latency CPU và bộ nhớ khi nạp M4 + M5 + I2 | SV1+SV2 | TT | Ghi vào `decisions.md` |
@@ -104,7 +105,7 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 | E05 | Chạy robustness đã đóng băng ở N18 trên Test | SV1 | MT | Bảng robustness |
 | E06 | Phân tích lỗi theo lớp/nền tảng/danh mục/độ dài; lỗi khía cạnh; nhận định không được hỗ trợ | SV1+SV2 | TT | Mục phân tích lỗi trong báo cáo |
 
-## Mốc 5 — Đóng gói và triển khai (G5, tuần dự trữ 12, 14–19/12)
+## Mốc 5 — Đóng gói và triển khai (tuần dự trữ 12, 14–19/12; cổng G5 qua ở tuần 13–14 sau khi đã diễn tập demo)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
