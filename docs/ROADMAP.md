@@ -13,14 +13,13 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | T00 | Đề cương VietTrust (tiếng Việt + tiếng Anh) trong `docs/proposal/` — **đã xong 18/10/2026** | SV1+SV2 | TT | PDF dưới 10 trang |
-| T01 | Nộp đề cương; xin thầy xác nhận bằng văn bản (email/tin nhắn) việc cho phép 2 đến dưới 10 trang (D-19); ghi phản hồi vào `reproducibility/decisions.md` | SV1 | TT | Có phản hồi và bản lưu xác nhận |
 | T02 | Repo GitHub **private** đã tạo; bật branch protection cho `main`, mời thành viên và thêm thầy nếu thầy cần xem | SV2 | TT | `main` cần pull request |
 
 ## Mốc 1 — Dữ liệu (G0, tuần 4–5, 19/10–31/10)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| D01 | Cài đúng phiên bản (pandas 3.0.5, numpy 2.5.3, scikit-learn 1.9.1), clone ViSpamReviews vào `data/raw/` theo commit, chạy `scripts/data_facts.py`, so với `reproducibility/DATA_FACTS.json` | SV1 | TT | Trùng khớp hoàn toàn |
+| D01 | **Đã hoàn thành (SV1 xác nhận).** Cài đúng phiên bản (pandas 3.0.5, numpy 2.5.3, scikit-learn 1.9.1), clone ViSpamReviews vào `data/raw/` theo commit, chạy `scripts/data_facts.py`, so với `reproducibility/DATA_FACTS.json` | SV1 | TT | Trùng khớp hoàn toàn |
 | D02 | Tạo `pyproject.toml`, `requirements.lock`, khung `src/reviewtrust/`, `tests/`, CI chạy `ruff`, `mypy`, `pytest` | SV2 | TT | CI xanh trên `main` |
 | D03 | `src/reviewtrust/data/`: đọc 3 tệp benchmark từ zip, ánh xạ cột chuẩn, sinh `row_id`, `product_key`, **nhóm sản phẩm** (sản phẩm dùng chung mô tả, D-23); đọc UIT-ViSD4SA; test số dòng/nhãn | SV1 | TT | Test khớp DATA_SPEC §5.1, §6 và §13.2 |
 | D04 | `scripts/make_folds.py`: 4 fold manifest (nhóm theo nhóm sản phẩm); lưu riêng tư vào `data/manifests/`, ghi SHA-256 vào `reproducibility/folds.md` | SV1 | TT | Chạy lại ra cùng hash |
@@ -30,13 +29,12 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 | D08 | Clone UIT-ViSD4SA, kiểm SHA-256 (DATA_SPEC §13.1), chạy `scripts/insight_data_facts.py`, ghi commit hash vào `decisions.md` | SV2 | TT | Khớp `reproducibility/INSIGHT_DATA_FACTS.json` |
 | D09 | Sinh manifest VietTrust-Eval (`--eval-manifest`) và VietTrust-Swap (`--swap-manifest`), riêng tư, kiểm hash | SV2 | TT | Hash khớp DATA_SPEC §14.2 và §14.6 |
 | D10 | Kiểm tra điều khoản sử dụng và `robots.txt` của sàn trước khi gửi bất kỳ yêu cầu nào (DATA_SPEC §15.2); ghi kết quả, ngày, đường dẫn vào `decisions.md` | SV2 | MT | Có quyết định "được phép" hoặc "bỏ VietTrust-Live" |
-| D12 | Xác nhận điều kiện dùng ViSoBERT cho web công khai: model card không ghi giấy phép, paper ghi "dùng cho nghiên cứu"; email nhóm tác giả (UIT) hỏi việc dùng trong demo môn học phi thương mại, lưu phản hồi (DATA_SPEC §11) | SV1 | TT | Ghi vào `decisions.md`; nếu không xác nhận được, web dùng mô hình tốt nhất trên xương sống có giấy phép rõ |
 
 ## Mốc 1b — Gán nhãn (dev tuần 4–7; test tuần 8–10 sau G2a)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| A01 | Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (bản 3.2.1: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
+| A01 | **Đã hoàn thành (Issue #1).** Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (bản 3.2.1: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
 | A02 | Công cụ gán nhãn chạy local: chỉ hiện review + tên + danh mục sản phẩm, **ẩn nhãn spam và mọi dự đoán**; lượt khớp sản phẩm trộn mục tự nhiên và mục ghép chéo (ẩn cột `pairing`); màn hình gán loại sản phẩm; bộ lọc loại các dòng VietTrust-Eval khỏi mọi bảng ví dụ EDA/phân tích lỗi | SV2 | TT | Xuất JSON nhãn + span, không có văn bản trong Git; test bộ lọc |
 | A03 | Vòng hiệu chỉnh: hai người gán 50 bình luận UIT-ViSD4SA **Train**, so với nhãn gốc, thảo luận | SV1+SV2 | TT | Pair F1 với nhãn gốc ≥ 0,7 (hoặc đã làm lại một vòng); số này là mức trần cho RQ4 |
 | A04 | Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
