@@ -1,6 +1,6 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.1.0 · **Ngày:** 18/10/2026 · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 
@@ -113,7 +113,7 @@ Quy tắc bắt buộc:
    python -m venv .venv
    .venv\Scripts\activate
    python -m pip install --upgrade pip
-   pip install pandas==3.0.5 numpy==2.5.3 scikit-learn==1.9.1
+   pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1
    ```
 
    Sau việc D02, cài bằng `pip install -e ".[ml,serve,dev]"` (máy không có GPU: cài `torch` bản CPU trước, như trong CI).
@@ -122,7 +122,7 @@ Quy tắc bắt buộc:
 
 ### 3.2 Kaggle (GPU)
 
-1. Mỗi người một tài khoản Kaggle, **xác minh số điện thoại** để bật GPU và Internet trong notebook.
+1. Mỗi người một tài khoản Kaggle, **xác minh số điện thoại** để bật GPU và Internet trong notebook. Image Kaggle hiện dựng trên Colab runtime với **Python 3.13** (Kaggle/docker-python, `Dockerfile.tmpl`, kiểm ngày 23/10/2026), khác Python 3.11 trên máy: `requirements-kaggle.txt` dùng đúng các bản ghim của D02 (có wheel cho cả hai) và notebook đầu tiên (N01) in `python --version` vào bản ghi run. Việc tách từ VnCoreNLP chạy trên máy (cache của D05), nên Kaggle không cần Java.
 2. Tạo **Kaggle Dataset riêng tư** `viettrust-data`: tải lên ba tệp **đã giải nén** `full_meta_data/preprocessed/{train,dev,test}.csv` của ViSpamReviews, ba tệp `data/*.jsonl` của UIT-ViSD4SA, thư mục `manifests/` (fold manifest, schema map; không có văn bản) và cache tách từ `interim/segmented_v1.parquet` (việc D05, bước 5; thêm phần Dev/Test ở tuần 11). Kaggle có thể tự giải nén tệp `.zip` khi tải lên, nên không dựa vào hash của zip: `verify_fingerprints` phải kiểm **hash từng tệp CSV** (DATA_SPEC §2) và chấp nhận cả zip lẫn thư mục đã giải nén. Chia sẻ dataset riêng tư cho người còn lại.
 3. Tạo Kaggle Dataset riêng tư `viettrust-code`: mỗi lần cần chạy, tải lên wheel của package (`python -m build` tạo `dist/reviewtrust-<phiên-bản>-py3-none-any.whl`), tệp `requirements-kaggle.txt` và thư mục `configs/`. Ghi số phiên bản dataset vào bản ghi run. Cách này không cần đưa token GitHub vào Kaggle.
 4. Tạo Kaggle Dataset riêng tư `viettrust-artifacts` để lưu đầu ra (dự đoán OOF, trọng số, nhật ký); tải về máy vào `artifacts/` (thư mục bị Git bỏ qua).
@@ -171,7 +171,7 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 | Nhóm sản phẩm | `data/groups.py` | `product_groups(train_df) -> pd.Series` (nhãn nhóm của từng dòng Train: thành phần liên thông của `product_key` và mô tả chuẩn hóa NFC + gộp khoảng trắng; **dùng đúng thuật toán và nhãn chuỗi của `scripts/data_facts.py`**, vì `StratifiedGroupKFold` chia theo thứ tự sắp xếp của nhãn nhóm) | DATA_SPEC §6, D-23 |
 | UIT-ViSD4SA | `data/visd4sa.py` | `load_visd4sa(root, split) -> list[AspectComment]`; `AspectComment(text, pairs: frozenset[str], spans: list[Span], invalid_spans: int)` | DATA_SPEC §13 |
 | Manifest | `data/manifests.py` | `canonical_sha256(obj)`; `make_fold_manifests(train_df, groups) -> dict[str, dict[str, int]]`; `save_manifest(name, mapping) -> str` (trả hash); `load_manifest(name)`; `inner_split(fit_row_ids, labels, groups, fold_id, grouped) -> (fit, stop)` (`fold_id` là số thứ tự fold bắt đầu từ 0, đúng giá trị lưu trong manifest, nên `random_state = 1000 + fold_id`; `groups` là nhãn nhóm sản phẩm của `product_groups`; dòng theo thứ tự tệp Train) | ML_SPEC §5.1, §5.4 |
-| Tập tự xây dựng | `data/eval_sets.py` | `load_eval_manifest()`, `load_swap_manifest()` (kiểm SHA-256 byte tệp với DATA_SPEC §14.2, §14.6); `sample_product_order() -> list[str]` (tính lại thứ tự rút mẫu 40 sản phẩm đúng như `scripts/insight_data_facts.py`, kiểm khớp manifest; chỉ số 0–9 là dev); `exclude_eval_rows(df, subsets)` dùng cho mọi bảng ví dụ | DATA_SPEC §14 |
+| Tập tự xây dựng | `data/eval_sets.py` | `load_eval_manifest()`, `load_swap_manifest()` (kiểm SHA-256 byte tệp với DATA_SPEC §14.2, §14.6); `sample_product_order() -> list[str]` (tính lại thứ tự rút mẫu 40 sản phẩm đúng như `scripts/insight_data_facts.py`, kiểm khớp manifest; chỉ số 0–9 là dev); `load_anchor_manifest()` (kiểm SHA-256 với DATA_SPEC §16.2); `exclude_eval_rows(df, subsets)` dùng cho mọi bảng ví dụ, loại cả dòng VietTrust-Anchor cho đến khi A06 xong | DATA_SPEC §14, §16 |
 | Chuẩn hóa | `text/normalize.py` | `project_light_v1(text) -> str` (bước 1–3 của hồ sơ `project_light_v1`); `tone_normalize(text) -> str` (bảng trong `configs/text/tone_v1.yaml`, có hash); `has_letter(text) -> bool` | DATA_SPEC §9.1 |
 | Tách từ | `text/segment.py` | `class Segmenter` (bọc `py_vncorenlp`, chỉ `wseg`, đường dẫn tuyệt đối, khóa luồng); `segment(text) -> str`; `class CachedSegmenter(path)` (đọc cache `segmented_v1` theo `row_id`, dùng trên Kaggle) | DATA_SPEC §9.1, SYSTEM_SPEC §9.1 |
 | Đơn vị từ | `text/units.py` | `word_units(text, backbone) -> list[str]` (PhoBERT: từ đã tách; ViSoBERT/BamiBERT: token theo khoảng trắng của văn bản bước 3) | ML_SPEC §6.0 |
@@ -229,7 +229,7 @@ Mỗi việc ghi: **mã ROADMAP · tên · người · mức**, rồi các bư�
 
 ### Tuần 4 (19–24/10) — khởi động, dữ liệu, các câu hỏi phải gửi sớm
 
-Thứ tự trong tuần: T02, D10 ưu tiên sớm; D02 trước mọi việc code; D01 (đã xong), D08, D09; A01 (đã xong), A02 cuối tuần.
+Thứ tự trong tuần: T02, D10 ưu tiên sớm; D02 trước mọi việc code; D01 (đã xong), D08, D09, D13 (đã xong); A01 (đã xong), A02 cuối tuần.
 
 #### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT
 
@@ -239,7 +239,7 @@ Thứ tự trong tuần: T02, D10 ưu tiên sớm; D02 trước mọi việc cod
 
 **Xong khi:** đẩy thẳng lên `main` bị từ chối.
 
-#### D10 · Kiểm tra điều khoản của sàn · SV2 · MT
+#### D10 · Kiểm tra điều khoản của sàn · SV2 · MT — đã xong (23/10/2026): Tiki được phép có điều kiện, Shopee không (`decisions.md`)
 
 1. Chọn **một** sàn (Tiki hoặc Shopee) theo nguyên tắc DATA_SPEC §15.2.
 2. Đọc điều khoản sử dụng và `robots.txt`; chụp lại (lưu riêng tư) phần liên quan đến việc đọc trang sản phẩm và đánh giá công khai cho nghiên cứu phi thương mại.
@@ -251,12 +251,12 @@ Thứ tự trong tuần: T02, D10 ưu tiên sớm; D02 trước mọi việc cod
 #### D02 · Khung repo, phụ thuộc, CI · SV2 · TT
 
 1. Tạo `pyproject.toml` (package `reviewtrust`, `src/` layout, Python 3.11) với phụ thuộc lõi và các nhóm tùy chọn (extras):
-   - lõi: `pandas==3.0.5`, `numpy==2.5.3`, `scikit-learn==1.9.1`, `scipy`, `lightgbm`, `pyyaml`, `safetensors`, `py_vncorenlp==0.1.4`;
+   - lõi: `pandas==3.0.5`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `scipy==1.17.1`, `lightgbm`, `pyyaml`, `safetensors`, `py_vncorenlp==0.1.4`;
    - `ml`: `torch`, `transformers`, `tokenizers`, `sentencepiece`, `huggingface_hub`;
    - `serve`: `fastapi`, `uvicorn`, `pydantic>=2`, `python-multipart`, `httpx` (cần cho `TestClient`);
    - `dev`: `pytest`, `ruff`, `mypy`, `build`;
    - `e2e` (chỉ chạy trên máy, không chạy trong CI chính): `playwright`, `locust`.
-2. Ghim phiên bản `torch`, `transformers`, `tokenizers`, `lightgbm` bằng bản ổn định mới nhất tại thời điểm làm **mà cả ba xương sống nạp được**. Model card BamiBERT ghi ví dụ "Using transformers<=5.5.0" (REFERENCES V20). Trước khi chốt, chạy một script nhỏ nạp cả ba tokenizer và ba mô hình ở revision đã ghim, kiểm PhoBERT dùng tokenizer Python (`PhobertTokenizer`, `use_fast=False`) và mã hóa đúng một câu đã tách từ. Nếu một phiên bản không thỏa cả ba, chọn phiên bản cũ hơn thỏa cả ba. Sinh `requirements.lock` (`pip freeze` trong venv sạch có `.[ml,serve,dev]`), tạo `requirements-kaggle.txt` (mục 3.2) và ghi lý do chọn phiên bản vào `decisions.md`.
+2. Ghim phiên bản `torch`, `transformers`, `tokenizers`, `lightgbm` bằng bản ổn định mới nhất tại thời điểm làm **mà cả ba xương sống nạp được**. Model card BamiBERT ghi ví dụ "Using transformers<=5.5.0" (REFERENCES V20). Trước khi chốt, chạy một script nhỏ nạp cả ba tokenizer và ba mô hình ở revision đã ghim, kiểm PhoBERT dùng tokenizer Python (`PhobertTokenizer`, `use_fast=False`) và mã hóa đúng một câu đã tách từ. Nếu một phiên bản không thỏa cả ba, chọn phiên bản cũ hơn thỏa cả ba. Mọi bản ghim phải có wheel cho **CPython 3.11** (máy cá nhân, CI, Docker) **và 3.13** (Kaggle, mục 3.2) — kiểm bằng `pip install --dry-run --ignore-installed --only-binary=:all: --python-version 3.13 --platform manylinux_2_28_x86_64 --target <thư-mục-tạm> <danh-sách-ghim>` rồi lặp lại với `--python-version 3.11`; numpy 2.5 trở lên cần Python ≥ 3.12 nên không dùng (quyết định D-32). Sinh `requirements.lock` (`pip freeze` trong venv sạch có `.[ml,serve,dev]`), tạo `requirements-kaggle.txt` (mục 3.2) và ghi lý do chọn phiên bản vào `decisions.md`.
 3. Lấy **revision** (commit sha trên Hugging Face, ví dụ `huggingface_hub.model_info(id).sha`) của `vinai/phobert-base`, `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` và ghi vào `configs/backbones.yaml` ngay ở việc này, để mọi việc sau (D07, N01, N02) dùng cùng revision.
 4. Tạo khung thư mục theo SYSTEM_SPEC §1.1 với `__init__.py`, `constants.py`, `paths.py` (mục 4.1), `tests/` với một test kiểm tra `LABELS` và `PAIRS` (30 phần tử, đúng thứ tự).
 5. Thêm workflow `.github/workflows/ci.yml`: Python 3.11; cài `torch` bản **CPU** (`pip install torch==<bản ghim> --index-url https://download.pytorch.org/whl/cpu`) rồi `pip install -e ".[ml,serve,dev]"`; chạy `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow"`. Giữ `docs.yml` hiện có.
@@ -298,7 +298,7 @@ Không thêm thư viện ngoài danh sách.
 #### D08 · Tải UIT-ViSD4SA, kiểm hash · SV2 · TT
 
 1. Clone UIT-ViSD4SA bằng `git clone -c core.autocrlf=false ...` (các tệp `.jsonl` là văn bản; nếu Git đổi LF thành CRLF thì hash lệch) và tải `UIT-ViSFD.zip` (chỉ để kiểm chồng lấn) theo README "Quick start".
-2. Chạy `python -X utf8 -I scripts/insight_data_facts.py ...` với cả bốn tùy chọn (`--visfd`, `--vispam`, `--eval-manifest`, `--swap-manifest`) như trong README; so với `reproducibility/INSIGHT_DATA_FACTS.json` bằng lệnh so JSON như D01.
+2. Chạy `python -X utf8 -I scripts/insight_data_facts.py ...` với cả năm tùy chọn (`--visfd`, `--vispam`, `--eval-manifest`, `--swap-manifest`, `--anchor-manifest`) như trong README; so với `reproducibility/INSIGHT_DATA_FACTS.json` bằng lệnh so JSON như D01.
 3. Ghi commit hash của bản clone UIT-ViSD4SA vào `decisions.md` (DATA_SPEC §13.1).
 
 **Xong khi:** khớp hoàn toàn.
@@ -308,6 +308,16 @@ Không thêm thư viện ngoài danh sách.
 Hai manifest được sinh ngay trong lệnh của D08 (`data/manifests/viettrust_eval.json`, `data/manifests/viettrust_swap.json`). Script ghi hash của chúng vào `data/INSIGHT_DATA_FACTS.check.json` (`viettrust_eval_manifest_sha256`, `viettrust_swap_manifest_sha256`); so với DATA_SPEC §14.2 (`bfb25074…`) và §14.6 (`48b279c0…`), và tự tính lại SHA-256 byte tệp (`certutil -hashfile <tệp> SHA256` trên Windows, `sha256sum` trên Linux).
 
 **Xong khi:** hai hash khớp; hai tệp chỉ nằm trong `data/manifests/`.
+
+#### D13 · Manifest VietTrust-Anchor · SV1 · MT — đã xong (23/10/2026)
+
+Quyết định D-31 (`reproducibility/decisions.md`): 167 dòng ViSpamReviews Train của danh mục "Điện Thoai - Máy Tính", ngoài 40 sản phẩm VietTrust-Eval, phân tầng theo nhãn gốc (NO-SPAM 80, SPAM-1 cả 7 dòng hiện có, SPAM-2 40, SPAM-3 40), seed 2028. Nhóm gán nhãn mù các dòng này cùng lượt với VietTrust-Live để tách độ lệch người gán khỏi độ lệch thời gian (DATA_SPEC §15.4, §16). Manifest được rút **trước** EDA (D06) để không ai thấy nhãn của các dòng này trước khi gán.
+
+1. Lệnh của D08 có thêm `--anchor-manifest data/manifests/viettrust_anchor.json`; `viettrust_anchor_manifest_sha256` và SHA-256 byte tệp phải khớp DATA_SPEC §16.2 (`4a509cbc…`).
+2. A02: `exclude_eval_rows` loại cả các dòng của manifest này khỏi mọi bảng ví dụ có nhãn cho đến khi A06 xong; test bộ lọc với manifest giả.
+3. Nhãn chỉ gán ở A06 (sau `design-freeze`); không bao giờ dùng để sửa nhãn gốc, huấn luyện hay tinh chỉnh.
+
+**Xong khi:** hash khớp; tệp chỉ nằm trong `data/manifests/`.
 
 #### A01 · Thống nhất hướng dẫn gán nhãn · SV1 + SV2 · TT — đã xong (Issue #1)
 
@@ -327,7 +337,7 @@ Dùng **Label Studio** chạy local, không đưa dữ liệu lên dịch vụ n
 1. `scripts/annotation_export.py --task {aspect,match,type} --subset {calib,dev,test} --annotator SV1` (`calib` = 50 bình luận UIT-ViSD4SA Train của vòng hiệu chỉnh, chọn bằng seed 2026 theo hướng dẫn gán nhãn §7): tạo tệp nhập cho Label Studio từ manifest, **chỉ** gồm văn bản review, tên và danh mục sản phẩm (lượt khớp sản phẩm: trộn mục `own` và `swap` bằng seed cố định, ẩn cột `pairing`). Không xuất nhãn spam, không xuất dự đoán.
 2. Cấu hình giao diện Label Studio: lượt khía cạnh dùng `<Labels>` 30 nhãn `ASPECT#POLARITY` trên `<Text>`; lượt khớp dùng `<Choices>` `MATCH/MISMATCH/NONE`; lượt loại sản phẩm dùng `<Choices>` theo danh sách loại của hướng dẫn §10.
 3. `scripts/annotation_import.py`: đọc tệp xuất JSON của Label Studio, ghi JSON Lines đúng định dạng hướng dẫn §8 vào `data/annotations/`. **Lưu ý offset:** trình duyệt đếm vị trí theo UTF-16, còn hướng dẫn dùng vị trí theo code point Unicode; emoji chiếm 2 đơn vị UTF-16. Script phải đổi offset và kiểm `raw_text[start:end]` khớp đoạn được chọn; lệch thì báo lỗi, không tự sửa.
-4. `data/eval_sets.py`: `load_eval_manifest`, `load_swap_manifest`, `sample_product_order()` (tính `product_index` cho tệp `products.<người>.jsonl` theo hướng dẫn §8; kiểm khớp manifest) và `exclude_eval_rows`, kèm test cho bộ lọc.
+4. `data/eval_sets.py`: `load_eval_manifest`, `load_swap_manifest`, `sample_product_order()` (tính `product_index` cho tệp `products.<người>.jsonl` theo hướng dẫn §8; kiểm khớp manifest), `load_anchor_manifest` và `exclude_eval_rows` (loại cả dòng VietTrust-Anchor, DATA_SPEC §16.3), kèm test cho bộ lọc.
 
 **Kiểm tra:** test đổi offset với chuỗi có emoji (ví dụ "Pin 😍 trâu", nhãn ở "trâu"), chuỗi NFD, chuỗi có hai span.
 **Xong khi:** xuất → gán thử 5 câu tự viết → nhập ra JSONL đúng định dạng; test xanh.
@@ -344,7 +354,8 @@ Import: đổi offset UTF-16 của Label Studio sang offset code point, kiểm r
 ghi JSONL theo §8 (không chứa văn bản review). Viết tests/test_annotation_io.py với câu tự viết có emoji.
 Thêm data/eval_sets.py: load_eval_manifest, load_swap_manifest (kiểm SHA-256 với DATA_SPEC §14.2/§14.6),
 sample_product_order (thứ tự rút mẫu 40 sản phẩm đúng như scripts/insight_data_facts.py, kiểm khớp manifest;
-dùng để ghi product_index), exclude_eval_rows; test bằng manifest giả.
+dùng để ghi product_index), load_anchor_manifest, exclude_eval_rows (loại cả dòng VietTrust-Anchor);
+test bằng manifest giả.
 ```
 
 ### Tuần 5 (26–31/10) — G0: dữ liệu, fold, tiền xử lý, EDA
@@ -634,9 +645,9 @@ Viết tests/test_endtoend.py chỉ với sản phẩm giả tự viết, đủ 
 
 Kết thúc gán nhãn và thống nhất tập dev trước thứ Bảy 14/11; ghi κ vào `reproducibility/agreement.md`.
 
-#### D11 · Thu thập VietTrust-Live · SV2 · MT (chỉ khi D10 "được phép")
+#### D11 · Thu thập VietTrust-Live · SV2 · MT — đã xong (23/10/2026): 16 sản phẩm, 178 review (DATA_SPEC §15.6)
 
-`scripts/collect_live.py` theo DATA_SPEC §15.2: chọn 20 sản phẩm theo quy tắc cố định **viết trước khi thu**, tối đa 15 review mới nhất mỗi sản phẩm, một yêu cầu mỗi giây, User-Agent mô tả rõ, bỏ tên/ID/ảnh ngay khi nhận, che số điện thoại/email/URL; dữ liệu lưu riêng tư; `reproducibility/LIVE_FACTS.json` chỉ có số đếm, ngày và hash. Hoàn tất trước tuần 10.
+`scripts/collect_live.py` theo DATA_SPEC §15.2: chọn 20 sản phẩm theo quy tắc cố định **viết trước khi thu** (ghi sàn, URL danh mục, cách sắp xếp, ngày; bỏ sản phẩm có dưới 5 review có chữ — DATA_SPEC §15.2), tối đa 15 review mới nhất mỗi sản phẩm, một yêu cầu mỗi giây, User-Agent mô tả rõ, bỏ tên/ID/ảnh ngay khi nhận, che số điện thoại/email/URL; dữ liệu lưu riêng tư; `reproducibility/LIVE_FACTS.json` chỉ có số đếm, ngày và hash. Hoàn tất trước tuần 10.
 
 ### Tuần 8 (16–21/11) — G2a: chốt quy tắc và ReviewInsight
 
@@ -699,7 +710,7 @@ Mã hóa các mô tả của **Train** bằng `B*` **đóng băng** (đúng revi
 
 #### N17 · Dự đoán OOF cho VietTrust-Eval · SV1 · TT
 
-Trích **logit chưa hiệu chỉnh** `gcv3_product` seed 42 của M4 và M5 cho 386 dòng VietTrust-Eval từ các run N05/N07 (mỗi sản phẩm được dự đoán bởi mô hình chưa thấy nó). Lưu riêng tư kèm hash. Nhiệt độ `T` chỉ được áp dụng sau E02. Khi N10 quyết định mô hình chạy thật, dùng bộ tương ứng (ML_SPEC §17.2). **Giữ trọng số** của ba mô hình fold seed 42 trên `gcv3_product` của M4 và M5 đến hết sự kiện Test: nếu M5 được dùng, các cặp VietTrust-Swap được chấm bằng mô hình fold chưa thấy sản phẩm **nguồn**, với mô tả và danh mục của sản phẩm **đích** (ML_SPEC §17.7).
+Trích **logit chưa hiệu chỉnh** `gcv3_product` seed 42 của M4 và M5 cho 386 dòng VietTrust-Eval và 167 dòng VietTrust-Anchor (DATA_SPEC §16) từ các run N05/N07 (mỗi sản phẩm được dự đoán bởi mô hình chưa thấy nó). Lưu riêng tư kèm hash. Nhiệt độ `T` chỉ được áp dụng sau E02. Khi N10 quyết định mô hình chạy thật, dùng bộ tương ứng (ML_SPEC §17.2). **Giữ trọng số** của ba mô hình fold seed 42 trên `gcv3_product` của M4 và M5 đến hết sự kiện Test: nếu M5 được dùng, các cặp VietTrust-Swap được chấm bằng mô hình fold chưa thấy sản phẩm **nguồn**, với mô tả và danh mục của sản phẩm **đích** (ML_SPEC §17.7).
 
 #### N18 · Các phép biến đổi độ bền · SV1 · MT
 
@@ -727,7 +738,7 @@ Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). Kh
 
 #### A06 · Gán nhãn VietTrust-Live (sau tag `design-freeze`) · SV1 + SV2 · MT
 
-Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; khoảng 1,25 giờ mỗi người; κ và thống nhất; xong trước sự kiện Test (tuần 11).
+Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt trộn VietTrust-Live với 167 dòng VietTrust-Anchor (seed cố định, công cụ không cho biết mục nào là dòng cũ); khoảng 1,44 giờ mỗi người (345 mục: 178 Live + 167 Anchor); κ riêng cho mục Live và mục Anchor, rồi thống nhất; xong trước sự kiện Test (tuần 11).
 
 #### Chuẩn bị song song cho tuần 11–12 (SV2)
 
@@ -749,7 +760,7 @@ Trước đó: chạy `scripts/presegment.py` cho Dev/Test, VietTrust-Live và p
 
 #### E03 · Test ReviewGuard một lần · SV1 · TT (VietTrust-Live: MT)
 
-Chạy toàn bộ registry ReviewGuard (ML_SPEC §10.1) trên ViSpamReviews Test ở fp32, lưu xác suất/nhãn **một lần**, ghi hash tệp dự đoán; chạy VietTrust-Live bằng ReviewGuard chạy thật. Rồi các lát phụ đã đăng ký: 11 dòng chỉ có trong `P_raw`, phép biến đổi độ bền (E05), theo nền tảng/danh mục/độ dài, 28 dòng Test của sản phẩm chưa có trong Train (chỉ mô tả).
+Chạy toàn bộ registry ReviewGuard (ML_SPEC §10.1) trên ViSpamReviews Test ở fp32, lưu xác suất/nhãn **một lần**, ghi hash tệp dự đoán; chạy VietTrust-Live bằng ReviewGuard chạy thật và lập bảng phân rã RQ3c (a)–(d) với VietTrust-Anchor (DATA_SPEC §15.4; dự đoán của bước (b), (c) lấy từ N17). Rồi các lát phụ đã đăng ký: 11 dòng chỉ có trong `P_raw`, phép biến đổi độ bền (E05), theo nền tảng/danh mục/độ dài, 28 dòng Test của sản phẩm chưa có trong Train (chỉ mô tả).
 
 #### E07 · Test ReviewInsight một lần · SV2 · TT
 
@@ -841,7 +852,7 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 1. Kiểm đủ: `B*` và learning rate (N03); loss (N04); M4, M5 đủ hai chế độ, ba seed (N05, N07); đối chứng mô tả xáo và phân tích RQ1 (N08); `final_epochs` của M4 và M5 đã tính; quyết định promote M5 (N10); phép biến đổi độ bền và seed đã đóng băng (N18); registry Test (ML_SPEC §10.1) đã liệt kê; kế hoạch bootstrap và kiểm định không đổi (ML_SPEC §12).
 2. Ghi `reproducibility/freeze.md` mục G2: toàn bộ danh sách ML_SPEC §9 (G2), gồm phiên bản tiền xử lý và tách từ, hash fold manifest, revision xương sống, kiến trúc, loss, mọi siêu tham số, `final_epochs`, chính sách cửa sổ, phương pháp hiệu chỉnh và giải thích, ngữ nghĩa API, registry Test.
 3. Tag: `git tag -a design-freeze -m "G2: ReviewGuard design frozen"` và push tag.
-4. Từ đây mới được mở Dev ViSpamReviews (một lần, E02) và gán nhãn VietTrust-Live (A06).
+4. Từ đây mới được mở Dev ViSpamReviews (một lần, E02) và gán nhãn VietTrust-Live cùng VietTrust-Anchor (A06).
 
 ### 6.3 Sự kiện Test — tuần 11
 
@@ -918,7 +929,7 @@ VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:c
 
 | Tuần | Việc |
 |---|---|
-| 4 | T02, D10, D02, D01, D08, D09, A01, A02 |
+| 4 | T02, D10, D02, D01, D08, D09, D13, A01, A02 |
 | 5 | D03, D04, D05, D06, D07, A03, B01 |
 | 6 | B02, B03, B04, B05, B11, B07, B08, N01, N02, A04, B06 |
 | 7 | N03, N13, N14, B09, B12, A04, D11 |

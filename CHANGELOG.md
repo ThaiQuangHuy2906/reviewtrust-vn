@@ -1,5 +1,32 @@
 # Changelog
 
+## 4.2.0 — 2026-10-23
+
+Adds a small team-labelled anchor sample so the out-of-time check (RQ3c) can separate annotator shift from temporal shift, and fixes three gaps in the data protocol found in a dataset review before any modelling or annotation (D-31), and resolves an environment conflict (D-32). No earlier count, sample or manifest hash changes; only the recorded numpy version does.
+
+### Added
+
+- **VietTrust-Anchor** (DATA_SPEC §16): 167 `P_bench` Train rows of "Điện Thoai - Máy Tính" outside the 40 VietTrust-Eval products, stratified by corpus label (NO-SPAM 80, SPAM-1 7, SPAM-2 40, SPAM-3 40; seed 2028), drawn by `scripts/insight_data_facts.py --anchor-manifest`; manifest hash in DATA_SPEC §16.2 and `reproducibility/INSIGHT_DATA_FACTS.json` (`viettrust_anchor_*`). Labelled blind in the VietTrust-Live pass after G2 (≈ 42 min per person); never used to correct corpus labels or to train.
+- RQ3c four-step decomposition (DATA_SPEC §15.4): Test → anchor with product-group out-of-fold predictions against corpus labels → against team labels → Live. Descriptive, with product-cluster bootstrap intervals; H3c unchanged.
+- ROADMAP **D13** (anchor manifest, done); `validate_docs.py` checks the anchor counts, the manifest hash and the annotation time.
+- Claim precision and recall per polarity (strengths, weaknesses) as exploratory end-to-end metrics, computed only with at least 10 claims in the pool (ML_SPEC §17.4); C4 unchanged.
+
+### Changed
+
+- AGENTS rule 7: no labelled-example display shows anchor rows until VietTrust-Live labelling ends; rule 8a: anchor labels measure annotator shift only.
+- DATA_SPEC §15.2: Live products need at least 5 reviews with text; the rule records platform, listing URL, sort order and date; Live products take the category input "Điện Thoai - Máy Tính". §15.4: if Live comes from one platform, Test and anchor are also reported on that platform's rows.
+- Annotation guideline 3.3.0 (§11 covers the anchor; Live/anchor items stored by an opaque `item_id`); ROADMAP A02, A06, N17, E03 and the matching plan sections; time estimate for the Live pass ≈ 1.95 h per person.
+
+### Recorded
+
+- ROADMAP D10: Shopee's terms forbid robots and copying (not allowed); Tiki's terms, operating rules and `robots.txt` allow the small non-commercial study under conditions.
+- ROADMAP D11: VietTrust-Live collected from Tiki under a rule committed before the first request: 16 products, 178 reviews (2025-02 to 2026-10), phone/tablet quota short by 4 (DATA_SPEC §15.6, `reproducibility/LIVE_FACTS.json`, `scripts/collect_live.py`).
+- ROADMAP D08/D09 verified on 2026-10-23: UIT-ViSD4SA commit `0a503883101dd6ead3c55a4c4a3e382d35981c6a`, every hash and both earlier manifests match.
+
+### Fixed
+
+- D-32: the pinned numpy 2.5.3 required Python ≥ 3.12 while the project pins Python 3.11. Now Python 3.11 with `numpy==2.4.6` and `scipy==1.17.1` (wheels for CPython 3.11 and for Kaggle's Python 3.13); `INSIGHT_DATA_FACTS.json` regenerated in the project environment, only `numpy_version` changed; IMPLEMENTATION_PLAN 3.2 notes Kaggle's Python 3.13.
+
 ## 4.1.0 — 2026-10-18
 
 Adds the step-by-step implementation plan and fixes the inconsistencies found while writing it and in two independent reviews. The research design is unchanged; the spec edits below clarify procedures that were ambiguous.

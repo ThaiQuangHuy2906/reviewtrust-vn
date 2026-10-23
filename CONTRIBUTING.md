@@ -8,7 +8,7 @@
 git clone <repo-url> && cd reviewtrust-vn
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install pandas==3.0.5 numpy==2.5.3 scikit-learn==1.9.1   # đủ cho scripts/; đúng phiên bản đã sinh các tệp facts
+pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Python 3.11; đủ cho scripts/; đúng phiên bản đã sinh các tệp facts
 ```
 
 Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cài bằng `pip install -e ".[ml,serve,dev]"` (xem IMPLEMENTATION_PLAN mục 3.1 và việc D02). Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).

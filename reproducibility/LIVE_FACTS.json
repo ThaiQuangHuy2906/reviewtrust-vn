@@ -1,0 +1,73 @@
+{
+ "generator": "scripts/collect_live.py (VietTrust)",
+ "platform": "tiki",
+ "collected_on": "2026-10-23",
+ "rule": "reproducibility/decisions.md, ROADMAP D11",
+ "user_agent": "VietTrust-research/0.1 (non-commercial university ML course project; about 100 requests at 1 request per second)",
+ "min_seconds_between_requests": 1.1,
+ "requests_sent": 87,
+ "reviews_since": "2025-01-01",
+ "categories": [
+  {
+   "tiki_category_id": 1789,
+   "tiki_category": "Điện Thoại - Máy Tính Bảng",
+   "quota": 8,
+   "shortfall": 4,
+   "listed": 106,
+   "selected": 4,
+   "skipped_duplicate": 2,
+   "skipped_fewer_than_5_recent_text_reviews": 8,
+   "skipped_fewer_than_5_reviews_listed": 92
+  },
+  {
+   "tiki_category_id": 1846,
+   "tiki_category": "Laptop - Máy Vi Tính - Linh kiện",
+   "quota": 2,
+   "shortfall": 0,
+   "listed": 26,
+   "selected": 2,
+   "skipped_fewer_than_5_recent_text_reviews": 12,
+   "skipped_fewer_than_5_reviews_listed": 12
+  },
+  {
+   "tiki_category_id": 1815,
+   "tiki_category": "Thiết Bị Số - Phụ Kiện Số",
+   "quota": 10,
+   "shortfall": 0,
+   "listed": 25,
+   "selected": 10,
+   "skipped_fewer_than_5_recent_text_reviews": 8,
+   "skipped_fewer_than_5_reviews_listed": 7
+  }
+ ],
+ "products": 16,
+ "reviews": 178,
+ "reviews_per_product": {
+  "min": 5,
+  "median": 12.5,
+  "max": 15
+ },
+ "ratings": {
+  "1": 10,
+  "2": 1,
+  "3": 3,
+  "4": 13,
+  "5": 151
+ },
+ "review_months": {
+  "first": "2025-02",
+  "last": "2026-10"
+ },
+ "review_chars": {
+  "p50": 38,
+  "p90": 108
+ },
+ "placeholders_in_kept_reviews": {
+  "email": 0,
+  "url": 0,
+  "phone": 0
+ },
+ "products_with_description": 16,
+ "dataset_file": "data/live/viettrust_live.json (private)",
+ "dataset_sha256": "3768cb000acb25c71bc18ff77d4be3545a64b248e45ebd56e2bc20cdb585684a"
+}

@@ -4,7 +4,7 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.1.0` · **Date:** 2026-10-18 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample and its swap pairing are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
+**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample, its swap pairing and the annotator-shift anchor are drawn and VietTrust-Live is collected; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarises the submitted reviews; it does not certify the product or detect liars.
 
@@ -113,7 +113,7 @@ reviewtrust-vn/
 ```bash
 git clone <this-repo> && cd reviewtrust-vn
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install pandas==3.0.5 numpy==2.5.3 scikit-learn==1.9.1   # versions that produced the facts files
+pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Python 3.11; versions that produced the facts files
 git clone https://github.com/sonlam1102/vispamdetection.git data/raw/vispamdetection
 git -C data/raw/vispamdetection checkout 01a965c7dc67a1059153d2cfc26b681fc8b9cfb4
 git clone https://github.com/kimkim00/UIT-ViSD4SA.git data/raw/UIT-ViSD4SA
@@ -122,7 +122,7 @@ curl -L -o data/raw/UIT-ViSFD.zip https://raw.githubusercontent.com/LuongPhan/UI
 python -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_FACTS.check.json \
     --visfd data/raw/UIT-ViSFD.zip --vispam data/raw/vispamdetection \
     --eval-manifest data/manifests/viettrust_eval.json \
-    --swap-manifest data/manifests/viettrust_swap.json                              # must match reproducibility/INSIGHT_DATA_FACTS.json
+    --swap-manifest data/manifests/viettrust_swap.json \n    --anchor-manifest data/manifests/viettrust_anchor.json                          # must match reproducibility/INSIGHT_DATA_FACTS.json
 python -I scripts/validate_docs.py .                                                  # documentation checks
 ```
 

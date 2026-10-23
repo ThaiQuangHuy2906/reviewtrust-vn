@@ -21,7 +21,7 @@ ROOT = Path(sys.argv[1]).resolve()
 ARGS = sys.argv[2:]
 COURSE_PDF = Path(ARGS[ARGS.index("--course-pdf") + 1]) if "--course-pdf" in ARGS else None
 WRITE = ARGS[ARGS.index("--write") + 1] if "--write" in ARGS else None
-VERSION = "4.1.0"
+VERSION = "4.2.0"
 CORE = ["README.md", "AGENTS.md", "docs/PROJECT_SPEC.md", "docs/DATA_SPEC.md",
         "docs/ML_SPEC.md", "docs/SYSTEM_SPEC.md", "docs/DELIVERABLES.md", "docs/REFERENCES.md",
         "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md", "docs/IMPLEMENTATION_PLAN.md"]
@@ -68,7 +68,7 @@ for p in md_files:
 for rel in ["README.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md", ".gitignore",
             "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md", "docs/IMPLEMENTATION_PLAN.md", "reproducibility/decisions.md",
             "reproducibility/DATA_FACTS.json", "reproducibility/INSIGHT_DATA_FACTS.json", "scripts/data_facts.py",
-            "scripts/insight_data_facts.py", "docs/annotation/HUONG_DAN_GAN_NHAN.md", "docs/history/MERGE_v3.0.0_VI.md",
+            "scripts/insight_data_facts.py", "reproducibility/LIVE_FACTS.json", "scripts/collect_live.py", "docs/annotation/HUONG_DAN_GAN_NHAN.md", "docs/history/MERGE_v3.0.0_VI.md",
             "docs/proposal/main.tex", "docs/proposal/main_en.tex",
             "docs/proposal/VietTrust_Proposal.pdf", "docs/proposal/VietTrust_Proposal_EN.pdf",
             "docs/course/course_requirements.pdf"]:
@@ -257,6 +257,32 @@ hours = lambda n_rev, n_match, calib=0: (45 * (n_rev + calib) + 10 * n_match) / 
 check("annotation_hours", (f"{hours(386, 772):.1f}", f"{hours(386, 772, 50):.1f}", f"{hours(302, 604):.1f}", f"{300 * 15 / 3600:.2f}") == ("7.0", "7.6", "5.5", "1.25")
       and "≈ 7.0 hours (≈ 7.6 hours" in data_spec and "≈ 5.5 hours" in data_spec and "≈ 1.25 hours" in data_spec)
 check("viettrust_eval_pool_listed", all(f"{pool[k]:,}" in data_spec for k in ["rows", "products", "eligible_products", "rows_in_eligible_products"]), pool)
+# VietTrust-Anchor (DATA_SPEC §16, D-31): pool and sample rows, platform split, hash, seed and annotation time
+ap, asm = ins["viettrust_anchor_pool"], ins["viettrust_anchor_sample"]
+for name, d, products in [("Pool", ap["labels"], ap["products"]), ("Sample", asm, asm["products"])]:
+    row = f"| {name} | {products:,} | {d['total']:,} | {d['NO-SPAM']:,} | {d['SPAM-1']:,} | {d['SPAM-2']:,} | {d['SPAM-3']:,} |"
+    check(f"viettrust_anchor_row_listed:{name}", row in data_spec, row)
+check("viettrust_anchor_pool_excludes_eval", ap["rows"] == pool["rows"] - 386 and ap["products"] == pool["products"] - 40, ap)
+check("viettrust_anchor_quota", all(asm[k] == min(q, ap["labels"][k]) for k, q in ins["viettrust_anchor_design"]["quota_per_label"].items()), asm)
+byp = ins["viettrust_anchor_sample_by_platform"]
+check("viettrust_anchor_platforms_sum", all(byp["shopee"][k] + byp["tiki"][k] == asm[k] for k in ["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3", "total"]), byp)
+for plat, label in [("shopee", "Shopee"), ("tiki", "Tiki")]:
+    d = byp[plat]
+    row = f"| Sample, {label} | — | {d['total']} | {d['NO-SPAM']} | {d['SPAM-1']} | {d['SPAM-2']} | {d['SPAM-3']} |"
+    check(f"viettrust_anchor_platform_row_listed:{plat}", row in data_spec, row)
+check("viettrust_anchor_manifest_hash_listed", ins["viettrust_anchor_manifest_sha256"] in data_spec)
+check("viettrust_anchor_seed_2028", ins["viettrust_anchor_design"]["seed"] == 2028 and "default_rng(2028)" in data_spec)
+check("anchor_annotation_time", (f"{asm['total'] * 15 / 60:.0f}", f"{(300 + asm['total']) * 15 / 3600:.2f}") == ("42", "1.95")
+      and "≈ 42 minutes" in data_spec and "≈ 1.95 hours" in data_spec)
+# VietTrust-Live (DATA_SPEC §15.6, ROADMAP D11): the collected set described in the spec matches LIVE_FACTS.json
+live = json.loads((ROOT / "reproducibility/LIVE_FACTS.json").read_text(encoding="utf-8"))
+for c in live["categories"]:
+    row = f"| {c['tiki_category']} | {c['tiki_category_id']} | {c['quota']} | {c['listed']} | {c['selected']} | {c['shortfall']} |"
+    check(f"live_category_row_listed:{c['tiki_category_id']}", row in data_spec, row)
+check("live_totals", sum(c["selected"] for c in live["categories"]) == live["products"] and sum(c["quota"] for c in live["categories"]) == 20
+      and live["reviews"] <= 300 and f"{live['products']} products and {live['reviews']} reviews" in data_spec, live["reviews"])
+check("live_hash_listed", live["dataset_sha256"] in data_spec)
+check("live_pass_time", f"{(live['reviews'] + asm['total']) * 15 / 3600:.2f}" == "1.44" and "≈ 1.44 hours" in data_spec)
 
 # Aggregation fixtures (aggregate_v1, PROJECT_SPEC §6.3) recomputed from their definition
 M_MIN = 2

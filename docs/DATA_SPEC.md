@@ -1,10 +1,10 @@
 # VietTrust — Data Specification
 
-**Contract version:** 4.1.0 · **Date:** 2026-10-18 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample and the VietTrust-Swap pairing by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** every number marked ✔ was computed from the real artifact — ViSpamReviews by [`scripts/data_facts.py`](../scripts/data_facts.py) (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)), UIT-ViSD4SA, the VietTrust-Eval sample, the VietTrust-Swap pairing and the VietTrust-Anchor sample by [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
 
 This file controls data facts. If a downloaded artifact disagrees with it, stop, record the discrepancy, regenerate the facts file and update this file before training.
 
-VietTrust uses two public datasets and builds two of its own, each for one job:
+VietTrust uses two public datasets and builds three of its own, each for one job:
 
 | Dataset | Job | Sections |
 |---|---|---|
@@ -12,6 +12,7 @@ VietTrust uses two public datasets and builds two of its own, each for one job:
 | UIT-ViSD4SA | Train and evaluate ReviewInsight (aspect × sentiment) | §13 |
 | VietTrust-Eval (team-annotated, private) | In-domain evaluation of ReviewInsight, of MatchGate and of the end-to-end product report; includes the VietTrust-Swap stress test | §14 |
 | VietTrust-Live (team-collected and annotated, private) | Out-of-time check of ReviewGuard on recent marketplace reviews; demo products | §15 |
+| VietTrust-Anchor (team-annotated ViSpamReviews Train rows, private) | Separates annotator shift from temporal shift in the VietTrust-Live comparison | §16 |
 
 ## 1. Sources
 
@@ -220,7 +221,7 @@ At serving time, missing or unusable descriptions route to M4 with a warning (SY
 ## 11. Rights and privacy
 
 - The repository README states the data is for research purposes; the repository has no LICENSE file; the Hugging Face copies are gated. Use the data only for this course study, cite both papers, and do not redistribute rows.
-- The same rules apply to UIT-ViSD4SA (§13.4) and to VietTrust-Eval, whose annotations are derived from ViSpamReviews rows (§14.5).
+- The same rules apply to UIT-ViSD4SA (§13.4) and to VietTrust-Eval and VietTrust-Anchor, whose annotations are derived from ViSpamReviews rows (§14.5, §16.5).
 - Never commit raw or processed rows, row-level predictions, duplicate hashes or row-level product keys. Never bake data into the Docker image or frontend.
 - `vinai/phobert-base` is MIT-licensed. `vinai/phobert-base-v2` is AGPL-3.0 and must not be swapped in without a licensing decision. `Qualcomm-AI-Research/BamiBERT` is released under BSD-3-Clause-Clear plus the Qualcomm responsible-AI licence (research and educational use). `uitnlp/visobert` names no licence on its model card; its paper says it is available for research purposes. Training and evaluating it in this non-commercial study is research use; serving it in the public demo needs a recorded confirmation (ROADMAP D12: ask the authors, or record the card's terms). If that is not obtained, the deployed app ships M4 on the clearly licensed backbone with the higher `cv3_row` screen score (PhoBERT-base or BamiBERT; its seed-42 refit is in the Test registry, ML_SPEC §10.1). This fallback is fixed and recorded at the design freeze G2, never chosen from Test results; it is then calibrated on Dev like M4 (ML_SPEC §8), and ViSoBERT stays a reported research result. The app's model page states the licence of the shipped backbone.
 - Trained weights are derived from research-only data: share them privately with the instructor (private Kaggle dataset or private Drive link), not as a public model card.
@@ -230,7 +231,7 @@ At serving time, missing or unusable descriptions route to M4 with a warning (SY
 
 | Public in the repository | Private (`data/`, `artifacts/` or private storage) |
 |---|---|
-| Schema description, aggregate counts, `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, fold- and sample-manifest **hashes**, annotation guideline, agreement statistics, configs, aggregate metrics, figures without raw text | Raw/processed rows, fold manifests with row IDs, the VietTrust-Eval and VietTrust-Swap manifests and annotations, VietTrust-Live rows and labels, product keys per row, predictions, logits, duplicate lists, access tokens |
+| Schema description, aggregate counts, `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, fold- and sample-manifest **hashes**, annotation guideline, agreement statistics, configs, aggregate metrics, figures without raw text | Raw/processed rows, fold manifests with row IDs, the VietTrust-Eval, VietTrust-Swap and VietTrust-Anchor manifests and annotations, VietTrust-Live rows and labels, product keys per row, predictions, logits, duplicate lists, access tokens |
 
 `.gitignore` is not a security control; run a secret and data scan before every release (SYSTEM_SPEC §6, §9.3).
 
@@ -381,19 +382,87 @@ ViSpamReviews was collected around 2021. VietTrust-Live is a small set of **rece
 ### 15.2 Collection (gate: terms check first)
 
 1. **Terms check before any request.** Read the marketplace's terms of use and `robots.txt`, check whether its public product and review endpoints may be read for non-commercial research, and record the result, date and links in `reproducibility/decisions.md`. If reading is not allowed, stop: VietTrust-Live and the import feature are dropped and RQ3c is reported as untested (PROJECT_SPEC §5).
-2. **Scope.** 20 products from the category closest to "Điện Thoai - Máy Tính" (phones, computers, accessories), chosen by a fixed rule written before collection (for example the first 20 products of a public category listing on a recorded date, skipping duplicates); for each product, its name, category, description and at most 15 most recent reviews with text: at most 300 reviews.
+2. **Scope.** 20 products from the category closest to "Điện Thoai - Máy Tính" (phones, computers, accessories), chosen by a fixed rule written before collection (for example the first 20 products of a public category listing on a recorded date, skipping duplicates and products with fewer than 5 reviews with text, the VietTrust-Eval threshold of §14.2); for each product, its name, category, description and at most 15 most recent reviews with text: at most 300 reviews. The rule records the platform, the listing URL, its sort order and the date. Every Live product takes the category input "Điện Thoai - Máy Tính"; a missing or unusable description routes to M4 as in §10.
 3. **Politeness.** Only public pages or endpoints that need no login; at most one request per second; a descriptive User-Agent; no circumvention of any limit; the raw responses are kept privately for reproducibility.
 4. **Personal data.** Keep only review text, star rating, date and product fields. Drop reviewer names, user IDs, avatars, images and order data on ingestion; replace phone numbers, emails and URLs in review text with placeholders. The same rule applies to the app's import feature, which keeps nothing after the response.
 5. **Fingerprint.** Store the SHA-256 of the cleaned set and the collection date in `reproducibility/LIVE_FACTS.json` (counts only, no text).
 
 ### 15.3 Labels
 
-Both annotators label every review with one of the four ViSpamReviews classes, following the definitions in §4 and the class examples of the v1 paper, **blind to model predictions**; then Cohen's κ and adjudication. About 15 seconds per review: ≤ 300 reviews ≈ 1.25 hours per person. Labelling happens after G2 and before the Test event, like any test set.
+Both annotators label every review with one of the four ViSpamReviews classes, following the definitions in §4 and the class examples of the v1 paper, **blind to model predictions**; then Cohen's κ and adjudication. About 15 seconds per review: ≤ 300 reviews ≈ 1.25 hours per person. Labelling happens after G2 and before the Test event, like any test set. The 167 VietTrust-Anchor rows (§16) are mixed into the same pass and shuffled with a fixed seed, so the annotators cannot tell which items are corpus rows: ≤ 467 items ≈ 1.95 hours per person.
 
 ### 15.4 Use and limits
 
-Evaluated once in the Test event with the frozen runtime ReviewGuard: macro-F1 and per-class F1 with product-bootstrap intervals, compared with the Test-set result (RQ3c). The team's labels follow the same guideline as the corpus but are made by different people at a different time, so a drop mixes temporal shift with annotator shift; the report says so and reports κ. With at most 300 reviews and very few `SPAM-1`, per-class results for rare classes are descriptive only.
+Evaluated once in the Test event with the frozen runtime ReviewGuard: macro-F1 and per-class F1 with product-bootstrap intervals, compared with the Test-set result (RQ3c). The team's labels follow the same guideline as the corpus but are made by different people at a different time, and Live products are new to the model while 99.3% of Test rows come from Train products (§6). A drop between Test and Live therefore mixes three shifts. VietTrust-Anchor (§16) separates them; every row below uses the frozen runtime recipe:
+
+| Step | Rows | Labels | Predictions | Differs from the previous step by |
+|---|---|---|---|---|
+| (a) | ViSpamReviews Test | Corpus | Runtime model | — |
+| (b) | VietTrust-Anchor | Corpus | `gcv3_product` out-of-fold, as for VietTrust-Eval (ML_SPEC §17.2) | Unseen products, one category, fold models |
+| (c) | VietTrust-Anchor | Team (adjudicated) | Same as (b) | Annotators |
+| (d) | VietTrust-Live | Team (adjudicated) | Runtime model | Time (2021 → 2026), plus fold model vs runtime model |
+
+Anchor values are weighted back to the label distribution of the anchor pool (weight of a row = pool count of its corpus label ÷ sample count of that label, §16.2), so (b) and (c) estimate the category's natural mix. Each value and the differences (c) − (b) and (d) − (c) get product-cluster bootstrap intervals (2,000 replicates, seed 2026). The decomposition is descriptive: no significance test, and H3c stays the comparison of (d) with (a). If Live comes from one platform, (a), (b) and (c) are also reported on that platform's rows. The report gives κ for both sets. With at most 300 reviews and very few `SPAM-1`, per-class results for rare classes are descriptive only.
 
 ### 15.5 Privacy and rights
 
 The collected reviews are private research data: never committed, never shown on the public demo page and never redistributed. The public demo uses team-written example products; the import feature processes a user-supplied product link on request and stores nothing.
+
+### 15.6 Collected set (frozen)
+
+✔ Collected from Tiki on 2026-10-23 by [`scripts/collect_live.py`](../scripts/collect_live.py) under the rule committed before the first request (`reproducibility/decisions.md`, ROADMAP D10 and D11); counts in [`reproducibility/LIVE_FACTS.json`](../reproducibility/LIVE_FACTS.json). 87 requests, none refused.
+
+| Tiki category | ID | Quota | Listed items examined | Selected | Shortfall |
+|---|---:|---:|---:|---:|---:|
+| Điện Thoại - Máy Tính Bảng | 1789 | 8 | 106 | 4 | 4 |
+| Laptop - Máy Vi Tính - Linh kiện | 1846 | 2 | 26 | 2 | 0 |
+| Thiết Bị Số - Phụ Kiện Số | 1815 | 10 | 25 | 10 | 0 |
+
+✔ 16 products and 178 reviews (5 to 15 per product, median 12.5), written between 2025-02 and 2026-10; ratings 1★ 10, 2★ 1, 3★ 3, 4★ 13, 5★ 151; review length p50 38 and p90 108 characters (Train: 93 and 262, §8); every product has a description; no phone number, email or URL was found in the kept review texts. Dataset SHA-256 (private file `data/live/viettrust_live.json`): `3768cb000acb25c71bc18ff77d4be3545a64b248e45ebd56e2bc20cdb585684a`.
+
+The phone and tablet listing had only 4 eligible products (92 of its 106 items had fewer than 5 reviews), so the set holds 4 phones or tablets, 2 computers and 10 accessories instead of 8/2/10; the rule was not relaxed. The VietTrust-Live pass of §15.3 therefore has 178 + 167 = 345 items ≈ 1.44 hours per person. The set cannot be re-collected identically (listings and reviews change), so the private file with this hash is the dataset; keep a private backup.
+
+## 16. Annotator-shift anchor: VietTrust-Anchor
+
+### 16.1 Purpose
+
+VietTrust-Live is labelled by the team, the corpus by its authors. VietTrust-Anchor is a sample of ViSpamReviews Train rows that the team labels in the same blind pass as VietTrust-Live, so the gap between the team's labels and the corpus labels can be measured on 2021 text and separated from the temporal shift (§15.4, RQ3c). It also gives an independent estimate of how far the team's reading of the guideline differs from the authors' (κ ≈ 0.68 in the corpus, §4). It is never used to correct a corpus label (§4), to train, to tune or to choose anything.
+
+### 16.2 Sample (frozen)
+
+✔ Drawn by `scripts/insight_data_facts.py` (seed 2028, decision D-31) from `P_bench` **Train** rows of `category = "Điện Thoai - Máy Tính"`, the category of VietTrust-Eval and VietTrust-Live, after removing every row of the 40 VietTrust-Eval products. Stratified by corpus label with quotas NO-SPAM 80 and 40 per spam class (all rows when fewer exist): for each label in the order NO-SPAM, SPAM-1, SPAM-2, SPAM-3, `numpy.random.default_rng(2028).choice` over that label's row IDs in file order, without replacement; the same generator then permutes the list, so the manifest order reveals no label.
+
+✔ Composition (ViSpamReviews gold labels):
+
+| Set | Products | Rows | NO-SPAM | SPAM-1 | SPAM-2 | SPAM-3 |
+|---|---:|---:|---:|---:|---:|---:|
+| Pool | 179 | 1,256 | 956 | 7 | 89 | 204 |
+| Sample | 97 | 167 | 80 | 7 | 40 | 40 |
+| Sample, Shopee | — | 73 | 27 | 4 | 12 | 30 |
+| Sample, Tiki | — | 94 | 53 | 3 | 28 | 10 |
+
+The pool holds only 7 SPAM-1 rows, so all of them are in the sample and SPAM-1 agreement is descriptive only. Weights back to the pool distribution (§15.4): NO-SPAM 956/80, SPAM-1 7/7, SPAM-2 89/40, SPAM-3 204/40.
+
+✔ Manifest SHA-256 (row IDs only, in sample order; private file `data/manifests/viettrust_anchor.json`): `4a509cbc2147c6d81075ca5e8c1f6f0f9aa5ddfa944c91b24776796dfb9e78b3`.
+
+### 16.3 Labels
+
+1. Same unit, classes and guideline section as VietTrust-Live (§15.3; annotation guideline §11): one of the four ViSpamReviews classes per row.
+2. Both annotators label **blind** to the corpus label, to every model prediction and to each other, **after G2** and in the single shuffled VietTrust-Live pass (§15.3). The tool shows only the review text, the product name and the category, and never marks which items are corpus rows. About 15 seconds per row: 167 rows ≈ 42 minutes per person.
+3. Until anchor labelling ends, no labelled-example display (EDA example tables, top n-grams with examples, error-analysis samples) shows anchor rows; the filter that excludes VietTrust-Eval rows (§14.3 item 4) also reads this manifest.
+4. Cohen's κ between the two annotators, then adjudication as for VietTrust-Live. The adjudicated label is the team label.
+5. The anchor is labelled only if VietTrust-Live is labelled; when VietTrust-Live is dropped or cut (PROJECT_SPEC §5), the manifest stays recorded and unused.
+
+### 16.4 Use
+
+| Output | Definition |
+|---|---|
+| Team-vs-corpus agreement | Confusion matrix of team labels against corpus labels; per corpus class, the share of rows whose team label equals the corpus label, with Wilson 95% intervals and supports (stratification does not bias these shares) |
+| Team-label macro-F1 | Macro-F1 of team labels scored against corpus labels, with the §16.2 weights |
+| RQ3c decomposition | Steps (b) and (c) of §15.4 |
+
+Every anchor number is reported next to its support and is descriptive. The report states the limits: the rows are older than the Live reviews, so an annotator may recognise their style; the anchor covers one category; the out-of-fold models of step (b) trained on two thirds of Train, and these rows took part in the cross-validation that chose the ReviewGuard recipe (the same mild selection effect as ML_SPEC §17.2).
+
+### 16.5 Privacy
+
+The manifest, the team labels and any per-row output are private (§12). Report only aggregate numbers and redacted, paraphrased examples.

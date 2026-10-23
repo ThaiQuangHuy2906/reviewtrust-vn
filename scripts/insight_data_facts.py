@@ -3,9 +3,10 @@
 Usage:
     python -I scripts/insight_data_facts.py <UIT-ViSD4SA clone> reproducibility/INSIGHT_DATA_FACTS.json \
         [--visfd path/to/UIT-ViSFD.zip] [--vispam path/to/vispamdetection clone] \
-        [--eval-manifest data/manifests/viettrust_eval.json] [--swap-manifest data/manifests/viettrust_swap.json]
+        [--eval-manifest data/manifests/viettrust_eval.json] [--swap-manifest data/manifests/viettrust_swap.json] \
+        [--anchor-manifest data/manifests/viettrust_anchor.json]
 
-Inputs (DATA_SPEC §13, §14):
+Inputs (DATA_SPEC §13, §14, §16):
   * UIT-ViSD4SA clone: reads data/{train,dev,test}.jsonl (one JSON object per line: text, labels).
   * --visfd: UIT-ViSFD.zip (Train.csv, Dev.csv, Test.csv); only used to measure text overlap with UIT-ViSD4SA.
   * --vispam: ViSpamReviews author clone at the pinned commit; used for the cross-corpus overlap check and
@@ -14,6 +15,9 @@ Inputs (DATA_SPEC §13, §14):
     SHA-256 and aggregate counts go into the public JSON.
   * --swap-manifest: private output path for the VietTrust-Swap pairing (DATA_SPEC §14.6): every sampled review
     paired with one other product of the same subset. Only its SHA-256 and label-free counts are published.
+  * --anchor-manifest: private output path for the VietTrust-Anchor sample (DATA_SPEC §16): P_bench Train rows of the
+    same category outside the 40 VietTrust-Eval products, stratified by ViSpamReviews label, in shuffled order. Only
+    its SHA-256 and aggregate counts are published.
 
 Statistics that could influence modelling choices (pair counts, conflicting polarities, lengths) are computed on
 the UIT-ViSD4SA Train split only. For Dev and Test the script publishes only aggregate sizes and per-aspect comment
@@ -44,12 +48,15 @@ def opt(name: str) -> str | None:
 
 VISFD, VISPAM = opt("--visfd"), opt("--vispam")
 EVAL_MANIFEST, SWAP_MANIFEST = opt("--eval-manifest"), opt("--swap-manifest")
+ANCHOR_MANIFEST = opt("--anchor-manifest")
 SPLITS = ["train", "dev", "test"]
 ASPECTS = ["SCREEN", "CAMERA", "FEATURES", "BATTERY", "PERFORMANCE", "STORAGE", "DESIGN", "PRICE", "GENERAL", "SER&ACC"]
 POLARITIES = ["POSITIVE", "NEUTRAL", "NEGATIVE"]
 EVAL_CATEGORY = "Điện Thoai - Máy Tính"   # spelling as in ViSpamReviews
 EVAL_MIN_TRAIN_ROWS, EVAL_N_PRODUCTS, EVAL_N_DEV, EVAL_SEED = 5, 40, 10, 2026
 SWAP_SEED = 2027
+ANCHOR_SEED = 2028
+ANCHOR_QUOTA = {"NO-SPAM": 80, "SPAM-1": 40, "SPAM-2": 40, "SPAM-3": 40}   # rows per label; all rows if fewer exist
 
 
 def norm(t: str) -> str:
@@ -202,6 +209,32 @@ if VISPAM:
     if SWAP_MANIFEST:
         Path(SWAP_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
         Path(SWAP_MANIFEST).write_bytes(swap_manifest)
+
+    # VietTrust-Anchor (DATA_SPEC §16): corpus rows that the team labels blind, mixed into the VietTrust-Live pass, to
+    # separate annotator shift from temporal shift (RQ3c). One generator draws each label stratum in turn (row IDs in
+    # file order), then permutes the whole list, so the manifest order reveals no label.
+    an_pool = pool[~pool.product_key.isin(subset)]
+    an_rng = np.random.default_rng(ANCHOR_SEED)
+    picked: list = []
+    for i, name in enumerate(names):
+        cand = np.array(an_pool.row_id[an_pool.spam_label == i].tolist(), dtype=object)
+        picked += list(an_rng.choice(cand, size=min(ANCHOR_QUOTA[name], len(cand)), replace=False))
+    picked = [picked[i] for i in an_rng.permutation(len(picked))]
+    an = an_pool.set_index("row_id").loc[picked]
+    an_platform = np.where(an.link.str.contains("tiki.vn"), "tiki", "shopee")
+    F["viettrust_anchor_design"] = {"source": "P_bench Train", "category": EVAL_CATEGORY,
+                                    "excluded": "every row of the 40 VietTrust-Eval products",
+                                    "quota_per_label": ANCHOR_QUOTA, "seed": ANCHOR_SEED,
+                                    "sampler": "for each label in order NO-SPAM, SPAM-1, SPAM-2, SPAM-3: numpy.random.default_rng(seed).choice(row IDs of that label in file order, min(quota, available), replace=False); the same generator then permutes the list"}
+    F["viettrust_anchor_pool"] = {"rows": len(an_pool), "products": int(an_pool.product_key.nunique()),
+                                  "labels": lab(an_pool)}
+    F["viettrust_anchor_sample"] = lab(an) | {"products": int(an.product_key.nunique())}
+    F["viettrust_anchor_sample_by_platform"] = {p: lab(an[an_platform == p]) for p in ["shopee", "tiki"]}
+    anchor_manifest = json.dumps([{"row_id": r} for r in picked], ensure_ascii=False).encode()
+    F["viettrust_anchor_manifest_sha256"] = sha_bytes(anchor_manifest)
+    if ANCHOR_MANIFEST:
+        Path(ANCHOR_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
+        Path(ANCHOR_MANIFEST).write_bytes(anchor_manifest)
 
 OUT.write_text(json.dumps(F, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")  # LF on every OS
 print(json.dumps({k: F[k] for k in F if not k.endswith("files")}, ensure_ascii=False)[:3000])
