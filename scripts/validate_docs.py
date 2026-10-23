@@ -68,7 +68,7 @@ for p in md_files:
 for rel in ["README.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md", ".gitignore",
             "docs/PROJECT_GUIDE_VI.md", "docs/ROADMAP.md", "docs/IMPLEMENTATION_PLAN.md", "reproducibility/decisions.md",
             "reproducibility/DATA_FACTS.json", "reproducibility/INSIGHT_DATA_FACTS.json", "scripts/data_facts.py",
-            "scripts/insight_data_facts.py", "docs/annotation/HUONG_DAN_GAN_NHAN.md", "docs/history/MERGE_v3.0.0_VI.md",
+            "scripts/insight_data_facts.py", "reproducibility/LIVE_FACTS.json", "scripts/collect_live.py", "docs/annotation/HUONG_DAN_GAN_NHAN.md", "docs/history/MERGE_v3.0.0_VI.md",
             "docs/proposal/main.tex", "docs/proposal/main_en.tex",
             "docs/proposal/VietTrust_Proposal.pdf", "docs/proposal/VietTrust_Proposal_EN.pdf",
             "docs/course/course_requirements.pdf"]:
@@ -274,6 +274,15 @@ check("viettrust_anchor_manifest_hash_listed", ins["viettrust_anchor_manifest_sh
 check("viettrust_anchor_seed_2028", ins["viettrust_anchor_design"]["seed"] == 2028 and "default_rng(2028)" in data_spec)
 check("anchor_annotation_time", (f"{asm['total'] * 15 / 60:.0f}", f"{(300 + asm['total']) * 15 / 3600:.2f}") == ("42", "1.95")
       and "≈ 42 minutes" in data_spec and "≈ 1.95 hours" in data_spec)
+# VietTrust-Live (DATA_SPEC §15.6, ROADMAP D11): the collected set described in the spec matches LIVE_FACTS.json
+live = json.loads((ROOT / "reproducibility/LIVE_FACTS.json").read_text(encoding="utf-8"))
+for c in live["categories"]:
+    row = f"| {c['tiki_category']} | {c['tiki_category_id']} | {c['quota']} | {c['listed']} | {c['selected']} | {c['shortfall']} |"
+    check(f"live_category_row_listed:{c['tiki_category_id']}", row in data_spec, row)
+check("live_totals", sum(c["selected"] for c in live["categories"]) == live["products"] and sum(c["quota"] for c in live["categories"]) == 20
+      and live["reviews"] <= 300 and f"{live['products']} products and {live['reviews']} reviews" in data_spec, live["reviews"])
+check("live_hash_listed", live["dataset_sha256"] in data_spec)
+check("live_pass_time", f"{(live['reviews'] + asm['total']) * 15 / 3600:.2f}" == "1.44" and "≈ 1.44 hours" in data_spec)
 
 # Aggregation fixtures (aggregate_v1, PROJECT_SPEC §6.3) recomputed from their definition
 M_MIN = 2

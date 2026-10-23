@@ -239,7 +239,7 @@ Thứ tự trong tuần: T02, D10 ưu tiên sớm; D02 trước mọi việc cod
 
 **Xong khi:** đẩy thẳng lên `main` bị từ chối.
 
-#### D10 · Kiểm tra điều khoản của sàn · SV2 · MT
+#### D10 · Kiểm tra điều khoản của sàn · SV2 · MT — đã xong (23/10/2026): Tiki được phép có điều kiện, Shopee không (`decisions.md`)
 
 1. Chọn **một** sàn (Tiki hoặc Shopee) theo nguyên tắc DATA_SPEC §15.2.
 2. Đọc điều khoản sử dụng và `robots.txt`; chụp lại (lưu riêng tư) phần liên quan đến việc đọc trang sản phẩm và đánh giá công khai cho nghiên cứu phi thương mại.
@@ -645,7 +645,7 @@ Viết tests/test_endtoend.py chỉ với sản phẩm giả tự viết, đủ 
 
 Kết thúc gán nhãn và thống nhất tập dev trước thứ Bảy 14/11; ghi κ vào `reproducibility/agreement.md`.
 
-#### D11 · Thu thập VietTrust-Live · SV2 · MT (chỉ khi D10 "được phép")
+#### D11 · Thu thập VietTrust-Live · SV2 · MT — đã xong (23/10/2026): 16 sản phẩm, 178 review (DATA_SPEC §15.6)
 
 `scripts/collect_live.py` theo DATA_SPEC §15.2: chọn 20 sản phẩm theo quy tắc cố định **viết trước khi thu** (ghi sàn, URL danh mục, cách sắp xếp, ngày; bỏ sản phẩm có dưới 5 review có chữ — DATA_SPEC §15.2), tối đa 15 review mới nhất mỗi sản phẩm, một yêu cầu mỗi giây, User-Agent mô tả rõ, bỏ tên/ID/ảnh ngay khi nhận, che số điện thoại/email/URL; dữ liệu lưu riêng tư; `reproducibility/LIVE_FACTS.json` chỉ có số đếm, ngày và hash. Hoàn tất trước tuần 10.
 
@@ -738,7 +738,7 @@ Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). Kh
 
 #### A06 · Gán nhãn VietTrust-Live (sau tag `design-freeze`) · SV1 + SV2 · MT
 
-Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt trộn VietTrust-Live với 167 dòng VietTrust-Anchor (seed cố định, công cụ không cho biết mục nào là dòng cũ); khoảng 1,95 giờ mỗi người; κ riêng cho mục Live và mục Anchor, rồi thống nhất; xong trước sự kiện Test (tuần 11).
+Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt trộn VietTrust-Live với 167 dòng VietTrust-Anchor (seed cố định, công cụ không cho biết mục nào là dòng cũ); khoảng 1,44 giờ mỗi người (345 mục: 178 Live + 167 Anchor); κ riêng cho mục Live và mục Anchor, rồi thống nhất; xong trước sự kiện Test (tuần 11).
 
 #### Chuẩn bị song song cho tuần 11–12 (SV2)
 

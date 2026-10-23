@@ -408,6 +408,20 @@ Anchor values are weighted back to the label distribution of the anchor pool (we
 
 The collected reviews are private research data: never committed, never shown on the public demo page and never redistributed. The public demo uses team-written example products; the import feature processes a user-supplied product link on request and stores nothing.
 
+### 15.6 Collected set (frozen)
+
+✔ Collected from Tiki on 2026-10-23 by [`scripts/collect_live.py`](../scripts/collect_live.py) under the rule committed before the first request (`reproducibility/decisions.md`, ROADMAP D10 and D11); counts in [`reproducibility/LIVE_FACTS.json`](../reproducibility/LIVE_FACTS.json). 87 requests, none refused.
+
+| Tiki category | ID | Quota | Listed items examined | Selected | Shortfall |
+|---|---:|---:|---:|---:|---:|
+| Điện Thoại - Máy Tính Bảng | 1789 | 8 | 106 | 4 | 4 |
+| Laptop - Máy Vi Tính - Linh kiện | 1846 | 2 | 26 | 2 | 0 |
+| Thiết Bị Số - Phụ Kiện Số | 1815 | 10 | 25 | 10 | 0 |
+
+✔ 16 products and 178 reviews (5 to 15 per product, median 12.5), written between 2025-02 and 2026-10; ratings 1★ 10, 2★ 1, 3★ 3, 4★ 13, 5★ 151; review length p50 38 and p90 108 characters (Train: 93 and 262, §8); every product has a description; no phone number, email or URL was found in the kept review texts. Dataset SHA-256 (private file `data/live/viettrust_live.json`): `3768cb000acb25c71bc18ff77d4be3545a64b248e45ebd56e2bc20cdb585684a`.
+
+The phone and tablet listing had only 4 eligible products (92 of its 106 items had fewer than 5 reviews), so the set holds 4 phones or tablets, 2 computers and 10 accessories instead of 8/2/10; the rule was not relaxed. The VietTrust-Live pass of §15.3 therefore has 178 + 167 = 345 items ≈ 1.44 hours per person. The set cannot be re-collected identically (listings and reviews change), so the private file with this hash is the dataset; keep a private backup.
+
 ## 16. Annotator-shift anchor: VietTrust-Anchor
 
 ### 16.1 Purpose

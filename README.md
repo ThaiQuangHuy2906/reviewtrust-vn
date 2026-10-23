@@ -4,7 +4,7 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample, its swap pairing and the annotator-shift anchor are drawn; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
+**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample, its swap pairing and the annotator-shift anchor are drawn and VietTrust-Live is collected; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarises the submitted reviews; it does not certify the product or detect liars.
 

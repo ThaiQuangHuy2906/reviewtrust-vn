@@ -1,6 +1,6 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** both datasets verified (ViSpamReviews v2, UIT-ViSD4SA); in-domain evaluation sample and annotator-shift anchor drawn but not yet annotated; no model, code or deployment exists yet.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** both datasets verified (ViSpamReviews v2, UIT-ViSD4SA); in-domain evaluation sample and annotator-shift anchor drawn and VietTrust-Live collected, none annotated yet; no model, code or deployment exists yet.
 
 ## 0. Names
 

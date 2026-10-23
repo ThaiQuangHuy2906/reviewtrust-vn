@@ -118,6 +118,7 @@ Template for a new entry:
 - **Politeness:** at least 1 s between requests, a descriptive User-Agent without personal data, no login or cookies; stop at the first HTTP 403 or 429.
 - **Blindness:** the script prints counts only; nobody reads the collected reviews before A06, where they are labelled blind and mixed with VietTrust-Anchor.
 - **Outputs:** `data/live/` (private), `reproducibility/LIVE_FACTS.json` (counts, dates, hash, no text).
+- **Result (2026-10-23, after the rule above was committed in `1b25946` and pushed):** 87 requests, none refused; the category names matched the IDs. 16 products and 178 reviews (2025-02 to 2026-10); "Điện Thoại - Máy Tính Bảng" yielded 4 of its 8 products (92 of 106 listed items had fewer than 5 reviews, 8 had fewer than 5 recent text reviews, 2 were repeats), the two other categories filled their quotas. The shortfall stays: the set is 4 phones or tablets, 2 computers and 10 accessories. Stored review files keep only text, rating and time; no phone number, email or URL remained in the kept texts. Dataset SHA-256 `3768cb000acb25c71bc18ff77d4be3545a64b248e45ebd56e2bc20cdb585684a` (DATA_SPEC §15.6). The set cannot be re-collected identically, so the private file must be backed up.
 
 ### Pending entries (fill in when they happen)
 

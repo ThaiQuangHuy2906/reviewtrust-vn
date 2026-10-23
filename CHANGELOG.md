@@ -19,6 +19,8 @@ Adds a small team-labelled anchor sample so the out-of-time check (RQ3c) can sep
 
 ### Recorded
 
+- ROADMAP D10: Shopee's terms forbid robots and copying (not allowed); Tiki's terms, operating rules and `robots.txt` allow the small non-commercial study under conditions.
+- ROADMAP D11: VietTrust-Live collected from Tiki under a rule committed before the first request: 16 products, 178 reviews (2025-02 to 2026-10), phone/tablet quota short by 4 (DATA_SPEC §15.6, `reproducibility/LIVE_FACTS.json`, `scripts/collect_live.py`).
 - ROADMAP D08/D09 verified on 2026-10-23: UIT-ViSD4SA commit `0a503883101dd6ead3c55a4c4a3e382d35981c6a`, every hash and both earlier manifests match.
 
 ### Fixed

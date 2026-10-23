@@ -89,7 +89,7 @@ Bài báo chỉ đặt tên ba cực, không định nghĩa; nhóm dùng quy t�
 4. **Tập dev, lượt khớp sản phẩm:** 84 mục tự nhiên và 84 mục ghép chéo được trộn ngẫu nhiên (§10); gán `match`, tính κ, thống nhất.
 5. **Tập test (sau `insight-freeze`, tuần 8–10):** như bước 3–4 với 302 review, 30 sản phẩm và 604 mục khớp sản phẩm.
 6. **VietTrust-Live và VietTrust-Anchor (sau `design-freeze`):** gán nhãn spam theo §11, một lượt trộn chung.
-7. Thời gian ước tính mỗi người: khoảng 45 giây mỗi review ở lượt khía cạnh, 10 giây mỗi mục ở lượt khớp sản phẩm, 15 giây mỗi review VietTrust-Live — tổng khoảng 7,6 giờ (kể cả vòng hiệu chỉnh) cộng khoảng 1,95 giờ cho lượt VietTrust-Live + VietTrust-Anchor (tối đa 467 mục); nghỉ sau mỗi 50 mục để giữ chất lượng.
+7. Thời gian ước tính mỗi người: khoảng 45 giây mỗi review ở lượt khía cạnh, 10 giây mỗi mục ở lượt khớp sản phẩm, 15 giây mỗi review VietTrust-Live — tổng khoảng 7,6 giờ (kể cả vòng hiệu chỉnh) cộng khoảng 1,44 giờ cho lượt VietTrust-Live + VietTrust-Anchor (345 mục: 178 + 167); nghỉ sau mỗi 50 mục để giữ chất lượng.
 
 ## 8. Định dạng lưu (riêng tư, trong `data/annotations/`)
 
