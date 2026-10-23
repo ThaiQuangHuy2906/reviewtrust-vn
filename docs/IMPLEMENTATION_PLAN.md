@@ -20,7 +20,7 @@ Lịch theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầ
 
 | Tuần | Ngày | Mốc | Kết quả phải có cuối tuần |
 |---|---|---|---|
-| 4 | 19–24/10 | G0 bắt đầu | Repo có khung code và CI; dữ liệu tải và kiểm hash; điều khoản sàn và giấy phép ViSoBERT đã hỏi; công cụ gán nhãn chạy được |
+| 4 | 19–24/10 | G0 bắt đầu | Repo có khung code và CI; dữ liệu tải và kiểm hash; kiểm tra điều khoản sàn; công cụ gán nhãn chạy được |
 | 5 | 26–31/10 | Chuẩn bị G0 | Bộ nạp dữ liệu, nhóm sản phẩm, 4 fold manifest đã chốt hash; tiền xử lý; EDA; vòng hiệu chỉnh gán nhãn |
 | 6 | 02–07/11 | **G0 dữ liệu**, **G1 baseline** · báo cáo tiến độ 1 | M0–M3, M1c, IB/I0/I1 có bảng; API + trang Kiểm tra một review chạy M1 trên Cloud Run; đo thời gian ba xương sống |
 | 7 | 09–14/11 | — | Vòng chọn xương sống xong, có `B*`; I2 chọn xương sống; tập dev VietTrust-Eval gán nhãn xong; module định tuyến, MatchGate, tổng hợp qua fixture |
@@ -229,15 +229,7 @@ Mỗi việc ghi: **mã ROADMAP · tên · người · mức**, rồi các bư�
 
 ### Tuần 4 (19–24/10) — khởi động, dữ liệu, các câu hỏi phải gửi sớm
 
-Thứ tự trong tuần: T01, T02, D12, D10 ngay thứ Hai (chờ phản hồi từ người khác); D02 trước mọi việc code; D01, D08, D09 song song; A01, A02 cuối tuần.
-
-#### T01 · Nộp đề cương, xin xác nhận số trang · SV1 · TT
-
-1. Hỏi thầy đề cương đã nộp chưa và nộp bản nào; nếu đã nộp bản cũ, gửi bản 4.x kèm một đoạn ngắn nêu thay đổi: RQ đánh số lại (RQ1 là câu hỏi ngữ cảnh), thêm vòng chọn xương sống, M5 thuộc mức Tối thiểu.
-2. Xin xác nhận bằng văn bản việc cho phép 2 đến dưới 10 trang (D-19).
-3. Ghi ngày, kênh và nội dung phản hồi vào `reproducibility/decisions.md`.
-
-**Xong khi:** có phản hồi lưu lại.
+Thứ tự trong tuần: T02, D10 ưu tiên sớm; D02 trước mọi việc code; D01 (đã xong), D08, D09; A01 (đã xong), A02 cuối tuần.
 
 #### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT
 
@@ -246,14 +238,6 @@ Thứ tự trong tuần: T01, T02, D12, D10 ngay thứ Hai (chờ phản hồi t
 3. Tạo GitHub Project, nhập mỗi dòng ROADMAP thành một issue có nhãn mốc (`M0`…`M6`) và nhãn mức (`TT`, `MT`, `MR`).
 
 **Xong khi:** đẩy thẳng lên `main` bị từ chối.
-
-#### D12 · Hỏi điều kiện dùng ViSoBERT cho web công khai · SV1 · TT
-
-1. Email nhóm tác giả ViSoBERT (thông tin liên hệ trong bài báo, REFERENCES 28): giới thiệu đồ án môn học phi thương mại, hỏi có được dùng `uitnlp/visobert` (và mô hình tinh chỉnh từ nó) trong một demo web công khai tạm thời phục vụ bảo vệ đồ án không.
-2. Lưu email và phản hồi (riêng tư); ghi kết luận vào `decisions.md`.
-3. Nếu đến hết tuần 9 chưa có phản hồi: áp dụng phương án dự phòng của DATA_SPEC §11 (web dùng mô hình tốt nhất trên xương sống có giấy phép rõ; ViSoBERT vẫn được huấn luyện, đánh giá và báo cáo như kết quả nghiên cứu).
-
-**Xong khi:** `decisions.md` có kết luận hoặc ghi "áp dụng dự phòng".
 
 #### D10 · Kiểm tra điều khoản của sàn · SV2 · MT
 
@@ -295,7 +279,7 @@ ruff, mypy src, pytest -m "not data and not java and not slow").
 Không thêm thư viện ngoài danh sách.
 ```
 
-#### D01 · Tải ViSpamReviews, kiểm sự thật dữ liệu · SV1 · TT
+#### D01 · Tải ViSpamReviews, kiểm sự thật dữ liệu · SV1 · TT — đã xong (SV1 xác nhận)
 
 1. Làm đúng các lệnh trong [data/README.md](../data/README.md) bước 1–3, với hai lưu ý cho Windows:
    - clone bằng `git clone -c core.autocrlf=false ...` để Git không đổi ký tự xuống dòng (đổi là lệch hash);
@@ -325,7 +309,7 @@ Hai manifest được sinh ngay trong lệnh của D08 (`data/manifests/viettrus
 
 **Xong khi:** hai hash khớp; hai tệp chỉ nằm trong `data/manifests/`.
 
-#### A01 · Thống nhất hướng dẫn gán nhãn · SV1 + SV2 · TT
+#### A01 · Thống nhất hướng dẫn gán nhãn · SV1 + SV2 · TT — đã xong (Issue #1)
 
 1. Cả hai đọc [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (bản 3.2.1), tự làm các ví dụ luyện tập §9 rồi so đáp án.
 2. Ghi các điểm còn mơ hồ; nếu sửa hướng dẫn thì tăng phiên bản và ghi `reproducibility/decisions.md` và `CHANGELOG.md` (CONTRIBUTING). Hướng dẫn **đóng băng** trước khi gán nhãn tập test.
@@ -798,7 +782,7 @@ Theo ML_SPEC §13: cặp nhầm lẫn chính (`SPAM-1`↔`NO-SPAM`, `SPAM-2`↔`
 
 #### R01 · Bundle phát hành · SV2 · TT
 
-`scripts/build_bundle.py` đóng gói đúng **các mô hình seed 42 và nhiệt độ đã đánh giá trong sự kiện Test** (ML_SPEC §10.3) theo cấu trúc SYSTEM_SPEC §2; `card.json` có xương sống, revision, giấy phép, metric Test; `bundle_id` = 12 ký tự hex đầu của SHA-256 `manifest.json`. Nếu D12 chưa xác nhận được ViSoBERT mà `B*` là ViSoBERT: bundle dùng **mô hình dự phòng đã ghi ở G2** (M4 trên xương sống có giấy phép rõ có điểm vòng chọn cao hơn, đã hiệu chỉnh ở E02 — DATA_SPEC §11), không chọn lại theo kết quả Test.
+`scripts/build_bundle.py` đóng gói đúng **các mô hình seed 42 và nhiệt độ đã đánh giá trong sự kiện Test** (ML_SPEC §10.3) theo cấu trúc SYSTEM_SPEC §2; `card.json` có xương sống, revision, giấy phép, metric Test; `bundle_id` = 12 ký tự hex đầu của SHA-256 `manifest.json`. Nếu không đủ cơ sở sử dụng ViSoBERT cho web công khai mà `B*` là ViSoBERT: bundle dùng **mô hình dự phòng đã ghi ở G2** (M4 trên xương sống có giấy phép rõ có điểm vòng chọn cao hơn, đã hiệu chỉnh ở E02 — DATA_SPEC §11), không chọn lại theo kết quả Test.
 
 #### R08 · Dashboard hoàn chỉnh · SV2 · TT
 
@@ -890,7 +874,6 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 | Tuần 6 | Tổng giờ GPU ước tính vượt hạn mức | Cắt theo thứ tự ML_SPEC §7.5 và §16.7; dùng hạn mức của cả hai tài khoản | `decisions.md` |
 | Tuần 6–7 | Một xương sống không nạp được với phiên bản `transformers` đã ghim | Thử phiên bản khác thỏa cả ba; nếu không thể, bỏ xương sống đó khỏi vòng chọn và ghi lý do | `decisions.md` |
 | Tuần 8 | Chưa kịp chốt G2a trước 21/11 | Cắt đúng thứ tự PROJECT_SPEC §5: MatchGate và VietTrust-Swap trước (hoặc để MatchGate ở `display_only`), rồi seed phụ của I2, rồi thu vòng chọn I2 còn một xương sống (PhoBERT-base, hoặc `B*` nếu đã chọn), rồi bỏ I2 và dùng I1 (ML_SPEC §16.7); không lùi việc gán nhãn test quá tuần 8 | `decisions.md` |
-| Tuần 9 | D12 chưa có phản hồi | Áp dụng dự phòng giấy phép ViSoBERT (DATA_SPEC §11) | `decisions.md` |
 | Tuần 10 | M5 không đạt quy tắc promote | Ứng dụng chạy M4; M5 vẫn được đánh giá ở Test; trả lời RQ1 trung thực | `decisions.md` |
 | Tuần 10 | Gán nhãn test chưa xong | Dời **toàn bộ** sự kiện Test (E03–E09) sang đầu tuần 12 để vẫn là **một** sự kiện duy nhất (AGENTS quy tắc 10), không tách riêng phần nào; **không** rút ngắn bằng cách bỏ người gán thứ hai | `decisions.md` |
 | Tuần 8–10 | Đo ở N15/N10 thấy vượt ngân sách bộ nhớ/độ trễ | Quyết định **trước G2**: không dùng I2 mà dùng mô hình `simple` của ML_SPEC §16.6 (I1 hoặc I0); không cắt văn bản thêm | `decisions.md` |
@@ -935,7 +918,7 @@ VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:c
 
 | Tuần | Việc |
 |---|---|
-| 4 | T01, T02, D12, D10, D02, D01, D08, D09, A01, A02 |
+| 4 | T02, D10, D02, D01, D08, D09, A01, A02 |
 | 5 | D03, D04, D05, D06, D07, A03, B01 |
 | 6 | B02, B03, B04, B05, B11, B07, B08, N01, N02, A04, B06 |
 | 7 | N03, N13, N14, B09, B12, A04, D11 |
