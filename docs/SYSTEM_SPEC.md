@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.1.0 · **Date:** 2026-10-18 · **Evidence status:** design only; no application code exists yet.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design only; no application code exists yet.
 
 This file controls runtime, API, UI, testing and deployment behaviour.
 

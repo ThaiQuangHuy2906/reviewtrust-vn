@@ -1,4 +1,4 @@
-# AGENTS.md — VietTrust 4.1.0 implementation contract
+# AGENTS.md — VietTrust 4.2.0 implementation contract
 
 Repository `reviewtrust-vn`, Python package `reviewtrust`, product name **VietTrust** (PROJECT_SPEC §0).
 
@@ -18,9 +18,9 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 4. Read CSVs with `keep_default_na=False`. Never drop, relabel or deduplicate official rows of either corpus; keep UIT-ViSD4SA's split assignment.
 5. `platform`, `product_name`, `rating`, `num_sold`, `num_review` are not ReviewGuard inputs (ablations only, if registered).
 6. Never use UIT-ViSFD for training or evaluation (DATA_SPEC §13.3).
-7. VietTrust-Eval is drawn only from ViSpamReviews Train by `scripts/insight_data_facts.py` (manifest hashes in DATA_SPEC §14.2 and, for the VietTrust-Swap pairing, §14.6). Annotators never see spam labels or predictions; until annotation ends, no labelled-example display (EDA, error analysis) shows VietTrust-Eval rows. Its test subset and test swap pairs are annotated after G2a (`insight-freeze`) and scored once; no MatchGate resource or lexicon edit is built from VietTrust-Eval test, and the I0 lexicon is never edited from VietTrust-Eval at all.
+7. VietTrust-Eval is drawn only from ViSpamReviews Train by `scripts/insight_data_facts.py` (manifest hashes in DATA_SPEC §14.2 and, for the VietTrust-Swap pairing, §14.6). Annotators never see spam labels or predictions; until annotation ends, no labelled-example display (EDA, error analysis) shows VietTrust-Eval rows, and until VietTrust-Live labelling ends none shows VietTrust-Anchor rows (DATA_SPEC §16). Its test subset and test swap pairs are annotated after G2a (`insight-freeze`) and scored once; no MatchGate resource or lexicon edit is built from VietTrust-Eval test, and the I0 lexicon is never edited from VietTrust-Eval at all.
 8. Never commit, log, print in notebooks' saved outputs, or bake into images any raw row, annotation, prediction or product key per row.
-8a. VietTrust-Live is collected only after the terms check of DATA_SPEC §15.2 is recorded; drop personal data on ingestion; never train or tune on it.
+8a. VietTrust-Live is collected only after the terms check of DATA_SPEC §15.2 is recorded; drop personal data on ingestion; never train or tune on it. VietTrust-Anchor team labels measure annotator shift only: they never replace a corpus label and never train or tune anything.
 
 ## Protocol rules
 

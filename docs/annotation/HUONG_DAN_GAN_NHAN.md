@@ -1,13 +1,13 @@
 # Hướng dẫn gán nhãn VietTrust-Eval
 
-**Phiên bản:** 3.2.1 · **Ngày:** 18/10/2026 · **Áp dụng cho:** vòng hiệu chỉnh (50 bình luận UIT-ViSD4SA Train), tập dev (84 review, 84 cặp ghép chéo) và tập test (302 review, 302 cặp ghép chéo) của VietTrust-Eval và VietTrust-Swap ([DATA_SPEC §14](../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)), và nhãn spam của VietTrust-Live ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live), §11).
+**Phiên bản:** 3.3.0 · **Ngày:** 23/10/2026 · **Áp dụng cho:** vòng hiệu chỉnh (50 bình luận UIT-ViSD4SA Train), tập dev (84 review, 84 cặp ghép chéo) và tập test (302 review, 302 cặp ghép chéo) của VietTrust-Eval và VietTrust-Swap ([DATA_SPEC §14](../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)), và nhãn spam của VietTrust-Live cùng 167 dòng VietTrust-Anchor trộn trong cùng lượt ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live), [§16](../DATA_SPEC.md#16-annotator-shift-anchor-viettrust-anchor); mục 11 của hướng dẫn này).
 
 Định nghĩa khía cạnh lấy theo hướng dẫn của UIT-ViSFD/UIT-ViSD4SA (Phan và cộng sự, KSEM 2021; Nguyen và cộng sự, PACLIC 2021 — [REFERENCES](../REFERENCES.md) mục 25–26), để nhãn của nhóm so được với dữ liệu huấn luyện của ReviewInsight. Các mục ghi **[Dự án]** là quy tắc nhóm bổ sung vì bài báo không nói rõ hoặc vì review sàn TMĐT có nhiều loại sản phẩm hơn điện thoại. Sửa hướng dẫn thì tăng phiên bản và ghi vào `reproducibility/decisions.md`; **không sửa sau khi đã bắt đầu gán tập test**.
 
 ## 1. Ba quy tắc không được vi phạm
 
 1. **Gán nhãn mù.** Không xem nhãn spam ViSpamReviews, không xem dự đoán của bất kỳ mô hình nào, không xem nhãn của người kia cho đến khi cả hai nộp xong. Công cụ chỉ hiện: văn bản review, tên sản phẩm, danh mục.
-2. **Tập test chỉ gán sau tag `insight-freeze`** (mốc G2a, tuần 8); VietTrust-Live chỉ gán sau tag `design-freeze` (G2, tuần 10). Tập dev gán trong tuần 4–7.
+2. **Tập test chỉ gán sau tag `insight-freeze`** (mốc G2a, tuần 8); VietTrust-Live và VietTrust-Anchor chỉ gán sau tag `design-freeze` (G2, tuần 10), trong cùng một lượt. Tập dev gán trong tuần 4–7.
 3. **Không đưa văn bản review ra ngoài** (không chụp màn hình gửi nhóm chat, không dán vào issue/PR). Thảo luận bằng `row_id`.
 
 ## 2. Gán gì cho mỗi review
@@ -88,21 +88,21 @@ Bài báo chỉ đặt tên ba cực, không định nghĩa; nhóm dùng quy t�
 3. **Tập dev, lượt khía cạnh:** mỗi người gán độc lập khía cạnh cho 84 review và loại của 10 sản phẩm (§10); tính Cohen's κ cho sự có mặt của từng khía cạnh, κ cho từng cặp (khi đủ mẫu), tỉ lệ khớp tập cực; rồi cùng thống nhất từng bất đồng (giữ cả hai bản gốc và bản thống nhất).
 4. **Tập dev, lượt khớp sản phẩm:** 84 mục tự nhiên và 84 mục ghép chéo được trộn ngẫu nhiên (§10); gán `match`, tính κ, thống nhất.
 5. **Tập test (sau `insight-freeze`, tuần 8–10):** như bước 3–4 với 302 review, 30 sản phẩm và 604 mục khớp sản phẩm.
-6. **VietTrust-Live (sau `design-freeze`):** gán nhãn spam theo §11.
-7. Thời gian ước tính mỗi người: khoảng 45 giây mỗi review ở lượt khía cạnh, 10 giây mỗi mục ở lượt khớp sản phẩm, 15 giây mỗi review VietTrust-Live — tổng khoảng 7,6 giờ (kể cả vòng hiệu chỉnh) cộng tối đa 1,25 giờ cho VietTrust-Live; nghỉ sau mỗi 50 mục để giữ chất lượng.
+6. **VietTrust-Live và VietTrust-Anchor (sau `design-freeze`):** gán nhãn spam theo §11, một lượt trộn chung.
+7. Thời gian ước tính mỗi người: khoảng 45 giây mỗi review ở lượt khía cạnh, 10 giây mỗi mục ở lượt khớp sản phẩm, 15 giây mỗi review VietTrust-Live — tổng khoảng 7,6 giờ (kể cả vòng hiệu chỉnh) cộng khoảng 1,95 giờ cho lượt VietTrust-Live + VietTrust-Anchor (tối đa 467 mục); nghỉ sau mỗi 50 mục để giữ chất lượng.
 
 ## 8. Định dạng lưu (riêng tư, trong `data/annotations/`)
 
 Một tệp JSON Lines cho mỗi người và mỗi tập, ví dụ `data/annotations/test.SV1.jsonl`; bản thống nhất là `test.adjudicated.jsonl`. Mỗi dòng (ví dụ minh họa với offset tự đặt):
 
 ```json
-{"row_id": "train:123", "annotator": "SV1", "guideline_version": "3.2.1",
+{"row_id": "train:123", "annotator": "SV1", "guideline_version": "3.3.0",
  "pairs": [{"pair": "FEATURES#POSITIVE", "spans": [[6, 18]]},
            {"pair": "FEATURES#NEGATIVE", "spans": [[25, 40]]}],
  "note": ""}
 ```
 
-Lượt khớp sản phẩm lưu riêng, ví dụ `data/annotations/match_test.SV1.jsonl`, mỗi dòng `{"item_id": …, "row_id": …, "pairing": "own" | "swap", "annotator": …, "guideline_version": "3.2.1", "match": "MISMATCH", "note": ""}` (sản phẩm đích của mục `swap` lấy từ manifest riêng tư; cột `pairing` bị ẩn trong công cụ, chỉ dùng khi tính kết quả); loại sản phẩm lưu trong `products.SV1.jsonl` với `{"product_index": …, "type": …}`, trong đó `product_index` là thứ tự rút mẫu của sản phẩm (0–39): thứ tự của danh sách `chosen` trong `scripts/insight_data_facts.py` (seed 2026), tức 0–9 là tập dev và 10–39 là tập test; manifest chỉ chứa `row_id` và tập con, nên thứ tự này được tính lại bằng `sample_product_order()` (`src/reviewtrust/data/eval_sets.py`), hàm kiểm rằng nó khớp manifest. Giá trị `match` sau khi thống nhất chính là `match_gold` trong đặc tả.
+Lượt khớp sản phẩm lưu riêng, ví dụ `data/annotations/match_test.SV1.jsonl`, mỗi dòng `{"item_id": …, "row_id": …, "pairing": "own" | "swap", "annotator": …, "guideline_version": "3.3.0", "match": "MISMATCH", "note": ""}` (sản phẩm đích của mục `swap` lấy từ manifest riêng tư; cột `pairing` bị ẩn trong công cụ, chỉ dùng khi tính kết quả); loại sản phẩm lưu trong `products.SV1.jsonl` với `{"product_index": …, "type": …}`, trong đó `product_index` là thứ tự rút mẫu của sản phẩm (0–39): thứ tự của danh sách `chosen` trong `scripts/insight_data_facts.py` (seed 2026), tức 0–9 là tập dev và 10–39 là tập test; manifest chỉ chứa `row_id` và tập con, nên thứ tự này được tính lại bằng `sample_product_order()` (`src/reviewtrust/data/eval_sets.py`), hàm kiểm rằng nó khớp manifest. Giá trị `match` sau khi thống nhất chính là `match_gold` trong đặc tả.
 
 Offset là vị trí ký tự (Unicode code point, tính từ 0, `end` không bao gồm) trên **văn bản gốc** của review. Không lưu văn bản review trong tệp nhãn; công cụ đọc văn bản từ dữ liệu gốc qua `row_id`. Mọi tệp trong `data/` bị Git bỏ qua.
 
@@ -133,7 +133,7 @@ Phần này phục vụ MatchGate ([PROJECT_SPEC §6.2](../PROJECT_SPEC.md#62-ro
 
 **Lượt khớp sản phẩm.** Làm sau lượt khía cạnh của cùng tập. Công cụ trộn ngẫu nhiên (seed cố định) hai loại mục: review đi với **chính sản phẩm của nó** và review đi với **một sản phẩm khác** trong cùng tập (VietTrust-Swap, theo manifest, seed 2027). Màn hình chỉ hiện văn bản review kèm tên và danh mục của sản phẩm, không cho biết mục nào bị ghép chéo. Người gán ghi `match` so với sản phẩm hiện trên màn hình, theo đúng quy tắc trên. Việc bị ghép chéo không có nghĩa là review sai sản phẩm: review khen pin điện thoại A ghép với điện thoại B vẫn là `MATCH`. Hạn chế chọn `NONE` cho những trường hợp chỉ hơi khó; `NONE` dành cho review không có ý kiến về sản phẩm hoặc thật sự không quyết định được. Giữ nguyên ba quy tắc ở §1.
 
-## 11. Nhãn spam cho VietTrust-Live **[Dự án]**
+## 11. Nhãn spam cho VietTrust-Live và VietTrust-Anchor **[Dự án]**
 
 VietTrust-Live là bộ review gần đây nhóm tự thu thập ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live)). Mỗi review được gán đúng một trong bốn lớp của ViSpamReviews, theo định nghĩa của bộ dữ liệu ([DATA_SPEC §4](../DATA_SPEC.md#4-labels)); không xem dự đoán của mô hình.
 
@@ -144,4 +144,8 @@ VietTrust-Live là bộ review gần đây nhóm tự thu thập ([DATA_SPEC §1
 | `SPAM-2` | Chỉ nói về thương hiệu, người bán, giao hàng, đóng gói | "Shop giao nhanh, đóng gói kỹ." |
 | `SPAM-3` | Không phải review: ký tự vô nghĩa, emoji, quảng cáo, link | "🔥🔥🔥 inbox shop để nhận mã giảm giá" |
 
-Phân vân giữa `NO-SPAM` và `SPAM-1` thì chọn `NO-SPAM` và ghi `note`: lớp `SPAM-1` chỉ dùng khi có dấu hiệu rõ. Sau khi cả hai gán xong: tính Cohen's κ bốn lớp, rồi thống nhất. Lưu trong `data/annotations/live.SV1.jsonl` với `{"live_id": …, "annotator": …, "guideline_version": "3.2.1", "spam_label": …, "note": ""}`.
+Phân vân giữa `NO-SPAM` và `SPAM-1` thì chọn `NO-SPAM` và ghi `note`: lớp `SPAM-1` chỉ dùng khi có dấu hiệu rõ. Sau khi cả hai gán xong: tính Cohen's κ bốn lớp (riêng cho mục Live và mục Anchor), rồi thống nhất.
+
+**VietTrust-Anchor** ([DATA_SPEC §16](../DATA_SPEC.md#16-annotator-shift-anchor-viettrust-anchor)): 167 review của ViSpamReviews Train, cùng danh mục, được trộn ngẫu nhiên (seed cố định) vào cùng lượt với VietTrust-Live. Công cụ không cho biết mục nào là review cũ, không hiện nhãn gốc. Gán y như mục Live, cùng các quy tắc trên. Nhãn của nhóm chỉ dùng để đo độ lệch giữa người gán của nhóm và người gán của bộ dữ liệu: **không bao giờ dùng để sửa nhãn gốc**, không huấn luyện, không tinh chỉnh gì. Trước khi lượt này kết thúc, không bảng ví dụ có nhãn nào (EDA, phân tích lỗi) được hiện các dòng Anchor; bộ lọc của công cụ gán nhãn đọc cả manifest `viettrust_anchor.json`.
+
+Lưu trong `data/annotations/live.SV1.jsonl` với `{"item_id": …, "annotator": …, "guideline_version": "3.3.0", "spam_label": …, "note": ""}`. `item_id` là số thứ tự ngẫu nhiên do công cụ gán; bảng ánh xạ riêng tư `data/annotations/live_items.json` nối mỗi `item_id` với `live_id` hoặc `row_id` (Anchor) và chỉ dùng khi tính kết quả.

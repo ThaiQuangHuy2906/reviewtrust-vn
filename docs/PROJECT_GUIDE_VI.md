@@ -1,6 +1,6 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**Phiên bản:** 4.1.0 · **Ngày:** 18/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -11,7 +11,7 @@ Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo
 - **Sản phẩm (VietTrust):** người dùng đưa vào một sản phẩm (tên, danh mục, mô tả nếu có) và các review của nó; hệ thống trả về **báo cáo sản phẩm**: điểm mạnh, điểm yếu theo từng khía cạnh (pin, màn hình, giá…), mỗi nhận định kèm review làm bằng chứng; phần dịch vụ/người bán tách riêng; thống kê review bị để riêng và lý do.
 - **Sáu khâu:** ReviewGuard (phân loại spam) → Định tuyến → ReviewInsight (khía cạnh + cảm xúc) → MatchGate (review có khớp sản phẩm không) → Tổng hợp → Dashboard.
 - **Trọng tâm học máy:** ReviewGuard — phân loại review vào 4 loại của ViSpamReviews: bình thường (`NO-SPAM`), review giả (`SPAM-1`), chỉ nói về shop/giao hàng (`SPAM-2`), không phải review (`SPAM-3`); điểm mới là ReviewGuard **nhận biết ngữ cảnh sản phẩm**: mô hình đề xuất **ContextTrust (M5)** đọc review cùng mô tả và danh mục sản phẩm. Xương sống mạnh nhất được chọn bằng một vòng so sánh PhoBERT-base, ViSoBERT và BamiBERT.
-- **Dữ liệu:** hai bộ công khai — ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard, UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight — và hai bộ nhóm tự làm: VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh và nhãn khớp sản phẩm, kèm 386 cặp ghép chéo VietTrust-Swap) để kiểm tra trong miền và end-to-end; VietTrust-Live (tối đa 300 review mới năm 2025–2026 nhóm tự thu thập qua giao diện công khai của sàn, sau khi kiểm tra điều khoản) để kiểm tra mô hình trên review đời thực.
+- **Dữ liệu:** hai bộ công khai — ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard, UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight — và hai bộ nhóm tự làm: VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh và nhãn khớp sản phẩm, kèm 386 cặp ghép chéo VietTrust-Swap) để kiểm tra trong miền và end-to-end; VietTrust-Live (tối đa 300 review mới năm 2025–2026 nhóm tự thu thập qua giao diện công khai của sàn, sau khi kiểm tra điều khoản) để kiểm tra mô hình trên review đời thực, kèm 167 review cũ của ViSpamReviews (VietTrust-Anchor) nhóm gán nhãn lại cùng lượt để tách độ lệch người gán khỏi độ lệch thời gian.
 - **Điểm khoa học chính:** (1) ngữ cảnh sản phẩm *thật sự giúp* hay mô hình chỉ *ghi nhớ sản phẩm* (99,3% review Test thuộc sản phẩm đã có trong Train); (2) lọc spam có làm báo cáo sản phẩm *trung thực hơn* không, so với không lọc và với lọc "hoàn hảo" bằng nhãn thật.
 - **Sản phẩm phần mềm:** web tiếng Việt + REST API trên Google Cloud Run: phân tích sản phẩm (dán review, tải CSV hoặc nhập từ link sản phẩm), kiểm tra một review (xác suất + từ ảnh hưởng).
 - **Năm câu hỏi nghiên cứu** (PROJECT_SPEC §4): RQ1 ngữ cảnh sản phẩm có giúp thật hay chỉ ghi nhớ sản phẩm (câu hỏi chính); RQ2 mô hình nào tốt nhất (cổ điển, PhoBERT, ViSoBERT, BamiBERT) và cách xử lý mất cân bằng; RQ3 độ tin cậy (xác suất, review không dấu, review mới); RQ4 mô hình khía cạnh chuyển sang review sàn; RQ5 lọc spam và MatchGate có làm báo cáo đúng hơn không.
@@ -157,7 +157,7 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 ### Giai đoạn 4 — Hiệu chỉnh và Test (G3–G4, tuần 11, 07–12/12)
 
 - **Mục tiêu:** con số cuối cùng, trung thực.
-- **Việc làm:** (tập test VietTrust-Eval đã gán ở tuần 8–10, sau G2a); gán nhãn spam VietTrust-Live; huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho mọi tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live); đánh giá end-to-end P0/P_rand/P1/P*, P1+R và MatchGate (RQ5, việc E08–E09); bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
+- **Việc làm:** (tập test VietTrust-Eval đã gán ở tuần 8–10, sau G2a); gán nhãn spam VietTrust-Live cùng VietTrust-Anchor; huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho mọi tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live); đánh giá end-to-end P0/P_rand/P1/P*, P1+R và MatchGate (RQ5, việc E08–E09); bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
 - **Xong khi:** dự đoán Test đã lưu; mọi bảng trong báo cáo được sinh từ file đó.
 
 ### Giai đoạn 5 — Đóng gói và triển khai (tuần dự trữ 12, 14–19/12; cổng G5 qua ở tuần 13–14 sau khi đã diễn tập demo)

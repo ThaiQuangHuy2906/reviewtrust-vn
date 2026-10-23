@@ -1,7 +1,7 @@
 {
  "generator": "scripts/insight_data_facts.py (VietTrust)",
  "pandas_version": "3.0.5",
- "numpy_version": "2.5.3",
+ "numpy_version": "2.4.6",
  "visd4sa_files": {
   "data/train.jsonl": "5c958ea9fea7ce200851d8e358596f98f423c6f80850e348772e820cda76c7a3",
   "data/dev.jsonl": "b6c423509120eaa3e00e650c095fb8f05a55910e72cf6fdf3f7e502f1c5c12d0",
@@ -247,5 +247,54 @@
    "received_per_product_max": 16
   }
  },
- "viettrust_swap_manifest_sha256": "48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f"
+ "viettrust_swap_manifest_sha256": "48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f",
+ "viettrust_anchor_design": {
+  "source": "P_bench Train",
+  "category": "Điện Thoai - Máy Tính",
+  "excluded": "every row of the 40 VietTrust-Eval products",
+  "quota_per_label": {
+   "NO-SPAM": 80,
+   "SPAM-1": 40,
+   "SPAM-2": 40,
+   "SPAM-3": 40
+  },
+  "seed": 2028,
+  "sampler": "for each label in order NO-SPAM, SPAM-1, SPAM-2, SPAM-3: numpy.random.default_rng(seed).choice(row IDs of that label in file order, min(quota, available), replace=False); the same generator then permutes the list"
+ },
+ "viettrust_anchor_pool": {
+  "rows": 1256,
+  "products": 179,
+  "labels": {
+   "NO-SPAM": 956,
+   "SPAM-1": 7,
+   "SPAM-2": 89,
+   "SPAM-3": 204,
+   "total": 1256
+  }
+ },
+ "viettrust_anchor_sample": {
+  "NO-SPAM": 80,
+  "SPAM-1": 7,
+  "SPAM-2": 40,
+  "SPAM-3": 40,
+  "total": 167,
+  "products": 97
+ },
+ "viettrust_anchor_sample_by_platform": {
+  "shopee": {
+   "NO-SPAM": 27,
+   "SPAM-1": 4,
+   "SPAM-2": 12,
+   "SPAM-3": 30,
+   "total": 73
+  },
+  "tiki": {
+   "NO-SPAM": 53,
+   "SPAM-1": 3,
+   "SPAM-2": 28,
+   "SPAM-3": 10,
+   "total": 94
+  }
+ },
+ "viettrust_anchor_manifest_sha256": "4a509cbc2147c6d81075ca5e8c1f6f0f9aa5ddfa944c91b24776796dfb9e78b3"
 }

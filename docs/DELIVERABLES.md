@@ -1,6 +1,6 @@
 # VietTrust — Sản phẩm nộp, báo cáo, slide và demo
 
-**Phiên bản hợp đồng:** 4.1.0 · **Ngày:** 18/10/2026
+**Phiên bản hợp đồng:** 4.2.0 · **Ngày:** 23/10/2026
 
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
 

@@ -1,6 +1,6 @@
 # Lộ trình thực hiện VietTrust
 
-**Phiên bản:** 4.1.0 · **Ngày:** 18/10/2026
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026
 
 Danh sách việc theo từng mốc, có mã số để tạo GitHub Issue (mỗi dòng một issue, gắn nhãn mốc và nhãn mức, theo dõi trên GitHub Projects). **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard; **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng và dữ liệu mới (xem [PROJECT_GUIDE_VI §10](PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người)). Đổi theo thực tế của nhóm. Chỉ đóng issue khi đạt cột "Xong khi". Cách làm từng việc (file, hàm, test, lệnh, câu lệnh cho AI) nằm trong [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
 
@@ -29,17 +29,18 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 | D08 | Clone UIT-ViSD4SA, kiểm SHA-256 (DATA_SPEC §13.1), chạy `scripts/insight_data_facts.py`, ghi commit hash vào `decisions.md` | SV2 | TT | Khớp `reproducibility/INSIGHT_DATA_FACTS.json` |
 | D09 | Sinh manifest VietTrust-Eval (`--eval-manifest`) và VietTrust-Swap (`--swap-manifest`), riêng tư, kiểm hash | SV2 | TT | Hash khớp DATA_SPEC §14.2 và §14.6 |
 | D10 | Kiểm tra điều khoản sử dụng và `robots.txt` của sàn trước khi gửi bất kỳ yêu cầu nào (DATA_SPEC §15.2); ghi kết quả, ngày, đường dẫn vào `decisions.md` | SV2 | MT | Có quyết định "được phép" hoặc "bỏ VietTrust-Live" |
+| D13 | **Đã xong 23/10/2026 (D-31).** Sinh manifest VietTrust-Anchor (`--anchor-manifest`): 167 dòng Train cùng danh mục, ngoài 40 sản phẩm VietTrust-Eval, phân tầng theo nhãn gốc (DATA_SPEC §16); riêng tư, kiểm hash | SV1 | MT | Hash khớp DATA_SPEC §16.2 |
 
 ## Mốc 1b — Gán nhãn (dev tuần 4–7; test tuần 8–10 sau G2a)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | A01 | **Đã hoàn thành (Issue #1).** Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (bản 3.2.1: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
-| A02 | Công cụ gán nhãn chạy local: chỉ hiện review + tên + danh mục sản phẩm, **ẩn nhãn spam và mọi dự đoán**; lượt khớp sản phẩm trộn mục tự nhiên và mục ghép chéo (ẩn cột `pairing`); màn hình gán loại sản phẩm; bộ lọc loại các dòng VietTrust-Eval khỏi mọi bảng ví dụ EDA/phân tích lỗi | SV2 | TT | Xuất JSON nhãn + span, không có văn bản trong Git; test bộ lọc |
+| A02 | Công cụ gán nhãn chạy local: chỉ hiện review + tên + danh mục sản phẩm, **ẩn nhãn spam và mọi dự đoán**; lượt khớp sản phẩm trộn mục tự nhiên và mục ghép chéo (ẩn cột `pairing`); màn hình gán loại sản phẩm; bộ lọc loại các dòng VietTrust-Eval và VietTrust-Anchor khỏi mọi bảng ví dụ EDA/phân tích lỗi | SV2 | TT | Xuất JSON nhãn + span, không có văn bản trong Git; test bộ lọc |
 | A03 | Vòng hiệu chỉnh: hai người gán 50 bình luận UIT-ViSD4SA **Train**, so với nhãn gốc, thảo luận | SV1+SV2 | TT | Pair F1 với nhãn gốc ≥ 0,7 (hoặc đã làm lại một vòng); số này là mức trần cho RQ4 |
 | A04 | Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
 | A05 | **Sau tag `insight-freeze` (G2a)**: tập **test** — lượt khía cạnh 302 review + loại 30 sản phẩm; lượt khớp sản phẩm 604 mục; tính κ, thống nhất | SV1+SV2 | TT (khớp sản phẩm: MT) | κ test trong `agreement.md`; xong trước tuần 11 |
-| A06 | **Sau tag `design-freeze` (G2)**: gán nhãn spam VietTrust-Live (≤ 300 review), tính κ, thống nhất | SV1+SV2 | MT | κ trong `agreement.md` |
+| A06 | **Sau tag `design-freeze` (G2)**: gán nhãn spam VietTrust-Live (≤ 300 review) trộn chung một lượt với 167 dòng VietTrust-Anchor (DATA_SPEC §16), tính κ, thống nhất | SV1+SV2 | MT | κ trong `agreement.md` |
 
 ## Mốc 2 — Baseline và web đầu tiên (G1, tuần 5–6; báo cáo tiến độ 1 tuần 6, 02–07/11)
 
@@ -82,7 +83,7 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 | N07 | M5 trên `B*`: 3 learning rate trên `cv3_row` (seed 42), seed 13, 2026; `gcv3_product` 3 seed | SV1 | TT | Bảng hai chế độ |
 | N08 | M5 với mô tả bị xáo, seed 13 và 2026 (tính lại tín hiệu chép); bootstrap theo cặp M5 − M4 và M5 − M5 xáo (ML_SPEC §7.6, §12.1) | SV1 | TT | Bảng đối chứng có khoảng tin cậy |
 | N10 | Quyết định promote M5 (ML_SPEC §7.4), đo latency CPU và bộ nhớ khi nạp M4 + M5 + I2 | SV1+SV2 | TT | Ghi vào `decisions.md` |
-| N17 | Lưu dự đoán OOF `gcv3_product` của công thức ReviewGuard runtime cho các review VietTrust-Eval (ML_SPEC §17.2) | SV1 | TT | File riêng tư + hash |
+| N17 | Lưu dự đoán OOF `gcv3_product` của công thức ReviewGuard runtime cho các review VietTrust-Eval và VietTrust-Anchor (ML_SPEC §17.2) | SV1 | TT | File riêng tư + hash |
 | N18 | Cài 4 phép biến đổi robustness (ML_SPEC §11), kiểm tay 50 ví dụ Train mỗi phép, đóng băng từ điển teencode và seed | SV1 | MT | Bảng kiểm tay; cấu hình đã freeze |
 | N09 | R1: công thức tác giả, 3 seed | SV1 | MR | Cấu hình và log sẵn sàng cho Test |
 | N16 | Probe độ nhạy ngữ cảnh của M5 (ML_SPEC §17.5); ba đối chứng M5 còn lại | SV1 | MR | Bảng chẩn đoán |
@@ -95,7 +96,7 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 |---|---|---|---|---|
 | E01 | Huấn luyện lại toàn Train với `final_epochs` (M4, M5 × 3 seed; hai xương sống không được chọn 1 lần, seed 42; mô hình cổ điển 1 lần) | SV1 | TT | Trọng số lưu riêng tư |
 | E02 | Dev một lần (fp32) → fit `T`, kiểm tra điều kiện hợp lệ | SV1 | MT | `calibration.json` |
-| E03 | **Test một lần** cho toàn bộ registry ReviewGuard (fp32), lưu dự đoán; chạy VietTrust-Live bằng ReviewGuard runtime | SV1 | TT (Live: MT) | File dự đoán + hash; không chạy lại |
+| E03 | **Test một lần** cho toàn bộ registry ReviewGuard (fp32), lưu dự đoán; chạy VietTrust-Live bằng ReviewGuard runtime; phân rã RQ3c bằng VietTrust-Anchor (DATA_SPEC §15.4) | SV1 | TT (Live: MT) | File dự đoán + hash; không chạy lại |
 | E07 | **Test một lần** cho IB, I0–I2 trên UIT-ViSD4SA Test và VietTrust-Eval test | SV2 | TT | Bảng pair/aspect F1, evidence hit, khoảng tin cậy |
 | E04 | Bootstrap theo cụm sản phẩm, Wilson cho recall, so sánh C1–C2 với p-value và Holm (C3 đã báo cáo trên CV) | SV1 | TT | Bảng kết quả cuối |
 | E08 | End-to-end P0, P_rand, P1, P* (+ biến thể gold) trên VietTrust-Eval test, so sánh C4 | SV1+SV2 | TT | Bảng ML_SPEC §17.4 + ví dụ đã che PII |
