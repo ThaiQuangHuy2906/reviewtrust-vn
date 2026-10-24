@@ -525,3 +525,15 @@ def test_hoangha_adapter_bodies_ratings_and_privacy(tmp_path: Path) -> None:
     cached = "".join(p.read_text(encoding="utf-8") for p in tmp_path.glob("*.json"))
     for secret in ("Lan", "Minh", "năm ngoái", "Cảm ơn", "0901234567"):
         assert secret not in cached
+
+
+def test_tgdd_invalid_parameter_skips_the_product_until_a_run_of_them(tmp_path: Path) -> None:
+    source = TgddSource(guard(tgdd_web(code=10004)), DiskCache(tmp_path))
+    for i in range(4):  # D-44: code 10004 means the API does not accept this product's URL
+        ref = ProductRef("tgdd", f"dtdd/p{i}", f"https://www.thegioididong.com/dtdd/p{i}", "p")
+        assert source.reviews(ref, "newest", None).reviews == ()
+    assert source.counters["review_api_invalid_parameter"] == 4
+    with pytest.raises(AccessStopped):  # the fifth in a row stops the source
+        source.reviews(
+            ProductRef("tgdd", "dtdd/p9", "https://www.thegioididong.com/dtdd/p9", "p"), "newest", None
+        )

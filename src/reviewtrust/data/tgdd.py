@@ -32,6 +32,7 @@ import html
 import json
 import re
 import uuid
+from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
@@ -48,6 +49,11 @@ REVIEWS_URL = f"{API_HOST}/gw/bus-tgdd-tmdt/api/Comment/Product/Code"
 SCORES = {"newest": ("0",), "low_rating": ("1", "2", "3")}
 """Review views as observed: A is the default newest-first view; B reads the 1-, 2- and 3-star filters in
 turn."""
+INVALID_PARAMETER = 10004
+"""The review API's answer for a product URL it does not accept ("Tham số truyền vào không hợp lệ."); D-44
+skips such a product instead of stopping the source."""
+MAX_CONSECUTIVE_INVALID = 5
+"""Consecutive invalid-parameter answers after which the source stops anyway (a systematic fault, D-44)."""
 LD_JSON = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
 SIZE_SUFFIX = re.compile(r"(?:-\d+(?:gb|tb))+$")
 SITEMAP_INDEX = f"{WWW}/newsitemap/sitemap-product"
@@ -124,6 +130,8 @@ class TgddSource:
         self.device_id = device_id or str(uuid.uuid4())
         self.sitemap = dict(sitemap or {})
         self._frame: dict[str, list[list[str]]] | None = None
+        self.counters: Counter[str] = Counter()
+        self._consecutive_invalid = 0
 
     def sitemap_frame(self) -> dict[str, list[list[str]]]:
         """Second discovery frame (D-42): product type → [category, slug] in a seeded random order.
@@ -259,6 +267,17 @@ class TgddSource:
         def fetch() -> dict[str, Any]:
             raw = self.http.post(REVIEWS_URL, json.dumps(body).encode("utf-8"), self._api_headers()).body
             doc = json.loads(raw.decode("utf-8"))
+            if isinstance(doc, dict) and doc.get("code") == INVALID_PARAMETER:
+                # D-44: the API does not accept this product's URL; skip the product, stop on a run of them
+                self.counters["review_api_invalid_parameter"] += 1
+                self._consecutive_invalid += 1
+                if self._consecutive_invalid >= MAX_CONSECUTIVE_INVALID:
+                    raise AccessStopped(
+                        "unexpected",
+                        f"{self._consecutive_invalid} consecutive invalid-parameter answers (code 10004); "
+                        "the source is stopped",
+                    )
+                return {"total": 0, "data": [], "api_code": INVALID_PARAMETER}
             if not isinstance(doc, dict) or doc.get("code") != 0:
                 code = doc.get("code") if isinstance(doc, dict) else None
                 # the server's own error text (never user content) so that the stop can be diagnosed offline
@@ -272,6 +291,7 @@ class TgddSource:
                     f"review API answered code {code!r} ({said or 'no message'}) for {ref.product_id}; "
                     "the source is stopped",
                 )
+            self._consecutive_invalid = 0
             data = doc.get("data") or {}
             rows = []
             for c in data.get("comments") or []:

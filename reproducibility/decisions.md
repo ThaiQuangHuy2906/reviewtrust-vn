@@ -210,6 +210,11 @@ Template for a new entry:
 - Kept unchanged (not part of the user's choice, or not changeable by it): pacing (≥ 3 s, Crawl-delay), one thread, the stop rules (401/403, challenge, login wall, robots disallow, second 429), no login/cookies/proxy/CAPTCHA solving/forged signatures/guessed endpoints, privacy on ingestion, exclusions, per-product limits, pilot before main, separation from every benchmark, fold, Eval/Swap/Anchor, Live and Dev/Test set, and the requirement that a rule file is committed before its pilot. The AI assistant states that it will not circumvent CAPTCHAs, login walls or anti-collection mechanisms whatever the repository's rules say.
 - Hoàng Hà data limits (known before collection): the default view shows no star rating and only relative times, and blocks carry no review ID; a record's rating is known only when a star filter returns it, `review_time` is missing, and the record ID is a hash of the text (identical texts of one product merge).
 
+### D-44 — VietTrust-TGDD-Extra v1: what review-API code 10004 means (recorded before the source is resumed)
+- Date / owner: 2026-10-24 / Thái Quang Huy, implemented with an AI coding assistant; D-43 required this entry before any resumption.
+- Evidence: the D-43 run (started 20:41, 561 requests, 558 answered HTTP 200) stopped again at `code` 10004, and this time the server's own message was recorded: "Tham số truyền vào không hợp lệ." (invalid input parameter) for `may-tinh-bang/samsung-galaxy-tab-s6`, a sitemap product. The D-42 stop was the same code on another sitemap product. Hundreds of other review requests in the same runs answered `code` 0, so the code concerns one product URL the API does not accept, not access to the source.
+- Decision: code 10004 skips that product (no review list; it is checkpointed as skipped and counted as `review_api_invalid_parameter` in the run record) instead of stopping the source; **5 such answers in a row still stop it** (a systematic fault); every other `code` ≠ 0 still stops the source with the server's message. Nothing else changes; `TgddSource` and `tests/test_extra_sources.py` implement and test it.
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

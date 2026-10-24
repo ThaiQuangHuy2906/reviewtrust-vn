@@ -5,7 +5,7 @@ Usage (CONFIG is configs/data/<source>_extra_v1.yaml with source tiki, tgdd or h
     python -X utf8 -I scripts/extra_pool.py collect  CONFIG data pilot|main
     python -X utf8 -I scripts/extra_pool.py audit    CONFIG data pilot|main
     python -X utf8 -I scripts/extra_pool.py facts    CONFIG data reproducibility/<SOURCE>_EXTRA_V1_FACTS.json
-    python -X utf8 -I scripts/extra_pool.py finalize CONFIG data pilot|main
+    python -X utf8 -I scripts/extra_pool.py finalize CONFIG data pilot|main [TAG]
     python -X utf8 -I scripts/extra_pool.py export-annotation CONFIG data main [size]
 
 Private outputs under data/external/<source>/v1/: ``raw/`` (reduced, sanitized responses and the robots.txt read
@@ -134,6 +134,7 @@ def cmd_collect(config: Path, data: Path, stage: str) -> None:
                               "config_sha256": sha256_file(config), "user_agent": access["user_agent"], "robots": {}}
     status, exit_code = "completed", 0
     stats = None
+    source: ReviewSource | None = None
     try:
         delays = []
         for host in access["hosts"]:
@@ -163,6 +164,8 @@ def cmd_collect(config: Path, data: Path, stage: str) -> None:
     finally:
         record.update({"status": status, "ended": dt.datetime.now(TZ).isoformat(timespec="seconds"),
                        "requests_sent": http.sent, "outcomes": dict(http.outcomes)})
+        if getattr(source, "counters", None):
+            record["source_counters"] = dict(source.counters)  # e.g. D-44 skips of TGDĐ products
         if stats is not None:
             record["stats"] = {"products_kept": stats.products_kept, "reviews_kept_total": stats.reviews_kept,
                                "resumed": stats.resumed, "skipped": dict(stats.skipped),
@@ -239,20 +242,25 @@ def cmd_facts(config: Path, data: Path, facts_path: Path) -> None:
     print(json.dumps({s: v["pool"]["records"] for s, v in facts["stages"].items()}))
 
 
-def cmd_finalize(config: Path, data: Path, stage: str) -> None:
-    """Freeze pool.jsonl, pool.csv and manifest.json once collection of the stage is complete."""
+def cmd_finalize(config: Path, data: Path, stage: str, tag: str | None = None) -> None:
+    """Freeze pool.jsonl, pool.csv and manifest.json of the stage. Without a tag they go to the stage folder
+    (the first freeze); with a tag (e.g. ``d43``) to ``snapshots/<tag>/``, so a pool that grew under a later
+    decision gets a new frozen snapshot and the earlier one stays untouched."""
     cfg, _ = load(config)
     store = store_for(data, cfg, stage)
     records = pool_records(store)
     if not records:
         raise SystemExit("nothing collected: the pool is not frozen (an empty frozen file would block the real one)")
+    out = store.root if tag is None else store.root / "snapshots" / tag
     lines = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records).encode("utf-8")
-    write_once(store.root / "pool.jsonl", lines)
-    write_once(store.root / "pool.csv", to_csv(records, CSV_COLUMNS))
+    write_once(out / "pool.jsonl", lines)
+    write_once(out / "pool.csv", to_csv(records, CSV_COLUMNS))
+    skip = {"manifest.json"}
     files = {p.relative_to(store.root).as_posix(): sha256_file(p) for p in sorted(store.root.rglob("*"))
-             if p.is_file() and p.name != "manifest.json"}
-    write_once(store.root / "manifest.json", json_bytes({"stage": stage, "records": len(records), "files": files}))
-    print(json.dumps({"records": len(records), "pool_sha256": files["pool.jsonl"]}))
+             if p.is_file() and p.name not in skip and (tag is not None or "snapshots" not in p.parts)}
+    write_once(out / "manifest.json", json_bytes({"stage": stage, "tag": tag, "records": len(records), "files": files}))
+    key = "pool.jsonl" if tag is None else f"snapshots/{tag}/pool.jsonl"
+    print(json.dumps({"records": len(records), "tag": tag, "pool_sha256": files[key]}))
 
 
 def cmd_export(config: Path, data: Path, stage: str, size: int) -> None:
@@ -289,8 +297,8 @@ if __name__ == "__main__":
         cmd_audit(Path(a[1]), Path(a[2]), a[3])
     elif a[:1] == ["facts"] and len(a) == 4:
         cmd_facts(Path(a[1]), Path(a[2]), Path(a[3]))
-    elif a[:1] == ["finalize"] and len(a) == 4:
-        cmd_finalize(Path(a[1]), Path(a[2]), a[3])
+    elif a[:1] == ["finalize"] and len(a) in (4, 5):
+        cmd_finalize(Path(a[1]), Path(a[2]), a[3], a[4] if len(a) == 5 else None)
     elif a[:1] == ["export-annotation"] and len(a) in (4, 5):
         cmd_export(Path(a[1]), Path(a[2]), a[3], int(a[4]) if len(a) == 5 else 150)
     else:
