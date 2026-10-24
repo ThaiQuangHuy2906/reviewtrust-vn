@@ -1,0 +1,210 @@
+"""Thế Giới Di Động adapter of the unlabelled development pool (VietTrust-TGDD-Extra v1, decision D-41).
+
+Only requests observed on 2026-10-24 in a browser that was not logged in are sent, through
+:class:`reviewtrust.data.access.GuardedFetcher`:
+
+* a category page ``https://www.thegioididong.com/<category>`` (HTML, first page only): product links
+  ``/<category>/<slug>`` in the order the page lists them;
+* a product page ``https://www.thegioididong.com/<category>/<slug>`` (HTML): its schema.org JSON-LD gives the
+  product name, a short description and the breadcrumb;
+* the review list the product's review page loads: ``POST https://api.thegioididong.com/gw/bus-tgdd-tmdt/api/
+  Comment/Product/Code`` with the JSON body below. ``score`` 0 is the default view ("Xếp theo: Mới nhất");
+  the page sent 1, 2 and 3 when the 1-, 2- and 3-star filters were clicked. Only ``pageIndex`` 0 with
+  ``pageSize`` 20 was observed, so at most 20 reviews per view are read; no further page is requested.
+
+``www.thegioididong.com/robots.txt`` sets ``Crawl-delay: 5``; the run applies it to every request of the
+source. The API host answers 404 for robots.txt (no restrictions). The headers sent are the plain client
+parameters the page sends (``os``, ``platform``, ``siteid``, ``provinceid``, a random ``deviceid`` per run,
+empty tokens); no cookie, account, token or signature is involved.
+
+Privacy on ingestion: a review response is reduced to comment ID, text (contacts masked), score and creation
+time before it is cached; names, gender, purchase and delivery dates, attachments and shop replies are never
+written.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+import uuid
+from collections.abc import Mapping
+from typing import Any
+
+from reviewtrust.data.access import AccessStopped, DiskCache, GuardedFetcher
+from reviewtrust.data.errors import SchemaError
+from reviewtrust.data.extra_pool import ProductInfo, ProductRef, ReviewPage, SourceReview
+from reviewtrust.data.tiki import redact
+
+WWW = "https://www.thegioididong.com"
+API_HOST = "https://api.thegioididong.com"
+REVIEWS_URL = f"{API_HOST}/gw/bus-tgdd-tmdt/api/Comment/Product/Code"
+SCORES = {"newest": ("0",), "low_rating": ("1", "2", "3")}
+"""Review views as observed: A is the default newest-first view; B reads the 1-, 2- and 3-star filters in
+turn."""
+LD_JSON = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+SIZE_SUFFIX = re.compile(r"(?:-\d+(?:gb|tb))+$")
+
+
+def model_key(slug: str) -> str:
+    """Slug without trailing memory sizes (``samsung-galaxy-a27-6gb-128gb`` → ``samsung-galaxy-a27``), so that
+    variants of one model, which share their reviews, count as one model for the diversity cap."""
+    return SIZE_SUFFIX.sub("", slug)
+
+
+def listing_slugs(page_html: str, category: str) -> list[str]:
+    """Product slugs linked as ``/<category>/<slug>`` in first-appearance order."""
+    pattern = re.compile(rf'href="/{re.escape(category)}/([a-z0-9-]+)"')
+    return list(dict.fromkeys(pattern.findall(page_html)))
+
+
+def product_ld(page_html: str) -> dict[str, Any]:
+    """Name, description and breadcrumb names from a product page's schema.org JSON-LD (empty when absent)."""
+    out: dict[str, Any] = {"name": None, "description": None, "breadcrumbs": []}
+    for block in LD_JSON.findall(page_html):
+        try:
+            doc = json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        for item in doc if isinstance(doc, list) else [doc]:
+            if not isinstance(item, dict):
+                continue
+            kind = item.get("@type")
+            if kind in ("ProductGroup", "Product") and out["name"] is None:
+                out["name"] = item.get("name")
+                out["description"] = item.get("description")
+            elif kind == "BreadcrumbList":
+                names = []
+                for el in item.get("itemListElement") or []:
+                    target = el.get("item") if isinstance(el.get("item"), dict) else {}
+                    name = el.get("name") or target.get("name")
+                    if name:
+                        names.append(html.unescape(str(name)))
+                out["breadcrumbs"] = names
+    return out
+
+
+def created_unix(value: object) -> int | None:
+    """Unix time of an ISO-8601 ``createdDate`` such as ``2026-08-20T00:22:57+07:00``; None if unreadable."""
+    try:
+        return int(dt.datetime.fromisoformat(str(value)).timestamp())
+    except ValueError:
+        return None
+
+
+class TgddSource:
+    """:class:`reviewtrust.data.extra_pool.ReviewSource` over thegioididong.com pages and their review
+    list."""
+
+    name = "tgdd"
+
+    def __init__(self, http: GuardedFetcher, cache: DiskCache, device_id: str | None = None) -> None:
+        self.http, self.cache = http, cache
+        self.device_id = device_id or str(uuid.uuid4())
+
+    def _api_headers(self) -> Mapping[str, str]:
+        return {
+            "Accept": "application/json, text/plain, */*",
+            "Content-Type": "application/json",
+            "os": "WebTGDD",
+            "platform": "1",
+            "siteid": "1",
+            "provinceid": "1027",
+            "deviceid": self.device_id,
+            "accesstoken": "",
+            "devicetoken": "",
+            "customerid": "",
+            "isverify": "0",
+        }
+
+    def _html(self, url: str) -> str:
+        return self.http.get(url, {"Accept": "text/html"}).body.decode("utf-8", errors="replace")
+
+    def discover(self, keyword: str, page: int) -> list[ProductRef]:
+        """Products of category page ``keyword`` in listed order; only the first page exists for us."""
+        if page != 1:
+            return []
+
+        def fetch() -> dict[str, Any]:
+            return {"slugs": listing_slugs(self._html(f"{WWW}/{keyword}"), keyword)}
+
+        doc = self.cache.json(f"listing_{keyword}_p1.json", fetch)
+        return [
+            ProductRef(
+                source=self.name,
+                product_id=f"{keyword}/{slug}",
+                url=f"{WWW}/{keyword}/{slug}",
+                listed_name=model_key(slug),
+                listing_rank=rank,
+                discovery=f"category:{keyword}:listed_order:p1",
+            )
+            for rank, slug in enumerate(doc["slugs"], start=1)
+        ]
+
+    def product(self, ref: ProductRef) -> ProductInfo:
+        def fetch() -> dict[str, Any]:
+            return product_ld(self._html(ref.url))
+
+        doc = self.cache.json(f"product_{ref.product_id.replace('/', '__')}.json", fetch)
+        description = doc.get("description")
+        return ProductInfo(
+            name=str(doc.get("name") or ref.listed_name),
+            category_path=tuple(doc.get("breadcrumbs") or ()),
+            description_raw=str(description) if description else None,
+            description_format="text" if description else None,
+            description_note="schema_org_summary" if description else None,
+        )
+
+    def reviews(self, ref: ProductRef, order: str, token: str | None) -> ReviewPage:
+        if order not in SCORES:
+            raise SchemaError(f"unknown review order {order!r}")
+        views = SCORES[order]
+        score = token or views[0]
+        if score not in views:
+            raise SchemaError(f"unknown review view {score!r} for {order}")
+        body = {
+            "pageIndex": 0,
+            "pageSize": 20,
+            "variantCode": "",
+            "productCode": "",
+            "score": int(score),
+            "orderBy": 0,
+            "hasImage": 0,
+            "modelCode": "",
+            "url": "/" + ref.product_id,
+        }
+
+        def fetch() -> dict[str, Any]:
+            raw = self.http.post(REVIEWS_URL, json.dumps(body).encode("utf-8"), self._api_headers()).body
+            doc = json.loads(raw.decode("utf-8"))
+            if not isinstance(doc, dict) or doc.get("code") != 0:
+                code = doc.get("code") if isinstance(doc, dict) else None
+                raise AccessStopped("unexpected", f"review API answered code {code!r}; the source is stopped")
+            data = doc.get("data") or {}
+            rows = []
+            for c in data.get("comments") or []:
+                text = str(c.get("content") or "").strip()
+                rows.append(
+                    {
+                        "id": c.get("commentId"),
+                        "content": redact(text)[0] if text else "",
+                        "score": c.get("score"),
+                        "created_at": created_unix(c.get("createdDate")),
+                    }
+                )
+            return {"total": data.get("total"), "data": rows}
+
+        name = ref.product_id.replace("/", "__")
+        doc = self.cache.json(f"reviews_{name}_{order}_s{score}.json", fetch)
+        reviews = tuple(
+            SourceReview(
+                text=str(r["content"]),
+                rating=int(r["score"]) if r.get("score") is not None else None,
+                created_at=r.get("created_at"),
+                source_review_id=str(r["id"]) if r.get("id") is not None else None,
+            )
+            for r in doc["data"]
+        )
+        position = views.index(score)
+        return ReviewPage(reviews, views[position + 1] if position + 1 < len(views) else None)

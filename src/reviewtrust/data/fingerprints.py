@@ -73,7 +73,8 @@ VILEXNORM_FILES: Mapping[str, str] = {
     "dev": "c19c8334b903852ae0c549116a518ca8430a39b3042b6292a32b664dedd020d2",
     "test": "a631e9a346e9de6144d87e6388b3a037830b63adf176d2ade187381f07df85bb",
 }
-"""``data/{split}.csv`` of ViLexNorm (CC BY-NC-SA 4.0), downloaded 2026-10-24; source of the informal lexicon only."""
+"""``data/{split}.csv`` of ViLexNorm (CC BY-NC-SA 4.0), downloaded 2026-10-24; source of the informal lexicon
+only."""
 
 VIOCD_REPO = "https://huggingface.co/datasets/tarudesu/ViOCD"
 VIOCD_REVISION = "25e1851683ebc407d28e5a2d514b7ae0eadd4e4b"
@@ -110,7 +111,8 @@ def check_digest(name: str, actual: str, expected: str) -> None:
 
 
 def verify_file(path: Path, expected: str, name: str | None = None) -> str:
-    """Hash ``path``, compare with ``expected`` and return the digest; raise if the file is missing or differs."""
+    """Hash ``path``, compare with ``expected`` and return the digest; raise if the file is missing or
+    differs."""
     path = Path(path)
     if not path.is_file():
         raise DataIntegrityError(f"{name or path.name}: file not found at {path}")

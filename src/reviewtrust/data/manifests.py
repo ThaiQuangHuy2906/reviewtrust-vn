@@ -39,8 +39,8 @@ def canonical_sha256(obj: object) -> str:
 def make_fold_manifests(train_df: pd.DataFrame, groups: pd.Series) -> dict[str, dict[str, int]]:
     """Build the four frozen fold manifests of ML_SPEC §5.1 from Train rows in file order.
 
-    ``train_df`` needs ``row_id`` and ``label``; ``groups`` holds the :func:`product_groups` labels aligned with it.
-    The splitters receive the rows in file order exactly as ``scripts/data_facts.py`` did.
+    ``train_df`` needs ``row_id`` and ``label``; ``groups`` holds the :func:`product_groups` labels aligned
+    with it. The splitters receive the rows in file order exactly as ``scripts/data_facts.py`` did.
     """
     if len(train_df) != len(groups):
         raise SchemaError("groups must align with train_df")
@@ -87,7 +87,7 @@ def manifest_document(name: str, assignments: Mapping[str, int]) -> dict[str, ob
     return {
         "manifest": name,
         "rule": f"{'StratifiedGroupKFold' if MANIFEST_SPECS[name][1] else 'StratifiedKFold'}"
-                f"(n_splits={k}, shuffle=True, random_state={FOLD_SEED}) on P_bench Train in file order",
+        f"(n_splits={k}, shuffle=True, random_state={FOLD_SEED}) on P_bench Train in file order",
         "sklearn_version": sklearn.__version__,
         "assignments_sha256": canonical_sha256(dict(assignments)),
         "assignments": dict(assignments),
@@ -112,8 +112,9 @@ def load_manifest(name: str, directory: Path, expected_sha256: str | None = None
     return assignments
 
 
-def inner_split(fit_row_ids: Sequence[str], labels: Sequence[int], groups: Sequence[str],
-                fold_id: int, grouped: bool) -> tuple[list[str], list[str]]:
+def inner_split(
+    fit_row_ids: Sequence[str], labels: Sequence[int], groups: Sequence[str], fold_id: int, grouped: bool
+) -> tuple[list[str], list[str]]:
     """Hold out 10% of a fitting partition for early stopping (ML_SPEC §5.4); returns ``(fit, stop)`` row IDs.
 
     Row manifests: ``train_test_split(test_size=0.1, stratify=labels, random_state=1000 + fold_id)``.
@@ -124,7 +125,9 @@ def inner_split(fit_row_ids: Sequence[str], labels: Sequence[int], groups: Seque
     seed = 1000 + fold_id
     if grouped:
         splitter = StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=seed)
-        fit_idx, stop_idx = next(iter(splitter.split(np.zeros((len(y), 1)), y, np.asarray(groups, dtype=object))))
+        fit_idx, stop_idx = next(
+            iter(splitter.split(np.zeros((len(y), 1)), y, np.asarray(groups, dtype=object)))
+        )
         return ids[fit_idx].tolist(), ids[stop_idx].tolist()
     fit_ids, stop_ids = train_test_split(ids, test_size=0.1, stratify=y, random_state=seed)
     return list(fit_ids), list(stop_ids)

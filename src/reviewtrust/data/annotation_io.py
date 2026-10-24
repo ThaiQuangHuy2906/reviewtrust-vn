@@ -4,8 +4,8 @@ Blindness by construction (guideline §1, DATA_SPEC §14.3, §15.3, §16.3):
 
 * a task shows only ``item_id``, the review text, a product name and a category; never a row ID, spam label,
   prediction, pairing (own/swap), corpus/Live origin or the other annotator's answer;
-* match items mix natural and swap pairs, spam items mix VietTrust-Live and VietTrust-Anchor, both shuffled with a
-  fixed seed; the item → source map is a separate private file used only when results are computed;
+* match items mix natural and swap pairs, spam items mix VietTrust-Live and VietTrust-Anchor, both shuffled
+  with a fixed seed; the item → source map is a separate private file used only when results are computed;
 * in the spam pass every item shows the same category string and every text gets the same redaction, so the
   presentation does not reveal which items are corpus rows.
 
@@ -84,7 +84,10 @@ def spam_pass_items(live: Sequence[Item], anchor: Sequence[Item]) -> list[Item]:
 def label_config(task: str) -> str:
     """Label Studio labelling interface for ``aspect``, ``match``, ``type`` or ``spam``."""
     header = '<Header value="$product_name · $category"/>'
-    note = '<TextArea name="note" toName="review" rows="2" maxSubmissions="1" placeholder="Ghi chú (không chép review)"/>'
+    note = (
+        '<TextArea name="note" toName="review" rows="2" maxSubmissions="1" '
+        'placeholder="Ghi chú (không chép review)"/>'
+    )
     if task == "aspect":
         labels = "".join(f'<Label value="{p}"/>' for p in PAIRS)
         return (
@@ -97,7 +100,8 @@ def label_config(task: str) -> str:
     options = "".join(f'<Choice value="{c}"/>' for c in choices)
     return (
         f'<View>{header}<Text name="review" value="$text"/>'
-        f'<Choices name="label" toName="review" choice="single" required="true">{options}</Choices>{note}</View>'
+        f'<Choices name="label" toName="review" choice="single" required="true">{options}</Choices>'
+        f"{note}</View>"
     )
 
 
@@ -213,9 +217,17 @@ def import_spam(export: Sequence[Mapping[str, Any]], annotator: str) -> list[dic
 
 def annotation_seconds(export: Sequence[Mapping[str, Any]]) -> dict[str, float | int]:
     """Measured time per item from Label Studio's ``lead_time`` (seconds); used to plan annotation effort."""
-    times = sorted(float(a["lead_time"]) for t in export for a in t.get("annotations") or []
-                   if not a.get("was_cancelled") and a.get("lead_time") is not None)
+    times = sorted(
+        float(a["lead_time"])
+        for t in export
+        for a in t.get("annotations") or []
+        if not a.get("was_cancelled") and a.get("lead_time") is not None
+    )
     if not times:
         return {"items_timed": 0}
-    return {"items_timed": len(times), "median": times[len(times) // 2],
-            "p90": times[min(len(times) - 1, int(0.9 * len(times)))], "total_hours": round(sum(times) / 3600, 2)}
+    return {
+        "items_timed": len(times),
+        "median": times[len(times) // 2],
+        "p90": times[min(len(times) - 1, int(0.9 * len(times)))],
+        "total_hours": round(sum(times) / 3600, 2),
+    }

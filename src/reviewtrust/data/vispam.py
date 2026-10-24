@@ -5,8 +5,9 @@ Sources accepted (IMPLEMENTATION_PLAN D03, §3.2):
 * the author repository clone (``<repo>/dataset/full_meta_data.zip`` and ``vispamdetectionv2.zip``);
 * a directory holding the three extracted benchmark CSVs ``train.csv``, ``dev.csv``, ``test.csv`` (Kaggle).
 
-Every CSV is read with ``keep_default_na=False`` and never filtered, deduplicated or relabelled (AGENTS rule 4).
-The authors' ``clean_*`` columns are excluded unless explicitly requested for the R1 reproduction (rule 3).
+Every CSV is read with ``keep_default_na=False`` and never filtered, deduplicated or relabelled (AGENTS rule
+4). The authors' ``clean_*`` columns are excluded unless explicitly requested for the R1 reproduction (rule
+3).
 
 Protocol guard: the default loads **Train only**. Dev and Test may be loaded for label-free structural checks
 (counts, hashes, overlap) with ``with_labels=False``; their labels are used only after the design freeze
@@ -35,17 +36,41 @@ from reviewtrust.data.fingerprints import (
 
 SPLITS: tuple[str, ...] = ("train", "dev", "test")
 RAW_COLUMNS: tuple[str, ...] = (
-    "link", "rating", "comment", "categories", "category", "product_name",
-    "description", "num_sold", "num_review", "label", "spam_label",
+    "link",
+    "rating",
+    "comment",
+    "categories",
+    "category",
+    "product_name",
+    "description",
+    "num_sold",
+    "num_review",
+    "label",
+    "spam_label",
 )
 PAPER_COLUMNS: tuple[str, ...] = (
-    "clean_comment", "clean_tokenized_comment", "clean_product_name",
-    "clean_tokenized_product_name", "clean_description", "clean_tokenized_description",
+    "clean_comment",
+    "clean_tokenized_comment",
+    "clean_product_name",
+    "clean_tokenized_product_name",
+    "clean_description",
+    "clean_tokenized_description",
 )
 CANONICAL_COLUMNS: tuple[str, ...] = (
-    "row_id", "split", "review_text", "label", "label_binary", "product_key", "platform",
-    "product_description", "product_category", "product_category_path", "product_name",
-    "rating", "num_sold", "num_review",
+    "row_id",
+    "split",
+    "review_text",
+    "label",
+    "label_binary",
+    "product_key",
+    "platform",
+    "product_description",
+    "product_category",
+    "product_category_path",
+    "product_name",
+    "rating",
+    "num_sold",
+    "num_review",
 )
 LABEL_COLUMNS: tuple[str, ...] = ("label", "label_binary")
 
@@ -105,8 +130,9 @@ def _raw_bytes(repo_dir: Path, split: str) -> bytes:
     return data
 
 
-def to_canonical(frame: pd.DataFrame, split: str, row_prefix: str | None = None,
-                 include_paper_columns: bool = False) -> pd.DataFrame:
+def to_canonical(
+    frame: pd.DataFrame, split: str, row_prefix: str | None = None, include_paper_columns: bool = False
+) -> pd.DataFrame:
     """Map raw ViSpamReviews columns to the canonical schema of DATA_SPEC §3 and assert its invariants.
 
     ``row_id`` is ``"{split}:{zero-based file row index}"`` (``row_prefix`` replaces the split part, used for
@@ -116,22 +142,24 @@ def to_canonical(frame: pd.DataFrame, split: str, row_prefix: str | None = None,
     if missing:
         raise SchemaError(f"{split}: missing raw columns {missing}")
     prefix = row_prefix or split
-    out = pd.DataFrame({
-        "row_id": [f"{prefix}:{i}" for i in range(len(frame))],
-        "split": split,
-        "review_text": frame["comment"].astype(str),
-        "label": frame["spam_label"].astype("int64"),
-        "label_binary": frame["label"].astype("int64"),
-        "product_key": product_key(frame["link"]),
-        "platform": platform_of(frame["link"]),
-        "product_description": frame["description"].astype(str),
-        "product_category": frame["category"].astype(str),
-        "product_category_path": frame["categories"].astype(str),
-        "product_name": frame["product_name"].astype(str),
-        "rating": frame["rating"].astype("int64"),
-        "num_sold": frame["num_sold"].astype("int64"),
-        "num_review": frame["num_review"].astype("int64"),
-    })
+    out = pd.DataFrame(
+        {
+            "row_id": [f"{prefix}:{i}" for i in range(len(frame))],
+            "split": split,
+            "review_text": frame["comment"].astype(str),
+            "label": frame["spam_label"].astype("int64"),
+            "label_binary": frame["label"].astype("int64"),
+            "product_key": product_key(frame["link"]),
+            "platform": platform_of(frame["link"]),
+            "product_description": frame["description"].astype(str),
+            "product_category": frame["category"].astype(str),
+            "product_category_path": frame["categories"].astype(str),
+            "product_name": frame["product_name"].astype(str),
+            "rating": frame["rating"].astype("int64"),
+            "num_sold": frame["num_sold"].astype("int64"),
+            "num_review": frame["num_review"].astype("int64"),
+        }
+    )
     if include_paper_columns:
         absent = [c for c in PAPER_COLUMNS if c not in frame.columns]
         if absent:
@@ -156,8 +184,12 @@ def validate_canonical(df: pd.DataFrame) -> None:
         raise SchemaError("duplicate row_id")
 
 
-def load_benchmark(source: Path, splits: Sequence[str] = ("train",), with_labels: bool = True,
-                   include_paper_columns: bool = False) -> pd.DataFrame:
+def load_benchmark(
+    source: Path,
+    splits: Sequence[str] = ("train",),
+    with_labels: bool = True,
+    include_paper_columns: bool = False,
+) -> pd.DataFrame:
     """Load ``P_bench`` (DATA_SPEC §5.1) in file order with canonical columns, after verifying every hash.
 
     Args:
@@ -175,7 +207,8 @@ def load_benchmark(source: Path, splits: Sequence[str] = ("train",), with_labels
 
 
 def load_raw(repo_dir: Path, splits: Sequence[str] = ("train",), with_labels: bool = True) -> pd.DataFrame:
-    """Load ``P_raw`` (DATA_SPEC §5.2) from ``vispamdetectionv2.zip``; ``row_id`` is ``raw-{split}:{index}``."""
+    """Load ``P_raw`` (DATA_SPEC §5.2) from ``vispamdetectionv2.zip``; ``row_id`` is
+    ``raw-{split}:{index}``."""
     frames = []
     for split in _check_splits(splits):
         raw = _read_csv_bytes(_raw_bytes(repo_dir, split))
@@ -190,6 +223,7 @@ def raw_only_mask(raw: pd.DataFrame, bench: pd.DataFrame) -> pd.Series:
     A raw row is matched by (split, product key, review text). ``scripts/data_facts.py`` used the full link;
     the data tests check that both keys give the same 34 rows.
     """
+
     def keys(df: pd.DataFrame) -> pd.Series:
         return df["split"] + "\x00" + df["product_key"] + "\x00" + df["review_text"]
 
@@ -199,8 +233,10 @@ def raw_only_mask(raw: pd.DataFrame, bench: pd.DataFrame) -> pd.Series:
 def verify_fingerprints(repo_dir: Path) -> dict[str, str]:
     """Verify the three archives and the six CSV members of the author clone; return name → digest."""
     repo_dir = Path(repo_dir)
-    digests = {name: verify_file(repo_dir / "dataset" / name, expected, name)
-               for name, expected in VISPAM_ARCHIVES.items()}
+    digests = {
+        name: verify_file(repo_dir / "dataset" / name, expected, name)
+        for name, expected in VISPAM_ARCHIVES.items()
+    }
     for split in SPLITS:
         digests[f"benchmark:{split}"] = sha256_bytes(_benchmark_bytes(repo_dir, split))
         digests[f"raw:{split}"] = sha256_bytes(_raw_bytes(repo_dir, split))

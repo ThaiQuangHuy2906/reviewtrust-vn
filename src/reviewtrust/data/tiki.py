@@ -2,23 +2,26 @@
 
 Guarantees, each covered by ``tests/test_tiki_collector.py`` with a fake HTTP client:
 
-* **rule first** — the selection rule is a YAML file whose SHA-256 is recorded in the output; the decision that
-  fixes it must be committed before the first request (decisions.md D11, D-33);
-* **politeness** — robots.txt is read first and every endpoint pattern must be allowed for our User-Agent; at least
-  ``min_seconds_between_requests`` between requests; a hard request budget; no cookies, no login;
+* **rule first** — the selection rule is a YAML file whose SHA-256 is recorded in the output; the decision
+  that fixes it must be committed before the first request (decisions.md D11, D-33);
+* **politeness** — robots.txt is read first and every endpoint pattern must be allowed for our User-Agent; at
+  least ``min_seconds_between_requests`` between requests; a hard request budget; no cookies, no login;
 * **stop, never evade** — HTTP 403 or 429, a robots disallow or an exhausted budget stops the run
   (:class:`CollectionStopped`); only network errors and 5xx answers are retried, twice, with back-off;
 * **privacy on ingestion** — review responses are reduced to text, rating and time before anything is written;
-  phone numbers, emails and URLs become placeholders; listing and product responses hold shop/product data only;
-* **resumable without duplicates** — every response is cached on disk under its request; a rerun reads the cache
-  and sends no request twice; reviews repeated across page boundaries are dropped by a content key;
-* **frozen output** — the dataset file is written once; a different result never overwrites an existing version.
+  phone numbers, emails and URLs become placeholders; listing and product responses hold shop/product data
+  only;
+* **resumable without duplicates** — every response is cached on disk under its request; a rerun reads the
+  cache and sends no request twice; reviews repeated across page boundaries are dropped by a content key;
+* **frozen output** — the dataset file is written once; a different result never overwrites an existing
+  version.
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import itertools
 import json
 import re
 import statistics
@@ -51,7 +54,8 @@ PHONE = re.compile(r"(?<![\w.,])(?:\+84|84|0)(?:[\s.-]?\d){8,10}(?![\w.,]?\d)")
 
 # ----------------------------------------------------------------------------------------------- sanitizing
 def redact(text: str) -> tuple[str, Counter[str]]:
-    """Replace emails, URLs and phone numbers with ``<EMAIL>``, ``<URL>``, ``<PHONE>``; return text and counts."""
+    """Replace emails, URLs and phone numbers with ``<EMAIL>``, ``<URL>``, ``<PHONE>``; return text and
+    counts."""
     counts: Counter[str] = Counter()
     for name, pattern in (("email", EMAIL), ("url", URL), ("phone", PHONE)):
         text, n = pattern.subn(f"<{name.upper()}>", text)
@@ -77,7 +81,8 @@ class _Text(HTMLParser):
 
 
 def html_to_text(fragment: str) -> str:
-    """Plain text of an HTML description: tags removed, entities decoded, blank lines and space runs collapsed."""
+    """Plain text of an HTML description: tags removed, entities decoded, blank lines and space runs
+    collapsed."""
     parser = _Text()
     parser.feed(fragment or "")
     lines = (re.sub(r"[ \t ]+", " ", line).strip() for line in "".join(parser.parts).splitlines())
@@ -90,7 +95,8 @@ def norm_name(name: str) -> str:
 
 
 def sanitize_review(r: dict[str, Any]) -> dict[str, Any] | None:
-    """Keep only text (NFC, redacted), rating and creation time of a review with text; drop everything else."""
+    """Keep only text (NFC, redacted), rating and creation time of a review with text; drop everything
+    else."""
     text = unicodedata.normalize("NFC", str(r.get("content") or "")).strip()
     if not text:
         return None
@@ -219,7 +225,8 @@ class PoliteClient:
         self._last: float | None = None
 
     def get(self, url: str, accept: str = "application/json") -> bytes:
-        """GET ``url`` politely; stop on 403/429 or budget; retry network errors and 5xx at most ``retries`` times."""
+        """GET ``url`` politely; stop on 403/429 or budget; retry network errors and 5xx at most ``retries``
+        times."""
         for attempt in range(self.rule.retries + 1):
             if self.sent >= self.rule.max_requests:
                 raise CollectionStopped(f"request budget of {self.rule.max_requests} reached")
@@ -276,7 +283,8 @@ class CachedApi:
         return self._cached(
             f"listing_{cat}_p{page}.json",
             lambda: self._json(
-                f"/personalish/v1/blocks/listings?limit={r.page_size}&category={cat}&page={page}&sort={r.sort}"
+                f"/personalish/v1/blocks/listings?limit={r.page_size}&category={cat}"
+                f"&page={page}&sort={r.sort}"
             ),
         )
 
@@ -328,7 +336,8 @@ class Collected:
 
 
 def recent_text_reviews(api: CachedApi, pid: int, rule: Rule) -> tuple[list[dict[str, Any]], int, int, int]:
-    """Most recent text reviews since the rule date (newest first, at most the cap), plus order/duplicate counts."""
+    """Most recent text reviews since the rule date (newest first, at most the cap), plus order/duplicate
+    counts."""
     kept: list[dict[str, Any]] = []
     seen: set[str] = set()
     stamps: list[int] = []
@@ -350,7 +359,7 @@ def recent_text_reviews(api: CachedApi, pid: int, rule: Rule) -> tuple[list[dict
         if len(kept) >= rule.max_reviews_per_product or too_old or page >= last_page:
             break
     pairs = max(0, len(stamps) - 1)
-    inversions = sum(b > a for a, b in zip(stamps, stamps[1:], strict=False))
+    inversions = sum(b > a for a, b in itertools.pairwise(stamps))
     return kept[: rule.max_reviews_per_product], pairs, inversions, dups
 
 

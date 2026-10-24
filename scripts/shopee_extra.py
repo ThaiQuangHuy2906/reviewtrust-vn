@@ -27,7 +27,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from reviewtrust.constants import EVAL_CATEGORY
 from reviewtrust.data.access import AccessStopped
 from reviewtrust.data.annotation_io import Item, label_config, to_tasks
-from reviewtrust.data.eval_sets import ProtectedRows
 from reviewtrust.data.extra_pool import (
     CollectionPlan,
     PoolStore,
@@ -39,10 +38,9 @@ from reviewtrust.data.extra_pool import (
     to_csv,
 )
 from reviewtrust.data.fingerprints import sha256_bytes, sha256_file
-from reviewtrust.data.live import LIVE_PATHS, load_live
+from reviewtrust.data.protected import protected_texts
 from reviewtrust.data.shopee import OBSERVED_BLOCKS, PROBE_REQUESTS, shopee_source
 from reviewtrust.data.storage import atomic_write, json_bytes, write_once
-from reviewtrust.data.visd4sa import load_visd4sa
 from reviewtrust.data.vispam import load_benchmark
 from reviewtrust.text.informal import load_informal_tokens
 
@@ -122,19 +120,6 @@ def cmd_facts(config: Path, data: Path, stage: str, facts_path: Path) -> None:
     }
     atomic_write(facts_path, json_bytes(facts))
     print(json.dumps({"records": len(records), "facts": str(facts_path)}))
-
-
-def protected_texts(data: Path) -> dict[str, list[str]]:
-    """Every text a development record must not copy: benchmark Dev/Test, UIT Test, Eval, Anchor and Live."""
-    repo = data / "raw" / "vispamdetection"
-    bench = load_benchmark(repo, splits=("train", "dev", "test"), with_labels=False)
-    protected = ProtectedRows.from_manifests(data / "manifests")
-    by_row = dict(zip(bench["row_id"], bench["review_text"], strict=True))
-    out = {f"vispam_{s}": bench.loc[bench["split"] == s, "review_text"].tolist() for s in ("train", "dev", "test")}
-    out["visd4sa_test"] = [c.text for c in load_visd4sa(data / "raw" / "UIT-ViSD4SA", "test")]
-    out["viettrust_eval_and_anchor"] = [by_row[r] for r in sorted(protected.rows(("dev", "test")))]
-    out["viettrust_live"] = [r["text"] for v in ("v1", "v3") for r in load_live(data / LIVE_PATHS[v], v).reviews]
-    return out
 
 
 def cmd_audit(data: Path, stage: str) -> None:

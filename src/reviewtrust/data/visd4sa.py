@@ -1,8 +1,8 @@
 """UIT-ViSD4SA loader (DATA_SPEC §13): JSON Lines with character spans tagged ``ASPECT#POLARITY``.
 
 The official split assignment is kept. Comment-level gold is the set of span tags. Spans whose offsets are
-invalid (``end > len(text)`` or ``start >= end``; 122 in the corpus) keep their tag for comment-level labels and
-are excluded from span-level evidence scoring (DATA_SPEC §13.4); they are never repaired by guessing.
+invalid (``end > len(text)`` or ``start >= end``; 122 in the corpus) keep their tag for comment-level labels
+and are excluded from span-level evidence scoring (DATA_SPEC §13.4); they are never repaired by guessing.
 """
 
 from __future__ import annotations
@@ -20,7 +20,8 @@ SPLITS: tuple[str, ...] = ("train", "dev", "test")
 
 @dataclass(frozen=True)
 class Span:
-    """A gold span in Unicode code points, ``end`` exclusive; ``valid`` is False for the corpus's bad offsets."""
+    """A gold span in Unicode code points, ``end`` exclusive; ``valid`` is False for the corpus's bad
+    offsets."""
 
     start: int
     end: int
@@ -60,8 +61,9 @@ def parse_record(record: dict[str, object], split: str, index: int) -> AspectCom
         if tag not in PAIRS:
             raise SchemaError(f"{split}:{index}: unknown tag {tag!r}")
         spans.append(Span(start, end, tag, 0 <= start < end <= len(text)))
-    return AspectComment(f"visd4sa-{split}:{index}", split, text,
-                         frozenset(s.pair for s in spans), tuple(spans))
+    return AspectComment(
+        f"visd4sa-{split}:{index}", split, text, frozenset(s.pair for s in spans), tuple(spans)
+    )
 
 
 def load_visd4sa(root: Path, split: str, verify: bool = True) -> list[AspectComment]:

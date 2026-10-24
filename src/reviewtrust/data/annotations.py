@@ -1,13 +1,15 @@
-"""Annotation records of the guideline (docs/annotation/HUONG_DAN_GAN_NHAN.md §8, §11): validation, offsets, agreement.
+"""Annotation records of the guideline (docs/annotation/HUONG_DAN_GAN_NHAN.md §8, §11): validation, offsets,
+agreement.
 
-Offsets are Unicode code points on the raw review text, ``end`` exclusive. Browsers (Label Studio) count UTF-16 code
-units, so an emoji outside the Basic Multilingual Plane takes two units; :func:`label_studio_span` converts and then
-checks that the selected string is exactly ``text[start:end]``; a mismatch is an error, never silently repaired.
+Offsets are Unicode code points on the raw review text, ``end`` exclusive. Browsers (Label Studio) count
+UTF-16 code units, so an emoji outside the Basic Multilingual Plane takes two units; :func:`label_studio_span`
+converts and then checks that the selected string is exactly ``text[start:end]``; a mismatch is an error,
+never silently repaired.
 
-Agreement follows DATA_SPEC §14.3 item 5: Cohen's κ per aspect on aspect presence, κ per ``ASPECT#POLARITY`` pair where
-both annotators have enough positives, and the exact-match rate of polarity sets where both marked the aspect. κ is
-reported with its support; when it is undefined (one annotator constant) it is ``None`` with the reason. Agreement
-describes label reliability: it is not an upper bound on any model's F1.
+Agreement follows DATA_SPEC §14.3 item 5: Cohen's κ per aspect on aspect presence, κ per ``ASPECT#POLARITY``
+pair where both annotators have enough positives, and the exact-match rate of polarity sets where both marked
+the aspect. κ is reported with its support; when it is undefined (one annotator constant) it is ``None`` with
+the reason. Agreement describes label reliability: it is not an upper bound on any model's F1.
 """
 
 from __future__ import annotations
@@ -27,7 +29,8 @@ EDGE_CHARS = frozenset(" \t\n.,;:!?…-–—\"'()[]")
 
 # ----------------------------------------------------------------------------------------------- offsets
 def utf16_to_codepoint(text: str, offset: int) -> int:
-    """Code-point index of a UTF-16 offset; raises if the offset splits a surrogate pair or is out of range."""
+    """Code-point index of a UTF-16 offset; raises if the offset splits a surrogate pair or is out of
+    range."""
     units = 0
     for i, ch in enumerate(text):
         if units == offset:

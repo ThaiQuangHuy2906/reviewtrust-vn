@@ -10,7 +10,8 @@ class DataPipelineError(Exception):
 
 
 class DataIntegrityError(DataPipelineError):
-    """A file or manifest does not match its recorded SHA-256 or schema. Never fix by editing the expected hash."""
+    """A file or manifest does not match its recorded SHA-256 or schema. Never fix by editing the expected
+    hash."""
 
     code = "DATA_INTEGRITY"
 

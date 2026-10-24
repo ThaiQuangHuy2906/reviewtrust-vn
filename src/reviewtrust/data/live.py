@@ -1,8 +1,8 @@
 """VietTrust-Live datasets (DATA_SPEC §15): versioned, hash-checked loading and schema/privacy validation.
 
-Each version is a separate frozen file (``data/live/viettrust_live.json`` for v1, ``data/live/v2/...`` for v2);
-versions are never merged in place or overwritten. Validation reports counts only, so it can run before the blind
-labelling pass (ROADMAP A06) without anyone reading a review.
+Each version is a separate frozen file (``data/live/viettrust_live.json`` for v1, ``data/live/v2/...`` for
+v2); versions are never merged in place or overwritten. Validation reports counts only, so it can run before
+the blind labelling pass (ROADMAP A06) without anyone reading a review.
 """
 
 from __future__ import annotations
@@ -27,8 +27,21 @@ LIVE_PATHS: dict[str, str] = {
 }
 """Version → path relative to the data root."""
 
-PRODUCT_KEYS = frozenset({"product_index", "product_id", "tiki_category_id", "tiki_category", "listing_rank",
-                          "name", "url", "category_path", "description", "model_category", "n_reviews"})
+PRODUCT_KEYS = frozenset(
+    {
+        "product_index",
+        "product_id",
+        "tiki_category_id",
+        "tiki_category",
+        "listing_rank",
+        "name",
+        "url",
+        "category_path",
+        "description",
+        "model_category",
+        "n_reviews",
+    }
+)
 REVIEW_KEYS = frozenset({"live_id", "product_index", "text", "rating", "date"})
 LIVE_ID = re.compile(r"^live(?:-v\d+)?:\d{2}:\d{2}$")
 PLACEHOLDERS = ("<PHONE>", "<EMAIL>", "<URL>")
@@ -56,8 +69,9 @@ def load_live(path: Path, version: str, verify: bool = True) -> LiveDataset:
     return LiveDataset(version, digest, meta, list(doc["products"]), list(doc["reviews"]))
 
 
-def validate_live(ds: LiveDataset, since: str = "2025-01-01", min_reviews: int = 5,
-                  max_reviews: int = 15) -> dict[str, Any]:
+def validate_live(
+    ds: LiveDataset, since: str = "2025-01-01", min_reviews: int = 5, max_reviews: int = 15
+) -> dict[str, Any]:
     """Check the schema, identity-free fields and per-product rules; return aggregate counts (no text).
 
     Raises :class:`SchemaError` on a structural violation (unknown or missing keys, bad IDs, ratings, dates,
@@ -65,8 +79,10 @@ def validate_live(ds: LiveDataset, since: str = "2025-01-01", min_reviews: int =
     """
     for p in ds.products:
         if set(p) != PRODUCT_KEYS:
-            raise SchemaError(f"product keys differ: extra {sorted(set(p) - PRODUCT_KEYS)}, "
-                              f"missing {sorted(PRODUCT_KEYS - set(p))}")
+            raise SchemaError(
+                f"product keys differ: extra {sorted(set(p) - PRODUCT_KEYS)}, "
+                f"missing {sorted(PRODUCT_KEYS - set(p))}"
+            )
     indices = [p["product_index"] for p in ds.products]
     if indices != list(range(len(indices))):
         raise SchemaError("product_index must be 0..n-1 in order")
@@ -115,13 +131,21 @@ def validate_live(ds: LiveDataset, since: str = "2025-01-01", min_reviews: int =
     within = Counter((r["product_index"], " ".join(str(r["text"]).lower().split())) for r in ds.reviews)
     lengths = sorted(len(str(r["text"])) for r in ds.reviews)
     return {
-        "version": ds.version, "sha256": ds.sha256, "products": len(ds.products), "reviews": len(ds.reviews),
-        "reviews_per_product": {"min": min(counts, default=0), "median": statistics.median(counts) if counts else 0,
-                                "max": max(counts, default=0)},
+        "version": ds.version,
+        "sha256": ds.sha256,
+        "products": len(ds.products),
+        "reviews": len(ds.reviews),
+        "reviews_per_product": {
+            "min": min(counts, default=0),
+            "median": statistics.median(counts) if counts else 0,
+            "max": max(counts, default=0),
+        },
         "ratings": {str(s): sum(r["rating"] == s for r in ds.reviews) for s in range(1, 6)},
         "dates": {"first": first, "last": last},
-        "review_chars": {"p50": lengths[len(lengths) // 2] if lengths else 0,
-                         "p90": lengths[int(0.9 * (len(lengths) - 1))] if lengths else 0},
+        "review_chars": {
+            "p50": lengths[len(lengths) // 2] if lengths else 0,
+            "p90": lengths[int(0.9 * (len(lengths) - 1))] if lengths else 0,
+        },
         "placeholders": {k.strip("<>").lower(): v for k, v in placeholders.items()},
         "same_text_repeated_within_product": sum(c - 1 for c in within.values() if c > 1),
         "products_with_description": sum(bool(p["description"]) for p in ds.products),

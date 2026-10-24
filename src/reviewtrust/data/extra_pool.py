@@ -1,4 +1,5 @@
-"""Unlabelled development pool from a review source (decision D-40): schema, sampling, checkpoints, audit, export.
+"""Unlabelled development pool from a review source (decision D-40): schema, sampling, checkpoints, audit,
+export.
 
 This module is source-agnostic. A source adapter implements :class:`ReviewSource` (listing discovery, product
 details, review pages in two verified orders); everything else lives here and is tested with fixtures:
@@ -22,6 +23,7 @@ import datetime as dt
 import hashlib
 import html
 import io
+import itertools
 import json
 import re
 import unicodedata
@@ -60,10 +62,12 @@ CANDIDATE_FLAGS: tuple[str, ...] = (
     "contrast_word",
     "repeat_run_4",
 )
-"""Observable flags used only to pick annotation candidates; they are not labels and are never shown to annotators."""
+"""Observable flags used only to pick annotation candidates; they are not labels and are never shown to
+annotators."""
 
 
-# ----------------------------------------------------------------------------------------------- source interface
+# ----------------------------------------------------------------------------------------------- source
+# interface
 @dataclass(frozen=True)
 class ProductRef:
     """A product as listed by a discovery page, in listed order."""
@@ -76,6 +80,7 @@ class ProductRef:
     sponsored: bool = False
     listing_rank: int = 0
     discovery: str = ""
+    listed_review_count: int | None = None  # what the listing says, when it says it (saves requests)
 
 
 @dataclass(frozen=True)
@@ -86,6 +91,7 @@ class ProductInfo:
     category_path: tuple[str, ...] = ()
     description_raw: str | None = None
     description_format: str | None = None  # "html", "text" or None when absent
+    description_note: str | None = None  # e.g. "schema_org_summary" when only a short summary exists
 
 
 @dataclass(frozen=True)
@@ -122,10 +128,11 @@ class ReviewSource(Protocol):
 def description_text_v1(raw: str | None, fmt: str | None) -> tuple[str | None, tuple[str, ...]]:
     """Plain-text view of a product description and the flags explaining what was done.
 
-    HTML is converted once by :func:`html_to_text` (tags → line breaks, character references decoded). If entities
-    are still present afterwards (double-encoded input such as ``&amp;agrave;``), one more ``html.unescape`` pass
-    runs and is flagged; anything left after that is flagged, never decoded further. Plain text with entities gets
-    one decoding pass, flagged. Line breaks are kept; NFC is applied. Missing or blank input returns ``None``.
+    HTML is converted once by :func:`html_to_text` (tags → line breaks, character references decoded). If
+    entities are still present afterwards (double-encoded input such as ``&amp;agrave;``), one more
+    ``html.unescape`` pass runs and is flagged; anything left after that is flagged, never decoded further.
+    Plain text with entities gets one decoding pass, flagged. Line breaks are kept; NFC is applied. Missing or
+    blank input returns ``None``.
     """
     if raw is None or not raw.strip():
         return None, ("description_missing",)
@@ -151,7 +158,8 @@ def description_text_v1(raw: str | None, fmt: str | None) -> tuple[str | None, t
 
 
 def sanitize_review_text(text: str) -> tuple[str | None, dict[str, int]]:
-    """NFC, trim, mask phone numbers, emails and URLs; None if nothing is left. Prices, units, specs are kept."""
+    """NFC, trim, mask phone numbers, emails and URLs; None if nothing is left. Prices, units, specs are
+    kept."""
     clean = unicodedata.normalize("NFC", text or "").strip()
     if not clean:
         return None, {}
@@ -160,10 +168,10 @@ def sanitize_review_text(text: str) -> tuple[str | None, dict[str, int]]:
 
 
 def stable_record_id(source: str, product_id: str, review: SourceReview, text: str) -> tuple[str, str]:
-    """Record ID and its basis. Prefer the source's own review ID (hashed, never stored as such); fall back to a
-    content key of product, creation time, rating and text hash. The fallback merges two genuinely different
-    reviews only if they share product, second, rating and exact text, and it cannot separate reviews without a
-    creation time; that limitation is reported through ``id_basis``."""
+    """Record ID and its basis. Prefer the source's own review ID (hashed, never stored as such); fall back to
+    a content key of product, creation time, rating and text hash. The fallback merges two genuinely different
+    reviews only if they share product, second, rating and exact text, and it cannot separate reviews without
+    a creation time; that limitation is reported through ``id_basis``."""
     if review.source_review_id:
         payload, basis = f"{source}|{product_id}|rid|{review.source_review_id}", "source_review_id"
     else:
@@ -172,8 +180,20 @@ def stable_record_id(source: str, product_id: str, review: SourceReview, text: s
     return "sx1-" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24], basis
 
 
+def review_key(source: str, review: SourceReview, text: str) -> str:
+    """Product-independent key of a review, used to drop the same review listed under two products (variants
+    of one model can share their reviews). Hashed; the source's review ID itself is never stored."""
+    if review.source_review_id:
+        payload = f"{source}|rid|{review.source_review_id}"
+    else:
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        payload = f"{source}|c|{review.created_at}|{review.rating}|{digest}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
 def candidate_flags(text: str, rating: int | None, informal: frozenset[str] = frozenset()) -> tuple[str, ...]:
-    """Observable selection flags of a review (never labels): low rating, length, diacritics, informal words…"""
+    """Observable selection flags of a review (never labels): low rating, length, diacritics, informal
+    words…"""
     flags = text_flags(text, informal)
     light = project_light_v1(text)
     out = []
@@ -210,7 +230,7 @@ def quality_flags(text: str) -> tuple[str, ...]:
 # ----------------------------------------------------------------------------------------------- plan
 @dataclass(frozen=True)
 class CollectionPlan:
-    """The parts of ``configs/data/shopee_extra_v1.yaml`` the collector uses."""
+    """The parts of a pool rule file (``configs/data/<source>_extra_v1.yaml``) the collector uses."""
 
     dataset: str
     version: str
@@ -227,18 +247,25 @@ class CollectionPlan:
     max_reviews: int = 5000
     pilot_products: int = 5
     pilot_reviews_per_product: int = 20
+    max_review_pages: int = 10
 
     @classmethod
     def from_yaml(cls, path: Path) -> CollectionPlan:
         d = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-        budget = d["budget"]
+        budget, disc, per = d["budget"], d["discovery"], d["per_product"]
         return cls(
             dataset=str(d["dataset"]),
             version=str(d["version"]),
             quotas={str(k): int(v) for k, v in d["quotas"].items()},
-            keywords={str(k): tuple(str(x) for x in v) for k, v in d["discovery"]["keywords"].items()},
-            min_text_reviews=int(d["discovery"]["min_text_reviews"]),
-            max_unique_per_product=int(d["per_product"]["max_unique_reviews"]),
+            keywords={str(k): tuple(str(x) for x in v) for k, v in disc["keywords"].items()},
+            max_listing_pages=int(disc.get("max_listing_pages", 3)),
+            max_per_shop=int(disc.get("max_per_shop", 2)),
+            max_per_model=int(disc.get("max_per_model", 2)),
+            min_text_reviews=int(disc["min_text_reviews"]),
+            limit_a=int(per.get("limit_a", 40)),
+            limit_b=int(per.get("limit_b", 15)),
+            max_review_pages=int(per.get("max_review_pages", 10)),
+            max_unique_per_product=int(per["max_unique_reviews"]),
             max_products=int(budget["cap"]["products"]),
             max_reviews=int(budget["cap"]["reviews"]),
             pilot_products=int(budget["pilot"]["max_products"]),
@@ -306,6 +333,7 @@ class RunStats:
     resumed: int = 0
     skipped: Counter[str] = field(default_factory=Counter)
     cross_page_duplicates: int = 0
+    cross_product_duplicates: int = 0
     stalled_cursors: int = 0
     order_pairs: int = 0
     order_inversions: int = 0
@@ -313,18 +341,25 @@ class RunStats:
 
 
 def paginate(
-    source: ReviewSource, ref: ProductRef, order: str, limit: int, stats: RunStats
+    source: ReviewSource,
+    ref: ProductRef,
+    order: str,
+    limit: int,
+    stats: RunStats,
+    max_pages: int = 10,
 ) -> list[tuple[SourceReview, str, str, str]]:
-    """Up to ``limit`` unique sanitized reviews with text, as (review, text, record_id, id_basis), in source order.
+    """Up to ``limit`` unique sanitized reviews with text, as (review, text, record_id, id_basis), in source
+    order.
 
-    Stops at the last page, at the limit, or when the next-page token repeats (a cursor that does not advance).
+    Stops at the last page, at the limit, after ``max_pages`` pages, or when the next-page token repeats (a
+    cursor that does not advance).
     """
     out: list[tuple[SourceReview, str, str, str]] = []
     seen: set[str] = set()
     tokens: set[str | None] = set()
     token: str | None = None
     stamps: list[int] = []
-    while len(out) < limit:
+    while len(out) < limit and len(tokens) < max_pages:
         if token in tokens:
             stats.stalled_cursors += 1
             break
@@ -349,7 +384,7 @@ def paginate(
         token = page.next_token
     if order == "newest":
         stats.order_pairs += max(0, len(stamps) - 1)
-        stats.order_inversions += sum(b > a for a, b in zip(stamps, stamps[1:], strict=False))
+        stats.order_inversions += sum(b > a for a, b in itertools.pairwise(stamps))
     return out
 
 
@@ -369,6 +404,8 @@ def make_record(
 ) -> dict[str, Any]:
     """One canonical ``extra_review_v1`` record; unknown values stay None."""
     description, description_flags = description_text_v1(info.description_raw, info.description_format)
+    if info.description_note and description is not None:
+        description_flags = (*description_flags, info.description_note)
     usable_context = description is not None and has_letter(project_light_v1(description))
     when = (
         dt.datetime.fromtimestamp(review.created_at, TZ).isoformat()
@@ -378,6 +415,7 @@ def make_record(
     return {
         "record_id": rid,
         "id_basis": basis,
+        "review_key": review_key(ref.source, review, text),
         "dataset": plan.dataset,
         "dataset_version": plan.version,
         "schema_version": SCHEMA_VERSION,
@@ -412,24 +450,47 @@ def collect_pool(
     pilot: bool,
     collected_at: str | None = None,
     informal: frozenset[str] = frozenset(),
+    excluded_ids: frozenset[str] = frozenset(),
+    excluded_names: frozenset[str] = frozenset(),
 ) -> RunStats:
     """Apply the plan; resumable (finished products are read from their checkpoints, never refetched).
 
-    Pilot: at most ``pilot_products`` products and ``pilot_reviews_per_product`` component-A reviews each, no B.
-    Main: quotas per product type, component A up to ``limit_a`` and component B up to ``limit_b`` extra unique
-    reviews, at most ``max_unique_per_product`` per product, within the product and review caps. Raises the
-    source's :class:`AccessStopped` unchanged; everything finished before it stays on disk.
+    Pilot: at most ``pilot_products`` products and ``pilot_reviews_per_product`` component-A reviews each, no
+    B. Main: quotas per product type, component A up to ``limit_a`` and component B up to ``limit_b`` extra
+    unique reviews, at most ``max_unique_per_product`` per product, within the product and review caps.
+
+    Products in ``excluded_ids`` (source product IDs) or whose normalized listed name is in ``excluded_names``
+    are skipped before any request (protected or earlier sets). A listing that already shows fewer reviews
+    than ``min_text_reviews`` is skipped without a request. Reviews already kept under another product (same
+    :func:`review_key`) are dropped before the minimum is checked. Component A is read before the product
+    page, so a product skipped for too few text reviews costs no product request. Raises the source's
+    :class:`AccessStopped` unchanged; everything finished before it stays on disk.
     """
     stats = RunStats()
     stamp = collected_at or dt.datetime.now(TZ).isoformat(timespec="seconds")
     sequence = len(store.products())
     seen_ids: set[str] = set()
+    seen_reviews: set[str] = set()
     per_shop: Counter[str] = Counter()
     per_model: Counter[str] = Counter()
     for doc in store.products():
         stats.taken[doc["product_type"]] += 1
         stats.reviews_kept += len(doc["records"])
+        seen_reviews.update(str(r["review_key"]) for r in doc["records"])
     product_cap = plan.pilot_products if pilot else plan.max_products
+    excluded_norm = {normalize_description(n).lower() for n in excluded_names}
+
+    def fresh(
+        rows: list[tuple[SourceReview, str, str, str]],
+    ) -> list[tuple[SourceReview, str, str, str]]:
+        out = []
+        for row in rows:
+            if review_key(source.name, row[0], row[1]) in seen_reviews:
+                stats.cross_product_duplicates += 1
+                continue
+            out.append(row)
+        return out
+
     for product_type, quota in plan.quotas.items():
         for keyword in plan.keywords.get(product_type, ()):
             for page in range(1, plan.max_listing_pages + 1):
@@ -448,6 +509,9 @@ def collect_pool(
                         stats.skipped["repeated_product"] += 1
                         continue
                     seen_ids.add(ref.product_id)
+                    if ref.product_id in excluded_ids or model in excluded_norm:
+                        stats.skipped["excluded_protected_or_earlier_set"] += 1
+                        continue
                     if ref.sponsored:
                         stats.skipped["sponsored"] += 1
                         continue
@@ -464,18 +528,34 @@ def collect_pool(
                             per_shop[shop] += 1
                             per_model[model] += 1
                         continue  # counted from the checkpoint above, or skipped before
-                    info = source.product(ref)
+                    if (
+                        ref.listed_review_count is not None
+                        and ref.listed_review_count < plan.min_text_reviews
+                    ):
+                        stats.skipped["fewer_listed_reviews_than_minimum"] += 1
+                        continue  # no request and no checkpoint: the listing alone decides
                     limit_a = plan.pilot_reviews_per_product if pilot else plan.limit_a
-                    a = paginate(source, ref, "newest", limit_a, stats)
+                    a = fresh(paginate(source, ref, "newest", limit_a, stats, plan.max_review_pages))
                     if len(a) < plan.min_text_reviews:
                         store.skip(ref, "fewer_text_reviews_than_minimum", {"text_reviews_found": len(a)})
                         stats.skipped["fewer_text_reviews_than_minimum"] += 1
                         continue
-                    # B reads the source's low-rating filter; it may overlap A, so read up to limit_a + limit_b rows
+                    info = source.product(ref)
+                    # B reads the source's low-rating filter; it may overlap A, so read up to limit_a +
+                    # limit_b rows
                     b = (
                         []
                         if pilot
-                        else paginate(source, ref, "low_rating", plan.limit_b + plan.limit_a, stats)
+                        else fresh(
+                            paginate(
+                                source,
+                                ref,
+                                "low_rating",
+                                plan.limit_b + plan.limit_a,
+                                stats,
+                                plan.max_review_pages,
+                            )
+                        )
                     )
                     merged: dict[str, dict[str, Any]] = {}
                     for review, text, rid, basis in a:
@@ -487,7 +567,8 @@ def collect_pool(
                     extra = 0
                     for review, text, rid, basis in b:
                         if review.rating is not None and review.rating > 3:
-                            continue  # B is defined by the source's low-rating filter; a stray rating is not B
+                            # B is defined by the source's low-rating filter; a stray rating is not B
+                            continue
                         if rid in merged:
                             merged[rid]["components"].append("B")
                             merged[rid]["reasons"].append("B:rating_1_3")
@@ -526,10 +607,12 @@ def collect_pool(
                             "product_key": f"{ref.source}:{ref.product_id}",
                             "product_type": product_type,
                             "discovery": ref.discovery,
+                            "listing_rank": ref.listing_rank,
                             "shop_id_hash": hashlib.sha256(shop.encode()).hexdigest()[:12] if shop else None,
                             "records": records,
                         },
                     )
+                    seen_reviews.update(str(r["review_key"]) for r in records)
                     sequence += 1
                     per_shop[shop] += 1
                     per_model[model] += 1
@@ -539,7 +622,8 @@ def collect_pool(
     return stats
 
 
-# ----------------------------------------------------------------------------------------------- pool, audit, export
+# ----------------------------------------------------------------------------------------------- pool, audit,
+# export
 def pool_records(store: PoolStore) -> list[dict[str, Any]]:
     """All records of the kept products in collection order (record IDs are unique across products)."""
     records = [r for doc in store.products() for r in doc["records"]]
@@ -558,8 +642,9 @@ def overlap_audit(
     threshold: float = 0.8,
 ) -> tuple[dict[str, list[str]], dict[str, Any]]:
     """Per-record overlap reasons and aggregate counts. Text overlap (exact key or near-duplicate) with any
-    protected set quarantines the record from training candidates; product-level signals are reported separately:
-    the same product ID quarantines, a shared description or an equal name is only flagged (not proof of identity).
+    protected set quarantines the record from training candidates; product-level signals are reported
+    separately: the same product ID quarantines, a shared description or an equal name is only flagged (not
+    proof of identity).
     """
     texts = [str(r["review_text"]) for r in records]
     reasons: dict[str, list[str]] = {str(r["record_id"]): [] for r in records}
@@ -609,8 +694,8 @@ def select_annotation_batch(
     seed: int = 2031,
     max_per_product: int = 5,
 ) -> list[str]:
-    """Record IDs for a first annotation batch: quarantined records excluded; products visited round-robin in a
-    seeded order; inside a product, records that add an unseen candidate flag come first, then seeded order.
+    """Record IDs for a first annotation batch: quarantined records excluded; products visited round-robin in
+    a seeded order; inside a product, records that add an unseen candidate flag come first, then seeded order.
     The flags steer the choice only; they are never shown to annotators."""
     rng = np.random.default_rng(seed)
     by_product: dict[str, list[Mapping[str, Any]]] = {}

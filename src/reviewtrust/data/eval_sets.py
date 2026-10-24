@@ -1,4 +1,5 @@
-"""VietTrust-Eval, VietTrust-Swap and VietTrust-Anchor manifests (DATA_SPEC §14, §16) and the blindness filter.
+"""VietTrust-Eval, VietTrust-Swap and VietTrust-Anchor manifests (DATA_SPEC §14, §16) and the blindness
+filter.
 
 The manifests were written by ``scripts/insight_data_facts.py``; their recorded hashes are SHA-256 of the file
 bytes, so they are checked on bytes, never re-serialized. :func:`exclude_eval_rows` must wrap every display of
@@ -51,7 +52,9 @@ def load_anchor_manifest(path: Path, verify: bool = True) -> list[dict[str, str]
     return _load_verified(path, "viettrust_anchor", verify)
 
 
-def sample_product_order(train_df: pd.DataFrame, eval_rows: Iterable[dict[str, str]] | None = None) -> list[str]:
+def sample_product_order(
+    train_df: pd.DataFrame, eval_rows: Iterable[dict[str, str]] | None = None
+) -> list[str]:
     """Recompute the 40 sampled product keys in sample order (``product_index`` 0-39; 0-9 = dev).
 
     Same sampler as ``scripts/insight_data_facts.py``. If ``eval_rows`` (the loaded manifest) is given, the
@@ -61,7 +64,9 @@ def sample_product_order(train_df: pd.DataFrame, eval_rows: Iterable[dict[str, s
     size = pool.groupby("product_key").size()
     eligible = sorted(size[size >= EVAL_MIN_TRAIN_ROWS].index)
     rng = np.random.default_rng(EVAL_SEED)
-    chosen = [str(k) for k in rng.choice(np.array(eligible, dtype=object), size=EVAL_N_PRODUCTS, replace=False)]
+    chosen = [
+        str(k) for k in rng.choice(np.array(eligible, dtype=object), size=EVAL_N_PRODUCTS, replace=False)
+    ]
     if eval_rows is not None:
         key_of = dict(zip(train_df["row_id"], train_df["product_key"], strict=True))
         by_subset: dict[str, set[str]] = {"dev": set(), "test": set()}
@@ -86,9 +91,11 @@ class ProtectedRows:
         directory = Path(directory)
         ev = load_eval_manifest(directory / "viettrust_eval.json", verify)
         an = load_anchor_manifest(directory / "viettrust_anchor.json", verify)
-        return cls(frozenset(r["row_id"] for r in ev if r["subset"] == "dev"),
-                   frozenset(r["row_id"] for r in ev if r["subset"] == "test"),
-                   frozenset(r["row_id"] for r in an))
+        return cls(
+            frozenset(r["row_id"] for r in ev if r["subset"] == "dev"),
+            frozenset(r["row_id"] for r in ev if r["subset"] == "test"),
+            frozenset(r["row_id"] for r in an),
+        )
 
     def rows(self, subsets: Iterable[str] = ("dev", "test"), include_anchor: bool = True) -> frozenset[str]:
         """Union of the protected row IDs for the given Eval subsets, plus the anchor rows by default."""
@@ -106,8 +113,12 @@ class ProtectedRows:
         return frozenset(out)
 
 
-def exclude_eval_rows(df: pd.DataFrame, protected: ProtectedRows, subsets: Iterable[str] = ("dev", "test"),
-                      include_anchor: bool = True) -> pd.DataFrame:
+def exclude_eval_rows(
+    df: pd.DataFrame,
+    protected: ProtectedRows,
+    subsets: Iterable[str] = ("dev", "test"),
+    include_anchor: bool = True,
+) -> pd.DataFrame:
     """Drop VietTrust-Eval rows of ``subsets`` and, by default, VietTrust-Anchor rows from a display frame.
 
     Dev rows may be shown again only after dev annotation ends, test rows after test annotation ends, anchor

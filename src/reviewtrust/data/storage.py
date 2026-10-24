@@ -16,7 +16,8 @@ def json_bytes(obj: object, indent: int | None = 1) -> bytes:
 
 
 def atomic_write(path: Path, data: bytes) -> None:
-    """Write ``data`` to a temporary file next to ``path`` and rename it, so a crash never leaves half a file."""
+    """Write ``data`` to a temporary file next to ``path`` and rename it, so a crash never leaves half a
+    file."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)

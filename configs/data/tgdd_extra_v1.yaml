@@ -1,0 +1,68 @@
+# VietTrust-TGDD-Extra v1 — collection rule and budget (decision D-41 in reproducibility/decisions.md).
+# Committed before the first request of the pilot. Nothing below may change after the pilot starts except by a
+# new decision entry; the SHA-256 of this file is recorded in reproducibility/TGDD_EXTRA_V1_FACTS.json.
+dataset: VietTrust-TGDD-Extra
+version: v1
+source: tgdd
+decision: D-41
+role: >-
+  Unlabelled development pool (data group B of docs/data/DATA_UPGRADE_VI.md §4): coverage, annotation-candidate
+  selection and later "additional data" studies (D-39). Never part of ViSpamReviews, UIT-ViSD4SA, the frozen
+  folds, VietTrust-Eval/Swap/Anchor, VietTrust-Live or any Dev/Test set; never called an independent holdout.
+  A single-retailer source (not a marketplace): its reviews are moderated by the retailer before display.
+platform: thegioididong.com
+access:
+  allowed: "public pages and the review list those pages load, as a visitor who is not logged in"
+  hosts: ["https://www.thegioididong.com", "https://api.thegioididong.com"]
+  user_agent: "VietTrust-research/0.3 (non-commercial university ML course project; one request every 5 s)"
+  robots_agent_token: "VietTrust-research"
+  endpoints:                      # as observed on 2026-10-24; never extended without a new decision entry
+    listing: "GET https://www.thegioididong.com/{category} (HTML, first page only; product links /{category}/{slug} in page order)"
+    product: "GET https://www.thegioididong.com/{category}/{slug} (HTML; schema.org JSON-LD name, description, breadcrumb)"
+    reviews: >-
+      POST https://api.thegioididong.com/gw/bus-tgdd-tmdt/api/Comment/Product/Code with JSON body
+      {"pageIndex":0,"pageSize":20,"variantCode":"","productCode":"","score":S,"orderBy":0,"hasImage":0,"modelCode":"","url":"/{category}/{slug}"}
+      and headers os=WebTGDD, platform=1, siteid=1, provinceid=1027, deviceid=<random UUID per run>, empty tokens
+    review_views: {A: "score 0 (default view, 'Xếp theo: Mới nhất')", B: "score 1, 2 and 3 (the page's star filters)"}
+  evidence: >-
+    browser network log of 2026-10-24 (private probe in data/external/tgdd/v1/probe/): the review page sent the
+    body above with score 0, 1, 2 and 3; pageIndex other than 0 was never observed and is never sent, so at most
+    20 reviews per view are read.
+  forbidden: [login, account, cookies, CAPTCHA solving, proxy or IP rotation, forged or replayed signatures, guessed endpoints, pageIndex > 0]
+  robots: "robots.txt of both hosts is read at the start of every run (the API host has none); every URL is checked before it is sent; www Crawl-delay 5 applies to all requests"
+  stop_source_on: [HTTP 401/403, CAPTCHA or verification page, login wall, a URL disallowed by robots.txt, an API answer with code != 0]
+  on_429: "wait Retry-After once if given (at most 300 s), then stop on a second 429"
+  transient_retries: 2            # network errors and HTTP 5xx only
+  timeout_seconds: 20
+budget:
+  pilot: {max_products: 5, reviews_per_product: 20}
+  main_target: {products: 60, reviews: 3000}          # a target, not a promise: at most 20 newest + 3×20 low-rating per product exist for us
+  cap: {products: 100, reviews: 5000, data_requests: 2000}
+  min_seconds_between_requests: 5.0                   # robots.txt Crawl-delay of www.thegioididong.com
+  threads: 1
+  max_runtime_minutes: 240
+  checkpoint: "reduced, sanitized responses cached under data/external/tgdd/v1/raw; per-product write-once checkpoints"
+quotas:                       # products; shortfalls are recorded, never invented
+  phones_tablets: 25
+  computers_related: 15
+  accessories: 20
+discovery:
+  order: "category pages linked from the site menu, first page, products in page order"
+  keywords:                   # category slugs taken from the site's own menu (saved page of 2026-10-24)
+    phones_tablets: ["dtdd", "may-tinh-bang"]
+    computers_related: ["laptop", "chuot-may-tinh", "man-hinh-may-tinh", "may-tinh-de-ban"]
+    accessories: ["tai-nghe", "sac-dtdd", "sac-cap", "pin", "op-lung-flipcover", "mieng-dan-man-hinh", "loa-laptop"]
+  max_listing_pages: 1
+  max_per_shop: 2             # not applied: one retailer, no shop ID
+  max_per_model: 1            # memory variants of one model share their reviews
+  min_text_reviews: 5
+exclude: {}                   # no protected set contains thegioididong.com products
+per_product:
+  A_baseline: "the newest reviews with text of the default view (score 0, page 0), up to limit_a"
+  B_purposive: "reviews with text from the 1-, 2- and 3-star views (page 0 each), up to limit_b extra; records seen in A are not counted twice"
+  limit_a: 20
+  limit_b: 15
+  max_unique_reviews: 35
+  max_review_pages: 3
+privacy: "keep comment ID (hashed in the record), text with phones/emails/URLs masked, score and creation time; drop names, gender, purchase and delivery dates, attachments and shop replies before writing"
+labels: unlabeled
