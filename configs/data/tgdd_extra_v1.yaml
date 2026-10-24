@@ -43,16 +43,37 @@ budget:
   max_runtime_minutes: 240
   checkpoint: "reduced, sanitized responses cached under data/external/tgdd/v1/raw; per-product write-once checkpoints"
 quotas:                       # products; shortfalls are recorded, never invented
-  phones_tablets: 25
-  computers_related: 15
-  accessories: 20
+  # Amended by D-42 (2026-10-24) after the main run of 20261024T192214 (quotas then 25/15/20, filled 11/12/13):
+  # every category page was exhausted, so a second frame (the product sitemap) is added and the quotas use the cap.
+  phones_tablets: 35
+  computers_related: 30
+  accessories: 35
 discovery:
   order: "category pages linked from the site menu, first page, products in page order"
-  keywords:                   # category slugs taken from the site's own menu (saved page of 2026-10-24)
-    phones_tablets: ["dtdd", "may-tinh-bang"]
-    computers_related: ["laptop", "chuot-may-tinh", "man-hinh-may-tinh", "may-tinh-de-ban"]
-    accessories: ["tai-nghe", "sac-dtdd", "sac-cap", "pin", "op-lung-flipcover", "mieng-dan-man-hinh", "loa-laptop"]
-  max_listing_pages: 1
+  keywords:                   # category slugs taken from the site's own menu (saved page of 2026-10-24); then the D-42 frame
+    phones_tablets: ["dtdd", "may-tinh-bang", "sitemap:phones_tablets"]
+    computers_related: ["laptop", "chuot-may-tinh", "man-hinh-may-tinh", "may-tinh-de-ban", "sitemap:computers_related"]
+    accessories: ["tai-nghe", "sac-dtdd", "sac-cap", "pin", "op-lung-flipcover", "mieng-dan-man-hinh", "loa-laptop", "sitemap:accessories"]
+  max_listing_pages: 30       # category pages have one page for us; the sitemap frame is read in chunks of 40 (D-42)
+  sitemap:                    # D-42: second frame, the product sitemap declared in robots.txt
+    index: "https://www.thegioididong.com/newsitemap/sitemap-product (index of pages of 50 product URLs)"
+    seed: 2042
+    pages: 24                 # pages drawn uniformly without replacement from the index, read in index order
+    categories:               # first URL segment → product type; the menu slugs above plus hub-chuyen-doi
+      dtdd: phones_tablets
+      may-tinh-bang: phones_tablets
+      laptop: computers_related
+      chuot-may-tinh: computers_related
+      man-hinh-may-tinh: computers_related
+      may-tinh-de-ban: computers_related
+      hub-chuyen-doi: computers_related
+      tai-nghe: accessories
+      sac-dtdd: accessories
+      sac-cap: accessories
+      pin: accessories
+      op-lung-flipcover: accessories
+      mieng-dan-man-hinh: accessories
+      loa-laptop: accessories
   max_per_shop: 2             # not applied: one retailer, no shop ID
   max_per_model: 1            # memory variants of one model share their reviews
   min_text_reviews: 5

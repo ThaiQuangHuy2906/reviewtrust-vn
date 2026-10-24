@@ -27,7 +27,7 @@ from reviewtrust.data.extra_pool import (
     collect_pool,
     pool_records,
 )
-from reviewtrust.data.tgdd import TgddSource, listing_slugs, model_key, product_ld
+from reviewtrust.data.tgdd import SITEMAP_INDEX, TgddSource, listing_slugs, model_key, product_ld
 from reviewtrust.data.tiki_extra import TikiSource
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -384,8 +384,41 @@ def test_repo_rule_files_load() -> None:
         plan = CollectionPlan.from_yaml(path)
         doc = yaml.safe_load(path.read_text(encoding="utf-8"))
         assert doc["source"] == name and doc["labels"] == "unlabeled" and doc["decision"] == "D-41"
-        assert sum(plan.quotas.values()) == 60 and plan.max_products == 100 and plan.max_reviews == 5000
+        assert sum(plan.quotas.values()) == 100 and plan.max_products == 100 and plan.max_reviews == 5000
         assert plan.pilot_products == 5 and plan.pilot_reviews_per_product == 20
         policy = AccessPolicy.from_config(doc, crawl_delay=5.0 if name == "tgdd" else None)
         assert policy.min_interval_s == interval and policy.max_requests == 2000
     assert CollectionPlan.from_yaml(ROOT / "configs" / "data" / "tgdd_extra_v1.yaml").max_per_model == 1
+
+
+def test_tgdd_sitemap_frame_is_seeded_cached_and_typed(tmp_path: Path) -> None:
+    pages = [
+        f"https://www.thegioididong.com/newsitemap/sitemap-product-2026-10?page={i}" for i in range(1, 7)
+    ]
+    index = "".join(f"<sitemap><loc>{u.replace('?', '?')}</loc></sitemap>" for u in pages)
+    routes: dict[tuple[str, str], Callable[[bytes | None], Response]] = {
+        ("GET", SITEMAP_INDEX): lambda _d: Response(200, "u", {}, index.encode())
+    }
+    for i, url in enumerate(pages, start=1):
+        locs = [f"https://www.thegioididong.com/dtdd/phone-{i}-{k}" for k in range(3)] + [
+            f"https://www.thegioididong.com/tu-lanh/fridge-{i}",
+            f"https://www.thegioididong.com/laptop/lap-{i}",
+        ]
+        xml = "".join(f"<url><loc>{u}</loc></url>" for u in locs)
+        routes[("GET", url)] = lambda _d, xml=xml: Response(200, "u", {}, xml.encode())
+    cfg = {"seed": 7, "pages": 3, "categories": {"dtdd": "phones_tablets", "laptop": "computers_related"}}
+    web = Web(routes)
+    source = TgddSource(guard(web), DiskCache(tmp_path), sitemap=cfg)
+    phones = source.discover("sitemap:phones_tablets", 1)
+    assert len(phones) == 9 and len({r.product_id for r in phones}) == 9
+    assert all(r.product_id.startswith("dtdd/") and r.discovery.startswith("sitemap:seed7:") for r in phones)
+    assert len(source.discover("sitemap:computers_related", 1)) == 3
+    assert (
+        source.discover("sitemap:phones_tablets", 2) == [] and source.discover("sitemap:accessories", 1) == []
+    )
+    assert len(web.sent) == 4  # index + 3 sampled pages; fridges are out of scope
+    again = TgddSource(guard(web), DiskCache(tmp_path), sitemap=cfg)
+    assert [r.product_id for r in again.discover("sitemap:phones_tablets", 1)] == [
+        r.product_id for r in phones
+    ]
+    assert len(web.sent) == 4  # the frame comes from the cache

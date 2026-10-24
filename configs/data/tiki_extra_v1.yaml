@@ -39,9 +39,11 @@ budget:
   max_runtime_minutes: 240
   checkpoint: "reduced, sanitized responses cached under data/external/tiki/v1/raw; per-product write-once checkpoints"
 quotas:                       # products; shortfalls are recorded, never invented
+  # Amended by D-42 (2026-10-24) after the main run of 20261024T191746 (quotas then 25/15/20, filled 2/15/20):
+  # category 1789 cannot supply phones, so the free slots go to computers and accessories, within the 100 cap.
   phones_tablets: 25
-  computers_related: 15
-  accessories: 20
+  computers_related: 30
+  accessories: 45
 discovery:
   order: "Tiki category listing sorted top_seller, pages 1..max_listing_pages, listed order"
   keywords:                   # Tiki category IDs; their names were checked by the Live collector

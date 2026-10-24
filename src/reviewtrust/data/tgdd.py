@@ -10,7 +10,10 @@ Only requests observed on 2026-10-24 in a browser that was not logged in are sen
 * the review list the product's review page loads: ``POST https://api.thegioididong.com/gw/bus-tgdd-tmdt/api/
   Comment/Product/Code`` with the JSON body below. ``score`` 0 is the default view ("Xếp theo: Mới nhất");
   the page sent 1, 2 and 3 when the 1-, 2- and 3-star filters were clicked. Only ``pageIndex`` 0 with
-  ``pageSize`` 20 was observed, so at most 20 reviews per view are read; no further page is requested.
+  ``pageSize`` 20 was observed, so at most 20 reviews per view are read; no further page is requested;
+* the product sitemap that robots.txt declares (``/newsitemap/sitemap-product``, an index of pages of 50
+  product URLs): decision D-42 adds a seeded random sample of its pages as a second discovery frame
+  (:meth:`TgddSource.sitemap_frame`).
 
 ``www.thegioididong.com/robots.txt`` sets ``Crawl-delay: 5``; the run applies it to every request of the
 source. The API host answers 404 for robots.txt (no restrictions). The headers sent are the plain client
@@ -32,6 +35,8 @@ import uuid
 from collections.abc import Mapping
 from typing import Any
 
+import numpy as np
+
 from reviewtrust.data.access import AccessStopped, DiskCache, GuardedFetcher
 from reviewtrust.data.errors import SchemaError
 from reviewtrust.data.extra_pool import ProductInfo, ProductRef, ReviewPage, SourceReview
@@ -45,6 +50,10 @@ SCORES = {"newest": ("0",), "low_rating": ("1", "2", "3")}
 turn."""
 LD_JSON = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
 SIZE_SUFFIX = re.compile(r"(?:-\d+(?:gb|tb))+$")
+SITEMAP_INDEX = f"{WWW}/newsitemap/sitemap-product"
+LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>")
+PRODUCT_URL = re.compile(rf"^{re.escape(WWW)}/([a-z0-9-]+)/([a-z0-9-]+)/?$")
+SITEMAP_CHUNK = 40
 
 
 def model_key(slug: str) -> str:
@@ -57,6 +66,11 @@ def listing_slugs(page_html: str, category: str) -> list[str]:
     """Product slugs linked as ``/<category>/<slug>`` in first-appearance order."""
     pattern = re.compile(rf'href="/{re.escape(category)}/([a-z0-9-]+)"')
     return list(dict.fromkeys(pattern.findall(page_html)))
+
+
+def sitemap_locs(xml: str) -> list[str]:
+    """``<loc>`` values of a sitemap or sitemap index, in file order (entities such as ``&amp;`` decoded)."""
+    return [html.unescape(u) for u in LOC.findall(xml)]
 
 
 def product_ld(page_html: str) -> dict[str, Any]:
@@ -99,9 +113,61 @@ class TgddSource:
 
     name = "tgdd"
 
-    def __init__(self, http: GuardedFetcher, cache: DiskCache, device_id: str | None = None) -> None:
+    def __init__(
+        self,
+        http: GuardedFetcher,
+        cache: DiskCache,
+        device_id: str | None = None,
+        sitemap: Mapping[str, Any] | None = None,
+    ) -> None:
         self.http, self.cache = http, cache
         self.device_id = device_id or str(uuid.uuid4())
+        self.sitemap = dict(sitemap or {})
+        self._frame: dict[str, list[list[str]]] | None = None
+
+    def sitemap_frame(self) -> dict[str, list[list[str]]]:
+        """Second discovery frame (D-42): product type → [category, slug] in a seeded random order.
+
+        Reads the sitemap index, draws ``pages`` of its page URLs uniformly without replacement with
+        ``numpy.random.default_rng(seed)``, reads those pages in index order, keeps product URLs whose
+        category is mapped to a product type in ``categories``, drops repeats, and shuffles each type with the
+        same generator. Every response and the frame itself are cached, so a rerun draws the same frame with
+        no request.
+        """
+        if self._frame is not None:
+            return self._frame
+        seed, n_pages = int(self.sitemap["seed"]), int(self.sitemap["pages"])
+        types: Mapping[str, str] = self.sitemap["categories"]
+
+        def build() -> dict[str, Any]:
+            index = self.cache.json(
+                "sitemap_index.json", lambda: {"locs": sitemap_locs(self._html(SITEMAP_INDEX))}
+            )["locs"]
+            rng = np.random.default_rng(seed)
+            picked = sorted(
+                int(i) for i in rng.choice(len(index), size=min(n_pages, len(index)), replace=False)
+            )
+            frame: dict[str, list[list[str]]] = {t: [] for t in sorted(set(types.values()))}
+            seen: set[str] = set()
+            for i in picked:
+
+                def page(url: str = index[i]) -> dict[str, Any]:
+                    return {"url": url, "locs": sitemap_locs(self._html(url))}
+
+                locs = self.cache.json(f"sitemap_page_{i:04d}.json", page)["locs"]
+                for loc in locs:
+                    m = PRODUCT_URL.match(loc)
+                    if m and m.group(1) in types and loc not in seen:
+                        seen.add(loc)
+                        frame[types[m.group(1)]].append([m.group(1), m.group(2)])
+            for kind in sorted(frame):
+                order = rng.permutation(len(frame[kind]))
+                frame[kind] = [frame[kind][int(j)] for j in order]
+            return {"seed": seed, "pages": picked, "index_size": len(index), "frame": frame}
+
+        doc = self.cache.json(f"sitemap_frame_seed{seed}_p{n_pages}.json", build)
+        self._frame = {str(k): list(v) for k, v in doc["frame"].items()}
+        return self._frame
 
     def _api_headers(self) -> Mapping[str, str]:
         return {
@@ -122,7 +188,22 @@ class TgddSource:
         return self.http.get(url, {"Accept": "text/html"}).body.decode("utf-8", errors="replace")
 
     def discover(self, keyword: str, page: int) -> list[ProductRef]:
-        """Products of category page ``keyword`` in listed order; only the first page exists for us."""
+        """Products of category page ``keyword`` in listed order (first page only), or chunk ``page`` of the
+        sitemap frame when ``keyword`` is ``sitemap:<product type>``."""
+        if keyword.startswith("sitemap:"):
+            items = self.sitemap_frame().get(keyword.split(":", 1)[1], [])
+            start = (page - 1) * SITEMAP_CHUNK
+            return [
+                ProductRef(
+                    source=self.name,
+                    product_id=f"{cat}/{slug}",
+                    url=f"{WWW}/{cat}/{slug}",
+                    listed_name=model_key(slug),
+                    listing_rank=start + k + 1,
+                    discovery=f"sitemap:seed{self.sitemap['seed']}:rank{start + k + 1}",
+                )
+                for k, (cat, slug) in enumerate(items[start : start + SITEMAP_CHUNK])
+            ]
         if page != 1:
             return []
 

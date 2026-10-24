@@ -18,6 +18,7 @@ budget) keeps everything finished before it and exits with code 3.
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import json
 import sys
@@ -90,7 +91,7 @@ def cmd_plan(config: Path) -> None:
 def build_source(cfg: dict[str, Any], http: GuardedFetcher, cache: DiskCache) -> ReviewSource:
     if cfg["source"] == "tiki":
         return TikiSource(http, cache)
-    return TgddSource(http, cache)
+    return TgddSource(http, cache, sitemap=(cfg.get("discovery") or {}).get("sitemap"))
 
 
 def exclusions(cfg: dict[str, Any], data: Path) -> tuple[frozenset[str], frozenset[str]]:
@@ -107,13 +108,24 @@ def exclusions(cfg: dict[str, Any], data: Path) -> tuple[frozenset[str], frozens
     return frozenset(ids), frozenset(names)
 
 
+def requests_used(data: Path, cfg: dict[str, Any]) -> int:
+    """Requests already sent to the source by every recorded run of every stage (the cap is per source)."""
+    runs = sorted(base_dir(data, cfg).glob("*/runs/*.json"))
+    return sum(int(json.loads(p.read_text(encoding="utf-8")).get("requests_sent") or 0) for p in runs)
+
+
 def cmd_collect(config: Path, data: Path, stage: str) -> None:
     cfg, plan = load(config)
     store = store_for(data, cfg, stage)
     raw = base_dir(data, cfg) / "raw"
     started = dt.datetime.now(TZ)
     access = cfg["access"]
-    http = GuardedFetcher(AccessPolicy.from_config(cfg), urllib_fetch({"User-Agent": access["user_agent"]}))
+    used = requests_used(data, cfg)
+    remaining = int(cfg["budget"]["cap"]["data_requests"]) - used
+    if remaining <= 0:
+        raise SystemExit(f"the source's request cap is spent ({used} requests over all runs)")
+    policy = dataclasses.replace(AccessPolicy.from_config(cfg), max_requests=remaining)
+    http = GuardedFetcher(policy, urllib_fetch({"User-Agent": access["user_agent"]}))
     record: dict[str, Any] = {"stage": stage, "started": started.isoformat(timespec="seconds"),
                               "config_sha256": sha256_file(config), "user_agent": access["user_agent"], "robots": {}}
     status, exit_code = "completed", 0
@@ -128,7 +140,10 @@ def cmd_collect(config: Path, data: Path, stage: str) -> None:
             record["robots"][name] = {"sha256": sha256_bytes(body) if body else None,
                                       "crawl_delay": rules.crawl_delay, "rules": len(rules.rules)}
             delays.append(rules.crawl_delay or 0.0)
-        http.policy = AccessPolicy.from_config(cfg, max(delays, default=0.0))
+        http.policy = dataclasses.replace(
+            AccessPolicy.from_config(cfg, max(delays, default=0.0)), max_requests=remaining
+        )
+        record["requests_before_run"] = used
         record["min_interval_s"] = http.policy.min_interval_s
         cache = DiskCache(raw)
         excluded_ids, excluded_names = exclusions(cfg, data)
