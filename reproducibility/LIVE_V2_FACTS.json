@@ -1,0 +1,63 @@
+{
+ "generator": "scripts/collect_live_v2.py (VietTrust)",
+ "platform": "tiki",
+ "version": "v2",
+ "collected_on": "2026-10-24",
+ "rule_file_sha256": "4093f43b81f2bbc1130211395bb63795c0c5fe30c8bd6f71de2ee447468ff8b5",
+ "robots_txt_sha256": "c229d37cccdf2753dbb5282645b03ae6d9cce579fb568201104aa83ede24cfe9",
+ "user_agent": "VietTrust-research/0.2 (non-commercial university ML course project; under 80 requests at 1 request per second)",
+ "min_seconds_between_requests": 1.1,
+ "requests_sent": 13,
+ "retries": 0,
+ "cache_hits": 0,
+ "reviews_since": "2024-01-01",
+ "categories": [
+  {
+   "tiki_category_id": 1789,
+   "tiki_category": "Điện Thoại - Máy Tính Bảng",
+   "quota": 4,
+   "selected": 0,
+   "shortfall": 4,
+   "listed": 110,
+   "skipped_duplicate": 3,
+   "skipped_fewer_than_min_recent_text_reviews": 8,
+   "skipped_fewer_than_min_reviews_listed": 95,
+   "skipped_in_earlier_version": 4
+  }
+ ],
+ "products": 0,
+ "reviews": 0,
+ "reviews_per_product": {
+  "min": 0,
+  "median": 0,
+  "max": 0
+ },
+ "ratings": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0
+ },
+ "review_years": {},
+ "review_months": {
+  "first": null,
+  "last": null
+ },
+ "review_chars": {
+  "p50": 0,
+  "p90": 0
+ },
+ "order_check": {
+  "adjacent_pairs": 37,
+  "newer_after_older": 0
+ },
+ "cross_page_duplicates_dropped": 0,
+ "products_with_description": 0,
+ "dataset_file": "data/live/v2/viettrust_live_v2.json (private)",
+ "dataset_sha256": "ff2d770d6973ec8bdb343f8bb5d4fb140b8c71ff766bff9e79d5c9b0b2ad5506",
+ "validation": {
+  "placeholders": {},
+  "same_text_repeated_within_product": 0
+ }
+}

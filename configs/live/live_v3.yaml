@@ -1,0 +1,47 @@
+# VietTrust-Live v3 selection rule (decision D-34 in reproducibility/decisions.md).
+# Fixed and committed before the first v3 request; its SHA-256 is recorded in reproducibility/LIVE_V3_FACTS.json.
+# Never edit after collection: a different rule is a new version with its own decision entry.
+dataset: VietTrust-Live
+version: v3
+purpose: >-
+  Complete the Live product count inside the D10 cap with the v1 rule unchanged. v2 (D-33) showed that Tiki's
+  phone and tablet listing cannot supply more products even with a 2024 window, so the 4 free slots go to the
+  other two listings of the v1 rule, in the corpus ratio of accessories to computers (83:18 over 16 non-phone
+  slots gives 13 accessories and 3 computers; v1 has 10 and 2). v3 has exactly v1's eligibility, so v1 ∪ v3 is
+  one rule applied to two listing snapshots one day apart.
+platform: tiki
+api: https://tiki.vn/api
+cap:
+  # D10 conditions, rechecked in D-33: at most 20 products and 300 reviews across Live versions.
+  # v1: 16 products, 178 reviews; v2: 0 products.
+  max_total_products: 20
+  max_total_reviews: 300
+categories:
+  - tiki_category_id: 1846
+    name: "Laptop - Máy Vi Tính - Linh kiện"
+    quota: 1
+  - tiki_category_id: 1815
+    name: "Thiết Bị Số - Phụ Kiện Số"
+    quota: 3
+listing:
+  sort: top_seller
+  page_size: 40
+  max_pages: 3
+exclude:
+  live_versions: [v1, v2]
+eligibility:
+  min_listed_review_count: 5
+  min_text_reviews: 5
+  reviews_since: "2025-01-01"
+  review_pages: 5
+  review_page_size: 20
+  review_sort: "id|desc"
+keep:
+  max_reviews_per_product: 15
+politeness:
+  min_seconds_between_requests: 1.1
+  timeout_seconds: 15
+  max_requests: 80
+  retries_on_transient_errors: 2
+  user_agent: "VietTrust-research/0.2 (non-commercial university ML course project; under 80 requests at 1 request per second)"
+model_category: "Điện Thoai - Máy Tính"

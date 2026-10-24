@@ -20,7 +20,11 @@ from reviewtrust.data.errors import SchemaError
 from reviewtrust.data.fingerprints import LIVE_DATASETS, check_digest, sha256_bytes
 from reviewtrust.data.quality import EMAIL, PHONE, URL
 
-LIVE_PATHS: dict[str, str] = {"v1": "live/viettrust_live.json", "v2": "live/v2/viettrust_live_v2.json"}
+LIVE_PATHS: dict[str, str] = {
+    "v1": "live/viettrust_live.json",
+    "v2": "live/v2/viettrust_live_v2.json",
+    "v3": "live/v3/viettrust_live_v3.json",
+}
 """Version → path relative to the data root."""
 
 PRODUCT_KEYS = frozenset({"product_index", "product_id", "tiki_category_id", "tiki_category", "listing_rank",
