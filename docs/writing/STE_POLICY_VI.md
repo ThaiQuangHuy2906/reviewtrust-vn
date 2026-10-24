@@ -15,7 +15,7 @@
 Khi các yêu cầu xung đột, thứ tự là: tính toàn vẹn khoa học → đúng kỹ thuật → toàn vẹn dữ liệu và bảo mật → hợp đồng của repo (AGENTS.md, các spec, CONTRIBUTING) → giữ nguyên nghĩa → tuân thủ STE → dễ đọc → thay đổi tối thiểu. Hệ quả:
 
 1. Không chứng minh được nghĩa tương đương thì **giữ câu gốc** và ghi `REQUIRES-REVIEW` trong [STE_AUDIT.md](STE_AUDIT.md).
-2. Spec ràng buộc (PROJECT_SPEC, DATA_SPEC, ML_SPEC, SYSTEM_SPEC, AGENTS.md, dataset cards) **chỉ audit**. Muốn sửa thì làm PR riêng theo [CONTRIBUTING.md](../../CONTRIBUTING.md) mục 6 (ghi `decisions.md`, cập nhật `CHANGELOG.md`, chạy `scripts/validate_docs.py`).
+2. Spec ràng buộc (PROJECT_SPEC, DATA_SPEC, ML_SPEC, SYSTEM_SPEC, AGENTS.md, dataset cards) **chỉ audit**. Muốn sửa thì làm PR riêng theo [CONTRIBUTING.md](../../CONTRIBUTING.md) mục 6 (ghi `decisions.md`, cập nhật `CHANGELOG.md`, chạy `scripts/validate_docs.py`). D-47 đã sửa theo cách này các mục đã duyệt ở [STE_AUDIT.md](STE_AUDIT.md) mục 11: chỉ đổi cấu trúc câu và dấu câu, giữ nguyên mệnh đề, số liệu, điều kiện và từ chuẩn mực.
 3. **Từ ngữ chuẩn mực** (`must`, `should`, `may`, `never`) trong spec giữ nguyên. Danh sách lỗi thường gặp của STE đổi `should`/`shall` thành MUST và `may` thành CAN (tr. 2-0-17, 2-0-18), nhưng trong đặc tả việc đó đổi mức bắt buộc của yêu cầu.
 4. Không thay từ hàng loạt (global replace), không viết lại cả tệp, không sửa chỉ để giảm số từ.
 5. Không đổi số thứ tự bước mà tài liệu khác tham chiếu (ví dụ IMPLEMENTATION_PLAN trỏ tới `data/README.md` bước 1–3 và bước 5).
@@ -43,7 +43,7 @@ Bảng dưới diễn giải quy tắc, không thay thế bản gốc. Khi viế
 | 1.1–1.4 | Chỉ dùng từ approved, technical noun (TN), technical verb (TV); đúng từ loại, đúng nghĩa approved, đúng dạng | 1-1-1 – 1-1-5 | Tra Part 2. Ví dụ: SEE (v) chỉ có nghĩa "nhìn bằng mắt", khi trỏ tới tài liệu dùng REFER (tr. 2-1-S5) |
 | 1.5–1.11 | TN thuộc một trong 22 nhóm (nhóm 19: khoa học máy tính, CNTT, tr. 1-1-8); từ not approved chỉ dùng khi là TN (1.6); không dùng TN làm động từ (1.7); dùng TN của ngành/dự án (1.8); TN ngắn, tối đa ba từ (1.9); không dùng từ địa phương, tiếng lóng (1.10); một vật một tên (1.11) | 1-1-5 – 1-1-13 | TN của dự án: [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 2 |
 | 1.12–1.13 | TV thuộc một trong 4 nhóm (nhóm 2: quá trình và ứng dụng máy tính, tr. 1-1-14); có động từ approved diễn đạt chính xác thì dùng nó (tr. 1-1-15); không dùng TV làm danh từ (1.13) | 1-1-13 – 1-1-17 | [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 3 và 4 |
-| 1.14 | Chính tả Mỹ, trừ khi có chỉ thị chính thức khác | 1-1-17 | Repo đang trộn chính tả Anh và Mỹ: `REQUIRES-REVIEW` ([IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 6) |
+| 1.14 | Chính tả Mỹ, trừ khi có chỉ thị chính thức khác | 1-1-17 | Chính tả Mỹ cho văn xuôi tiếng Anh từ D-47. Không đổi code, khóa JSON/YAML, trích dẫn, tài liệu lịch sử ([IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 6) |
 | 2.1–2.2 | Danh từ ghép tối đa ba từ; TN dài thì viết đầy đủ lần đầu, sau đó dùng dạng ngắn hoặc gạch nối | 1-2-1 – 1-2-4 | Tên đã cố định (`VietTrust-Eval`, `P_bench`) giữ nguyên |
 | 3.1–3.2 | Chỉ dùng infinitive, imperative, simple present, simple past, simple future và past participle làm tính từ; không dùng present perfect, tiếp diễn | 1-3-1 – 1-3-2 | |
 | 3.3–3.5 | Past participle làm tính từ (trước danh từ, sau *be/become/stay*); không dựng cấu trúc phức với trợ động từ; dạng `-ing` chỉ làm TN hoặc bổ nghĩa trong TN | 1-3-2 – 1-3-5 | |
@@ -94,5 +94,5 @@ Không công bố "tỷ lệ tuân thủ" hay "100% compliant": dự án không 
 ## 8. Giới hạn
 
 - Tra từ điển làm thủ công trên PDF; chưa dùng phần mềm kiểm tra STE nào.
-- TN và TV trong [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) là đề xuất cho tới khi nhóm duyệt.
+- TN và TV trong [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) được áp dụng từ D-47. Nhóm sửa danh mục qua pull request.
 - STE cần trình độ tiếng Anh cao và có đào tạo riêng (General introduction, tr. ii–iii). Chính sách này không thay thế đào tạo.

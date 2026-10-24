@@ -8,7 +8,7 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 
 ## Read first
 
-`docs/PROJECT_SPEC.md` → `docs/DATA_SPEC.md` → `docs/ML_SPEC.md` → `docs/SYSTEM_SPEC.md`. Step-by-step tasks, the agreed module interfaces and the freeze/Test/release runbooks are in `docs/IMPLEMENTATION_PLAN.md` (Vietnamese); it never overrides the specs. On conflict: DATA_SPEC controls data facts, ML_SPEC the ML protocol, SYSTEM_SPEC runtime behaviour, PROJECT_SPEC §6 the user-facing semantics of states, routing and claims.
+`docs/PROJECT_SPEC.md` → `docs/DATA_SPEC.md` → `docs/ML_SPEC.md` → `docs/SYSTEM_SPEC.md`. Step-by-step tasks, the agreed module interfaces and the freeze/Test/release runbooks are in `docs/IMPLEMENTATION_PLAN.md` (Vietnamese); it never overrides the specs. On conflict: DATA_SPEC controls data facts, ML_SPEC the ML protocol, SYSTEM_SPEC runtime behavior, PROJECT_SPEC §6 the user-facing semantics of states, routing and claims.
 
 ## Data rules
 
@@ -18,7 +18,7 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 4. Read CSVs with `keep_default_na=False`. Never drop, relabel or deduplicate official rows of either corpus; keep UIT-ViSD4SA's split assignment.
 5. `platform`, `product_name`, `rating`, `num_sold`, `num_review` are not ReviewGuard inputs (ablations only, if registered).
 6. Never use UIT-ViSFD for training or evaluation (DATA_SPEC §13.3).
-7. VietTrust-Eval is drawn only from ViSpamReviews Train by `scripts/insight_data_facts.py` (manifest hashes in DATA_SPEC §14.2 and, for the VietTrust-Swap pairing, §14.6). Annotators never see spam labels or predictions; until annotation ends, no labelled-example display (EDA, error analysis) shows VietTrust-Eval rows, and until VietTrust-Live labelling ends none shows VietTrust-Anchor rows (DATA_SPEC §16). Its test subset and test swap pairs are annotated after G2a (`insight-freeze`) and scored once; no MatchGate resource or lexicon edit is built from VietTrust-Eval test, and the I0 lexicon is never edited from VietTrust-Eval at all.
+7. VietTrust-Eval is drawn only from ViSpamReviews Train by `scripts/insight_data_facts.py` (manifest hashes in DATA_SPEC §14.2 and, for the VietTrust-Swap pairing, §14.6). Annotators never see spam labels or predictions. Until annotation ends, no labeled-example display (EDA, error analysis) shows VietTrust-Eval rows, and until VietTrust-Live labeling ends none shows VietTrust-Anchor rows (DATA_SPEC §16). The VietTrust-Eval test subset and the test swap pairs are annotated after G2a (`insight-freeze`) and scored once. No MatchGate resource or lexicon edit is built from VietTrust-Eval test, and the I0 lexicon is never edited from VietTrust-Eval at all.
 8. Never commit, log, print in notebooks' saved outputs, or bake into images any raw row, annotation, prediction or product key per row.
 8a. VietTrust-Live is collected only after the terms check of DATA_SPEC §15.2 is recorded; drop personal data on ingestion; never train or tune on it. VietTrust-Anchor team labels measure annotator shift only: they never replace a corpus label and never train or tune anything.
 
@@ -55,7 +55,7 @@ Build the project described in `docs/`: a product-review report (ReviewGuard →
 
 - Run `ruff check .`, `mypy src`, `pytest` and, if documentation changed, `python -I scripts/validate_docs.py .`.
 - Leave unknown results, versions, hashes or latencies marked as pending; never fill them with plausible values.
-- Record any deviation from `docs/` in `reproducibility/decisions.md` before changing behaviour.
+- Record any deviation from `docs/` in `reproducibility/decisions.md` before changing behavior.
 
 ## Gates
 

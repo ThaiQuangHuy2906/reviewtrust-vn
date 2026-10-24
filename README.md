@@ -4,9 +4,9 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification; data stage under way (2026-10-24). Both datasets were verified on the real public artifacts; the in-domain evaluation sample, its swap pairing and the annotator-shift anchor are drawn; VietTrust-Live is collected (v1, v3); the fold manifests are frozen; the data pipeline (`src/reviewtrust/data/`) is implemented and tested; an unlabelled multi-source development pool, VietTrust-Extra v1, is collected from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (never a Test set; decisions D-40 to D-43). No model has been trained, no serving code exists yet, and no score in this repository is a VietTrust result.
+**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage under way (2026-10-24). Both datasets were verified on the real public artifacts. The in-domain evaluation sample, its swap pairing and the annotator-shift anchor are drawn. VietTrust-Live is collected (v1, v3). The fold manifests are frozen. The data pipeline (`src/reviewtrust/data/`) is implemented and tested. An unlabeled multi-source development pool, VietTrust-Extra v1, is collected from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (never a Test set, decisions D-40 to D-43). No model has been trained, no serving code exists yet, and no score in this repository is a VietTrust result.
 
-**VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarises the submitted reviews; it does not certify the product or detect liars.
+**VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarizes the submitted reviews. It does not certify the product or detect liars.
 
 ## The pipeline in one paragraph
 
@@ -21,7 +21,7 @@ product + reviews → ReviewGuard (M4 / M5 ContextTrust) → routing_v1 → Revi
 
 ## How the design targets every rubric item
 
-The grade depends on executing this plan; the table shows what each rubric item will be judged on.
+The grade depends on executing this plan. The table shows what each rubric item will be judged on.
 
 | Rubric item (weight) | What VietTrust must deliver |
 |---|---|
@@ -33,13 +33,13 @@ The grade depends on executing this plan; the table shows what each rubric item 
 ## Findings that shape the design (verified 2026-10-17 and 2026-10-18)
 
 1. **The spam data is downloadable.** The ViSpamReviews authors' GitHub repository ships the v1, v2-raw and v2-preprocessed files (commit `01a965c`).
-2. **The paper's benchmark is the preprocessed subset**: 14,284 / 1,589 / 3,963 = 19,836 rows. The raw v2 files have 19,870 rows; preprocessing removed 34 stopword-only reviews. The paper's Train counts for NO-SPAM/SPAM-3 (10,490/2,480) do not match the artifact (10,507/2,463).
+2. **The paper's benchmark is the preprocessed subset**: 14,284 / 1,589 / 3,963 = 19,836 rows. The raw v2 files have 19,870 rows. Preprocessing removed 34 stopword-only reviews. The paper's Train counts for NO-SPAM/SPAM-3 (10,490/2,480) do not match the artifact (10,507/2,463).
 3. **The published scores are standard macro-F1.** The authors' code calls `sklearn.metrics.f1_score(average="macro")`, so 71.56 (review-only) and 73.49 (+description) are directly comparable with this project's metric — although they come from a single seed with Dev-based early stopping.
 4. **Products repeat across splits.** 99.3% of Test rows belong to a product that also appears in Train, and product descriptions are almost one-to-one with products. A context model can score well by remembering products, so product-group cross-validation is mandatory.
-5. **ViSpamReviews has no aspect labels, and the two Vietnamese aspect corpora overlap.** UIT-ViSD4SA (11,122 smartphone comments, 35,396 labelled spans) trains ReviewInsight. UIT-ViSFD shares 10,093 of those texts but only 5,398 of them have a copy in the split with the same name, so mixing the two would leak test texts; it is not used.
-6. **An in-domain check is needed.** UIT-ViSD4SA is smartphone feedback from one retailer; VietTrust analyses marketplace reviews. VietTrust-Eval adds aspect labels to all 386 Train reviews of 40 sampled "Điện Thoai - Máy Tính" products, which also carry ViSpamReviews spam labels — an oracle for the end-to-end study. A three-way product-match label and VietTrust-Swap (each review re-paired with another product of its subset, seed 2027) test the product-match gate.
-7. **Some products share one description.** A Tiki boilerplate text describes 19 products, so product-group cross-validation groups products that share a description (1,637 groups for 1,684 Train products); otherwise a description-reading model would see the same description in training and scoring.
-8. **A stronger backbone than PhoBERT is likely available.** The ViSoBERT paper (EMNLP 2023) reports 79.06 four-class macro-F1 on ViSpamReviews for ViSoBERT, pre-trained on Vietnamese social-media text, against 76.18 for PhoBERT-base under its own protocol; BamiBERT (2026) reports 78.20. VietTrust therefore screens all three on its own folds before building M5.
+5. **ViSpamReviews has no aspect labels, and the two Vietnamese aspect corpora overlap.** UIT-ViSD4SA (11,122 smartphone comments, 35,396 labeled spans) trains ReviewInsight. UIT-ViSFD shares 10,093 of those texts but only 5,398 of them have a copy in the split with the same name, so mixing the two would leak test texts. UIT-ViSFD is not used.
+6. **An in-domain check is needed.** UIT-ViSD4SA is smartphone feedback from one retailer. VietTrust analyzes marketplace reviews. VietTrust-Eval adds aspect labels to all 386 Train reviews of 40 sampled "Điện Thoai - Máy Tính" products, which also carry ViSpamReviews spam labels — an oracle for the end-to-end study. A three-way product-match label and VietTrust-Swap (each review re-paired with another product of its subset, seed 2027) test the product-match gate.
+7. **Some products share one description.** A Tiki boilerplate text describes 19 products, so product-group cross-validation groups products that share a description (1,637 groups for 1,684 Train products). Otherwise, a description-reading model would see the same description in training and scoring.
+8. **A stronger backbone than PhoBERT is likely available.** The ViSoBERT paper (EMNLP 2023) reports 79.06 four-class macro-F1 on ViSpamReviews for ViSoBERT, pre-trained on Vietnamese social-media text, against 76.18 for PhoBERT-base under its own protocol. BamiBERT (2026) reports 78.20. VietTrust therefore screens all three on its own folds before building M5.
 9. **Free Hugging Face Docker Spaces are gone for new accounts.** Since 2026 the official docs require a paid plan to create Docker or Gradio Spaces, so the default deployment target is a portable container on Google Cloud Run.
 
 Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENCES.md), [reproducibility/DATA_FACTS.json](reproducibility/DATA_FACTS.json), [reproducibility/INSIGHT_DATA_FACTS.json](reproducibility/INSIGHT_DATA_FACTS.json) and the Vietnamese audit of the previous design [docs/history/REVIEW_v2.0.0_VI.md](docs/history/REVIEW_v2.0.0_VI.md).
@@ -53,7 +53,7 @@ Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENC
 | [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) | Step-by-step implementation plan for weeks 4–14 (Vietnamese): module interfaces, files, tests, commands, prompts for AI coding tools, freeze/Test/release runbooks, decision points; never overrides the specs |
 | [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) | Names, problem, users, research questions, scope, routing and claim semantics, milestones, decisions, definition of done |
 | [`docs/DATA_SPEC.md`](docs/DATA_SPEC.md) | Verified facts for ViSpamReviews, UIT-ViSD4SA and VietTrust-Eval; schema, splits, leakage, preprocessing, annotation, rights — **controls data facts** |
-| [`docs/data/`](docs/data/DATASET_CARDS.md) | Dataset cards of every dataset and pool (`DATASET_CARDS.md`) and the data-upgrade report in Vietnamese (`DATA_UPGRADE_VI.md`: audit, source ledger, collection, EDA, reproduction, defence Q&A) |
+| [`docs/data/`](docs/data/DATASET_CARDS.md) | Dataset cards of every dataset and pool (`DATASET_CARDS.md`) and the data-upgrade report in Vietnamese (`DATA_UPGRADE_VI.md`: audit, source ledger, collection, EDA, reproduction, defense Q&A) |
 | [`docs/ML_SPEC.md`](docs/ML_SPEC.md) | Metrics, both model ladders, cross-validation, imbalance, calibration, Test protocol, end-to-end evaluation, statistics, explanation — **controls ML protocol** |
 | [`docs/SYSTEM_SPEC.md`](docs/SYSTEM_SPEC.md) | API (including the product report), UX, architecture, security, testing, deployment — **controls runtime behavior** |
 | [`docs/DELIVERABLES.md`](docs/DELIVERABLES.md) | The five submission items, report and slide outlines, demo script, rubric checklist (Vietnamese) |
@@ -85,7 +85,7 @@ Reading order — humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTE
 | M5 | ContextTrust: the same backbone as review encoder + frozen, cached description windows + category + copy-paste signal | Proposed context-aware model — the main ML contribution |
 | R1 | Authors' published PhoBERT recipe on their preprocessed text | Reproduction check (Extension tier) |
 
-**ReviewInsight** (aspect × sentiment, UIT-ViSD4SA; in-domain test on VietTrust-Eval):
+**ReviewInsight** (aspect × sentiment on UIT-ViSD4SA, in-domain test on VietTrust-Eval):
 
 | ID | Model | Role |
 |---|---|---|
@@ -95,7 +95,7 @@ Reading order — humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTE
 
 ## Technology decisions
 
-Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM · `vinai/phobert-base` (MIT), `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` (research and educational use) · VnCoreNLP RDRSegmenter via `py_vncorenlp` (Java; PhoBERT and the TF-IDF word branch) · FastAPI + static HTML/CSS/JS (no build step) · one Docker image · training on Kaggle GPU notebooks · deployment on Google Cloud Run (alternatives in SYSTEM_SPEC §9).
+Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM · `vinai/phobert-base` (MIT), `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` (research and educational use) · VnCoreNLP RDRSegmenter through `py_vncorenlp` (Java, used by PhoBERT and the TF-IDF word branch) · FastAPI + static HTML/CSS/JS (no build step) · one Docker image · training on Kaggle GPU notebooks · deployment on Google Cloud Run (alternatives in SYSTEM_SPEC §9).
 
 ## Repository layout
 
@@ -133,16 +133,23 @@ python -I scripts/validate_docs.py .                                            
 pip install -e ".[dev,eda]" && pytest -q -m "not java and not slow and not network"   # data pipeline tests (Windows path with Vietnamese letters: skip the install, D-35)
 ```
 
-Then follow [`docs/ROADMAP.md`](docs/ROADMAP.md): freeze the fold manifests, train M0–M3 and I0–I1 on CPU, annotate VietTrust-Eval, publish the first API/UI slice, then move to Kaggle for M4/M5/I2. Course milestones: PROJECT_SPEC §10.
+Then, follow [`docs/ROADMAP.md`](docs/ROADMAP.md). The fold manifests are frozen (ROADMAP D04). To recreate the same files on a new machine, do step 4 of [`data/README.md`](data/README.md). The next tasks are:
+
+- Train M0–M3 and I0–I1 on CPU.
+- Annotate VietTrust-Eval.
+- Publish the first API/UI slice.
+- Then, move to Kaggle for M4/M5/I2.
+
+For the course milestones, refer to PROJECT_SPEC §10.
 
 ## Warnings that must survive into the report
 
-- ReviewGuard predictions follow the ViSpamReviews annotation guideline (inter-annotator Cohen's κ = 0.68 for the four-class task). They are not proof of intent, truthfulness or fraud; `SPAM-2` reviews can be honest.
+- ReviewGuard predictions follow the ViSpamReviews annotation guideline (inter-annotator Cohen's κ = 0.68 for the four-class task). They are not proof of intent, truthfulness or fraud. `SPAM-2` reviews can be honest.
 - SPAM-1 has only 211 Train, 17 Dev and 54 Test examples (and 4 in VietTrust-Eval). One Test example moves SPAM-1 recall by 1.85 points.
-- A context gain measured only on the official split may be product memorization; claim it only if it survives product-group evaluation.
-- ReviewInsight learns from smartphone feedback; outside "Điện Thoai - Máy Tính" its output is unvalidated and the report says so.
-- A MatchGate "other product" flag is a rule-based reading aid, not a spam label or proof of fraud; VietTrust-Swap results are a controlled stress test, not a measure of how often wrong-product reviews occur.
-- A product report summarises the submitted reviews. It is not a quality test of the product, and it shows no trust or product score.
-- The datasets are for research use; raw rows and annotations are never committed, redistributed or bundled into the public image.
+- A context gain measured only on the official split may be product memorization. Claim it only if it survives product-group evaluation.
+- ReviewInsight learns from smartphone feedback. Outside "Điện Thoai - Máy Tính", its output is unvalidated and the report says so.
+- A MatchGate "other product" flag is a rule-based reading aid, not a spam label or proof of fraud. VietTrust-Swap results are a controlled stress test, not a measure of how often wrong-product reviews occur.
+- A product report summarizes the submitted reviews. It is not a quality test of the product, and it shows no trust or product score.
+- The datasets are for research use. Raw rows and annotations are never committed, redistributed or bundled into the public image.
 
 Changes: [CHANGELOG.md](CHANGELOG.md).
