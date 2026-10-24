@@ -11,6 +11,7 @@ data/
 │   └── labelstudio/       # Label Studio task files, configs and private item keys (scripts/annotation_export.py)
 ├── external/ViLexNorm/    # ViLexNorm clone (lexicon source only, CC BY-NC-SA 4.0; DATA_SPEC §17)
 ├── external/ViOCD/        # ViOCD files (audited, not used; DATA_SPEC §17)
+├── external/shopee/v1/    # Shopee-Extra v1 (D-40): probe evidence; pool checkpoints if a source is ever verified
 ├── extracted/             # unzipped archives (exclude __MACOSX/ and .DS_Store)
 ├── interim/               # normalized and segmented text, description window caches
 ├── live/                  # VietTrust-Live v1 (DATA_SPEC §15.6); live/v2, live/v3 (§15.7); cannot be re-collected identically: back them up

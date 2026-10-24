@@ -224,3 +224,22 @@ python -I scripts/validate_docs.py .
 ```
 
 Trên máy có đường dẫn không dấu (Linux, CI) có thể dùng `pip install -e ".[dev,eda]"`. Chạy lại `make_folds.py` hay `collect_live_v2.py` không bao giờ ghi đè: tệp đã đóng băng giống hệt thì bỏ qua, khác thì dừng với lỗi.
+
+## 16. VietTrust-Shopee-Extra v1 (24/10/2026, D-40)
+
+**Kết quả:** nguồn Shopee bị dừng ngay ở bước quan sát; **0 sản phẩm, 0 review** được thu thập. Đây là thay đổi phạm vi theo yêu cầu trực tiếp của nhóm (D10 không còn chặn), không phải giấy phép của Shopee: điều khoản 3.1 của Shopee vẫn cấm thu thập tự động khi chưa có chấp thuận bằng văn bản.
+
+| Bước | Kết quả quan sát | Phân loại |
+|---|---|---|
+| `robots.txt` (2 request) | `User-Agent: *` không chặn `/api/`, trang sản phẩm, `/search?keyword=` | Không chặn |
+| Trang tìm kiếm "điện thoại" (1 lần tải, trình duyệt thật, chưa đăng nhập) | Trang tự gọi `search_items` (HTTP 200) kèm header bảo mật do script Shopee sinh (`x-sap-sec`, `x-sap-ri`, `af-ac-enc-dat`), rồi chuyển tới `/verify/traffic/error?...is_logged_in=false` "Cần đăng nhập" | Màn đăng nhập |
+| Trang chủ (1 lần tải) | Chuyển tới `/verify/captcha?...scene=crawler_item`, CAPTCHA kéo ghép hình | CAPTCHA chống crawler |
+| Một trang sản phẩm tìm qua công cụ tìm kiếm | Không gửi: bộ kiểm soát quyền của phiên chặn vì coi là vượt kiểm tra chống bot sau CAPTCHA | — |
+
+Không phải lỗi môi trường, URL, parser, JavaScript hay endpoint đổi: mạng hoạt động, trang hiển thị, API của trang trả 200. HTTP client thuần sẽ cần giả lập chữ ký bảo mật, điều D-40 cấm. Danh sách URL seed không gỡ được CAPTCHA ở trang chủ, nên chỉ hữu ích nếu sau này truy cập trình duyệt chưa đăng nhập được chứng minh không gặp thử thách.
+
+**Đã sẵn sàng (chỉ kiểm bằng fixture):** schema `extra_review_v1`; biến đổi mô tả `description_text_v1` (HTML, `&agrave;`, mã hóa hai lần, không đụng benchmark hay D-38); che SĐT/email/URL mà giữ giá, dung lượng, thông số; ID ổn định; mẫu A (mới nhất) và B (1–3 sao qua bộ lọc của nguồn) hợp nhất không đếm trùng; quota, giới hạn shop/model, trần; checkpoint ghi một lần theo sản phẩm, chạy lại không gửi lại request; dừng ở 403/CAPTCHA/màn đăng nhập, 429 chờ `Retry-After` một lần; audit chồng lấn với 6 tập bảo vệ; chọn lô annotation 100–200 review không hiện cờ; CSV chống công thức.
+
+**Lựa chọn cho nhóm (cần quyết định, không tự làm):** (1) giữ Shopee ở trạng thái dừng và ghi hạn chế; (2) dùng chính pipeline này với Tiki — điều khoản Tiki không cấm đọc tự động, endpoint đã kiểm, nhưng D-33 đã khuyến nghị xin Tiki cho phép trước khi vượt quy mô nhỏ; (3) xin Shopee kênh dữ liệu chính thức.
+
+Lệnh tiếp tục khi có nguồn hợp lệ: `python -X utf8 -I scripts/shopee_extra.py collect configs/data/shopee_extra_v1.yaml data pilot` (tự resume), sau đó `audit`, `facts`, `finalize`, `export-annotation`.

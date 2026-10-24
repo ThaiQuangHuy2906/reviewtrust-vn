@@ -41,6 +41,13 @@ Roles, never mixed into one "bigger benchmark":
 - **Purpose:** in-domain aspect training data for ReviewInsight ("additional data" models I1-D/I2-D). **Pool:** 1,053 Train reviews of 171 "Điện Thoai - Máy Tính" products, after removing the 40 Eval products, 7 products sharing their description groups, every anchor row and 2 exact copies of Eval test texts (`CANDIDATE_POOLS.json`).
 - **Planned sample:** 400 reviews, seeded, low ratings over-represented on purpose (training coverage of weaknesses), so it never estimates any distribution. Labels by the guideline; 20% double-annotated for κ.
 
+## B3. VietTrust-Shopee-Extra v1 (D-40) — status: source stopped, 0 records
+
+- **Purpose:** unlabelled development pool from public Shopee reviews (coverage, annotation candidates, later "additional data" studies); never a benchmark, Test set or holdout. Scope change requested by the user: D10 no longer blocks this task; **Shopee has not granted permission** (its Terms of Service, clause 3.1, forbid automated collection without written consent).
+- **Rule and budget** (`configs/data/shopee_extra_v1.yaml`, committed before any request): pilot 5 products × 20 reviews; target about 60 products and 3,000 unique reviews (25 phones/tablets, 15 computer items, 20 accessories); cap 100 products, 5,000 reviews, 2,000 data requests; one thread, ≥ 3 s between requests; component A = newest reviews with text (≤ 40), component B = the source's low-rating filter (≤ 15 extra), ≤ 55 unique per product.
+- **What happened on 2026-10-24:** the search page redirected a visitor who was not logged in to a login wall (`/verify/traffic/error?...is_logged_in=false`), the home page to a slider CAPTCHA (`/verify/captcha?...scene=crawler_item`); the page's own API call carried security headers produced by Shopee's script. The source was stopped as the rule requires; 2 robots.txt requests and 2 page loads were sent, no product or review request. Counts: `reproducibility/SHOPEE_EXTRA_V1_FACTS.json`.
+- **Pipeline ready for a verified source:** `src/reviewtrust/data/extra_pool.py` (schema `extra_review_v1`, `description_text_v1`, A/B merge, checkpoints, overlap audit, annotation batch, CSV guard), `access.py` (pacing, budgets, stop rules), `scripts/shopee_extra.py`; tested with fixtures only.
+
 ## C1. VietTrust-Eval and C2. VietTrust-Swap
 
 - **Purpose:** in-domain ReviewInsight evaluation, end-to-end report evaluation, MatchGate (DATA_SPEC §14). 40 Train products (10 dev, 30 test), 386 reviews; 386 swap pairs. Manifests frozen (hashes in DATA_SPEC).

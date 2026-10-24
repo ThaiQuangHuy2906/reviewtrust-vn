@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-10-24 (branch `data/shopee-extra-v1-20261024`)
+
+### Added
+
+- D-40: VietTrust-Shopee-Extra v1 scope change requested by the user (Shopee has not granted permission), budget and rule committed before any request; observed method record: login wall on search and CAPTCHA (`scene=crawler_item`) on the home page; source stopped with 0 products and 0 reviews (`reproducibility/SHOPEE_EXTRA_V1_FACTS.json`).
+- Source-agnostic pool pipeline: `src/reviewtrust/data/access.py` (pacing, budgets, bounded retries, `Retry-After`, stop on 403/CAPTCHA/login wall), `extra_pool.py` (schema `extra_review_v1`, `description_text_v1`, A/B sampling, checkpoints, overlap audit, annotation batch, CSV guard), `shopee.py` (observed status only, no endpoint), `scripts/shopee_extra.py`; fixture tests.
+
 ## Unreleased — 2026-10-24 (branch `data/upgrade-20261024`)
 
 Data system upgrade. No contract version change: no count, sample, manifest hash, rule or metric of 4.2.0 changes; new facts are added and recorded in decisions D-33 to D-39.
