@@ -1,6 +1,6 @@
 # models/
 
-Git-ignored. Holds checkpoints and release bundles.
+This folder is git-ignored. It contains checkpoints and release bundles.
 
 ```text
 models/
@@ -9,6 +9,20 @@ models/
 └── bundles/       # immutable release bundles (SYSTEM_SPEC §2)
 ```
 
-A bundle contains ReviewGuard `safetensors` weights, the runtime ReviewInsight model (`insight/`), tokenizer and segmenter files, `calibration.json`, `labels.json`, `preprocess.json`, `aggregation.json`, `card.json` and a `manifest.json` with SHA-256 for every file. The deployed image must contain exactly the bundle evaluated in the Test event.
+A bundle contains:
 
-Backbone licences (ML_SPEC §6.0, DATA_SPEC §11): `vinai/phobert-base` MIT; `Qualcomm-AI-Research/BamiBERT` BSD-3-Clause-Clear + Qualcomm responsible-AI licence; `uitnlp/visobert` research use, public serving only after the confirmation recorded in ROADMAP D12. The fine-tuned weights are derived from research-only data, so share them privately with the instructor rather than publishing them. See [ML_SPEC](../docs/ML_SPEC.md) and [SYSTEM_SPEC](../docs/SYSTEM_SPEC.md).
+- The ReviewGuard `safetensors` weights
+- The runtime ReviewInsight model (`insight/`)
+- The tokenizer and segmenter files
+- `calibration.json`, `labels.json`, `preprocess.json`, `aggregation.json` and `card.json`
+- A `manifest.json` with the SHA-256 of each file.
+
+The deployed image must contain exactly the bundle evaluated in the Test event.
+
+The backbones have these licences (ML_SPEC §6.0, DATA_SPEC §11):
+
+- `vinai/phobert-base`: MIT
+- `Qualcomm-AI-Research/BamiBERT`: BSD-3-Clause-Clear + Qualcomm responsible-AI licence
+- `uitnlp/visobert`: research use, public serving only after the confirmation recorded in ROADMAP D12.
+
+The fine-tuned weights are derived from research-only data. Thus, share them privately with the instructor. Do not publish them. Refer to [ML_SPEC](../docs/ML_SPEC.md) and [SYSTEM_SPEC](../docs/SYSTEM_SPEC.md).

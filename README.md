@@ -62,6 +62,7 @@ Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENC
 | [`docs/course/course_requirements.pdf`](docs/course/course_requirements.pdf) | Course brief from the instructor |
 | [`docs/annotation/`](docs/annotation/HUONG_DAN_GAN_NHAN.md) | VietTrust-Eval annotation guideline (Vietnamese): aspects, polarities, spans, product match, swap pass, blind procedure, file format |
 | [`docs/history/`](docs/history/MERGE_v3.0.0_VI.md) | How the VietTrust idea was merged in v3.0.0, how the product-match addendum was integrated in v3.1.0 ([ADDENDUM_v3.1.0_VI.md](docs/history/ADDENDUM_v3.1.0_VI.md)), the audit of v1.3.0 and the v2.0.0 changes (Vietnamese) |
+| [`docs/writing/`](docs/writing/STE_POLICY_VI.md) | Writing policy for English text, from ASD-STE100 Issue 9 (Vietnamese): scope, rules with page numbers, project terminology (`IT_TERMINOLOGY.md`) and the audit record (`STE_AUDIT.md`) |
 | [`AGENTS.md`](AGENTS.md) | Implementation contract for coding agents (Claude Code, Codex and others read it automatically) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Team workflow: branches, commits, pull requests, data rules |
 | [`reproducibility/`](reproducibility/README.md) | Dataset facts with SHA-256 (`DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, `LIVE*_FACTS.json`, `*_EXTRA_V1_FACTS.json`), data audit, frozen fold hashes (`folds.md`), `decisions.md` (decision log); later the run index and aggregate metrics |

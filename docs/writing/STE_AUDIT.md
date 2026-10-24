@@ -1,0 +1,204 @@
+# Audit tài liệu tiếng Anh theo ASD-STE100 Issue 9
+
+Ngày 2026-10-25 · quyết định D-46 · chính sách: [STE_POLICY_VI.md](STE_POLICY_VI.md) · thuật ngữ: [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md). Số dòng trong bảng là số dòng **trước khi sửa** (commit `984545a`).
+
+## 1. Baseline
+
+| Mục | Giá trị |
+|---|---|
+| Nhánh, commit | `main`, `984545ae9fdd11de4b0c09d90f1226b73dc795a3`; working tree sạch, trừ PDF chưa track |
+| Nguồn | ASD-STE100 Issue 9 (2025-01-15), 434 trang, SHA-256 `d1f4ea9e7cd6e46b47aa9057209f99e78c0e9cfc4e27a5b07895b05c1a166431` |
+| Phần đã đọc toàn bộ | General introduction (tr. i–viii), Part 1 (tr. 1-1-1 – 1-9-13), phần giới thiệu từ điển và danh sách lỗi thường gặp (tr. 2-0-1 – 2-0-18) |
+| Phần tra theo mục | Từ điển Part 2 (tr. 2-1-…): chỉ các mục từ ghi trong tài liệu này và trong IT_TERMINOLOGY.md |
+| Cấu trúc đã xác minh | 9 section, 53 rule (tr. vii); GR-1–GR-8 (tr. 1-9-9 – 1-9-13); 875 từ approved, 1274 từ not approved (tr. 2-0-3) |
+| Kiểm tra baseline (Python 3.11.9, `.venv`) | `validate_docs.py` 443 pass, 0 fail; `ruff check .` pass; `mypy src` pass (29 tệp); `pytest -q -m "not data and not java and not slow and not network"` 121 pass, 7 deselected |
+
+Ghi chú môi trường: chạy `pytest` bằng Python 3.14 của hệ thống (không có `numpy`) cho 1 test fail (`tests/test_extra_pool.py::test_cli_collect_stops_before_any_request`). Lỗi đó do môi trường, không do tài liệu; với `.venv` của dự án test đó pass.
+
+## 2. Phương pháp
+
+1. Đọc quy tắc trên PDF và ghi số trang in.
+2. Tra từ điển: dựng một chỉ mục headword từ văn bản PDF (2089 dòng headword; con số khác 875 + 1274 vì có headword nhiều dòng và từ có nhiều từ loại). Mọi kết luận về một từ đều đọc lại ngữ cảnh của trang đó.
+3. Quét heuristic để tìm ứng viên: dấu `;`, viết tắt Latin, dạng rút gọn, từ trong danh sách lỗi thường gặp, ứng viên bị động, present perfect, độ dài câu ước lượng theo Section 8 (code trong backtick, nội dung ngoặc đơn, liên kết tính một từ). Script nằm ngoài repo. Kết quả chỉ dùng để tìm ứng viên, **không phải số đo tuân thủ**.
+4. Đọc tay từng ứng viên trong các tệp được phép sửa và quyết định `FIX`, `KEEP`, `REVIEW` hoặc `EXCLUDE`.
+5. Với mỗi câu sửa: so nghĩa trước và sau (tác nhân, điều kiện, ngoại lệ, nhân quả, mức bắt buộc, số liệu, trạng thái), đếm từ thủ công theo Section 8.
+
+## 3. Phân loại tài liệu tiếng Anh
+
+| Tệp | Loại | Quyết định |
+|---|---|---|
+| `data/README.md` | thao tác và mô tả | `FIX` một phần |
+| `models/README.md` | mô tả | `FIX` |
+| `reproducibility/README.md` | mô tả | `FIX` (2 câu) |
+| `README.md` | mô tả, một câu thao tác | `KEEP` và `REVIEW`; chỉ thêm một dòng vào bản đồ tài liệu. Trạng thái dự án, phát hiện nghiên cứu và cảnh báo khoa học được bảo vệ (mục 5.4) |
+| `AGENTS.md`, `docs/PROJECT_SPEC.md`, `docs/DATA_SPEC.md`, `docs/ML_SPEC.md`, `docs/SYSTEM_SPEC.md` | spec ràng buộc | chỉ audit (`REVIEW`): CONTRIBUTING mục 6; `validate_docs.py` còn so khớp nguyên chuỗi trong DATA_SPEC, ML_SPEC, SYSTEM_SPEC |
+| `docs/data/DATASET_CARDS.md` | dữ kiện dữ liệu | chỉ audit (`REVIEW`) |
+| `docs/REFERENCES.md` | tham chiếu | trích dẫn `EXCLUDE`; ledger `REVIEW` |
+| `CHANGELOG.md`, mục cũ của `reproducibility/decisions.md` | lịch sử | `EXCLUDE` |
+| `reproducibility/folds.md` | sinh tự động (`scripts/make_folds.py`, dòng 67–88) | `EXCLUDE` |
+| `docs/proposal/main_en.tex`, các PDF | đã phát hành | `EXCLUDE` |
+
+## 4. Tổng quan heuristic
+
+Chỉ dùng để định hướng. Đếm trên phần văn xuôi (bỏ khối code, bảng, tiêu đề); "câu" là ước lượng.
+
+| Tệp | `;` | câu (ước lượng) | câu > 20 từ | câu > 25 từ | ứng viên bị động |
+|---|---:|---:|---:|---:|---:|
+| `README.md` | 22 | 52 | 18 | 12 | 13 |
+| `AGENTS.md` | 25 | 62 | 11 | 2 | 8 |
+| `data/README.md` | 5 | 17 | 5 | 1 | 6 |
+| `models/README.md` | 2 | 7 | 2 | 1 | 1 |
+| `reproducibility/README.md` | 1 | 3 | 0 | 0 | 0 |
+| `docs/PROJECT_SPEC.md` | 56 | 97 | 30 | 18 | 29 |
+| `docs/DATA_SPEC.md` | 94 | 234 | 71 | 44 | 59 |
+| `docs/ML_SPEC.md` | 149 | 288 | 92 | 60 | 82 |
+| `docs/SYSTEM_SPEC.md` | 98 | 145 | 36 | 23 | 31 |
+| `docs/REFERENCES.md` | 1 | 69 | 6 | 0 | 0 |
+| `docs/data/DATASET_CARDS.md` | 82 | 81 | 23 | 14 | 11 |
+
+Sau khi sửa: `data/README.md` 0 `;`, 33 câu, 0 câu > 20 từ; `models/README.md` 0 `;`, 17 câu, 0 câu > 20 từ; `reproducibility/README.md` 0 `;`, 4 câu, 0 câu > 20 từ. Các mục khác trên toàn bộ tệp tiếng Anh: không có dạng rút gọn (Rule 4.2); không có đại từ phân biệt giới (GR-7); 2 viết tắt Latin (GR-6, mục 5.5).
+
+## 5. Phát hiện và quyết định
+
+### 5.1 `data/README.md`
+
+| # | Dòng | Vấn đề | Rule (trang) | Rủi ro | Quyết định | Nhãn |
+|---|---|---|---|---|---|---|
+| F1 | 3 | Câu không có chủ ngữ và động từ ("Git-ignored working area for …"); *working area* là dạng `-ing` | 4.2 (1-4-3); 3.5 (1-3-4); *work area* là ví dụ của STE (1-1-12) | Thấp | `FIX` | `VERIFIED-ISSUE9` |
+| F2 | 3 | Bị động khi tác nhân đã biết ("is committed"); *except* | 3.6 Method 4 (1-3-8); *except (prep)*: dùng cấu trúc khác (2-1-E12) | Thấp | `FIX` | `VERIFIED-ISSUE9` |
+| F3 | 25 | Hai chỉ dẫn nằm trong ngoặc đơn của dòng "Steps (…)" | 5.2 (1-5-2); 5.4 (1-5-4); 4.3 (1-4-4); 8.3 (1-8-3) | Thấp | `FIX` | `VERIFIED-ISSUE9` |
+| F4 | 27 | Bước 1 có hai chỉ dẫn liền nhau ("Clone … and check out …") | 5.2 (1-5-2): STE cho phép cặp như "Remove and discard the seal" | Thấp | `KEEP`; tách sẽ đổi số bước mà IMPLEMENTATION_PLAN tham chiếu | `REQUIRES-REVIEW` |
+| F5 | 28 | *verify* not approved, thay bằng MAKE SURE (2-1-V2); thiếu mạo từ | 1.2, 1.3, 4.5 (1-4-8) | Trung bình: "make sure that … agree with" yếu hơn so khớp hash | `KEEP` | `REQUIRES-REVIEW` |
+| F6 | 29 | *confirm* not approved (2-1-C16); đại từ *it* chưa rõ (GR-3, 1-9-11); *matches* | 1.2; *match (v)* (2-1-M4) | Trung bình | `KEEP` | `REQUIRES-REVIEW` |
+| F7 | 30 | Dấu `;`; bị động khi tác nhân đã biết ("were frozen") | 8.1 (1-8-2); 3.6 (1-3-5) | Thấp | `FIX` | `VERIFIED-ISSUE9` |
+| F8 | 30 | "Compare with the hashes …" thiếu tân ngữ. Tân ngữ đúng chưa rõ: hash của tệp hay hash canonical JSON của ánh xạ (`folds.md`) | 4.2 (1-4-3) | Cao | `KEEP` | `REQUIRES-REVIEW` |
+| F9 | 31 | Ba chỉ dẫn trong một câu; dấu `;` | 5.2 (1-5-2); 8.1 | Thấp | `FIX`: tách thành bước con; câu giới hạn "must match" giữ nguyên văn, đặt ngay sau hành động (1-5-3) | `VERIFIED-ISSUE9` |
+| F10 | 32 | Hai dấu `;`; *check (v)* | 8.1; *check (v)* (2-1-C7, 2-0-17) | Thấp | `FIX` | `VERIFIED-ISSUE9` |
+| F11 | 32 | "is already collected": *already* not approved (2-1-A12); bị động; bước trộn văn mô tả và thao tác | 3.6; 4.3 (1-4-5) | Trung bình | `KEEP` | `REQUIRES-REVIEW` |
+| F12 | 32 | *instead* not approved, thay bằng ALTERNATIVE (n) (2-1-I11). "As an alternative" làm mất nghĩa "đừng chạy lại" | 9.1 (1-9-2) | Cao | `KEEP` | `REQUIRES-REVIEW` |
+| F13 | 33 | Không có động từ; dấu `;`; bị động có tác nhân "by the scripts" | 4.2; 8.1; 3.6 Method 1 (1-3-6) | Thấp | `FIX`; động từ thêm vào: RUN (TV), PUT (approved, 2-1-P18) | `VERIFIED-ISSUE9` |
+| F14 | 33 | `git clone` ghi "(commit `1070c6b9`)" nhưng không có lệnh checkout commit đó | đúng kỹ thuật, không phải STE | Cao cho việc tái lập | `KEEP` | `REQUIRES-REVIEW` |
+| F15 | 34 | Không có động từ ("Audits and EDA (counts only): …") | 4.2 (1-4-3) | Thấp | `FIX` | `VERIFIED-ISSUE9` |
+| F16 | 36 | *Both*; bị động có tác nhân ("provided by their authors"); *provide*; hai chỉ dẫn trong một câu; *any* | *both*, *any* (2-0-17); *provide* (2-1-P16); 3.6 Method 1; 5.2 | Thấp | `FIX` | `VERIFIED-ISSUE9` |
+| F17 | 36 | "are derived from": bị động hay past participle chỉ trạng thái (3.3)? *derived* mang nghĩa pháp lý (dữ liệu phái sinh) | 3.3 (1-3-2); 3.6 | Trung bình | `KEEP` | `REQUIRES-REVIEW` |
+| F18 | 36 | So với DATA_SPEC §11, câu che thông tin thiếu "order codes" và "screenshot" | nhất quán nội dung (9.4) | Trung bình | `KEEP` (DATA_SPEC kiểm soát) | `REQUIRES-REVIEW` |
+| F19 | nhiều | *run (v)* not approved (2-1-R17) | 1.12 (1-1-15) | — | `KEEP`; ghi vào IT_TERMINOLOGY.md | `REQUIRES-REVIEW` |
+
+### 5.2 `models/README.md`
+
+| # | Dòng | Vấn đề | Rule (trang) | Quyết định | Nhãn |
+|---|---|---|---|---|---|
+| M1 | 3 | Câu không có chủ ngữ ("Git-ignored. Holds …") | 4.2 (1-4-3); CONTAIN (v) (2-1-C19) | `FIX` | `VERIFIED-ISSUE9` |
+| M2 | 12 | Câu liệt kê khoảng 28 từ (> 25); *every* | 6.3 (1-6-4); 4.3 (1-4-4); *every* → EACH (2-1-E11) | `FIX`: danh sách dọc | `VERIFIED-ISSUE9` |
+| M3 | 12 | "the bundle evaluated in the Test event": bị động rút gọn | 3.3, 3.6 | `KEEP`: yêu cầu runtime | `REQUIRES-REVIEW` |
+| M4 | 14 | Danh sách nối bằng `;` | 8.1 (1-8-2); 4.3 | `FIX` | `VERIFIED-ISSUE9` |
+| M5 | 14 | "rather than publishing them": dạng `-ing`, hai chỉ dẫn | 3.5 (1-3-4); 5.2. Mức bắt buộc đối chiếu DATA_SPEC §11 ("not as a public model card") | `FIX` | `VERIFIED-ISSUE9` |
+| M6 | 14 | *See* khi trỏ tới tài liệu | SEE (v) chỉ có nghĩa "nhìn bằng mắt", nghĩa khác dùng REFER (2-1-S5); 9.2 (1-9-6) | `FIX` | `VERIFIED-ISSUE9` |
+| M7 | 14 | *licence* (chính tả Anh) | 1.14 (1-1-17) | `KEEP`: nhất quán với DATA_SPEC §11 | `REQUIRES-REVIEW` |
+
+### 5.3 `reproducibility/README.md`
+
+| # | Dòng | Vấn đề | Rule (trang) | Quyết định | Nhãn |
+|---|---|---|---|---|---|
+| P1 | 3 | Câu không có chủ ngữ và động từ | 4.2 (1-4-3) | `FIX` | `VERIFIED-ISSUE9` |
+| P2 | 21 | Dấu `;` nối nguyên nhân và chỉ dẫn | 8.1 (1-8-2); từ nối THUS (4.4, 1-4-7) | `FIX` | `VERIFIED-ISSUE9` |
+
+### 5.4 `README.md` (chỉ audit)
+
+| # | Dòng | Vấn đề | Rule (trang) | Quyết định |
+|---|---|---|---|---|
+| R1 | 135 | Câu thao tác khoảng 26 từ với năm chỉ dẫn; "Course milestones: PROJECT_SPEC §10." không có động từ | 5.1 (1-5-1); 5.2; 4.2 | `REQUIRES-REVIEW`. Câu này bảo "freeze the fold manifests", nhưng dòng trạng thái (dòng 7) và `reproducibility/folds.md` ghi rằng manifest đã đóng băng ngày 2026-10-24 và không tạo lại. Cần nhóm quyết định nội dung trước, rồi mới viết lại thành danh sách dọc |
+| R2 | 7 | Dòng trạng thái: 6 dấu `;`, khoảng 59 từ | 8.1; 6.3 | `KEEP`: trạng thái thực hiện được bảo vệ |
+| R3 | 35–43, 139–145 | Phát hiện nghiên cứu và cảnh báo: `;`, câu dài; "may be product memorization" | 8.1; 6.3; *may* (2-1-M5) | `KEEP`: nội dung khoa học |
+| R4 | 97 | *via* not approved, thay bằng THROUGH (2-1-V2) | 1.2 | `KEEP`: bảng công nghệ dạng liệt kê |
+| R5 | 58 và `AGENTS.md` 11 | *behavior* và *behaviour* trong cùng bộ tài liệu | 1.14 (1-1-17); 9.4 (1-9-8) | `REQUIRES-REVIEW` (IT_TERMINOLOGY.md mục 6) |
+
+### 5.5 Spec ràng buộc (chỉ audit)
+
+| # | Vị trí | Vấn đề | Rule (trang) | Rủi ro | Quyết định |
+|---|---|---|---|---|---|
+| S1 | `docs/SYSTEM_SPEC.md` §9.3 (dòng 534–539) | Quy trình phát hành dùng `;`; lược tân ngữ ("Start locally", "Deploy"); "Rollback = …" không có động từ; *confirm* not approved; thiếu *that* | 8.1; 4.2; 5.2; GR-1 (1-9-9) | Trung bình (gate G5) | `REQUIRES-REVIEW`; đề xuất ở mục 7 |
+| S2 | `AGENTS.md` 21 (rule 7) | Câu khoảng 37 từ, dấu `;`, ba động từ bị động ("are annotated … and scored", "is built", "is never edited") | 6.3; 8.1; 3.6 | Cao: luật dữ liệu | `REQUIRES-REVIEW` |
+| S3 | `docs/PROJECT_SPEC.md` 160 (§7) | Một câu khoảng 134 từ (tiêu chí khoa học) | 6.3; 4.3 | Trung bình | `REQUIRES-REVIEW`: danh sách dọc |
+| S4 | `docs/PROJECT_SPEC.md` 148 | `i.e.` | GR-6 (1-9-12) | Thấp | `REQUIRES-REVIEW`: "that is," |
+| S5 | `docs/data/DATASET_CARDS.md` 62 | `e.g.` | GR-6 (1-9-12) | Thấp | `REQUIRES-REVIEW`: "for example" |
+| S6 | `docs/ML_SPEC.md` 176 (§7.1) | Công thức huấn luyện: một câu khoảng 86 từ với nhiều `;` | 6.3; 8.1 | Trung bình | `REQUIRES-REVIEW`: danh sách dọc |
+| S7 | `docs/SYSTEM_SPEC.md` 194 (§3.6) | Luật nhập trang sản phẩm: một câu khoảng 72 từ | 6.3; 4.3 | Trung bình | `REQUIRES-REVIEW`: danh sách dọc |
+| S8 | các spec | *must*, *should*, *may* (bảng ở IT_TERMINOLOGY.md mục 5) | 2-0-17, 2-0-18 | Cao: đổi mức bắt buộc | `KEEP` |
+
+## 6. Thay đổi đã áp dụng
+
+Diff là nguồn chính xác; bảng dưới tóm tắt. Số từ đếm thủ công theo Section 8 (code trong backtick và nội dung ngoặc đơn tính một từ).
+
+| # | Trước | Sau | Số từ sau |
+|---|---|---|---|
+| F1, F2 | Git-ignored working area for ViSpamReviews, UIT-ViSD4SA and the VietTrust-Eval annotations. Nothing in this folder except this README is committed. | This folder is a git-ignored work area for ViSpamReviews, UIT-ViSD4SA and the VietTrust-Eval annotations. From this folder, we commit only this README. | 14; 8 |
+| F3 | Steps (on Windows: clone with `git clone …` so text files keep LF and their hashes, and run the scripts with `python -X utf8 -I …`): | If you use Windows, obey these two instructions in the steps that follow: · Clone the repositories with `git clone …`. This command keeps the LF line endings of the text files. Thus, the hashes of these files do not change. · Run the scripts with `python -X utf8 -I …`. · Steps: | 13; 5; 11; 9; 5 |
+| F7 | The fold manifests (ML_SPEC §5.1) were frozen on 2026-10-24; `python … make_folds.py …` recreates identical files … | We froze the fold manifests (ML_SPEC §5.1) on 2026-10-24. The command `python … make_folds.py …` recreates identical files … | 8; 16 |
+| F9 | Clone UIT-ViSD4SA and download `UIT-ViSFD.zip` (overlap check only), then run `python … insight_data_facts.py …`; the file hashes, counts and the three manifest hashes must match … | Do a check of `reproducibility/INSIGHT_DATA_FACTS.json`: (1) Clone UIT-ViSD4SA. (2) Download `UIT-ViSFD.zip` (overlap check only). (3) Run `python … insight_data_facts.py …`. The file hashes, counts and the three manifest hashes must match … | 5; 2; 3; 2; 16 |
+| F10 | … a new run would give a different set; check the private copy against the recorded hash instead (…). … `configs/live/`; a rerun only validates an existing version. | … a new run would give a different set. Do a check of the private copy against the recorded hash instead (…). … `configs/live/`. A rerun only validates an existing version. | 13 (câu sửa) |
+| F13 | External audit corpora (DATA_SPEC §17): `git clone …` (commit …) and the three CSV files of `tarudesu/ViOCD` at revision … into `data/external/ViOCD/`; hashes are checked by the scripts that read them. | Get the external audit corpora (DATA_SPEC §17): (1) Run `git clone …` (commit …). (2) Put the three CSV files of `tarudesu/ViOCD` at revision … into `data/external/ViOCD/`. The scripts that read these files do a check of their hashes. | 6; 3; 12; 12 |
+| F15 | Audits and EDA (counts only): `…`, `…`, `…`, `…` (commands in …). | Run the audits and EDA (counts only) with `…`, `…`, `…` and `…` (commands in …). | 13 |
+| F16 | Both corpora are provided by their authors for research use, and the annotations are derived from ViSpamReviews rows. Do not redistribute rows or annotations, and redact phone numbers, URLs and shop names in any figure or slide. | The authors of the two corpora supply them for research use, and the annotations are derived from ViSpamReviews rows. Do not redistribute rows or annotations. Redact phone numbers, URLs and shop names in all figures and slides. | 19; 6; 12 |
+| M1 | Git-ignored. Holds checkpoints and release bundles. | This folder is git-ignored. It contains checkpoints and release bundles. | 4; 6 |
+| M2 | A bundle contains ReviewGuard `safetensors` weights, …, `card.json` and a `manifest.json` with SHA-256 for every file. | A bundle contains: (danh sách dọc năm mục, mục cuối "A `manifest.json` with the SHA-256 of each file.") | 3; mỗi mục ≤ 8 |
+| M4 | Backbone licences (…): `vinai/phobert-base` MIT; `…BamiBERT` BSD-3-Clause-Clear + …; `uitnlp/visobert` research use, … | The backbones have these licences (…): (danh sách dọc ba mục, nội dung giữ nguyên) | 6; mục dài nhất 13 |
+| M5, M6 | The fine-tuned weights are derived from research-only data, so share them privately with the instructor rather than publishing them. See … | The fine-tuned weights are derived from research-only data. Thus, share them privately with the instructor. Do not publish them. Refer to … | 8; 7; 4; 5 |
+| P1 | Public, aggregate-only evidence that lets anyone with data access reproduce the study. | This folder contains public, aggregate-only evidence that lets anyone with data access reproduce the study. | 15 |
+| P2 | The repository `.gitignore` ignores `*.csv`; store tables here as Markdown or JSON. | The repository `.gitignore` ignores `*.csv`. Thus, store tables here as Markdown or JSON. | 5; 8 |
+
+Kiểm tra giữ nghĩa:
+
+- Không đổi lệnh, đường dẫn, hash, số, nhãn, tên tệp hay liên kết. Số bước 1–8 của `data/README.md` giữ nguyên.
+- Mức bắt buộc giữ nguyên: "must match" và "must contain" giữ nguyên văn. "Do not publish them" khớp DATA_SPEC §11 ("not as a public model card").
+- Phạm vi giữ nguyên: "only this README" tương đương "Nothing … except this README"; "all figures and slides" tương đương "any figure or slide"; hai mục chỉ dẫn cho Windows vẫn áp dụng cho các bước bên dưới.
+- Quan hệ nhân quả giữ nguyên bằng THUS ("so" và dấu `;` nối nguyên nhân với chỉ dẫn).
+- Tác nhân thêm vào là tác nhân đã có trong ngữ cảnh: "we" là nhóm dự án; "the authors" và "the scripts" có sẵn trong câu gốc.
+- Câu dẫn mới duy nhất ("Do a check of `reproducibility/INSIGHT_DATA_FACTS.json`:") nêu đúng mục đích của bước 5, mà IMPLEMENTATION_PLAN gọi là "Kiểm lại".
+- Động từ thêm vào ở F13 là PUT (trung tính về cách lấy tệp). Nếu nhóm muốn "Download", cần xác nhận nguồn tải.
+
+Thay đổi khác: `.gitignore` thêm `ASD-STE100*.pdf`; `README.md` thêm một dòng vào bản đồ tài liệu; `CONTRIBUTING.md` mục 6 thêm một đoạn trỏ tới chính sách; `reproducibility/decisions.md` thêm D-46; `CHANGELOG.md` thêm mục Unreleased. Văn bản tiếng Anh mới trong các tệp đó có nhãn `STE-INSPIRED`.
+
+## 7. Đề xuất cho spec ràng buộc
+
+Đề xuất cho S1 (`docs/SYSTEM_SPEC.md` §9.3). Chỉ áp dụng qua PR riêng theo CONTRIBUTING mục 6. Tân ngữ thêm vào ("the image") và câu cuối cần người phụ trách triển khai xác nhận. Nếu tách bước thì số bước thay đổi, nên cần kiểm tra các chỗ tham chiếu.
+
+```text
+1. Build the image from a tagged commit. Record the image digest.
+2. Start the image locally. Make sure that `/readyz` passes. Then, run the smoke and E2E tests.
+3. Deploy the image. Run the load test. Record the results in `reproducibility/release.md`.
+4. Make sure that the UI footer `bundle_id` is the same as the evaluated bundle in the report.
+5. Run the secret/data scan on the repository and on the image file list.
+6. To roll back, deploy the previous image digest again. The image contains the bundle and the code.
+```
+
+Các mục S2–S7: đề xuất hướng sửa (danh sách dọc, tách câu, thay viết tắt Latin), chưa viết lại vì nội dung là luật dữ liệu, giao thức hoặc tiêu chí khoa học.
+
+## 8. Kiểm tra sau khi sửa
+
+| Lệnh | Kết quả |
+|---|---|
+| `git diff --check` | PASS |
+| `python -I scripts/validate_docs.py .` | PASS — 468 pass, 0 fail (baseline 443; 25 kiểm tra mới: UTF-8, fence và liên kết của các tệp và dòng mới) |
+| `ruff check .` | PASS |
+| `mypy src` | PASS (29 tệp) |
+| `pytest -q -m "not data and not java and not slow and not network"` | PASS — 121 pass, 7 deselected |
+
+Các lệnh chạy bằng Python 3.11.9 trong `.venv` của dự án. Không dùng dữ liệu nghiên cứu.
+
+## 9. Trạng thái tuân thủ
+
+- `VERIFIED-ISSUE9`: các yêu cầu cụ thể của F1–F3, F7, F9, F10, F13, F15, F16, M1, M2, M4–M6, P1, P2. Mỗi yêu cầu đã đối chiếu với trang ghi trong bảng, và câu sau khi sửa đáp ứng yêu cầu đó cùng giới hạn độ dài câu (đếm thủ công).
+- **Không công bố**: không tệp nào và không câu sửa nào được xác nhận tuân thủ STE đầy đủ. Một số từ trong câu đã sửa vẫn chưa approved và được giữ có chủ đích (*run*, *identical*, *instead*, *match*, *refuses*, *overwrite*, *derived*) hoặc là TN, TV đang chờ duyệt.
+- `STE-INSPIRED`: văn bản tiếng Anh mới trong D-46, CHANGELOG và dòng mới của README.
+- `REQUIRES-REVIEW`: F4–F6, F8, F11, F12, F14, F17–F19, M3, M7, R1–R5, S1–S8 và toàn bộ IT_TERMINOLOGY.md.
+- `EXCLUDED`: các tệp ở mục 3 có quyết định `EXCLUDE`, tài liệu tiếng Việt, code và văn bản máy đọc.
+
+## 10. Rủi ro và việc còn mở
+
+1. Danh mục TN, TV là đề xuất; nhóm cần duyệt (đặc biệt *run*, *freeze*, *deploy*, *push*).
+2. Chính tả Anh hay Mỹ (Rule 1.14): cần một quyết định trong `decisions.md`.
+3. R1: nội dung câu "freeze the fold manifests" trong README cần nhóm xác nhận.
+4. F8 và F14 là vấn đề đúng kỹ thuật của hướng dẫn tái lập, không phải lỗi STE.
+5. S1–S7 cần PR riêng, có người phụ trách nội dung duyệt.
+6. Số liệu heuristic là ước lượng. Dự án không có công cụ kiểm tra STE chính thức và chưa có người đã qua đào tạo STE duyệt lại.

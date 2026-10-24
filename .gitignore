@@ -100,3 +100,6 @@ docs/proposal/main_en.pdf
 
 # Local scratch exports (not part of the repo)
 Claude outputs/
+
+# ---------- Third-party standards (no redistribution; docs/writing/STE_POLICY_VI.md) ----------
+ASD-STE100*.pdf

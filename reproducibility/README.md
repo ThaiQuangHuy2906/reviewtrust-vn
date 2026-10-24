@@ -1,6 +1,6 @@
 # reproducibility/
 
-Public, aggregate-only evidence that lets anyone with data access reproduce the study. Never put raw rows, review text, annotations, row IDs, per-row product keys, row-level predictions, logits, secrets or tokens here (DATA_SPEC §12).
+This folder contains public, aggregate-only evidence that lets anyone with data access reproduce the study. Never put raw rows, review text, annotations, row IDs, per-row product keys, row-level predictions, logits, secrets or tokens here (DATA_SPEC §12).
 
 | File | Content | Created by |
 |---|---|---|
@@ -18,4 +18,4 @@ Public, aggregate-only evidence that lets anyone with data access reproduce the 
 | `freeze.md` | Design-freeze record (ML_SPEC §9) and its commit/tag | ROADMAP N11 |
 | `release.md` | Deployed image digest, bundle ID, load-test results | ROADMAP R05 |
 
-The repository `.gitignore` ignores `*.csv`; store tables here as Markdown or JSON.
+The repository `.gitignore` ignores `*.csv`. Thus, store tables here as Markdown or JSON.

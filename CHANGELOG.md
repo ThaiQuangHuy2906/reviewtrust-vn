@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — 2026-10-25 (English writing policy, D-46)
+
+### Added
+
+- D-46: `docs/writing/STE_POLICY_VI.md` (writing policy from ASD-STE100 Issue 9, with rule and page references), `docs/writing/IT_TERMINOLOGY.md` (project technical nouns and verbs, status: review) and `docs/writing/STE_AUDIT.md` (audit of the English documents).
+- `.gitignore`: `ASD-STE100*.pdf`. ASD does not permit redistribution of the standard.
+
+### Changed
+
+- `data/README.md`, `models/README.md`, `reproducibility/README.md`: changes to sentence structure and to some words, to agree with ASD-STE100 Issue 9. The meaning, the commands and the step numbers do not change. Details are in `docs/writing/STE_AUDIT.md`.
+- `README.md` (documentation map) and `CONTRIBUTING.md` (section 6) refer to the writing policy.
+
 ## Unreleased — 2026-10-24/25 (branch `data/extra-pool-v1-20261024`)
 
 ### Added
