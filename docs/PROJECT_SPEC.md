@@ -145,7 +145,7 @@ Let `P` be the product bucket and `Ŷ_i` the predicted pairs of review `i`. Prod
 - `n(a, π) = |{i ∈ P : (a, π) ∈ Ŷ_i}|` and `n(a) = |{i ∈ P : a appears in Ŷ_i}|`. For the service aspect `SER&ACC` the same counts are taken over `P ∪ S`, where `S` is the service bucket.
 - A **strength** `(a, +)` is shown iff `n(a, +) ≥ m_min`; a **weakness** `(a, −)` iff `n(a, −) ≥ m_min`; `m_min = 2`, fixed before any evaluation. Neutral pairs are counted but never form a claim. An aspect shown both as a strength and as a weakness (in the product or the service section) is badged "ý kiến trái chiều".
 - Each claim shows `n(a, π) / n(a)` as counts ("3/4 review"); a percentage is added only when `n(a) ≥ 10`. Claims are ordered by `n(a, π)` descending, then by the aspect order of DATA_SPEC §13.2 (`SCREEN, CAMERA, FEATURES, BATTERY, PERFORMANCE, STORAGE, DESIGN, PRICE, GENERAL, SER&ACC`).
-- Each claim lists `min(n(a, π), 3)` evidence reviews — highest ReviewInsight score for that pair, i.e. the review-level probability (I1, I2) or 1 for every rule hit (I0), ties by input order — each with its evidence clause highlighted.
+- Each claim lists `min(n(a, π), 3)` evidence reviews — highest ReviewInsight score for that pair, that is, the review-level probability (I1, I2) or 1 for every rule hit (I0), ties by input order — each with its evidence clause highlighted.
 - Claim text is a fixed template, for example "Pin: 3/4 review có nhận xét tích cực". No generated sentences (D-20).
 - Service section: reviews in the `service` bucket plus service claims from `SER&ACC` pairs counted over `product ∪ service`, with the same `m_min`, evidence, `LOW_SUPPORT` and percentage rules.
 - Report warnings: `FEW_USABLE_REVIEWS` (`|P| < 5`), `HIGH_FILTER_SHARE` (more than half of valid reviews are `flagged`, `uncertain` or `context_mismatch`; service reviews are used, not filtered), `CONTEXT_NOT_CHECKED` (MatchGate found no product type, §6.2), `NO_CLAIMS` (no product strength or weakness; service claims do not count), `ASPECT_MODEL_UNVALIDATED_CATEGORY` (category other than "Điện Thoai - Máy Tính", or unknown), and per claim `LOW_SUPPORT` (`n(a) < 5`, computed over the claim's own pool).
@@ -157,9 +157,23 @@ Report disclaimer (always visible):
 
 ## 7. Success criteria
 
-**Scientific** — all of: for ReviewGuard, primary metric with per-class P/R/F1, support and confusion matrix for every model, CV mean ± SD across folds and seeds, one Test event after the design freeze, product-group results for M4 and M5, paired uncertainty for the pre-registered comparisons, error analysis by class, platform, category and length; for ReviewInsight, pair and aspect F1 with per-aspect supports on UIT-ViSD4SA Test and VietTrust-Eval test, annotator agreement, evidence hit rate; for the product report, claim precision/recall, evidence support and product-evidence contamination for P0, P_rand, P1 and P* with product-bootstrap intervals; for MatchGate (Target), MISMATCH precision/recall, false-rejection rate and coverage on VietTrust-Eval test and VietTrust-Swap test, and P1+R vs P1; for VietTrust-Live (Target), macro-F1 with agreement and intervals, read through the VietTrust-Anchor decomposition; every number traceable to a stored run.
+**Scientific** — all of:
 
-**Engineering** — all of: deterministic preprocessing, routing and aggregation with tests; `pytest` suite green in CI; strict API validation; no raw data, secrets or review text in Git, logs or the image; the deployed app loads exactly the evaluated bundle (hash shown in the UI); measured p50/p95 latency on the deployment hardware for every endpoint.
+- For ReviewGuard: primary metric with per-class P/R/F1, support and confusion matrix for every model, CV mean ± SD across folds and seeds, one Test event after the design freeze, product-group results for M4 and M5, paired uncertainty for the pre-registered comparisons, error analysis by class, platform, category and length
+- For ReviewInsight: pair and aspect F1 with per-aspect supports on UIT-ViSD4SA Test and VietTrust-Eval test, annotator agreement, evidence hit rate
+- For the product report: claim precision/recall, evidence support and product-evidence contamination for P0, P_rand, P1 and P* with product-bootstrap intervals
+- For MatchGate (Target): MISMATCH precision/recall, false-rejection rate and coverage on VietTrust-Eval test and VietTrust-Swap test, and P1+R vs P1
+- For VietTrust-Live (Target): macro-F1 with agreement and intervals, read through the VietTrust-Anchor decomposition
+- Every number traceable to a stored run.
+
+**Engineering** — all of:
+
+- Deterministic preprocessing, routing and aggregation with tests
+- `pytest` suite green in CI
+- Strict API validation
+- No raw data, secrets or review text in Git, logs or the image
+- The deployed app loads exactly the evaluated bundle (hash shown in the UI)
+- Measured p50/p95 latency on the deployment hardware for every endpoint.
 
 **Course** — the seven workflow steps and five deliverables in [DELIVERABLES](DELIVERABLES.md) are complete and submitted on time.
 

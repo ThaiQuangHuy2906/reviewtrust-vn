@@ -30,19 +30,20 @@ If you use Windows, obey these two instructions in the steps that follow:
 Steps:
 
 1. Clone the author repository and check out commit `01a965c7dc67a1059153d2cfc26b681fc8b9cfb4`.
-2. Verify archive and file SHA-256 values against [DATA_SPEC §2](../docs/DATA_SPEC.md#2-acquisition-and-fingerprints).
-3. Run `python -I scripts/data_facts.py data/raw/vispamdetection data/DATA_FACTS.check.json` and confirm it matches `reproducibility/DATA_FACTS.json` (with the pinned versions in README Quick start the files are identical).
-4. We froze the fold manifests (ML_SPEC §5.1) on 2026-10-24. The command `python -X utf8 -I scripts/make_folds.py data/raw/vispamdetection data/manifests reproducibility/folds.md` recreates identical files on a new machine and refuses to overwrite different ones. Compare with the hashes in `reproducibility/folds.md`.
+2. Make sure that the archive and file SHA-256 values are the same as the values in [DATA_SPEC §2](../docs/DATA_SPEC.md#2-acquisition-and-fingerprints).
+3. Run `python -I scripts/data_facts.py data/raw/vispamdetection data/DATA_FACTS.check.json`. Make sure that `data/DATA_FACTS.check.json` is the same as `reproducibility/DATA_FACTS.json` (with the pinned versions in README Quick start, the two files are identical).
+4. We froze the fold manifests (ML_SPEC §5.1) on 2026-10-24. The command `python -X utf8 -I scripts/make_folds.py data/raw/vispamdetection data/manifests reproducibility/folds.md` recreates identical files on a new machine and refuses to overwrite different ones. The command prints the SHA-256 of each manifest and also writes `reproducibility/folds.md` again. Compare the printed values with the Assignments SHA-256 column of `reproducibility/folds.md`.
 5. Do a check of `reproducibility/INSIGHT_DATA_FACTS.json`:
    1. Clone UIT-ViSD4SA.
    2. Download `UIT-ViSFD.zip` (overlap check only).
    3. Run `python -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_FACTS.check.json --visfd data/raw/UIT-ViSFD.zip --vispam data/raw/vispamdetection --eval-manifest data/manifests/viettrust_eval.json --swap-manifest data/manifests/viettrust_swap.json --anchor-manifest data/manifests/viettrust_anchor.json`. The file hashes, counts and the three manifest hashes must match `reproducibility/INSIGHT_DATA_FACTS.json` and [DATA_SPEC §14.2, §14.6](../docs/DATA_SPEC.md#142-sample-frozen) and [§16.2](../docs/DATA_SPEC.md#162-sample-frozen).
-6. VietTrust-Live is already collected ([DATA_SPEC §15.6](../docs/DATA_SPEC.md#156-collected-set-frozen)). `scripts/collect_live.py` documents the rule, but a new run would give a different set. Do a check of the private copy against the recorded hash instead (`sha256sum data/live/viettrust_live.json`). Versions v2 and v3 ([DATA_SPEC §15.7](../docs/DATA_SPEC.md#157-supplementary-versions-v2-and-v3-decisions-d-33-d-34)) come from `scripts/collect_live_v2.py` with a rule file in `configs/live/`. A rerun only validates an existing version. `src/reviewtrust/data/fingerprints.py` holds every recorded hash.
+6. We collected VietTrust-Live ([DATA_SPEC §15.6](../docs/DATA_SPEC.md#156-collected-set-frozen)). `scripts/collect_live.py` documents the rule, but a new run would give a different set. Do a check of the private copy against the recorded hash instead (`sha256sum data/live/viettrust_live.json`). Versions v2 and v3 ([DATA_SPEC §15.7](../docs/DATA_SPEC.md#157-supplementary-versions-v2-and-v3-decisions-d-33-d-34)) come from `scripts/collect_live_v2.py` with a rule file in `configs/live/`. A rerun only validates an existing version. `src/reviewtrust/data/fingerprints.py` holds every recorded hash.
 7. Get the external audit corpora (DATA_SPEC §17):
-   1. Run `git clone -c core.autocrlf=false https://github.com/ngxtnhi/ViLexNorm.git data/external/ViLexNorm` (commit `1070c6b9`).
-   2. Put the three CSV files of `tarudesu/ViOCD` at revision `25e18516` into `data/external/ViOCD/`.
+   1. Run `git clone -c core.autocrlf=false https://github.com/ngxtnhi/ViLexNorm.git data/external/ViLexNorm`.
+   2. Run `git -C data/external/ViLexNorm checkout 1070c6b9b00830fad278f48d9797df9ae1c942ac`.
+   3. Put the three CSV files of `tarudesu/ViOCD` (`train.csv`, `val.csv`, `test.csv`) at revision `25e1851683ebc407d28e5a2d514b7ae0eadd4e4b` into `data/external/ViOCD/`.
 
    The scripts that read these files do a check of their hashes.
 8. Run the audits and EDA (counts only) with `scripts/data_audit.py`, `scripts/candidate_pools.py`, `scripts/eda_train.py` and `scripts/diagnostic_cv.py` (commands in [docs/data/DATA_UPGRADE_VI.md](../docs/data/DATA_UPGRADE_VI.md) §15).
 
-The authors of the two corpora supply them for research use, and the annotations are derived from ViSpamReviews rows. Do not redistribute rows or annotations. Redact phone numbers, URLs and shop names in all figures and slides.
+The authors of the two corpora supply them for research use, and the annotations are derived from ViSpamReviews rows. Do not redistribute rows or annotations. Redact phone numbers, URLs, shop names and order codes in all screenshots, figures and slides (DATA_SPEC §11).

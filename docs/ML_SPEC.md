@@ -173,7 +173,21 @@ If context eligibility `E(x)` (DATA_SPEC §10) holds for fewer than 100% of Trai
 
 ### 7.1 Recipe (M4, M5 and their controls)
 
-AdamW (betas 0.9/0.999, eps 1e-8, weight decay 0.01, no decay on bias/LayerNorm); learning rate grid `{1e-5, 2e-5, 3e-5}`, searched separately for every backbone candidate and for M5 (M5's fusion head is new, so reusing M4's rate could bias RQ1 against context); if the best rate is at an edge of the grid, also run the next rate beyond it (5e-5 above 3e-5, 5e-6 below 1e-5) for that model (edge rule, +3 fits each); effective batch 16 (gradient accumulation allowed, recorded); max 10 epochs; linear decay with 10% warmup over optimizer steps; gradient clipping 1.0; mixed precision on CUDA for all paired runs; early stopping on unweighted NLL of unadjusted logits on the inner split, patience 2, restore best; dynamic padding; dataloader seeds fixed. Screening seed 42; finalist seeds {13, 42, 2026}.
+The recipe has these parts:
+
+- AdamW (betas 0.9/0.999, eps 1e-8, weight decay 0.01, no decay on bias/LayerNorm)
+- Learning rate grid `{1e-5, 2e-5, 3e-5}`, searched separately for every backbone candidate and for M5 (M5's fusion head is new, so reusing M4's rate could bias RQ1 against context)
+- If the best rate is at an edge of the grid, also run the next rate beyond it (5e-5 above 3e-5, 5e-6 below 1e-5) for that model (edge rule, +3 fits each)
+- Effective batch 16 (gradient accumulation allowed, recorded)
+- Max 10 epochs
+- Linear decay with 10% warmup over optimizer steps
+- Gradient clipping 1.0
+- Mixed precision on CUDA for all paired runs
+- Early stopping on unweighted NLL of unadjusted logits on the inner split, patience 2, restore best
+- Dynamic padding
+- Dataloader seeds fixed.
+
+Screening seed: 42. Finalist seeds: {13, 42, 2026}.
 
 ### 7.2 Imbalance study (RQ2b)
 

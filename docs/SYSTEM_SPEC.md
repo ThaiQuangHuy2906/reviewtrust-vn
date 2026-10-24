@@ -191,7 +191,21 @@ Synchronous by design (D-10): stateless hosts may run several instances and lose
 
 `POST /api/v1/product/import` with `{"product_url": "..."}` reads, through the marketplace's public product and review interface, the product's name, category and description and at most 50 of its most recent text reviews, and returns them in the request shape of §3.8 so the page can run the report without manual pasting. This is the app's integration with an external API (course brief, step 6).
 
-Enable it only after the terms-of-use and robots check of DATA_SPEC §15.2 is recorded in `reproducibility/decisions.md`; otherwise the flag stays off and the endpoint returns 404. Rules: allow-listed hosts only, parsed product ID only (no arbitrary URL fetch), HTTPS, 5-second timeout per call, response size cap, no cookies or credentials, at most 1 import per IP per 10 seconds and 1 upstream request per second, reviewer names, IDs, avatars and images dropped on arrival, phone numbers, emails and URLs in review text masked, nothing stored beyond the response, clear UI notice that the reviews come from the marketplace and are not verified. Errors: 400 `UNSUPPORTED_URL`, 502 `LOOKUP_FAILED`, 504 `TIMEOUT`. If the flag is off or the import fails, the user pastes reviews or uploads a CSV.
+Enable it only after the terms-of-use and robots check of DATA_SPEC §15.2 is recorded in `reproducibility/decisions.md`. Otherwise, the flag stays off and the endpoint returns 404. The import obeys these rules:
+
+- Allow-listed hosts only
+- Parsed product ID only (no arbitrary URL fetch)
+- HTTPS
+- 5-second timeout per call
+- Response size cap
+- No cookies or credentials
+- At most 1 import per IP per 10 seconds and 1 upstream request per second
+- Reviewer names, IDs, avatars and images dropped on arrival
+- Phone numbers, emails and URLs in review text masked
+- Nothing stored beyond the response
+- Clear UI notice that the reviews come from the marketplace and are not verified.
+
+Errors: 400 `UNSUPPORTED_URL`, 502 `LOOKUP_FAILED`, 504 `TIMEOUT`. If the flag is off or the import fails, the user pastes reviews or uploads a CSV.
 
 ### 3.7 Errors
 
@@ -531,12 +545,12 @@ Within the Cloud Run allowance, 2 vCPU × 4 GiB instances can be active for abou
 
 ### 9.3 Release procedure (gate G5)
 
-1. Build the image from a tagged commit; record image digest.
-2. Start locally; `/readyz` must pass; run the smoke and E2E tests.
-3. Deploy; run the load test; record results in `reproducibility/release.md`.
-4. Confirm the UI footer `bundle_id` equals the evaluated bundle in the report.
-5. Run the secret/data scan on the repository and the image file list.
-6. Rollback = redeploy the previous image digest (bundle and code travel together).
+1. Build the image from a tagged commit. Record the image digest.
+2. Start a local container from the image. Make sure that `/readyz` passes. Then, run the smoke and E2E tests.
+3. Deploy the image. Run the load test. Record the results in `reproducibility/release.md`.
+4. Make sure that the `bundle_id` in the UI footer is the same as the ID of the evaluated bundle in the report.
+5. Run the secret/data scan on the repository and on the image file list.
+6. To roll back, deploy the previous image digest again. The bundle and the code are in the same image, so the two always change together.
 
 ## 10. Release checklist
 

@@ -17,7 +17,7 @@ Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cà
 
 ## 2. Nhánh và commit
 
-- `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR) có ít nhất một người review.
+- `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR). Review không bắt buộc (branch protection của `main` trên GitHub yêu cầu 0 lượt duyệt), nhưng PR phải qua các kiểm tra ở mục 3 trước khi merge.
 - Tên nhánh: `<loại>/<mã-việc>-<mô-tả-ngắn>`, ví dụ `feat/D03-data-loader`, `fix/B04-api-422`, `feat/B09-aggregation`, `docs/W01-report-ch3`, `exp/N04-loss-study`.
 - Commit theo dạng `<loại>(<phạm vi>): <mô tả>`; loại gồm `feat`, `fix`, `docs`, `test`, `refactor`, `exp`, `chore`. Ví dụ: `feat(data): load benchmark CSVs from author zip`.
 - Một PR giải quyết một việc trong ROADMAP; ghi mã việc trong tiêu đề.
