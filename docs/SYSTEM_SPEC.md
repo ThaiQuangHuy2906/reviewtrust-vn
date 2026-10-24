@@ -2,7 +2,7 @@
 
 **Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design; only the data layer of `src/reviewtrust/` (loaders, fold manifests, audits, collectors, annotation I/O) exists; no serving or web code yet (status updated 2026-10-25).
 
-This file controls runtime, API, UI, testing and deployment behaviour.
+This file controls runtime, API, UI, testing and deployment behavior.
 
 ## 1. Architecture
 
@@ -74,7 +74,7 @@ A bundle is an immutable directory with `manifest.json` listing SHA-256 for ever
 - segmenter jar and model files with their hashes and VnCoreNLP version;
 - `calibration.json` per model: `T`, `applied`, Dev NLL before/after;
 - `labels.json` (fixed order), `preprocess.json` (`project_light_v1`, window policy `L=254, K=4`);
-- `card.json`: dataset hashes, fold manifest hashes, backbone of each shipped model with its Hugging Face ID, revision and licence, seed 42, `final_epochs`, loss, Test metrics, limitations.
+- `card.json`: dataset hashes, fold manifest hashes, backbone of each shipped model with its Hugging Face ID, revision and license, seed 42, `final_epochs`, loss, Test metrics, limitations.
 
 `bundle_id` = first 12 hex characters of the SHA-256 of `manifest.json`. The UI footer and every response show it. The app loads only the bundle baked into the image; no request can choose a path or upload a model. Weights load with `safetensors`; never unpickle untrusted files.
 
@@ -430,7 +430,7 @@ G3: "Ốp lưng" starts the name, so the target is the case and naming the iPhon
 
 In A3 the two `PRICE#POSITIVE` pairs outside the product bucket do not count, so only one product review mentions price and no product claim exists (`NO_CLAIMS` ignores the service claim); four of seven reviews are flagged or uncertain (> 50%), while the service review is not counted as filtered. In A5 the three reviews set aside by MatchGate add no claim (no `SCREEN` strength, no `BATTERY` weakness) and count towards `HIGH_FILTER_SHARE`. Fixtures leave out the category warning (`ASPECT_MODEL_UNVALIDATED_CATEGORY`), which depends only on the request.
 
-Behavioural fixtures: whitespace-only review → 422 `EMPTY_REVIEW`; stopword-only review "tốt" → valid prediction (DATA_SPEC §5.2); description absent → M4 + `CONTEXT_MISSING`; `J = 6, K = 3` → windows `[0, 3, 5]`; M5 raises → 500, no rerouting; CSV with good and bad rows → one result per row in order; formula-like `row_id` → prefixed in CSV; product report with 100 reviews → 200, with 101 → 413; duplicate `review_id` → 422; one empty review among valid ones → listed in `errors`, report built from the rest.
+Behavioral fixtures: whitespace-only review → 422 `EMPTY_REVIEW`; stopword-only review "tốt" → valid prediction (DATA_SPEC §5.2); description absent → M4 + `CONTEXT_MISSING`; `J = 6, K = 3` → windows `[0, 3, 5]`; M5 raises → 500, no rerouting; CSV with good and bad rows → one result per row in order; formula-like `row_id` → prefixed in CSV; product report with 100 reviews → 200, with 101 → 413; duplicate `review_id` → 422; one empty review among valid ones → listed in `errors`, report built from the rest.
 
 ## 5. User interface (Vietnamese)
 
@@ -442,7 +442,7 @@ Behavioural fixtures: whitespace-only review → 422 `EMPTY_REVIEW`; stopword-on
 | **Kiểm tra một review** (`/review.html`) | Review box (with character counter), optional "Thêm thông tin sản phẩm" panel (description, category dropdown with the 12 dataset categories, which already include "Khác", plus "Không rõ" → sent as null), example buttons, result card, "Giải thích dự đoán" button |
 | **Hàng loạt** (`/batch.html`, Extension tier) | CSV template download, upload, progress state, sortable table (by `P(spam)`), filters by state and mode, summary chart faceted by inference mode, CSV/JSON download |
 | **Mô hình & Nghiên cứu** (`/model.html`) | Model card from `/api/v1/model`: datasets, metric definitions, ReviewGuard Test results with supports, confusion matrix, calibration status, comparison with the paper; ReviewInsight results on UIT-ViSD4SA and VietTrust-Eval; end-to-end results with and without the guard; limitations |
-| **Giới thiệu** (`/about.html`) | What the four labels and ten aspects mean, how VietTrust routes and summarises, how to read results, privacy note, team, citations |
+| **Giới thiệu** (`/about.html`) | What the four labels and ten aspects mean, how VietTrust routes and summarizes, how to read results, privacy note, team, citations |
 
 ### 5.2 Result card
 

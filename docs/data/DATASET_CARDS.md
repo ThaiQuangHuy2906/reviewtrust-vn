@@ -7,7 +7,7 @@ Roles, never mixed into one "bigger benchmark":
 | Role | Datasets | Rule |
 |---|---|---|
 | **A. Benchmark** (reproduce and compare) | ViSpamReviews v2 `P_bench`; UIT-ViSD4SA | Official files, splits, labels and row order untouched |
-| **B. Development additions** (training, coverage, method) | Informal lexicon v0 (from ViLexNorm); VietTrust-Extra v1 unlabelled pools (Shopee stopped; Tiki, Thế Giới Di Động, Hoàng Hà: 20,726 reviews); proposed VietTrust-InDomain (D-39, not drawn) | Own provenance and version; any training use is an "additional data" condition |
+| **B. Development additions** (training, coverage, method) | Informal lexicon v0 (from ViLexNorm); VietTrust-Extra v1 unlabeled pools (Shopee stopped; Tiki, Thế Giới Di Động, Hoàng Hà: 20,726 reviews); proposed VietTrust-InDomain (D-39, not drawn) | Own provenance and version; any training use is an "additional data" condition |
 | **C. Independent evaluation / challenge** | VietTrust-Eval (dev/test), VietTrust-Swap, VietTrust-Live v1 (+ v3), VietTrust-Anchor | Used only in their registered roles (DATA_SPEC §14–§16) |
 | Audited, not used | UIT-ViSFD, ViOCD, ViSpamReviews v1; the Kaggle Shopee 10k sentiment set (candidate) | Overlap, label mismatch or provenance (D-14, D-37; DATA_UPGRADE_VI §17.5) |
 
@@ -34,7 +34,7 @@ Roles, never mixed into one "bigger benchmark":
 
 - **Purpose:** count teencode/abbreviation tokens per corpus; candidate substitutions for the robustness transform (ML_SPEC §11, chosen by hand in N18). Never a model input.
 - **Source:** ViLexNorm (EACL 2024) train split only, commit `1070c6b9…`, file SHA-256 `61675708…`; rule: positional token alignment of equal-length pairs, ≥ 5 occurrences, changed in ≥ 80% of them. 265 entries.
-- **Rights:** CC BY-NC-SA 4.0 — the derived list carries the same licence and the citation in its header.
+- **Rights:** CC BY-NC-SA 4.0 — the derived list carries the same license and the citation in its header.
 
 ## B2. VietTrust-InDomain (proposed, D-39; not drawn)
 
@@ -43,20 +43,20 @@ Roles, never mixed into one "bigger benchmark":
 
 ## B3. VietTrust-Shopee-Extra v1 (D-40) — status: source stopped, 0 records
 
-- **Purpose:** unlabelled development pool from public Shopee reviews (coverage, annotation candidates, later "additional data" studies); never a benchmark, Test set or holdout. Scope change requested by the user: D10 no longer blocks this task; **Shopee has not granted permission** (its Terms of Service, clause 3.1, forbid automated collection without written consent).
+- **Purpose:** unlabeled development pool from public Shopee reviews (coverage, annotation candidates, later "additional data" studies); never a benchmark, Test set or holdout. Scope change requested by the user: D10 no longer blocks this task; **Shopee has not granted permission** (its Terms of Service, clause 3.1, forbid automated collection without written consent).
 - **Rule and budget** (`configs/data/shopee_extra_v1.yaml`, committed before any request): pilot 5 products × 20 reviews; target about 60 products and 3,000 unique reviews (25 phones/tablets, 15 computer items, 20 accessories); cap 100 products, 5,000 reviews, 2,000 data requests; one thread, ≥ 3 s between requests; component A = newest reviews with text (≤ 40), component B = the source's low-rating filter (≤ 15 extra), ≤ 55 unique per product.
 - **What happened on 2026-10-24:** the search page redirected a visitor who was not logged in to a login wall (`/verify/traffic/error?...is_logged_in=false`), the home page to a slider CAPTCHA (`/verify/captcha?...scene=crawler_item`); the page's own API call carried security headers produced by Shopee's script. The source was stopped as the rule requires; 2 robots.txt requests and 2 page loads were sent, no product or review request. Counts: `reproducibility/SHOPEE_EXTRA_V1_FACTS.json`.
 - **Pipeline ready for a verified source:** `src/reviewtrust/data/extra_pool.py` (schema `extra_review_v1`, `description_text_v1`, A/B merge, checkpoints, overlap audit, annotation batch, CSV guard), `access.py` (pacing, budgets, stop rules), `scripts/shopee_extra.py`; tested with fixtures only.
 
-## B4. VietTrust-Tiki-Extra v1 (D-41–D-43) — status: frozen snapshot `d43`, unlabelled
+## B4. VietTrust-Tiki-Extra v1 (D-41–D-43) — status: frozen snapshot `d43`, unlabeled
 
-- **Purpose:** unlabelled development pool (coverage, annotation candidates, later "additional data" studies under D-39); never a benchmark, Test set or holdout. Same platform and period as VietTrust-Live, so a model trained with it is never used for the RQ3c comparison. **Tiki has not granted permission**; D-33's condition (written permission before a collection larger than D10) is set aside by the user's decision recorded in D-41.
+- **Purpose:** unlabeled development pool (coverage, annotation candidates, later "additional data" studies under D-39); never a benchmark, Test set or holdout. Same platform and period as VietTrust-Live, so a model trained with it is never used for the RQ3c comparison. **Tiki has not granted permission**; D-33's condition (written permission before a collection larger than D10) is set aside by the user's decision recorded in D-41.
 - **Frame:** Tiki category listings 1789 / 1846 / 1815 sorted `top_seller`, every page served (D-43); advertisement items, products whose listing shows fewer than 5 reviews, every VietTrust-Live product and the 950 Tiki products of the ViSpamReviews benchmark skipped before any request; ≤ 2 products per seller and per normalized name. Per product: A = newest text reviews (`sort=id|desc`, ≤ 40), B = 1–3-star filter (≤ 15 extra), ≤ 55 unique.
 - **Collected (2026-10-24):** 151 products (2 phones/tablets, 59 computer items, 90 accessories), 3,792 reviews (A 2,812, A+B 607, B 373), ratings 1–5: 515/148/317/404/2,408, years 2018–2026, median 36 characters; newest-first order held. 1,030 requests, every answer HTTP 200 but one transient network error.
 - **Quality and leakage:** 729 records quarantined from training candidates (exact or near text of ViSpamReviews Train/Dev/Test, Live or Eval/Anchor, or an earlier record of the pool; mostly short generic texts) → 3,063 usable; 87 records belong to products whose **name** equals a benchmark product's and 44 share a description (different ID; flagged only).
 - **Privacy:** review ID only as a hash; text with phones/emails/URLs masked; no names, user IDs, avatars, images, seller replies or purchase data were written. Private files under `data/external/tiki/v1/`; counts in `reproducibility/TIKI_EXTRA_V1_FACTS.json`.
 
-## B5. VietTrust-TGDD-Extra v1 (D-41–D-44) — status: frozen snapshot `d43`, resumable, unlabelled
+## B5. VietTrust-TGDD-Extra v1 (D-41–D-44) — status: frozen snapshot `d43`, resumable, unlabeled
 
 - **Purpose and limits:** as B4, from a single retailer (Thế Giới Di Động) whose reviews are moderated before display; no permission granted; its user agreement forbids copying posted content for commercial purposes or for third parties.
 - **Frame:** category pages from the site menu (first page, display order), then a seeded random order of every page of the robots.txt-declared product sitemap (seed 2042; D-42, D-43); ≤ 1 product per model (memory variants share reviews). Per product: A = the first 20 reviews of the default view (**not chronological**), B = the 1-, 2- and 3-star views (page 0 each), ≤ 35 unique. 5 s between requests (Crawl-delay). A review-API error code (for example 10004, "invalid input parameter") skips the product; five in a row stop the source (D-44, D-45).
@@ -64,7 +64,7 @@ Roles, never mixed into one "bigger benchmark":
 - **Quality and leakage:** 647 records quarantined → 5,121 usable; descriptions are short schema.org summaries (flag `schema_org_summary`).
 - **Privacy:** as B4 (comment ID hashed; no names, gender, purchase dates, attachments or shop replies written). Private files under `data/external/tgdd/v1/`; counts in `reproducibility/TGDD_EXTRA_V1_FACTS.json`.
 
-## B6. VietTrust-HoangHa-Extra v1 (D-43) — status: frozen snapshot `d43`, resumable, unlabelled
+## B6. VietTrust-HoangHa-Extra v1 (D-43) — status: frozen snapshot `d43`, resumable, unlabeled
 
 - **Purpose and limits:** as B4, from a single retailer (Hoàng Hà Mobile); its operating rules forbid commercial use without written permission and call customer comments the site's property; no permission granted. robots.txt disallows `/Ajax/`; `/ajax/review` is allowed under RFC 9309 (D-43).
 - **Frame:** the robots.txt-declared `/sitemap.xml`, in-scope categories shuffled with seed 2043. Per product: A = the default view (≤ 40, pages from the answer's own "next page" link; no rating, relative times only), B = 1-, 2- and 3-star filters (page 1 each), ≤ 55 unique.
@@ -91,7 +91,7 @@ Roles, never mixed into one "bigger benchmark":
 
 - **Known biases:** one platform; best-seller listings; products need ≥ 5 text reviews (popular products); 85.6% five-star reviews (v1 ∪ v3); only 4 phones/tablets because Tiki's phone and tablet listing held 106 items on 2026-10-23 (110 the next day), of which 12 had at least 5 reviews; short reviews (v1 median 38 characters vs 93 in ViSpamReviews Train).
 - **Leakage checks:** no product ID in ViSpamReviews; 2 products share an exact name with a corpus product (sensitivity analysis pre-registered); the 31 exact text matches with the corpus are short reviews (27 of one or two words, the longest 26 characters).
-- **Status:** unlabelled; labelled blind with the anchor rows in one pass after `design-freeze` (382 items).
+- **Status:** unlabeled; labeled blind with the anchor rows in one pass after `design-freeze` (382 items).
 
 ## C4. VietTrust-Anchor
 

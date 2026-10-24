@@ -2,7 +2,7 @@
 
 **Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** protocol only; no VietTrust model has been trained.
 
-This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). Data facts come from [DATA_SPEC](DATA_SPEC.md); serving behaviour from [SYSTEM_SPEC](SYSTEM_SPEC.md); user-facing semantics of routing and claims from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
+This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). Data facts come from [DATA_SPEC](DATA_SPEC.md); serving behavior from [SYSTEM_SPEC](SYSTEM_SPEC.md); user-facing semantics of routing and claims from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
 
 Sections 1–15 concern ReviewGuard unless they say otherwise.
 
@@ -21,7 +21,7 @@ This is the unweighted mean of the four per-class F1 scores (`metric_version = m
 
 For every model and evaluation: per-class precision, recall, F1 and support; confusion matrix (counts and row-normalized); macro precision/recall; accuracy; weighted F1. For probabilistic models additionally: multiclass NLL, multiclass Brier, `ECE15_top`; and for the derived `q = 1 − p_NO`: binary log loss, Brier, `ECE15_q`, average precision (`average_precision_score`, positive = any spam) and ROC-AUC. LinearSVC (M2) has no probabilities, so these do not apply to it; never softmax its margins and call them probabilities.
 
-Collapsed binary hard-label metrics, if shown, use `q > 0.5` and are labelled "collapsed from the four-class model"; they are not a reproduction of the papers' separately trained Task-1 models.
+Collapsed binary hard-label metrics, if shown, use `q > 0.5` and are labeled "collapsed from the four-class model"; they are not a reproduction of the papers' separately trained Task-1 models.
 
 ### 1.3 Comparability with the literature (verified)
 
@@ -31,7 +31,7 @@ Consequently the published 71.56 / 73.49 are standard macro-F1 on the same 3,963
 
 ## 2. Partitions used by the ML protocol
 
-All ReviewGuard modelling uses `P_bench` (DATA_SPEC §5.1). ReviewInsight partitions are in §16.2.
+All ReviewGuard modeling uses `P_bench` (DATA_SPEC §5.1). ReviewInsight partitions are in §16.2.
 
 | Partition | Rows | Allowed use |
 |---|---:|---|
@@ -62,7 +62,7 @@ ReviewGuard models (the ReviewInsight ladder I0–I2 is in §16.3):
 
 LightGBM is not replaced silently; a replacement is a new model ID.
 
-**Not in the ladder, and why.** PhoBERT-large and XLM-R-large: two to five times the parameters of the base candidates for at most +0.7 macro-F1 over PhoBERT-base on ViSpamReviews in the ViSoBERT paper, below ViSoBERT, and too slow for 2-vCPU serving (SYSTEM_SPEC §7). Generative LLMs: the task is four-class classification with 14k labelled rows, where fine-tuned encoders are the strong, cheap and servable choice; an LLM would also send user reviews to a third party. Ensembles: see §7.3, step 6.
+**Not in the ladder, and why.** PhoBERT-large and XLM-R-large: two to five times the parameters of the base candidates for at most +0.7 macro-F1 over PhoBERT-base on ViSpamReviews in the ViSoBERT paper, below ViSoBERT, and too slow for 2-vCPU serving (SYSTEM_SPEC §7). Generative LLMs: the task is four-class classification with 14k labeled rows, where fine-tuned encoders are the strong, cheap and servable choice; an LLM would also send user reviews to a third party. Ensembles: see §7.3, step 6.
 
 ## 4. Classical models
 
@@ -125,11 +125,11 @@ Hyperparameters are chosen by looking at the same outer folds, so CV scores are 
 
 ### 6.0 Backbones
 
-| Backbone | Hugging Face ID (pinned revision) | Input | Tokenizer | Size | Licence and use |
+| Backbone | Hugging Face ID (pinned revision) | Input | Tokenizer | Size | License and use |
 |---|---|---|---|---|---|
 | PhoBERT-base | `vinai/phobert-base` | Text segmented by RDRSegmenter | BPE, slow (`use_fast=False`) | 135M parameters | MIT |
-| ViSoBERT | `uitnlp/visobert` | Normalized raw text (no tone normalization, no segmentation) | SentencePiece trained on social-media text (needs `sentencepiece`) | ≈ 97M parameters | No licence on the model card; the paper says research use. Research use is fine; public serving needs the confirmation of DATA_SPEC §11 |
-| BamiBERT | `Qualcomm-AI-Research/BamiBERT` | Normalized raw text (no tone normalization, no segmentation) | Its own tokenizer (20,481-token vocabulary); pin a `transformers` version the model card supports | ≈ 0.1B parameters | BSD-3-Clause-Clear plus the Qualcomm responsible-AI licence; research and educational use |
+| ViSoBERT | `uitnlp/visobert` | Normalized raw text (no tone normalization, no segmentation) | SentencePiece trained on social-media text (needs `sentencepiece`) | ≈ 97M parameters | No license on the model card; the paper says research use. Research use is fine; public serving needs the confirmation of DATA_SPEC §11 |
+| BamiBERT | `Qualcomm-AI-Research/BamiBERT` | Normalized raw text (no tone normalization, no segmentation) | Its own tokenizer (20,481-token vocabulary); pin a `transformers` version the model card supports | ≈ 0.1B parameters | BSD-3-Clause-Clear plus the Qualcomm responsible-AI license; research and educational use |
 
 All three have hidden size 768 and are used with at most 256 tokens. **Word unit:** for PhoBERT a segmented word, for ViSoBERT and BamiBERT a whitespace-delimited token of the normalized text. The length policy (§6.1), the description windows (§6.2) and word occlusion (§14) operate on word units. `B*` denotes the backbone selected in §7.3, step 2; M4, M5 and (separately selected) I2 name their backbone in every run record.
 
@@ -208,7 +208,7 @@ PyTorch's weighted `CrossEntropyLoss(reduction="mean")` divides by the sum of sa
 Selection statistic: macro-F1 of pooled out-of-fold predictions (one value per seed), averaged over seeds where several exist. Fold-level scores are shown but not averaged into the selector.
 
 1. **Classical**: per model (M1, M2, M1w, M2w, M3), choose `C` on `cv5_row`, smaller `C` on exact ties. Best classical = highest of these (ties: the order M1, M1w, M2, M2w, M3). Re-run it, and M1c, on `cv3_row` and `gcv3_product` so that C1 and RQ1 use the same folds as the neural models.
-2. **Backbone screen and learning rate**: under L0, seed 42, on `cv3_row`, run M4-P, M4-V and M4-B over the learning-rate grid. PhoBERT-base is the default; a challenger (ViSoBERT, BamiBERT) replaces it only if its score at its best rate exceeds PhoBERT-base's by more than 0.005, the same minimum margin the loss study uses. If both challengers qualify, the higher one is `B*`, and ViSoBERT wins ties within 0.005 because of its published evidence. This favours the comparable, well-documented default and keeps a one-seed screen from switching backbones on noise. M4 from here on means M4 on `B*`; M5 is built on `B*` and searches its own rate. The non-selected candidates keep their screen results and get one seed-42 Train refit each for an exploratory Test comparison (§10.1). Highest score, smaller rate on ties, for every rate choice.
+2. **Backbone screen and learning rate**: under L0, seed 42, on `cv3_row`, run M4-P, M4-V and M4-B over the learning-rate grid. PhoBERT-base is the default; a challenger (ViSoBERT, BamiBERT) replaces it only if its score at its best rate exceeds PhoBERT-base's by more than 0.005, the same minimum margin the loss study uses. If both challengers qualify, the higher one is `B*`, and ViSoBERT wins ties within 0.005 because of its published evidence. This favors the comparable, well-documented default and keeps a one-seed screen from switching backbones on noise. M4 from here on means M4 on `B*`; M5 is built on `B*` and searches its own rate. The non-selected candidates keep their screen results and get one seed-42 Train refit each for an exploratory Test comparison (§10.1). Highest score, smaller rate on ties, for every rate choice.
 3. **Seed variation first**: run M4 with L0 at seeds 13 and 2026 on `cv3_row`; `SD_L0` = standard deviation of the three seed-level pooled macro-F1 values.
 4. **Loss**: each Target candidate (L1, L2) is run with seed 42. It is eligible if its SPAM-1 F1 and SPAM-2 F1 are each no more than 0.05 below L0's (seed 42) on the same rows. The best eligible candidate replaces L0 only if its macro-F1 exceeds L0's (seed 42) by more than `max(0.005, SD_L0)`; otherwise L0 stays. If a loss replaces L0, M4 seeds 13 and 2026 are re-run with it (6 contingent fits). M5 uses the selected loss. Store every candidate including failures.
 5. **Final epochs**: separately for M4 and M5, the median of the best epochs of the frozen recipe across the three seeds × three `cv3_row` folds, rounded half-up, bounded to [1, 10]. For each non-selected backbone (exploratory refit, §10.1): the median of the best epochs of its three seed-42 `cv3_row` folds at its selected learning rate, with the same rounding and bounds. The full-Train refit then makes about 1.7× as many optimizer steps per epoch (it sees all of Train instead of 60%) as a fold fit; this standard carry-over is stated as a limitation.
@@ -252,14 +252,14 @@ Permute descriptions among Train product groups within the same category (fixed 
 
 ## 8. Calibration (RQ3a)
 
-After the freeze, for M4 and M5 (and the licence-fallback model of DATA_SPEC §11 if one was recorded at G2), seed 42, whether or not M5 is promoted (seeds 13 and 2026 report raw metrics only):
+After the freeze, for M4 and M5 (and the license-fallback model of DATA_SPEC §11 if one was recorded at G2), seed 42, whether or not M5 is promoted (seeds 13 and 2026 report raw metrics only):
 
 1. Run it once on Dev in fp32 (all 1,589 rows; M5 on eligible rows) and store logits and uncalibrated metrics.
 2. Fit one scalar temperature `T = exp(t)` minimizing multiclass NLL on those logits with a bounded scalar optimizer over `t ∈ [log 0.05, log 20]` (`xatol ≤ 1e-6`).
 3. The fit is valid if the optimizer converged, `t` is not within 1e-4 of a bound, and Dev NLL at `T` ≤ NLL at `T = 1`. If invalid, use `T = 1` and set `calibration.applied = false`.
 4. Compute NLL from logits with log-sum-exp. Metrics that consume probabilities clip at 1e-12.
 
-`ECE15`: 15 equal-width bins `[b/15, (b+1)/15)`, last bin closed; empty bins skipped; gaps weighted by bin count. `ECE15_top` uses top-class confidence vs correctness; `ECE15_q` uses `q` vs any-spam outcome. Report reliability diagrams for Dev (in-sample once `T` is fitted on Dev, and labelled so) and Test.
+`ECE15`: 15 equal-width bins `[b/15, (b+1)/15)`, last bin closed; empty bins skipped; gaps weighted by bin count. `ECE15_top` uses top-class confidence vs correctness; `ECE15_q` uses `q` vs any-spam outcome. Report reliability diagrams for Dev (in-sample once `T` is fitted on Dev, and labeled so) and Test.
 
 A positive temperature preserves the argmax, but it changes `q` and can switch `MIXED_EVIDENCE` on or off. Temperature scaling does not fix class-specific bias or shift to new shops, years or platforms; say so in the report and UI.
 
@@ -267,8 +267,8 @@ A positive temperature preserves the argmax, but it changes `q` and can switch `
 
 Two freezes, each recorded with a commit hash.
 
-- **G2a (week 8), rules and ReviewInsight:** the ReviewInsight models, lexicon file, thresholds, clause rules and runtime choice (§16); `routing_v1`, `relevance_v1` with `product_types_v1.yaml` and its runtime mode, `aggregate_v1` with `m_min`; the end-to-end policies, references and metrics (§17). After G2a the VietTrust-Eval and VietTrust-Swap test items may be labelled.
-- **G2 (week 10), ReviewGuard:** the M5 promotion decision (§7.4) and, if the ViSoBERT licence is unconfirmed and `B*` is ViSoBERT, the licence-fallback model (DATA_SPEC §11); preprocessing and segmenter versions; fold manifests; backbone revision; architectures; loss and all hyperparameters; `final_epochs`; window policy; calibration method; explanation method; API semantics; the Test registry (§10.1); the robustness transforms (§11); the bootstrap and testing plan (§12). After the freeze, no design change may use Dev or Test observations in the same cycle. If redesign is unavoidable, declare Dev/Test consumed and describe the new cycle honestly.
+- **G2a (week 8), rules and ReviewInsight:** the ReviewInsight models, lexicon file, thresholds, clause rules and runtime choice (§16); `routing_v1`, `relevance_v1` with `product_types_v1.yaml` and its runtime mode, `aggregate_v1` with `m_min`; the end-to-end policies, references and metrics (§17). After G2a the VietTrust-Eval and VietTrust-Swap test items may be labeled.
+- **G2 (week 10), ReviewGuard:** the M5 promotion decision (§7.4) and, if the ViSoBERT license is unconfirmed and `B*` is ViSoBERT, the license-fallback model (DATA_SPEC §11); preprocessing and segmenter versions; fold manifests; backbone revision; architectures; loss and all hyperparameters; `final_epochs`; window policy; calibration method; explanation method; API semantics; the Test registry (§10.1); the robustness transforms (§11); the bootstrap and testing plan (§12). After the freeze, no design change may use Dev or Test observations in the same cycle. If redesign is unavoidable, declare Dev/Test consumed and describe the new cycle honestly.
 
 ## 10. Final evaluation (gates G3–G4)
 
@@ -411,7 +411,7 @@ All policies use the same ReviewInsight runtime model and the same `aggregate_v1
 
 | ID | Policy | Role |
 |---|---|---|
-| P0 | No guard: every review goes to the product bucket | Baseline: summarise everything |
+| P0 | No guard: every review goes to the product bucket | Baseline: summarize everything |
 | P_rand | Random filter: in each product, move a random subset of reviews out of the product bucket, of the same size as P1 moves there (flagged + uncertain + service), averaged over 20 seeds (seed 2026 + i, i = 0…19) | Control: separates the effect of *which* reviews are removed from the effect of removing reviews at all (with `m_min = 2`, fewer reviews alone means fewer claims) |
 | P1 | `routing_v1` with ReviewGuard predictions (PROJECT_SPEC §6.2) | Runtime policy |
 | P2 | Soft weighting: no buckets; every review stays in one pool with weight `w_i = p_NO(x_i)` (calibrated); counts and supports become sums of weights; a claim needs a weighted count ≥ 2; `SER&ACC` still forms service claims; evidence = top 3 by `w_i × score` | Research only; Extension tier; not shown to users |
@@ -457,7 +457,7 @@ Routing, MatchGate, aggregation, `m_min`, policies and metrics are frozen at G2a
 
 ### 17.7 Product-match gate (RQ5b)
 
-MatchGate (`relevance_v1`, PROJECT_SPEC §6.2) has no learned parameters. Its product-type list is built from Train product names outside VietTrust-Eval test and revised only on VietTrust-Eval dev (natural reviews and swap pairs) until G2a (`insight-freeze`); then it is frozen with its hash, before any test item is labelled (§9). Its type names are exactly those of the annotation guideline (§10 of `docs/annotation/HUONG_DAN_GAN_NHAN.md`). Gold labels: `match_gold` and the product types (DATA_SPEC §14.3, §14.6). Positive class = `MISMATCH`.
+MatchGate (`relevance_v1`, PROJECT_SPEC §6.2) has no learned parameters. Its product-type list is built from Train product names outside VietTrust-Eval test and revised only on VietTrust-Eval dev (natural reviews and swap pairs) until G2a (`insight-freeze`); then it is frozen with its hash, before any test item is labeled (§9). Its type names are exactly those of the annotation guideline (§10 of `docs/annotation/HUONG_DAN_GAN_NHAN.md`). Gold labels: `match_gold` and the product types (DATA_SPEC §14.3, §14.6). Positive class = `MISMATCH`.
 
 **Runtime rule (decided on dev before G2a).** The type list may be revised on the first 5 dev products only (sample order of DATA_SPEC §14.2: product indices 0–4; the last 5 are indices 5–9); the rule is then applied, with the gate run on every item (natural reviews and swap pairs together, whatever the guard says), to the last 5 dev products. Ship P1+R if, on those items, the false-rejection rate on gold-`MATCH` items is ≤ 5%, there are at least 10 gold-`MISMATCH` swap pairs, **and** mismatch recall on them is ≥ 0.30; otherwise ship P1 with the gate in `display_only` mode. Both thresholds are engineering policy, not significance tests; with about 40 decision items the rule is coarse, and the reported numbers are the test ones. The decision is recorded in `reproducibility/decisions.md`.
 
