@@ -1,0 +1,465 @@
+{
+ "generator": "scripts/extra_pool.py (VietTrust)",
+ "dataset": "VietTrust-TGDD-Extra",
+ "version": "v1",
+ "source": "tgdd",
+ "decision": "D-41",
+ "role": "unlabelled development pool; never Test or holdout",
+ "config_sha256": "000722fd4b9db0e67568129e498e76496e84f0158736ce23da762c9b9abbea5e",
+ "target": {
+  "pilot": [
+   5,
+   20
+  ],
+  "main": {
+   "products": 60,
+   "reviews": 3000
+  },
+  "quotas": {
+   "phones_tablets": 1000000000,
+   "computers_related": 1000000000,
+   "accessories": 1000000000
+  },
+  "cap": [
+   1000000000,
+   1000000000
+  ]
+ },
+ "stages": {
+  "pilot": {
+   "runs": [
+    {
+     "started": "2026-10-24T19:17:46+07:00",
+     "ended": "2026-10-24T19:21:13+07:00",
+     "status": "completed",
+     "stop": null,
+     "requests_sent": 40,
+     "outcomes": {
+      "ok": 39,
+      "not_found": 1
+     },
+     "min_interval_s": 5.0,
+     "robots": {
+      "www.thegioididong.com": {
+       "sha256": "a0ade074cbf62aaf57fadf24cd59f0defb9e17286f0a1f7051ea1a0d7564f862",
+       "crawl_delay": 5.0,
+       "rules": 53
+      },
+      "api.thegioididong.com": {
+       "sha256": null,
+       "crawl_delay": null,
+       "rules": 0
+      }
+     },
+     "cache_hits": 0,
+     "excluded_products": {
+      "ids": 0,
+      "names": 0
+     },
+     "stats": {
+      "products_kept": 5,
+      "reviews_kept_total": 82,
+      "resumed": 0,
+      "skipped": {
+       "fewer_text_reviews_than_minimum": 27,
+       "diversity_cap": 8
+      },
+      "taken_by_type": {
+       "phones_tablets": 5
+      },
+      "cross_page_duplicates": 0,
+      "cross_product_duplicates": 0,
+      "stalled_cursors": 0,
+      "order_check": {
+       "adjacent_pairs": 97,
+       "newer_after_older": 49
+      }
+     },
+     "source_counters": null,
+     "config_sha256": "9b83c0b04cf9653d5a391575b2d627b3c7249ad6b1100173bf765a5bbb68c663"
+    }
+   ],
+   "requests_sent_total": 40,
+   "pool": {
+    "records": 82,
+    "products": 5,
+    "products_by_type": {
+     "phones_tablets": 5
+    },
+    "distinct_descriptions": 5,
+    "components": {
+     "A": 82
+    },
+    "selection_reasons": {
+     "A:newest_text_review": 82
+    },
+    "id_basis": {
+     "source_review_id": 82
+    },
+    "ratings": {
+     "1": 13,
+     "2": 8,
+     "3": 19,
+     "4": 5,
+     "5": 37
+    },
+    "review_time_missing": 0,
+    "review_years": {
+     "2025": 22,
+     "2026": 60
+    },
+    "review_chars": {
+     "p10": 29.1,
+     "p50": 99.0,
+     "p90": 384.20000000000005
+    },
+    "context_status": {
+     "m5_ready": 82
+    },
+    "description_flags": {
+     "schema_org_summary": 82
+    },
+    "quality_flags": {},
+    "candidate_flags": {
+     "informal_token": 41,
+     "negation": 47,
+     "contrast_word": 13,
+     "low_rating": 40,
+     "long": 14,
+     "service_word": 6,
+     "very_short": 2,
+     "no_diacritics": 1
+    },
+    "label_status": {
+     "unlabeled": 82
+    },
+    "skipped_products": {
+     "fewer_text_reviews_than_minimum": 27
+    }
+   },
+   "audit": {
+    "records": 82,
+    "by_set": {
+     "vispam_train": {
+      "exact": 0,
+      "near_only": 1,
+      "denominator": 14284
+     },
+     "vispam_dev": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 1589
+     },
+     "vispam_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 3963
+     },
+     "visd4sa_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 2225
+     },
+     "viettrust_eval_and_anchor": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 553
+     },
+     "viettrust_live": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 215
+     }
+    },
+    "product_level_records": {},
+    "quarantined": 1,
+    "within_pool_exact_duplicates": 0
+   },
+   "pool_records_sha256": "4ba725fa5de767a0dea7e8c0ffeb1ab992cba5e4d9be9433564ab672c13db623"
+  },
+  "main": {
+   "runs": [
+    {
+     "started": "2026-10-24T19:22:14+07:00",
+     "ended": "2026-10-24T20:01:01+07:00",
+     "status": "completed",
+     "stop": null,
+     "requests_sent": 403,
+     "outcomes": {
+      "ok": 398,
+      "not_found": 1,
+      "transient": 4
+     },
+     "min_interval_s": 5.0,
+     "robots": {
+      "www.thegioididong.com": {
+       "sha256": "a0ade074cbf62aaf57fadf24cd59f0defb9e17286f0a1f7051ea1a0d7564f862",
+       "crawl_delay": 5.0,
+       "rules": 53
+      },
+      "api.thegioididong.com": {
+       "sha256": null,
+       "crawl_delay": null,
+       "rules": 0
+      }
+     },
+     "cache_hits": 38,
+     "excluded_products": {
+      "ids": 0,
+      "names": 0
+     },
+     "stats": {
+      "products_kept": 36,
+      "reviews_kept_total": 534,
+      "resumed": 0,
+      "skipped": {
+       "fewer_text_reviews_than_minimum": 243,
+       "diversity_cap": 18
+      },
+      "taken_by_type": {
+       "phones_tablets": 11,
+       "computers_related": 12,
+       "accessories": 13
+      },
+      "cross_page_duplicates": 0,
+      "cross_product_duplicates": 47,
+      "stalled_cursors": 0,
+      "order_check": {
+       "adjacent_pairs": 528,
+       "newer_after_older": 268
+      }
+     },
+     "source_counters": null,
+     "config_sha256": "9b83c0b04cf9653d5a391575b2d627b3c7249ad6b1100173bf765a5bbb68c663"
+    },
+    {
+     "started": "2026-10-24T20:05:40+07:00",
+     "ended": "2026-10-24T20:19:01+07:00",
+     "status": "stopped",
+     "stop": {
+      "outcome": "unexpected",
+      "detail": "unexpected: review API answered code 10004; the source is stopped"
+     },
+     "requests_sent": 126,
+     "outcomes": {
+      "ok": 124,
+      "not_found": 1,
+      "transient": 1
+     },
+     "min_interval_s": 5.0,
+     "robots": {
+      "www.thegioididong.com": {
+       "sha256": "a0ade074cbf62aaf57fadf24cd59f0defb9e17286f0a1f7051ea1a0d7564f862",
+       "crawl_delay": 5.0,
+       "rules": 53
+      },
+      "api.thegioididong.com": {
+       "sha256": null,
+       "crawl_delay": null,
+       "rules": 0
+      }
+     },
+     "cache_hits": null,
+     "excluded_products": {
+      "ids": 0,
+      "names": 0
+     },
+     "stats": null,
+     "source_counters": null,
+     "config_sha256": "b67581a56ced9df65662d31e69f019f6437c019e4bc79ec07d89cd71ab37ffe3"
+    },
+    {
+     "started": "2026-10-24T20:41:35+07:00",
+     "ended": "2026-10-24T21:55:18+07:00",
+     "status": "stopped",
+     "stop": {
+      "outcome": "unexpected",
+      "detail": "unexpected: review API answered code 10004 (Tham số truyền vào không hợp lệ.  | Tham số truyền vào không hợp lệ. #10004) for may-tinh-bang/samsung-galaxy-tab-s6; the source is stopped"
+     },
+     "requests_sent": 561,
+     "outcomes": {
+      "ok": 558,
+      "not_found": 1,
+      "transient": 2
+     },
+     "min_interval_s": 5.0,
+     "robots": {
+      "www.thegioididong.com": {
+       "sha256": "a0ade074cbf62aaf57fadf24cd59f0defb9e17286f0a1f7051ea1a0d7564f862",
+       "crawl_delay": 5.0,
+       "rules": 53
+      },
+      "api.thegioididong.com": {
+       "sha256": null,
+       "crawl_delay": null,
+       "rules": 0
+      }
+     },
+     "cache_hits": null,
+     "excluded_products": {
+      "ids": 0,
+      "names": 0
+     },
+     "stats": null,
+     "source_counters": null,
+     "config_sha256": "000722fd4b9db0e67568129e498e76496e84f0158736ce23da762c9b9abbea5e"
+    },
+    {
+     "started": "2026-10-24T21:57:34+07:00",
+     "ended": "2026-10-25T01:57:59+07:00",
+     "status": "stopped",
+     "stop": {
+      "outcome": "runtime",
+      "detail": "runtime: runtime limit of 14400 s reached"
+     },
+     "requests_sent": 2719,
+     "outcomes": {
+      "ok": 2717,
+      "not_found": 1,
+      "transient": 1
+     },
+     "min_interval_s": 5.0,
+     "robots": {
+      "www.thegioididong.com": {
+       "sha256": "a0ade074cbf62aaf57fadf24cd59f0defb9e17286f0a1f7051ea1a0d7564f862",
+       "crawl_delay": 5.0,
+       "rules": 53
+      },
+      "api.thegioididong.com": {
+       "sha256": null,
+       "crawl_delay": null,
+       "rules": 0
+      }
+     },
+     "cache_hits": null,
+     "excluded_products": {
+      "ids": 0,
+      "names": 0
+     },
+     "stats": null,
+     "source_counters": {
+      "review_api_invalid_parameter": 72
+     },
+     "config_sha256": "000722fd4b9db0e67568129e498e76496e84f0158736ce23da762c9b9abbea5e"
+    }
+   ],
+   "requests_sent_total": 3809,
+   "pool": {
+    "records": 5768,
+    "products": 394,
+    "products_by_type": {
+     "phones_tablets": 148,
+     "computers_related": 233,
+     "accessories": 13
+    },
+    "distinct_descriptions": 393,
+    "components": {
+     "A": 2983,
+     "A+B": 1780,
+     "B": 1005
+    },
+    "selection_reasons": {
+     "A:newest_text_review": 4763,
+     "B:rating_1_3": 2785
+    },
+    "id_basis": {
+     "source_review_id": 5768
+    },
+    "ratings": {
+     "1": 1069,
+     "2": 686,
+     "3": 1056,
+     "4": 950,
+     "5": 2007
+    },
+    "review_time_missing": 0,
+    "review_years": {
+     "2018": 7,
+     "2019": 89,
+     "2020": 150,
+     "2021": 332,
+     "2022": 1045,
+     "2023": 1084,
+     "2024": 791,
+     "2025": 1189,
+     "2026": 1081
+    },
+    "review_chars": {
+     "p10": 8.0,
+     "p50": 71.0,
+     "p90": 249.0
+    },
+    "context_status": {
+     "m5_ready": 5742,
+     "review_only": 26
+    },
+    "description_flags": {
+     "schema_org_summary": 5742,
+     "description_missing": 26
+    },
+    "quality_flags": {
+     "no_letter": 17,
+     "html_remnant": 11
+    },
+    "candidate_flags": {
+     "informal_token": 1670,
+     "negation": 2444,
+     "contrast_word": 792,
+     "low_rating": 2811,
+     "long": 405,
+     "service_word": 245,
+     "very_short": 854,
+     "repeat_run_4": 85,
+     "no_diacritics": 47,
+     "emoji": 52
+    },
+    "label_status": {
+     "unlabeled": 5768
+    },
+    "skipped_products": {
+     "fewer_text_reviews_than_minimum": 1487
+    }
+   },
+   "audit": {
+    "records": 5768,
+    "by_set": {
+     "vispam_train": {
+      "exact": 340,
+      "near_only": 9,
+      "denominator": 14284
+     },
+     "vispam_dev": {
+      "exact": 156,
+      "near_only": 0,
+      "denominator": 1589
+     },
+     "vispam_test": {
+      "exact": 243,
+      "near_only": 1,
+      "denominator": 3963
+     },
+     "visd4sa_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 2225
+     },
+     "viettrust_eval_and_anchor": {
+      "exact": 11,
+      "near_only": 0,
+      "denominator": 553
+     },
+     "viettrust_live": {
+      "exact": 356,
+      "near_only": 0,
+      "denominator": 215
+     }
+    },
+    "product_level_records": {},
+    "quarantined": 647,
+    "within_pool_exact_duplicates": 557
+   },
+   "pool_records_sha256": "f190e31c8788c0cb524b49b12d9fa7c6a900a2c53bee1d6d988d4a4212d11652"
+  }
+ },
+ "labelled_by_humans": 0
+}

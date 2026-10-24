@@ -1,0 +1,486 @@
+{
+ "generator": "scripts/eda_train.py (VietTrust)",
+ "population": "P_bench Train and UIT-ViSD4SA Train only",
+ "eda01_class_distribution": {
+  "NO-SPAM": 10507,
+  "SPAM-1": 211,
+  "SPAM-2": 1103,
+  "SPAM-3": 2463
+ },
+ "eda02_length_by_class": {
+  "NO-SPAM": {
+   "median": 92.0,
+   "p90": 238.0
+  },
+  "SPAM-1": {
+   "median": 218.0,
+   "p90": 298.0
+  },
+  "SPAM-2": {
+   "median": 84.0,
+   "p90": 189.80000000000007
+  },
+  "SPAM-3": {
+   "median": 95.0,
+   "p90": 297.0
+  }
+ },
+ "eda03_platform_category_by_class": {
+  "platform": {
+   "shopee": {
+    "0": 0.6282,
+    "1": 0.025,
+    "2": 0.0737,
+    "3": 0.2731
+   },
+   "tiki": {
+    "0": 0.8635,
+    "1": 0.0026,
+    "2": 0.0815,
+    "3": 0.0525
+   }
+  },
+  "category": {
+   "Thời Trang": {
+    "0": 0.6539,
+    "1": 0.0227,
+    "2": 0.0355,
+    "3": 0.2879
+   },
+   "Khác": {
+    "0": 0.6738,
+    "1": 0.0287,
+    "2": 0.1164,
+    "3": 0.1811
+   },
+   "Giày Dép": {
+    "0": 0.6876,
+    "1": 0.021,
+    "2": 0.0559,
+    "3": 0.2354
+   },
+   "Sắc Đẹp": {
+    "0": 0.6923,
+    "1": 0.0145,
+    "2": 0.1212,
+    "3": 0.172
+   },
+   "Sách": {
+    "0": 0.7108,
+    "1": 0.0245,
+    "2": 0.049,
+    "3": 0.2157
+   },
+   "Đồ Chơi": {
+    "0": 0.715,
+    "1": 0.009,
+    "2": 0.122,
+    "3": 0.154
+   },
+   "Nhà Cửa - Đời Sống": {
+    "0": 0.7401,
+    "1": 0.0245,
+    "2": 0.0589,
+    "3": 0.1766
+   },
+   "Phương Tiện": {
+    "0": 0.7473,
+    "1": 0.0073,
+    "2": 0.0934,
+    "3": 0.152
+   },
+   "Điện Thoai - Máy Tính": {
+    "0": 0.7558,
+    "1": 0.0067,
+    "2": 0.0761,
+    "3": 0.1614
+   },
+   "Thể Thao": {
+    "0": 0.805,
+    "1": 0.0063,
+    "2": 0.0302,
+    "3": 0.1585
+   },
+   "Máy Ảnh": {
+    "0": 0.8191,
+    "1": 0.0104,
+    "2": 0.073,
+    "3": 0.0974
+   },
+   "Điện Tử": {
+    "0": 0.8547,
+    "1": 0.0019,
+    "2": 0.0679,
+    "3": 0.0755
+   }
+  }
+ },
+ "eda04_copy_containment_by_class": {
+  "NO-SPAM": {
+   "mean": 0.1751,
+   "share_gt_0_8": 0.0008
+  },
+  "SPAM-1": {
+   "mean": 0.2733,
+   "share_gt_0_8": 0.109
+  },
+  "SPAM-2": {
+   "mean": 0.1659,
+   "share_gt_0_8": 0.0
+  },
+  "SPAM-3": {
+   "mean": 0.0709,
+   "share_gt_0_8": 0.0057
+  }
+ },
+ "eda05_products_and_groups": {
+  "rows_per_product": {
+   "median": 9.0,
+   "max": 17
+  },
+  "products_per_group": {
+   "1": 1612,
+   "2": 21,
+   "3": 2,
+   "5": 1,
+   "19": 1
+  }
+ },
+ "eda06_signals_by_class": {
+  "negation": [
+   0.3335,
+   0.4076,
+   0.4424,
+   0.1531
+  ],
+  "contrast_word": [
+   0.1987,
+   0.0284,
+   0.1886,
+   0.0483
+  ],
+  "no_diacritics": [
+   0.0072,
+   0.0047,
+   0.0154,
+   0.179
+  ],
+  "informal_token": [
+   0.294,
+   0.1801,
+   0.272,
+   0.2436
+  ],
+  "emoji": [
+   0.1018,
+   0.1706,
+   0.0979,
+   0.1445
+  ],
+  "repeat_run_4": [
+   0.0657,
+   0.0332,
+   0.0789,
+   0.2639
+  ],
+  "price_or_unit": [
+   0.0592,
+   0.0569,
+   0.0345,
+   0.0629
+  ],
+  "service_word": [
+   0.5156,
+   0.6872,
+   0.7616,
+   0.1409
+  ],
+  "url": [
+   0.0009,
+   0.0095,
+   0.0009,
+   0.0451
+  ],
+  "phone": [
+   0.0004,
+   0.0,
+   0.0,
+   0.0114
+  ]
+ },
+ "eda07_top_ngrams_by_class": {
+  "rows_used": 13731,
+  "top": {
+   "NO-SPAM": [
+    {
+     "ngram": "chạy êm",
+     "lift": 31.15,
+     "reviews": 87
+    },
+    {
+     "ngram": "máy chạy",
+     "lift": 30.09,
+     "reviews": 84
+    },
+    {
+     "ngram": "nhỏ gọn",
+     "lift": 21.24,
+     "reviews": 119
+    },
+    {
+     "ngram": "nút",
+     "lift": 20.18,
+     "reviews": 56
+    },
+    {
+     "ngram": "không sao",
+     "lift": 18.76,
+     "reviews": 52
+    },
+    {
+     "ngram": "nguyên seal",
+     "lift": 18.59,
+     "reviews": 104
+    },
+    {
+     "ngram": "phẩm dùng",
+     "lift": 17.35,
+     "reviews": 48
+    },
+    {
+     "ngram": "date xa",
+     "lift": 16.28,
+     "reviews": 45
+    },
+    {
+     "ngram": "hơi khó",
+     "lift": 15.93,
+     "reviews": 44
+    },
+    {
+     "ngram": "thơm nhẹ",
+     "lift": 15.58,
+     "reviews": 43
+    }
+   ],
+   "SPAM-1": [
+    {
+     "ngram": "đẹp quả",
+     "lift": 1339.9,
+     "reviews": 19
+    },
+    {
+     "ngram": "quả nhiên",
+     "lift": 1339.9,
+     "reviews": 19
+    },
+    {
+     "ngram": "nhiều tâm",
+     "lift": 1339.9,
+     "reviews": 19
+    },
+    {
+     "ngram": "gửi gắm",
+     "lift": 1272.91,
+     "reviews": 18
+    },
+    {
+     "ngram": "gắm rất",
+     "lift": 1272.91,
+     "reviews": 18
+    },
+    {
+     "ngram": "gắm",
+     "lift": 1272.91,
+     "reviews": 18
+    },
+    {
+     "ngram": "bán đã",
+     "lift": 669.95,
+     "reviews": 19
+    },
+    {
+     "ngram": "trông đợi",
+     "lift": 602.96,
+     "reviews": 35
+    },
+    {
+     "ngram": "thể trông",
+     "lift": 602.96,
+     "reviews": 35
+    },
+    {
+     "ngram": "xuất cảm",
+     "lift": 552.71,
+     "reviews": 32
+    }
+   ],
+   "SPAM-2": [
+    {
+     "ngram": "chưa sử",
+     "lift": 27.07,
+     "reviews": 56
+    },
+    {
+     "ngram": "biết chất",
+     "lift": 23.81,
+     "reviews": 53
+    },
+    {
+     "ngram": "chưa dùng",
+     "lift": 21.39,
+     "reviews": 96
+    },
+    {
+     "ngram": "dùng nên",
+     "lift": 17.84,
+     "reviews": 51
+    },
+    {
+     "ngram": "nhanh chưa",
+     "lift": 17.75,
+     "reviews": 22
+    },
+    {
+     "ngram": "dụng nên",
+     "lift": 17.72,
+     "reviews": 32
+    },
+    {
+     "ngram": "lượng thế",
+     "lift": 17.49,
+     "reviews": 16
+    },
+    {
+     "ngram": "thử nên",
+     "lift": 16.76,
+     "reviews": 18
+    },
+    {
+     "ngram": "ra sao",
+     "lift": 16.46,
+     "reviews": 15
+    },
+    {
+     "ngram": "hàng chưa",
+     "lift": 14.53,
+     "reviews": 19
+    }
+   ],
+   "SPAM-3": [
+    {
+     "ngram": "tiet",
+     "lift": 125.06,
+     "reviews": 25
+    },
+    {
+     "ngram": "quy khach",
+     "lift": 125.06,
+     "reviews": 25
+    },
+    {
+     "ngram": "chi tiet",
+     "lift": 125.06,
+     "reviews": 25
+    },
+    {
+     "ngram": "tb",
+     "lift": 108.23,
+     "reviews": 44
+    },
+    {
+     "ngram": "soan",
+     "lift": 105.82,
+     "reviews": 21
+    },
+    {
+     "ngram": "người dân",
+     "lift": 105.82,
+     "reviews": 21
+    },
+    {
+     "ngram": "truy cap",
+     "lift": 101.01,
+     "reviews": 20
+    },
+    {
+     "ngram": "tiet lh",
+     "lift": 101.01,
+     "reviews": 20
+    },
+    {
+     "ngram": "hoac",
+     "lift": 91.39,
+     "reviews": 18
+    },
+    {
+     "ngram": "uu dai",
+     "lift": 81.77,
+     "reviews": 16
+    }
+   ]
+  }
+ },
+ "eda08_visd4sa_aspect_polarity": {
+  "SCREEN#POSITIVE": 501,
+  "SCREEN#NEUTRAL": 41,
+  "SCREEN#NEGATIVE": 393,
+  "CAMERA#POSITIVE": 1240,
+  "CAMERA#NEUTRAL": 271,
+  "CAMERA#NEGATIVE": 637,
+  "FEATURES#POSITIVE": 829,
+  "FEATURES#NEUTRAL": 98,
+  "FEATURES#NEGATIVE": 1633,
+  "BATTERY#POSITIVE": 2168,
+  "BATTERY#NEUTRAL": 281,
+  "BATTERY#NEGATIVE": 1269,
+  "PERFORMANCE#POSITIVE": 2390,
+  "PERFORMANCE#NEUTRAL": 268,
+  "PERFORMANCE#NEGATIVE": 1620,
+  "STORAGE#POSITIVE": 57,
+  "STORAGE#NEUTRAL": 18,
+  "STORAGE#NEGATIVE": 18,
+  "DESIGN#POSITIVE": 1022,
+  "DESIGN#NEUTRAL": 47,
+  "DESIGN#NEGATIVE": 359,
+  "PRICE#POSITIVE": 520,
+  "PRICE#NEUTRAL": 230,
+  "PRICE#NEGATIVE": 211,
+  "GENERAL#POSITIVE": 3617,
+  "GENERAL#NEUTRAL": 254,
+  "GENERAL#NEGATIVE": 850,
+  "SER&ACC#POSITIVE": 1355,
+  "SER&ACC#NEUTRAL": 35,
+  "SER&ACC#NEGATIVE": 395
+ },
+ "eda09_domain_gap_signals": {
+  "service_word": {
+   "vispam_train": 0.4725,
+   "visd4sa_train": 0.0181
+  },
+  "informal_token": {
+   "vispam_train": 0.2819,
+   "visd4sa_train": 0.4705
+  },
+  "negation": {
+   "vispam_train": 0.3119,
+   "visd4sa_train": 0.5504
+  },
+  "contrast_word": {
+   "vispam_train": 0.1695,
+   "visd4sa_train": 0.2077
+  },
+  "price_or_unit": {
+   "vispam_train": 0.0579,
+   "visd4sa_train": 0.1278
+  },
+  "emoji": {
+   "vispam_train": 0.1099,
+   "visd4sa_train": 0.0424
+  },
+  "no_diacritics": {
+   "vispam_train": 0.0375,
+   "visd4sa_train": 0.0005
+  }
+ }
+}

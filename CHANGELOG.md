@@ -1,5 +1,58 @@
 # Changelog
 
+## Unreleased — 2026-10-24/25 (branch `data/extra-pool-v1-20261024`)
+
+### Added
+
+- D-43 (the user's choice "relax collection"): no caps or quotas per source, robots.txt read per RFC 9309, Hoàng Hà Mobile added (`hoangha.py`, `configs/data/hoangha_extra_v1.yaml`); D-44: Thế Giới Di Động code 10004 skips the product. Final pool: Tiki 151 products / 3,792 reviews, Thế Giới Di Động 394 / 5,768, Hoàng Hà 428 / 11,166 — 20,726 unlabelled reviews (19,270 after the overlap audit); snapshots `d43` frozen; facts in `reproducibility/*_EXTRA_V1_FACTS.json`.
+- `extra_pool.py finalize … TAG` freezes a tagged snapshot; run records and facts carry adapter counters.
+- D-41/D-42: VietTrust-Extra v1, a multi-source unlabelled development pool (never Test or holdout; no site granted permission). Rule files `configs/data/tiki_extra_v1.yaml` and `tgdd_extra_v1.yaml` committed before each pilot. State after D-42: Tiki-Extra 77 products / 1,853 reviews, TGDD-Extra 46 / 666 (stopped by rule at review-API `code` 10004); final numbers in the D-43 entry above. FPT Shop, CellphoneS, Hoàng Hà and Lazada observed and not collected (reasons in D-41). Counts: `reproducibility/TIKI_EXTRA_V1_FACTS.json`, `TGDD_EXTRA_V1_FACTS.json`; doc `docs/data/DATA_UPGRADE_VI.md` §17.
+- `access.py`: robots.txt rules (wildcards, `$`, longest match) checked before every request, `read_robots`, POST, `DiskCache`, urllib fetch, policy from the rule file; `tiki_extra.py`, `tgdd.py` (category pages, JSON-LD, review views, seeded sitemap frame), `protected.py`; `scripts/extra_pool.py` (plan, collect, audit, facts, finalize, export-annotation; request cap counted over all runs); `extra_pool.py`: product exclusion, listed-count skip, cross-product duplicate key, page caps.
+
+### Changed
+
+- D-45: simpler collection procedure for the unlabelled Extra pools — no rule-file commit or decision entry before a run (the config hash is recorded automatically), optional pilot, no terms record; any review-API error code skips its product (five in a row stop). Access protections, privacy and VietTrust-Live's pre-committed rule unchanged.
+- Documentation synchronised with the repository: README layout and quick start, SYSTEM_SPEC §1.1 layout and status, PROJECT_SPEC status and decision register (D-33…D-44), ROADMAP and IMPLEMENTATION_PLAN statuses (D01 versions, D02, D05, D06, D08, D09, A01, A02), finished tasks reduced to their outcome, §9.1 commands as CI runs them, module table, `reproducibility/README.md`, dataset cards B4–B6, `DATA_UPGRADE_VI.md` §1–§17.
+
+### Removed
+
+- `docs/proposal/02-project-proposal.pdf` and `02-project-proposal_VN.pdf`: byte-identical copies of `VietTrust_Proposal_EN.pdf` and `VietTrust_Proposal.pdf`, referenced nowhere.
+
+### Fixed
+
+- README quick start: a literal `\n` broke the `insight_data_facts.py` command (since `ec6a856`).
+- `ruff` `extend-exclude = ["data"]` also excluded `src/reviewtrust/data/`, so CI never linted the data package; anchored to `./data` and the 102 findings fixed (formatting, docstring wrapping, `StrEnum`, `itertools.pairwise`; no behaviour change).
+- D-41's terms-of-use basis corrected (site-restricted searches, not direct reads; Thế Giới Di Động's agreement read directly).
+
+## Unreleased — 2026-10-24 (branch `data/shopee-extra-v1-20261024`)
+
+### Added
+
+- D-40: VietTrust-Shopee-Extra v1 scope change requested by the user (Shopee has not granted permission), budget and rule committed before any request; observed method record: login wall on search and CAPTCHA (`scene=crawler_item`) on the home page; source stopped with 0 products and 0 reviews (`reproducibility/SHOPEE_EXTRA_V1_FACTS.json`).
+- Source-agnostic pool pipeline: `src/reviewtrust/data/access.py` (pacing, budgets, bounded retries, `Retry-After`, stop on 403/CAPTCHA/login wall), `extra_pool.py` (schema `extra_review_v1`, `description_text_v1`, A/B sampling, checkpoints, overlap audit, annotation batch, CSV guard), `shopee.py` (observed status only, no endpoint), `scripts/shopee_extra.py`; fixture tests.
+
+## Unreleased — 2026-10-24 (branch `data/upgrade-20261024`)
+
+Data system upgrade. No contract version change: no count, sample, manifest hash, rule or metric of 4.2.0 changes; new facts are added and recorded in decisions D-33 to D-39.
+
+### Added
+
+- `src/reviewtrust/` data slice with tests and CI (`.github/workflows/ci.yml`): hash-checked loaders for ViSpamReviews (Train only by default, label-free Dev/Test option) and UIT-ViSD4SA, product groups, write-once fold manifests and inner split, Eval/Swap/Anchor manifests with the blindness filter, text-quality and near-duplicate audits, Live loader/validator, polite resumable Tiki collector, annotation validation, Label Studio import/export and agreement (D-35).
+- ROADMAP D04: four fold manifests frozen; hashes and supports in `reproducibility/folds.md`.
+- VietTrust-Live v2 (empty by rule: the phone/tablet listing cannot supply products) and v3 (4 products, 37 reviews) under rules committed before collection (D-33, D-34; DATA_SPEC §15.7); pre-registered RQ3c sensitivity analysis without the 2 Live products whose names equal corpus product names.
+- `reproducibility/DATA_AUDIT.json`, `CANDIDATE_POOLS.json`, `diagnostics/dx1_char_lr.json`; DATA_SPEC §7 extended audit table and §17 (ViLexNorm lexicon, ViOCD audited and rejected, D-37); `configs/text/informal_lexicon_v0.yaml`; Train-only EDA figures in `docs/figures/` (`scripts/eda_train.py`).
+- `docs/data/DATA_UPGRADE_VI.md` (audit, source ledger, collection pilot, plan, rubric matrix, defence questions) and `docs/data/DATASET_CARDS.md`.
+
+### Changed
+
+- Wording only (D-36): annotator agreement and the oracle policy are described as reference points, not ceilings, in DATA_SPEC §4, ML_SPEC §16.5, PROJECT_SPEC §4 and §13, IMPLEMENTATION_PLAN A03, ROADMAP A03 and PROJECT_GUIDE_VI.
+- `scripts/collect_live.py` refuses to overwrite the frozen v1 dataset.
+
+### Proposed (not adopted; team decision needed)
+
+- D-38: decode HTML entities before preprocessing (`project_light_v2`).
+- D-39: in-domain ReviewInsight training set from 1,053 pool reviews; do not extend VietTrust-Eval test (every remaining pool is spam-depleted by the anchor sample).
+
 ## 4.2.0 — 2026-10-23
 
 Adds a small team-labelled anchor sample so the out-of-time check (RQ3c) can separate annotator shift from temporal shift, and fixes three gaps in the data protocol found in a dataset review before any modelling or annotation (D-31), and resolves an environment conflict (D-32). No earlier count, sample or manifest hash changes; only the recorded numpy version does.

@@ -1,0 +1,447 @@
+{
+ "generator": "scripts/extra_pool.py (VietTrust)",
+ "dataset": "VietTrust-Tiki-Extra",
+ "version": "v1",
+ "source": "tiki",
+ "decision": "D-41",
+ "role": "unlabelled development pool; never Test or holdout",
+ "config_sha256": "8386fb02b7632c2cb6255199104abe7f5e7fa50ce842d2e7753695c2ef653da9",
+ "target": {
+  "pilot": [
+   5,
+   20
+  ],
+  "main": {
+   "products": 60,
+   "reviews": 3000
+  },
+  "quotas": {
+   "phones_tablets": 1000000000,
+   "computers_related": 1000000000,
+   "accessories": 1000000000
+  },
+  "cap": [
+   1000000000,
+   1000000000
+  ]
+ },
+ "stages": {
+  "pilot": {
+   "runs": [
+    {
+     "started": "2026-10-24T19:14:46+07:00",
+     "ended": "2026-10-24T19:16:50+07:00",
+     "status": "completed",
+     "stop": null,
+     "requests_sent": 37,
+     "outcomes": {
+      "ok": 37
+     },
+     "min_interval_s": 3.0,
+     "robots": {
+      "tiki.vn": {
+       "sha256": "c229d37cccdf2753dbb5282645b03ae6d9cce579fb568201104aa83ede24cfe9",
+       "crawl_delay": null,
+       "rules": 123
+      }
+     },
+     "cache_hits": 0,
+     "excluded_products": {
+      "ids": 970,
+      "names": 20
+     },
+     "stats": {
+      "products_kept": 5,
+      "reviews_kept_total": 65,
+      "resumed": 0,
+      "skipped": {
+       "fewer_listed_reviews_than_minimum": 109,
+       "excluded_protected_or_earlier_set": 8,
+       "fewer_text_reviews_than_minimum": 14,
+       "diversity_cap": 3
+      },
+      "taken_by_type": {
+       "phones_tablets": 2,
+       "computers_related": 3
+      },
+      "cross_page_duplicates": 0,
+      "cross_product_duplicates": 0,
+      "stalled_cursors": 0,
+      "order_check": {
+       "adjacent_pairs": 84,
+       "newer_after_older": 0
+      }
+     },
+     "source_counters": null,
+     "config_sha256": "b95e750fcdc2a6dbc4be55fdb1ce751ae5557fbd32fca5bd5ec54109bd583db2"
+    }
+   ],
+   "requests_sent_total": 37,
+   "pool": {
+    "records": 65,
+    "products": 5,
+    "products_by_type": {
+     "phones_tablets": 2,
+     "computers_related": 3
+    },
+    "distinct_descriptions": 5,
+    "components": {
+     "A": 65
+    },
+    "selection_reasons": {
+     "A:newest_text_review": 65
+    },
+    "id_basis": {
+     "source_review_id": 65
+    },
+    "ratings": {
+     "1": 1,
+     "3": 1,
+     "4": 4,
+     "5": 59
+    },
+    "review_time_missing": 0,
+    "review_years": {
+     "2022": 16,
+     "2023": 18,
+     "2024": 8,
+     "2025": 2,
+     "2026": 21
+    },
+    "review_chars": {
+     "p10": 6.0,
+     "p50": 41.0,
+     "p90": 142.60000000000005
+    },
+    "context_status": {
+     "m5_ready": 65
+    },
+    "description_flags": {},
+    "quality_flags": {
+     "no_letter": 1
+    },
+    "candidate_flags": {
+     "informal_token": 7,
+     "service_word": 21,
+     "low_rating": 2,
+     "negation": 11,
+     "very_short": 10,
+     "contrast_word": 4,
+     "emoji": 1,
+     "long": 1
+    },
+    "label_status": {
+     "unlabeled": 65
+    },
+    "skipped_products": {
+     "fewer_text_reviews_than_minimum": 14
+    }
+   },
+   "audit": {
+    "records": 65,
+    "by_set": {
+     "vispam_train": {
+      "exact": 9,
+      "near_only": 0,
+      "denominator": 14284
+     },
+     "vispam_dev": {
+      "exact": 3,
+      "near_only": 0,
+      "denominator": 1589
+     },
+     "vispam_test": {
+      "exact": 6,
+      "near_only": 0,
+      "denominator": 3963
+     },
+     "visd4sa_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 2225
+     },
+     "viettrust_eval_and_anchor": {
+      "exact": 1,
+      "near_only": 0,
+      "denominator": 553
+     },
+     "viettrust_live": {
+      "exact": 4,
+      "near_only": 0,
+      "denominator": 215
+     }
+    },
+    "product_level_records": {},
+    "quarantined": 11,
+    "within_pool_exact_duplicates": 0
+   },
+   "pool_records_sha256": "fd949175a7d030f69414fb3dc0b6dddb5ab941b002d48ef33a4c607411188984"
+  },
+  "main": {
+   "runs": [
+    {
+     "started": "2026-10-24T19:17:46+07:00",
+     "ended": "2026-10-24T19:29:47+07:00",
+     "status": "completed",
+     "stop": null,
+     "requests_sent": 207,
+     "outcomes": {
+      "ok": 207
+     },
+     "min_interval_s": 3.0,
+     "robots": {
+      "tiki.vn": {
+       "sha256": "c229d37cccdf2753dbb5282645b03ae6d9cce579fb568201104aa83ede24cfe9",
+       "crawl_delay": null,
+       "rules": 123
+      }
+     },
+     "cache_hits": 36,
+     "excluded_products": {
+      "ids": 970,
+      "names": 20
+     },
+     "stats": {
+      "products_kept": 37,
+      "reviews_kept_total": 917,
+      "resumed": 0,
+      "skipped": {
+       "fewer_listed_reviews_than_minimum": 135,
+       "excluded_protected_or_earlier_set": 27,
+       "fewer_text_reviews_than_minimum": 22,
+       "diversity_cap": 33
+      },
+      "taken_by_type": {
+       "phones_tablets": 2,
+       "computers_related": 15,
+       "accessories": 20
+      },
+      "cross_page_duplicates": 0,
+      "cross_product_duplicates": 0,
+      "stalled_cursors": 0,
+      "order_check": {
+       "adjacent_pairs": 827,
+       "newer_after_older": 0
+      }
+     },
+     "source_counters": null,
+     "config_sha256": "b95e750fcdc2a6dbc4be55fdb1ce751ae5557fbd32fca5bd5ec54109bd583db2"
+    },
+    {
+     "started": "2026-10-24T20:05:40+07:00",
+     "ended": "2026-10-24T20:19:24+07:00",
+     "status": "completed",
+     "stop": null,
+     "requests_sent": 238,
+     "outcomes": {
+      "ok": 238
+     },
+     "min_interval_s": 3.0,
+     "robots": {
+      "tiki.vn": {
+       "sha256": "c229d37cccdf2753dbb5282645b03ae6d9cce579fb568201104aa83ede24cfe9",
+       "crawl_delay": null,
+       "rules": 123
+      }
+     },
+     "cache_hits": 8,
+     "excluded_products": {
+      "ids": 970,
+      "names": 20
+     },
+     "stats": {
+      "products_kept": 40,
+      "reviews_kept_total": 1853,
+      "resumed": 58,
+      "skipped": {
+       "fewer_listed_reviews_than_minimum": 219,
+       "excluded_protected_or_earlier_set": 31,
+       "diversity_cap": 133,
+       "fewer_text_reviews_than_minimum": 13,
+       "repeated_product": 1
+      },
+      "taken_by_type": {
+       "phones_tablets": 2,
+       "computers_related": 30,
+       "accessories": 45
+      },
+      "cross_page_duplicates": 0,
+      "cross_product_duplicates": 0,
+      "stalled_cursors": 0,
+      "order_check": {
+       "adjacent_pairs": 833,
+       "newer_after_older": 0
+      }
+     },
+     "source_counters": null,
+     "config_sha256": "e3b9649ac797e4d97ab24b1349613e41a5d18bd8a719ac1fc8c184676a4f3816"
+    },
+    {
+     "started": "2026-10-24T20:41:35+07:00",
+     "ended": "2026-10-24T21:13:50+07:00",
+     "status": "completed",
+     "stop": null,
+     "requests_sent": 548,
+     "outcomes": {
+      "ok": 547,
+      "transient": 1
+     },
+     "min_interval_s": 3.0,
+     "robots": {
+      "tiki.vn": {
+       "sha256": "c229d37cccdf2753dbb5282645b03ae6d9cce579fb568201104aa83ede24cfe9",
+       "crawl_delay": null,
+       "rules": 123
+      }
+     },
+     "cache_hits": 14,
+     "excluded_products": {
+      "ids": 970,
+      "names": 20
+     },
+     "stats": {
+      "products_kept": 74,
+      "reviews_kept_total": 3792,
+      "resumed": 109,
+      "skipped": {
+       "fewer_listed_reviews_than_minimum": 1920,
+       "excluded_protected_or_earlier_set": 45,
+       "diversity_cap": 1909,
+       "repeated_product": 5,
+       "fewer_text_reviews_than_minimum": 49
+      },
+      "taken_by_type": {
+       "phones_tablets": 2,
+       "computers_related": 59,
+       "accessories": 90
+      },
+      "cross_page_duplicates": 0,
+      "cross_product_duplicates": 0,
+      "stalled_cursors": 0,
+      "order_check": {
+       "adjacent_pairs": 1728,
+       "newer_after_older": 0
+      }
+     },
+     "source_counters": null,
+     "config_sha256": "8386fb02b7632c2cb6255199104abe7f5e7fa50ce842d2e7753695c2ef653da9"
+    }
+   ],
+   "requests_sent_total": 993,
+   "pool": {
+    "records": 3792,
+    "products": 151,
+    "products_by_type": {
+     "accessories": 90,
+     "computers_related": 59,
+     "phones_tablets": 2
+    },
+    "distinct_descriptions": 149,
+    "components": {
+     "A": 2812,
+     "A+B": 607,
+     "B": 373
+    },
+    "selection_reasons": {
+     "A:newest_text_review": 3419,
+     "B:rating_1_3": 980
+    },
+    "id_basis": {
+     "source_review_id": 3792
+    },
+    "ratings": {
+     "1": 515,
+     "2": 148,
+     "3": 317,
+     "4": 404,
+     "5": 2408
+    },
+    "review_time_missing": 0,
+    "review_years": {
+     "2018": 15,
+     "2019": 60,
+     "2020": 210,
+     "2021": 827,
+     "2022": 1231,
+     "2023": 799,
+     "2024": 395,
+     "2025": 168,
+     "2026": 87
+    },
+    "review_chars": {
+     "p10": 3.0,
+     "p50": 36.0,
+     "p90": 117.0
+    },
+    "context_status": {
+     "m5_ready": 3792
+    },
+    "description_flags": {},
+    "quality_flags": {
+     "no_letter": 16
+    },
+    "candidate_flags": {
+     "informal_token": 610,
+     "service_word": 824,
+     "low_rating": 980,
+     "negation": 1041,
+     "very_short": 906,
+     "no_diacritics": 58,
+     "emoji": 60,
+     "contrast_word": 316,
+     "long": 48,
+     "repeat_run_4": 62
+    },
+    "label_status": {
+     "unlabeled": 3792
+    },
+    "skipped_products": {
+     "fewer_text_reviews_than_minimum": 84
+    }
+   },
+   "audit": {
+    "records": 3792,
+    "by_set": {
+     "vispam_train": {
+      "exact": 499,
+      "near_only": 21,
+      "denominator": 14284
+     },
+     "vispam_dev": {
+      "exact": 244,
+      "near_only": 9,
+      "denominator": 1589
+     },
+     "vispam_test": {
+      "exact": 371,
+      "near_only": 12,
+      "denominator": 3963
+     },
+     "visd4sa_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 2225
+     },
+     "viettrust_eval_and_anchor": {
+      "exact": 11,
+      "near_only": 1,
+      "denominator": 553
+     },
+     "viettrust_live": {
+      "exact": 438,
+      "near_only": 2,
+      "denominator": 215
+     }
+    },
+    "product_level_records": {
+     "same_name_flag_only": 87,
+     "shared_description_flag_only": 44
+    },
+    "quarantined": 729,
+    "within_pool_exact_duplicates": 591
+   },
+   "pool_records_sha256": "922eb4b39fb011a34559576e0935ead1d266cbf6fd614849fa6f114a0ba591a2"
+  }
+ },
+ "labelled_by_humans": 0
+}

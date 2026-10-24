@@ -1,0 +1,77 @@
+{
+ "generator": "scripts/shopee_extra.py (VietTrust)",
+ "dataset": "VietTrust-Shopee-Extra",
+ "version": "v1",
+ "stage": "pilot",
+ "decision": "D-40",
+ "role": "unlabelled development pool; never Test or holdout",
+ "config_sha256": "a366e1a5daf053a67bd580f5adec8fd7f1008cd75c668edb44a1c68947ef6478",
+ "target": {
+  "pilot": [
+   5,
+   20
+  ],
+  "main": {
+   "products": 60,
+   "reviews": 3000
+  },
+  "quotas": {
+   "phones_tablets": 25,
+   "computers_related": 15,
+   "accessories": 20
+  },
+  "cap": [
+   100,
+   5000
+  ]
+ },
+ "source_status": {
+  "status": "stopped",
+  "observed": [
+   {
+    "page": "https://shopee.vn/search?keyword=…",
+    "landed_on": "/verify/traffic/error?…is_logged_in=false&type=4",
+    "outcome": "login_wall",
+    "time": "2026-10-24T14:50:43+07:00"
+   },
+   {
+    "page": "https://shopee.vn/",
+    "landed_on": "/verify/captcha?…&scene=crawler_item",
+    "outcome": "captcha",
+    "time": "2026-10-24T14:52:18+07:00"
+   }
+  ],
+  "requests_sent": {
+   "robots_txt": 2,
+   "page_loads": 2,
+   "product_pages": 0,
+   "review_requests": 0
+  },
+  "evidence_sha256": {
+   "captcha_homepage_2026-10-24.png": "693b81a18d4ba297f362002cd7a0c3e8c8ad4ff7e1026687e89c8169d1f10bfd",
+   "robots_2026-10-24.txt": "4b813628672ad7a6598d25a492caeff294117245b2494794788a58497489f141",
+   "search_items_request_headers_2026-10-24.txt": "8b3c547de80a432960234e85b6e49be13de9844aa17af8775dec48b5400fd350"
+  }
+ },
+ "pool": {
+  "records": 0,
+  "products": 0,
+  "products_by_type": {},
+  "distinct_descriptions": 0,
+  "components": {},
+  "selection_reasons": {},
+  "id_basis": {},
+  "ratings": {},
+  "review_time_missing": 0,
+  "review_years": {},
+  "review_chars": {},
+  "context_status": {},
+  "description_flags": {},
+  "quality_flags": {},
+  "candidate_flags": {},
+  "label_status": {},
+  "skipped_products": {}
+ },
+ "pool_jsonl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "labelled_by_humans": 0
+}

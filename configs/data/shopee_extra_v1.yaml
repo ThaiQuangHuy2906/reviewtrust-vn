@@ -1,0 +1,44 @@
+# VietTrust-Shopee-Extra v1 — collection rule and budget (decision D-40 in reproducibility/decisions.md).
+# Committed before the first request to Shopee. The access method (pages and requests actually observed) is
+# recorded in D-40 after the observation step and before the pilot; nothing below may change after the pilot
+# starts except by a new decision entry.
+dataset: VietTrust-Shopee-Extra
+version: v1
+role: >-
+  Unlabelled development pool (data group B of docs/data/DATA_UPGRADE_VI.md §4): coverage, annotation-candidate
+  selection and later "additional data" training studies. Never part of ViSpamReviews, UIT-ViSD4SA, the frozen
+  folds, VietTrust-Eval/Swap/Anchor, VietTrust-Live or any Dev/Test set; never called an independent holdout.
+platform: shopee.vn
+access:
+  allowed: "public pages and the requests those pages make for a visitor who is not logged in"
+  forbidden: [login, account, CAPTCHA solving, proxy or IP rotation, forged or replayed signatures, guessed endpoints]
+  stop_source_on: [HTTP 403, CAPTCHA or verification page, login wall]
+  on_429: "wait Retry-After once if given, then stop on a second 429"
+  transient_retries: 2          # network errors and HTTP 5xx only
+  timeout_seconds: 20
+budget:
+  pilot: {max_products: 5, reviews_per_product: 20}
+  main_target: {products: 60, reviews: 3000}          # a target, not a promise
+  cap: {products: 100, reviews: 5000, data_requests: 2000}
+  min_seconds_between_requests: 3.0                   # API calls and active page loads/pagination alike
+  threads: 1
+  max_runtime_minutes: 240
+  checkpoint: "every response cached under data/external/shopee/v1/raw; a rerun sends no request twice"
+quotas:                       # products, inside phones/computers/accessories; shortfalls are recorded, never invented
+  phones_tablets: 25
+  computers_related: 15
+  accessories: 20
+discovery:
+  order: "public search or category listings for the keywords below, in listed order; first page first"
+  keywords:
+    phones_tablets: ["điện thoại", "máy tính bảng"]
+    computers_related: ["laptop", "chuột máy tính", "bàn phím máy tính", "ổ cứng"]
+    accessories: ["tai nghe bluetooth", "sạc dự phòng", "cáp sạc", "ốp lưng điện thoại"]
+  diversity: "at most 2 products per shop and per normalized model name; skip sponsored items when marked"
+  min_text_reviews: 5
+per_product:
+  A_baseline: "most recent reviews with text, in the order the source returns them once verified as newest-first, up to 40"
+  B_purposive: "reviews with text and rating 1-3 through the source's own rating filter, up to 15 extra; records seen in A are not counted twice"
+  max_unique_reviews: 55
+privacy: "drop reviewer names, IDs, avatars, media, order/variation data before writing; mask phones, emails, URLs in text"
+labels: unlabeled

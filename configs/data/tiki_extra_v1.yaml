@@ -1,0 +1,70 @@
+# VietTrust-Tiki-Extra v1 — collection rule and budget (decision D-41 in reproducibility/decisions.md).
+# Edit as needed (D-45): no decision entry or commit is required before a run; the SHA-256 of this file is recorded
+# in every run record (data/external/<source>/v1/<stage>/runs/) and in reproducibility/TIKI_EXTRA_V1_FACTS.json.
+dataset: VietTrust-Tiki-Extra
+version: v1
+source: tiki
+decision: D-41
+role: >-
+  Unlabelled development pool (data group B of docs/data/DATA_UPGRADE_VI.md §4): coverage, annotation-candidate
+  selection and later "additional data" studies (D-39). Never part of ViSpamReviews, UIT-ViSD4SA, the frozen
+  folds, VietTrust-Eval/Swap/Anchor, VietTrust-Live or any Dev/Test set; never called an independent holdout.
+  Same platform and period as VietTrust-Live, so a model trained with it is never used for the RQ3c comparison.
+platform: tiki.vn
+access:
+  allowed: "Tiki's public JSON interface as a visitor who is not logged in; only the requests listed below"
+  hosts: ["https://tiki.vn"]
+  user_agent: "VietTrust-research/0.3 (non-commercial university ML course project; one request every 3 s)"
+  robots_agent_token: "VietTrust-research"
+  endpoints:                      # as observed; never extended without a new decision entry
+    listing: "https://tiki.vn/api/personalish/v1/blocks/listings?limit=40&category={category}&page={page}&sort=top_seller"
+    product: "https://tiki.vn/api/v2/products/{product_id}"
+    reviews_A: "https://tiki.vn/api/v2/reviews?product_id={product_id}&page={page}&limit=20&sort=id|desc"
+    reviews_B: "https://tiki.vn/api/v2/reviews?product_id={product_id}&page={page}&limit=20&sort=id|desc,stars|1|3|2"
+  evidence: >-
+    listing, product and reviews_A: VietTrust-Live v1/v3 collector (D-33, D-34); reviews_B: the value the product
+    page sent when the 1-, 3- and 2-star filters were ticked (browser network log, 2026-10-24, private probe).
+  forbidden: [login, account, cookies, CAPTCHA solving, proxy or IP rotation, forged or replayed signatures, guessed endpoints]
+  robots: "robots.txt is read at the start of every run; every URL is checked (wildcards included) before it is sent"
+  stop_source_on: [HTTP 401/403, CAPTCHA or verification page, login wall, a URL disallowed by robots.txt]
+  on_429: "wait Retry-After once if given (at most 300 s), then stop on a second 429"
+  transient_retries: 2            # network errors and HTTP 5xx only
+  timeout_seconds: 20
+budget:
+  pilot: {max_products: 5, reviews_per_product: 20}
+  main_target: {products: 60, reviews: 3000}          # D-41 target, reached under D-43 without a cap
+  # D-43 (2026-10-24, the user's choice "relax collection"): no product, review or request cap; null = no limit.
+  # Earlier values: 100 products, 5,000 reviews, 2,000 requests (D-41, D-42). Pacing, stop rules, privacy unchanged.
+  cap: {products: null, reviews: null, data_requests: null}
+  min_seconds_between_requests: 3.0                   # raised to robots.txt Crawl-delay if that is larger
+  threads: 1
+  max_runtime_minutes: 240     # operational limit per run (a run stops cleanly; the next run resumes)
+  checkpoint: "reduced, sanitized responses cached under data/external/tiki/v1/raw; per-product write-once checkpoints"
+quotas:                       # products; shortfalls are recorded, never invented
+  # D-42: 25/15/20 → 25/30/45 (filled 2/15/20 before). D-43: no quota; every eligible product of the frame.
+  phones_tablets: null
+  computers_related: null
+  accessories: null
+discovery:
+  order: "Tiki category listing sorted top_seller, pages 1..max_listing_pages, listed order"
+  keywords:                   # Tiki category IDs; their names were checked by the Live collector
+    phones_tablets: ["1789"]      # Điện Thoại - Máy Tính Bảng
+    computers_related: ["1846"]   # Laptop - Máy Vi Tính - Linh kiện
+    accessories: ["1815"]         # Thiết Bị Số - Phụ Kiện Số
+  max_listing_pages: 50        # D-43: every listing page Tiki serves (50 pages of 40); D-41/42 read 10
+  max_per_shop: 2
+  max_per_model: 2
+  skip: [advertisement items, products whose listing shows fewer than min_text_reviews reviews]
+  min_text_reviews: 5
+exclude:
+  viettrust_live: [v1, v2, v3]          # by Tiki product ID and by normalized name
+  vispamreviews_benchmark: true         # Tiki product IDs found in the benchmark product URLs (all splits)
+per_product:
+  A_baseline: "most recent reviews with text, newest first (sort=id|desc), up to limit_a"
+  B_purposive: "reviews with text and rating 1-3 through the source's own star filter, up to limit_b extra; records seen in A are not counted twice"
+  limit_a: 40
+  limit_b: 15
+  max_unique_reviews: 55
+  max_review_pages: 10        # per order and product
+privacy: "keep review ID (hashed in the record), text with phones/emails/URLs masked, rating and creation time; drop names, user IDs, avatars, images, seller replies and purchase data before writing"
+labels: unlabeled

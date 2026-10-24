@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design only; no application code exists yet.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design; only the data layer of `src/reviewtrust/` (loaders, fold manifests, audits, collectors, annotation I/O) exists; no serving or web code yet (status updated 2026-10-25).
 
 This file controls runtime, API, UI, testing and deployment behaviour.
 
@@ -36,10 +36,10 @@ One request is answered by exactly one ReviewGuard probability source. A failure
 reviewtrust-vn/
 ├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md
 ├── .github/                 # CI workflows, pull-request template
-├── docs/                    # specification, PROJECT_GUIDE_VI, ROADMAP, proposal/, course/, history/
+├── docs/                    # specification, PROJECT_GUIDE_VI, ROADMAP, IMPLEMENTATION_PLAN; data/ (dataset cards, data report), figures/ (EDA), annotation/, proposal/, course/, history/
 ├── src/reviewtrust/
-│   ├── data/                # loading, schema map, manifests, folds
-│   ├── text/                # normalization, segmentation, windows, copy signal
+│   ├── data/                # loading and hash checks, schema map, product groups, manifests and folds, quality and duplicate audits, Live and Extra collectors (access guard, robots rules), annotation I/O (present)
+│   ├── text/                # normalization, informal lexicon, copy signal (present); segmentation, windows
 │   ├── features/            # TF-IDF, handcrafted features
 │   ├── models/              # classical, M4, M5, losses
 │   ├── training/            # CV runner, final refit, run registry
@@ -50,11 +50,11 @@ reviewtrust-vn/
 │   ├── product/             # product report schema and orchestration
 │   └── serving/             # FastAPI app, schemas, bundle loader, rate limit
 ├── web/                     # index.html (product report), review.html, batch.html, model.html, about.html, css/, js/, vendor/, templates/
-├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml
+├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml; present: annotation.yaml, live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
 ├── notebooks/               # Kaggle notebooks that only call src/
-├── scripts/                 # data_facts, insight_data_facts, validate_docs (present); make_folds, build_bundle, smoke_test
-├── tests/                   # unit, api, e2e
-├── reproducibility/         # DATA_FACTS.json, INSIGHT_DATA_FACTS.json, decisions.md (present); folds, agreement, runs, metrics, freeze, release
+├── scripts/                 # present: data_facts, insight_data_facts, make_folds, data_audit, candidate_pools, eda_train, diagnostic_cv, build_informal_lexicon, collect_live(_v2), extra_pool, shopee_extra, annotation_export/import, agreement, validate_docs; planned: presegment, build_bundle, smoke_test
+├── tests/                   # unit (present), api, e2e
+├── reproducibility/         # present: DATA_FACTS.json, INSIGHT_DATA_FACTS.json, LIVE*_FACTS.json, *_EXTRA_V1_FACTS.json, DATA_AUDIT.json, CANDIDATE_POOLS.json, diagnostics/, folds.md, decisions.md; later agreement, runs, metrics, freeze, release
 ├── docs/annotation/         # VietTrust-Eval annotation guideline (present)
 ├── Dockerfile  pyproject.toml  requirements.lock
 └── data/ models/            # git-ignored

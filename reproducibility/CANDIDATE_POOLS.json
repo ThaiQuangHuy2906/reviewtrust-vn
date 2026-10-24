@@ -1,0 +1,145 @@
+{
+ "generator": "scripts/candidate_pools.py (VietTrust)",
+ "category": "Điện Thoai - Máy Tính",
+ "excluded_products": {
+  "eval": 40,
+  "sharing_an_eval_group": 7,
+  "with_anchor_rows": 95
+ },
+ "steps": {
+  "category": {
+   "rows": 1642,
+   "products": 219,
+   "products_with_at_least_5_rows": 160,
+   "rows_in_products_with_at_least_5_rows": 1500,
+   "ratings": {
+    "1": 27,
+    "2": 15,
+    "3": 23,
+    "4": 38,
+    "5": 1539
+   },
+   "platforms": {
+    "shopee": 634,
+    "tiki": 1008
+   }
+  },
+  "minus_eval_products": {
+   "rows": 1256,
+   "products": 179,
+   "products_with_at_least_5_rows": 120,
+   "rows_in_products_with_at_least_5_rows": 1114,
+   "ratings": {
+    "1": 25,
+    "2": 15,
+    "3": 22,
+    "4": 32,
+    "5": 1162
+   },
+   "platforms": {
+    "shopee": 470,
+    "tiki": 786
+   }
+  },
+  "minus_products_sharing_an_eval_group": {
+   "rows": 1220,
+   "products": 172,
+   "products_with_at_least_5_rows": 116,
+   "rows_in_products_with_at_least_5_rows": 1085,
+   "ratings": {
+    "1": 24,
+    "2": 15,
+    "3": 22,
+    "4": 32,
+    "5": 1127
+   },
+   "platforms": {
+    "shopee": 459,
+    "tiki": 761
+   }
+  },
+  "minus_products_with_anchor_rows": {
+   "rows": 378,
+   "products": 77,
+   "products_with_at_least_5_rows": 34,
+   "rows_in_products_with_at_least_5_rows": 282,
+   "ratings": {
+    "1": 15,
+    "2": 7,
+    "3": 9,
+    "4": 13,
+    "5": 334
+   },
+   "platforms": {
+    "shopee": 109,
+    "tiki": 269
+   }
+  },
+  "training_pool_minus_anchor_rows": {
+   "rows": 1055,
+   "products": 171,
+   "products_with_at_least_5_rows": 113,
+   "rows_in_products_with_at_least_5_rows": 923,
+   "ratings": {
+    "1": 21,
+    "2": 14,
+    "3": 21,
+    "4": 27,
+    "5": 972
+   },
+   "platforms": {
+    "shopee": 387,
+    "tiki": 668
+   }
+  },
+  "training_pool_minus_copies_of_eval_test_text": {
+   "rows": 1053,
+   "products": 171,
+   "products_with_at_least_5_rows": 113,
+   "rows_in_products_with_at_least_5_rows": 921,
+   "ratings": {
+    "1": 21,
+    "2": 14,
+    "3": 21,
+    "4": 26,
+    "5": 971
+   },
+   "platforms": {
+    "shopee": 387,
+    "tiki": 666
+   },
+   "removed_exact": 2,
+   "removed_near_only": 0
+  }
+ },
+ "design_check_train_labels_aggregate_only": {
+  "eligible_pool_before_anchor_exclusion": {
+   "rows": 1085,
+   "any_spam_share": 0.2507,
+   "by_label": {
+    "0": 813,
+    "1": 6,
+    "2": 80,
+    "3": 186
+   }
+  },
+  "product_level_exclusion_of_anchor_products": {
+   "rows": 282,
+   "any_spam_share": 0.1702,
+   "by_label": {
+    "0": 234,
+    "2": 13,
+    "3": 35
+   }
+  },
+  "row_level_exclusion_of_anchor_rows": {
+   "rows": 934,
+   "any_spam_share": 0.2045,
+   "by_label": {
+    "0": 743,
+    "2": 42,
+    "3": 149
+   }
+  }
+ }
+}

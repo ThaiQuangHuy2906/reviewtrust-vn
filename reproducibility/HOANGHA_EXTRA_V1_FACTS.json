@@ -1,0 +1,303 @@
+{
+ "generator": "scripts/extra_pool.py (VietTrust)",
+ "dataset": "VietTrust-HoangHa-Extra",
+ "version": "v1",
+ "source": "hoangha",
+ "decision": "D-41",
+ "role": "unlabelled development pool; never Test or holdout",
+ "config_sha256": "e0c8c6c69ee7323b818ce37b9139aad78727dc92229dcf735a89e78963e894fa",
+ "target": {
+  "pilot": [
+   5,
+   20
+  ],
+  "main": {
+   "products": null,
+   "reviews": null
+  },
+  "quotas": {
+   "phones_tablets": 1000000000,
+   "computers_related": 1000000000,
+   "accessories": 1000000000
+  },
+  "cap": [
+   1000000000,
+   1000000000
+  ]
+ },
+ "stages": {
+  "pilot": {
+   "runs": [
+    {
+     "started": "2026-10-24T20:38:49+07:00",
+     "ended": "2026-10-24T20:40:38+07:00",
+     "status": "completed",
+     "stop": null,
+     "requests_sent": 33,
+     "outcomes": {
+      "ok": 33
+     },
+     "min_interval_s": 3.0,
+     "robots": {
+      "hoanghamobile.com": {
+       "sha256": "a87abba10e6e2d01b4ed337baaf13d8ded90615697b2b1a9aae6fd5ed8e3a03e",
+       "crawl_delay": null,
+       "rules": 9
+      }
+     },
+     "cache_hits": 17,
+     "excluded_products": {
+      "ids": 0,
+      "names": 0
+     },
+     "stats": {
+      "products_kept": 5,
+      "reviews_kept_total": 85,
+      "resumed": 0,
+      "skipped": {
+       "fewer_text_reviews_than_minimum": 5
+      },
+      "taken_by_type": {
+       "phones_tablets": 5
+      },
+      "cross_page_duplicates": 1,
+      "cross_product_duplicates": 0,
+      "stalled_cursors": 0,
+      "order_check": {
+       "adjacent_pairs": 0,
+       "newer_after_older": 0
+      }
+     },
+     "source_counters": null,
+     "config_sha256": "e0c8c6c69ee7323b818ce37b9139aad78727dc92229dcf735a89e78963e894fa"
+    }
+   ],
+   "requests_sent_total": 33,
+   "pool": {
+    "records": 85,
+    "products": 5,
+    "products_by_type": {
+     "phones_tablets": 5
+    },
+    "distinct_descriptions": 4,
+    "components": {
+     "A": 85
+    },
+    "selection_reasons": {
+     "A:newest_text_review": 85
+    },
+    "id_basis": {
+     "source_review_id": 85
+    },
+    "ratings": {
+     "None": 85
+    },
+    "review_time_missing": 85,
+    "review_years": {},
+    "review_chars": {
+     "p10": 23.0,
+     "p50": 41.0,
+     "p90": 65.20000000000002
+    },
+    "context_status": {
+     "m5_ready": 65,
+     "review_only": 20
+    },
+    "description_flags": {
+     "meta_description_summary": 65,
+     "description_missing": 20
+    },
+    "quality_flags": {},
+    "candidate_flags": {
+     "emoji": 1,
+     "informal_token": 41,
+     "service_word": 22,
+     "negation": 65,
+     "no_diacritics": 2,
+     "contrast_word": 1
+    },
+    "label_status": {
+     "unlabeled": 85
+    },
+    "skipped_products": {
+     "fewer_text_reviews_than_minimum": 5
+    }
+   },
+   "audit": {
+    "records": 85,
+    "by_set": {
+     "vispam_train": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 14284
+     },
+     "vispam_dev": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 1589
+     },
+     "vispam_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 3963
+     },
+     "visd4sa_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 2225
+     },
+     "viettrust_eval_and_anchor": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 553
+     },
+     "viettrust_live": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 215
+     }
+    },
+    "product_level_records": {},
+    "quarantined": 0,
+    "within_pool_exact_duplicates": 0
+   },
+   "pool_records_sha256": "4ddaef10862d027733b3bfb0e5a686e8fc314fb0000d0823f8c59954dbf58b4b"
+  },
+  "main": {
+   "runs": [
+    {
+     "started": "2026-10-24T20:41:35+07:00",
+     "ended": "2026-10-25T00:41:37+07:00",
+     "status": "stopped",
+     "stop": {
+      "outcome": "runtime",
+      "detail": "runtime: runtime limit of 14400 s reached"
+     },
+     "requests_sent": 4406,
+     "outcomes": {
+      "ok": 4405,
+      "transient": 1
+     },
+     "min_interval_s": 3.0,
+     "robots": {
+      "hoanghamobile.com": {
+       "sha256": "a87abba10e6e2d01b4ed337baaf13d8ded90615697b2b1a9aae6fd5ed8e3a03e",
+       "crawl_delay": null,
+       "rules": 9
+      }
+     },
+     "cache_hits": null,
+     "excluded_products": {
+      "ids": 0,
+      "names": 0
+     },
+     "stats": null,
+     "source_counters": null,
+     "config_sha256": "e0c8c6c69ee7323b818ce37b9139aad78727dc92229dcf735a89e78963e894fa"
+    }
+   ],
+   "requests_sent_total": 4406,
+   "pool": {
+    "records": 11166,
+    "products": 428,
+    "products_by_type": {
+     "phones_tablets": 428
+    },
+    "distinct_descriptions": 421,
+    "components": {
+     "A": 11091,
+     "B": 75
+    },
+    "selection_reasons": {
+     "A:newest_text_review": 11091,
+     "B:rating_1_3": 75
+    },
+    "id_basis": {
+     "source_review_id": 11166
+    },
+    "ratings": {
+     "1": 32,
+     "2": 17,
+     "3": 26,
+     "None": 11091
+    },
+    "review_time_missing": 11166,
+    "review_years": {},
+    "review_chars": {
+     "p10": 23.0,
+     "p50": 42.0,
+     "p90": 89.0
+    },
+    "context_status": {
+     "m5_ready": 10993,
+     "review_only": 173
+    },
+    "description_flags": {
+     "meta_description_summary": 10993,
+     "description_missing": 173
+    },
+    "quality_flags": {
+     "no_letter": 2
+    },
+    "candidate_flags": {
+     "emoji": 25,
+     "informal_token": 5435,
+     "service_word": 3280,
+     "negation": 8020,
+     "contrast_word": 127,
+     "low_rating": 75,
+     "no_diacritics": 249,
+     "long": 36,
+     "very_short": 13,
+     "repeat_run_4": 56
+    },
+    "label_status": {
+     "unlabeled": 11166
+    },
+    "skipped_products": {
+     "fewer_text_reviews_than_minimum": 231
+    }
+   },
+   "audit": {
+    "records": 11166,
+    "by_set": {
+     "vispam_train": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 14284
+     },
+     "vispam_dev": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 1589
+     },
+     "vispam_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 3963
+     },
+     "visd4sa_test": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 2225
+     },
+     "viettrust_eval_and_anchor": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 553
+     },
+     "viettrust_live": {
+      "exact": 0,
+      "near_only": 0,
+      "denominator": 215
+     }
+    },
+    "product_level_records": {},
+    "quarantined": 80,
+    "within_pool_exact_duplicates": 80
+   },
+   "pool_records_sha256": "ae33de1f031d81d0de76206f480b849200dbcada0d959e2befeecc60e695adec"
+  }
+ },
+ "labelled_by_humans": 0
+}

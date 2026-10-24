@@ -13,6 +13,8 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 
 Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cài bằng `pip install -e ".[ml,serve,dev]"` (xem IMPLEMENTATION_PLAN mục 3.1 và việc D02). Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).
 
+**Lưu ý Windows (D-35):** với Python 3.11, `pip install -e .` báo lỗi `UnicodeEncodeError` khi đường dẫn thư mục repo có chữ tiếng Việt (setuptools ghi tệp `.pth` theo bảng mã ANSI). Không cần cài editable: `pytest` đã tự thêm `src/` (`pythonpath` trong `pyproject.toml`), các script trong `scripts/` tự thêm `src/` vào `sys.path`; chỉ cần cài các gói ghim (`pip install pyyaml==6.0.3` và nhóm `dev` trong `pyproject.toml`). Tệp `.gitattributes` giữ LF cho JSON/YAML/Python để so hash facts từng byte trên Windows.
+
 ## 2. Nhánh và commit
 
 - `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR) có ít nhất một người review.
@@ -35,6 +37,7 @@ Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cà
 3. Không mở Dev của ViSpamReviews và các tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live) trước tag `design-freeze`; không gán nhãn tập test VietTrust-Eval/VietTrust-Swap trước tag `insight-freeze` (G2a), không gán nhãn VietTrust-Live trước tag `design-freeze` (G2), và không chấm điểm bất kỳ tập test nào trước sự kiện Test; không chạy lại Test sau khi đã chạy. Khi gán nhãn VietTrust-Eval, không xem nhãn spam hay dự đoán của mô hình.
 4. Mọi số trong báo cáo phải truy được về run ID và commit.
 5. Trọng số và dự đoán lưu ở Kaggle Dataset riêng tư hoặc Drive giới hạn quyền, không lưu trong Git.
+6. Thu thập dữ liệu web: kho Extra chạy theo config trong `configs/data/` (sửa tự do; hash của config tự ghi vào mỗi lượt chạy, D-45); VietTrust-Live là tập Test nên luật chọn mẫu phải commit trước khi thu. Review thu được, checkpoint và bằng chứng nằm trong `data/` (không commit); trong Git chỉ có tệp facts chứa số đếm.
 
 ## 5. Phong cách code
 

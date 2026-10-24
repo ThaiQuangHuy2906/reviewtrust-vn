@@ -1,0 +1,93 @@
+# VietTrust-TGDD-Extra v1 — collection rule and budget (decision D-41 in reproducibility/decisions.md).
+# Edit as needed (D-45): no decision entry or commit is required before a run; the SHA-256 of this file is recorded
+# in every run record (data/external/<source>/v1/<stage>/runs/) and in reproducibility/TGDD_EXTRA_V1_FACTS.json.
+dataset: VietTrust-TGDD-Extra
+version: v1
+source: tgdd
+decision: D-41
+role: >-
+  Unlabelled development pool (data group B of docs/data/DATA_UPGRADE_VI.md §4): coverage, annotation-candidate
+  selection and later "additional data" studies (D-39). Never part of ViSpamReviews, UIT-ViSD4SA, the frozen
+  folds, VietTrust-Eval/Swap/Anchor, VietTrust-Live or any Dev/Test set; never called an independent holdout.
+  A single-retailer source (not a marketplace): its reviews are moderated by the retailer before display.
+platform: thegioididong.com
+access:
+  allowed: "public pages and the review list those pages load, as a visitor who is not logged in"
+  hosts: ["https://www.thegioididong.com", "https://api.thegioididong.com"]
+  user_agent: "VietTrust-research/0.3 (non-commercial university ML course project; one request every 5 s)"
+  robots_agent_token: "VietTrust-research"
+  endpoints:                      # as observed on 2026-10-24; never extended without a new decision entry
+    listing: "GET https://www.thegioididong.com/{category} (HTML, first page only; product links /{category}/{slug} in page order)"
+    product: "GET https://www.thegioididong.com/{category}/{slug} (HTML; schema.org JSON-LD name, description, breadcrumb)"
+    reviews: >-
+      POST https://api.thegioididong.com/gw/bus-tgdd-tmdt/api/Comment/Product/Code with JSON body
+      {"pageIndex":0,"pageSize":20,"variantCode":"","productCode":"","score":S,"orderBy":0,"hasImage":0,"modelCode":"","url":"/{category}/{slug}"}
+      and headers os=WebTGDD, platform=1, siteid=1, provinceid=1027, deviceid=<random UUID per run>, empty tokens
+    review_views: {A: "score 0 (default view, 'Xếp theo: Mới nhất')", B: "score 1, 2 and 3 (the page's star filters)"}
+  evidence: >-
+    browser network log of 2026-10-24 (private probe in data/external/tgdd/v1/probe/): the review page sent the
+    body above with score 0, 1, 2 and 3; pageIndex other than 0 was never observed and is never sent, so at most
+    20 reviews per view are read.
+  forbidden: [login, account, cookies, CAPTCHA solving, proxy or IP rotation, forged or replayed signatures, guessed endpoints, pageIndex > 0]
+  robots: "robots.txt of both hosts is read at the start of every run (the API host has none); every URL is checked before it is sent; www Crawl-delay 5 applies to all requests"
+  stop_source_on: [HTTP 401/403, CAPTCHA or verification page, login wall, a URL disallowed by robots.txt, 5 review-API errors in a row]
+  on_api_error: "D-44, D-45: a review-API code != 0 skips that product and is counted in the run record; 5 in a row stop the source"
+  on_429: "wait Retry-After once if given (at most 300 s), then stop on a second 429"
+  transient_retries: 2            # network errors and HTTP 5xx only
+  timeout_seconds: 20
+budget:
+  pilot: {max_products: 5, reviews_per_product: 20}
+  main_target: {products: 60, reviews: 3000}          # at most 20 default-view + 3×20 star-filtered reviews per product exist for us
+  # D-43 (2026-10-24, the user's choice "relax collection"): no product, review or request cap; null = no limit.
+  # Earlier values: 100 products, 5,000 reviews, 2,000 requests (D-41, D-42). Pacing, stop rules, privacy unchanged.
+  cap: {products: null, reviews: null, data_requests: null}
+  min_seconds_between_requests: 5.0                   # robots.txt Crawl-delay of www.thegioididong.com
+  threads: 1
+  max_runtime_minutes: 240     # operational limit per run (a run stops cleanly; the next run resumes)
+  checkpoint: "reduced, sanitized responses cached under data/external/tgdd/v1/raw; per-product write-once checkpoints"
+quotas:                       # products; shortfalls are recorded, never invented
+  # Amended by D-42 (2026-10-24) after the main run of 20261024T192214 (quotas then 25/15/20, filled 11/12/13):
+  # every category page was exhausted, so a second frame (the product sitemap) is added and the quotas use the cap.
+  # D-43: no quota (35/30/35 under D-42); every eligible product of both frames.
+  phones_tablets: null
+  computers_related: null
+  accessories: null
+discovery:
+  order: "category pages linked from the site menu, first page, products in page order"
+  keywords:                   # category slugs taken from the site's own menu (saved page of 2026-10-24); then the D-42 frame
+    phones_tablets: ["dtdd", "may-tinh-bang", "sitemap:phones_tablets"]
+    computers_related: ["laptop", "chuot-may-tinh", "man-hinh-may-tinh", "may-tinh-de-ban", "sitemap:computers_related"]
+    accessories: ["tai-nghe", "sac-dtdd", "sac-cap", "pin", "op-lung-flipcover", "mieng-dan-man-hinh", "loa-laptop", "sitemap:accessories"]
+  max_listing_pages: 500      # category pages have one page for us; the sitemap frame is read in chunks of 40 (all of it)
+  sitemap:                    # D-42: second frame, the product sitemap declared in robots.txt
+    index: "https://www.thegioididong.com/newsitemap/sitemap-product (index of pages of 50 product URLs)"
+    seed: 2042
+    pages: 360                # D-43: every page of the index (24 drawn under D-42); same seed, a new frame file
+    categories:               # first URL segment → product type; the menu slugs above plus hub-chuyen-doi
+      dtdd: phones_tablets
+      may-tinh-bang: phones_tablets
+      laptop: computers_related
+      chuot-may-tinh: computers_related
+      man-hinh-may-tinh: computers_related
+      may-tinh-de-ban: computers_related
+      hub-chuyen-doi: computers_related
+      tai-nghe: accessories
+      sac-dtdd: accessories
+      sac-cap: accessories
+      pin: accessories
+      op-lung-flipcover: accessories
+      mieng-dan-man-hinh: accessories
+      loa-laptop: accessories
+  max_per_shop: 2             # not applied: one retailer, no shop ID
+  max_per_model: 1            # memory variants of one model share their reviews
+  min_text_reviews: 5
+exclude: {}                   # no protected set contains thegioididong.com products
+per_product:
+  A_baseline: "the newest reviews with text of the default view (score 0, page 0), up to limit_a"
+  B_purposive: "reviews with text from the 1-, 2- and 3-star views (page 0 each), up to limit_b extra; records seen in A are not counted twice"
+  limit_a: 20
+  limit_b: 15
+  max_unique_reviews: 35
+  max_review_pages: 3
+privacy: "keep comment ID (hashed in the record), text with phones/emails/URLs masked, score and creation time; drop names, gender, purchase and delivery dates, attachments and shop replies before writing"
+labels: unlabeled
