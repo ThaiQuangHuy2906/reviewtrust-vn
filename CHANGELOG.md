@@ -1,14 +1,25 @@
 # Changelog
 
-## Unreleased — 2026-10-24 (branch `data/extra-pool-v1-20261024`)
+## Unreleased — 2026-10-24/25 (branch `data/extra-pool-v1-20261024`)
 
 ### Added
 
-- D-41/D-42: VietTrust-Extra v1, a multi-source unlabelled development pool (never Test or holdout; no site granted permission). Rule files `configs/data/tiki_extra_v1.yaml` and `tgdd_extra_v1.yaml` committed before each pilot. Tiki-Extra: 77 products, 1,853 reviews, frozen; TGDD-Extra: 46 products, 666 reviews, stopped by rule when the review API answered `code` 10004. FPT Shop, CellphoneS, Hoàng Hà and Lazada observed and not collected (reasons in D-41). Counts: `reproducibility/TIKI_EXTRA_V1_FACTS.json`, `TGDD_EXTRA_V1_FACTS.json`; doc `docs/data/DATA_UPGRADE_VI.md` §17.
+- D-43 (the user's choice "relax collection"): no caps or quotas per source, robots.txt read per RFC 9309, Hoàng Hà Mobile added (`hoangha.py`, `configs/data/hoangha_extra_v1.yaml`); D-44: Thế Giới Di Động code 10004 skips the product. Final pool: Tiki 151 products / 3,792 reviews, Thế Giới Di Động 394 / 5,768, Hoàng Hà 428 / 11,166 — 20,726 unlabelled reviews (19,270 after the overlap audit); snapshots `d43` frozen; facts in `reproducibility/*_EXTRA_V1_FACTS.json`.
+- `extra_pool.py finalize … TAG` freezes a tagged snapshot; run records and facts carry adapter counters.
+- D-41/D-42: VietTrust-Extra v1, a multi-source unlabelled development pool (never Test or holdout; no site granted permission). Rule files `configs/data/tiki_extra_v1.yaml` and `tgdd_extra_v1.yaml` committed before each pilot. State after D-42: Tiki-Extra 77 products / 1,853 reviews, TGDD-Extra 46 / 666 (stopped by rule at review-API `code` 10004); final numbers in the D-43 entry above. FPT Shop, CellphoneS, Hoàng Hà and Lazada observed and not collected (reasons in D-41). Counts: `reproducibility/TIKI_EXTRA_V1_FACTS.json`, `TGDD_EXTRA_V1_FACTS.json`; doc `docs/data/DATA_UPGRADE_VI.md` §17.
 - `access.py`: robots.txt rules (wildcards, `$`, longest match) checked before every request, `read_robots`, POST, `DiskCache`, urllib fetch, policy from the rule file; `tiki_extra.py`, `tgdd.py` (category pages, JSON-LD, review views, seeded sitemap frame), `protected.py`; `scripts/extra_pool.py` (plan, collect, audit, facts, finalize, export-annotation; request cap counted over all runs); `extra_pool.py`: product exclusion, listed-count skip, cross-product duplicate key, page caps.
+
+### Changed
+
+- Documentation synchronised with the repository: README layout and quick start, SYSTEM_SPEC §1.1 layout and status, PROJECT_SPEC status and decision register (D-33…D-44), ROADMAP and IMPLEMENTATION_PLAN statuses (D01 versions, D02, D05, D06, D08, D09, A01, A02), finished tasks reduced to their outcome, §9.1 commands as CI runs them, module table, `reproducibility/README.md`, dataset cards B4–B6, `DATA_UPGRADE_VI.md` §1–§17.
+
+### Removed
+
+- `docs/proposal/02-project-proposal.pdf` and `02-project-proposal_VN.pdf`: byte-identical copies of `VietTrust_Proposal_EN.pdf` and `VietTrust_Proposal.pdf`, referenced nowhere.
 
 ### Fixed
 
+- README quick start: a literal `\n` broke the `insight_data_facts.py` command (since `ec6a856`).
 - `ruff` `extend-exclude = ["data"]` also excluded `src/reviewtrust/data/`, so CI never linted the data package; anchored to `./data` and the 102 findings fixed (formatting, docstring wrapping, `StrEnum`, `itertools.pairwise`; no behaviour change).
 - D-41's terms-of-use basis corrected (site-restricted searches, not direct reads; Thế Giới Di Động's agreement read directly).
 

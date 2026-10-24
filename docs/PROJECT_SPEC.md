@@ -1,6 +1,6 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** both datasets verified (ViSpamReviews v2, UIT-ViSD4SA); in-domain evaluation sample and annotator-shift anchor drawn and VietTrust-Live collected, none annotated yet; no model, code or deployment exists yet.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** both datasets verified (ViSpamReviews v2, UIT-ViSD4SA); in-domain evaluation sample and annotator-shift anchor drawn and VietTrust-Live collected (v1, v3), none annotated yet; fold manifests frozen; the data layer of `src/reviewtrust/` exists and an unlabelled development pool (VietTrust-Extra v1, never a Test set) is collected; no model, serving code or deployment exists yet (status updated 2026-10-25).
 
 ## 0. Names
 
@@ -246,6 +246,18 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-30 | Milestones mapped to the faculty calendar 2026–2027 (weeks 6, 8, 10, 11, reserve week 12, report in weeks 13–14) | The brief gives week numbers only | Undated plan |
 | D-31 | VietTrust-Anchor: 167 Train rows of the Live category, stratified by corpus label, labelled blind in the VietTrust-Live pass; RQ3c read through a four-step decomposition; Live products need ≥ 5 text reviews; claim metrics also per polarity | A Test-vs-Live drop mixes temporal, annotator and unseen-product shift; weaknesses may be rare (93.3% five-star) | No anchor; natural-distribution or all-category anchor; correcting corpus labels from it |
 | D-32 | Python 3.11 for laptops, CI and Docker with `numpy==2.4.6` and `scipy==1.17.1`; every pin needs wheels for Python 3.11 and Kaggle's 3.13 | numpy 2.5 needs Python ≥ 3.12; the project environment must reproduce its own facts files | Python 3.12/3.13 everywhere; a separate environment for the facts files |
+| D-33 | VietTrust-Live v2: a phone/tablet slice under the v1 rule with a 2024 window, inside the D10 cap; rule committed first (result: 0 products, empty by rule) | v1 had 4 phones/tablets instead of 8 | Fill with other types under the 2025 rule; a larger collection (needs Tiki's written permission) |
+| D-34 | VietTrust-Live v3: the 4 free slots go to computers and accessories under the unchanged v1 rule (result: 4 products, 37 reviews) | v2 found no eligible phone; v1 ∪ v3 is one rule on two snapshots | A 2024 window for v3; lower thresholds |
+| D-35 | Data slice of `src/reviewtrust/` with the agreed module names, write-once storage, one fingerprint module; fold manifests frozen (D04); Windows editable-install workaround | Reproducible, tested data layer before any model | Notebook code; regenerating folds per run |
+| D-36 | κ, calibration F1 and the oracle policy are human reference points, not ceilings (wording only) | Agreement is not an upper bound on model F1 | Keep "ceiling" |
+| D-37 | ViLexNorm (Train split) only for an informal-word lexicon; ViOCD audited and not used; other corpora rejected | Licence, label mapping and overlap with ViSpamReviews Test | Training on external corpora |
+| D-38 | **Proposal, awaiting the team:** `project_light_v2` decodes HTML entities in reviews and descriptions | 145 of 1,669 descriptions hold entities | Keep v1 and document; decode descriptions only |
+| D-39 | **Proposal, awaiting the team:** VietTrust-InDomain (400 in-domain reviews for ReviewInsight training); do not extend VietTrust-Eval test | Anchor stratification makes any Eval-test extension label-biased | Extending VietTrust-Eval test |
+| D-40 | VietTrust-Shopee-Extra v1, an unlabelled development pool, by the user's scope change (no Shopee permission); stopped by a login wall and a CAPTCHA, 0 records | Stop rules forbid passing challenges | Login, proxies, CAPTCHA solving |
+| D-41 | VietTrust-Extra v1: multi-source unlabelled development pool (never Test); robots.txt, ≥ 3 s pacing and stop rules are hard rules; rule file committed before each pilot. Tiki and Thế Giới Di Động collected; FPT Shop, CellphoneS, Lazada not | More in-domain unlabelled text for annotation candidates and later D-39 studies | Circumventing Lazada's signed review API; Shopee |
+| D-42 | Fill the first runs' shortfalls within the D-41 caps; a seeded sample of Thế Giới Di Động's robots-declared sitemap as a second frame | Category pages exhausted | Changing endpoints or review views |
+| D-43 | By the user's choice: no product/review/request caps or quotas per source; robots.txt read per RFC 9309; Hoàng Hà Mobile added (`/ajax/review`) | The user asked to relax collection; every other rule kept | Removing the access, privacy, protocol or redistribution rules |
+| D-44 | Thế Giới Di Động review-API code 10004 ("invalid input parameter") skips that product; five in a row still stop the source | The code concerns one product URL, not access | Stopping the source on every 10004 |
 
 Every new decision gets an ID, reason, alternatives, date and owner in `reproducibility/decisions.md`.
 

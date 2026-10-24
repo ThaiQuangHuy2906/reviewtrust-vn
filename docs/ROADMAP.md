@@ -1,6 +1,6 @@
 # Lộ trình thực hiện VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 25/10/2026)
 
 Danh sách việc theo từng mốc, có mã số để tạo GitHub Issue (mỗi dòng một issue, gắn nhãn mốc và nhãn mức, theo dõi trên GitHub Projects). **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard; **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng và dữ liệu mới (xem [PROJECT_GUIDE_VI §10](PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người)). Đổi theo thực tế của nhóm. Chỉ đóng issue khi đạt cột "Xong khi". Cách làm từng việc (file, hàm, test, lệnh, câu lệnh cho AI) nằm trong [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
 
@@ -19,23 +19,24 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| D01 | **Đã hoàn thành (SV1 xác nhận).** Cài đúng phiên bản (pandas 3.0.5, numpy 2.5.3, scikit-learn 1.9.1), clone ViSpamReviews vào `data/raw/` theo commit, chạy `scripts/data_facts.py`, so với `reproducibility/DATA_FACTS.json` | SV1 | TT | Trùng khớp hoàn toàn |
+| D01 | **Đã hoàn thành (SV1 xác nhận).** Cài đúng phiên bản (Python 3.11, pandas 3.0.5, numpy 2.4.6, scikit-learn 1.9.1, scipy 1.17.1; D-32), clone ViSpamReviews vào `data/raw/` theo commit, chạy `scripts/data_facts.py`, so với `reproducibility/DATA_FACTS.json` | SV1 | TT | Trùng khớp hoàn toàn |
 | D02 | **Một phần (24/10/2026, D-35): lõi dữ liệu, `dev`/`eda`, CI; còn extras `ml`/`serve`/`e2e`, ghim mô hình, `configs/backbones.yaml`, `requirements.lock`.** Tạo `pyproject.toml`, `requirements.lock`, khung `src/reviewtrust/`, `tests/`, CI chạy `ruff`, `mypy`, `pytest` | SV2 | TT | CI xanh trên `main` |
 | D03 | **Đã xong 24/10/2026 (D-35; `tests/test_data_real.py`).** `src/reviewtrust/data/`: đọc 3 tệp benchmark từ zip, ánh xạ cột chuẩn, sinh `row_id`, `product_key`, **nhóm sản phẩm** (sản phẩm dùng chung mô tả, D-23); đọc UIT-ViSD4SA; test số dòng/nhãn | SV1 | TT | Test khớp DATA_SPEC §5.1, §6 và §13.2 |
 | D04 | **Đã xong 24/10/2026: hash trong `reproducibility/folds.md`, không bao giờ sinh lại.** `scripts/make_folds.py`: 4 fold manifest (nhóm theo nhóm sản phẩm); lưu riêng tư vào `data/manifests/`, ghi SHA-256 vào `reproducibility/folds.md` | SV1 | TT | Chạy lại ra cùng hash |
-| D05 | `src/reviewtrust/text/`: `project_light_v1`, wrapper VnCoreNLP (đường dẫn tuyệt đối, khóa luồng), copy containment, tách mệnh đề `clauses_v1`; cache tách từ `segmented_v1` cho Kaggle; test Unicode/emoji | SV2 | TT | Test DATA_SPEC §9.1 và SYSTEM_SPEC §8 xanh |
+| D05 | **Một phần (24/10/2026): `project_light_v1`, `has_letter`, bỏ dấu, copy containment và từ điển từ không chuẩn đã có test; còn wrapper VnCoreNLP, `clauses_v1`, cache `segmented_v1`.** `src/reviewtrust/text/`: `project_light_v1`, wrapper VnCoreNLP (đường dẫn tuyệt đối, khóa luồng), copy containment, tách mệnh đề `clauses_v1`; cache tách từ `segmented_v1` cho Kaggle; test Unicode/emoji | SV2 | TT | Test DATA_SPEC §9.1 và SYSTEM_SPEC §8 xanh |
 | D06 | **Bản script đã có 24/10/2026 (`scripts/eda_train.py`, 9 hình); còn SV1 duyệt và đưa vào báo cáo.** Notebook EDA **chỉ trên Train** của cả hai corpus: các hình bắt buộc trong DATA_SPEC §8, phân bố khía cạnh UIT-ViSD4SA, che PII | SV1 | TT | Hình lưu trong `docs/figures/` (không có văn bản thô) |
 | D07 | Kiểm tra tỉ lệ đủ điều kiện ngữ cảnh `E(x)` sau tiền xử lý | SV1 | MT | Ghi số vào `decisions.md`; nếu < 100% thì thêm M4_E |
-| D08 | Clone UIT-ViSD4SA, kiểm SHA-256 (DATA_SPEC §13.1), chạy `scripts/insight_data_facts.py`, ghi commit hash vào `decisions.md` | SV2 | TT | Khớp `reproducibility/INSIGHT_DATA_FACTS.json` |
-| D09 | Sinh manifest VietTrust-Eval (`--eval-manifest`) và VietTrust-Swap (`--swap-manifest`), riêng tư, kiểm hash | SV2 | TT | Hash khớp DATA_SPEC §14.2 và §14.6 |
+| D08 | **Đã xong 23/10/2026 (commit `0a503883`; `decisions.md` mục ROADMAP D08, D09).** Clone UIT-ViSD4SA, kiểm SHA-256 (DATA_SPEC §13.1), chạy `scripts/insight_data_facts.py`, ghi commit hash vào `decisions.md` | SV2 | TT | Khớp `reproducibility/INSIGHT_DATA_FACTS.json` |
+| D09 | **Đã xong 23/10/2026: hai hash khớp (kiểm lại 25/10/2026).** Sinh manifest VietTrust-Eval (`--eval-manifest`) và VietTrust-Swap (`--swap-manifest`), riêng tư, kiểm hash | SV2 | TT | Hash khớp DATA_SPEC §14.2 và §14.6 |
 | D10 | **Đã xong 23/10/2026: Tiki được phép có điều kiện, Shopee không.** Kiểm tra điều khoản sử dụng và `robots.txt` của sàn trước khi gửi bất kỳ yêu cầu nào (DATA_SPEC §15.2); ghi kết quả, ngày, đường dẫn vào `decisions.md` | SV2 | MT | Có quyết định "được phép" hoặc "bỏ VietTrust-Live" |
 | D13 | **Đã xong 23/10/2026 (D-31).** Sinh manifest VietTrust-Anchor (`--anchor-manifest`): 167 dòng Train cùng danh mục, ngoài 40 sản phẩm VietTrust-Eval, phân tầng theo nhãn gốc (DATA_SPEC §16); riêng tư, kiểm hash | SV1 | MT | Hash khớp DATA_SPEC §16.2 |
+| D14 | **Đã chạy 24–25/10/2026 theo yêu cầu của nhóm (D-40 đến D-44).** VietTrust-Extra v1: kho phát triển **không nhãn** từ Tiki (151 sản phẩm / 3.792 review), Thế Giới Di Động (394 / 5.768), Hoàng Hà Mobile (428 / 11.166) bằng `scripts/extra_pool.py`; Shopee, Lazada, FPT Shop, CellphoneS không thu (lý do trong D-40, D-41); rule file commit trước pilot; audit chồng lấn; lô 100 ứng viên gán nhãn mỗi nguồn (nhãn trống). Không bao giờ là Dev/Test/holdout; dùng huấn luyện chờ D-39 | SV1 | MR | Facts `reproducibility/*_EXTRA_V1_FACTS.json`; dataset card B4–B6 |
 
 ## Mốc 1b — Gán nhãn (dev tuần 4–7; test tuần 8–10 sau G2a)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| A01 | **Đã hoàn thành (Issue #1).** Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (bản 3.2.1: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
+| A01 | **Đã hoàn thành (Issue #1).** Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (thống nhất ở bản 3.2.1: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live; bản hiện hành 3.3.0 thêm mục 11 về VietTrust-Anchor, D-31 — cả hai đọc lại mục 11 trước A06); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
 | A02 | **Phần lớn đã xong 24/10/2026: xuất/nhập Label Studio, đổi offset UTF-16, bộ lọc, κ; còn thử 5 câu tự viết trong Label Studio thật.** Công cụ gán nhãn chạy local: chỉ hiện review + tên + danh mục sản phẩm, **ẩn nhãn spam và mọi dự đoán**; lượt khớp sản phẩm trộn mục tự nhiên và mục ghép chéo (ẩn cột `pairing`); màn hình gán loại sản phẩm; bộ lọc loại các dòng VietTrust-Eval và VietTrust-Anchor khỏi mọi bảng ví dụ EDA/phân tích lỗi | SV2 | TT | Xuất JSON nhãn + span, không có văn bản trong Git; test bộ lọc |
 | A03 | Vòng hiệu chỉnh: hai người gán 50 bình luận UIT-ViSD4SA **Train**, so với nhãn gốc, thảo luận | SV1+SV2 | TT | Pair F1 với nhãn gốc ≥ 0,7 (hoặc đã làm lại một vòng); số này là mốc tham chiếu của người cho RQ4 |
 | A04 | Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |

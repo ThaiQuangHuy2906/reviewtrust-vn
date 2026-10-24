@@ -4,7 +4,7 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification. Both datasets were verified on the real public artifacts and the in-domain evaluation sample, its swap pairing and the annotator-shift anchor are drawn and VietTrust-Live is collected; no model has been trained, no application code exists yet, and no score in this repository is a VietTrust result.
+**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification; data stage under way (2026-10-24). Both datasets were verified on the real public artifacts; the in-domain evaluation sample, its swap pairing and the annotator-shift anchor are drawn; VietTrust-Live is collected (v1, v3); the fold manifests are frozen; the data pipeline (`src/reviewtrust/data/`) is implemented and tested; an unlabelled multi-source development pool, VietTrust-Extra v1, is collected from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (never a Test set; decisions D-40 to D-43). No model has been trained, no serving code exists yet, and no score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project that turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**: strengths and weaknesses per aspect, each linked to the reviews that state it, with service comments shown separately and spam or off-topic reviews set aside — counted, never silently deleted. It summarises the submitted reviews; it does not certify the product or detect liars.
 
@@ -53,6 +53,7 @@ Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENC
 | [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) | Step-by-step implementation plan for weeks 4–14 (Vietnamese): module interfaces, files, tests, commands, prompts for AI coding tools, freeze/Test/release runbooks, decision points; never overrides the specs |
 | [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) | Names, problem, users, research questions, scope, routing and claim semantics, milestones, decisions, definition of done |
 | [`docs/DATA_SPEC.md`](docs/DATA_SPEC.md) | Verified facts for ViSpamReviews, UIT-ViSD4SA and VietTrust-Eval; schema, splits, leakage, preprocessing, annotation, rights — **controls data facts** |
+| [`docs/data/`](docs/data/DATASET_CARDS.md) | Dataset cards of every dataset and pool (`DATASET_CARDS.md`) and the data-upgrade report in Vietnamese (`DATA_UPGRADE_VI.md`: audit, source ledger, collection, EDA, reproduction, defence Q&A) |
 | [`docs/ML_SPEC.md`](docs/ML_SPEC.md) | Metrics, both model ladders, cross-validation, imbalance, calibration, Test protocol, end-to-end evaluation, statistics, explanation — **controls ML protocol** |
 | [`docs/SYSTEM_SPEC.md`](docs/SYSTEM_SPEC.md) | API (including the product report), UX, architecture, security, testing, deployment — **controls runtime behavior** |
 | [`docs/DELIVERABLES.md`](docs/DELIVERABLES.md) | The five submission items, report and slide outlines, demo script, rubric checklist (Vietnamese) |
@@ -63,8 +64,8 @@ Details and evidence: [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENC
 | [`docs/history/`](docs/history/MERGE_v3.0.0_VI.md) | How the VietTrust idea was merged in v3.0.0, how the product-match addendum was integrated in v3.1.0 ([ADDENDUM_v3.1.0_VI.md](docs/history/ADDENDUM_v3.1.0_VI.md)), the audit of v1.3.0 and the v2.0.0 changes (Vietnamese) |
 | [`AGENTS.md`](AGENTS.md) | Implementation contract for coding agents (Claude Code, Codex and others read it automatically) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Team workflow: branches, commits, pull requests, data rules |
-| [`reproducibility/`](reproducibility/README.md) | `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json` (dataset facts with SHA-256), `decisions.md` (decision log), later run index and aggregate metrics |
-| [`scripts/`](scripts/data_facts.py) | `data_facts.py` and `insight_data_facts.py` regenerate the dataset facts; `validate_docs.py` checks this documentation (run in CI) |
+| [`reproducibility/`](reproducibility/README.md) | Dataset facts with SHA-256 (`DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, `LIVE*_FACTS.json`, `*_EXTRA_V1_FACTS.json`), data audit, frozen fold hashes (`folds.md`), `decisions.md` (decision log); later the run index and aggregate metrics |
+| [`scripts/`](scripts/data_facts.py) | `data_facts.py` and `insight_data_facts.py` regenerate the dataset facts; `make_folds.py`, `data_audit.py`, `eda_train.py`, the Live and Extra collectors (`collect_live*.py`, `extra_pool.py`) and the annotation tools; `validate_docs.py` checks this documentation (run in CI) |
 
 Reading order — humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTEM → DELIVERABLES → ROADMAP → IMPLEMENTATION_PLAN. Agents: AGENTS → PROJECT → DATA → ML → SYSTEM.
 
@@ -99,13 +100,16 @@ Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM 
 
 ```text
 reviewtrust-vn/
-├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md
-├── .github/                 # CI (documentation checks) and pull-request template
-├── docs/                    # specification, guide, roadmap, annotation guideline, proposal, course brief, history
-├── reproducibility/         # DATA_FACTS.json, INSIGHT_DATA_FACTS.json, decisions.md (public, aggregate only)
-├── scripts/                 # data_facts.py, insight_data_facts.py, validate_docs.py
+├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md  pyproject.toml
+├── .github/                 # CI (ruff, mypy, pytest; documentation checks) and pull-request template
+├── docs/                    # specification, guide, roadmap, plan; data/ (dataset cards, data report), figures/, annotation/, proposal/, course/, history/
+├── src/reviewtrust/         # data/ (loaders, hashes, folds, audits, collectors, annotation I/O), text/ (normalization, informal lexicon, copy signal)
+├── tests/                   # unit tests; data-marked tests need data/
+├── configs/                 # annotation.yaml, live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
+├── scripts/                 # facts, folds, audit, EDA, collectors, annotation tools, validate_docs.py
+├── reproducibility/         # facts, audit, fold hashes, decisions.md (public, aggregate only)
 ├── data/  models/           # git-ignored working areas (README only in Git)
-└── (to be created)          # src/reviewtrust/, web/, configs/, notebooks/, tests/ — see SYSTEM_SPEC §1.1
+└── (to be created)          # web/, notebooks/, models, serving — see SYSTEM_SPEC §1.1
 ```
 
 ## Quick start
@@ -122,8 +126,10 @@ curl -L -o data/raw/UIT-ViSFD.zip https://raw.githubusercontent.com/LuongPhan/UI
 python -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_FACTS.check.json \
     --visfd data/raw/UIT-ViSFD.zip --vispam data/raw/vispamdetection \
     --eval-manifest data/manifests/viettrust_eval.json \
-    --swap-manifest data/manifests/viettrust_swap.json \n    --anchor-manifest data/manifests/viettrust_anchor.json                          # must match reproducibility/INSIGHT_DATA_FACTS.json
+    --swap-manifest data/manifests/viettrust_swap.json \
+    --anchor-manifest data/manifests/viettrust_anchor.json                          # must match reproducibility/INSIGHT_DATA_FACTS.json
 python -I scripts/validate_docs.py .                                                  # documentation checks
+pip install -e ".[dev,eda]" && pytest -q -m "not java and not slow and not network"   # data pipeline tests (Windows path with Vietnamese letters: skip the install, D-35)
 ```
 
 Then follow [`docs/ROADMAP.md`](docs/ROADMAP.md): freeze the fold manifests, train M0–M3 and I0–I1 on CPU, annotate VietTrust-Eval, publish the first API/UI slice, then move to Kaggle for M4/M5/I2. Course milestones: PROJECT_SPEC §10.

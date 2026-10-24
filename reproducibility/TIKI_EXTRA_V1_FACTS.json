@@ -5,7 +5,7 @@
  "source": "tiki",
  "decision": "D-41",
  "role": "unlabelled development pool; never Test or holdout",
- "config_sha256": "e3b9649ac797e4d97ab24b1349613e41a5d18bd8a719ac1fc8c184676a4f3816",
+ "config_sha256": "8386fb02b7632c2cb6255199104abe7f5e7fa50ce842d2e7753695c2ef653da9",
  "target": {
   "pilot": [
    5,
@@ -16,13 +16,13 @@
    "reviews": 3000
   },
   "quotas": {
-   "phones_tablets": 25,
-   "computers_related": 30,
-   "accessories": 45
+   "phones_tablets": 1000000000,
+   "computers_related": 1000000000,
+   "accessories": 1000000000
   },
   "cap": [
-   100,
-   5000
+   1000000000,
+   1000000000
   ]
  },
  "stages": {
@@ -72,6 +72,7 @@
        "newer_after_older": 0
       }
      },
+     "source_counters": null,
      "config_sha256": "b95e750fcdc2a6dbc4be55fdb1ce751ae5557fbd32fca5bd5ec54109bd583db2"
     }
    ],
@@ -223,6 +224,7 @@
        "newer_after_older": 0
       }
      },
+     "source_counters": null,
      "config_sha256": "b95e750fcdc2a6dbc4be55fdb1ce751ae5557fbd32fca5bd5ec54109bd583db2"
     },
     {
@@ -271,97 +273,148 @@
        "newer_after_older": 0
       }
      },
+     "source_counters": null,
      "config_sha256": "e3b9649ac797e4d97ab24b1349613e41a5d18bd8a719ac1fc8c184676a4f3816"
+    },
+    {
+     "started": "2026-10-24T20:41:35+07:00",
+     "ended": "2026-10-24T21:13:50+07:00",
+     "status": "completed",
+     "stop": null,
+     "requests_sent": 548,
+     "outcomes": {
+      "ok": 547,
+      "transient": 1
+     },
+     "min_interval_s": 3.0,
+     "robots": {
+      "tiki.vn": {
+       "sha256": "c229d37cccdf2753dbb5282645b03ae6d9cce579fb568201104aa83ede24cfe9",
+       "crawl_delay": null,
+       "rules": 123
+      }
+     },
+     "cache_hits": 14,
+     "excluded_products": {
+      "ids": 970,
+      "names": 20
+     },
+     "stats": {
+      "products_kept": 74,
+      "reviews_kept_total": 3792,
+      "resumed": 109,
+      "skipped": {
+       "fewer_listed_reviews_than_minimum": 1920,
+       "excluded_protected_or_earlier_set": 45,
+       "diversity_cap": 1909,
+       "repeated_product": 5,
+       "fewer_text_reviews_than_minimum": 49
+      },
+      "taken_by_type": {
+       "phones_tablets": 2,
+       "computers_related": 59,
+       "accessories": 90
+      },
+      "cross_page_duplicates": 0,
+      "cross_product_duplicates": 0,
+      "stalled_cursors": 0,
+      "order_check": {
+       "adjacent_pairs": 1728,
+       "newer_after_older": 0
+      }
+     },
+     "source_counters": null,
+     "config_sha256": "8386fb02b7632c2cb6255199104abe7f5e7fa50ce842d2e7753695c2ef653da9"
     }
    ],
-   "requests_sent_total": 445,
+   "requests_sent_total": 993,
    "pool": {
-    "records": 1853,
-    "products": 77,
+    "records": 3792,
+    "products": 151,
     "products_by_type": {
-     "accessories": 45,
-     "computers_related": 30,
+     "accessories": 90,
+     "computers_related": 59,
      "phones_tablets": 2
     },
-    "distinct_descriptions": 76,
+    "distinct_descriptions": 149,
     "components": {
-     "A": 1432,
-     "A+B": 254,
-     "B": 167
+     "A": 2812,
+     "A+B": 607,
+     "B": 373
     },
     "selection_reasons": {
-     "A:newest_text_review": 1686,
-     "B:rating_1_3": 421
+     "A:newest_text_review": 3419,
+     "B:rating_1_3": 980
     },
     "id_basis": {
-     "source_review_id": 1853
+     "source_review_id": 3792
     },
     "ratings": {
-     "1": 236,
-     "2": 57,
-     "3": 128,
-     "4": 201,
-     "5": 1231
+     "1": 515,
+     "2": 148,
+     "3": 317,
+     "4": 404,
+     "5": 2408
     },
     "review_time_missing": 0,
     "review_years": {
-     "2018": 1,
-     "2019": 17,
-     "2020": 75,
-     "2021": 274,
-     "2022": 606,
-     "2023": 463,
-     "2024": 233,
-     "2025": 128,
-     "2026": 56
+     "2018": 15,
+     "2019": 60,
+     "2020": 210,
+     "2021": 827,
+     "2022": 1231,
+     "2023": 799,
+     "2024": 395,
+     "2025": 168,
+     "2026": 87
     },
     "review_chars": {
      "p10": 3.0,
      "p50": 36.0,
-     "p90": 113.0
+     "p90": 117.0
     },
     "context_status": {
-     "m5_ready": 1853
+     "m5_ready": 3792
     },
     "description_flags": {},
     "quality_flags": {
-     "no_letter": 10
+     "no_letter": 16
     },
     "candidate_flags": {
-     "informal_token": 274,
-     "service_word": 428,
-     "low_rating": 421,
-     "negation": 478,
-     "very_short": 442,
-     "no_diacritics": 25,
-     "emoji": 34,
-     "contrast_word": 128,
-     "long": 18,
-     "repeat_run_4": 35
+     "informal_token": 610,
+     "service_word": 824,
+     "low_rating": 980,
+     "negation": 1041,
+     "very_short": 906,
+     "no_diacritics": 58,
+     "emoji": 60,
+     "contrast_word": 316,
+     "long": 48,
+     "repeat_run_4": 62
     },
     "label_status": {
-     "unlabeled": 1853
+     "unlabeled": 3792
     },
     "skipped_products": {
-     "fewer_text_reviews_than_minimum": 35
+     "fewer_text_reviews_than_minimum": 84
     }
    },
    "audit": {
-    "records": 1853,
+    "records": 3792,
     "by_set": {
      "vispam_train": {
-      "exact": 238,
-      "near_only": 7,
+      "exact": 499,
+      "near_only": 21,
       "denominator": 14284
      },
      "vispam_dev": {
-      "exact": 129,
-      "near_only": 5,
+      "exact": 244,
+      "near_only": 9,
       "denominator": 1589
      },
      "vispam_test": {
-      "exact": 191,
-      "near_only": 5,
+      "exact": 371,
+      "near_only": 12,
       "denominator": 3963
      },
      "visd4sa_test": {
@@ -370,24 +423,24 @@
       "denominator": 2225
      },
      "viettrust_eval_and_anchor": {
-      "exact": 4,
-      "near_only": 0,
+      "exact": 11,
+      "near_only": 1,
       "denominator": 553
      },
      "viettrust_live": {
-      "exact": 216,
+      "exact": 438,
       "near_only": 2,
       "denominator": 215
      }
     },
     "product_level_records": {
      "same_name_flag_only": 87,
-     "shared_description_flag_only": 6
+     "shared_description_flag_only": 44
     },
-    "quarantined": 354,
-    "within_pool_exact_duplicates": 266
+    "quarantined": 729,
+    "within_pool_exact_duplicates": 591
    },
-   "pool_records_sha256": "23cc7f5c29f90e3ec8a47767f7d27c41ecb241677f6046a6ac24c2b670397f4b"
+   "pool_records_sha256": "922eb4b39fb011a34559576e0935ead1d266cbf6fd614849fa6f114a0ba591a2"
   }
  },
  "labelled_by_humans": 0

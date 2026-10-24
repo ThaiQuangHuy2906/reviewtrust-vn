@@ -215,7 +215,7 @@ def stage_facts(store: PoolStore) -> dict[str, Any]:
     lines = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records).encode("utf-8")
     return {
         "runs": [{k: run.get(k) for k in ("started", "ended", "status", "stop", "requests_sent", "outcomes",
-                                          "min_interval_s", "robots", "cache_hits", "excluded_products", "stats",
+                                          "min_interval_s", "robots", "cache_hits", "excluded_products", "stats", "source_counters",
                                           "config_sha256")} for run in runs],
         "requests_sent_total": sum(int(run.get("requests_sent") or 0) for run in runs),
         "pool": pool_facts(records, store.skipped()),
