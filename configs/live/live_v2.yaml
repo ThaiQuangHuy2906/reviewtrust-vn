@@ -1,0 +1,43 @@
+# VietTrust-Live v2 selection rule (decision D-33 in reproducibility/decisions.md).
+# Fixed and committed before the first v2 request; its SHA-256 is recorded in reproducibility/LIVE_V2_FACTS.json.
+# Never edit after collection: a different rule is a new version (v3) with its own decision entry.
+dataset: VietTrust-Live
+version: v2
+purpose: >-
+  Supplementary out-of-time slice that targets the product type v1 could not fill: Tiki's phone and tablet
+  listing held 106 items on 2026-10-23, all examined by v1, and only 4 met the 2025 recency rule (DATA_SPEC §15.6).
+  v2 re-reads that listing and keeps phones and tablets that have at least 5 text reviews since 2024-01-01.
+  v1 stays the primary RQ3c set, unchanged; v2 is reported separately and by review year.
+platform: tiki
+api: https://tiki.vn/api
+cap:
+  # Conditions of the terms check (decisions.md D10, rechecked 2026-10-24 in D-33): at most 20 products and
+  # 300 reviews in total across Live versions. v1 holds 16 products and 178 reviews.
+  max_total_products: 20
+  max_total_reviews: 300
+categories:
+  - tiki_category_id: 1789
+    name: "Điện Thoại - Máy Tính Bảng"
+    quota: 4
+listing:
+  sort: top_seller
+  page_size: 40
+  max_pages: 3
+exclude:
+  live_versions: [v1]        # product IDs and normalized names of earlier versions are never re-selected
+eligibility:
+  min_listed_review_count: 5
+  min_text_reviews: 5
+  reviews_since: "2024-01-01"
+  review_pages: 5            # the 100 most recent reviews
+  review_page_size: 20
+  review_sort: "id|desc"     # verified newest-first on v1's stored pages: 0 inversions in 279 adjacent pairs
+keep:
+  max_reviews_per_product: 15
+politeness:
+  min_seconds_between_requests: 1.1
+  timeout_seconds: 15
+  max_requests: 80
+  retries_on_transient_errors: 2   # network errors and HTTP 5xx only; HTTP 403/429 stop the run
+  user_agent: "VietTrust-research/0.2 (non-commercial university ML course project; under 80 requests at 1 request per second)"
+model_category: "Điện Thoai - Máy Tính"

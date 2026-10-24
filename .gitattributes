@@ -1,0 +1,11 @@
+# Facts, manifests and configs are compared byte-for-byte (DATA_SPEC §2, IMPLEMENTATION_PLAN D01):
+# keep LF in every checkout, including Windows with core.autocrlf=true.
+*.json  text eol=lf
+*.jsonl text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.py    text eol=lf
+*.toml  text eol=lf
+*.pdf   binary
+*.png   binary
+*.zip   binary
