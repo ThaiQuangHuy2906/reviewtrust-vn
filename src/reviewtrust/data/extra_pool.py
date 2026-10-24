@@ -228,6 +228,15 @@ def quality_flags(text: str) -> tuple[str, ...]:
 
 
 # ----------------------------------------------------------------------------------------------- plan
+UNLIMITED = 10**9
+"""Stand-in for "no limit" in a rule file (``null``); larger than any count a run can reach."""
+
+
+def limit(value: object) -> int:
+    """A quota or cap from a rule file: an integer, or ``null`` for no limit."""
+    return UNLIMITED if value is None else int(str(value))
+
+
 @dataclass(frozen=True)
 class CollectionPlan:
     """The parts of a pool rule file (``configs/data/<source>_extra_v1.yaml``) the collector uses."""
@@ -251,12 +260,13 @@ class CollectionPlan:
 
     @classmethod
     def from_yaml(cls, path: Path) -> CollectionPlan:
+        """Load a rule file; a quota or cap written as ``null`` means no limit (D-43)."""
         d = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
         budget, disc, per = d["budget"], d["discovery"], d["per_product"]
         return cls(
             dataset=str(d["dataset"]),
             version=str(d["version"]),
-            quotas={str(k): int(v) for k, v in d["quotas"].items()},
+            quotas={str(k): limit(v) for k, v in d["quotas"].items()},
             keywords={str(k): tuple(str(x) for x in v) for k, v in disc["keywords"].items()},
             max_listing_pages=int(disc.get("max_listing_pages", 3)),
             max_per_shop=int(disc.get("max_per_shop", 2)),
@@ -266,8 +276,8 @@ class CollectionPlan:
             limit_b=int(per.get("limit_b", 15)),
             max_review_pages=int(per.get("max_review_pages", 10)),
             max_unique_per_product=int(per["max_unique_reviews"]),
-            max_products=int(budget["cap"]["products"]),
-            max_reviews=int(budget["cap"]["reviews"]),
+            max_products=limit(budget["cap"]["products"]),
+            max_reviews=limit(budget["cap"]["reviews"]),
             pilot_products=int(budget["pilot"]["max_products"]),
             pilot_reviews_per_product=int(budget["pilot"]["reviews_per_product"]),
         )
@@ -570,6 +580,9 @@ def collect_pool(
                             # B is defined by the source's low-rating filter; a stray rating is not B
                             continue
                         if rid in merged:
+                            if merged[rid]["args"][0].rating is None and review.rating is not None:
+                                # the star filter tells the rating that the default view did not show
+                                merged[rid]["args"] = (review, *merged[rid]["args"][1:])
                             merged[rid]["components"].append("B")
                             merged[rid]["reasons"].append("B:rating_1_3")
                         elif extra < plan.limit_b:

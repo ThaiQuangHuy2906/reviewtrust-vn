@@ -1,0 +1,92 @@
+# VietTrust-HoangHa-Extra v1 — collection rule (decision D-43 in reproducibility/decisions.md).
+# Committed before the first request of the pilot. Nothing below may change after the pilot starts except by a
+# new decision entry; the SHA-256 of this file is recorded in reproducibility/HOANGHA_EXTRA_V1_FACTS.json.
+dataset: VietTrust-HoangHa-Extra
+version: v1
+source: hoangha
+decision: D-43
+role: >-
+  Unlabelled development pool (data group B of docs/data/DATA_UPGRADE_VI.md §4): coverage, annotation-candidate
+  selection and later "additional data" studies (D-39). Never part of ViSpamReviews, UIT-ViSD4SA, the frozen
+  folds, VietTrust-Eval/Swap/Anchor, VietTrust-Live or any Dev/Test set; never called an independent holdout.
+  A single-retailer source; its operating rules forbid commercial use without written permission and call all
+  posted content, customer comments included, the property of Hoanghamobile.com. No permission was granted.
+platform: hoanghamobile.com
+access:
+  allowed: "public pages and the review list those pages load, as a visitor who is not logged in"
+  hosts: ["https://hoanghamobile.com"]
+  user_agent: "VietTrust-research/0.3 (non-commercial university ML course project; one request every 3 s)"
+  robots_agent_token: "VietTrust-research"
+  endpoints:                      # as observed on 2026-10-24; never extended without a new decision entry
+    frame: "GET https://hoanghamobile.com/sitemap.xml (declared in robots.txt; product URLs /{category}/{slug})"
+    product: "GET https://hoanghamobile.com/{category}/{slug} (HTML; hidden ModelID and SystemTypeID, <h1>, meta description)"
+    reviews: >-
+      POST https://hoanghamobile.com/ajax/review, form body
+      path=/ajax/review&modelId=M&systemTypeId=S&ismaster=false&p=1&filterRated=0 (default view, page 1);
+      later pages: the body in the answer's own "Trang sau" link (data-req; observed path=/ajax/review&modelId=M&systemTypeId=S&p=2);
+      star filters: path=/ajax/review&modelId=M&systemTypeId=S&ismaster=true&p=1&filterRated=R, R in 1, 2, 3 (page 1 only)
+    headers: "Accept */*, Content-Type application/x-www-form-urlencoded; charset=UTF-8, X-Requested-With XMLHttpRequest"
+  evidence: >-
+    browser network log of 2026-10-24 (private probe in data/external/hoangha/v1/probe/): the product page sent
+    the default-view body, the "Trang sau" link the p=2 body, and the 1-, 2- and 3-star buttons filterRated 1, 2, 3.
+    robots.txt disallows /Ajax/ (capital A); RFC 9309 path matching is case-sensitive, so /ajax/review is allowed.
+  forbidden: [login, account, cookies, CAPTCHA solving, proxy or IP rotation, forged or replayed tokens or signatures, guessed endpoints or parameters]
+  robots: "robots.txt is read at the start of every run; every URL is checked (wildcards included) before it is sent"
+  stop_source_on: [HTTP 401/403, CAPTCHA or verification page, login wall, a URL disallowed by robots.txt]
+  on_429: "wait Retry-After once if given (at most 300 s), then stop on a second 429"
+  transient_retries: 2            # network errors and HTTP 5xx only
+  timeout_seconds: 20
+budget:
+  pilot: {max_products: 5, reviews_per_product: 20}
+  main_target: {products: null, reviews: null}       # D-43: no target or cap; every eligible product of the frame
+  cap: {products: null, reviews: null, data_requests: null}
+  min_seconds_between_requests: 3.0                   # raised to robots.txt Crawl-delay if that is larger (none today)
+  threads: 1
+  max_runtime_minutes: 240     # operational limit per run (a run stops cleanly; the next run resumes)
+  checkpoint: "reduced, sanitized responses cached under data/external/hoangha/v1/raw; per-product write-once checkpoints"
+quotas:                       # null: no quota (D-43)
+  phones_tablets: null
+  computers_related: null
+  accessories: null
+discovery:
+  order: "the sitemap's product URLs of the categories below, each product type shuffled with numpy.random.default_rng(seed)"
+  keywords:
+    phones_tablets: ["sitemap:phones_tablets"]
+    computers_related: ["sitemap:computers_related"]
+    accessories: ["sitemap:accessories"]
+  max_listing_pages: 500      # chunks of 40 products: the whole frame
+  sitemap:
+    seed: 2043
+    categories:               # first URL segment → product type (the site's own category paths of 2026-10-24)
+      dien-thoai-di-dong: phones_tablets
+      dien-thoai: phones_tablets
+      may-tinh-bang: phones_tablets
+      laptop: computers_related
+      lap-top: computers_related
+      man-hinh-may-tinh: computers_related
+      chuot: computers_related
+      ban-phim: computers_related
+      cong-chuyen-doi-du-lieu: computers_related
+      phu-kien: accessories
+      tai-nghe: accessories
+      op-lung: accessories
+      tam-dan-man-hinh: accessories
+      cu-sac: accessories
+      day-cap: accessories
+      sac-du-phong: accessories
+      sac: accessories
+      pin: accessories
+      bao-da: accessories
+  max_per_shop: 2             # not applied: one retailer, no shop ID
+  max_per_model: 2
+  min_text_reviews: 5
+exclude: {}                   # no protected set contains hoanghamobile.com products
+per_product:
+  A_baseline: "reviews with text of the default view (order set by the site; no rating, relative times only), up to limit_a"
+  B_purposive: "reviews with text from the 1-, 2- and 3-star filters (page 1 each), up to limit_b extra; records seen in A are not counted twice and take the filter's rating"
+  limit_a: 40
+  limit_b: 15
+  max_unique_reviews: 55
+  max_review_pages: 8         # 5 reviews per page
+privacy: "keep only the review text with phones/emails/URLs masked (ID = hash of the text); drop names, avatars, relative times and shop replies before writing"
+labels: unlabeled

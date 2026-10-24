@@ -18,6 +18,7 @@ from reviewtrust.data.access import (
     RobotsRules,
 )
 from reviewtrust.data.extra_pool import (
+    UNLIMITED,
     CollectionPlan,
     PoolStore,
     ProductInfo,
@@ -27,6 +28,7 @@ from reviewtrust.data.extra_pool import (
     collect_pool,
     pool_records,
 )
+from reviewtrust.data.hoangha import HoangHaSource, product_fields, review_blocks
 from reviewtrust.data.tgdd import SITEMAP_INDEX, TgddSource, listing_slugs, model_key, product_ld
 from reviewtrust.data.tiki_extra import TikiSource
 
@@ -379,15 +381,18 @@ def test_exclusion_listing_minimum_and_cross_product_duplicates(tmp_path: Path) 
 def test_repo_rule_files_load() -> None:
     import yaml
 
-    for name, interval in (("tiki", 3.0), ("tgdd", 5.0)):
+    for name, interval, decision in (("tiki", 3.0, "D-41"), ("tgdd", 5.0, "D-41"), ("hoangha", 3.0, "D-43")):
         path = ROOT / "configs" / "data" / f"{name}_extra_v1.yaml"
         plan = CollectionPlan.from_yaml(path)
         doc = yaml.safe_load(path.read_text(encoding="utf-8"))
-        assert doc["source"] == name and doc["labels"] == "unlabeled" and doc["decision"] == "D-41"
-        assert sum(plan.quotas.values()) == 100 and plan.max_products == 100 and plan.max_reviews == 5000
+        assert doc["source"] == name and doc["labels"] == "unlabeled" and doc["decision"] == decision
+        # D-43: no quota and no product, review or request cap; the per-product limits and the pilot remain
+        assert set(plan.quotas.values()) == {UNLIMITED} and plan.max_products == plan.max_reviews == UNLIMITED
         assert plan.pilot_products == 5 and plan.pilot_reviews_per_product == 20
+        assert plan.max_unique_per_product <= 55 and plan.min_text_reviews == 5
         policy = AccessPolicy.from_config(doc, crawl_delay=5.0 if name == "tgdd" else None)
-        assert policy.min_interval_s == interval and policy.max_requests == 2000
+        assert policy.min_interval_s == interval and policy.max_requests == UNLIMITED
+        assert policy.max_runtime_s == 240 * 60
     assert CollectionPlan.from_yaml(ROOT / "configs" / "data" / "tgdd_extra_v1.yaml").max_per_model == 1
 
 
@@ -422,3 +427,101 @@ def test_tgdd_sitemap_frame_is_seeded_cached_and_typed(tmp_path: Path) -> None:
         r.product_id for r in phones
     ]
     assert len(web.sent) == 4  # the frame comes from the cache
+
+
+# ------------------------------------------------------------------------------------------- Hoàng Hà (D-43)
+HH_PAGE = (
+    '<h1 class="t">Điện thoại iPhone 11 (64GB)</h1>'
+    '<meta name="description" content="Mua iPhone 11 &amp; nhận quà">'
+    '<form id="reviewForm"><input name="ModelID" type="hidden" value="7">'
+    '<input type="hidden" name="SystemTypeID" value="3"></form>'
+)
+
+
+def hh_block(text: str, author: str) -> str:
+    return (
+        '<div class="comment-block"><div class="comment-main"><div class="comment-body">'
+        f'<div class="comment-meta"><span class="comment-author">{author}</span>'
+        '<div class="comment-time"><span>năm ngoái</span></div></div>'
+        f'<div class="comment-text">{text}</div></div></div><div class="reply-box"><div class="reply-text">'
+        f"Cảm ơn anh {author}</div></div></div>"
+    )
+
+
+HH_NEXT = (
+    '<li class="text next"><a data-req="%7b%22path%22%3a%22%2fajax%2freview%22%2c%22modelId%22%3a7'
+    '%2c%22systemTypeId%22%3a3%2c%22p%22%3a%222%22%7d" href="javascript:;">Trang sau</a></li>'
+)
+HH_URLS = ("dien-thoai-di-dong/iphone-11", "tu-lanh/lg-1", "laptop/mac-1", "dien-thoai-di-dong", "tai-nghe/a")
+HH_SITEMAP = "".join(f"<url><loc>https://hoanghamobile.com/{u}</loc></url>" for u in HH_URLS)
+
+
+def test_hoangha_parsers() -> None:
+    fields = product_fields(HH_PAGE)
+    assert fields == {
+        "model_id": "7",
+        "system_type_id": "3",
+        "name": "Điện thoại iPhone 11 (64GB)",
+        "description": "Mua iPhone 11 & nhận quà",
+    }
+    texts, nxt = review_blocks(hh_block("Pin tốt<br />gọi 0901234567", "Lan") + HH_NEXT)
+    assert texts == ["Pin tốt\ngọi 0901234567"] and nxt == {
+        "path": "/ajax/review",
+        "modelId": 7,
+        "systemTypeId": 3,
+        "p": "2",
+    }
+    assert review_blocks("<div></div>") == ([], None)
+
+
+def test_hoangha_adapter_bodies_ratings_and_privacy(tmp_path: Path) -> None:
+    bodies: list[str] = []
+
+    def review(data: bytes | None) -> Response:
+        form = (data or b"").decode()
+        bodies.append(form)
+        if "filterRated=2" in form:
+            frag = hh_block("Pin tốt<br />gọi 0901234567", "Lan")
+        elif "p=2" in form:
+            frag = hh_block("Máy nóng", "Minh")
+        elif "filterRated=0" in form:
+            frag = hh_block("Pin tốt<br />gọi 0901234567", "Lan") + HH_NEXT
+        else:
+            frag = ""
+        return Response(200, "u", {}, frag.encode())
+
+    page = HH_PAGE.encode()
+    web = Web(
+        {
+            ("GET", "https://hoanghamobile.com/sitemap.xml"): lambda _d: Response(
+                200, "u", {}, HH_SITEMAP.encode()
+            ),
+            ("GET", "https://hoanghamobile.com/dien-thoai-di-dong/iphone-11"): lambda _d: Response(
+                200, "u", {}, page
+            ),
+            ("POST", "https://hoanghamobile.com/ajax/review"): review,
+        }
+    )
+    cfg = {"seed": 1, "categories": {"dien-thoai-di-dong": "phones_tablets", "laptop": "computers_related"}}
+    source = HoangHaSource(guard(web), DiskCache(tmp_path), sitemap=cfg)
+    refs = source.discover("sitemap:phones_tablets", 1)
+    # the fridge and the category page itself are out of the frame
+    assert [r.product_id for r in refs] == ["dien-thoai-di-dong/iphone-11"]
+    assert [r.product_id for r in source.discover("sitemap:computers_related", 1)] == ["laptop/mac-1"]
+    plan = CollectionPlan(
+        "H", "v1", {"phones_tablets": 1}, {"phones_tablets": ("sitemap:phones_tablets",)}, min_text_reviews=2
+    )
+    collect_pool(source, plan, PoolStore(tmp_path / "pool"), pilot=False)
+    records = pool_records(PoolStore(tmp_path / "pool"))
+    assert sorted((r["review_text"], r["rating"], "+".join(r["sample_components"])) for r in records) == [
+        ("Máy nóng", None, "A"),
+        ("Pin tốt\ngọi <PHONE>", 2, "A+B"),  # the 2-star filter tells the rating the default view hid
+    ]
+    assert bodies[0] == "path=%2Fajax%2Freview&modelId=7&systemTypeId=3&ismaster=false&p=1&filterRated=0"
+    assert bodies[1] == "path=%2Fajax%2Freview&modelId=7&systemTypeId=3&p=2"
+    assert bodies[2:] == [
+        f"path=%2Fajax%2Freview&modelId=7&systemTypeId=3&ismaster=true&p=1&filterRated={r}" for r in (1, 2, 3)
+    ]
+    cached = "".join(p.read_text(encoding="utf-8") for p in tmp_path.glob("*.json"))
+    for secret in ("Lan", "Minh", "năm ngoái", "Cảm ơn", "0901234567"):
+        assert secret not in cached

@@ -1,6 +1,6 @@
 """VietTrust-Extra v1 (decision D-41): plan, collect, audit, facts, finalize and export for a verified source.
 
-Usage (CONFIG is configs/data/tiki_extra_v1.yaml or configs/data/tgdd_extra_v1.yaml):
+Usage (CONFIG is configs/data/<source>_extra_v1.yaml with source tiki, tgdd or hoangha):
     python -X utf8 -I scripts/extra_pool.py plan     CONFIG
     python -X utf8 -I scripts/extra_pool.py collect  CONFIG data pilot|main
     python -X utf8 -I scripts/extra_pool.py audit    CONFIG data pilot|main
@@ -46,6 +46,7 @@ from reviewtrust.data.extra_pool import (
     to_csv,
 )
 from reviewtrust.data.fingerprints import sha256_bytes, sha256_file
+from reviewtrust.data.hoangha import HoangHaSource
 from reviewtrust.data.protected import benchmark_context, live_products, protected_texts
 from reviewtrust.data.storage import atomic_write, json_bytes, write_once
 from reviewtrust.data.tgdd import TgddSource
@@ -60,7 +61,7 @@ STAGES = ("pilot", "main")
 
 def load(config: Path) -> tuple[dict[str, Any], CollectionPlan]:
     doc = yaml.safe_load(config.read_text(encoding="utf-8"))
-    if doc.get("source") not in ("tiki", "tgdd"):
+    if doc.get("source") not in ("tiki", "tgdd", "hoangha"):
         raise SystemExit(f"unknown source {doc.get('source')!r}")
     return doc, CollectionPlan.from_yaml(config)
 
@@ -91,6 +92,8 @@ def cmd_plan(config: Path) -> None:
 def build_source(cfg: dict[str, Any], http: GuardedFetcher, cache: DiskCache) -> ReviewSource:
     if cfg["source"] == "tiki":
         return TikiSource(http, cache)
+    if cfg["source"] == "hoangha":
+        return HoangHaSource(http, cache, sitemap=cfg["discovery"]["sitemap"])
     return TgddSource(http, cache, sitemap=(cfg.get("discovery") or {}).get("sitemap"))
 
 
@@ -121,7 +124,8 @@ def cmd_collect(config: Path, data: Path, stage: str) -> None:
     started = dt.datetime.now(TZ)
     access = cfg["access"]
     used = requests_used(data, cfg)
-    remaining = int(cfg["budget"]["cap"]["data_requests"]) - used
+    cap = cfg["budget"]["cap"]["data_requests"]  # null: no cap (D-43); the runtime limit still applies
+    remaining = 10**9 if cap is None else int(cap) - used
     if remaining <= 0:
         raise SystemExit(f"the source's request cap is spent ({used} requests over all runs)")
     policy = dataclasses.replace(AccessPolicy.from_config(cfg), max_requests=remaining)

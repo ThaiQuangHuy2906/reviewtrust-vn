@@ -32,25 +32,26 @@ access:
   timeout_seconds: 20
 budget:
   pilot: {max_products: 5, reviews_per_product: 20}
-  main_target: {products: 60, reviews: 3000}          # a target, not a promise
-  cap: {products: 100, reviews: 5000, data_requests: 2000}
+  main_target: {products: 60, reviews: 3000}          # D-41 target, reached under D-43 without a cap
+  # D-43 (2026-10-24, the user's choice "relax collection"): no product, review or request cap; null = no limit.
+  # Earlier values: 100 products, 5,000 reviews, 2,000 requests (D-41, D-42). Pacing, stop rules, privacy unchanged.
+  cap: {products: null, reviews: null, data_requests: null}
   min_seconds_between_requests: 3.0                   # raised to robots.txt Crawl-delay if that is larger
   threads: 1
-  max_runtime_minutes: 240
+  max_runtime_minutes: 240     # operational limit per run (a run stops cleanly; the next run resumes)
   checkpoint: "reduced, sanitized responses cached under data/external/tiki/v1/raw; per-product write-once checkpoints"
 quotas:                       # products; shortfalls are recorded, never invented
-  # Amended by D-42 (2026-10-24) after the main run of 20261024T191746 (quotas then 25/15/20, filled 2/15/20):
-  # category 1789 cannot supply phones, so the free slots go to computers and accessories, within the 100 cap.
-  phones_tablets: 25
-  computers_related: 30
-  accessories: 45
+  # D-42: 25/15/20 → 25/30/45 (filled 2/15/20 before). D-43: no quota; every eligible product of the frame.
+  phones_tablets: null
+  computers_related: null
+  accessories: null
 discovery:
   order: "Tiki category listing sorted top_seller, pages 1..max_listing_pages, listed order"
   keywords:                   # Tiki category IDs; their names were checked by the Live collector
     phones_tablets: ["1789"]      # Điện Thoại - Máy Tính Bảng
     computers_related: ["1846"]   # Laptop - Máy Vi Tính - Linh kiện
     accessories: ["1815"]         # Thiết Bị Số - Phụ Kiện Số
-  max_listing_pages: 10
+  max_listing_pages: 50        # D-43: every listing page Tiki serves (50 pages of 40); D-41/42 read 10
   max_per_shop: 2
   max_per_model: 2
   skip: [advertisement items, products whose listing shows fewer than min_text_reviews reviews]

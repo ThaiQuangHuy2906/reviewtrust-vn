@@ -250,9 +250,10 @@ class AccessPolicy:
         """Policy from a pool rule file (``budget`` and ``access`` sections); a larger Crawl-delay wins."""
         budget, access = doc["budget"], doc["access"]
         interval = float(budget["min_seconds_between_requests"])
+        cap = budget["cap"]["data_requests"]  # null: no request cap (D-43); the runtime limit still applies
         return cls(
             min_interval_s=max(interval, crawl_delay or 0.0),
-            max_requests=int(budget["cap"]["data_requests"]),
+            max_requests=10**9 if cap is None else int(cap),
             max_runtime_s=60.0 * float(budget["max_runtime_minutes"]),
             retries=int(access["transient_retries"]),
             timeout_s=float(access["timeout_seconds"]),

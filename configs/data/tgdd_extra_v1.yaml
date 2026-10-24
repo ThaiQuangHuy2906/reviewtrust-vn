@@ -31,34 +31,38 @@ access:
   forbidden: [login, account, cookies, CAPTCHA solving, proxy or IP rotation, forged or replayed signatures, guessed endpoints, pageIndex > 0]
   robots: "robots.txt of both hosts is read at the start of every run (the API host has none); every URL is checked before it is sent; www Crawl-delay 5 applies to all requests"
   stop_source_on: [HTTP 401/403, CAPTCHA or verification page, login wall, a URL disallowed by robots.txt, an API answer with code != 0]
+  on_api_error: "D-43: the D-42 run stopped at code 10004 without a message; the source is resumed once; another code != 0 stops it again and records the server's own message"
   on_429: "wait Retry-After once if given (at most 300 s), then stop on a second 429"
   transient_retries: 2            # network errors and HTTP 5xx only
   timeout_seconds: 20
 budget:
   pilot: {max_products: 5, reviews_per_product: 20}
-  main_target: {products: 60, reviews: 3000}          # a target, not a promise: at most 20 newest + 3×20 low-rating per product exist for us
-  cap: {products: 100, reviews: 5000, data_requests: 2000}
+  main_target: {products: 60, reviews: 3000}          # at most 20 default-view + 3×20 star-filtered reviews per product exist for us
+  # D-43 (2026-10-24, the user's choice "relax collection"): no product, review or request cap; null = no limit.
+  # Earlier values: 100 products, 5,000 reviews, 2,000 requests (D-41, D-42). Pacing, stop rules, privacy unchanged.
+  cap: {products: null, reviews: null, data_requests: null}
   min_seconds_between_requests: 5.0                   # robots.txt Crawl-delay of www.thegioididong.com
   threads: 1
-  max_runtime_minutes: 240
+  max_runtime_minutes: 240     # operational limit per run (a run stops cleanly; the next run resumes)
   checkpoint: "reduced, sanitized responses cached under data/external/tgdd/v1/raw; per-product write-once checkpoints"
 quotas:                       # products; shortfalls are recorded, never invented
   # Amended by D-42 (2026-10-24) after the main run of 20261024T192214 (quotas then 25/15/20, filled 11/12/13):
   # every category page was exhausted, so a second frame (the product sitemap) is added and the quotas use the cap.
-  phones_tablets: 35
-  computers_related: 30
-  accessories: 35
+  # D-43: no quota (35/30/35 under D-42); every eligible product of both frames.
+  phones_tablets: null
+  computers_related: null
+  accessories: null
 discovery:
   order: "category pages linked from the site menu, first page, products in page order"
   keywords:                   # category slugs taken from the site's own menu (saved page of 2026-10-24); then the D-42 frame
     phones_tablets: ["dtdd", "may-tinh-bang", "sitemap:phones_tablets"]
     computers_related: ["laptop", "chuot-may-tinh", "man-hinh-may-tinh", "may-tinh-de-ban", "sitemap:computers_related"]
     accessories: ["tai-nghe", "sac-dtdd", "sac-cap", "pin", "op-lung-flipcover", "mieng-dan-man-hinh", "loa-laptop", "sitemap:accessories"]
-  max_listing_pages: 30       # category pages have one page for us; the sitemap frame is read in chunks of 40 (D-42)
+  max_listing_pages: 500      # category pages have one page for us; the sitemap frame is read in chunks of 40 (all of it)
   sitemap:                    # D-42: second frame, the product sitemap declared in robots.txt
     index: "https://www.thegioididong.com/newsitemap/sitemap-product (index of pages of 50 product URLs)"
     seed: 2042
-    pages: 24                 # pages drawn uniformly without replacement from the index, read in index order
+    pages: 360                # D-43: every page of the index (24 drawn under D-42); same seed, a new frame file
     categories:               # first URL segment → product type; the menu slugs above plus hub-chuyen-doi
       dtdd: phones_tablets
       may-tinh-bang: phones_tablets
