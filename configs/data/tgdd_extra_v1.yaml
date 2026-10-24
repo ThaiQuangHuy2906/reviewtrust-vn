@@ -1,6 +1,6 @@
 # VietTrust-TGDD-Extra v1 — collection rule and budget (decision D-41 in reproducibility/decisions.md).
-# Committed before the first request of the pilot. Nothing below may change after the pilot starts except by a
-# new decision entry; the SHA-256 of this file is recorded in reproducibility/TGDD_EXTRA_V1_FACTS.json.
+# Edit as needed (D-45): no decision entry or commit is required before a run; the SHA-256 of this file is recorded
+# in every run record (data/external/<source>/v1/<stage>/runs/) and in reproducibility/TGDD_EXTRA_V1_FACTS.json.
 dataset: VietTrust-TGDD-Extra
 version: v1
 source: tgdd
@@ -30,8 +30,8 @@ access:
     20 reviews per view are read.
   forbidden: [login, account, cookies, CAPTCHA solving, proxy or IP rotation, forged or replayed signatures, guessed endpoints, pageIndex > 0]
   robots: "robots.txt of both hosts is read at the start of every run (the API host has none); every URL is checked before it is sent; www Crawl-delay 5 applies to all requests"
-  stop_source_on: [HTTP 401/403, CAPTCHA or verification page, login wall, a URL disallowed by robots.txt, an API answer with code != 0]
-  on_api_error: "D-43: the D-42 run stopped at code 10004 without a message; the source is resumed once; another code != 0 stops it again and records the server's own message"
+  stop_source_on: [HTTP 401/403, CAPTCHA or verification page, login wall, a URL disallowed by robots.txt, 5 review-API errors in a row]
+  on_api_error: "D-44, D-45: a review-API code != 0 skips that product and is counted in the run record; 5 in a row stop the source"
   on_429: "wait Retry-After once if given (at most 300 s), then stop on a second 429"
   transient_retries: 2            # network errors and HTTP 5xx only
   timeout_seconds: 20

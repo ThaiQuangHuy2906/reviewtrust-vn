@@ -243,7 +243,7 @@ Nguồn Shopee dừng ngay ở bước quan sát, **0 sản phẩm, 0 review**: 
 
 **Vai trò:** kho phát triển **không nhãn** (nhóm B ở §4): mở rộng độ phủ, chọn ứng viên gán nhãn, sau này làm điều kiện "thêm dữ liệu" (D-39). Không bao giờ là benchmark, fold, Dev/Test hay holdout. Phạm vi do nhóm quyết định sau khi Shopee bị dừng (D-40); **không trang nào cấp phép**. Nhóm chỉ dùng nội bộ, phi thương mại, không phân phối lại dòng dữ liệu.
 
-**Các quyết định:** D-41 (nhiều nguồn, rule cứng, ngân sách 100 sản phẩm / 5.000 review / 2.000 request mỗi nguồn) → D-42 (lấp phần thiếu trong ngân sách đó, khung sitemap của TGDĐ) → **D-43** (nhóm chọn "nới thu thập": bỏ trần và quota mỗi nguồn, đọc robots.txt đúng RFC 9309, thêm Hoàng Hà Mobile) → **D-44** (mã lỗi 10004 của API Thế Giới Di Động là "tham số không hợp lệ" của một sản phẩm: bỏ qua sản phẩm đó, 5 lần liên tiếp thì dừng). Mọi rule khác giữ nguyên.
+**Các quyết định:** D-41 (nhiều nguồn, rule cứng, ngân sách 100 sản phẩm / 5.000 review / 2.000 request mỗi nguồn) → D-42 (lấp phần thiếu trong ngân sách đó, khung sitemap của TGDĐ) → **D-43** (nhóm chọn "nới thu thập": bỏ trần và quota mỗi nguồn, đọc robots.txt đúng RFC 9309, thêm Hoàng Hà Mobile) → **D-44** (mã lỗi 10004 của API Thế Giới Di Động là "tham số không hợp lệ" của một sản phẩm: bỏ qua sản phẩm đó, 5 lần liên tiếp thì dừng) → **D-45** (bỏ các bước xác nhận: không cần commit rule file hay ghi quyết định trước khi chạy, pilot tùy chọn, mọi mã lỗi API chỉ bỏ qua sản phẩm). Các quy tắc bảo vệ ở §17.3 giữ nguyên.
 
 ### 17.1 Khảo sát nguồn (quan sát bằng trình duyệt chưa đăng nhập, trước mọi request dữ liệu)
 
@@ -274,9 +274,11 @@ Bằng chứng riêng tư: `data/external/<nguồn>/v1/probe/` (ảnh chụp tra
 
 ### 17.3 Quy tắc truy cập (cứng, kiểm bằng test)
 
+- **Thủ tục (D-45):** sửa config rồi chạy; không cần commit hay ghi quyết định trước, hash của config tự ghi vào bản ghi lượt chạy và tệp facts; pilot tùy chọn. Các quy tắc dưới đây là bảo vệ, không phải bước xác nhận, nên vẫn giữ.
+
 - Đọc robots.txt của mọi host ở đầu mỗi lượt; **kiểm từng URL trước khi gửi** theo RFC 9309 (phân biệt hoa thường, hỗ trợ `*`, `$`, luật dài nhất thắng, `Allow` thắng khi hòa); URL bị chặn thì dừng nguồn chứ không gửi. Áp dụng `Crawl-delay` nếu lớn hơn 3 s (TGDĐ: 5 s cho mọi request).
 - Một luồng mỗi nguồn; User-Agent nghiên cứu ghi rõ mục đích; không cookie, không tài khoản, không proxy, không giải CAPTCHA, không chữ ký giả hay phát lại, không đoán endpoint hay tham số (TGDĐ: không bao giờ gửi `pageIndex` > 0 vì chưa quan sát được).
-- Dừng nguồn khi gặp HTTP 401/403, trang thử thách, màn đăng nhập, URL bị robots chặn, API TGDĐ trả `code` ≠ 0; 429 chờ `Retry-After` một lần rồi dừng nếu lặp lại. **Từ D-43 không còn trần sản phẩm, review hay request và không còn quota**; mỗi lượt chạy tối đa 240 phút (chốt an toàn vận hành), lượt sau tiếp tục từ checkpoint. Trước D-43: ≤ 100 sản phẩm, 5.000 review, 2.000 request mỗi nguồn.
+- Dừng nguồn khi gặp HTTP 401/403, trang thử thách, màn đăng nhập, URL bị robots chặn, 5 lỗi API liên tiếp (một lỗi API chỉ bỏ qua sản phẩm đó, D-44, D-45); 429 chờ `Retry-After` một lần rồi dừng nếu lặp lại. **Từ D-43 không còn trần sản phẩm, review hay request và không còn quota**; mỗi lượt chạy tối đa 240 phút (chốt an toàn vận hành), lượt sau tiếp tục từ checkpoint. Trước D-43: ≤ 100 sản phẩm, 5.000 review, 2.000 request mỗi nguồn.
 - Quyền riêng tư khi nhận dữ liệu: phản hồi review được rút gọn **trước khi ghi đĩa** còn ID review (chỉ lưu dạng băm trong bản ghi), nội dung (che SĐT, email, URL), số sao, thời điểm. Không ghi tên, ID người dùng, ảnh đại diện, ảnh/video, ngày mua, giới tính, phản hồi của shop.
 - Loại trừ trước khi gửi request: sản phẩm Tiki của mọi phiên bản Live và **950 sản phẩm Tiki trong benchmark ViSpamReviews** (mọi split, theo ID trong URL), sản phẩm quảng cáo, sản phẩm mà danh sách đã cho thấy dưới 5 review; review đã giữ ở sản phẩm khác (biến thể dung lượng dùng chung review) bị bỏ.
 

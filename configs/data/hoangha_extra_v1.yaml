@@ -1,6 +1,6 @@
 # VietTrust-HoangHa-Extra v1 — collection rule (decision D-43 in reproducibility/decisions.md).
-# Committed before the first request of the pilot. Nothing below may change after the pilot starts except by a
-# new decision entry; the SHA-256 of this file is recorded in reproducibility/HOANGHA_EXTRA_V1_FACTS.json.
+# Edit as needed (D-45): no decision entry or commit is required before a run; the SHA-256 of this file is recorded
+# in every run record (data/external/<source>/v1/<stage>/runs/) and in reproducibility/HOANGHA_EXTRA_V1_FACTS.json.
 dataset: VietTrust-HoangHa-Extra
 version: v1
 source: hoangha

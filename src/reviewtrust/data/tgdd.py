@@ -53,7 +53,8 @@ INVALID_PARAMETER = 10004
 """The review API's answer for a product URL it does not accept ("Tham số truyền vào không hợp lệ."); D-44
 skips such a product instead of stopping the source."""
 MAX_CONSECUTIVE_INVALID = 5
-"""Consecutive invalid-parameter answers after which the source stops anyway (a systematic fault, D-44)."""
+"""Consecutive review-API errors after which the source stops anyway (a systematic fault, D-44, D-45); a
+single error code of any value only skips its product."""
 LD_JSON = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
 SIZE_SUFFIX = re.compile(r"(?:-\d+(?:gb|tb))+$")
 SITEMAP_INDEX = f"{WWW}/newsitemap/sitemap-product"
@@ -267,30 +268,27 @@ class TgddSource:
         def fetch() -> dict[str, Any]:
             raw = self.http.post(REVIEWS_URL, json.dumps(body).encode("utf-8"), self._api_headers()).body
             doc = json.loads(raw.decode("utf-8"))
-            if isinstance(doc, dict) and doc.get("code") == INVALID_PARAMETER:
-                # D-44: the API does not accept this product's URL; skip the product, stop on a run of them
-                self.counters["review_api_invalid_parameter"] += 1
+            if not isinstance(doc, dict) or doc.get("code") != 0:
+                # D-44, D-45: an error code concerns this product; skip it, but stop on a run of errors
+                code = doc.get("code") if isinstance(doc, dict) else None
+                key = (
+                    "review_api_invalid_parameter" if code == INVALID_PARAMETER else f"review_api_code_{code}"
+                )
+                self.counters[key] += 1
                 self._consecutive_invalid += 1
                 if self._consecutive_invalid >= MAX_CONSECUTIVE_INVALID:
+                    # the server's own error text (never user content) so that the stop can be diagnosed
+                    said = " | ".join(
+                        str(doc.get(k))[:120]
+                        for k in ("messageTitle", "message", "errormessage")
+                        if isinstance(doc, dict) and doc.get(k)
+                    )
                     raise AccessStopped(
                         "unexpected",
-                        f"{self._consecutive_invalid} consecutive invalid-parameter answers (code 10004); "
-                        "the source is stopped",
+                        f"{self._consecutive_invalid} review-API errors in a row, last code {code!r} "
+                        f"({said or 'no message'}); the source is stopped",
                     )
-                return {"total": 0, "data": [], "api_code": INVALID_PARAMETER}
-            if not isinstance(doc, dict) or doc.get("code") != 0:
-                code = doc.get("code") if isinstance(doc, dict) else None
-                # the server's own error text (never user content) so that the stop can be diagnosed offline
-                said = " | ".join(
-                    str(doc.get(k))[:120]
-                    for k in ("messageTitle", "message", "errormessage")
-                    if isinstance(doc, dict) and doc.get(k)
-                )
-                raise AccessStopped(
-                    "unexpected",
-                    f"review API answered code {code!r} ({said or 'no message'}) for {ref.product_id}; "
-                    "the source is stopped",
-                )
+                return {"total": 0, "data": [], "api_code": code}
             self._consecutive_invalid = 0
             data = doc.get("data") or {}
             rows = []

@@ -217,6 +217,12 @@ Template for a new entry:
 - Decision: code 10004 skips that product (no review list; it is checkpointed as skipped and counted as `review_api_invalid_parameter` in the run record) instead of stopping the source; **5 such answers in a row still stop it** (a systematic fault); every other `code` ≠ 0 still stops the source with the server's message. Nothing else changes; `TgddSource` and `tests/test_extra_sources.py` implement and test it.
 - Result (2026-10-25): the resumed run sent 2,719 requests, skipped 72 products on code 10004 (never five in a row) and stopped at the 240-minute run limit; Thế Giới Di Động holds 394 products (148 phones/tablets, 233 computer items, 13 accessories), 5,768 reviews, 3,849 requests in all; snapshot `d43` frozen.
 
+### D-45 — Simpler collection procedure for the unlabelled Extra pools
+- Date / owner: 2026-10-25 / Thái Quang Huy ("bỏ mấy cái rườm rà về mấy điều cần xác nhận thu thập data": the project is a course project), implemented with an AI coding assistant.
+- Decision, for VietTrust-Extra collection (unlabelled development data, never Test): no rule file has to be committed and no decision entry written before a run or before a config is changed — the config's SHA-256 is recorded automatically in every run record and facts file; the pilot is optional; no terms-of-use record is required; any review-API error code skips its product and is counted (five errors in a row still stop the source). This replaces the procedural parts of D-41 to D-44 for future runs; their records stay as history.
+- Kept (protection, not confirmation): robots.txt and Crawl-delay, ≥ 3 s between requests, one thread; stop at HTTP 401/403, a challenge, a login wall or a robots-disallowed URL, and at a second 429; no login, cookies, proxies, CAPTCHA solving or forged signatures; personal data dropped on ingestion; the pools are never Dev/Test and are not redistributed; training use still waits for D-39.
+- Not changed: VietTrust-Live is a Test set, so its selection rule is still committed before collection (otherwise the Test sample could be questioned); its D10 cap and AGENTS rule 8a stay.
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

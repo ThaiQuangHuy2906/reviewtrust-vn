@@ -324,12 +324,11 @@ def test_tgdd_adapter_views_body_and_privacy(tmp_path: Path) -> None:
         assert secret not in cached
 
 
-def test_tgdd_api_error_code_stops(tmp_path: Path) -> None:
-    source = TgddSource(guard(tgdd_web(code=1)), DiskCache(tmp_path))
+def test_tgdd_other_api_error_code_skips_the_product_and_is_counted(tmp_path: Path) -> None:
+    source = TgddSource(guard(tgdd_web(code=1)), DiskCache(tmp_path))  # D-45: any code != 0 skips the product
     ref = ProductRef("tgdd", "dtdd/realme-c100x", "https://www.thegioididong.com/dtdd/realme-c100x", "realme")
-    with pytest.raises(AccessStopped):
-        source.reviews(ref, "newest", None)
-    assert not list(tmp_path.glob("*.json"))
+    assert source.reviews(ref, "newest", None).reviews == ()
+    assert source.counters == {"review_api_code_1": 1}
 
 
 # --------------------------------------------------------------------------------------- pool rules (D-41)

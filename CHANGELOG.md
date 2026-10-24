@@ -11,6 +11,7 @@
 
 ### Changed
 
+- D-45: simpler collection procedure for the unlabelled Extra pools — no rule-file commit or decision entry before a run (the config hash is recorded automatically), optional pilot, no terms record; any review-API error code skips its product (five in a row stop). Access protections, privacy and VietTrust-Live's pre-committed rule unchanged.
 - Documentation synchronised with the repository: README layout and quick start, SYSTEM_SPEC §1.1 layout and status, PROJECT_SPEC status and decision register (D-33…D-44), ROADMAP and IMPLEMENTATION_PLAN statuses (D01 versions, D02, D05, D06, D08, D09, A01, A02), finished tasks reduced to their outcome, §9.1 commands as CI runs them, module table, `reproducibility/README.md`, dataset cards B4–B6, `DATA_UPGRADE_VI.md` §1–§17.
 
 ### Removed

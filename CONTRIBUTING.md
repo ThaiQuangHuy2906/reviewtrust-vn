@@ -37,7 +37,7 @@ Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cà
 3. Không mở Dev của ViSpamReviews và các tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live) trước tag `design-freeze`; không gán nhãn tập test VietTrust-Eval/VietTrust-Swap trước tag `insight-freeze` (G2a), không gán nhãn VietTrust-Live trước tag `design-freeze` (G2), và không chấm điểm bất kỳ tập test nào trước sự kiện Test; không chạy lại Test sau khi đã chạy. Khi gán nhãn VietTrust-Eval, không xem nhãn spam hay dự đoán của mô hình.
 4. Mọi số trong báo cáo phải truy được về run ID và commit.
 5. Trọng số và dự đoán lưu ở Kaggle Dataset riêng tư hoặc Drive giới hạn quyền, không lưu trong Git.
-6. Thu thập dữ liệu web (VietTrust-Live, kho Extra): chỉ chạy theo một rule file đã commit và một mục trong `decisions.md`; review thu được, checkpoint và bằng chứng quan sát nằm trong `data/` (không commit); trong Git chỉ có tệp facts chứa số đếm.
+6. Thu thập dữ liệu web: kho Extra chạy theo config trong `configs/data/` (sửa tự do; hash của config tự ghi vào mỗi lượt chạy, D-45); VietTrust-Live là tập Test nên luật chọn mẫu phải commit trước khi thu. Review thu được, checkpoint và bằng chứng nằm trong `data/` (không commit); trong Git chỉ có tệp facts chứa số đếm.
 
 ## 5. Phong cách code
 
