@@ -172,7 +172,7 @@ Report disclaimer (always visible):
 - `pytest` suite green in CI
 - Strict API validation
 - No raw data, secrets or review text in Git, logs or the image
-- The deployed app loads exactly the evaluated bundle (hash shown in the UI)
+- The deployed app loads exactly the evaluated bundle (hash shown in the UI).
 - Measured p50/p95 latency on the deployment hardware for every endpoint.
 
 **Course** — the seven workflow steps and five deliverables in [DELIVERABLES](DELIVERABLES.md) are complete and submitted on time.

@@ -177,7 +177,7 @@ The recipe has these parts:
 
 - AdamW (betas 0.9/0.999, eps 1e-8, weight decay 0.01, no decay on bias/LayerNorm)
 - Learning rate grid `{1e-5, 2e-5, 3e-5}`, searched separately for every backbone candidate and for M5 (M5's fusion head is new, so reusing M4's rate could bias RQ1 against context)
-- If the best rate is at an edge of the grid, also run the next rate beyond it (5e-5 above 3e-5, 5e-6 below 1e-5) for that model (edge rule, +3 fits each)
+- If the best rate is at an edge of the grid, also run the next rate beyond it (5e-5 above 3e-5, 5e-6 below 1e-5) for that model (edge rule, +3 fits each).
 - Effective batch 16 (gradient accumulation allowed, recorded)
 - Max 10 epochs
 - Linear decay with 10% warmup over optimizer steps
