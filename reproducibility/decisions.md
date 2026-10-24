@@ -223,6 +223,14 @@ Template for a new entry:
 - Kept (protection, not confirmation): robots.txt and Crawl-delay, ≥ 3 s between requests, one thread; stop at HTTP 401/403, a challenge, a login wall or a robots-disallowed URL, and at a second 429; no login, cookies, proxies, CAPTCHA solving or forged signatures; personal data dropped on ingestion; the pools are never Dev/Test and are not redistributed; training use still waits for D-39.
 - Not changed: VietTrust-Live is a Test set, so its selection rule is still committed before collection (otherwise the Test sample could be questioned); its D10 cap and AGENTS rule 8a stay.
 
+### D-46 — English writing policy from ASD-STE100 Issue 9 (no change of meaning)
+- Date / owner: 2026-10-25 / Thái Quang Huy (request), implemented with an AI coding assistant.
+- Context: The English documents contain long sentences, many semicolons and passive sentences. The team asked for ASD-STE100 Issue 9 (Simplified Technical English), with rules checked against the source PDF and with no change of meaning.
+- Decision: New and rewritten English text obeys `docs/writing/STE_POLICY_VI.md`. The project terminology list is `docs/writing/IT_TERMINOLOGY.md`, and the audit record is `docs/writing/STE_AUDIT.md`. The binding documents (AGENTS.md, PROJECT_SPEC, DATA_SPEC, ML_SPEC, SYSTEM_SPEC, dataset cards) get an audit only. A change to them needs its own pull request under CONTRIBUTING section 6. Normative words (must, should, may) in these documents stay as they are. The ASD-STE100 PDF stays out of Git, because ASD does not permit redistribution.
+- Alternatives considered: (a) A full STE rewrite of all English documents. Rejected, because the risk to meaning is too high and the specifications are contracts. (b) A CI check for STE. Rejected, because a heuristic is not an official STE checker and false alarms would block valid work.
+- Affects: `data/README.md`, `models/README.md` and `reproducibility/README.md` get changes of structure and wording, with the same meaning. `README.md` and `CONTRIBUTING.md` get links to the policy. `.gitignore` gets the pattern `ASD-STE100*.pdf`. There is no change to code, data, models, metrics, protocols or API.
+- Evidence: `docs/writing/STE_AUDIT.md` (rule and printed page for each change, check results).
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

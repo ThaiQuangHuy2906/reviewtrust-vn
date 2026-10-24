@@ -49,3 +49,5 @@ Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cà
 ## 6. Sửa tài liệu đặc tả
 
 Các tệp trong `docs/` là hợp đồng chung. Sửa chúng bằng PR riêng, ghi lý do vào `reproducibility/decisions.md`, cập nhật [CHANGELOG.md](CHANGELOG.md) và chạy `scripts/validate_docs.py`. Không sửa đặc tả để hợp thức hóa một kết quả đã nhìn thấy trên Dev/Test.
+
+Văn bản tiếng Anh mới hoặc viết lại theo [docs/writing/STE_POLICY_VI.md](docs/writing/STE_POLICY_VI.md) (ASD-STE100 Issue 9) và danh mục thuật ngữ [docs/writing/IT_TERMINOLOGY.md](docs/writing/IT_TERMINOLOGY.md). Không commit PDF của ASD-STE100. Spec ràng buộc chỉ sửa theo quy trình ở trên.

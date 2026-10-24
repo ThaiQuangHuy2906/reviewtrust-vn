@@ -1,0 +1,137 @@
+# Danh mục thuật ngữ tiếng Anh của VietTrust
+
+Đây là "company glossary / terminology database" mà ASD-STE100 Issue 9 yêu cầu dùng cùng từ điển: TN và TV thường nằm trong danh mục của tổ chức (Rule 1.1, tr. 1-1-2), và STE đưa các nhóm để chọn TN, TV đưa vào danh mục đó (Rule 1.5, tr. 1-1-5; Rule 1.12, tr. 1-1-13). Danh mục áp dụng cho văn bản tiếng Anh theo [STE_POLICY_VI.md](STE_POLICY_VI.md).
+
+**Trạng thái của toàn bộ danh mục: `REQUIRES-REVIEW`** — đây là đề xuất ngày 2026-10-25; nhóm duyệt và sửa qua pull request. Tra từ điển làm thủ công trên PDF Issue 9; mỗi mục ghi số trang in.
+
+## 1. Cách dùng
+
+- Chỉ dùng mỗi thuật ngữ với nghĩa và từ loại ghi ở đây (Rule 1.3).
+- Không dùng TN làm động từ (Rule 1.7, tr. 1-1-11). Không dùng TV làm danh từ; past participle của TV được làm tính từ (Rule 1.13, tr. 1-1-16).
+- Nếu một động từ approved diễn đạt chính xác hành động thì dùng động từ đó, không dùng TV (Rule 1.12, tr. 1-1-15). Mục 4 liệt kê các trường hợp này.
+- Một vật một tên (Rule 1.11, tr. 1-1-13), một cách viết cho cùng một loại câu (Rule 9.4, tr. 1-9-8).
+- Định danh trong backtick (đường dẫn, lệnh, khóa, nhãn, tên trạng thái, ID mô hình) là quoted text hoặc định danh chữ số: viết đúng nguyên văn, không thuộc danh mục (Rule 8.6, tr. 1-8-6 – 1-8-7).
+- Thêm hoặc sửa một mục: pull request có câu ví dụ và số nhóm của Rule 1.5 hoặc 1.12.
+
+## 2. Technical nouns (Rule 1.5)
+
+Số nhóm theo Rule 1.5 (tr. 1-1-5 – 1-1-8): 6 = hệ thống, thành phần, chức năng; 7 = thuật ngữ toán học, khoa học, kỹ thuật; 15 = tài liệu, tiêu chuẩn; 19 = khoa học máy tính, CNTT; 20 = hoạt động dân sự (gồm *deployment*, *end user*, *lifecycle*).
+
+### 2.1 Hệ thống và thành phần
+
+| Thuật ngữ | Nhóm | Nghĩa trong dự án |
+|---|---|---|
+| VietTrust | 6 | Tên sản phẩm (PROJECT_SPEC §0) |
+| ReviewGuard | 6 | Bộ phân loại spam bốn lớp |
+| ContextTrust | 6 | Mô hình M5 của ReviewGuard, đọc thêm mô tả và danh mục sản phẩm |
+| ReviewInsight | 6 | Mô hình khía cạnh × cảm xúc |
+| MatchGate | 6 | Kiểm tra khớp sản phẩm theo luật (`relevance_v1`); không phải nhãn spam |
+| router | 6 | Phần định tuyến tất định (`routing_v1`) |
+| aggregator | 6 | Phần tổng hợp claim (`aggregate_v1`) |
+| product report | 6 | Đầu ra chính cho người dùng (PROJECT_SPEC §3.1) |
+| model bundle (bundle) | 6, 19 | Gói trọng số và tệp cấu hình mà image nạp (SYSTEM_SPEC §2) |
+| backbone, encoder | 7 | Mô hình ngôn ngữ nền và bộ mã hóa |
+| description window | 7 | Đoạn mô tả sản phẩm mà M5 đọc (ML_SPEC §6.2) |
+
+### 2.2 Dữ liệu
+
+| Thuật ngữ | Nhóm | Ghi chú |
+|---|---|---|
+| ViSpamReviews, UIT-ViSD4SA, UIT-ViSFD | 19 (database), 11 (tên riêng) | Tên riêng: viết đúng nguyên văn |
+| VietTrust-Eval, VietTrust-Swap, VietTrust-Live, VietTrust-Anchor, VietTrust-Extra | 19 | Tập dữ liệu của dự án (DATA_SPEC §14 – §16) |
+| Train, Dev, Test | 15 | Tên split: viết hoa chữ đầu; "Test event" là một sự kiện duy nhất (ML_SPEC §10.2) |
+| row, product group, fold, fold manifest, facts file | 7, 19 | *product group*: các sản phẩm có chung mô tả là một nhóm (D-23) |
+| annotation | 7, 19 | Từ *annotation (n)* **not approved** trong Part 2 (tr. 2-1-A15). Dùng được làm TN với nghĩa "nhãn do người gán" (Rule 1.6, tr. 1-1-9) |
+| label (n) | 7 | Nhãn lớp. Động từ *label (v)* not approved, thay bằng IDENTIFY (v) (tr. 2-1-L1) |
+
+### 2.3 Học máy
+
+| Thuật ngữ | Nhóm | Ghi chú |
+|---|---|---|
+| machine learning, deep learning, large language model, embedding, token, tuning | 19 | Có trong ví dụ của nhóm 19 (tr. 1-1-8) |
+| macro-F1, cross-validation, seed, checkpoint, run (n) | 7, 19 | *run* (n): một lần huấn luyện hoặc đánh giá có run ID (ML_SPEC §15) |
+| calibration, temperature | 7 | *temperature* ở đây là tham số calibration (ML_SPEC §8), không phải nhiệt độ vật lý. CALIBRATE (v) approved: "đo và chỉnh độ chính xác" (tr. 2-1-C1) |
+| design freeze, Test event, gate | 15 | Mốc của quy trình (PROJECT_SPEC §10) |
+
+### 2.4 Phần mềm và vận hành
+
+| Thuật ngữ | Nhóm | Ghi chú |
+|---|---|---|
+| repository, commit (n), branch, pull request, tag (n), CI | 19 | Thuật ngữ Git |
+| file, folder, database, interface, metadata, backup, update (n) | 19 | *file, database, interface, metadata, backup, update* có trong ví dụ nhóm 19 (tr. 1-1-8); *backup* là ví dụ của Rule 1.6 (tr. 1-1-9) |
+| script, command, line ending (LF), hash, SHA-256 | 19 | |
+| Docker image, container, endpoint, API | 19 | |
+| deployment | 20 | Có trong ví dụ nhóm 20 (tr. 1-1-8) |
+
+## 3. Technical verbs (Rule 1.12)
+
+Nhóm 2 (tr. 1-1-14): a) nhập và xuất; b) giao diện và ứng dụng; c) vận hành hệ thống. Nhóm 3 a: kỹ thuật, toán học, khoa học. Một số từ not approved trong Part 2 vẫn là TV hợp lệ trong ngữ cảnh máy tính (tr. 1-1-16).
+
+| Động từ | Nhóm | Part 2 | Ghi chú |
+|---|---|---|---|
+| install, download, upload, update, load, process, boot, debug, format, upgrade | 2 c | INSTALL (v) approved (tr. 2-1-I11); *load (v)* not approved (tr. 2-1-L7) | Có trong ví dụ của nhóm 2 c |
+| save, delete, store, filter, sort, validate, encrypt, enable, disable, open, close, copy, paste | 2 b | *save (v)* (tr. 2-1-S2), *delete (v)* (tr. 2-1-D6), *store (v)* (tr. 2-1-S24) not approved | Chỉ dùng trong ngữ cảnh máy tính |
+| enter, click, type, press, tap | 2 a | *enter (v)* (tr. 2-1-E7), *click (v)* (tr. 2-1-C9) not approved | Chỉ dùng cho thao tác nhập liệu |
+| clone, check out, commit, merge | 2 c | Không có trong Part 2 | Thuật ngữ Git |
+| push | 2 c | PUSH (v) approved chỉ với nghĩa tác dụng lực (tr. 2-1-P18) | Nghĩa Git khác nghĩa approved (Rule 1.3): chỉ dùng trong ngữ cảnh Git, ưu tiên ghi lệnh `git push` |
+| tag | 2 c | TAG (v) approved: "gắn thẻ lên" (tr. 2-1-T1) | Nghĩa Git `git tag` phù hợp |
+| run (a script, a command, a test) | 2 c | *run (v)* **not approved** (tr. 2-1-R17); không có trong ví dụ nhóm 2 | `REQUIRES-REVIEW`. Giữ vì *run* là thuật ngữ cốt lõi của dự án (run ID, run record) và để nhất quán (Rule 1.11, 9.4) |
+| freeze | 2 c | FREEZE (v) approved chỉ với nghĩa vật lý (tr. 2-1-F13) | `REQUIRES-REVIEW`. Nghĩa dự án: chốt một artifact, không đổi nữa và ghi hash (manifest, mẫu, `design-freeze`) |
+| deploy | 2 c | DEPLOY (v) approved: "đưa từ vị trí cất giữ vào hoạt động" (tr. 2-1-D7) | `REQUIRES-REVIEW`: nghĩa phần mềm gần nhưng không trùng nghĩa approved |
+| train, fine-tune, tokenize, segment, annotate | 3 a | Không có trong Part 2 | Thuật ngữ học máy |
+| redact | 2 b | Không có trong Part 2 | `REQUIRES-REVIEW`: che thông tin cá nhân trong hình và slide |
+
+## 4. Từ không dùng như TV vì có từ approved
+
+Nguồn: Rule 1.12 (tr. 1-1-15), danh sách lỗi thường gặp (tr. 2-0-17, 2-0-18) và các mục từ. Cột cuối ghi rủi ro ngữ nghĩa: không thay máy móc.
+
+| Không dùng | Dùng | Trang | Rủi ro ngữ nghĩa |
+|---|---|---|---|
+| check (v) | do a check of, make sure that | 2-1-C7, 2-0-17 | Thấp |
+| verify (v) | make sure that | 2-1-V2 | Thấp |
+| ensure (v) | make sure that | 2-1-E7, 2-0-17 | Thấp |
+| perform (v) | do | 2-0-17 | Thấp |
+| provide (v) | give, supply | 2-1-P16 | Thấp |
+| required (v) | necessary (adj) | 2-0-17 | Trung bình: trong spec là từ chuẩn mực |
+| see (v) khi trỏ tới tài liệu | refer to | 2-1-S5 | Thấp |
+| every (adj) | all, each | 2-1-E11 | Thấp |
+| however | but | 2-0-17 | Thấp |
+| therefore | thus, as a result | 2-0-18 | Thấp |
+| since (conj) | because | 2-0-18 | Thấp |
+| following (adj) | these; … that follow(s) | 2-1-F10 | Thấp |
+| via | through | 2-1-V2 | Thấp |
+| except (prep) | dùng cấu trúc câu khác | 2-1-E12 | Trung bình: phải giữ đúng phạm vi ngoại lệ |
+| instead (adv) | alternative (n) | 2-1-I11 | **Cao**: *instead* còn mang nghĩa "đừng làm việc kia"; *as an alternative* có thể bị hiểu là hai cách tương đương. Giữ *instead* nếu chưa chắc |
+| identical (adj) | same | 2-1-I1 | **Cao** với file và hash: *identical* là giống từng byte, *same* có thể bị hiểu lỏng hơn. Giữ *identical* |
+| match (v) | align, agree | 2-1-M4 | **Cao** với hash và số đếm: *agree with* yếu hơn *match*. Giữ *match* |
+
+## 5. Từ chuẩn mực trong spec
+
+Danh sách lỗi thường gặp đổi *should*, *shall* thành MUST và *may* thành CAN (tr. 2-0-17, 2-0-18). Trong spec của dự án, các từ này mang mức bắt buộc, nên **giữ nguyên trong spec ràng buộc**; mỗi trường hợp cần người duyệt. Số lần xuất hiện (`grep -w -i`, 2026-10-25):
+
+| Tệp | must | should | may |
+|---|---:|---:|---:|
+| `AGENTS.md` | 0 | 0 | 0 |
+| `docs/PROJECT_SPEC.md` | 7 | 0 | 7 |
+| `docs/DATA_SPEC.md` | 2 | 1 | 6 |
+| `docs/ML_SPEC.md` | 1 | 0 | 10 |
+| `docs/SYSTEM_SPEC.md` | 5 | 0 | 3 |
+
+Trong văn bản mới không phải spec: MUST cho yêu cầu, CAN cho khả năng hoặc sự cho phép; không dùng *should*, *shall*, *may*.
+
+## 6. Chính tả (Rule 1.14)
+
+Rule 1.14 (tr. 1-1-17) yêu cầu chính tả Mỹ, trừ khi có chỉ thị chính thức khác. Repo chưa có chỉ thị như vậy và đang trộn hai kiểu. Số lần xuất hiện (chuỗi con, không phân biệt hoa thường) trong 11 tệp tiếng Anh ngày 2026-10-25:
+
+| Anh | Mỹ |
+|---|---|
+| licence 16 | license 6 |
+| labelled 43 | labeled 0 |
+| summarise 5 | summarize 0 |
+| analyse 3 | analyze 11 (gồm API path `/api/v1/analyze`, là định danh, không đổi) |
+| behaviour 5 | behavior 1 |
+| normalis- 0 | normaliz- 28 |
+| optimis- 1 | optimiz- 5 |
+| modelling 2 | modeling 0 |
+
+`REQUIRES-REVIEW`: nhóm chọn một kiểu và ghi vào `decisions.md`. Trong lúc chờ: giữ chính tả của văn bản hiện có; văn bản mới dùng chính tả Mỹ, trừ thuật ngữ đã cố định trong tài liệu kiểm soát (ví dụ *licence* trong DATA_SPEC §11).
