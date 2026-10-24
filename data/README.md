@@ -12,6 +12,9 @@ data/
 ├── external/ViLexNorm/    # ViLexNorm clone (lexicon source only, CC BY-NC-SA 4.0; DATA_SPEC §17)
 ├── external/ViOCD/        # ViOCD files (audited, not used; DATA_SPEC §17)
 ├── external/shopee/v1/    # Shopee-Extra v1 (D-40): probe evidence; pool checkpoints if a source is ever verified
+├── external/tiki/v1/      # Tiki-Extra v1 (D-41/42): raw/ (reduced responses), pilot/, main/ (checkpoints, pool, annotation/)
+├── external/tgdd/v1/      # TGDD-Extra v1 (D-41/42): same layout; probe/ holds page snapshots (public reviewer names: delete after the course)
+├── external/<site>/v1/probe/  # FPT Shop, CellphoneS, Hoàng Hà, Lazada observation evidence (not collected)
 ├── extracted/             # unzipped archives (exclude __MACOSX/ and .DS_Store)
 ├── interim/               # normalized and segmented text, description window caches
 ├── live/                  # VietTrust-Live v1 (DATA_SPEC §15.6); live/v2, live/v3 (§15.7); cannot be re-collected identically: back them up

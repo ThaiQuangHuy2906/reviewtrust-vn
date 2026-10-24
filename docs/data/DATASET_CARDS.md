@@ -48,6 +48,22 @@ Roles, never mixed into one "bigger benchmark":
 - **What happened on 2026-10-24:** the search page redirected a visitor who was not logged in to a login wall (`/verify/traffic/error?...is_logged_in=false`), the home page to a slider CAPTCHA (`/verify/captcha?...scene=crawler_item`); the page's own API call carried security headers produced by Shopee's script. The source was stopped as the rule requires; 2 robots.txt requests and 2 page loads were sent, no product or review request. Counts: `reproducibility/SHOPEE_EXTRA_V1_FACTS.json`.
 - **Pipeline ready for a verified source:** `src/reviewtrust/data/extra_pool.py` (schema `extra_review_v1`, `description_text_v1`, A/B merge, checkpoints, overlap audit, annotation batch, CSV guard), `access.py` (pacing, budgets, stop rules), `scripts/shopee_extra.py`; tested with fixtures only.
 
+## B4. VietTrust-Tiki-Extra v1 (D-41, D-42) — status: frozen, unlabelled
+
+- **Purpose:** unlabelled development pool (coverage, annotation candidates, later "additional data" studies under D-39); never a benchmark, Test set or holdout. Same platform and period as VietTrust-Live, so a model trained with it is never used for the RQ3c comparison. **Tiki has not granted permission**; D-33's condition (written permission before a collection larger than D10) is set aside by the user's decision recorded in D-41.
+- **Frame:** Tiki category listings 1789 / 1846 / 1815 sorted `top_seller`, listed order; advertisement items, products whose listing shows fewer than 5 reviews, every VietTrust-Live product and the 950 Tiki products of the ViSpamReviews benchmark skipped before any request; ≤ 2 products per seller and per normalized name. Per product: A = newest text reviews (`sort=id|desc`, ≤ 40), B = 1–3-star filter (≤ 15 extra), ≤ 55 unique.
+- **Collected (2026-10-24):** 77 products (2 phones/tablets — category 1789 cannot supply more —, 30 computer items, 45 accessories), 1,853 reviews (A 1,432, A+B 254, B 167), ratings 1–5: 236/57/128/201/1,231, years 2018–2026, median 36 characters; newest-first order held (0 of 1,660 pairs inverted). 482 requests, all HTTP 200.
+- **Quality and leakage:** 354 records (19%) quarantined from training candidates: exact or near text of ViSpamReviews Train/Dev/Test, Live or Eval/Anchor, or an earlier record of the pool (mostly short generic texts); 87 records belong to products whose **name** equals a benchmark product's (different ID; flagged only).
+- **Privacy:** review ID only as a hash; text with phones/emails/URLs masked; no names, user IDs, avatars, images, seller replies or purchase data were written. Private files under `data/external/tiki/v1/`; counts in `reproducibility/TIKI_EXTRA_V1_FACTS.json`.
+
+## B5. VietTrust-TGDD-Extra v1 (D-41, D-42) — status: stopped by rule, unlabelled
+
+- **Purpose and limits:** as B4, from a single retailer (Thế Giới Di Động) whose reviews are moderated before display; no permission granted; its user agreement forbids copying posted content for commercial purposes or for third parties.
+- **Frame:** category pages from the site menu (first page, display order), then a seeded random sample of the robots.txt-declared product sitemap (24 of 360 pages, seed 2042; D-42); ≤ 1 product per model (memory variants share reviews). Per product: A = the first 20 reviews of the default view (**not chronological**: 268 of 528 pairs inverted), B = the 1-, 2- and 3-star views (page 0 each), ≤ 35 unique. 5 s between requests (Crawl-delay).
+- **Collected (2026-10-24):** 46 products (21 phones/tablets, 12 computer items, 13 accessories; 10 from the sitemap frame), 666 reviews (A 346, A+B 213, B 107), ratings 1–5: 137/72/115/71/271, mostly 2025–2026, median 69 characters. The fill run stopped after 126 requests when the review API answered `code` 10004; resuming needs a decision. 569 requests in all.
+- **Quality and leakage:** 53 records (8%) quarantined; descriptions are short schema.org summaries (flag `schema_org_summary`).
+- **Privacy:** as B4 (comment ID hashed; no names, gender, purchase dates, attachments or shop replies written). Private files under `data/external/tgdd/v1/`; counts in `reproducibility/TGDD_EXTRA_V1_FACTS.json`.
+
 ## C1. VietTrust-Eval and C2. VietTrust-Swap
 
 - **Purpose:** in-domain ReviewInsight evaluation, end-to-end report evaluation, MatchGate (DATA_SPEC §14). 40 Train products (10 dev, 30 test), 386 reviews; 386 swap pairs. Manifests frozen (hashes in DATA_SPEC).

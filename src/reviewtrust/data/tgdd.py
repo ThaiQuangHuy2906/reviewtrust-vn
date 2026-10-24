@@ -261,7 +261,17 @@ class TgddSource:
             doc = json.loads(raw.decode("utf-8"))
             if not isinstance(doc, dict) or doc.get("code") != 0:
                 code = doc.get("code") if isinstance(doc, dict) else None
-                raise AccessStopped("unexpected", f"review API answered code {code!r}; the source is stopped")
+                # the server's own error text (never user content) so that the stop can be diagnosed offline
+                said = " | ".join(
+                    str(doc.get(k))[:120]
+                    for k in ("messageTitle", "message", "errormessage")
+                    if isinstance(doc, dict) and doc.get(k)
+                )
+                raise AccessStopped(
+                    "unexpected",
+                    f"review API answered code {code!r} ({said or 'no message'}) for {ref.product_id}; "
+                    "the source is stopped",
+                )
             data = doc.get("data") or {}
             rows = []
             for c in data.get("comments") or []:

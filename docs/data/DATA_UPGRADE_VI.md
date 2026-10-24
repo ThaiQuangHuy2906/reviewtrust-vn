@@ -243,3 +243,73 @@ Không phải lỗi môi trường, URL, parser, JavaScript hay endpoint đổi:
 **Lựa chọn cho nhóm (cần quyết định, không tự làm):** (1) giữ Shopee ở trạng thái dừng và ghi hạn chế; (2) dùng chính pipeline này với Tiki — điều khoản Tiki không cấm đọc tự động, endpoint đã kiểm, nhưng D-33 đã khuyến nghị xin Tiki cho phép trước khi vượt quy mô nhỏ; (3) xin Shopee kênh dữ liệu chính thức.
 
 Lệnh tiếp tục khi có nguồn hợp lệ: `python -X utf8 -I scripts/shopee_extra.py collect configs/data/shopee_extra_v1.yaml data pilot` (tự resume), sau đó `audit`, `facts`, `finalize`, `export-annotation`.
+
+## 17. VietTrust-Extra v1: nhiều nguồn (24/10/2026, D-41)
+
+**Vai trò:** kho phát triển **không nhãn** (nhóm B ở §4): mở rộng độ phủ, chọn ứng viên gán nhãn, sau này làm điều kiện "thêm dữ liệu" (D-39). Không bao giờ là benchmark, fold, Dev/Test hay holdout. Phạm vi do nhóm quyết định sau khi Shopee bị dừng (D-40); **không trang nào cấp phép**. Nhóm chỉ dùng nội bộ, phi thương mại, không phân phối lại dòng dữ liệu.
+
+### 17.1 Khảo sát nguồn (quan sát bằng trình duyệt chưa đăng nhập, trước mọi request dữ liệu)
+
+| Nguồn | Review được tải thế nào | Quyết định | Lý do |
+|---|---|---|---|
+| Tiki | API JSON công khai (`/api/v2/reviews`), đã dùng cho Live; bộ lọc sao của trang gửi `sort=id\|desc,stars\|1\|3\|2` | **Thu** | robots.txt chỉ chặn `/api/v2/reviews/writable` và đường dẫn tài khoản; không thử thách |
+| Thế Giới Di Động | Trang đánh giá gọi `POST api.thegioididong.com/.../Comment/Product/Code`, `pageIndex` 0, `pageSize` 20; `score` 0 (mặc định), 1, 2, 3 (lọc sao) — cả bốn giá trị đều quan sát được | **Thu** | robots.txt `www` cho phép trang danh mục/sản phẩm, `Crawl-delay: 5`; máy chủ API không có robots.txt; không thử thách |
+| FPT Shop | Trang sản phẩm render sẵn điểm và 1–2 bình luận; cuộn và mở mục đánh giá không phát sinh request review; không có nút "xem thêm" | Không thu | ~1 review cho mỗi trang 1,2 MB: quá ít so với số request |
+| CellphoneS | GraphQL `api.cellphones.com.vn`; ba trang điện thoại đều có 0 review nên không thấy request danh sách review | Không thu (chưa kiểm chứng) | Không quan sát được endpoint; trang còn gọi truy vấn `subscriptions` trả tên và số điện thoại khách hàng — không bao giờ gọi |
+| Hoàng Hà Mobile | `POST /ajax/review` | Không thu | robots.txt chặn `/Ajax/`; chính site dùng cả `/Ajax/…` và `/ajax/…` cho cùng thư mục nên coi là bị chặn |
+| Lazada | Trang tìm kiếm và sản phẩm tải được, không thử thách; danh sách review lấy qua request `mtop` có chữ ký (`sign=…`, `AntiCreep=true`, `isSec=1`) | Không thu | Script phải tự sinh chữ ký (D-41 cấm); điều khiển trình duyệt lật trang hay chụp màn hình + OCR là đi vòng qua biện pháp chống thu thập |
+| Shopee | (D-40) màn đăng nhập ở tìm kiếm, CAPTCHA ở trang chủ | Không thu | Điều kiện dừng |
+
+Bằng chứng riêng tư: `data/external/<nguồn>/v1/probe/` (ảnh chụp trang, log console; **có thể chứa tên người đánh giá hiển thị công khai — không chia sẻ, nên xóa sau khi xong đồ án**). Bản JSON phản hồi review TGDĐ trong thư mục probe đã được thay các trường tên, nội dung, ngày mua bằng `<removed>`.
+
+### 17.2 Điều khoản sử dụng (đọc ngày 24/10/2026)
+
+| Trang | Cách đọc | Nội dung liên quan |
+|---|---|---|
+| Tiki — [Điều khoản sử dụng](https://hotro.tiki.vn/knowledge-base/post/850-dieu-khoan-su-dung) | Đọc trực tiếp (D10 23/10, D-33 24/10) | Không có điều khoản về robot hay đọc tự động; điều 5 về sở hữu trí tuệ. D-33 kết luận: thu thập lớn hơn điều kiện D10 (20 sản phẩm, 300 review) **cần Tiki cho phép bằng văn bản trước** — nhóm chưa có văn bản này (thư mẫu ở §12, chưa gửi); Tiki-Extra chạy theo quyết định của nhóm trong D-41 |
+| Thế Giới Di Động — [Thỏa thuận sử dụng trang MXH](https://www.thegioididong.com/thoa-thuan-su-dung-trang-mxh) (áp dụng cho bình luận, đánh giá) | Đọc trực tiếp | 4.f: không "tái bản, sao chụp, bán, bán lại hoặc lợi dụng **vì các mục đích thương mại**" nội dung bài viết, bình luận khi chưa được cho phép bằng văn bản; 4.k: không "sao chép, truyền bá, phân phối, cung cấp … **cho bên thứ ba**" khi chưa được đồng ý; 7.3: không dùng nội dung không phải của mình khi chưa xin phép chủ sở hữu. Không có điều khoản về robot |
+| Lazada — [Terms of Use](https://www.lazada.vn/terms-of-use/) | Kết quả tìm kiếm giới hạn tên miền (chưa đọc trực tiếp) | Bản tiếng Anh cấm phần mềm khai thác/cào dữ liệu và bot tự động |
+| FPT Shop — [Điều khoản](https://fptshop.com.vn/ho-tro/tos) | Kết quả tìm kiếm giới hạn tên miền | Cấm sao chép, phổ biến trái phép nội dung website |
+| CellphoneS — [Điều khoản sử dụng](https://cellphones.com.vn/dieu-khoan-su-dung-chinh-sach-bao-mat) | Kết quả tìm kiếm giới hạn tên miền | Cấm dùng cho mục đích thương mại khi chưa có văn bản cho phép; cấm chương trình can thiệp hệ thống hay thay đổi cấu trúc dữ liệu |
+
+Đính chính (ghi trong D-41): câu "chỉ cho phép dùng cá nhân hoặc nội bộ phi thương mại" mà D-41 gán cho TGDĐ thực ra thuộc trang con `vieclam.thegioididong.com`; điều khoản chính của TGDĐ là thỏa thuận ở bảng trên.
+
+### 17.3 Quy tắc truy cập (cứng, kiểm bằng test)
+
+- Đọc robots.txt của mọi host ở đầu mỗi lượt; **kiểm từng URL trước khi gửi** (hỗ trợ `*`, `$`, luật dài nhất thắng, `Allow` thắng khi hòa); URL bị chặn thì dừng nguồn chứ không gửi. Áp dụng `Crawl-delay` nếu lớn hơn 3 s (TGDĐ: 5 s cho mọi request).
+- Một luồng mỗi nguồn; User-Agent nghiên cứu ghi rõ mục đích; không cookie, không tài khoản, không proxy, không giải CAPTCHA, không chữ ký giả hay phát lại, không đoán endpoint hay tham số (TGDĐ: không bao giờ gửi `pageIndex` > 0 vì chưa quan sát được).
+- Dừng nguồn khi gặp HTTP 401/403, trang thử thách, màn đăng nhập, URL bị robots chặn, API TGDĐ trả `code` ≠ 0; 429 chờ `Retry-After` một lần rồi dừng nếu lặp lại. Ngân sách: ≤ 2,000 request, ≤ 240 phút mỗi nguồn.
+- Quyền riêng tư khi nhận dữ liệu: phản hồi review được rút gọn **trước khi ghi đĩa** còn ID review (chỉ lưu dạng băm trong bản ghi), nội dung (che SĐT, email, URL), số sao, thời điểm. Không ghi tên, ID người dùng, ảnh đại diện, ảnh/video, ngày mua, giới tính, phản hồi của shop.
+- Loại trừ trước khi gửi request: sản phẩm Tiki của mọi phiên bản Live và **950 sản phẩm Tiki trong benchmark ViSpamReviews** (mọi split, theo ID trong URL), sản phẩm quảng cáo, sản phẩm mà danh sách đã cho thấy dưới 5 review; review đã giữ ở sản phẩm khác (biến thể dung lượng dùng chung review) bị bỏ.
+
+### 17.4 Kết quả (số đếm từ `reproducibility/TIKI_EXTRA_V1_FACTS.json`, `TGDD_EXTRA_V1_FACTS.json`)
+
+| | Tiki-Extra v1 | TGDD-Extra v1 |
+|---|---|---|
+| Trạng thái | Xong, pool đã khóa (`pool.jsonl` SHA-256 `23cc7f5c…`) | **Dừng theo quy tắc** ở lượt bổ sung D-42: API review trả `code 10004` (không phải 0) sau 126 request; chưa khóa, có thể chạy tiếp khi nhóm quyết định |
+| Request (pilot + chính) | 37 + 445 = 482 / 2,000; 100% HTTP 200 | 40 + 529 = 569 / 2,000; 5 lỗi mạng tạm thời đã thử lại, 3 lần 404 là robots.txt của máy chủ API (không có file, một lần mỗi lượt) |
+| Sản phẩm (điện thoại / máy tính / phụ kiện) | 77 (2 / 30 / 45) — quota 25/30/45, thiếu 23 điện thoại vì danh mục 1789 không đủ sản phẩm có ≥ 5 review | 46 (21 / 12 / 13) — quota 35/30/35; 36 từ trang danh mục, 10 từ khung sitemap trước khi dừng |
+| Review (A / A+B / B) | **1,853** (1,432 / 254 / 167) | **666** (346 / 213 / 107) |
+| Số sao 1/2/3/4/5 | 236 / 57 / 128 / 201 / 1,231 | 137 / 72 / 115 / 71 / 271 |
+| Năm review | 2018–2026, đỉnh 2022 (606) | 2019–2026, chủ yếu 2025–2026 (485) |
+| Độ dài ký tự p10 / p50 / p90 | 3 / 36 / 113 | 12 / 69 / 266 |
+| Thứ tự "mới nhất" của A | Đúng: 0 / 1,660 cặp liền kề bị đảo | **Không theo thời gian**: 268 / 528 cặp bị đảo (A = 20 review đầu của view mặc định) |
+| Mô tả sản phẩm | 76 mô tả khác nhau (HTML → `description_text_v1`) | Tóm tắt schema.org (~150 ký tự), cờ `schema_org_summary` |
+| Audit chồng lấn: cách ly | 354 (19%): trùng nguyên văn ViSpamReviews Train 238 / Dev 129 / Test 191, Live 216, Eval/Anchor 4; 266 câu lặp trong pool (phần lớn là câu ngắn chung chung) | 53 (8%): Train 24 / Dev 11 / Test 13, Live 30, Eval/Anchor 1; 36 câu lặp trong pool |
+| Chỉ đánh dấu (không cách ly) | 87 review thuộc sản phẩm trùng **tên** với sản phẩm benchmark (khác ID), 6 trùng mô tả | — |
+| Review dùng được sau cách ly | 1,499 | 613 |
+| Lô gán nhãn xuất ra (nhãn để trống) | 100 review / 77 sản phẩm | 100 review / 46 sản phẩm |
+
+Tổng: **123 sản phẩm, 2,519 review không nhãn** (2,112 sau cách ly), chưa có nhãn người. Hai nguồn bổ sung nhau: Tiki giống miền ViSpamReviews (cùng sàn, nhiều câu ngắn, 66% năm sao); TGDĐ dài hơn, nhiều đánh giá thấp (49% từ 1–3 sao) và gần như không trùng benchmark — hữu ích để chọn ứng viên gán nhãn khó và kiểm tra lệch miền.
+
+**Giới hạn cần nói khi bảo vệ:** (1) không nguồn nào cấp phép; riêng Tiki, D-33 đã nói thu lớn hơn D10 cần văn bản cho phép — chưa có. (2) Đây không phải tập kiểm thử độc lập và chưa có nhãn; mọi dùng cho huấn luyện chờ D-39. (3) Mẫu A của TGDĐ không phải mẫu theo thời gian. (4) Tiki gần như không có điện thoại; tỷ lệ loại sản phẩm khác corpus. (5) TGDĐ dừng ở `code 10004` chưa rõ nghĩa — chạy tiếp cần một quyết định mới; adapter giờ ghi thông điệp lỗi của máy chủ để chẩn đoán.
+
+Tái lập (đã chạy): `python -X utf8 -I scripts/extra_pool.py collect configs/data/<nguồn>_extra_v1.yaml data pilot|main`, rồi `audit`, `facts`, `finalize`, `export-annotation … main 100`. Chạy lại đọc checkpoint và cache, không gửi lại request; dữ liệu mới trên web sẽ khác, nên bản riêng tư phải được sao lưu.
+
+### 17.5 Bộ dữ liệu công khai thay cho Lazada/Shopee (ứng viên, chưa dùng)
+
+| Bộ | Nội dung | Giấy phép | Đánh giá |
+|---|---|---|---|
+| [Shopee Vietnamese Product Reviews Sentiment](https://www.kaggle.com/datasets/dduongdev/shopee-vietnamese-product-reviews-sentiment) (Kaggle, cập nhật 24/03/2026) | ~10,000 review Shopee 01/2023–03/2026; trường `id`, `review`, `rating`, `label` (tích cực/tiêu cực); có tập tăng cường với ID lặp | Apache 2.0 (người đăng ghi) | Không có tên/mô tả/danh mục sản phẩm → không lọc được nhóm điện tử, không dùng cho M5, không kiểm soát rò rỉ theo nhóm sản phẩm; phải bỏ bản tăng cường; nguồn gốc là crawl Shopee (điều khoản Shopee cấm), giấy phép của người đăng không giải quyết điều đó. Nếu nhóm muốn dùng: chỉ làm kho không nhãn cho EDA ngôn ngữ không chuẩn, sau audit chồng lấn |
+| ViCloABSA (PACLIC 2024), ABSA son môi (PACLIC 2022) | Review Shopee quần áo / mỹ phẩm | Chưa ghi rõ | Ngoài miền điện tử của dự án |
+| UIT-ViOCD | 5,485 review, phát hiện phàn nàn | CC BY-NC-SA 4.0 | Đã audit, không dùng (DATA_SPEC §17) |

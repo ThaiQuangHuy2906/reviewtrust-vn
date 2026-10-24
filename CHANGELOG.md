@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — 2026-10-24 (branch `data/extra-pool-v1-20261024`)
+
+### Added
+
+- D-41/D-42: VietTrust-Extra v1, a multi-source unlabelled development pool (never Test or holdout; no site granted permission). Rule files `configs/data/tiki_extra_v1.yaml` and `tgdd_extra_v1.yaml` committed before each pilot. Tiki-Extra: 77 products, 1,853 reviews, frozen; TGDD-Extra: 46 products, 666 reviews, stopped by rule when the review API answered `code` 10004. FPT Shop, CellphoneS, Hoàng Hà and Lazada observed and not collected (reasons in D-41). Counts: `reproducibility/TIKI_EXTRA_V1_FACTS.json`, `TGDD_EXTRA_V1_FACTS.json`; doc `docs/data/DATA_UPGRADE_VI.md` §17.
+- `access.py`: robots.txt rules (wildcards, `$`, longest match) checked before every request, `read_robots`, POST, `DiskCache`, urllib fetch, policy from the rule file; `tiki_extra.py`, `tgdd.py` (category pages, JSON-LD, review views, seeded sitemap frame), `protected.py`; `scripts/extra_pool.py` (plan, collect, audit, facts, finalize, export-annotation; request cap counted over all runs); `extra_pool.py`: product exclusion, listed-count skip, cross-product duplicate key, page caps.
+
+### Fixed
+
+- `ruff` `extend-exclude = ["data"]` also excluded `src/reviewtrust/data/`, so CI never linted the data package; anchored to `./data` and the 102 findings fixed (formatting, docstring wrapping, `StrEnum`, `itertools.pairwise`; no behaviour change).
+- D-41's terms-of-use basis corrected (site-restricted searches, not direct reads; Thế Giới Di Động's agreement read directly).
+
 ## Unreleased — 2026-10-24 (branch `data/shopee-extra-v1-20261024`)
 
 ### Added
