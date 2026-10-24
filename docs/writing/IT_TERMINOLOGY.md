@@ -2,7 +2,7 @@
 
 Đây là "company glossary / terminology database" mà ASD-STE100 Issue 9 yêu cầu dùng cùng từ điển: TN và TV thường nằm trong danh mục của tổ chức (Rule 1.1, tr. 1-1-2), và STE đưa các nhóm để chọn TN, TV đưa vào danh mục đó (Rule 1.5, tr. 1-1-5; Rule 1.12, tr. 1-1-13). Danh mục áp dụng cho văn bản tiếng Anh theo [STE_POLICY_VI.md](STE_POLICY_VI.md).
 
-**Trạng thái của toàn bộ danh mục: `REQUIRES-REVIEW`** — đây là đề xuất ngày 2026-10-25; nhóm duyệt và sửa qua pull request. Tra từ điển làm thủ công trên PDF Issue 9; mỗi mục ghi số trang in.
+**Trạng thái: áp dụng từ D-47 (2026-10-25).** Chủ dự án giao quyền quyết định các mục còn chờ duyệt. Nhóm sửa danh mục qua pull request. Các mục có cột "Lưu ý" vẫn cần dùng đúng ngữ cảnh ghi ở đó. Tra từ điển làm thủ công trên PDF Issue 9; mỗi mục ghi số trang in.
 
 ## 1. Cách dùng
 
@@ -75,11 +75,11 @@ Nhóm 2 (tr. 1-1-14): a) nhập và xuất; b) giao diện và ứng dụng; c) 
 | clone, check out, commit, merge | 2 c | Không có trong Part 2 | Thuật ngữ Git |
 | push | 2 c | PUSH (v) approved chỉ với nghĩa tác dụng lực (tr. 2-1-P18) | Nghĩa Git khác nghĩa approved (Rule 1.3): chỉ dùng trong ngữ cảnh Git, ưu tiên ghi lệnh `git push` |
 | tag | 2 c | TAG (v) approved: "gắn thẻ lên" (tr. 2-1-T1) | Nghĩa Git `git tag` phù hợp |
-| run (a script, a command, a test) | 2 c | *run (v)* **not approved** (tr. 2-1-R17); không có trong ví dụ nhóm 2 | `REQUIRES-REVIEW`. Giữ vì *run* là thuật ngữ cốt lõi của dự án (run ID, run record) và để nhất quán (Rule 1.11, 9.4) |
-| freeze | 2 c | FREEZE (v) approved chỉ với nghĩa vật lý (tr. 2-1-F13) | `REQUIRES-REVIEW`. Nghĩa dự án: chốt một artifact, không đổi nữa và ghi hash (manifest, mẫu, `design-freeze`) |
-| deploy | 2 c | DEPLOY (v) approved: "đưa từ vị trí cất giữ vào hoạt động" (tr. 2-1-D7) | `REQUIRES-REVIEW`: nghĩa phần mềm gần nhưng không trùng nghĩa approved |
+| run (a script, a command, a test) | 2 c | *run (v)* **not approved** (tr. 2-1-R17); không có trong ví dụ nhóm 2 | Dùng (D-47) vì *run* là thuật ngữ cốt lõi của dự án (run ID, run record) và để nhất quán (Rule 1.11, 9.4). Lưu ý: chỉ cho script, lệnh, test, lượt huấn luyện |
+| freeze | 2 c | FREEZE (v) approved chỉ với nghĩa vật lý (tr. 2-1-F13) | Dùng (D-47). Lưu ý: nghĩa dự án là chốt một artifact, không đổi nữa và ghi hash (manifest, mẫu, `design-freeze`) |
+| deploy | 2 c | DEPLOY (v) approved: "đưa từ vị trí cất giữ vào hoạt động" (tr. 2-1-D7) | Dùng (D-47). Lưu ý: chỉ cho việc đưa image lên môi trường chạy |
 | train, fine-tune, tokenize, segment, annotate | 3 a | Không có trong Part 2 | Thuật ngữ học máy |
-| redact | 2 b | Không có trong Part 2 | `REQUIRES-REVIEW`: che thông tin cá nhân trong hình và slide |
+| redact | 2 b | Không có trong Part 2 | Dùng (D-47). Lưu ý: chỉ cho việc che thông tin cá nhân trong ảnh chụp, hình và slide |
 
 ## 4. Từ không dùng như TV vì có từ approved
 
@@ -121,7 +121,9 @@ Trong văn bản mới không phải spec: MUST cho yêu cầu, CAN cho khả n�
 
 ## 6. Chính tả (Rule 1.14)
 
-Rule 1.14 (tr. 1-1-17) yêu cầu chính tả Mỹ, trừ khi có chỉ thị chính thức khác. Repo chưa có chỉ thị như vậy và đang trộn hai kiểu. Số lần xuất hiện (chuỗi con, không phân biệt hoa thường) trong 11 tệp tiếng Anh ngày 2026-10-25:
+Rule 1.14 (tr. 1-1-17) yêu cầu chính tả Mỹ, trừ khi có chỉ thị chính thức khác. **Quyết định D-47: dùng chính tả Mỹ** cho văn xuôi tiếng Anh. Không đổi: code span, lệnh, URL, khóa JSON/YAML (ví dụ `labelled_by_humans`, `"licence"` trong facts và config), code Python, trích dẫn nguyên văn, `CHANGELOG.md`, các mục cũ của `decisions.md`, `docs/history/`, `docs/proposal/` và tài liệu tiếng Việt.
+
+Trước D-47, số lần xuất hiện (chuỗi con, không phân biệt hoa thường) trong 11 tệp tiếng Anh là:
 
 | Anh | Mỹ |
 |---|---|
@@ -131,7 +133,7 @@ Rule 1.14 (tr. 1-1-17) yêu cầu chính tả Mỹ, trừ khi có chỉ thị ch
 | analyse 3 | analyze 11 (gồm API path `/api/v1/analyze`, là định danh, không đổi) |
 | behaviour 5 | behavior 1 |
 | normalis- 0 | normaliz- 28 |
-| optimis- 1 | optimiz- 5 |
+| optimis- 0 (lần đếm cũ là chữ *optimistic*, không phải chính tả Anh) | optimiz- 5 |
 | modelling 2 | modeling 0 |
 
-`REQUIRES-REVIEW`: nhóm chọn một kiểu và ghi vào `decisions.md`. Trong lúc chờ: giữ chính tả của văn bản hiện có; văn bản mới dùng chính tả Mỹ, trừ thuật ngữ đã cố định trong tài liệu kiểm soát (ví dụ *licence* trong DATA_SPEC §11).
+D-47 đổi 73 dòng trong 10 tệp (*labelled* → *labeled*, *licence* → *license*, *summarises* → *summarizes*, *behaviour* → *behavior*, *modelling* → *modeling*, *analysed* → *analyzed*, *recognise* → *recognize*, *favours* → *favors*, *defence* → *defense*, và *analyses* khi là động từ). Sau D-47, văn xuôi của 11 tệp không còn dạng chính tả Anh nào trong danh sách trên. Danh từ số nhiều *analyses* giữ nguyên vì đúng chính tả Mỹ.

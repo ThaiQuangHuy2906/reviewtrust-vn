@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — 2026-10-25 (STE review items, D-47)
+
+### Changed
+
+- D-47: the review items of the D-46 audit are applied (`docs/writing/STE_AUDIT.md` section 11). Binding documents get changes of sentence structure and punctuation only: AGENTS rule 7, PROJECT_SPEC §6.3 and §7, ML_SPEC §7.1, SYSTEM_SPEC §3.6 and §9.3, dataset card B5. The clauses, numbers, conditions and normative words do not change.
+- American spelling (ASD-STE100 Rule 1.14) in the English prose of 10 files, 73 lines. Code, keys, quotations, history files and Vietnamese documents do not change.
+- `docs/writing/IT_TERMINOLOGY.md` is adopted. `CONTRIBUTING.md`: a pull-request review is optional, because the branch protection of `main` requires 0 approvals.
+
+### Fixed
+
+- `README.md` quick start asked for a freeze of the fold manifests, but ROADMAP D04 froze them on 2026-10-24. It now refers to step 4 of `data/README.md`.
+- `data/README.md` step 7: check out the pinned ViLexNorm commit, because the scripts check the hash of each file. Step 4 names the printed SHA-256 values. The redaction rule follows DATA_SPEC §11 (order codes, screenshots).
+
 ## Unreleased — 2026-10-25 (English writing policy, D-46)
 
 ### Added

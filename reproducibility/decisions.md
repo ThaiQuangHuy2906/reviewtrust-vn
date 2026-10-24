@@ -231,6 +231,14 @@ Template for a new entry:
 - Affects: `data/README.md`, `models/README.md` and `reproducibility/README.md` get changes of structure and wording, with the same meaning. `README.md` and `CONTRIBUTING.md` get links to the policy. `.gitignore` gets the pattern `ASD-STE100*.pdf`. There is no change to code, data, models, metrics, protocols or API.
 - Evidence: `docs/writing/STE_AUDIT.md` (rule and printed page for each change, check results).
 
+### D-47 — STE review items applied, American spelling, optional pull-request review
+- Date / owner: 2026-10-25 / Thái Quang Huy ("Sửa hết cho tôi đi … làm tốt nhất": the owner delegated the open review items), implemented with an AI coding assistant.
+- Context: The D-46 audit left review items (`docs/writing/STE_AUDIT.md` sections 5 and 7) and one open choice of spelling (ASD-STE100 Rule 1.14).
+- Decision: Apply the fixes in `STE_AUDIT.md` section 11. These include changes of sentence structure and punctuation in binding documents (AGENTS rule 7, PROJECT_SPEC §6.3 and §7, ML_SPEC §7.1, SYSTEM_SPEC §3.6 and §9.3, dataset card B5). The clauses, numbers, conditions and normative words stay the same. English prose uses American spelling. Code, JSON/YAML keys, quotations, history files and Vietnamese documents do not change. The project terminology list (`docs/writing/IT_TERMINOLOGY.md`) is adopted. The README quick start no longer asks for a freeze of the fold manifests, because ROADMAP D04 froze them on 2026-10-24. A review of a pull request is optional, because the branch protection of `main` requires 0 approvals. The checks of CONTRIBUTING section 3 still apply.
+- Alternatives considered: (a) British spelling as the project directive. Rejected, because STE and its dictionary use American spelling (Merriam-Webster), and the repository already used American forms such as "normalized" and "analyze". (b) Keep the review items open. Rejected, because the owner asked for a decision.
+- Affects: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `data/README.md`, `models/README.md`, `reproducibility/README.md`, `docs/PROJECT_SPEC.md`, `docs/DATA_SPEC.md`, `docs/ML_SPEC.md`, `docs/SYSTEM_SPEC.md`, `docs/REFERENCES.md`, `docs/data/DATASET_CARDS.md`, `docs/writing/`. There is no change to code, data, models, metrics, protocols or API.
+- Evidence: `docs/writing/STE_AUDIT.md` section 11 (each change with its rule and page, check results).
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

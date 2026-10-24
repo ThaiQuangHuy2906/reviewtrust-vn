@@ -1,6 +1,6 @@
 # Audit tài liệu tiếng Anh theo ASD-STE100 Issue 9
 
-Ngày 2026-10-25 · quyết định D-46 · chính sách: [STE_POLICY_VI.md](STE_POLICY_VI.md) · thuật ngữ: [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md). Số dòng trong bảng là số dòng **trước khi sửa** (commit `984545a`).
+Ngày 2026-10-25 · quyết định D-46 (mục 1–9) và D-47 (mục 10–11) · chính sách: [STE_POLICY_VI.md](STE_POLICY_VI.md) · thuật ngữ: [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md). Số dòng trong bảng là số dòng **trước khi sửa** (commit `984545a`).
 
 ## 1. Baseline
 
@@ -194,11 +194,71 @@ Các lệnh chạy bằng Python 3.11.9 trong `.venv` của dự án. Không dù
 - `REQUIRES-REVIEW`: F4–F6, F8, F11, F12, F14, F17–F19, M3, M7, R1–R5, S1–S8 và toàn bộ IT_TERMINOLOGY.md.
 - `EXCLUDED`: các tệp ở mục 3 có quyết định `EXCLUDE`, tài liệu tiếng Việt, code và văn bản máy đọc.
 
-## 10. Rủi ro và việc còn mở
+## 10. Rủi ro và việc còn mở (sau D-47)
 
-1. Danh mục TN, TV là đề xuất; nhóm cần duyệt (đặc biệt *run*, *freeze*, *deploy*, *push*).
-2. Chính tả Anh hay Mỹ (Rule 1.14): cần một quyết định trong `decisions.md`.
-3. R1: nội dung câu "freeze the fold manifests" trong README cần nhóm xác nhận.
-4. F8 và F14 là vấn đề đúng kỹ thuật của hướng dẫn tái lập, không phải lỗi STE.
-5. S1–S7 cần PR riêng, có người phụ trách nội dung duyệt.
-6. Số liệu heuristic là ước lượng. Dự án không có công cụ kiểm tra STE chính thức và chưa có người đã qua đào tạo STE duyệt lại.
+1. Phần lớn văn xuôi của các spec chưa được viết lại theo STE. Sau D-47 còn (ước lượng heuristic): `AGENTS.md` 23 dấu `;`, `docs/PROJECT_SPEC.md` 46, `docs/DATA_SPEC.md` 94, `docs/ML_SPEC.md` 138, `docs/SYSTEM_SPEC.md` 92, `docs/data/DATASET_CARDS.md` 82. D-46 đã bác phương án viết lại toàn bộ. Chỉ sửa từng đoạn, khi người phụ trách nội dung đọc lại đoạn đó.
+2. Một số từ chưa approved được giữ có chủ đích vì thay sẽ đổi nghĩa (*identical*, *instead*, *match*, *derived*, *refuses*, *overwrite*). Danh sách và lý do ở [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 4.
+3. *must*, *should*, *may* trong spec giữ nguyên (S8).
+4. Số liệu heuristic là ước lượng. Dự án không có công cụ kiểm tra STE chính thức và chưa có người đã qua đào tạo STE duyệt lại.
+
+## 11. Cập nhật D-47
+
+Chủ dự án giao quyền quyết định các mục `REQUIRES-REVIEW` của mục 5 và 7. Bảng dưới ghi quyết định cho từng mục. Số dòng là số dòng trước D-47.
+
+| Mục | Quyết định | Căn cứ |
+|---|---|---|
+| F4 | `KEEP` | STE cho phép cặp hành động liền nhau như "Remove and discard the seal" (tr. 1-5-2); tách bước sẽ đổi số bước mà IMPLEMENTATION_PLAN tham chiếu |
+| F5 | `FIX`: "Make sure that the archive and file SHA-256 values are the same as the values in DATA_SPEC §2." | *verify* → MAKE SURE (2-1-V2). "Are the same as" giữ nghĩa so khớp chính xác |
+| F6 | `FIX`: tách thành "Run …" và "Make sure that `data/DATA_FACTS.check.json` is the same as `reproducibility/DATA_FACTS.json` (…)" | *confirm* (2-1-C16), GR-3 (1-9-11). Khớp README Quick start ("must equal") và IMPLEMENTATION_PLAN ("giống từng byte") |
+| F8 | `FIX`: script in SHA-256 của mỗi manifest và ghi lại `reproducibility/folds.md`; so các giá trị in ra với cột Assignments SHA-256 | Đúng kỹ thuật: `scripts/make_folds.py` in JSON `sha256` (canonical SHA-256 của ánh xạ row → fold) và ghi tệp tóm tắt |
+| F11 | `FIX`: "We collected VietTrust-Live …" | 3.6 Method 4 (1-3-8); *already* (2-1-A12) |
+| F12 | `KEEP` *instead* | Giữ nghĩa "đừng chạy lại để kiểm tra" |
+| F14 | `FIX`: thêm `git -C data/external/ViLexNorm checkout 1070c6b9b00830fad278f48d9797df9ae1c942ac`; ghi tên ba tệp ViOCD và revision đầy đủ | Đúng kỹ thuật: `src/reviewtrust/data/fingerprints.py` ghim commit và hash từng tệp; các script đọc tệp kiểm tra hash |
+| F17 | `KEEP` *derived* | Thuật ngữ pháp lý (dữ liệu phái sinh), DATA_SPEC §11 dùng cùng từ |
+| F18 | `FIX`: thêm *order codes*, *screenshots* và trỏ tới DATA_SPEC §11 | DATA_SPEC kiểm soát dữ kiện dữ liệu |
+| F19 | *run* là TV của dự án | [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 3 |
+| M3 | `KEEP` | Câu yêu cầu runtime, nghĩa rõ |
+| M7, R5 | `FIX`: chính tả Mỹ | Rule 1.14 (1-1-17) |
+| R1 | `FIX`: README nêu manifest đã đóng băng (ROADMAP D04) và trỏ tới bước 4 của `data/README.md` để tạo lại đúng các tệp đó; các việc tiếp theo thành danh sách dọc; "For the course milestones, refer to PROJECT_SPEC §10." | 4.1 (1-4-2: thông tin phải chính xác); 4.2; 4.3; 5.2 |
+| R2, R3 | `FIX` dấu câu: dấu `;` thành dấu chấm, chữ giữ nguyên. *may* trong cảnh báo khoa học giữ nguyên: nghĩa khả năng, và câu cảnh báo phải giữ nguyên trong báo cáo | 8.1 (1-8-2) |
+| R4 | `FIX`: *via* → *through* | 2-1-V2 |
+| S1 | `FIX`: SYSTEM_SPEC §9.3, vẫn 6 bước; tân ngữ "the image", "a local container from the image" | 8.1; 4.2; 5.2; GR-1 |
+| S2 | `FIX`: AGENTS rule 7 bỏ `;`; "Its test subset" → "The VietTrust-Eval test subset" | 8.1; GR-3 (1-9-11) |
+| S3, S6, S7 | `FIX`: danh sách dọc, từng mệnh đề giữ nguyên (PROJECT_SPEC §7 Scientific và Engineering, ML_SPEC §7.1, SYSTEM_SPEC §3.6) | 4.3 (1-4-4); 6.3 (1-6-4); 8.1 |
+| S4, S5 | `FIX`: *i.e.* → *that is*; *e.g.* → *for example* | GR-6 (1-9-12) |
+| S8 | `KEEP` | Đổi từ chuẩn mực sẽ đổi mức bắt buộc |
+
+Sửa thêm: README dòng 88 ("aspect × sentiment on UIT-ViSD4SA, in-domain test on VietTrust-Eval") và dòng 98 ("Java, used by PhoBERT and the TF-IDF word branch") bỏ dấu `;`. CONTRIBUTING mục 2: review không bắt buộc, đúng với branch protection của `main` (0 lượt duyệt).
+
+**Chính tả (Rule 1.14):** 73 dòng trong 10 tệp. Các cặp từ: *labelled* → *labeled* (24), *unlabelled* → *unlabeled* (18, gồm chữ hoa đầu), *licence(s)* → *license(s)* (16), *labelling* → *labeling* (6), *summarise(s)* → *summarize(s)* (5), *behaviour(al)* → *behavior(al)* (5), *modelling* → *modeling* (2), *analyses* (động từ) → *analyzes* (2), *relabelled*, *recognise*, *favours*, *defence*, *analysed* (mỗi từ 1). Chỉ đổi văn xuôi; không đổi code span, URL, khóa, code, tài liệu lịch sử và tài liệu tiếng Việt.
+
+**Kiểm tra giữ nghĩa:** không đổi lệnh có sẵn, hash, số, nhãn hay liên kết; chỉ thêm một lệnh `git checkout` (F14) và tên tệp ViOCD lấy từ `fingerprints.py`. Các danh sách dọc giữ nguyên từng mệnh đề và thứ tự. Không validator, test hay tài liệu nào phụ thuộc vào các câu đã đổi. Bản tiếng Việt của bước rollback (IMPLEMENTATION_PLAN) có cùng nghĩa.
+
+**Chỉ số heuristic sau D-47:**
+
+| Tệp | `;` | câu > 20 từ | câu > 25 từ |
+|---|---:|---:|---:|
+| `README.md` | 0 trong văn xuôi tiếng Anh | 14 | 8 |
+| `AGENTS.md` | 23 | 10 | 0 |
+| `data/README.md` | 0 | 0 | 0 |
+| `models/README.md` | 0 | 0 | 0 |
+| `reproducibility/README.md` | 0 | 0 | 0 |
+| `docs/PROJECT_SPEC.md` | 46 | 30 | 17 |
+| `docs/ML_SPEC.md` | 138 | 92 | 59 |
+| `docs/SYSTEM_SPEC.md` | 92 | 35 | 21 |
+
+**Kiểm tra sau D-47** (Python 3.11.9, `.venv`):
+
+| Lệnh | Kết quả |
+|---|---|
+| `git diff --check` | PASS |
+| `python -I scripts/validate_docs.py .` | PASS — 472 pass, 0 fail |
+| `ruff check .` | PASS |
+| `mypy src` | PASS (29 tệp) |
+| `pytest -q -m "not data and not java and not slow and not network"` | PASS — 121 pass, 7 deselected |
+
+**Trạng thái sau D-47:**
+
+- `VERIFIED-ISSUE9`: thêm các yêu cầu cụ thể của F5, F6, F11, M7, R1–R5, S1–S7, mỗi yêu cầu theo rule và trang trong bảng trên.
+- F8, F14, F18: sửa vì đúng kỹ thuật và nhất quán với DATA_SPEC, không phải yêu cầu của STE.
+- Vẫn **không công bố** tệp nào tuân thủ STE đầy đủ (mục 10).
