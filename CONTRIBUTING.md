@@ -13,6 +13,8 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 
 Khi đã có `pyproject.toml` (việc D02 trong [ROADMAP](docs/ROADMAP.md)), cài bằng `pip install -e ".[ml,serve,dev]"` (xem IMPLEMENTATION_PLAN mục 3.1 và việc D02). Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).
 
+**Lưu ý Windows (D-35):** với Python 3.11, `pip install -e .` báo lỗi `UnicodeEncodeError` khi đường dẫn thư mục repo có chữ tiếng Việt (setuptools ghi tệp `.pth` theo bảng mã ANSI). Không cần cài editable: `pytest` đã tự thêm `src/` (`pythonpath` trong `pyproject.toml`), các script trong `scripts/` tự thêm `src/` vào `sys.path`; chỉ cần cài các gói ghim (`pip install pyyaml==6.0.3` và nhóm `dev` trong `pyproject.toml`). Tệp `.gitattributes` giữ LF cho JSON/YAML/Python để so hash facts từng byte trên Windows.
+
 ## 2. Nhánh và commit
 
 - `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR) có ít nhất một người review.

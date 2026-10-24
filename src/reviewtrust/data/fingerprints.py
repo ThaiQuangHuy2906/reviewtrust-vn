@@ -61,6 +61,7 @@ SAMPLE_MANIFESTS: Mapping[str, str] = {
 LIVE_DATASETS: Mapping[str, str] = {
     "v1": "3768cb000acb25c71bc18ff77d4be3545a64b248e45ebd56e2bc20cdb585684a",
     "v2": "ff2d770d6973ec8bdb343f8bb5d4fb140b8c71ff766bff9e79d5c9b0b2ad5506",  # empty by rule (D-33)
+    "v3": "9aa6e75a248f4e93bb8f52fe44c942a29815090cfbdf081388cb122a7501893a",  # 4 products, 37 reviews (D-34)
 }
 """Byte-level SHA-256 of each frozen VietTrust-Live version (DATA_SPEC §15.6). New versions are appended."""
 

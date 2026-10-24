@@ -193,7 +193,7 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 | **Ghép chéo (VietTrust-Swap)** | Gắn review của sản phẩm A vào sản phẩm B cùng tập rồi cho người gán nhãn xem có khớp không | Tạo đủ ví dụ sai sản phẩm để đo MatchGate; chỉ là stress test, không đo tần suất thật |
 | **Nhận định (claim)** | "Pin: 3/4 review khen" — chỉ hiện khi ít nhất 2 review nói cùng ý | Không bịa ưu/nhược điểm từ một review lẻ; không có điểm số sản phẩm |
 | **Mệnh đề bằng chứng** | Đoạn câu trong review nói lên nhận định đó | Khác với **giải thích theo từ** (occlusion): cái sau nói từ nào làm mô hình spam đổi xác suất |
-| **Oracle (P\*)** | Định tuyến bằng nhãn spam thật thay vì dự đoán | Cho biết bộ lọc hoàn hảo giúp báo cáo tới đâu — mức trần để so với P1; chỉ là oracle của nhãn spam, oracle của khớp sản phẩm là P1+R\* |
+| **Oracle (P\*)** | Định tuyến bằng nhãn spam thật thay vì dự đoán | Cho biết bộ lọc hoàn hảo giúp báo cáo tới đâu — mốc tham chiếu để so với P1 (không phải cận trên bảo đảm, ML_SPEC §17.1); chỉ là oracle của nhãn spam, oracle của khớp sản phẩm là P1+R\* |
 | **Occlusion** | Che từng từ, xem xác suất thay đổi bao nhiêu | Giải thích "từ nào ảnh hưởng", **không phải** "vì sao người viết spam" |
 | **Bootstrap theo cụm** | Lấy mẫu lại theo sản phẩm nhiều lần để ước lượng sai số | Cho khoảng tin cậy trung thực khi review cùng sản phẩm không độc lập |
 | **Cohen's κ** | Mức đồng ý giữa hai người gán nhãn sau khi trừ phần trùng do may rủi | Cho biết mức tin cậy của nhãn VietTrust-Eval |

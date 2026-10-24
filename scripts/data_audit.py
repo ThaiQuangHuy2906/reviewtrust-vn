@@ -172,8 +172,10 @@ def main(data: Path, out: Path) -> None:
         dup[f"live_{v}_within"] = exact_duplicates_within(live_text)
         dup[f"live_{v}_to_vispam"] = _against_vispam(live_text, bench)
         dup[f"live_{v}_to_visd4sa"] = _pair(live_text, all_uit)
-    if {"v1", "v2"} <= set(lives):
-        dup["live_v2_to_v1"] = _pair([r["text"] for r in lives["v2"].reviews], [r["text"] for r in lives["v1"].reviews])
+    versions = list(lives)
+    for i, v in enumerate(versions):
+        for w in versions[:i]:
+            dup[f"live_{v}_to_{w}"] = _pair([r["text"] for r in lives[v].reviews], [r["text"] for r in lives[w].reviews])
     report["duplicates"] = dup
 
     # 5. Product-level leakage
@@ -188,9 +190,13 @@ def main(data: Path, out: Path) -> None:
             "product_id_in_vispam": sum(str(p["product_id"]) in corpus_ids for p in ds.products),
             "normalized_name_in_vispam": sum(any(n in names_by_split[s] for s in splits) for n in live_names)} | {
             f"normalized_name_in_vispam_{s}": sum(n in names_by_split[s] for n in live_names) for s in splits}
-    if {"v1", "v2"} <= set(lives):
-        ids_v1 = {p["product_id"] for p in lives["v1"].products}
-        products["live_v2_products_in_v1"] = sum(p["product_id"] in ids_v1 for p in lives["v2"].products)
+    for i, v in enumerate(versions):
+        for w in versions[:i]:
+            ids_w = {p["product_id"] for p in lives[w].products}
+            names_w = {normalize_description(p["name"]).lower() for p in lives[w].products}
+            products[f"live_{v}_products_in_{w}"] = sum(
+                p["product_id"] in ids_w or normalize_description(p["name"]).lower() in names_w
+                for p in lives[v].products)
     groups = product_groups(train)
     eval_rows = protected.eval_dev | protected.eval_test
     in_eval = train["row_id"].isin(eval_rows)

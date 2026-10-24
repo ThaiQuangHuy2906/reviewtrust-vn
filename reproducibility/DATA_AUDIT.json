@@ -503,6 +503,209 @@
     "Thiết Bị Số - Phụ Kiện Số": 10
    }
   },
+  "live_v2_reviews": {
+   "n": 0,
+   "counts": {
+    "not_nfc": 0,
+    "control_char": 0,
+    "zero_width": 0,
+    "nonstandard_space": 0,
+    "line_break": 0,
+    "html_remnant": 0,
+    "mojibake": 0,
+    "replacement_char": 0,
+    "empty_after_light": 0,
+    "no_letter_after_light": 0
+   },
+   "shares": {
+    "not_nfc": 0.0,
+    "control_char": 0.0,
+    "zero_width": 0.0,
+    "nonstandard_space": 0.0,
+    "line_break": 0.0,
+    "html_remnant": 0.0,
+    "mojibake": 0.0,
+    "replacement_char": 0.0,
+    "empty_after_light": 0.0,
+    "no_letter_after_light": 0.0
+   },
+   "chars": {},
+   "words": {}
+  },
+  "live_v2_descriptions": {
+   "n": 0,
+   "counts": {
+    "not_nfc": 0,
+    "control_char": 0,
+    "zero_width": 0,
+    "nonstandard_space": 0,
+    "line_break": 0,
+    "html_remnant": 0,
+    "mojibake": 0,
+    "replacement_char": 0,
+    "empty_after_light": 0,
+    "no_letter_after_light": 0
+   },
+   "shares": {
+    "not_nfc": 0.0,
+    "control_char": 0.0,
+    "zero_width": 0.0,
+    "nonstandard_space": 0.0,
+    "line_break": 0.0,
+    "html_remnant": 0.0,
+    "mojibake": 0.0,
+    "replacement_char": 0.0,
+    "empty_after_light": 0.0,
+    "no_letter_after_light": 0.0
+   },
+   "chars": {},
+   "words": {}
+  },
+  "live_v2_validation": {
+   "version": "v2",
+   "sha256": "ff2d770d6973ec8bdb343f8bb5d4fb140b8c71ff766bff9e79d5c9b0b2ad5506",
+   "products": 0,
+   "reviews": 0,
+   "reviews_per_product": {
+    "min": 0,
+    "median": 0,
+    "max": 0
+   },
+   "ratings": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "dates": {
+    "first": null,
+    "last": null
+   },
+   "review_chars": {
+    "p50": 0,
+    "p90": 0
+   },
+   "placeholders": {},
+   "same_text_repeated_within_product": 0,
+   "products_with_description": 0,
+   "tiki_categories": {}
+  },
+  "live_v3_reviews": {
+   "n": 37,
+   "counts": {
+    "not_nfc": 0,
+    "control_char": 0,
+    "zero_width": 0,
+    "nonstandard_space": 0,
+    "line_break": 2,
+    "html_remnant": 0,
+    "mojibake": 0,
+    "replacement_char": 0,
+    "empty_after_light": 0,
+    "no_letter_after_light": 0
+   },
+   "shares": {
+    "not_nfc": 0.0,
+    "control_char": 0.0,
+    "zero_width": 0.0,
+    "nonstandard_space": 0.0,
+    "line_break": 0.0541,
+    "html_remnant": 0.0,
+    "mojibake": 0.0,
+    "replacement_char": 0.0,
+    "empty_after_light": 0.0,
+    "no_letter_after_light": 0.0
+   },
+   "chars": {
+    "p50": 35.0,
+    "p90": 110.79999999999993,
+    "p99": 1006.48,
+    "max": 1036.0
+   },
+   "words": {
+    "p50": 7.0,
+    "p90": 25.999999999999986,
+    "p99": 226.84,
+    "max": 229.0
+   }
+  },
+  "live_v3_descriptions": {
+   "n": 4,
+   "counts": {
+    "not_nfc": 1,
+    "control_char": 0,
+    "zero_width": 0,
+    "nonstandard_space": 0,
+    "line_break": 4,
+    "html_remnant": 0,
+    "mojibake": 0,
+    "replacement_char": 0,
+    "empty_after_light": 0,
+    "no_letter_after_light": 0
+   },
+   "shares": {
+    "not_nfc": 0.25,
+    "control_char": 0.0,
+    "zero_width": 0.0,
+    "nonstandard_space": 0.0,
+    "line_break": 1.0,
+    "html_remnant": 0.0,
+    "mojibake": 0.0,
+    "replacement_char": 0.0,
+    "empty_after_light": 0.0,
+    "no_letter_after_light": 0.0
+   },
+   "chars": {
+    "p50": 1287.0,
+    "p90": 2834.6000000000004,
+    "p99": 3306.5599999999995,
+    "max": 3359.0
+   },
+   "words": {
+    "p50": 283.5,
+    "p90": 602.1,
+    "p99": 697.4099999999999,
+    "max": 708.0
+   }
+  },
+  "live_v3_validation": {
+   "version": "v3",
+   "sha256": "9aa6e75a248f4e93bb8f52fe44c942a29815090cfbdf081388cb122a7501893a",
+   "products": 4,
+   "reviews": 37,
+   "reviews_per_product": {
+    "min": 5,
+    "median": 9.0,
+    "max": 14
+   },
+   "ratings": {
+    "1": 2,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "5": 33
+   },
+   "dates": {
+    "first": "2025-02-07",
+    "last": "2026-10-02"
+   },
+   "review_chars": {
+    "p50": 35,
+    "p90": 92
+   },
+   "placeholders": {
+    "phone": 0,
+    "email": 0,
+    "url": 0
+   },
+   "same_text_repeated_within_product": 1,
+   "products_with_description": 4,
+   "tiki_categories": {
+    "Laptop - Máy Vi Tính - Linh kiện": 1,
+    "Thiết Bị Số - Phụ Kiện Số": 3
+   }
+  },
   "viocd": {
    "n": 5484,
    "counts": {
@@ -1173,6 +1376,7 @@
     "pairs": 447,
     "rows_a_matched": 138,
     "rows_b_matched": 141,
+    "rows_involved_if_same_collection": 216,
     "near_pairs_with_different_labels": 18
    }
   },
@@ -1189,7 +1393,8 @@
     "eligible_b": 13819,
     "pairs": 40,
     "rows_a_matched": 15,
-    "rows_b_matched": 39
+    "rows_b_matched": 39,
+    "rows_involved_if_same_collection": 54
    }
   },
   "vispam_train_to_test": {
@@ -1205,7 +1410,8 @@
     "eligible_b": 13819,
     "pairs": 237,
     "rows_a_matched": 53,
-    "rows_b_matched": 101
+    "rows_b_matched": 101,
+    "rows_involved_if_same_collection": 154
    }
   },
   "vispam_dev_to_test": {
@@ -1221,7 +1427,8 @@
     "eligible_b": 1525,
     "pairs": 8,
     "rows_a_matched": 8,
-    "rows_b_matched": 4
+    "rows_b_matched": 4,
+    "rows_involved_if_same_collection": 12
    }
   },
   "visd4sa_train_to_dev": {
@@ -1237,7 +1444,8 @@
     "eligible_b": 7783,
     "pairs": 6,
     "rows_a_matched": 6,
-    "rows_b_matched": 6
+    "rows_b_matched": 6,
+    "rows_involved_if_same_collection": 12
    }
   },
   "visd4sa_train_to_test": {
@@ -1253,7 +1461,8 @@
     "eligible_b": 7783,
     "pairs": 11,
     "rows_a_matched": 11,
-    "rows_b_matched": 10
+    "rows_b_matched": 10,
+    "rows_involved_if_same_collection": 21
    }
   },
   "visd4sa_dev_to_test": {
@@ -1269,7 +1478,8 @@
     "eligible_b": 1112,
     "pairs": 1,
     "rows_a_matched": 1,
-    "rows_b_matched": 1
+    "rows_b_matched": 1,
+    "rows_involved_if_same_collection": 2
    }
   },
   "vispam_cross_split_case_sensitive_as_in_DATA_FACTS": {
@@ -1294,6 +1504,7 @@
     "pairs": 2,
     "rows_a_matched": 1,
     "rows_b_matched": 2,
+    "rows_involved_if_same_collection": 3,
     "rows_a_near_train": 0,
     "rows_a_near_dev": 1,
     "rows_a_near_test": 1
@@ -1322,6 +1533,7 @@
     "pairs": 127,
     "rows_a_matched": 51,
     "rows_b_matched": 60,
+    "rows_involved_if_same_collection": 111,
     "rows_a_near_train": 35,
     "rows_a_near_dev": 13,
     "rows_a_near_test": 34
@@ -1340,7 +1552,8 @@
     "eligible_b": 11118,
     "pairs": 3,
     "rows_a_matched": 3,
-    "rows_b_matched": 1
+    "rows_b_matched": 1,
+    "rows_involved_if_same_collection": 4
    }
   },
   "viocd_mobile_to_visd4sa": {
@@ -1356,7 +1569,8 @@
     "eligible_b": 11118,
     "pairs": 1,
     "rows_a_matched": 1,
-    "rows_b_matched": 1
+    "rows_b_matched": 1,
+    "rows_involved_if_same_collection": 2
    }
   },
   "vilexnorm_to_vispam": {
@@ -1377,6 +1591,7 @@
     "pairs": 0,
     "rows_a_matched": 0,
     "rows_b_matched": 0,
+    "rows_involved_if_same_collection": 0,
     "rows_a_near_train": 0,
     "rows_a_near_dev": 0,
     "rows_a_near_test": 0
@@ -1405,6 +1620,7 @@
     "pairs": 8,
     "rows_a_matched": 3,
     "rows_b_matched": 8,
+    "rows_involved_if_same_collection": 11,
     "rows_a_near_train": 3,
     "rows_a_near_dev": 1,
     "rows_a_near_test": 0
@@ -1423,7 +1639,151 @@
     "eligible_b": 11118,
     "pairs": 0,
     "rows_a_matched": 0,
-    "rows_b_matched": 0
+    "rows_b_matched": 0,
+    "rows_involved_if_same_collection": 0
+   }
+  },
+  "live_v2_within": {
+   "rows": 0,
+   "duplicate_rows": 0,
+   "duplicate_groups": 0
+  },
+  "live_v2_to_vispam": {
+   "exact": {
+    "rows_a": 0,
+    "rows_b": 19836,
+    "rows_a_in_b": 0,
+    "shared_keys": 0,
+    "rows_a_matching_train": 0,
+    "rows_a_matching_dev": 0,
+    "rows_a_matching_test": 0,
+    "matched_rows_chars_p50": null
+   },
+   "near": {
+    "threshold": 0.8,
+    "eligible_a": 0,
+    "eligible_b": 19168,
+    "pairs": 0,
+    "rows_a_matched": 0,
+    "rows_b_matched": 0,
+    "rows_involved_if_same_collection": 0,
+    "rows_a_near_train": 0,
+    "rows_a_near_dev": 0,
+    "rows_a_near_test": 0
+   }
+  },
+  "live_v2_to_visd4sa": {
+   "exact": {
+    "rows_a": 0,
+    "rows_b": 11122,
+    "rows_a_in_b": 0,
+    "shared_keys": 0
+   },
+   "near": {
+    "threshold": 0.8,
+    "eligible_a": 0,
+    "eligible_b": 11118,
+    "pairs": 0,
+    "rows_a_matched": 0,
+    "rows_b_matched": 0,
+    "rows_involved_if_same_collection": 0
+   }
+  },
+  "live_v3_within": {
+   "rows": 37,
+   "duplicate_rows": 4,
+   "duplicate_groups": 2
+  },
+  "live_v3_to_vispam": {
+   "exact": {
+    "rows_a": 37,
+    "rows_b": 19836,
+    "rows_a_in_b": 7,
+    "shared_keys": 6,
+    "rows_a_matching_train": 6,
+    "rows_a_matching_dev": 2,
+    "rows_a_matching_test": 5,
+    "matched_rows_chars_p50": 3.0
+   },
+   "near": {
+    "threshold": 0.8,
+    "eligible_a": 26,
+    "eligible_b": 19168,
+    "pairs": 2,
+    "rows_a_matched": 1,
+    "rows_b_matched": 2,
+    "rows_involved_if_same_collection": 3,
+    "rows_a_near_train": 0,
+    "rows_a_near_dev": 0,
+    "rows_a_near_test": 1
+   }
+  },
+  "live_v3_to_visd4sa": {
+   "exact": {
+    "rows_a": 37,
+    "rows_b": 11122,
+    "rows_a_in_b": 0,
+    "shared_keys": 0
+   },
+   "near": {
+    "threshold": 0.8,
+    "eligible_a": 26,
+    "eligible_b": 11118,
+    "pairs": 0,
+    "rows_a_matched": 0,
+    "rows_b_matched": 0,
+    "rows_involved_if_same_collection": 0
+   }
+  },
+  "live_v2_to_v1": {
+   "exact": {
+    "rows_a": 0,
+    "rows_b": 178,
+    "rows_a_in_b": 0,
+    "shared_keys": 0
+   },
+   "near": {
+    "threshold": 0.8,
+    "eligible_a": 0,
+    "eligible_b": 137,
+    "pairs": 0,
+    "rows_a_matched": 0,
+    "rows_b_matched": 0,
+    "rows_involved_if_same_collection": 0
+   }
+  },
+  "live_v3_to_v1": {
+   "exact": {
+    "rows_a": 37,
+    "rows_b": 178,
+    "rows_a_in_b": 6,
+    "shared_keys": 4
+   },
+   "near": {
+    "threshold": 0.8,
+    "eligible_a": 26,
+    "eligible_b": 137,
+    "pairs": 0,
+    "rows_a_matched": 0,
+    "rows_b_matched": 0,
+    "rows_involved_if_same_collection": 0
+   }
+  },
+  "live_v3_to_v2": {
+   "exact": {
+    "rows_a": 37,
+    "rows_b": 0,
+    "rows_a_in_b": 0,
+    "shared_keys": 0
+   },
+   "near": {
+    "threshold": 0.8,
+    "eligible_a": 26,
+    "eligible_b": 0,
+    "pairs": 0,
+    "rows_a_matched": 0,
+    "rows_b_matched": 0,
+    "rows_involved_if_same_collection": 0
    }
   }
  },
@@ -1437,6 +1797,25 @@
    "normalized_name_in_vispam_dev": 1,
    "normalized_name_in_vispam_test": 1
   },
+  "live_v2": {
+   "products": 0,
+   "product_id_in_vispam": 0,
+   "normalized_name_in_vispam": 0,
+   "normalized_name_in_vispam_train": 0,
+   "normalized_name_in_vispam_dev": 0,
+   "normalized_name_in_vispam_test": 0
+  },
+  "live_v3": {
+   "products": 4,
+   "product_id_in_vispam": 0,
+   "normalized_name_in_vispam": 1,
+   "normalized_name_in_vispam_train": 1,
+   "normalized_name_in_vispam_dev": 0,
+   "normalized_name_in_vispam_test": 1
+  },
+  "live_v2_products_in_v1": 0,
+  "live_v3_products_in_v1": 0,
+  "live_v3_products_in_v2": 0,
   "viettrust_eval": {
    "products": 40,
    "groups": 39,

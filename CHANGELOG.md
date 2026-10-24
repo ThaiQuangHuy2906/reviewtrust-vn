@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased — 2026-10-24 (branch `data/upgrade-20261024`)
+
+Data system upgrade. No contract version change: no count, sample, manifest hash, rule or metric of 4.2.0 changes; new facts are added and recorded in decisions D-33 to D-39.
+
+### Added
+
+- `src/reviewtrust/` data slice with tests and CI (`.github/workflows/ci.yml`): hash-checked loaders for ViSpamReviews (Train only by default, label-free Dev/Test option) and UIT-ViSD4SA, product groups, write-once fold manifests and inner split, Eval/Swap/Anchor manifests with the blindness filter, text-quality and near-duplicate audits, Live loader/validator, polite resumable Tiki collector, annotation validation, Label Studio import/export and agreement (D-35).
+- ROADMAP D04: four fold manifests frozen; hashes and supports in `reproducibility/folds.md`.
+- VietTrust-Live v2 (empty by rule: the phone/tablet listing cannot supply products) and v3 (4 products, 37 reviews) under rules committed before collection (D-33, D-34; DATA_SPEC §15.7); pre-registered RQ3c sensitivity analysis without the 2 Live products whose names equal corpus product names.
+- `reproducibility/DATA_AUDIT.json`, `CANDIDATE_POOLS.json`, `diagnostics/dx1_char_lr.json`; DATA_SPEC §7 extended audit table and §17 (ViLexNorm lexicon, ViOCD audited and rejected, D-37); `configs/text/informal_lexicon_v0.yaml`; Train-only EDA figures in `docs/figures/` (`scripts/eda_train.py`).
+- `docs/data/DATA_UPGRADE_VI.md` (audit, source ledger, collection pilot, plan, rubric matrix, defence questions) and `docs/data/DATASET_CARDS.md`.
+
+### Changed
+
+- Wording only (D-36): annotator agreement and the oracle policy are described as reference points, not ceilings, in DATA_SPEC §4, ML_SPEC §16.5, PROJECT_SPEC §4 and §13, IMPLEMENTATION_PLAN A03, ROADMAP A03 and PROJECT_GUIDE_VI.
+- `scripts/collect_live.py` refuses to overwrite the frozen v1 dataset.
+
+### Proposed (not adopted; team decision needed)
+
+- D-38: decode HTML entities before preprocessing (`project_light_v2`).
+- D-39: in-domain ReviewInsight training set from 1,053 pool reviews; do not extend VietTrust-Eval test (every remaining pool is spam-depleted by the anchor sample).
+
 ## 4.2.0 — 2026-10-23
 
 Adds a small team-labelled anchor sample so the out-of-time check (RQ3c) can separate annotator shift from temporal shift, and fixes three gaps in the data protocol found in a dataset review before any modelling or annotation (D-31), and resolves an environment conflict (D-32). No earlier count, sample or manifest hash changes; only the recorded numpy version does.

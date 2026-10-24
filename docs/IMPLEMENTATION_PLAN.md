@@ -360,7 +360,7 @@ test bằng manifest giả.
 
 ### Tuần 5 (26–31/10) — G0: dữ liệu, fold, tiền xử lý, EDA
 
-#### D03 · Bộ nạp dữ liệu và nhóm sản phẩm · SV1 · TT
+#### D03 · Bộ nạp dữ liệu và nhóm sản phẩm · SV1 · TT — đã xong (24/10/2026, D-35)
 
 1. `data/vispam.py`: đọc ba tệp `full_meta_data/preprocessed/{train,dev,test}.csv` **trực tiếp từ zip** (bỏ `__MACOSX/`, `.DS_Store`) **hoặc** từ thư mục chứa ba tệp đã giải nén (trường hợp Kaggle), `keep_default_na=False`; ánh xạ cột theo DATA_SPEC §3; `row_id = "{split}:{chỉ số dòng}"`; `product_key` = `link` bỏ query string và khoảng trắng; `platform` từ tên miền; kiểm hash DATA_SPEC §2 trước khi đọc (hash zip nếu đọc từ zip; luôn kiểm hash từng tệp CSV).
 2. `data/groups.py`: `product_groups(train_df)` theo DATA_SPEC §6.
@@ -384,7 +384,7 @@ kiểm đúng các số trong DATA_SPEC §5.1, §6 (1.637 nhóm/1.684 sản ph�
 Đăng ký marker "data" và "java" trong pyproject.toml.
 ```
 
-#### D04 · Bốn fold manifest · SV1 · TT
+#### D04 · Bốn fold manifest · SV1 · TT — đã xong (24/10/2026): hash trong `reproducibility/folds.md`
 
 1. `data/manifests.py`: `make_fold_manifests` theo đúng bảng ML_SPEC §5.1 (`StratifiedKFold` và `StratifiedGroupKFold`, `shuffle=True`, `random_state=42`; nhóm = nhãn nhóm của `product_groups`; X, y theo đúng thứ tự dòng của tệp Train) với **scikit-learn 1.9.1** (phiên bản đã sinh `DATA_FACTS.json`); `inner_split` theo ML_SPEC §5.4.
 2. `scripts/make_folds.py`: sinh 4 manifest vào `data/manifests/`, in hash; ghi `reproducibility/folds.md` gồm tên manifest, SHA-256, phiên bản scikit-learn, số dòng mỗi lớp mỗi fold (tổng hợp).
@@ -433,7 +433,7 @@ Tính `E(x)` (DATA_SPEC §10) cho cả ba xương sống trên Train; ghi số v
 1. Rút 50 bình luận UIT-ViSD4SA **Train** bằng seed 2026 (hướng dẫn gán nhãn §7; ghi cách rút cụ thể trong `configs/annotation.yaml`), xuất qua A02 với `--subset calib`.
 2. Hai người gán độc lập; `scripts/agreement.py` tính pair F1 của mỗi người so với nhãn gốc và κ giữa hai người.
 3. Pair F1 dưới 0,7 → thảo luận, làm thêm một vòng (DATA_SPEC §14.3 bước 3).
-4. Ghi vào `reproducibility/agreement.md`. Con số này là **mức trần** cho RQ4.
+4. Ghi vào `reproducibility/agreement.md`. Con số này là **mốc tham chiếu của người gán** cho RQ4, không phải cận trên của F1 mô hình (D-36).
 
 #### B01 · Module đo lường · SV1 · TT (bắt đầu tuần 5, xong tuần 6)
 
@@ -881,7 +881,7 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 | Tuần 4–5 | Dữ liệu lệch hash hoặc số | Dừng, không huấn luyện; tìm nguyên nhân (sai commit, giải nén lẫn `__MACOSX`) | `decisions.md` |
 | Tuần 4 | Không có thẻ cho Google Cloud | Chọn nơi chạy dự phòng SYSTEM_SPEC §9.2 ngay | `decisions.md` |
 | Tuần 4–6 | D10: sàn không cho phép | Bỏ D11, A06, R09; RQ3c "không kiểm tra được"; demo bằng sản phẩm tự viết | `decisions.md`, ROADMAP |
-| Tuần 5 | Pair F1 vòng hiệu chỉnh < 0,7 | Thảo luận, làm thêm một vòng; vẫn thấp thì báo cáo trung thực như mức trần | `agreement.md` |
+| Tuần 5 | Pair F1 vòng hiệu chỉnh < 0,7 | Thảo luận, làm thêm một vòng; vẫn thấp thì báo cáo trung thực như mốc tham chiếu | `agreement.md` |
 | Tuần 6 | Tổng giờ GPU ước tính vượt hạn mức | Cắt theo thứ tự ML_SPEC §7.5 và §16.7; dùng hạn mức của cả hai tài khoản | `decisions.md` |
 | Tuần 6–7 | Một xương sống không nạp được với phiên bản `transformers` đã ghim | Thử phiên bản khác thỏa cả ba; nếu không thể, bỏ xương sống đó khỏi vòng chọn và ghi lý do | `decisions.md` |
 | Tuần 8 | Chưa kịp chốt G2a trước 21/11 | Cắt đúng thứ tự PROJECT_SPEC §5: MatchGate và VietTrust-Swap trước (hoặc để MatchGate ở `display_only`), rồi seed phụ của I2, rồi thu vòng chọn I2 còn một xương sống (PhoBERT-base, hoặc `B*` nếu đã chọn), rồi bỏ I2 và dùng I1 (ML_SPEC §16.7); không lùi việc gán nhãn test quá tuần 8 | `decisions.md` |

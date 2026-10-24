@@ -58,7 +58,8 @@ class NearDuplicates:
         """Aggregate counts that are safe to publish."""
         return {"threshold": self.threshold, "eligible_a": self.eligible_a, "eligible_b": self.eligible_b,
                 "pairs": len(self.pairs), "rows_a_matched": len({i for i, _, _ in self.pairs}),
-                "rows_b_matched": len({j for _, j, _ in self.pairs})}
+                "rows_b_matched": len({j for _, j, _ in self.pairs}),
+                "rows_involved_if_same_collection": len({i for i, _, _ in self.pairs} | {j for _, j, _ in self.pairs})}
 
 
 def near_duplicates(a: Sequence[str], b: Sequence[str] | None = None, threshold: float = 0.8, n: int = 5,

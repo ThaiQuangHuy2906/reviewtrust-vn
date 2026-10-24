@@ -91,7 +91,7 @@ Definitions from the v1 paper (ViSpamReviews annotation guideline):
 | `SPAM-2` | Review only about brand, manufacturer, seller or delivery | "Giao hàng nhanh, đóng gói cẩn thận, ủng hộ shop" |
 | `SPAM-3` | Not a review of the product | Random characters, emoji floods, promotions, one-word filler |
 
-Annotation: three annotators, majority vote; Cohen's κ after guideline training 0.72 (binary) and 0.68 (four-class). Treat κ ≈ 0.68 as a soft ceiling and a reason for humility in error analysis. Never relabel examples by intuition.
+Annotation: three annotators, majority vote; Cohen's κ after guideline training 0.72 (binary) and 0.68 (four-class). κ ≈ 0.68 measures agreement between individual annotators; it is not a numerical upper bound on a model's macro-F1 against the majority-vote labels (κ is chance-corrected, F1 is not, and the gold label is a majority of three). Read it as evidence of label noise and a reason for humility in error analysis. Never relabel examples by intuition.
 
 ## 5. Populations and counts
 
@@ -163,6 +163,20 @@ Platform is a strong shortcut. It is excluded from model inputs, and every error
 | Dev/Test descriptions also present in Train | Dev 1,579, Test 3,948 (same products) | Explains §6 overlap |
 | Reviews containing URLs | 138 | Keep as a feature; redact in screenshots |
 | Reviews containing phone-number-like strings | 55 | Redact in report figures and slides |
+
+✔ **Extended audit (2026-10-24, [`scripts/data_audit.py`](../scripts/data_audit.py), output [`reproducibility/DATA_AUDIT.json`](../reproducibility/DATA_AUDIT.json); counts only, Dev and Test label-free).** A near-duplicate is a pair whose character 5-gram sets (NFC, lowercase, whitespace collapsed) have Jaccard ≥ 0.8, computed for texts with at least 10 distinct 5-grams:
+
+| Check (`P_bench` unless stated) | Result | Action |
+|---|---|---|
+| Near-duplicate pairs inside Train | 447 pairs involving 216 rows; 18 pairs carry different labels | Keep; template and annotation-noise evidence (Train only) |
+| Dev / Test rows with a near-duplicate in Train | Dev 15 of 1,525 eligible; Test 53 of 3,824 | Report; never remove official rows |
+| Dev / Test rows equal to a Train text: case-sensitive key / case-insensitive key | Dev 5 / 13, Test 6 / 36 (the table above counts `P_raw`, hence Test 7) | Report both definitions |
+| Reviews not in NFC | Train 215, Dev 28, Test 73 | Fixed by step 1 of `project_light_v1` |
+| Reviews without any letter after step 3 (emoji, digits or symbols only) | Train 56, Dev 4, Test 13 | Valid inputs; part of the SPAM-3 signal |
+| Unique descriptions: not NFC / HTML entities / control characters / zero-width characters / replacement character | 988 / 145 / 5 / 7 / 1 of 1,669 | Entities are kept by `project_light_v1`; decision D-38 proposes decoding them |
+| UIT-ViSD4SA invalid spans | all 122 have `end > len(text)`, none has `start ≥ end`; one per comment | Keep tags, skip in evidence scoring (§13.4) |
+| UIT-ViSD4SA ↔ ViSpamReviews | 0 exact; 1 UIT text near 2 ViSpamReviews rows | None |
+| VietTrust-Eval product groups (D-23) | 40 products in 39 groups; 7 other Train products (36 rows) share a group with them | Exclude them from any in-domain pool built around VietTrust-Eval (D-39) |
 
 Additional rules:
 
@@ -422,6 +436,19 @@ The collected reviews are private research data: never committed, never shown on
 
 The phone and tablet listing had only 4 eligible products (92 of its 106 items had fewer than 5 reviews), so the set holds 4 phones or tablets, 2 computers and 10 accessories instead of 8/2/10; the rule was not relaxed. The VietTrust-Live pass of §15.3 therefore has 178 + 167 = 345 items ≈ 1.44 hours per person. The set cannot be re-collected identically (listings and reviews change), so the private file with this hash is the dataset; keep a private backup.
 
+### 15.7 Supplementary versions v2 and v3 (decisions D-33, D-34)
+
+✔ Collected from Tiki on 2026-10-24 by [`scripts/collect_live_v2.py`](../scripts/collect_live_v2.py) with [`src/reviewtrust/data/tiki.py`](../src/reviewtrust/data/tiki.py) after a terms re-check (D-33), each under a rule file committed before its first request ([`configs/live/live_v2.yaml`](../configs/live/live_v2.yaml), [`configs/live/live_v3.yaml`](../configs/live/live_v3.yaml)). The D10 conditions are a cap on all versions together: at most 20 products and 300 reviews. Counts in [`reproducibility/LIVE_V2_FACTS.json`](../reproducibility/LIVE_V2_FACTS.json) and [`reproducibility/LIVE_V3_FACTS.json`](../reproducibility/LIVE_V3_FACTS.json).
+
+| Version | Rule | Requests | Products | Reviews | Ratings 1★/2★/3★/4★/5★ | SHA-256 (private file) |
+|---|---|---:|---:|---:|---|---|
+| v2 | Phones and tablets only (category 1789), quota 4, text reviews since 2024-01-01 | 13 | 0 | 0 | — | `ff2d770d6973ec8bdb343f8bb5d4fb140b8c71ff766bff9e79d5c9b0b2ad5506` |
+| v3 | v1 eligibility, quota 1 from 1846 and 3 from 1815 | 34 | 4 | 37 | 2 / 0 / 1 / 1 / 33 | `9aa6e75a248f4e93bb8f52fe44c942a29815090cfbdf081388cb122a7501893a` |
+
+v2 is empty by rule: the phone and tablet listing held 110 items, 95 with fewer than 5 listed reviews, 4 already in v1, 3 repeats and 8 with at most 4 text reviews since 2024, so the v1 type shortfall is structural. v3 reviews date from 2025-02 to 2026-10. Every review page returned newest first (0 inversions in 37 + 87 adjacent pairs). No request was refused.
+
+Use: v1 remains the primary RQ3c set (§15.4). v1 ∪ v3 (20 products, 215 reviews) is the secondary set, reported next to v1 with product-cluster bootstrap intervals. Leakage audit (`DATA_AUDIT.json`): no Live product ID occurs in ViSpamReviews; 2 Live products (1 in v1, 1 in v3) have exactly the normalized name of a corpus product under another Tiki ID, so every RQ3c Live number is also reported without them (pre-registered in D-34); the 31 Live reviews that equal a corpus text are short (27 have one or two words; the longest has 26 characters). The single labelling pass of §15.3 now holds 178 + 37 + 167 = 382 items (≈ 1.6 hours per person).
+
 ## 16. Annotator-shift anchor: VietTrust-Anchor
 
 ### 16.1 Purpose
@@ -466,3 +493,12 @@ Every anchor number is reported next to its support and is descriptive. The repo
 ### 16.5 Privacy
 
 The manifest, the team labels and any per-row output are private (§12). Report only aggregate numbers and redacted, paraphrased examples.
+
+## 17. Auxiliary resources and screened corpora
+
+Decision D-37 records the screening of 2026-10-24; the dataset cards are in [`docs/data/DATASET_CARDS.md`](data/DATASET_CARDS.md).
+
+| Resource | Role | Facts |
+|---|---|---|
+| ViLexNorm (EACL 2024), <https://github.com/ngxtnhi/ViLexNorm>, commit `1070c6b9b00830fad278f48d9797df9ae1c942ac`, CC BY-NC-SA 4.0 | Train split only → [`configs/text/informal_lexicon_v0.yaml`](../configs/text/informal_lexicon_v0.yaml): 265 informal tokens for coverage counts and robustness candidates; never a model input | ✔ 10,467 comment pairs (8,372 / 1,050 / 1,045); train SHA-256 `616757088b9103d6f39ea2f790e9469bde5c39f13cfcf0f676aaf840916fc8b1`; no text shared with ViSpamReviews |
+| ViOCD, <https://huggingface.co/datasets/tarudesu/ViOCD>, revision `25e1851683ebc407d28e5a2d514b7ae0eadd4e4b`, research use only | Audited, not used | ✔ 5,484 reviews (app 2,010, fashion 1,683, cosmetic 1,328, mobile 463), binary complaint label; 80 rows equal 40 ViSpamReviews texts (40 rows equal Test texts); 432 internal duplicate rows |
