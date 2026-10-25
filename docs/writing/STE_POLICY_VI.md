@@ -19,6 +19,7 @@ Khi các yêu cầu xung đột, thứ tự là: tính toàn vẹn khoa học �
 3. **Từ ngữ chuẩn mực.** Danh sách lỗi thường gặp của STE đổi `should`/`shall` thành MUST và `may` thành CAN (tr. 2-0-17, 2-0-18); *never* thành DO NOT (tr. 2-1-N2). Từ D-48, mỗi từ chuẩn mực được đổi theo nghĩa của chính câu đó, không đổi mức bắt buộc: lệnh cấm (*never*, *may not*) → *do not* hoặc *must not*; cho phép hoặc khả năng (*may*) → *can*; yêu cầu (*should*) → *must*. Câu nào không xác định được nghĩa thì giữ nguyên và ghi `REQUIRES-REVIEW`.
 4. Không thay từ hàng loạt (global replace): mỗi thay đổi được đọc trong câu của nó. Không sửa chỉ để giảm số từ.
 5. Không đổi số thứ tự bước mà tài liệu khác tham chiếu (ví dụ IMPLEMENTATION_PLAN trỏ tới `data/README.md` bước 1–3 và bước 5).
+6. STE là công cụ hỗ trợ viết, không phải mục tiêu (quyết định của chủ dự án, D-49). Dự án không yêu cầu tuân thủ STE 100%, và không đổi ràng buộc khoa học nào chỉ để đạt STE. Khi cần để giữ nghĩa, giữ thuật ngữ nghiên cứu hoặc pháp lý (mục 9).
 
 ## 3. Phạm vi
 
@@ -115,3 +116,5 @@ Không công bố "tỷ lệ tuân thủ" hay "100% compliant": dự án không 
 - *identical*, *match* khi so tệp, hash và số đếm ([IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 4).
 - *limitation(s)*: *limitation (n)* not approved, dùng LIMIT (n) (tr. 2-1-L6). Trong dự án *limit* là giới hạn số (giới hạn API, `m_min`), nên *limitation* (hạn chế của nghiên cứu, mục "limitations" của báo cáo) giữ làm TN để một từ chỉ có một nghĩa (Rule 1.11, 9.4).
 - *forbid* khi thuật lại điều khoản pháp lý của bên thứ ba (dataset cards B3, B5, B6).
+- Thuật ngữ nghiên cứu: *honest(ly)*, *genuine*, *faithful*, *false*, *valid*, *derived* (D-49).
+- *see* chỉ dùng cho người nhìn thật (người gán nhãn, người dùng). Khi nói về mô hình hoặc dữ liệu, dùng cách nói chính xác về dữ liệu huấn luyện: *train on*, *occur in*, *use* (D-49). *unseen* (sản phẩm hoặc danh mục chưa có trong Train) là thuật ngữ nghiên cứu, giữ nguyên.
