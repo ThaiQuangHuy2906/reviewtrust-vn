@@ -537,14 +537,14 @@ ReviewInsight does not use ViSpamReviews labels as inputs or training targets. T
 | ID | Model | Training data | Role |
 |---|---|---|---|
 | IB | Majority pair: predict `GENERAL#POSITIVE` (the most frequent Train pair) for each comment. Evidence = the full review | None | Trivial baseline: shows how much a model adds |
-| I0 | Lexicon + rules: aspect terms and polarity words with negation, applied to each clause | Lexicon mined from UIT-ViSD4SA Train spans, then reviewed by hand | Transparent floor, no GPU |
+| I0 | Lexicon + rules: aspect terms and polarity terms with negation, applied to each clause | Lexicon mined from UIT-ViSD4SA Train spans, then reviewed by hand | Transparent floor, no GPU |
 | I1 | TF-IDF word(1–2) + char_wb(3–5), as in M1 → 30 one-vs-rest Logistic Regressions | UIT-ViSD4SA Train | Classical baseline |
 | I2 | Pretrained encoder (PhoBERT-base, ViSoBERT or BamiBERT, selected on Dev) → masked mean pooling → Dropout(0.1) → Linear(768, 30), sigmoid outputs | UIT-ViSD4SA Train | Neural model |
 
 **I0 lexicon (`lexicon_v1`).** On segmented Train text:
 
 - An aspect term is a word or word bigram that occurs inside spans of aspect `a` a minimum of 20 times. Its in-span precision for `a` must also be ≥ 0.6.
-- Mine polarity words in the same way, for each polarity.
+- Mine polarity terms in the same way, for each polarity.
 - Review the two lists by hand (remove names, numbers, store names). Keep them in `configs/insight/lexicon_v1.yaml` with their hash.
 - Edits can use only UIT-ViSD4SA Train and Dev. Do not use VietTrust-Eval, which selects the runtime model (§16.6). Each edit gets a new version and hash. The final version is frozen at G2a.
 

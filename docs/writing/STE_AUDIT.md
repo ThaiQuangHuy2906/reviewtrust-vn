@@ -394,7 +394,7 @@ Không dùng dữ liệu nào để ra các quyết định này (không Train, 
 | "Make sure that a reviewer bought the product" (PROJECT_SPEC §5) | Đóng, giữ câu | Không đổi văn bản. Khớp quyết định 2 và DATA_SPEC §15.2 (bỏ dữ liệu đơn hàng khi thu thập) |
 | *forbid* (dataset cards B3, B5, B6) | Đóng, `KEEP` | Không đổi (thuật ngữ pháp lý) |
 | *honest(ly)*, *genuine* | Đóng, `KEEP` | Không đổi (thuật ngữ nghiên cứu) |
-| *see* về mô hình hoặc dữ liệu | Đóng, `FIX` 11 câu | ML_SPEC §5.1, §7.3, §16.2 (2 câu), §17.2, §17.7; DATA_SPEC §6 (tiêu đề cột), §14.3, §15.4; PROJECT_SPEC §10; SYSTEM_SPEC §8; README. Giữ 4 câu về người nhìn thật (AGENTS rule 7, DATA_SPEC §14.3 và §15.3, SYSTEM_SPEC §3.2), từ *unseen* và sổ quyết định PROJECT_SPEC §12 |
+| *see* về mô hình hoặc dữ liệu | Đóng, `FIX` 11 câu và 1 tiêu đề cột (12 lần xuất hiện) | ML_SPEC §5.1, §7.3, §16.2 (2 câu), §17.2, §17.7; DATA_SPEC §6 (tiêu đề cột), §14.3, §15.4; PROJECT_SPEC §10; SYSTEM_SPEC §8; README. Giữ 4 câu về người nhìn thật (AGENTS rule 7, DATA_SPEC §14.3 và §15.3, SYSTEM_SPEC §3.2), từ *unseen* và sổ quyết định PROJECT_SPEC §12 |
 
 ML_SPEC §16.2 nay nói rõ hơn: ReviewInsight không dùng nhãn ViSpamReviews làm đầu vào hay nhãn huấn luyện, và lựa chọn runtime của §16.6 chỉ dùng chúng để chọn các review gold NO-SPAM. Câu cũ ("does not see") bỏ sót việc dùng thứ hai này.
 
@@ -413,4 +413,4 @@ ML_SPEC §16.2 nay nói rõ hơn: ReviewInsight không dùng nhãn ViSpamReviews
 
 - Danh sách phủ định chưa có dạng không dấu và teencode (*khong*, *hok*, *hem*, *kh*, *kg*). Chỉ được thêm khi có bằng chứng của UIT-ViSD4SA Train/Dev, với phiên bản mới, trước G2a. Chưa quyết định.
 - Cờ `negation` trong `src/reviewtrust/data/quality.py` chỉ là chỉ báo EDA (đếm mọi token có trong danh sách). Nếu `apply_i0` dùng lại hằng `NEGATORS`, nó phải tự thêm quy tắc `k` sau chữ số và ngoại lệ "không những".
-- Các nhãn trạng thái của mục 12.8 vẫn đúng. Dự án không công bố tệp nào tuân thủ STE đầy đủ, và theo quyết định 4 thì cũng không đặt mục tiêu đó.
+- Mục 12.8 vẫn đúng, trừ dòng `REQUIRES-REVIEW`: các mục của 12.5 đã đóng ở mục 13. Dự án không công bố tệp nào tuân thủ STE đầy đủ, và theo quyết định 4 thì cũng không đặt mục tiêu đó.
