@@ -146,7 +146,7 @@ Pin the version of transformers that you use. The notebook ran 4.27.3.
 
 **Product groups** (D-23): connected components of product keys that share a normalized description (NFC, whitespace-collapsed), calculated on Train. ✔ 1,637 groups for 1,684 products (DATA_SPEC §6). Thus, a description-reading model does not see the same description in its fitting folds and in its scoring folds.
 
-✔ Verified feasibility on `P_bench` Train with scikit-learn 1.9.1 (class supports for each scoring fold, order NO/S1/S2/S3):
+✔ Feasibility check on `P_bench` Train with scikit-learn 1.9.1 (class supports for each scoring fold, order NO/S1/S2/S3):
 
 - `gcv3` ≈ [3502, 70, 368, 821] for each fold
 - `gcv5` ≈ [2101, 42, 221, 493] for each fold.

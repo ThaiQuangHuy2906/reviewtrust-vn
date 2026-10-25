@@ -55,7 +55,7 @@ Roles (do not mix them into one "bigger benchmark"):
   - One thread, ≥ 3 s between requests
   - Component A = newest reviews with text (≤ 40). Component B = the low-rating filter of the source (≤ 15 extra). ≤ 55 unique reviews for each product.
 - **What happened on 2026-10-24:** the search page redirected a visitor who was not logged in to a login wall (`/verify/traffic/error?...is_logged_in=false`). The home page redirected the visitor to a slider CAPTCHA (`/verify/captcha?...scene=crawler_item`). The API call of the page itself had security headers that the script of Shopee made. The source was stopped, because the rule makes this mandatory. 2 robots.txt requests and 2 page loads were sent, and no product or review request. Counts: `reproducibility/SHOPEE_EXTRA_V1_FACTS.json`.
-- **Pipeline ready for a verified source:** `src/reviewtrust/data/extra_pool.py` (schema `extra_review_v1`, `description_text_v1`, A/B merge, checkpoints, overlap audit, annotation batch, CSV guard), `access.py` (pacing, budgets, stop rules), `scripts/shopee_extra.py`. Tested only with fixtures.
+- **Pipeline ready for a source that passes the access checks:** `src/reviewtrust/data/extra_pool.py` (schema `extra_review_v1`, `description_text_v1`, A/B merge, checkpoints, overlap audit, annotation batch, CSV guard), `access.py` (pacing, budgets, stop rules), `scripts/shopee_extra.py`. Tested only with fixtures.
 
 ## B4. VietTrust-Tiki-Extra v1 (D-41–D-43) — status: frozen snapshot `d43`, unlabeled
 

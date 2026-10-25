@@ -4,7 +4,7 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (2026-10-24). We verified the two datasets on the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). The fold manifests are frozen. The data pipeline (`src/reviewtrust/data/`) is implemented and tested. We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-43). At this time, there is no trained model and no serving code. No score in this repository is a VietTrust result.
+**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (2026-10-24). The two datasets passed our checks against the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). The fold manifests are frozen. The data pipeline (`src/reviewtrust/data/`) is implemented and tested. We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-43). At this time, there is no trained model and no serving code. No score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
 
@@ -39,7 +39,7 @@ The grade depends on how the team executes this plan. The table shows what each 
 
 | Rubric item (weight) | What VietTrust must deliver |
 |---|---|
-| Scientific report (30%) | Seven course steps, five research questions in three scope tiers, verified audits of two corpora, pre-registered comparisons with a fixed testing plan, error analysis, a three-tier evaluation (guard, aspects, end-to-end summary with an oracle and a random-filter control) and an out-of-time check on recent reviews |
+| Scientific report (30%) | Seven course steps, five research questions in three scope tiers, checked audits of two corpora, pre-registered comparisons with a fixed testing plan, error analysis, a three-tier evaluation (guard, aspects, end-to-end summary with an oracle and a random-filter control) and an out-of-time check on recent reviews |
 | Code & model (30%) | Reproducible `src/` package, frozen fold manifests, ReviewGuard ladder M0–M5 (with the M1c control and a three-backbone screen), final model compared with each baseline and the published numbers, ReviewInsight ladder I0–I2 with a majority baseline, 386 double-annotated in-domain reviews plus 386 swap pairs and a small recent review set the team collects itself, imbalance study, calibration, tests and a saved model bundle |
 | Web application (30%) | Product report dashboard with evidence, import of a product page through the marketplace's public API, single-review check with explanations, FastAPI REST API with OpenAPI docs, Vietnamese UI, one Docker image deployed publicly |
 | Creativity (10%) | Evidence-backed summary with product/service separation and no trust score, guard-versus-oracle summary study, product-match gate with a swap stress test, context model tested against **product memorization**, copy-paste signal, `MIXED_EVIDENCE` UX, no-diacritics robustness |
@@ -66,7 +66,7 @@ For details and evidence, refer to [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Task checklist by milestone with owners and done criteria (Vietnamese) |
 | [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) | Step-by-step implementation plan for weeks 4–14 (Vietnamese): module interfaces, files, tests, commands, prompts for AI coding tools, freeze/Test/release runbooks, decision points. It does not override the specs |
 | [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) | Names, problem, users, research questions, scope, routing and claim semantics, milestones, decisions, definition of done |
-| [`docs/DATA_SPEC.md`](docs/DATA_SPEC.md) | Verified facts for ViSpamReviews, UIT-ViSD4SA and VietTrust-Eval. Schema, splits, leakage, preprocessing, annotation, rights — **controls data facts** |
+| [`docs/DATA_SPEC.md`](docs/DATA_SPEC.md) | Checked facts for ViSpamReviews, UIT-ViSD4SA and VietTrust-Eval. Schema, splits, leakage, preprocessing, annotation, rights — **controls data facts** |
 | [`docs/data/`](docs/data/DATASET_CARDS.md) | Dataset cards of each dataset and pool (`DATASET_CARDS.md`) and the data-upgrade report in Vietnamese (`DATA_UPGRADE_VI.md`: audit, source ledger, collection, EDA, reproduction, defense Q&A) |
 | [`docs/ML_SPEC.md`](docs/ML_SPEC.md) | Metrics, the two model ladders, cross-validation, imbalance, calibration, Test protocol, end-to-end evaluation, statistics, explanation — **controls ML protocol** |
 | [`docs/SYSTEM_SPEC.md`](docs/SYSTEM_SPEC.md) | API (with the product report), UX, architecture, security, testing, deployment — **controls runtime behavior** |

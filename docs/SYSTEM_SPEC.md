@@ -216,7 +216,7 @@ Enable it only after the team records the terms-of-use and robots check of DATA_
 - Reviewer names, IDs, avatars and images dropped on arrival
 - Phone numbers, emails and URLs in review text masked
 - No data kept after the response
-- Clear UI notice that the reviews come from the marketplace and are not verified.
+- Clear UI notice that the reviews come from the marketplace and that nobody checked them.
 
 Errors: 400 `UNSUPPORTED_URL`, 502 `LOOKUP_FAILED`, 504 `TIMEOUT`. If the flag is off or the import fails, the user pastes reviews or uploads a CSV.
 

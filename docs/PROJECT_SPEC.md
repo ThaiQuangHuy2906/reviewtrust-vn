@@ -1,6 +1,6 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status** (updated 2026-10-25): We verified the two datasets (ViSpamReviews v2, UIT-ViSD4SA). We drew the in-domain evaluation sample and the annotator-shift anchor, and we collected VietTrust-Live (v1, v3). At this time, none of them is annotated. The fold manifests are frozen. The data layer of `src/reviewtrust/` exists. We collected an unlabeled development pool (VietTrust-Extra v1, not a Test set). At this time, there is no model, no serving code and no deployment.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status** (updated 2026-10-25): The two datasets (ViSpamReviews v2, UIT-ViSD4SA) passed our checks. We drew the in-domain evaluation sample and the annotator-shift anchor, and we collected VietTrust-Live (v1, v3). At this time, none of them is annotated. The fold manifests are frozen. The data layer of `src/reviewtrust/` exists. We collected an unlabeled development pool (VietTrust-Extra v1, not a Test set). At this time, there is no model, no serving code and no deployment.
 
 ## 0. Names
 
@@ -139,7 +139,7 @@ Do not cut M5: it answers RQ1, the primary question of the project. Rule: an hon
 - Identify reviewers
 - Sanction users or sellers
 - Give a rating or an approval to a product
-- Verify a buyer
+- Make sure that a reviewer bought the product
 - Give causal explanations of intent
 - Write free-text summaries with a generative model (D-20)
 - Collect personal data.

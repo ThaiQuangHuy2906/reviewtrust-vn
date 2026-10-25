@@ -32,7 +32,7 @@ Use v2, because it adds product metadata, which is necessary for RQ1. Use v1 onl
 
 ## 2. Acquisition and fingerprints
 
-Get the data from the author repository (verified commit `01a965c7dc67a1059153d2cfc26b681fc8b9cfb4`, 2026-01-28). On Hugging Face, you must accept a gate. The two routes are permitted if the files have the same hashes.
+Get the data from the author repository (the commit that we checked: `01a965c7dc67a1059153d2cfc26b681fc8b9cfb4`, 2026-01-28). On Hugging Face, you must accept a gate. The two routes are permitted if the files have the same hashes.
 
 ```bash
 git clone https://github.com/sonlam1102/vispamdetection.git data/raw/vispamdetection
