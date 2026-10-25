@@ -32,7 +32,7 @@ Use v2, because it adds product metadata, which is necessary for RQ1. Use v1 onl
 
 ## 2. Acquisition and fingerprints
 
-Get the data from the author repository (the commit that we checked: `01a965c7dc67a1059153d2cfc26b681fc8b9cfb4`, 2026-01-28). On Hugging Face, you must accept a gate. The two routes are permitted if the files have the same hashes.
+Get the data from the author repository at commit `01a965c7dc67a1059153d2cfc26b681fc8b9cfb4` (2026-01-28). This commit passed our checks. On Hugging Face, you must accept a gate. The two routes are permitted if the files have the same hashes.
 
 ```bash
 git clone https://github.com/sonlam1102/vispamdetection.git data/raw/vispamdetection
@@ -57,7 +57,7 @@ git -C data/raw/vispamdetection checkout 01a965c7dc67a1059153d2cfc26b681fc8b9cfb
 
 Raw v2 file hashes are in `DATA_FACTS.json` (`files`). The zip contains macOS `__MACOSX/` and `.DS_Store` entries. When you extract the zip, do not extract these entries.
 
-Read CSVs with `pandas.read_csv(path, keep_default_na=False)`. Thus, strings such as `NA` stay text. ✔ In the raw v2 files, no `comment`, `description`, `category` or `product_name` value is empty. Also, no value of the first three columns is a `nan`-like string (`scripts/data_facts.py` checks these columns).
+Read CSVs with `pandas.read_csv(path, keep_default_na=False)`. Thus, strings such as `NA` stay text. ✔ In the raw v2 files, no `comment`, `description`, `category` or `product_name` value is empty. Also, no value of the first three columns is a `nan`-like string (`scripts/data_facts.py` does a check of these columns).
 
 ## 3. Schema
 

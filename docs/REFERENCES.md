@@ -54,7 +54,7 @@ Each literature number has its dataset version, population, metric definition an
 
 ## 5. Verification ledger
 
-| ID | Source checked | Finding | Limit |
+| ID | Source examined | Finding | Limit |
 |---|---|---|---|
 | V1 | Author repository, commit `01a965c7dc67…` (2026-01-28), cloned | `dataset/` contains v1, v2 raw and `full_meta_data` archives. No LICENSE file. README says research purposes. Notebook paths are different from those that the README lists | Repository can change. Pin the commit |
 | V2 | v2 archives, extracted and hashed | Counts, schema, 34-row difference, Train count difference vs paper Table 2, platforms, products, overlap (DATA_FACTS.json) | Facts about this commit only |
@@ -67,9 +67,9 @@ Each literature number has its dataset version, population, metric definition an
 | V9 | `py_vncorenlp` 0.1.4 source (PyPI sdist) | Uses `pyjnius`. Downloads jar/models from VnCoreNLP GitHub `master` with `wget`. Constructor calls `os.chdir` | Thread safety not known |
 | V10 | Hugging Face Spaces docs | A paid plan is necessary to create Gradio/Docker Spaces. CPU Basic = 2 vCPU, 16 GB. Free accounts can host a maximum of 2 ZeroGPU Gradio Spaces | Policy can change |
 | V11 | Cloud Run pricing page | 180,000 vCPU-s, 360,000 GiB-s, 2 M requests free per month per billing account (us-central1 pricing basis) | Prices change. Set a budget alert |
-| V12 | Third-party summary of Kaggle limits (gpuperhour.com, 2026-09-21) | 12-hour GPU sessions, as the Kaggle docs state. Weekly GPU quota not published, usually reported as approximately 30 h | Check the quota shown in the Kaggle account |
+| V12 | Third-party summary of Kaggle limits (gpuperhour.com, 2026-09-21) | 12-hour GPU sessions, as the Kaggle docs state. Weekly GPU quota not published, usually reported as approximately 30 h | Do a check of the quota shown in the Kaggle account |
 | V13 | Course brief PDF (4 pages) | Seven steps, five deliverables, weeks 3/6/10, rubric 30/30/30/10. Week 3 asks for a 1–2-page proposal, which the instructor later extended to 2 pages to less than 10 pages (D-19) | No final date given |
-| V14 | Law 19/2023/QH15 text (provincial portal copy) and MOIT news page | Number, passing date 20 June 2023, Article 10 clauses on misleading information and platform display of reviews | Effective date not re-checked here |
+| V14 | Law 19/2023/QH15 text (provincial portal copy) and MOIT news page | Number, passing date 20 June 2023, Article 10 clauses on misleading information and platform display of reviews | No second check of the effective date here |
 | V15 | VnBusiness article, 29 Jan 2026 | 2025 e-commerce revenue ≈ US$31 billion, +25.5%, attributed to an MOIT press conference | Secondary source. No methodology |
 | V16 | UIT-ViSD4SA README and `data/*.jsonl`, downloaded and hashed 2026-10-17 | PACLIC 35 citation. 11,122 comments, 35,396 spans, 10 aspects × 3 polarities. Files contain 7,785/1,112/2,225 comments vs README 7,784/1,113/2,225. 122 spans with invalid offsets. No LICENSE file (INSIGHT_DATA_FACTS.json) | Commit not recorded. Pin by SHA-256 |
 | V17 | UIT-ViSFD README, paper (arXiv 2105.15079) and `UIT-ViSFD.zip`, hashed | KSEM 2021 citation. 7,786/1,112/2,224 comments. 10,093 texts shared with UIT-ViSD4SA, only 5,398 with a copy in the same-named split. 8 UIT-ViSFD texts are in two splits (D-14) | Used only for the overlap check |

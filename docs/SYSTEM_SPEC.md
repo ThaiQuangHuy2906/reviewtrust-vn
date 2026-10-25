@@ -77,7 +77,7 @@ A bundle is an immutable directory. Its `manifest.json` lists the SHA-256 of eac
 - Segmenter jar and model files, with their hashes and the VnCoreNLP version
 - `calibration.json` for each model: `T`, `applied`, Dev NLL before/after
 - `labels.json` (fixed order), `preprocess.json` (`project_light_v1`, window policy `L=254, K=4`)
-- `card.json`: dataset hashes, fold manifest hashes, backbone of each shipped model with its Hugging Face ID, revision and license, seed 42, `final_epochs`, loss, Test metrics, limitations.
+- `card.json`: dataset hashes, fold manifest hashes, seed 42, `final_epochs`, loss, Test metrics and limitations. It also gives the backbone of each shipped model, with its Hugging Face ID, revision and license.
 
 `bundle_id` = first 12 hex characters of the SHA-256 of `manifest.json`. The UI footer and each response show it. The app loads only the bundle that is baked into the image. A request cannot choose a path or upload a model. Weights load with `safetensors`. Do not unpickle untrusted files.
 
@@ -103,7 +103,7 @@ Request (Pydantic model with `extra="forbid"`, strict types):
 | `product_description` | Optional string or null, ≤ 20,000 code points |
 | `product_category` | Optional string or null, ≤ 100 code points. Unknown values map to `UNK` |
 
-The request body must be ≤ 256 KiB. This limit is above the field limits, also when the client sends each character as a `\u` escape. The app checks the body size before parsing. The app rejects unknown fields, wrong types, duplicate JSON keys and non-UTF-8 bodies. Limits count code points, not bytes or UTF-16 units.
+The request body must be ≤ 256 KiB. This limit is above the field limits, also when the client sends each character as a `\u` escape. The app does a check of the body size before parsing. The app rejects unknown fields, wrong types, duplicate JSON keys and non-UTF-8 bodies. Limits count code points, not bytes or UTF-16 units.
 
 Response (illustrative values, not model results):
 
@@ -216,7 +216,7 @@ Enable it only after the team records the terms-of-use and robots check of DATA_
 - Reviewer names, IDs, avatars and images dropped on arrival
 - Phone numbers, emails and URLs in review text masked
 - No data kept after the response
-- Clear UI notice that the reviews come from the marketplace and that nobody checked them.
+- Clear UI notice that the reviews come from the marketplace and that VietTrust did not do a check of them.
 
 Errors: 400 `UNSUPPORTED_URL`, 502 `LOOKUP_FAILED`, 504 `TIMEOUT`. If the flag is off or the import fails, the user pastes reviews or uploads a CSV.
 
@@ -269,7 +269,7 @@ This is the primary endpoint. The input is one product and its reviews. The outp
 | `reviews[].text` | Same rules as `review_text` in §3.1. The report lists an invalid item in `errors` and does not use it. No valid item → 422 `NO_VALID_REVIEW` |
 | `reviews[].review_id` | Optional. 1–64 characters of `[A-Za-z0-9._-]` (if not, 422 `BAD_REVIEW_ID`). Unique (if not, 422 `DUPLICATE_REVIEW_ID`). All items have one, or no item has one (a mix → 422 `BAD_REVIEW_ID`). If no item has one, the app makes the IDs `r1, r2, …` by position |
 
-The body must be ≤ 1 MiB. The app checks this before parsing (if not, 413 `PAYLOAD_TOO_LARGE`). The total review text must be ≤ 100,000 code points (if not, 413 `PAYLOAD_TOO_LARGE`). The web page can also read a CSV (`review_text` and optional `review_id` columns) in the browser and send the same JSON. There is no second upload endpoint.
+The body must be ≤ 1 MiB. The app does a check of this before parsing (if not, 413 `PAYLOAD_TOO_LARGE`). The total review text must be ≤ 100,000 code points (if not, 413 `PAYLOAD_TOO_LARGE`). The web page can also read a CSV (`review_text` and optional `review_id` columns) in the browser and send the same JSON. There is no second upload endpoint.
 
 Response (illustrative values, not model results):
 
@@ -333,7 +333,7 @@ There are two kinds of explanation. The UI must not show one kind as the other:
 
 ## 4. Probability invariants and acceptance fixtures
 
-Before the app sends a response, it checks these invariants:
+Before the app sends a response, it does a check of these invariants:
 
 - Four finite probabilities in [0, 1]
 - `|Σp − 1| ≤ 1e-6`
@@ -354,7 +354,7 @@ Synthetic fixtures (order NO, S1, S2, S3):
 | [0.18, 0.08, 0.61, 0.13] | SPAM-2 | 0.82 | `SPAM_TOP` |
 | [0.30, 0.30, 0.20, 0.20] | NO-SPAM (tie) | 0.70 | `MIXED_EVIDENCE` |
 
-Before the app sends a report, it checks these report invariants:
+Before the app sends a report, it does a check of these report invariants:
 
 - The sum of the bucket counts is `valid`.
 - `valid + len(errors) = submitted`.
@@ -472,8 +472,8 @@ MatchGate fixtures (`relevance_v1`, PROJECT_SPEC §6.2) use a toy type list, not
 Notes on the MatchGate fixtures:
 
 - G3: "Ốp lưng" starts the name. Thus, the target is the case, and the review can name the iPhone.
-- G4: a laptop is not the case and not a type that the case can name. MatchGate checks this reason before the screen aspect.
-- G7: there is no type in the name or description. Thus, MatchGate does not check the review.
+- G4: a laptop is not the case and not a type that the case can name. MatchGate examines this reason before the screen aspect.
+- G7: there is no type in the name or description. Thus, MatchGate does not do a check of the review.
 - G8: the predicted camera aspect has no explicit camera term. Thus, it does not conflict and does not match.
 - G9: there is no name. The description gives the type, and the review without diacritics matches "điện thoại".
 - G10: the bundle marker "tặng" hides the case. Thus, the target is the phone.

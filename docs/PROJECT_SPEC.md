@@ -197,7 +197,7 @@ MatchGate has these steps:
 1. **Target type.** `τ` is the type with the term that starts first in the product name. The rule ignores all text from a bundle marker (`tặng`, `kèm`, `quà`, `+`) to the end of the name. For example, "Ốp lưng iPhone 12" → case, and "Điện thoại iPhone 12 tặng ốp lưng" → phone. If the name has no type, the rule uses the description in the same way. The rule does not use the category (it is too broad). If the rule finds no type, each review gets `NOT_CHECKED` (`PRODUCT_TYPE_UNKNOWN`), and the report has `CONTEXT_NOT_CHECKED`. No review moves.
 2. **For each review**, let `M` be the set of types that the review names. Do these checks in this sequence:
    - `MATCH` (`TYPE_MENTIONED`) if `τ ∈ M`
-   - If not, `MISMATCH` in one of these two cases, checked in this sequence:
+   - If not, `MISMATCH` in one of these two cases (do the checks in this sequence):
      - The review names a type outside `{τ} ∪ O(τ)` (`OTHER_PRODUCT_TYPE`)
      - ReviewInsight predicts an aspect outside `A(τ)` with an evidence clause that contains a `lexicon_v1` term of that aspect (`INCOMPATIBLE_ASPECT`, for example "màn hình" for earphones)
    - If not, `MATCH` (`COMPATIBLE_ASPECT`) if a predicted aspect is in `A(τ)` and is not one of the always-included `GENERAL`, `PRICE`, `DESIGN` and `SER&ACC`
