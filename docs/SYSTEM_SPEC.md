@@ -324,7 +324,11 @@ Response (illustrative values, not model results):
 
 In `display_only` mode, the UI shows the statuses, but no review moves to `context_mismatch`. In the example, the aspects of the earphones type do not include `SCREEN`. Thus, MatchGate sets r4 aside, although its spam label is `NO-SPAM`. Its pairs do not go into the aspect table.
 
-`service` contains the service-bucket size, the `SER&ACC` positive/negative counts on `product ∪ service`, and the service claims. A claim object in `strengths`, `weaknesses` or `service.strengths`/`service.weaknesses` has the form `{"aspect", "aspect_vi", "polarity", "count", "support", "mixed", "warnings", "evidence": [{"review_id", "clause", "score"}]}` with a maximum of three evidence items (PROJECT_SPEC §6.3). Evidence clauses are substrings of the submitted reviews. The app returns them only to the caller and does not write them to logs. Each review occurs one time in `reviews`, with its bucket. Thus, the UI can show why the report used or did not use it. In the example, each count stays below `m_min = 2`. Thus, the report has the warning `NO_CLAIMS`. `score` is the ReviewInsight probability (I1, I2) or 1 (I0). The probabilities for each review are the same calibrated values as those of `/analyze`. This endpoint does not calculate word explanations (use `/explain` on one review).
+`service` contains the service-bucket size, the `SER&ACC` positive/negative counts on `product ∪ service`, and the service claims. A claim object in `strengths`, `weaknesses` or `service.strengths`/`service.weaknesses` has the form `{"aspect", "aspect_vi", "polarity", "count", "support", "mixed", "warnings", "evidence": [{"review_id", "clause", "score"}]}` with a maximum of three evidence items (PROJECT_SPEC §6.3). Evidence clauses are substrings of the submitted reviews. The app returns them only to the caller and does not write them to logs.
+
+Each review occurs one time in `reviews`, with its bucket. Thus, the UI can show why the report used or did not use it. In the example, each count stays below `m_min = 2`. Thus, the report has the warning `NO_CLAIMS`.
+
+`score` is the ReviewInsight probability (I1, I2) or 1 (I0). The probabilities for each review are the same calibrated values as those of `/analyze`. This endpoint does not calculate word explanations (use `/explain` on one review).
 
 There are two kinds of explanation. The UI must not show one kind as the other:
 

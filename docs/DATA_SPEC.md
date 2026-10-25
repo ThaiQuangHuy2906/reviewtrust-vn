@@ -334,7 +334,9 @@ Use the files. Cite the one-comment Train/Dev difference from the README. ✔ No
 
 ### 13.3 Why UIT-ViSD4SA and not UIT-ViSFD
 
-UIT-ViSFD (Phan et al., KSEM 2021 · 11,122 comments, comment-level labels · `https://github.com/LuongPhan/UIT-ViSFD`, file `UIT-ViSFD.zip`, ✔ SHA-256 `d3c068814d23b11473c6bf774a81ffe1916b304501ac10e0c99fcd15f11a16a8`) comes from the same comment pool. Reproduce the check with `--visfd` (data/README.md). ✔ 10,093 UIT-ViSD4SA texts also occur in UIT-ViSFD. But only 5,398 of them have a UIT-ViSFD copy in the split with the same name. Only 4,736 have a copy with the same comment-level label set. For example, 1,423 UIT-ViSD4SA Train texts are UIT-ViSFD Test texts, and 8 UIT-ViSFD texts occur in more than one split. If you mix the two corpora, or pretrain on one corpus and do the test on the other, test texts leak into training. Decision D-14: train and evaluate only on UIT-ViSD4SA. Cite UIT-ViSFD, but do not use it. The project prefers UIT-ViSD4SA, because its spans let the team do the evidence-clause evaluation (ML_SPEC §16.4).
+UIT-ViSFD (Phan et al., KSEM 2021 · 11,122 comments, comment-level labels · `https://github.com/LuongPhan/UIT-ViSFD`, file `UIT-ViSFD.zip`, ✔ SHA-256 `d3c068814d23b11473c6bf774a81ffe1916b304501ac10e0c99fcd15f11a16a8`) comes from the same comment pool. Reproduce the check with `--visfd` (data/README.md). ✔ 10,093 UIT-ViSD4SA texts also occur in UIT-ViSFD. But only 5,398 of them have a UIT-ViSFD copy in the split with the same name. Only 4,736 have a copy with the same comment-level label set. For example, 1,423 UIT-ViSD4SA Train texts are UIT-ViSFD Test texts, and 8 UIT-ViSFD texts occur in more than one split.
+
+If you mix the two corpora, or pretrain on one corpus and do the test on the other, test texts leak into training. Decision D-14: train and evaluate only on UIT-ViSD4SA. Cite UIT-ViSFD, but do not use it. The project prefers UIT-ViSD4SA, because its spans let the team do the evidence-clause evaluation (ML_SPEC §16.4).
 
 ✔ No UIT-ViSD4SA text occurs in ViSpamReviews (exact normalized match). Thus, the two layers share no rows.
 
@@ -454,11 +456,15 @@ Do not use VietTrust-Live for training, tuning or design choices.
 
 ### 15.3 Labels
 
-The two annotators label each review with one of the four ViSpamReviews classes, **blind to model predictions**. They use the definitions in §4 and the class examples of the v1 paper. Then, calculate Cohen's κ and adjudicate. Approximately 15 seconds for each review: ≤ 300 reviews ≈ 1.25 hours per person. Labeling occurs after G2 and before the Test event, as for all test sets. The team mixes the 167 VietTrust-Anchor rows (§16) into the same pass and shuffles them with a fixed seed. Thus, the annotators cannot see which items are corpus rows: ≤ 467 items ≈ 1.95 hours per person.
+The two annotators label each review with one of the four ViSpamReviews classes, **blind to model predictions**. They use the definitions in §4 and the class examples of the v1 paper. Then, calculate Cohen's κ and adjudicate. Approximately 15 seconds for each review: ≤ 300 reviews ≈ 1.25 hours per person.
+
+Labeling occurs after G2 and before the Test event, as for all test sets. The team mixes the 167 VietTrust-Anchor rows (§16) into the same pass and shuffles them with a fixed seed. Thus, the annotators cannot see which items are corpus rows: ≤ 467 items ≈ 1.95 hours per person.
 
 ### 15.4 Use and limits
 
-The team evaluates VietTrust-Live one time in the Test event, with the frozen runtime ReviewGuard. The metrics are macro-F1 and per-class F1 with product-bootstrap intervals, compared with the Test-set result (RQ3c). The team labels use the same guideline as the corpus. But different persons make them at a different time. Also, Live products are new to the model, but 99.3% of Test rows come from Train products (§6). Thus, a decrease between Test and Live mixes three shifts. VietTrust-Anchor (§16) lets the team see each shift independently. Each row of the table below uses the frozen runtime recipe:
+The team evaluates VietTrust-Live one time in the Test event, with the frozen runtime ReviewGuard. The metrics are macro-F1 and per-class F1 with product-bootstrap intervals, compared with the Test-set result (RQ3c).
+
+The team labels use the same guideline as the corpus. But different persons make them at a different time. Also, Live products are new to the model, but 99.3% of Test rows come from Train products (§6). Thus, a decrease between Test and Live mixes three shifts. VietTrust-Anchor (§16) lets the team see each shift independently. Each row of the table below uses the frozen runtime recipe:
 
 | Step | Rows | Labels | Predictions | Difference from the previous step |
 |---|---|---|---|---|
@@ -467,7 +473,9 @@ The team evaluates VietTrust-Live one time in the Test event, with the frozen ru
 | (c) | VietTrust-Anchor | Team (adjudicated) | Same as (b) | Annotators |
 | (d) | VietTrust-Live | Team (adjudicated) | Runtime model | Time (2021 → 2026), plus fold model vs runtime model |
 
-Anchor values get weights back to the label distribution of the anchor pool (weight of a row = pool count of its corpus label ÷ sample count of that label, §16.2). Thus, (b) and (c) estimate the natural mix of the category. Each value and the differences (c) − (b) and (d) − (c) get product-cluster bootstrap intervals (2,000 replicates, seed 2026). The decomposition is descriptive: there is no significance test, and H3c stays the comparison of (d) with (a). If Live comes from one platform, the report also gives (a), (b) and (c) on the rows of that platform. The report gives κ for the two sets. With a maximum of 300 reviews and very few `SPAM-1`, per-class results for rare classes are only descriptive.
+Anchor values get weights back to the label distribution of the anchor pool (weight of a row = pool count of its corpus label ÷ sample count of that label, §16.2). Thus, (b) and (c) estimate the natural mix of the category. Each value and the differences (c) − (b) and (d) − (c) get product-cluster bootstrap intervals (2,000 replicates, seed 2026).
+
+The decomposition is descriptive: there is no significance test, and H3c stays the comparison of (d) with (a). If Live comes from one platform, the report also gives (a), (b) and (c) on the rows of that platform. The report gives κ for the two sets. With a maximum of 300 reviews and very few `SPAM-1`, per-class results for rare classes are only descriptive.
 
 ### 15.5 Privacy and rights
 
@@ -485,7 +493,9 @@ The collected reviews are private research data. Do not commit them, show them o
 
 ✔ 16 products and 178 reviews (5 to 15 for each product, median 12.5), written between 2025-02 and 2026-10. Ratings: 1★ 10, 2★ 1, 3★ 3, 4★ 13, 5★ 151. Review length: p50 38 and p90 108 characters (Train: 93 and 262, §8). Each product has a description. The kept review texts contain no phone number, email or URL. Dataset SHA-256 (private file `data/live/viettrust_live.json`): `3768cb000acb25c71bc18ff77d4be3545a64b248e45ebd56e2bc20cdb585684a`.
 
-The phone and tablet listing had only 4 eligible products (92 of its 106 items had fewer than 5 reviews). Thus, the set has 4 phones or tablets, 2 computers and 10 accessories, not the planned 8/2/10. The team did not relax the rule. Thus, the VietTrust-Live pass of §15.3 has 178 + 167 = 345 items ≈ 1.44 hours per person. It is not possible to collect the identical set again (listings and reviews change). Thus, the private file with this hash is the dataset. Keep a private backup.
+The phone and tablet listing had only 4 eligible products (92 of its 106 items had fewer than 5 reviews). Thus, the set has 4 phones or tablets, 2 computers and 10 accessories, not the planned 8/2/10. The team did not relax the rule. Thus, the VietTrust-Live pass of §15.3 has 178 + 167 = 345 items ≈ 1.44 hours per person.
+
+It is not possible to collect the identical set again (listings and reviews change). Thus, the private file with this hash is the dataset. Keep a private backup.
 
 ### 15.7 Supplementary versions v2 and v3 (decisions D-33, D-34)
 

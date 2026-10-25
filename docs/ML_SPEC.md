@@ -361,7 +361,9 @@ After the freeze, do these steps for M4 and M5, seed 42, also if M5 is not promo
 3. The fit is valid if the optimizer converged, `t` is more than 1e-4 from each bound, and Dev NLL at `T` ≤ NLL at `T = 1`. If the fit is not valid, use `T = 1` and set `calibration.applied = false`.
 4. Calculate NLL from logits with log-sum-exp. Metrics that use probabilities clip at 1e-12.
 
-`ECE15`: 15 equal-width bins `[b/15, (b+1)/15)`, last bin closed. Skip empty bins. Weight the gaps by bin count. `ECE15_top` uses top-class confidence vs correctness. `ECE15_q` uses `q` vs the any-spam outcome. Report reliability diagrams for Dev and Test. The Dev diagram is in-sample after `T` is fitted on Dev, and it must have a label that tells the reader this.
+`ECE15`: 15 equal-width bins `[b/15, (b+1)/15)`, last bin closed. Skip empty bins. Weight the gaps by bin count. `ECE15_top` uses top-class confidence vs correctness. `ECE15_q` uses `q` vs the any-spam outcome.
+
+Report reliability diagrams for Dev and Test. The Dev diagram is in-sample after `T` is fitted on Dev, and it must have a label that tells the reader this.
 
 A positive temperature keeps the argmax, but it changes `q` and can add or remove the `MIXED_EVIDENCE` state. Temperature scaling does not correct class-specific bias or shift to new shops, years or platforms. Tell the reader this in the report and in the UI.
 
@@ -412,7 +414,9 @@ The Test event covers four held-out sets, each one time:
 - VietTrust-Eval test with VietTrust-Swap test (ReviewInsight in-domain, MatchGate and the end-to-end policies, §17)
 - VietTrust-Live, if collected (runtime ReviewGuard only, RQ3c, DATA_SPEC §15), read with the VietTrust-Anchor decomposition of DATA_SPEC §15.4.
 
-Run each registered model one time on Test in fp32 (no autocast, so CPU serving can reproduce it). Keep the probabilities and labels one time. Calculate each metric from the recorded predictions. Report raw and calibrated metrics for M4/M5. You can plot again from recorded predictions. Do not train again, set new thresholds or select again. Then, evaluate the registered secondary slices:
+Run each registered model one time on Test in fp32 (no autocast, so CPU serving can reproduce it). Keep the probabilities and labels one time. Calculate each metric from the recorded predictions. Report raw and calibrated metrics for M4/M5.
+
+You can plot again from recorded predictions. Do not train again, set new thresholds or select again. Then, evaluate the registered secondary slices:
 
 - The 11 `P_raw`-only Test rows (DATA_SPEC §5.2)
 - Robustness transforms
@@ -471,7 +475,9 @@ Recipe differences between paper and notebooks:
 - SBERT epochs: 20 (paper) vs 10 (code)
 - Class weighting: not mentioned in the paper.
 
-R1 uses the recipe of the code. The published +1.93 is a single-run difference. In the Test confusion matrices of the notebooks, SPAM-1 F1 increased from 0.5586 to 0.6000. The cause: false positives decreased from 26 to 16, while true positives decreased from 31 to 30. Also, SPAM-2 true positives increased from 151 to 180. Seed variation alone can cause changes of this size. Thus, the report must identify the gain as unproven until the multi-seed, product-group evidence of RQ1 exists.
+R1 uses the recipe of the code. The published +1.93 is a single-run difference.
+
+In the Test confusion matrices of the notebooks, SPAM-1 F1 increased from 0.5586 to 0.6000. The cause: false positives decreased from 26 to 16, while true positives decreased from 31 to 30. Also, SPAM-2 true positives increased from 151 to 180. Seed variation alone can cause changes of this size. Thus, the report must identify the gain as unproven until the multi-seed, product-group evidence of RQ1 exists.
 
 ## 13. Error analysis
 
@@ -627,7 +633,11 @@ Diagnostic variants P0-gold and P1-gold replace ReviewInsight predictions with t
 
 ### 17.2 Guard predictions for VietTrust-Eval
 
-VietTrust-Eval rows are ViSpamReviews Train rows. Their guard predictions are the `gcv3_product` out-of-fold predictions of the runtime ReviewGuard recipe (seed 42). For each product, the fold model that did not see that product gives the prediction. Keep the **unscaled** logits of the fold models when the CV runs (§7). Apply the runtime temperature `T` from §8 only after the design freeze, when `T` exists. Keep the weights of the three seed-42 `gcv3_product` fold models of M4 and M5 until the Test event. These models score the swap pairs of §17.7. Do not use the predictions of the runtime model on these rows, because it trained on them. Score the VietTrust-Anchor rows (DATA_SPEC §16), which are also Train rows, in the same way (step (b) of DATA_SPEC §15.4). The report gives these limitations:
+VietTrust-Eval rows are ViSpamReviews Train rows. Their guard predictions are the `gcv3_product` out-of-fold predictions of the runtime ReviewGuard recipe (seed 42). For each product, the fold model that did not see that product gives the prediction.
+
+Keep the **unscaled** logits of the fold models when the CV runs (§7). Apply the runtime temperature `T` from §8 only after the design freeze, when `T` exists. Keep the weights of the three seed-42 `gcv3_product` fold models of M4 and M5 until the Test event. These models score the swap pairs of §17.7.
+
+Do not use the predictions of the runtime model on these rows, because it trained on them. Score the VietTrust-Anchor rows (DATA_SPEC §16), which are also Train rows, in the same way (step (b) of DATA_SPEC §15.4). The report gives these limitations:
 
 - The fold models train on two thirds of Train, with early stopping and not with `final_epochs`.
 - `T` was fitted for the runtime model.
@@ -635,7 +645,9 @@ VietTrust-Eval rows are ViSpamReviews Train rows. Their guard predictions are th
 
 ### 17.3 Gold product summary
 
-For each VietTrust-Eval product, take the reviews with the ViSpamReviews gold label NO-SPAM. Apply `aggregate_v1` to their adjudicated gold aspect labels (`SER&ACC` → service) with `m_min = 2`. The resulting set of product claims `C*` is the reference. This reference encodes the definition of a faithful summary of the project: "claims that at least two genuine product reviews make". The report gives it as a definition, not as ground truth about the product. A second reference `C*_rel` uses the reviews with the adjudicated `match_gold` value `MATCH` (DATA_SPEC §14.3), not the spam label. Thus, the conclusion does not depend only on the ViSpamReviews labels. Report each metric against the two references.
+For each VietTrust-Eval product, take the reviews with the ViSpamReviews gold label NO-SPAM. Apply `aggregate_v1` to their adjudicated gold aspect labels (`SER&ACC` → service) with `m_min = 2`. The resulting set of product claims `C*` is the reference. This reference encodes the definition of a faithful summary of the project: "claims that at least two genuine product reviews make". The report gives it as a definition, not as ground truth about the product.
+
+A second reference `C*_rel` uses the reviews with the adjudicated `match_gold` value `MATCH` (DATA_SPEC §14.3), not the spam label. Thus, the conclusion does not depend only on the ViSpamReviews labels. Report each metric against the two references.
 
 ### 17.4 Metrics
 
@@ -683,7 +695,9 @@ Routing, MatchGate, aggregation, `m_min`, policies and metrics are frozen at G2a
 
 ### 17.7 Product-match gate (RQ5b)
 
-MatchGate (`relevance_v1`, PROJECT_SPEC §6.2) has no learned parameters. The team builds its product-type list from Train product names outside VietTrust-Eval test. Until G2a (`insight-freeze`), the team can revise the list only on VietTrust-Eval dev (natural reviews and swap pairs). Then, the team freezes it with its hash, before it labels the first test item (§9). Its type names are the same as those of the annotation guideline (§10 of `docs/annotation/HUONG_DAN_GAN_NHAN.md`). Gold labels: `match_gold` and the product types (DATA_SPEC §14.3, §14.6). Positive class = `MISMATCH`.
+MatchGate (`relevance_v1`, PROJECT_SPEC §6.2) has no learned parameters. The team builds its product-type list from Train product names outside VietTrust-Eval test. Until G2a (`insight-freeze`), the team can revise the list only on VietTrust-Eval dev (natural reviews and swap pairs). Then, the team freezes it with its hash, before it labels the first test item (§9).
+
+Its type names are the same as those of the annotation guideline (§10 of `docs/annotation/HUONG_DAN_GAN_NHAN.md`). Gold labels: `match_gold` and the product types (DATA_SPEC §14.3, §14.6). Positive class = `MISMATCH`.
 
 **Runtime rule (decided on dev before G2a).** The team can revise the type list only on the first 5 dev products, in the sample order of DATA_SPEC §14.2 (product indices 0–4). The last 5 dev products are indices 5–9. Then, apply the rule to the last 5 dev products, with the gate run on each item (natural reviews and swap pairs together, independently of the guard result). Ship P1+R only if all these conditions are true on these items:
 
