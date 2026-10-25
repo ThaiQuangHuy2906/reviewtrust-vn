@@ -262,3 +262,100 @@ Sửa thêm: README dòng 88 ("aspect × sentiment on UIT-ViSD4SA, in-domain tes
 - `VERIFIED-ISSUE9`: thêm các yêu cầu cụ thể của F5, F6, F11, M7, R1–R5, S1–S7, mỗi yêu cầu theo rule và trang trong bảng trên.
 - F8, F14, F18: sửa vì đúng kỹ thuật và nhất quán với DATA_SPEC, không phải yêu cầu của STE.
 - Vẫn **không công bố** tệp nào tuân thủ STE đầy đủ (mục 10).
+
+## 12. Cập nhật D-48: rà soát toàn bộ văn bản Markdown tiếng Anh
+
+Yêu cầu của chủ dự án (2026-10-25): rà soát mọi tệp Markdown phù hợp với ASD-STE100 Issue 9 và sửa cho chính xác nhất, không sai sót. D-48 thay điểm 1 và điểm 3 của mục 10: D-46 bác phương án viết lại toàn bộ, và S8 giữ nguyên từ chuẩn mực. Ranh giới mới ở [STE_POLICY_VI.md](STE_POLICY_VI.md) mục 2 và mục 9.
+
+### 12.1 Phạm vi
+
+Repo có 29 tệp `.md` được Git theo dõi. Phân loại:
+
+| Nhóm | Tệp | Quyết định |
+|---|---|---|
+| Tiếng Anh, sửa | `README.md`, `AGENTS.md`, `data/README.md`, `models/README.md`, `reproducibility/README.md`, `docs/PROJECT_SPEC.md`, `docs/DATA_SPEC.md`, `docs/ML_SPEC.md`, `docs/SYSTEM_SPEC.md`, `docs/data/DATASET_CARDS.md`, `docs/REFERENCES.md` | Rà từng câu |
+| Tiếng Việt | `CONTRIBUTING.md`, `.github/pull_request_template.md`, `docs/ROADMAP.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/DELIVERABLES.md`, `docs/PROJECT_GUIDE_VI.md`, `docs/data/DATA_UPGRADE_VI.md`, `docs/annotation/HUONG_DAN_GAN_NHAN.md`, `docs/proposal/README.md`, `docs/writing/*.md` | `EXCLUDED` |
+| Lịch sử | `CHANGELOG.md` (mục cũ), `reproducibility/decisions.md` (mục cũ), `docs/history/*.md` (3 tệp), sổ đăng ký quyết định PROJECT_SPEC §12 | `EXCLUDED`. Mục mới của D-48 viết theo hướng `STE-INSPIRED` |
+| Sinh tự động | `reproducibility/folds.md` | `EXCLUDED` |
+
+### 12.2 Phương pháp
+
+1. Đọc từng câu, xác định loại văn bản (thao tác hoặc mô tả).
+2. Cấu trúc: không dấu `;` (Rule 8.1, tr. 1-8-2); câu thao tác ≤ 20 từ, câu mô tả ≤ 25 từ (Rule 5.1, tr. 1-5-1; Rule 6.3, tr. 1-6-4); đoạn ≤ 6 câu (Rule 6.6, tr. 1-6-7); danh sách dọc (Rule 4.3, tr. 1-4-4); mệnh lệnh cho chỉ dẫn và điều kiện đứng trước (Rule 5.3–5.4); thể chủ động với tác nhân đã biết: "we", "the team", "the app", "the collector" (Rule 3.6, Method 4, tr. 1-3-8); không viết tắt Latin (GR-6, tr. 1-9-12).
+3. Từ vựng: mỗi từ thay đã tra Part 2, ghi trang ở [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 4. TV mới (*fit*, *evaluate*, *label*, *implement*, *serve*, *pass*…) ghi ở mục 3 cùng lý do.
+4. Từ chuẩn mực: đổi theo nghĩa của từng câu, không đổi mức bắt buộc ([STE_POLICY_VI.md](STE_POLICY_VI.md) mục 2.3).
+5. Kiểm tra bất biến và word diff cho mỗi tệp ([STE_POLICY_VI.md](STE_POLICY_VI.md) mục 9), rồi chạy validator.
+
+### 12.3 Kết quả theo tệp
+
+Số dòng: `git diff --numstat main...HEAD`. Các cột còn lại là ước lượng heuristic (Section 8: code span, nội dung trong ngoặc, quoted text, số kèm đơn vị tính một từ), trước D-48 là nhánh `main` ngày 2026-10-25.
+
+| Tệp | Dòng +/− | Câu > 25 từ | Dòng văn xuôi có `;` | Dòng bảng có `;` | Đoạn > 6 câu |
+|---|---:|---:|---:|---:|---:|
+| `README.md` | 53 / 39 | 8 → 2 | 0 → 0 | 6 → 0 | 1 → 0 |
+| `AGENTS.md` | 50 / 35 | 0 → 0 | 19 → 0 | 0 → 0 | 0 → 0 |
+| `data/README.md` | 1 / 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| `models/README.md` | 1 / 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| `reproducibility/README.md` | 5 / 5 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| `docs/PROJECT_SPEC.md` | 191 / 97 | 17 → 0 | 24 → 0 | 71 → 38 | 0 → 0 |
+| `docs/DATA_SPEC.md` | 226 / 148 | 44 → 3 | 53 → 0 | 30 → 0 | 0 → 0 |
+| `docs/ML_SPEC.md` | 422 / 171 | 59 → 0 | 68 → 0 | 26 → 0 | 1 → 0 |
+| `docs/SYSTEM_SPEC.md` | 217 / 108 | 21 → 0 | 46 → 0 | 21 → 0 | 1 → 0 |
+| `docs/data/DATASET_CARDS.md` | 73 / 54 | 14 → 1 | 44 → 0 | 5 → 0 | 0 → 0 |
+| `docs/REFERENCES.md` | 34 / 25 | 0 → 0 | 1 → 0 | 16 → 0 | 0 → 0 |
+
+Các dòng còn lại sau D-48:
+
+- 38 dòng bảng có `;` của PROJECT_SPEC đều nằm trong sổ đăng ký quyết định §12 (lịch sử).
+- 6 "câu > 25 từ" là lỗi tách câu của heuristic, không phải câu dài thật: dòng công nghệ của README nối bằng dấu "·"; tiêu đề in đậm đứng trước câu; câu bắt đầu bằng "✔", "κ" hoặc "≤". Đọc tay: mỗi câu ≤ 25 từ.
+
+### 12.4 Kiểm tra bất biến (11 tệp, so với `main`)
+
+- Khối code, tiêu đề, liên kết, tham chiếu `§` và quoted text: không đổi.
+- Không mất số, code span hay ID quyết định nào. Các phần thêm chỉ là lặp lại khi tách câu (ví dụ ML_SPEC thêm `L`, `M4_E`, `C`, `q`, `simple`) và số thứ tự của danh sách mới.
+- Một định danh bỏ đi: DATA_SPEC §13.1 "the repository README carries no license file" thành "The repository has no license file" (cùng dữ kiện, ledger V16).
+- Các lần chia đoạn theo Rule 6.6 chỉ thêm dòng trống: so sánh sau khi gộp khoảng trắng cho kết quả giống hệt.
+- `python -I scripts/validate_docs.py .`: 0 fail sau mỗi commit.
+
+### 12.5 Ngoại lệ và mục cần duyệt
+
+| Mục | Vị trí | Quyết định | Lý do |
+|---|---|---|---|
+| *per* trong tỉ lệ | SYSTEM_SPEC §3.6, §6, §9.2; DATA_SPEC §15; bảng rủi ro PROJECT_SPEC; REFERENCES V11 | `KEEP` | Đơn vị kép ("per IP per 10 seconds"); số kèm đơn vị tính một từ (Rule 8.6, tr. 1-8-6) |
+| *except* | ML_SPEC §7.5 | `KEEP` | Chuỗi validator "except the loss study: 80 fits" |
+| *beyond* | ML_SPEC §17.7 | `KEEP` | Tên metric "Beyond the guard" |
+| *identical*, *match* | DATA_SPEC, ML_SPEC, `data/README.md` | `KEEP` | So tệp, hash, số đếm ([IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 4) |
+| *limitation(s)* | ML_SPEC, SYSTEM_SPEC, PROJECT_SPEC | `KEEP` | *limit* đã mang nghĩa giới hạn số ([STE_POLICY_VI.md](STE_POLICY_VI.md) mục 9) |
+| *forbid(s)* | Dataset cards B3, B5, B6 | `REQUIRES-REVIEW` | Thuật lại điều khoản pháp lý; không có mục từ. Phương án: "does not let …" (LET, tr. 2-1-A12) |
+| *honest(ly)*, *genuine* | README (mục cảnh báo); PROJECT_SPEC §4, §5, §6.2, §13; ML_SPEC §9; định nghĩa có ngoặc kép ở ML_SPEC §17.3 | `REQUIRES-REVIEW` | Từ khái niệm; trong định nghĩa có ngoặc kép thì không đổi |
+| *faithful*, *false*, *valid*, *derived*, *artificial* | PROJECT_SPEC, DATA_SPEC, ML_SPEC, SYSTEM_SPEC | `KEEP` | Thuật ngữ khái niệm, pháp lý hoặc kỹ thuật (*valid fit*, *derived data*) |
+| *see* với nghĩa "mô hình đã gặp dữ liệu" | ML_SPEC §5.1, §16.2, §17.2, §17.7; SYSTEM_SPEC §8 | `REQUIRES-REVIEW` | SEE (v) approved chỉ với nghĩa nhìn (tr. 2-1-S5) |
+| Tiêu đề và tên gọi | Tiêu đề README "…every rubric item", ML_SPEC §1.3 "(verified)", gate "G0 data verified", "Verification ledger" | `KEEP` | Liên kết neo và tên gọi (TN) |
+| Tiêu đề cột "Need" | PROJECT_SPEC §2 (bảng persona) | `KEEP` | Tên cột |
+| Cửa sổ phủ định của I0 | ML_SPEC §16.3 ("flipped by a negator in the three preceding words") | `REQUIRES-REVIEW` | Bản gốc và IMPLEMENTATION_PLAN ("phủ định trong ba từ trước") không nói ba từ đứng trước từ nào. Cách hiểu hợp lý: ba từ trước mỗi từ cảm xúc. Quyết định khi viết `apply_i0` và ghi vào `decisions.md` |
+| "Verify a buyer" → "Make sure that a reviewer bought the product" | PROJECT_SPEC §5 (non-goals) | `FIX`, `REQUIRES-REVIEW` | *verify* (tr. 2-1-V2). Câu mới chọn nghĩa "xác minh người mua đã mua hàng"; cần người duyệt xác nhận |
+| Trường API "Required" → "Mandatory" | SYSTEM_SPEC §3.1, §3.4, §3.8 | `FIX` | *required* not approved (tr. 2-0-17); MANDATORY approved (tr. 2-1-M2). Khóa JSON không đổi |
+
+### 12.6 Thay đổi làm rõ nghĩa (không đổi quy tắc)
+
+- Dung sai: "within 0.005" → "the difference … is 0.005 or less"; "within 0.002" → "a difference of 0.002 or less"; "`t` is not within 1e-4 of a bound" → "`t` is more than 1e-4 from each bound"; "within 1e-4 absolute" → "an absolute difference of 1e-4 or less" (WITHIN: IN … OR LESS, tr. 2-1-W6).
+- "bounded to [1, 10]" → "keep the value in the range [1, 10]. A value less than 1 becomes 1. A value more than 10 becomes 10."
+- "(one per comment)" → "(no comment has more than one)" ở dataset card A2 và bảng audit của DATA_SPEC §7, vì "one for each comment" có thể bị đọc là "mỗi comment có một".
+- "Never cut, because they answer RQ1: …" → danh sách dọc bốn mục, giữ nguyên từng mục.
+
+### 12.7 Kiểm tra sau D-48 (Python 3.11.9, `.venv`)
+
+| Lệnh | Kết quả |
+|---|---|
+| `git diff --check` | PASS |
+| `python -I scripts/validate_docs.py .` | PASS — 484 pass, 0 fail (số kiểm tra tăng từ 472 vì có thêm 12 liên kết nội bộ trong `docs/writing/`; validator kiểm tra từng liên kết) |
+| `ruff check .` | PASS |
+| `mypy src` | PASS (29 tệp) |
+| `pytest -q -m "not data and not java and not slow and not network"` | PASS — 121 pass, 7 deselected |
+
+### 12.8 Trạng thái sau D-48
+
+- `VERIFIED-ISSUE9` cho các yêu cầu cụ thể sau, trên 11 tệp tiếng Anh: Rule 8.1 (không dấu `;` trong văn xuôi và bảng, trừ sổ đăng ký lịch sử); Rule 6.6 (theo heuristic, mỗi đoạn ≤ 6 câu); mỗi từ thay ở [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 4 theo mục từ và trang đã ghi.
+- `STE-INSPIRED`: độ dài câu (đếm heuristic, đọc tay các trường hợp biên), thể chủ động, danh sách dọc.
+- `REQUIRES-REVIEW`: các mục ở 12.5.
+- **Không công bố** tệp nào tuân thủ STE đầy đủ: còn TN và TV của dự án, các ngoại lệ ở 12.5, và chưa có người đã qua đào tạo STE duyệt lại.

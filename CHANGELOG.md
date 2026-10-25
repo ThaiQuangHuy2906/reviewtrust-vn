@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — 2026-10-25 (full STE pass, D-48)
+
+### Changed
+
+- D-48: ASD-STE100 Issue 9 pass on the English prose of 11 Markdown files (`README.md`, `AGENTS.md`, the four specifications, the dataset cards, `docs/REFERENCES.md` and the three folder READMEs). Prose and tables have no semicolons (the PROJECT_SPEC §12 decision register is history and does not change). Long sentences are split, and long lists are vertical. Normative words change by the meaning of each sentence, and the level of obligation stays the same. Headings, code, fixtures, numbers, hashes, labels, links and quotations do not change. Details: `docs/writing/STE_AUDIT.md` section 12.
+- `docs/writing/STE_POLICY_VI.md` (sections 2 and 3, new section 9) and `docs/writing/IT_TERMINOLOGY.md` (new technical verbs, replacement words with their dictionary pages, counts of normative words).
+
+### Fixed
+
+- Ambiguous wording is now explicit, with the same meaning: numeric tolerances ("within 0.005" → "a difference of 0.005 or less"), the range rule of `final_epochs` (ML_SPEC §7.3), and "one span per comment" (DATA_SPEC §7, dataset card A2).
+
 ## Unreleased — 2026-10-25 (STE review items, D-47)
 
 ### Changed

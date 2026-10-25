@@ -1,6 +1,6 @@
 # Chính sách viết tài liệu tiếng Anh theo ASD-STE100 Issue 9
 
-Áp dụng cho văn bản **tiếng Anh** trong repo `reviewtrust-vn` (VietTrust 4.2.0), theo quyết định D-46 ([reproducibility/decisions.md](../../reproducibility/decisions.md)). Đây là chính sách viết, không phải đặc tả: nó không đổi thứ tự thẩm quyền trong [AGENTS.md](../../AGENTS.md) và không đổi nghĩa của bất kỳ yêu cầu nào. Danh mục thuật ngữ ở [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md); kết quả audit ở [STE_AUDIT.md](STE_AUDIT.md).
+Áp dụng cho văn bản **tiếng Anh** trong repo `reviewtrust-vn` (VietTrust 4.2.0), theo quyết định D-46, mở rộng ở D-47 và D-48 ([reproducibility/decisions.md](../../reproducibility/decisions.md)). Đây là chính sách viết, không phải đặc tả: nó không đổi thứ tự thẩm quyền trong [AGENTS.md](../../AGENTS.md) và không đổi nghĩa của bất kỳ yêu cầu nào. Danh mục thuật ngữ ở [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md); kết quả audit ở [STE_AUDIT.md](STE_AUDIT.md).
 
 ## 1. Nguồn
 
@@ -15,9 +15,9 @@
 Khi các yêu cầu xung đột, thứ tự là: tính toàn vẹn khoa học → đúng kỹ thuật → toàn vẹn dữ liệu và bảo mật → hợp đồng của repo (AGENTS.md, các spec, CONTRIBUTING) → giữ nguyên nghĩa → tuân thủ STE → dễ đọc → thay đổi tối thiểu. Hệ quả:
 
 1. Không chứng minh được nghĩa tương đương thì **giữ câu gốc** và ghi `REQUIRES-REVIEW` trong [STE_AUDIT.md](STE_AUDIT.md).
-2. Spec ràng buộc (PROJECT_SPEC, DATA_SPEC, ML_SPEC, SYSTEM_SPEC, AGENTS.md, dataset cards) **chỉ audit**. Muốn sửa thì làm PR riêng theo [CONTRIBUTING.md](../../CONTRIBUTING.md) mục 6 (ghi `decisions.md`, cập nhật `CHANGELOG.md`, chạy `scripts/validate_docs.py`). D-47 đã sửa theo cách này các mục đã duyệt ở [STE_AUDIT.md](STE_AUDIT.md) mục 11: chỉ đổi cấu trúc câu và dấu câu, giữ nguyên mệnh đề, số liệu, điều kiện và từ chuẩn mực.
-3. **Từ ngữ chuẩn mực** (`must`, `should`, `may`, `never`) trong spec giữ nguyên. Danh sách lỗi thường gặp của STE đổi `should`/`shall` thành MUST và `may` thành CAN (tr. 2-0-17, 2-0-18), nhưng trong đặc tả việc đó đổi mức bắt buộc của yêu cầu.
-4. Không thay từ hàng loạt (global replace), không viết lại cả tệp, không sửa chỉ để giảm số từ.
+2. Spec ràng buộc (PROJECT_SPEC, DATA_SPEC, ML_SPEC, SYSTEM_SPEC, AGENTS.md, dataset cards) được sửa trong PR riêng theo [CONTRIBUTING.md](../../CONTRIBUTING.md) mục 6 (ghi `decisions.md`, cập nhật `CHANGELOG.md`, chạy `scripts/validate_docs.py`). D-46 chỉ audit; D-47 chỉ đổi cấu trúc câu và dấu câu của các mục đã duyệt ([STE_AUDIT.md](STE_AUDIT.md) mục 11). **Từ D-48**, chủ dự án cho phép rà soát STE toàn bộ văn xuôi tiếng Anh của spec, với các ranh giới và kiểm tra bất biến ở mục 9.
+3. **Từ ngữ chuẩn mực.** Danh sách lỗi thường gặp của STE đổi `should`/`shall` thành MUST và `may` thành CAN (tr. 2-0-17, 2-0-18); *never* thành DO NOT (tr. 2-1-N2). Từ D-48, mỗi từ chuẩn mực được đổi theo nghĩa của chính câu đó, không đổi mức bắt buộc: lệnh cấm (*never*, *may not*) → *do not* hoặc *must not*; cho phép hoặc khả năng (*may*) → *can*; yêu cầu (*should*) → *must*. Câu nào không xác định được nghĩa thì giữ nguyên và ghi `REQUIRES-REVIEW`.
+4. Không thay từ hàng loạt (global replace): mỗi thay đổi được đọc trong câu của nó. Không sửa chỉ để giảm số từ.
 5. Không đổi số thứ tự bước mà tài liệu khác tham chiếu (ví dụ IMPLEMENTATION_PLAN trỏ tới `data/README.md` bước 1–3 và bước 5).
 
 ## 3. Phạm vi
@@ -25,10 +25,10 @@ Khi các yêu cầu xung đột, thứ tự là: tính toàn vẹn khoa học �
 | Loại văn bản | Tệp | Cách áp dụng |
 |---|---|---|
 | Hướng dẫn thao tác (procedural) | các bước trong `data/README.md`; câu hướng dẫn trong `README.md` | Section 4, 5, 8 và từ vựng; sửa trực tiếp nếu an toàn |
-| Mô tả (descriptive) | `README.md` (trừ trạng thái dự án, phát hiện nghiên cứu, cảnh báo khoa học), `models/README.md`, `reproducibility/README.md` | Section 4, 6, 8; phần bị loại trừ chỉ audit |
-| Spec ràng buộc | `AGENTS.md`, `docs/PROJECT_SPEC.md`, `docs/DATA_SPEC.md`, `docs/ML_SPEC.md`, `docs/SYSTEM_SPEC.md`, `docs/data/DATASET_CARDS.md` | chỉ audit và đề xuất |
-| Tham chiếu | `docs/REFERENCES.md` | trích dẫn: `EXCLUDED`; phần ledger: audit |
-| Lịch sử | `CHANGELOG.md`, các mục cũ của `reproducibility/decisions.md`, `docs/history/` | `EXCLUDED`; mục mới viết theo hướng `STE-INSPIRED` |
+| Mô tả (descriptive) | `README.md`, `models/README.md`, `reproducibility/README.md` | Section 4, 6, 8. Từ D-48 gồm cả trạng thái dự án, phát hiện nghiên cứu và cảnh báo khoa học; số liệu và mức độ chắc chắn giữ nguyên |
+| Spec ràng buộc | `AGENTS.md`, `docs/PROJECT_SPEC.md`, `docs/DATA_SPEC.md`, `docs/ML_SPEC.md`, `docs/SYSTEM_SPEC.md`, `docs/data/DATASET_CARDS.md` | Sửa trực tiếp từ D-48, theo mục 9 |
+| Tham chiếu | `docs/REFERENCES.md` | Tiêu đề và thông tin xuất bản của trích dẫn: `EXCLUDED`. Câu chú thích, ledger và chính sách trích dẫn: sửa (D-48) |
+| Lịch sử | `CHANGELOG.md`, các mục cũ của `reproducibility/decisions.md`, `docs/history/`, sổ đăng ký quyết định PROJECT_SPEC §12 | `EXCLUDED`; mục mới viết theo hướng `STE-INSPIRED` |
 | Sinh tự động | `reproducibility/folds.md` (do `scripts/make_folds.py` ghi), `reproducibility/*.json` | `EXCLUDED` |
 | Đã phát hành | `docs/proposal/` (LaTeX, PDF) | `EXCLUDED` |
 | Tiếng Việt | hướng dẫn, ROADMAP, IMPLEMENTATION_PLAN, DELIVERABLES, CONTRIBUTING, hướng dẫn gán nhãn, báo cáo dữ liệu | `EXCLUDED` (STE chỉ dành cho tiếng Anh) |
@@ -72,7 +72,7 @@ Số thứ tự của bước không được đếm (Rule 8.6 mục 1, tr. 1-8-
 
 ## 6. Quy trình khi viết hoặc sửa văn bản tiếng Anh
 
-1. Xác định loại văn bản theo mục 3. Nếu là spec ràng buộc, chỉ đề xuất trong PR riêng.
+1. Xác định loại văn bản theo mục 3. Nếu là spec ràng buộc, sửa trong PR riêng và theo mục 9.
 2. Đánh dấu phần không được sửa: lệnh, định danh, số liệu, hash, nhãn, trích dẫn, tiếng Việt.
 3. Áp dụng quy tắc cấu trúc trước (Section 3–6, 8): thể chủ động, độ dài câu, một chỉ dẫn mỗi câu, điều kiện đứng trước, không dấu chấm phẩy, danh sách dọc.
 4. Tra từ không chắc chắn trong Part 2 hoặc [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md). Chỉ đổi từ khi nghĩa giữ nguyên (Rule 9.1, tr. 1-9-2).
@@ -93,6 +93,25 @@ Không công bố "tỷ lệ tuân thủ" hay "100% compliant": dự án không 
 
 ## 8. Giới hạn
 
-- Tra từ điển làm thủ công trên PDF; chưa dùng phần mềm kiểm tra STE nào.
+- Tra từ điển trên PDF: đọc trực tiếp và trích văn bản bằng script để tìm mục từ và số trang. Chưa dùng phần mềm kiểm tra STE chính thức nào. Các phép quét (từ not approved, dấu `;`, độ dài câu) chỉ tìm ứng viên.
 - TN và TV trong [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) được áp dụng từ D-47. Nhóm sửa danh mục qua pull request.
 - STE cần trình độ tiếng Anh cao và có đào tạo riêng (General introduction, tr. ii–iii). Chính sách này không thay thế đào tạo.
+
+## 9. Ranh giới và kiểm tra khi sửa spec (từ D-48)
+
+**Không đổi:**
+
+- Tiêu đề mục (liên kết neo `#…` trỏ tới chúng), khối code, khối JSON, sơ đồ dạng text và cây thư mục
+- Các chuỗi mà `scripts/validate_docs.py` kiểm tra nguyên văn (ví dụ sáu dòng decision fixture của SYSTEM_SPEC §4, "except the loss study: 80 fits" của ML_SPEC §7.5) và các bảng mà validator đọc
+- Code span, số, hash, nhãn, liên kết, tham chiếu `§`, ID quyết định, trích dẫn nguyên văn, văn bản tiếng Việt
+- Sổ đăng ký quyết định PROJECT_SPEC §12 (lịch sử).
+
+**Kiểm tra bất biến** cho mỗi tệp, so với `main`: khối code, tiêu đề, liên kết, tham chiếu `§`, trích dẫn không đổi; không mất số, code span hay định danh nào (chỉ được lặp lại khi tách câu). Đọc lại word diff của từng tệp. Chạy `python -I scripts/validate_docs.py .`.
+
+**Ngoại lệ giữ lại** (not approved hoặc không có trong Part 2, nhưng đổi sẽ đổi nghĩa hoặc phá một kiểm tra). Mỗi ngoại lệ ghi trong [STE_AUDIT.md](STE_AUDIT.md) mục 12:
+
+- *per* trong tỉ lệ và đơn vị kép (`1 import per IP per 10 seconds`, `hours per month`, `per person`). FOR EACH (tr. 2-1-P3) dùng cho mọi chỗ khác.
+- Từ trong tên metric, tên cột, tên gate, tên mục: "Beyond the guard", "Per-aspect F1", "G0 data verified", "Verification ledger".
+- *identical*, *match* khi so tệp, hash và số đếm ([IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 4).
+- *limitation(s)*: *limitation (n)* not approved, dùng LIMIT (n) (tr. 2-1-L6). Trong dự án *limit* là giới hạn số (giới hạn API, `m_min`), nên *limitation* (hạn chế của nghiên cứu, mục "limitations" của báo cáo) giữ làm TN để một từ chỉ có một nghĩa (Rule 1.11, 9.4).
+- *forbid* khi thuật lại điều khoản pháp lý của bên thứ ba (dataset cards B3, B5, B6).
