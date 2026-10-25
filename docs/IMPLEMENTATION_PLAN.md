@@ -353,7 +353,7 @@ Tính `E(x)` (DATA_SPEC §10) cho cả ba xương sống trên Train; ghi số v
 
 #### A03 · Vòng hiệu chỉnh gán nhãn · SV1 + SV2 · TT
 
-1. Rút 50 bình luận UIT-ViSD4SA **Train** bằng seed 2026 (hướng dẫn gán nhãn §7; ghi cách rút cụ thể trong `configs/annotation.yaml`), xuất qua A02 với `--subset calib`.
+1. Rút 50 bình luận UIT-ViSD4SA **Train** bằng seed 2026 (hướng dẫn gán nhãn §7; cách rút đã ghi trong `configs/annotation.yaml`, mục `calibration`) và xuất bằng công cụ A02: `python -X utf8 -I scripts/annotation_export.py aspect calib data`.
 2. Hai người gán độc lập; `scripts/agreement.py` tính pair F1 của mỗi người so với nhãn gốc và κ giữa hai người.
 3. Pair F1 dưới 0,7 → thảo luận, làm thêm một vòng (DATA_SPEC §14.3 bước 3).
 4. `scripts/agreement.py calib data` ghi `reproducibility/agreement/calib.json`; tóm tắt vào `reproducibility/agreement.md`. Con số này là **mốc tham chiếu của người gán** cho RQ4, không phải cận trên của F1 mô hình (D-36).
