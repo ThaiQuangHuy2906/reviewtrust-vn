@@ -441,8 +441,8 @@ Test bằng FastAPI TestClient và một bundle giả nhỏ tạo trong test. Kh
 #### B07 · IB và I0 (từ điển khía cạnh) · SV2 · TT
 
 1. `insight/lexicon.py::mine_lexicon` theo đúng quy tắc ML_SPEC §16.3 (từ/cụm hai từ xuất hiện trong span của khía cạnh ít nhất 20 lần, độ chính xác trong span ≥ 0,6; từ cảm xúc khai thác tương tự), chạy trên văn bản **đã tách từ** của UIT-ViSD4SA Train.
-2. Rà tay danh sách (bỏ tên riêng, con số, tên cửa hàng), lưu `configs/insight/lexicon_v1.yaml` kèm hash; mỗi lần sửa tăng phiên bản. **Chỉ sửa theo UIT-ViSD4SA Train/Dev**, không bao giờ theo VietTrust-Eval.
-3. `apply_i0`: quy tắc theo mệnh đề, phủ định trong ba từ trước (`không, chẳng, chả, chưa, ko, hông`, và `k` chỉ khi đứng riêng và không đi sau chữ số), tổng bằng 0 → trung tính.
+2. Rà tay danh sách (bỏ tên riêng, con số, tên cửa hàng, và bỏ các từ phủ định khỏi danh sách từ cảm xúc), lưu `configs/insight/lexicon_v1.yaml` kèm hash; mỗi lần sửa tăng phiên bản. **Chỉ sửa theo UIT-ViSD4SA Train/Dev**, không bao giờ theo VietTrust-Eval.
+3. `apply_i0`: quy tắc theo mệnh đề trên văn bản đã tách từ, đúng ML_SPEC §16.3 (D-49). Mỗi từ cảm xúc có giá trị +1/−1/0. Cửa sổ phủ định của một từ cảm xúc là tối đa ba token ngay trước nó trong cùng mệnh đề: chỉ đếm token có chữ cái hoặc chữ số, và dừng tại từ cảm xúc đứng trước gần nhất. Số phủ định lẻ thì đổi dấu, chẵn thì giữ. Phủ định: `không, chẳng, chả, chưa, ko, hông`, và `k` chỉ khi đứng riêng và không đi sau chữ số; so khớp nguyên token (NFC, chữ thường); token đầu của `không những`, `chẳng những`, `không chỉ` không phải phủ định. Tổng bằng 0 → trung tính. Unit test dùng bảng ví dụ của ML_SPEC §16.3.
 4. IB: luôn dự đoán `GENERAL#POSITIVE`, bằng chứng là cả review.
 5. Đo pair micro-F1 trên UIT-ViSD4SA Dev; ghi `reproducibility/metrics/insight_dev.json`.
 

@@ -145,7 +145,7 @@ Rules for these 34 rows:
 
 ✔ Product overlap in `P_bench` (no labels used):
 
-| Split | Rows with a product that also occurs in Train | Products seen in Train |
+| Split | Rows with a product that also occurs in Train | Products that also occur in Train |
 |---|---:|---:|
 | Dev | 1,578 / 1,589 (99.3%) | 996 / 1,006 |
 | Test | 3,935 / 3,963 (99.3%) | 1,460 / 1,484 |
@@ -385,7 +385,7 @@ SPAM-1 occurs only 4 times. Thus, VietTrust-Eval cannot evaluate how the system 
 1. Guideline: the UIT-ViSFD/UIT-ViSD4SA aspect definitions and span rule, with project rules for polarity and for marketplace cases. The guideline is in Vietnamese, with the team's own examples: [`docs/annotation/HUONG_DAN_GAN_NHAN.md`](annotation/HUONG_DAN_GAN_NHAN.md). If an aspect is not applicable to a product (for example, `CAMERA` for a keyboard), it is not in the labels. When test annotation starts, the guideline is frozen.
 2. The unit is one review. The label is a set of `ASPECT#POLARITY` pairs. For each pair, the label also has one or more shortest character spans that express the pair.
 3. Calibration round: the two annotators label the same 50 UIT-ViSD4SA **Train** comments and compare their labels with the gold labels. They discuss the differences. If the pair agreement with gold is less than 0.7 F1, they do the round again, one time.
-4. Aspect pass: the two annotators label the reviews independently, **blind to the ViSpamReviews label, to each model prediction and to each other**. They do dev first (weeks 4–7). They do test only **after the rule and insight freeze G2a** (week 8, PROJECT_SPEC §10). Thus, no ReviewInsight, MatchGate or aggregation choice can see test labels (ReviewGuard does not use VietTrust-Eval labels). The annotation tool shows only the review text, the product name and the category. Until dev annotation ends, no display of labeled Train examples (EDA example tables, top n-grams with examples, error-analysis samples) shows VietTrust-Eval dev rows. Until test annotation ends, no such display shows test rows. The manifest is the filter for these displays.
+4. Aspect pass: the two annotators label the reviews independently, **blind to the ViSpamReviews label, to each model prediction and to each other**. They do dev first (weeks 4–7). They do test only **after the rule and insight freeze G2a** (week 8, PROJECT_SPEC §10). Thus, no ReviewInsight, MatchGate or aggregation choice can use test labels (ReviewGuard does not use VietTrust-Eval labels). The annotation tool shows only the review text, the product name and the category. Until dev annotation ends, no display of labeled Train examples (EDA example tables, top n-grams with examples, error-analysis samples) shows VietTrust-Eval dev rows. Until test annotation ends, no such display shows test rows. The manifest is the filter for these displays.
 5. Agreement: Cohen's κ for each aspect on aspect presence, and for each pair on the 30 binary `ASPECT#POLARITY` labels (where the two annotators have sufficient positives). Also the exact-match rate of polarity sets where the two annotators identified the aspect. Report them with supports. Then, adjudicate each disagreement together, and keep the adjudicated set. The adjudicated labels are the gold labels.
 6. Product-match label `match_gold`: the annotators give it in its own **match pass** (item 8). They compare each review with its own product. The values are:
    - `MATCH`: the review gives an opinion about this product or about a feature that it can have. Short generic praise such as "sản phẩm tốt" is also `MATCH`.
@@ -464,7 +464,7 @@ Labeling occurs after G2 and before the Test event, as for all test sets. The te
 
 The team evaluates VietTrust-Live one time in the Test event, with the frozen runtime ReviewGuard. The metrics are macro-F1 and per-class F1 with product-bootstrap intervals, compared with the Test-set result (RQ3c).
 
-The team labels use the same guideline as the corpus. But different persons make them at a different time. Also, Live products are new to the model, but 99.3% of Test rows come from Train products (§6). Thus, a decrease between Test and Live mixes three shifts. VietTrust-Anchor (§16) lets the team see each shift independently. Each row of the table below uses the frozen runtime recipe:
+The team labels use the same guideline as the corpus. But different persons make them at a different time. Also, Live products are new to the model, but 99.3% of Test rows come from Train products (§6). Thus, a decrease between Test and Live mixes three shifts. VietTrust-Anchor (§16) lets the team measure each shift independently. Each row of the table below uses the frozen runtime recipe:
 
 | Step | Rows | Labels | Predictions | Difference from the previous step |
 |---|---|---|---|---|
