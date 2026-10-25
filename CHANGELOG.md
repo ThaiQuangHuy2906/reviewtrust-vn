@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-10-25 (documentation consistency, D-50)
+
+### Fixed
+
+- D-50: the documentation agrees with the current state of the repository. No live document refers to the removed tasks T01 and D12. The VietTrust-Live labeling pass is 382 items (≈ 1.6 hours for each person) in IMPLEMENTATION_PLAN A06 and in the annotation guideline (version stays 3.3.0, time estimate only). The data branches are merged (PR #4). P_rand and VietTrust-Live are in the guide and the deliverables. The Minimum tier includes M5. A pull-request review is optional (D-47) in all documents. T02 has its checked status.
+- `docs/PROJECT_SPEC.md` §12 lists D-46 to D-50. README and SYSTEM_SPEC §1.1 show `docs/writing/`. CONTRIBUTING and the pull-request template give the current install and test commands.
+
 ## Unreleased — 2026-10-25 (D-48 review items, D-49)
 
 ### Changed

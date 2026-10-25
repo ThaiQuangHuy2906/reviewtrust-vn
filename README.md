@@ -4,7 +4,7 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (2026-10-24). The two datasets passed our checks against the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). The fold manifests are frozen. The data pipeline (`src/reviewtrust/data/`) is implemented and tested. We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-43). At this time, there is no trained model and no serving code. No score in this repository is a VietTrust result.
+**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (status updated 2026-10-25). The two datasets passed our checks against the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). The fold manifests are frozen. The data pipeline (`src/reviewtrust/data/`) is implemented and tested. We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-45). At this time, there is no trained model and no serving code. No score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
 
@@ -117,7 +117,7 @@ Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM 
 reviewtrust-vn/
 ├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md  pyproject.toml
 ├── .github/                 # CI (ruff, mypy, pytest; documentation checks) and pull-request template
-├── docs/                    # specification, guide, roadmap, plan; data/ (dataset cards, data report), figures/, annotation/, proposal/, course/, history/
+├── docs/                    # specification, guide, roadmap, plan; data/ (dataset cards, data report), figures/, annotation/, proposal/, course/, history/, writing/
 ├── src/reviewtrust/         # data/ (loaders, hashes, folds, audits, collectors, annotation I/O), text/ (normalization, informal lexicon, copy signal)
 ├── tests/                   # unit tests; data-marked tests need data/
 ├── configs/                 # annotation.yaml, live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
@@ -149,8 +149,9 @@ pip install -e ".[dev,eda]" && pytest -q -m "not java and not slow and not netwo
 
 Then, do the tasks in [`docs/ROADMAP.md`](docs/ROADMAP.md). The fold manifests are frozen (ROADMAP D04). To recreate the same files on a new machine, do step 4 of [`data/README.md`](data/README.md). The next tasks are:
 
+- Complete the dependencies and backbone revisions (ROADMAP D02) and the segmenter and clause code (ROADMAP D05).
 - Train M0–M3 and I0–I1 on CPU.
-- Annotate VietTrust-Eval.
+- Annotate VietTrust-Eval (the calibration round first).
 - Publish the first API/UI slice.
 - Then, move to Kaggle for M4/M5/I2.
 

@@ -1,6 +1,6 @@
 # Nâng cấp hệ thống dữ liệu VietTrust — kiểm chứng, thu thập, kế hoạch
 
-**Ngày:** 24–25/10/2026 · **Nhánh:** `data/upgrade-20261024` → `data/shopee-extra-v1-20261024` → `data/extra-pool-v1-20261024` (xếp chồng, chưa push, chưa merge vào `main`) · **Dành cho:** Huy (SV1), Minh (SV2) và người chấm đọc phần dữ liệu. Tài liệu này không đặt quy tắc mới: mọi thay đổi so với đặc tả nằm trong [`reproducibility/decisions.md`](../../reproducibility/decisions.md) (D-33 → D-39). Thẻ dữ liệu từng tập: [DATASET_CARDS.md](DATASET_CARDS.md).
+**Ngày:** 24–25/10/2026 · **Nhánh:** `data/upgrade-20261024` → `data/shopee-extra-v1-20261024` → `data/extra-pool-v1-20261024` (xếp chồng; đã merge vào `main` qua PR #4) · **Dành cho:** Huy (SV1), Minh (SV2) và người chấm đọc phần dữ liệu. Tài liệu này không đặt quy tắc mới: mọi thay đổi so với đặc tả nằm trong [`reproducibility/decisions.md`](../../reproducibility/decisions.md) (D-33 → D-45). Thẻ dữ liệu từng tập: [DATASET_CARDS.md](DATASET_CARDS.md).
 
 Ký hiệu trạng thái: **✔ đã kiểm chứng hôm nay** (chạy lại script, khớp hash/số) · **◐ artifact có, chưa xong** · **○ chưa có** · **✖ bị chặn**.
 
@@ -28,7 +28,7 @@ Ký hiệu trạng thái: **✔ đã kiểm chứng hôm nay** (chạy lại scr
 
 | Mục | Đặc tả ghi | Trước đợt này | Sau đợt này |
 |---|---|---|---|
-| Phiên bản hợp đồng | 4.2.0, gate G0 đang chạy | `main` = `ec6a856` | 3 nhánh xếp chồng, chưa push; hợp đồng vẫn 4.2.0 |
+| Phiên bản hợp đồng | 4.2.0, gate G0 đang chạy | `main` = `ec6a856` | 3 nhánh xếp chồng, đã merge vào `main` (PR #4); hợp đồng vẫn 4.2.0 |
 | G0 dữ liệu | facts tái sinh, fold đóng băng, EDA Train | facts có; fold, EDA, `src/` chưa có | facts ✔, fold ✔, EDA ✔; còn D05 (tách từ, mệnh đề) và D07 (`E(x)`) |
 | G1–G5 | baseline, freeze, Test, phát hành | chưa có mô hình, web, Docker | không đổi (ngoài phạm vi dữ liệu) |
 | D02 khung repo | `pyproject`, CI, `configs/backbones.yaml`, ghim torch… | chưa có | ◐ lõi dữ liệu + CI; Minh còn thêm extras `ml/serve/e2e`, ghim mô hình (D-35) |
@@ -153,7 +153,7 @@ Sau vòng hiệu chỉnh, thay các ước tính trên bằng thời gian đo đ
 
 | Mức | Việc | Phụ thuộc | Người | Công sức | Xong khi |
 |---|---|---|---|---|---|
-| P0 | Review và merge ba nhánh dữ liệu | — | Minh review, Huy merge | 1–2 h | CI xanh trên `main` |
+| P0 | Review và merge ba nhánh dữ liệu — **đã xong (PR #4)** | — | Minh review, Huy merge | 1–2 h | CI xanh trên `main` ✔ |
 | P0 | Hoàn tất D02 phần mô hình (extras, ghim torch/transformers, `backbones.yaml`) | merge | Minh | 3 h | CI xanh |
 | P0 | Vòng hiệu chỉnh A03 bằng tệp đã xuất | Label Studio | Cả hai | 40 phút/người | `agreement/calib.json` |
 | P0 | Quyết D-38 (giải mã HTML) và D-39 (InDomain; kho Extra có được dùng huấn luyện không; không mở rộng Eval test) | — | Cả hai | 30 phút | Ghi vào `decisions.md` |

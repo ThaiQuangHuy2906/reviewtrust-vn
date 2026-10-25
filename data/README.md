@@ -1,6 +1,6 @@
 # data/
 
-This folder is a git-ignored work area for ViSpamReviews, UIT-ViSD4SA and the VietTrust-Eval annotations. From this folder, we commit only this README.
+This folder is a git-ignored work area for the project data: the two corpora (ViSpamReviews, UIT-ViSD4SA), the annotations, VietTrust-Live, the Extra pools and the external audit corpora. From this folder, we commit only this README.
 
 ```text
 data/

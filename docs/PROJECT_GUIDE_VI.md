@@ -1,6 +1,6 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (cập nhật 25/10/2026) · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -11,7 +11,7 @@ Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo
 - **Sản phẩm (VietTrust):** người dùng đưa vào một sản phẩm (tên, danh mục, mô tả nếu có) và các review của nó; hệ thống trả về **báo cáo sản phẩm**: điểm mạnh, điểm yếu theo từng khía cạnh (pin, màn hình, giá…), mỗi nhận định kèm review làm bằng chứng; phần dịch vụ/người bán tách riêng; thống kê review bị để riêng và lý do.
 - **Sáu khâu:** ReviewGuard (phân loại spam) → Định tuyến → ReviewInsight (khía cạnh + cảm xúc) → MatchGate (review có khớp sản phẩm không) → Tổng hợp → Dashboard.
 - **Trọng tâm học máy:** ReviewGuard — phân loại review vào 4 loại của ViSpamReviews: bình thường (`NO-SPAM`), review giả (`SPAM-1`), chỉ nói về shop/giao hàng (`SPAM-2`), không phải review (`SPAM-3`); điểm mới là ReviewGuard **nhận biết ngữ cảnh sản phẩm**: mô hình đề xuất **ContextTrust (M5)** đọc review cùng mô tả và danh mục sản phẩm. Xương sống mạnh nhất được chọn bằng một vòng so sánh PhoBERT-base, ViSoBERT và BamiBERT.
-- **Dữ liệu:** hai bộ công khai — ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard, UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight — và hai bộ nhóm tự làm: VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh và nhãn khớp sản phẩm, kèm 386 cặp ghép chéo VietTrust-Swap) để kiểm tra trong miền và end-to-end; VietTrust-Live (tối đa 300 review mới năm 2025–2026 nhóm tự thu thập qua giao diện công khai của sàn, sau khi kiểm tra điều khoản) để kiểm tra mô hình trên review đời thực, kèm 167 review cũ của ViSpamReviews (VietTrust-Anchor) nhóm gán nhãn lại cùng lượt để tách độ lệch người gán khỏi độ lệch thời gian. Ngoài ra có một kho phát triển **không nhãn** VietTrust-Extra v1 (Tiki, Thế Giới Di Động, Hoàng Hà Mobile; D-40 đến D-43) chỉ dùng để chọn ứng viên gán nhãn và cho các nghiên cứu "thêm dữ liệu" sau này — không bao giờ là tập Test.
+- **Dữ liệu:** hai bộ công khai — ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard, UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight — và hai bộ nhóm tự làm: VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh và nhãn khớp sản phẩm, kèm 386 cặp ghép chéo VietTrust-Swap) để kiểm tra trong miền và end-to-end; VietTrust-Live (review mới năm 2025–2026 nhóm tự thu thập qua giao diện công khai của Tiki sau khi kiểm tra điều khoản; giới hạn 300 review, đã thu 215 review của 20 sản phẩm qua v1 và v3) để kiểm tra mô hình trên review đời thực, kèm 167 review cũ của ViSpamReviews (VietTrust-Anchor) nhóm gán nhãn lại cùng lượt để tách độ lệch người gán khỏi độ lệch thời gian. Ngoài ra có một kho phát triển **không nhãn** VietTrust-Extra v1 (Tiki, Thế Giới Di Động, Hoàng Hà Mobile; D-40 đến D-45) chỉ dùng để chọn ứng viên gán nhãn và cho các nghiên cứu "thêm dữ liệu" sau này — không bao giờ là tập Test.
 - **Điểm khoa học chính:** (1) ngữ cảnh sản phẩm *thật sự giúp* hay mô hình chỉ *ghi nhớ sản phẩm* (99,3% review Test thuộc sản phẩm đã có trong Train); (2) lọc spam có làm báo cáo sản phẩm *trung thực hơn* không, so với không lọc và với lọc "hoàn hảo" bằng nhãn thật.
 - **Sản phẩm phần mềm:** web tiếng Việt + REST API trên Google Cloud Run: phân tích sản phẩm (dán review, tải CSV hoặc nhập từ link sản phẩm), kiểm tra một review (xác suất + từ ảnh hưởng).
 - **Năm câu hỏi nghiên cứu** (PROJECT_SPEC §4): RQ1 ngữ cảnh sản phẩm có giúp thật hay chỉ ghi nhớ sản phẩm (câu hỏi chính); RQ2 mô hình nào tốt nhất (cổ điển, PhoBERT, ViSoBERT, BamiBERT) và cách xử lý mất cân bằng; RQ3 độ tin cậy (xác suất, review không dấu, review mới); RQ4 mô hình khía cạnh chuyển sang review sàn; RQ5 lọc spam và MatchGate có làm báo cáo đúng hơn không.
@@ -106,14 +106,14 @@ flowchart LR
     E --> Z[Chốt thiết kế G2]
     F --> Z
     H --> Z
-    Z --> T[Dev: nhiệt độ T → Test một lần<br/>3 tập Test]
-    T --> X[End-to-end P0/P1/P2/P*, P1+R]
+    Z --> T[Dev: nhiệt độ T → Test một lần<br/>4 tập Test]
+    T --> X[End-to-end P0/P_rand/P1/P*, P1+R]
     T --> K[Bundle → Docker → Cloud Run]
     X --> L[Báo cáo, slide, demo]
     K --> L
 ```
 
-**Ứng dụng web được làm từ tuần 5 và có bản chạy thử ở tuần 6** (M1 + I0 ở phía sau), sau đó thay bằng mô hình tốt nhất.
+**Ứng dụng web được làm từ tuần 5:** tuần 6 có bản chạy thử trang Kiểm tra một review với M1 (G1), tuần 8 có trang Phân tích sản phẩm với M1 + I0 (G2a); sau đó thay bằng mô hình tốt nhất (PROJECT_SPEC §10).
 
 ---
 
@@ -137,7 +137,7 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 ### Giai đoạn 2 — Baseline và web đầu tiên (G1, tuần 5–6, báo cáo tiến độ 1 tuần 02–07/11)
 
 - **Mục tiêu:** có kết quả thật đầu tiên và một ứng dụng chạy được.
-- **Việc làm:** tiền xử lý `project_light_v1` + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; M1c; đo thời gian một epoch của ba xương sống trên Kaggle; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1, triển khai thử lên Cloud Run (B11); kiểm tra điều khoản của sàn cho VietTrust-Live; viết test cho metric và API.
+- **Việc làm:** tiền xử lý `project_light_v1` + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; M1c; đo thời gian một epoch của ba xương sống trên Kaggle; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1, triển khai thử lên Cloud Run (B11); kiểm tra điều khoản của sàn cho VietTrust-Live (đã xong 23/10/2026, D10); viết test cho metric và API.
 - **Đầu ra:** bảng kết quả baseline, ứng dụng chạy local, **báo cáo tiến độ 1**.
 - **Xong khi:** CI xanh, trang Kiểm tra một review chạy, bảng baseline có đủ F1 từng lớp.
 
@@ -204,7 +204,7 @@ Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi"
 ## 7. Quy tắc vàng (vi phạm là hỏng kết quả)
 
 1. **Không đưa dữ liệu lên GitHub**: không CSV, không JSONL, không zip, không nhãn VietTrust-Eval, không dự đoán từng dòng, không trọng số. Dữ liệu chỉ dùng cho nghiên cứu.
-2. **Không nhìn Test** (cả ba tập) trước khi chốt thiết kế. Không chạy lại Test sau khi sửa mô hình mà coi như "chưa đụng".
+2. **Không nhìn Test** (cả bốn tập: ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live) trước khi chốt thiết kế. Không chạy lại Test sau khi sửa mô hình mà coi như "chưa đụng".
 3. **Không chọn gì dựa trên Dev của ViSpamReviews**; Dev đó chỉ dùng một lần để hiệu chỉnh xác suất. (Dev của UIT-ViSD4SA thì được dùng để chọn ReviewInsight.)
 4. **Fit mọi thứ trong fold** (TF-IDF, từ vựng danh mục, trọng số lớp…).
 5. **Không dùng cột `clean_*`** của tác giả cho mô hình của nhóm (trừ R1). **Không dùng UIT-ViSFD.**
@@ -243,11 +243,11 @@ Chi tiết: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout).
 | Code, baseline, API, I0/I1 | Python 3.11, máy cá nhân (CPU đủ) |
 | Tách từ | Java 17 + `py_vncorenlp` (tải jar/model một lần, kiểm hash) |
 | Ba xương sống, ContextTrust, I2 | Kaggle Notebook GPU (phiên tối đa 12 giờ; hạn mức tuần hiển thị trong tài khoản, thường khoảng 30 giờ) — lưu checkpoint mỗi epoch |
-| Gán nhãn VietTrust-Eval | Công cụ local che nhãn spam (HTML tĩnh hoặc Label Studio chạy trên máy) |
+| Gán nhãn VietTrust-Eval | Label Studio chạy trên máy, mỗi người một bản, che nhãn spam và dự đoán (A02) |
 | Lưu trọng số, nhãn | Kaggle Dataset **riêng tư** hoặc Google Drive giới hạn quyền |
 | Triển khai | Docker → Google Cloud Run (cần tài khoản thanh toán, đặt cảnh báo ngân sách) |
 | Đề cương, báo cáo | LaTeX theo mẫu FIT-HCMUS, biên dịch XeLaTeX (Overleaf hoặc máy cá nhân) |
-| Làm việc nhóm | GitHub: nhánh, pull request, review chéo ([CONTRIBUTING](../CONTRIBUTING.md)) |
+| Làm việc nhóm | GitHub: nhánh, pull request, CI; review chéo khi có thể, không bắt buộc ([CONTRIBUTING](../CONTRIBUTING.md) §2) |
 
 ---
 
@@ -267,7 +267,7 @@ Nhóm: **SV1 = Thái Quang Huy (24127177)**, **SV2 = Nguyễn Văn Minh (2412720
 | Thống kê, đánh giá end-to-end, phân tích lỗi | Chính | Cùng làm |
 | Báo cáo, slide, demo | Cùng làm | Cùng làm |
 
-Ai làm phần nào thì người kia review pull request. Đổi phân công thì cập nhật ROADMAP.
+Ai làm phần nào thì người kia nên review pull request của phần đó khi có thể; review không bắt buộc (CONTRIBUTING §2). Đổi phân công thì cập nhật ROADMAP.
 
 ---
 
@@ -291,9 +291,9 @@ Ai làm phần nào thì người kia review pull request. Đổi phân công th
 
 **Hết GPU giữa chừng?** Cắt thí nghiệm theo đúng thứ tự trong ML_SPEC §7.5 và §16.7, ghi lại.
 
-**Hết thời gian?** Bỏ mọi việc mức Mở rộng, rồi cắt mức Mục tiêu theo thứ tự ở [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope). Mức Tối thiểu (M0–M4, IB/I0/I1, định tuyến + tổng hợp, P0/P_rand/P1/P*, web chạy công khai) vẫn đủ yêu cầu môn học.
+**Hết thời gian?** Bỏ mọi việc mức Mở rộng, rồi cắt mức Mục tiêu theo thứ tự ở [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope). Mức Tối thiểu (M0–M4; M5 cùng CV theo nhóm sản phẩm và đối chứng mô tả xáo; IB/I0/I1; định tuyến + tổng hợp; P0/P_rand/P1/P*; web chạy công khai) vẫn đủ yêu cầu môn học.
 
-**Thu thập review mới có vi phạm gì không?** Chỉ làm nếu điều khoản và `robots.txt` của sàn cho phép đọc giao diện công khai cho nghiên cứu (kiểm tra và ghi lại trước, DATA_SPEC §15.2); tối đa 300 review, bỏ tên và mã người dùng ngay khi nhận, không đưa lên GitHub, không hiện trên web công khai. Không được phép thì bỏ phần này và ghi RQ3c là chưa kiểm chứng.
+**Thu thập review mới có vi phạm gì không?** Nhóm đã kiểm tra điều khoản và `robots.txt` trước khi gửi yêu cầu (DATA_SPEC §15.2; D10, 23/10/2026): Tiki cho phép có điều kiện (tối đa 20 sản phẩm, 300 review), Shopee không. VietTrust-Live đã thu 215 review; bỏ tên và mã người dùng ngay khi nhận, không đưa lên GitHub, không hiện trên web công khai. Kho Extra không nhãn là việc khác (D-40 đến D-45) và không bao giờ là tập kiểm tra.
 
 **Có cần làm UI đẹp trước không?** Không. Làm cho chạy đúng trước (tuần 6), làm đẹp sau khi có mô hình cuối.
 

@@ -36,7 +36,7 @@ Only one ReviewGuard probability source answers a request. A failure in M5 retur
 reviewtrust-vn/
 ├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md
 ├── .github/                 # CI workflows, pull-request template
-├── docs/                    # specification, PROJECT_GUIDE_VI, ROADMAP, IMPLEMENTATION_PLAN; data/ (dataset cards, data report), figures/ (EDA), annotation/, proposal/, course/, history/
+├── docs/                    # specification, PROJECT_GUIDE_VI, ROADMAP, IMPLEMENTATION_PLAN; data/ (dataset cards, data report), figures/ (EDA), annotation/, proposal/, course/, history/, writing/ (English writing policy)
 ├── src/reviewtrust/
 │   ├── data/                # loading and hash checks, schema map, product groups, manifests and folds, quality and duplicate audits, Live and Extra collectors (access guard, robots rules), annotation I/O (present)
 │   ├── text/                # normalization, informal lexicon, copy signal (present); segmentation, windows

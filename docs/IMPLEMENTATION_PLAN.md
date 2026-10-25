@@ -31,7 +31,7 @@ Lịch theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầ
 | 12 | 14–19/12 | Tuần dự trữ · chuẩn bị G5 | Phân tích lỗi; bundle, Docker, Cloud Run, load test, video demo dự phòng |
 | 13–14 | 21/12/2026–02/01/2027 | **G5 phát hành** · nộp | Báo cáo, slide, demo, năm sản phẩm nộp |
 
-Hai nhánh chạy song song từ tuần 4: **SV1** lo dữ liệu ViSpamReviews và ReviewGuard; **SV2** lo khung repo, tiền xử lý, ReviewInsight, quy tắc, ứng dụng, dữ liệu mới. Cả hai cùng gán nhãn. Ai viết thì người kia review pull request.
+Hai nhánh chạy song song từ tuần 4: **SV1** lo dữ liệu ViSpamReviews và ReviewGuard; **SV2** lo khung repo, tiền xử lý, ReviewInsight, quy tắc, ứng dụng, dữ liệu mới. Cả hai cùng gán nhãn. Ai viết thì người kia nên review pull request khi có thể; review không bắt buộc (CONTRIBUTING §2).
 
 **Đường găng** (trễ là trễ cả dự án): D01 → D03 → D04 → N01 → N02 → N03 → N07/N08 → N11 → E01–E04. Dữ liệu và fold phải chốt trong tuần 5; Kaggle phải chạy được trong tuần 6.
 
@@ -46,9 +46,9 @@ Nhóm dùng AI để viết code, nên chất lượng phụ thuộc vào **các
 1. **Tạo nhánh** `feat/<MÃ>-<mô-tả>` từ `main` mới nhất (CONTRIBUTING §2).
 2. **Dán câu lệnh** của việc đó (mục 5) vào công cụ AI, kèm khung chung ở 2.2.
 3. **Yêu cầu AI viết test trước**, chạy để thấy test đỏ, rồi mới viết code cho test xanh.
-4. **Tự chạy** `ruff check .`, `mypy src`, `pytest -q -m "not data and not java"` trên máy mình (thêm `-m data` hoặc `-m java` khi việc đụng tới dữ liệu thật hay tách từ). Không tin câu "đã chạy test" của AI nếu chưa thấy kết quả.
+4. **Tự chạy** `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"` trên máy mình (thêm `-m data` hoặc `-m java` khi việc đụng tới dữ liệu thật hay tách từ). Không tin câu "đã chạy test" của AI nếu chưa thấy kết quả.
 5. **Tự review** theo danh sách 2.3, từng dòng.
-6. **Mở pull request** có mã việc trong tiêu đề; người kia review theo 2.3; CI xanh mới merge.
+6. **Mở pull request** có mã việc trong tiêu đề; người kia review theo 2.3 khi có thể (không bắt buộc, CONTRIBUTING §2); CI xanh mới merge.
 7. **Đánh dấu xong** trong ROADMAP khi đạt cột "Xong khi", ghi số liệu vào `reproducibility/` nếu việc có số liệu.
 
 Một câu lệnh chỉ giao **một việc nhỏ, kiểm được** (một module hoặc một script). Không giao "làm cả ReviewGuard".
@@ -69,7 +69,7 @@ Quy tắc bắt buộc:
 - Mọi hàm công khai có type hint và docstring ngắn; không dùng biến toàn cục cho cấu hình.
 - Không thêm thư viện mới nếu không được nêu; nếu cần, đề xuất và chờ đồng ý.
 - Seed, đường dẫn, siêu tham số lấy từ tham số hàm hoặc file YAML trong configs/.
-- Kết thúc: chạy `ruff check .`, `mypy src`, `pytest -q -m "not data and not java"` và dán kết quả thật;
+- Kết thúc: chạy `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"` và dán kết quả thật;
   liệt kê các giả định và những chỗ chưa chắc.
 ```
 
@@ -94,9 +94,9 @@ Quy tắc bắt buộc:
 
 ### 2.4 Định nghĩa "xong" cho mọi pull request
 
-- `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow"`, `python -I scripts/validate_docs.py .` xanh trên CI; các test `data`/`java` liên quan xanh trên máy.
+- `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"`, `python -I scripts/validate_docs.py .` xanh trên CI; các test `data`/`java` liên quan xanh trên máy.
 - Có test cho mọi hàm công khai mới; test không cần mạng, GPU hay dữ liệu thật.
-- Người còn lại đã review theo 2.3.
+- Đã tự review theo 2.3; người còn lại review khi có thể (không bắt buộc, CONTRIBUTING §2).
 - Nếu việc tạo ra số liệu: số đã ghi vào `reproducibility/` (dạng tổng hợp, không có dòng dữ liệu) kèm run ID và commit.
 - Nếu việc thay đổi hành vi so với đặc tả: đã có mục trong `decisions.md`.
 
@@ -174,7 +174,7 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 | Chất lượng và trùng | `data/quality.py`, `data/dedup.py` | `text_flags(text, informal) -> dict`; `dup_key(text)`, `near_duplicates(a, b, threshold)` | DATA_SPEC §7 |
 | VietTrust-Live | `data/tiki.py`, `data/live.py` | `PoliteClient`, `CachedApi`, `Rule.from_yaml`, `collect`, `redact`, `html_to_text`; `load_live(path, version)`, `validate_live(ds)` | DATA_SPEC §15 |
 | Gán nhãn | `data/annotations.py`, `data/annotation_io.py` | kiểm bản ghi gán nhãn, chuyển offset UTF-16, độ đồng thuận; `to_tasks(items)`, `label_config(task)` (Label Studio) | DATA_SPEC §14.3 |
-| Kho Extra (D-40–D-43) | `data/access.py`, `data/extra_pool.py`, `data/protected.py`, `data/tiki_extra.py`, `data/tgdd.py`, `data/hoangha.py`, `data/shopee.py` | `GuardedFetcher` (robots.txt, nhịp, ngân sách, dừng), `RobotsRules`, `DiskCache`; `collect_pool`, `overlap_audit`, `select_annotation_batch`, `pool_facts`; `protected_texts`; `TikiSource`, `TgddSource`, `HoangHaSource` | DATA_SPEC §17 |
+| Kho Extra (D-40–D-45) | `data/access.py`, `data/extra_pool.py`, `data/protected.py`, `data/tiki_extra.py`, `data/tgdd.py`, `data/hoangha.py`, `data/shopee.py` | `GuardedFetcher` (robots.txt, nhịp, ngân sách, dừng), `RobotsRules`, `DiskCache`; `collect_pool`, `overlap_audit`, `select_annotation_batch`, `pool_facts`; `protected_texts`; `TikiSource`, `TgddSource`, `HoangHaSource` | DATA_SPEC §17 |
 | Từ không chuẩn | `text/informal.py` | `load_informal_tokens(path) -> frozenset[str]` (`configs/text/informal_lexicon_v0.yaml`) | DATA_SPEC §17 |
 | UIT-ViSD4SA | `data/visd4sa.py` | `load_visd4sa(root, split) -> list[AspectComment]`; `AspectComment(text, pairs: frozenset[str], spans: list[Span], invalid_spans: int)` | DATA_SPEC §13 |
 | Manifest | `data/manifests.py` | `canonical_sha256(obj)`; `make_fold_manifests(train_df, groups) -> dict[str, dict[str, int]]`; `save_manifest(name, mapping) -> str` (trả hash); `load_manifest(name)`; `inner_split(fit_row_ids, labels, groups, fold_id, grouped) -> (fit, stop)` (`fold_id` là số thứ tự fold bắt đầu từ 0, đúng giá trị lưu trong manifest, nên `random_state = 1000 + fold_id`; `groups` là nhãn nhóm sản phẩm của `product_groups`; dòng theo thứ tự tệp Train) | ML_SPEC §5.1, §5.4 |
@@ -234,14 +234,16 @@ Không in văn bản review, không để output có bảng dữ liệu. Ghi th�
 
 Mỗi việc ghi: **mã ROADMAP · tên · người · mức**, rồi các bước làm, file, lệnh kiểm tra, điều kiện xong và câu lệnh riêng cho AI (dán sau khung chung ở 2.2). Mức: **TT** tối thiểu, **MT** mục tiêu, **MR** mở rộng.
 
-### Tuần 4 (19–24/10) — khởi động, dữ liệu, các câu hỏi phải gửi sớm
+### Tuần 4 (19–24/10) — khởi động và dữ liệu
 
-Thứ tự trong tuần: T02, D10 ưu tiên sớm; D02 trước mọi việc code; D01 (đã xong), D08, D09, D13 (đã xong); A01 (đã xong), A02 cuối tuần.
+Thứ tự trong tuần: T02, D10 (đã xong) ưu tiên sớm; D02 trước mọi việc code; D01, D08, D09, D13 (đã xong); A01 (đã xong), A02 cuối tuần.
 
-#### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT
+#### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT — đạt điều kiện xong (kiểm 25/10/2026); còn bước 2 (bắt buộc CI xanh) và bước 3
+
+**Hiện trạng:** repo private, có 2 cộng tác viên; `main` bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin; chưa bật bắt buộc CI xanh; chỉ có Issue #1, chưa có issue cho các việc khác.
 
 1. Repo `reviewtrust-vn` để **Private**; mời người còn lại (và thầy nếu thầy cần).
-2. Settings → Branches → bảo vệ `main`: bắt buộc pull request, ít nhất 1 người duyệt, bắt buộc CI xanh.
+2. Settings → Branches → bảo vệ `main`: bắt buộc pull request (0 lượt duyệt, D-47), bắt buộc CI xanh.
 3. Tạo GitHub Project, nhập mỗi dòng ROADMAP thành một issue có nhãn mốc (`M0`…`M6`) và nhãn mức (`TT`, `MT`, `MR`).
 
 **Xong khi:** đẩy thẳng lên `main` bị từ chối.
@@ -315,7 +317,7 @@ Không thuộc kế hoạch gốc; nhóm yêu cầu làm giàu dữ liệu. **K�
 
 #### D05 · Tiền xử lý · SV2 · TT — một phần (24/10/2026): `text/normalize.py`, `text/copy_signal.py`, `text/informal.py` đã có; còn bước 2 (VnCoreNLP), 5 (cache) và `clauses_v1`
 
-1. Đã có: `text/normalize.py` (`project_light_v1` bước 1–3, `has_letter`, bỏ dấu), `text/copy_signal.py`, `text/informal.py`. Còn: `tone_normalize`, `text/segment.py`, `text/units.py`, `text/windows.py`, `text/copy_signal.py`, `text/clauses.py` theo bảng 4.2.
+1. Đã có: `text/normalize.py` (`project_light_v1` bước 1–3, `has_letter`, bỏ dấu), `text/copy_signal.py`, `text/informal.py`. Còn: `tone_normalize`, `text/segment.py`, `text/units.py`, `text/windows.py`, `text/clauses.py` theo bảng 4.2.
 2. `Segmenter`: tải jar và mô hình VnCoreNLP từ commit cố định, kiểm SHA-256, chỉ nạp `wseg`, đường dẫn tuyệt đối, khóa luồng; ghi phiên bản và hash vào `configs/text/segmenter.yaml`.
 3. `pack_windows` và `select_window_indices` đúng ML_SPEC §6.2 (ví dụ `J=6, K=3` → `[0, 3, 5]`; `K=1` → `[0]`).
 4. `clauses_v1` đúng ML_SPEC §16.4, giữ bản đồ offset về văn bản gốc.
@@ -659,7 +661,7 @@ Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). Kh
 
 #### A06 · Gán nhãn VietTrust-Live (sau tag `design-freeze`) · SV1 + SV2 · MT
 
-Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt trộn VietTrust-Live với 167 dòng VietTrust-Anchor (seed cố định, công cụ không cho biết mục nào là dòng cũ); khoảng 1,44 giờ mỗi người (345 mục: 178 Live + 167 Anchor); κ riêng cho mục Live và mục Anchor, rồi thống nhất; xong trước sự kiện Test (tuần 11).
+Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt trộn VietTrust-Live với 167 dòng VietTrust-Anchor (seed cố định, công cụ không cho biết mục nào là dòng cũ); khoảng 1,6 giờ mỗi người (382 mục: 178 + 37 Live v1, v3 + 167 Anchor; DATA_SPEC §15.7); κ riêng cho mục Live và mục Anchor, rồi thống nhất; xong trước sự kiện Test (tuần 11).
 
 #### Chuẩn bị song song cho tuần 11–12 (SV2)
 
@@ -708,7 +710,6 @@ Chạy bốn phép biến đổi đã đóng băng ở N18 trên Test cho M2, M4
 #### E06 · Phân tích lỗi · SV1 + SV2 · TT
 
 Bắt đầu ngay sau E03 trong tuần 11 (ROADMAP xếp ở Mốc 4), hoàn tất trong tuần 12.
-
 
 Theo ML_SPEC §13: cặp nhầm lẫn chính (`SPAM-1`↔`NO-SPAM`, `SPAM-2`↔`NO-SPAM`), theo nền tảng, danh mục, độ dài, tỉ lệ chép; mười ví dụ đã che và **diễn đạt lại** cho mỗi lỗi chính; lỗi khía cạnh do lệch miền; nhận định không được hỗ trợ và nguyên nhân (guard sai, khía cạnh sai, ảnh hưởng `m_min`).
 

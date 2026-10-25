@@ -262,14 +262,26 @@ Template for a new entry:
 - Affects: `docs/ML_SPEC.md` §5.1, §7.3, §16.2, §16.3, §17.2, §17.7; `docs/IMPLEMENTATION_PLAN.md` B07; `docs/SYSTEM_SPEC.md` §8; `docs/DATA_SPEC.md` §6, §14.3, §15.4; `docs/PROJECT_SPEC.md` §10; `README.md`; `docs/writing/`. The I0 rule changes before G2a (`insight-freeze`), the gate that freezes it (ML_SPEC §9). There is no change to code, data, metrics or other protocol rules.
 - Evidence: `docs/writing/STE_AUDIT.md` section 13.
 
+### D-50 — Documentation agrees with the current state of the repository
+- Date / owner: 2026-10-25 / Thái Quang Huy ("Sửa lại toàn bộ tài liệu sao cho khớp"), implemented with an AI coding assistant. The owner chose to keep the annotation guideline at version 3.3.0 (see below).
+- Context: A review of all 29 Markdown files found these problems:
+  - References to the tasks T01 and D12 (PR #2 removed them from ROADMAP)
+  - Counts from before VietTrust-Live v3
+  - Statuses from before the merge of the data branches (PR #4)
+  - Lists without P_rand or VietTrust-Live, and a Minimum tier without M5
+  - Text that made the pull-request review mandatory (D-47 made it optional).
+- Decision: Correct each of these items, with no change to a rule, a number of the specifications or the protocol. The live documents do not refer to T01 or D12. The pending list names the license fallback of DATA_SPEC §11 at G2. The instructor-feedback entry is removed, as PR #2 decided. The VietTrust-Live labeling pass is 382 items (≈ 1.6 hours for each person, DATA_SPEC §15.7) in all documents. DATA_SPEC §15.6 keeps the v1 count (345 items, ≈ 1.44 hours) as a v1-only value. The PROJECT_SPEC §12 register gets D-46 to D-50. English text follows `docs/writing/STE_POLICY_VI.md`. The annotation guideline keeps version 3.3.0: only its time estimate in section 7 changes, no annotation rule changes, and the tools pin 3.3.0 (`GUIDELINE_VERSION`, `configs/annotation.yaml`).
+- Alternatives considered: (a) Add the tasks T01 and D12 again. Rejected, because PR #2 removed them on purpose. (b) Increase the guideline version to 3.3.1. Rejected by the owner, because the change is only a time estimate and a version change also changes code and config. (c) Change old decision entries (for example D-28, which names "ROADMAP D12"). Rejected, because the log is history.
+- Affects: `README.md`, `CONTRIBUTING.md`, `.github/pull_request_template.md`, `data/README.md`, `models/README.md`, `reproducibility/README.md`, `docs/PROJECT_SPEC.md` §12, `docs/DATA_SPEC.md` §11 and §15.6, `docs/SYSTEM_SPEC.md` §1.1, `docs/PROJECT_GUIDE_VI.md`, `docs/DELIVERABLES.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/ROADMAP.md`, `docs/data/DATA_UPGRADE_VI.md`, `docs/annotation/HUONG_DAN_GAN_NHAN.md` (section 7 only), `docs/writing/STE_AUDIT.md`. There is no change to code, data, models, metrics, thresholds or protocol rules.
+- Evidence: `docs/writing/STE_AUDIT.md` section 14 (the list of corrections and the check results).
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).
 - ROADMAP D07: context-eligibility count `E(x)` after preprocessing.
 - ROADMAP N02: measured epoch times and any budget cut.
-- ROADMAP D12: ViSoBERT public-serving confirmation (or the fallback taken).
+- License fallback for ViSoBERT (DATA_SPEC §11): record it at G2 if `B*` is ViSoBERT and there is no confirmation for public serving.
 - ROADMAP N03 and N13: the selected ReviewGuard backbone `B*` and the I2 backbone, with their learning rates and screen tables.
 - ROADMAP N10: M5 promotion decision with the numbers of ML_SPEC §7.4.
 - ROADMAP N15: runtime ReviewInsight model choice (ML_SPEC §16.6).
 - ROADMAP N19: MatchGate runtime mode (`active` or `display_only`) with the dev numbers of ML_SPEC §17.7.
-- ROADMAP T01: instructor feedback on the proposal, and a written copy of the page-limit permission (D-19).
