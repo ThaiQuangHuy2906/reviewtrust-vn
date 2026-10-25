@@ -13,7 +13,7 @@ Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắ
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | T00 | Đề cương VietTrust (tiếng Việt + tiếng Anh) trong `docs/proposal/` — **đã xong 18/10/2026** | SV1+SV2 | TT | PDF dưới 10 trang |
-| T02 | Repo GitHub **private** đã tạo; bật branch protection cho `main`, mời thành viên và thêm thầy nếu thầy cần xem | SV2 | TT | `main` cần pull request |
+| T02 | **Đạt điều kiện xong (kiểm 25/10/2026): repo private, `main` bắt buộc pull request (0 lượt duyệt, D-47); còn bật bắt buộc CI xanh và tạo issue cho từng việc.** Repo GitHub **private** đã tạo; bật branch protection cho `main`, mời thành viên và thêm thầy nếu thầy cần xem | SV2 | TT | `main` cần pull request |
 
 ## Mốc 1 — Dữ liệu (G0, tuần 4–5, 19/10–31/10)
 

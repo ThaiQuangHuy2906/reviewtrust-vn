@@ -1,6 +1,6 @@
 # Hướng dẫn gán nhãn VietTrust-Eval
 
-**Phiên bản:** 3.3.0 · **Ngày:** 23/10/2026 · **Áp dụng cho:** vòng hiệu chỉnh (50 bình luận UIT-ViSD4SA Train), tập dev (84 review, 84 cặp ghép chéo) và tập test (302 review, 302 cặp ghép chéo) của VietTrust-Eval và VietTrust-Swap ([DATA_SPEC §14](../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)), và nhãn spam của VietTrust-Live cùng 167 dòng VietTrust-Anchor trộn trong cùng lượt ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live), [§16](../DATA_SPEC.md#16-annotator-shift-anchor-viettrust-anchor); mục 11 của hướng dẫn này).
+**Phiên bản:** 3.3.0 · **Ngày:** 23/10/2026 (25/10/2026: chỉ cập nhật ước tính thời gian ở §7, quy tắc gán nhãn không đổi, D-50) · **Áp dụng cho:** vòng hiệu chỉnh (50 bình luận UIT-ViSD4SA Train), tập dev (84 review, 84 cặp ghép chéo) và tập test (302 review, 302 cặp ghép chéo) của VietTrust-Eval và VietTrust-Swap ([DATA_SPEC §14](../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval)), và nhãn spam của VietTrust-Live cùng 167 dòng VietTrust-Anchor trộn trong cùng lượt ([DATA_SPEC §15](../DATA_SPEC.md#15-recent-review-set-viettrust-live), [§16](../DATA_SPEC.md#16-annotator-shift-anchor-viettrust-anchor); mục 11 của hướng dẫn này).
 
 Định nghĩa khía cạnh lấy theo hướng dẫn của UIT-ViSFD/UIT-ViSD4SA (Phan và cộng sự, KSEM 2021; Nguyen và cộng sự, PACLIC 2021 — [REFERENCES](../REFERENCES.md) mục 25–26), để nhãn của nhóm so được với dữ liệu huấn luyện của ReviewInsight. Các mục ghi **[Dự án]** là quy tắc nhóm bổ sung vì bài báo không nói rõ hoặc vì review sàn TMĐT có nhiều loại sản phẩm hơn điện thoại. Sửa hướng dẫn thì tăng phiên bản và ghi vào `reproducibility/decisions.md`; **không sửa sau khi đã bắt đầu gán tập test**.
 
@@ -89,7 +89,7 @@ Bài báo chỉ đặt tên ba cực, không định nghĩa; nhóm dùng quy t�
 4. **Tập dev, lượt khớp sản phẩm:** 84 mục tự nhiên và 84 mục ghép chéo được trộn ngẫu nhiên (§10); gán `match`, tính κ, thống nhất.
 5. **Tập test (sau `insight-freeze`, tuần 8–10):** như bước 3–4 với 302 review, 30 sản phẩm và 604 mục khớp sản phẩm.
 6. **VietTrust-Live và VietTrust-Anchor (sau `design-freeze`):** gán nhãn spam theo §11, một lượt trộn chung.
-7. Thời gian ước tính mỗi người: khoảng 45 giây mỗi review ở lượt khía cạnh, 10 giây mỗi mục ở lượt khớp sản phẩm, 15 giây mỗi review VietTrust-Live — tổng khoảng 7,6 giờ (kể cả vòng hiệu chỉnh) cộng khoảng 1,44 giờ cho lượt VietTrust-Live + VietTrust-Anchor (345 mục: 178 + 167); nghỉ sau mỗi 50 mục để giữ chất lượng.
+7. Thời gian ước tính mỗi người: khoảng 45 giây mỗi review ở lượt khía cạnh, 10 giây mỗi mục ở lượt khớp sản phẩm, 15 giây mỗi review VietTrust-Live — tổng khoảng 7,6 giờ (kể cả vòng hiệu chỉnh) cộng khoảng 1,6 giờ cho lượt VietTrust-Live + VietTrust-Anchor (382 mục: 178 + 37 + 167, DATA_SPEC §15.7); nghỉ sau mỗi 50 mục để giữ chất lượng.
 
 ## 8. Định dạng lưu (riêng tư, trong `data/annotations/`)
 

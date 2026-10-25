@@ -23,6 +23,6 @@ The backbones have these licenses (ML_SPEC §6.0, DATA_SPEC §11):
 
 - `vinai/phobert-base`: MIT
 - `Qualcomm-AI-Research/BamiBERT`: BSD-3-Clause-Clear + Qualcomm responsible-AI license
-- `uitnlp/visobert`: research use, public serving only after the confirmation recorded in ROADMAP D12.
+- `uitnlp/visobert`: research use, and public serving only with a recorded confirmation (if not, the license fallback of DATA_SPEC §11).
 
 The fine-tuned weights are derived from research-only data. Thus, share them privately with the instructor. Do not publish them. Refer to [ML_SPEC](../docs/ML_SPEC.md) and [SYSTEM_SPEC](../docs/SYSTEM_SPEC.md).

@@ -414,3 +414,52 @@ ML_SPEC §16.2 nay nói rõ hơn: ReviewInsight không dùng nhãn ViSpamReviews
 - Danh sách phủ định chưa có dạng không dấu và teencode (*khong*, *hok*, *hem*, *kh*, *kg*). Chỉ được thêm khi có bằng chứng của UIT-ViSD4SA Train/Dev, với phiên bản mới, trước G2a. Chưa quyết định.
 - Cờ `negation` trong `src/reviewtrust/data/quality.py` chỉ là chỉ báo EDA (đếm mọi token có trong danh sách). Nếu `apply_i0` dùng lại hằng `NEGATORS`, nó phải tự thêm quy tắc `k` sau chữ số và ngoại lệ "không những".
 - Mục 12.8 vẫn đúng, trừ dòng `REQUIRES-REVIEW`: các mục của 12.5 đã đóng ở mục 13. Dự án không công bố tệp nào tuân thủ STE đầy đủ, và theo quyết định 4 thì cũng không đặt mục tiêu đó.
+
+## 14. Cập nhật D-50: tài liệu khớp với trạng thái hiện tại
+
+Yêu cầu của chủ dự án (2026-10-25): rà soát kỹ toàn bộ 29 tệp Markdown để mọi tệp khớp nhau và khớp với repo; tệp tiếng Anh sửa theo ASD-STE100 Issue 9.
+
+### 14.1 Cách rà
+
+- Đọc toàn bộ tệp còn hiệu lực (không đọc lại `docs/history/` và mục cũ của `CHANGELOG.md`, `decisions.md`).
+- Kiểm tự động: mọi mã việc ROADMAP được nhắc tới phải có trong ROADMAP; mọi mã quyết định phải có trong `decisions.md` và trong sổ đăng ký PROJECT_SPEC §12; đường dẫn trong code span phải tồn tại hoặc là tệp kế hoạch; số liệu then chốt so giữa các tệp (dạng `14,284` và `14.284`); trạng thái từng mã việc giữa ROADMAP và IMPLEMENTATION_PLAN.
+- Đối chiếu với repo và GitHub: tệp có thật trong `configs/`, `scripts/`, `src/`, `reproducibility/`; nhánh đã merge; branch protection của `main` (`gh api`).
+
+### 14.2 Sửa
+
+| Loại | Chỗ sửa |
+|---|---|
+| Tham chiếu tới việc đã bỏ (PR #2: T01, D12) | DATA_SPEC §11, `models/README.md`, danh sách mục chờ trong `decisions.md`. Mục D-28 cũ giữ nguyên (lịch sử) |
+| Số lượt gán nhãn Live + Anchor (382 mục, ≈ 1,6 giờ) | IMPLEMENTATION_PLAN A06, hướng dẫn gán nhãn §7 (giữ bản 3.3.0, quyết định của chủ dự án). DATA_SPEC §15.6 ghi rõ 345 mục là số của riêng v1 |
+| Trạng thái nhánh dữ liệu (đã merge, PR #4) | DATA_UPGRADE_VI (đầu tệp, §2, §10) |
+| Danh sách chính sách và tập dữ liệu | PROJECT_GUIDE_VI (4 tập Test, P_rand), DELIVERABLES (P_rand, VietTrust-Live, các bộ dữ liệu theo vai trò, bảng RQ3c) |
+| Mức Tối thiểu có M5 | PROJECT_GUIDE_VI §11 |
+| Review PR không bắt buộc (D-47) | PROJECT_GUIDE_VI §9, §10; IMPLEMENTATION_PLAN mục 1, 2.1, 2.4, T02 |
+| Lệnh và trạng thái cài đặt, test | CONTRIBUTING §1, §3; mẫu PR; IMPLEMENTATION_PLAN 2.1, 2.2, 2.4 (bộ lọc pytest giống CI) |
+| Trạng thái T02 (kiểm 25/10/2026) | ROADMAP, IMPLEMENTATION_PLAN |
+| Dải quyết định | README, PROJECT_GUIDE_VI, IMPLEMENTATION_PLAN, `reproducibility/README.md`, DATA_UPGRADE_VI (D-40 đến D-45, D-33 → D-45) |
+| Sơ đồ thư mục có `docs/writing/` | README, SYSTEM_SPEC §1.1 |
+| Sổ đăng ký PROJECT_SPEC §12 | Thêm D-46 → D-50, lý do khớp với từng mục của `decisions.md` |
+| Khác | README: dòng trạng thái và việc tiếp theo (D02, D05 trước); `data/README.md`: phạm vi thư mục; IMPLEMENTATION_PLAN D05: bỏ `copy_signal.py` khỏi danh sách "còn"; mẫu PR: tách đúng hai mốc `insight-freeze` và `design-freeze` |
+
+Văn bản tiếng Anh mới (README, `models/README.md`, `data/README.md`, DATA_SPEC, các dòng sổ đăng ký, D-50, CHANGELOG) không có dấu `;` trong văn xuôi và trong bảng, câu ≤ 25 từ, và chỉ dùng từ đã tra ở [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md) mục 4 (*per* trong "hours per person" là ngoại lệ tỉ lệ của [STE_POLICY_VI.md](STE_POLICY_VI.md) mục 9). Tài liệu tiếng Việt chỉ sửa cho khớp nội dung (`EXCLUDED` khỏi STE).
+
+### 14.3 Kiểm tra sau D-50 (Python 3.11.9, `.venv`)
+
+| Lệnh | Kết quả |
+|---|---|
+| `git diff --check` | PASS |
+| `python -I scripts/validate_docs.py .` | PASS — 488 pass, 0 fail (thêm 2 kiểm tra cho 2 liên kết mới trong mục 14) |
+| `ruff check .`, `mypy src` | PASS (29 tệp) |
+| `pytest -q -m "not data and not java and not slow and not network"` (như CI) | PASS — 121 pass, 7 deselected |
+| `pytest -q -m "not network"` (máy có `data/` và Java) | PASS — 128 pass |
+| Mã việc ROADMAP được nhắc tới | Chỉ còn T01, D12 ở các chỗ ghi việc chúng đã bị bỏ (D-50, mục 14.2) và ở mục lịch sử D-28 |
+| Mã quyết định | `decisions.md` và sổ đăng ký PROJECT_SPEC §12 cùng có D-01 → D-50 |
+| Trạng thái mã việc ROADMAP ↔ IMPLEMENTATION_PLAN | Khớp cho cả 16 mã có trạng thái |
+| Kiểm tra bất biến so với nhánh gốc (7 tệp tiếng Anh) | Không mất số, code span hay liên kết nào ngoài các chỗ sửa có chủ đích (ngày 24 → 25/10, D-43 → D-45, bỏ "ROADMAP D12") |
+
+### 14.4 Còn mở (không phải lỗi tài liệu)
+
+- T02: chưa bật "bắt buộc CI xanh" trong branch protection của `main`; chưa có issue cho từng việc ROADMAP.
+- Google Cloud hoặc nơi chạy dự phòng (IMPLEMENTATION_PLAN 3.3): chưa có quyết định trong `decisions.md`.
+- `ruff format --check` báo 21 tệp có thể định dạng lại; CI và AGENTS.md không yêu cầu format.
