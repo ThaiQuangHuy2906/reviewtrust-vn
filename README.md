@@ -68,7 +68,7 @@ For details and evidence, refer to [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](
 | [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) | Names, problem, users, research questions, scope, routing and claim semantics, milestones, decisions, definition of done |
 | [`docs/DATA_SPEC.md`](docs/DATA_SPEC.md) | Verified facts for ViSpamReviews, UIT-ViSD4SA and VietTrust-Eval. Schema, splits, leakage, preprocessing, annotation, rights — **controls data facts** |
 | [`docs/data/`](docs/data/DATASET_CARDS.md) | Dataset cards of each dataset and pool (`DATASET_CARDS.md`) and the data-upgrade report in Vietnamese (`DATA_UPGRADE_VI.md`: audit, source ledger, collection, EDA, reproduction, defense Q&A) |
-| [`docs/ML_SPEC.md`](docs/ML_SPEC.md) | Metrics, both model ladders, cross-validation, imbalance, calibration, Test protocol, end-to-end evaluation, statistics, explanation — **controls ML protocol** |
+| [`docs/ML_SPEC.md`](docs/ML_SPEC.md) | Metrics, the two model ladders, cross-validation, imbalance, calibration, Test protocol, end-to-end evaluation, statistics, explanation — **controls ML protocol** |
 | [`docs/SYSTEM_SPEC.md`](docs/SYSTEM_SPEC.md) | API (with the product report), UX, architecture, security, testing, deployment — **controls runtime behavior** |
 | [`docs/DELIVERABLES.md`](docs/DELIVERABLES.md) | The five submission items, report and slide outlines, demo script, rubric checklist (Vietnamese) |
 | [`docs/REFERENCES.md`](docs/REFERENCES.md) | Sources and the verification ledger |
@@ -162,7 +162,7 @@ For the course milestones, refer to PROJECT_SPEC §10.
 - SPAM-1 has only 211 Train, 17 Dev and 54 Test examples (and 4 in VietTrust-Eval). One Test example changes SPAM-1 recall by 1.85 points.
 - A context gain measured only on the official split can be product memorization. Claim it only if product-group evaluation also shows the gain.
 - ReviewInsight learns from smartphone feedback. In categories other than "Điện Thoai - Máy Tính", its output is not validated. The report shows this limit.
-- A MatchGate "other product" flag is a rule-based reading aid, not a spam label or proof of fraud. VietTrust-Swap results are a controlled stress test, not a measure of how often wrong-product reviews occur.
+- A MatchGate "other product" flag is a rule-based reading aid, not a spam label or proof of fraud. VietTrust-Swap results are a controlled stress test, not a measure of how frequently wrong-product reviews occur.
 - A product report summarizes the submitted reviews. It is not a quality test of the product, and it shows no trust or product score.
 - The datasets are for research use. We do not commit raw rows or annotations. We do not redistribute them or put them in the public image.
 

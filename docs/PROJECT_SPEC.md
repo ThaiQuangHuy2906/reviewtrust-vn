@@ -131,7 +131,7 @@ If there is not sufficient time, cut items in this sequence (for GPU-specific cu
 5. Robustness
 6. The loss study.
 
-Do not cut M5: it answers RQ1, the primary question of the project. Rule: an honest smaller study is better than an unfinished larger study. If M5 is not promoted (ML_SPEC §7.4), the runtime ships M4, and the report still answers RQ1. If I2 is late, ship I1.
+Do not cut M5: it answers RQ1, the primary question of the project. Rule: an honest smaller study is better than an unfinished larger study. If M5 is not promoted (ML_SPEC §7.4), the runtime ships M4, and the report answers RQ1 also in this case. If I2 is late, ship I1.
 
 **Non-goals.** VietTrust does not do these things:
 
@@ -178,7 +178,7 @@ The rules are `routing_v1` (the table) and `relevance_v1` (MatchGate, below). Ea
 
 The report does not identify `SPAM-2` reviews as dishonest. A review about fast delivery can be correct and useful. But it gives no information about the product (D-16).
 
-**MatchGate (`relevance_v1`, D-22).** "Review about another product" is not one of the four ViSpamReviews labels. The `SPAM-1` label of the guideline includes praise that is not related to the actual product. Thus, some wrong-product texts already leave the product bucket. But ReviewGuard can predict `NO-SPAM` for a fluent, honest-sounding review of a different product, and `p_NO` is not a product-match probability. Thus, MatchGate runs on the `product` bucket, after ReviewInsight. It does not change a spam label.
+**MatchGate (`relevance_v1`, D-22).** "Review about another product" is not one of the four ViSpamReviews labels. The `SPAM-1` label of the guideline includes praise that is not related to the actual product. Thus, some wrong-product texts leave the product bucket before MatchGate. But ReviewGuard can predict `NO-SPAM` for a fluent, honest-sounding review of a different product, and `p_NO` is not a product-match probability. Thus, MatchGate runs on the `product` bucket, after ReviewInsight. It does not change a spam label.
 
 MatchGate has no learned parameters. Its only resource is a hand-written product-type list, `configs/relevance/product_types_v1.yaml` (hashed). The team builds this list from the product names of ViSpamReviews Train products outside VietTrust-Eval test. The team does a check of the list on VietTrust-Eval dev and freezes it at G2a (`insight-freeze`, ML_SPEC §9). Each type `t` has:
 
@@ -202,7 +202,7 @@ MatchGate has these steps:
      - ReviewInsight predicts an aspect outside `A(τ)` with an evidence clause that contains a `lexicon_v1` term of that aspect (`INCOMPATIBLE_ASPECT`, for example "màn hình" for earphones)
    - If not, `MATCH` (`COMPATIBLE_ASPECT`) if a predicted aspect is in `A(τ)` and is not one of the always-included `GENERAL`, `PRICE`, `DESIGN` and `SER&ACC`
    - If not, `UNCERTAIN` (`NO_SIGNAL`).
-3. **Routing.** `MISMATCH` → bucket `context_mismatch` ("Có thể nói về sản phẩm khác"). The report counts these reviews and lists them collapsed, with the reason and the matched term or clause. They are not evidence. `MATCH` and `UNCERTAIN` reviews stay in `product`, because missing overlap with the product text is not evidence of a mismatch. Also, the gate must not remove the evidence that the report needs. Service, flagged and uncertain reviews keep their routes.
+3. **Routing.** `MISMATCH` → bucket `context_mismatch` ("Có thể nói về sản phẩm khác"). The report counts these reviews and lists them collapsed, with the reason and the matched term or clause. They are not evidence. `MATCH` and `UNCERTAIN` reviews stay in `product`, because missing overlap with the product text is not evidence of a mismatch. Also, the gate must not remove the evidence that is necessary for the report. Service, flagged and uncertain reviews keep their routes.
 
 The gate acts at runtime only if it passes the dev rule of ML_SPEC §17.7. If it does not pass, it runs in `display_only` mode. In this mode, the UI shows the statuses, but no review moves. Thus, a `MISMATCH` review stays in `product`. A `MISMATCH` flag is a reading aid, not proof of fraud or a corpus label.
 
@@ -244,7 +244,7 @@ The report disclaimer is always visible:
 - For the product report: claim precision/recall, evidence support and product-evidence contamination for P0, P_rand, P1 and P* with product-bootstrap intervals
 - For MatchGate (Target): MISMATCH precision/recall, false-rejection rate and coverage on VietTrust-Eval test and VietTrust-Swap test, and P1+R vs P1
 - For VietTrust-Live (Target): macro-F1 with agreement and intervals, read through the VietTrust-Anchor decomposition
-- Each number traceable to a stored run.
+- Each number traceable to a recorded run.
 
 **Engineering** — all of:
 
@@ -252,7 +252,7 @@ The report disclaimer is always visible:
 - `pytest` suite green in CI
 - Strict API validation
 - No raw data, secrets or review text in Git, logs or the image
-- The deployed app loads exactly the evaluated bundle (hash shown in the UI).
+- The deployed app loads the same bundle that the team evaluated (hash shown in the UI).
 - Measured p50/p95 latency on the deployment hardware for each endpoint.
 
 **Course** — the seven workflow steps and five deliverables in [DELIVERABLES](DELIVERABLES.md) are complete and submitted on time.
@@ -288,11 +288,11 @@ Course weeks agree with the 2026–2027 calendar of the faculty. In semester 1, 
 
 | When | Gate | Deliverable | Pass evidence |
 |---|---|---|---|
-| Week 3 (12–17/10) | — | Proposal (2 to under 10 pages, as the instructor said — D-19. Done: `docs/proposal/`) | Product, data sources, RQs, both model ladders, evaluation tiers, plan ([DELIVERABLES §2](DELIVERABLES.md#2-đề-cương-tuần-3)) |
+| Week 3 (12–17/10) | — | Proposal (2 pages to less than 10 pages, as the instructor said — D-19. Done: `docs/proposal/`) | Product, data sources, RQs, the two model ladders, evaluation tiers, plan ([DELIVERABLES §2](DELIVERABLES.md#2-đề-cương-tuần-3)) |
 | Week 6 (02–07/11) | **G0 data**, **G1 baselines** | Progress report 1 | The two facts files regenerated, fold manifests frozen, Train EDA, M0–M3 and M1c CV tables, I0 on UIT-ViSD4SA Dev, VietTrust-Live terms check recorded, first backbone timings, API slice (single review with M1) deployed publicly as a smoke test |
 | Week 8 (16–21/11) | **G2a rule and insight freeze** | — | VietTrust-Eval dev annotated. I1/I2 Dev results with the I2 backbone screen. Runtime ReviewInsight choice. Lexicon, clause rules, `relevance_v1` with its type list and mode, `routing_v1`, `aggregate_v1`, end-to-end policies and metrics frozen with a commit hash. Product report slice (M1 + I0) running |
 | Week 10 (30/11–05/12) | **G2 design freeze** | Progress report 2 | Backbone screen, M4/M5 CV and group-CV tables, shuffled-description control, loss study, the selected best model, ReviewGuard freeze record with commit hash |
-| Weeks 8 → 11 (to 12/12) | **G3 calibration**, **G4 Test** | — | VietTrust-Eval test and VietTrust-Swap test annotated in weeks 8–10, **after** G2a (no rule or ReviewInsight choice can see them, and ReviewGuard does not use VietTrust-Eval labels). VietTrust-Live and VietTrust-Anchor labeled in one pass. Dev temperatures after G2. One Test event in week 11 for ViSpamReviews Test, UIT-ViSD4SA Test, VietTrust-Eval test and VietTrust-Live. Stored predictions |
+| Weeks 8 → 11 (to 12/12) | **G3 calibration**, **G4 Test** | — | VietTrust-Eval test and VietTrust-Swap test annotated in weeks 8–10, **after** G2a (no rule or ReviewInsight choice can see them, and ReviewGuard does not use VietTrust-Eval labels). VietTrust-Live and VietTrust-Anchor labeled in one pass. Dev temperatures after G2. One Test event in week 11 for ViSpamReviews Test, UIT-ViSD4SA Test, VietTrust-Eval test and VietTrust-Live. Recorded predictions |
 | Week 12 (14–19/12) | — | Reserve week | Error analysis, deployment, load test, report draft. Time for delays |
 | Weeks 13–14 (21/12/2026–02/01/2027) | **G5 release** | Report, slides, code ZIP, model, URL | Deployed bundle hash = evaluated hash, load test, rehearsed demo |
 
@@ -370,10 +370,10 @@ Each new decision gets an ID, a reason, alternatives, a date and an owner in `re
 | ReviewInsight transfers poorly from smartphone feedback to marketplace reviews | High | Measure on VietTrust-Eval. Keep I0/I1 as transparent fallbacks. `ASPECT_MODEL_UNVALIDATED_CATEGORY` |
 | Annotation takes longer than planned or agreement is low | Medium | Calibration round first. Realistic budget ≈ 7.6 h per person for VietTrust-Eval and VietTrust-Swap with calibration, plus ≈ 1.95 h for VietTrust-Live with VietTrust-Anchor (DATA_SPEC §14.3, §15, §16). Test labeling starts at G2a (week 8), not at the end. Report κ honestly. Adjudicate |
 | MatchGate rejects valid reviews or misses same-type mismatches | Medium | Moves a review only on an explicit contradiction. `display_only` unless the dev rule passes. False-rejection rate and same-type results reported (ML_SPEC §17.7) |
-| Scope grows beyond two people | Medium | Minimum / Target / Extension tiers and cut order in §5. Deterministic routing/aggregation instead of new models. Run budget in ML_SPEC §7.5 and §16.7 |
-| Marketplace terms or interface do not allow collecting recent reviews | Medium | Terms and robots check recorded before the first request (DATA_SPEC §15). If collection is not permitted, the team drops VietTrust-Live and the import feature, reports RQ3c as untested and uses team-written products in the demo |
+| The scope becomes too large for two people | Medium | Minimum / Target / Extension tiers and cut order in §5. Deterministic routing/aggregation, not new models. Run budget in ML_SPEC §7.5 and §16.7 |
+| Marketplace terms or interface do not let the team collect recent reviews | Medium | Terms and robots check recorded before the first request (DATA_SPEC §15). If collection is not permitted, the team drops VietTrust-Live and the import feature, reports RQ3c as untested and uses team-written products in the demo |
 | Kaggle GPU quota runs out | Medium | Measure one fit first. Budget in ML_SPEC §7.5. Checkpoint each epoch |
-| Two or more base-size encoders need more memory than the 4 GiB container | Medium | Memory budget in SYSTEM_SPEC §7. If necessary, I1 replaces I2 at runtime |
+| Two or more base-size encoders use more memory than the 4 GiB container | Medium | Memory budget in SYSTEM_SPEC §7. If necessary, I1 replaces I2 at runtime |
 | Java/VnCoreNLP issues in Docker | Medium | Bake models at build time. The readiness check runs the segmenter |
 | Cold start too slow on demo day | Medium | Set minimum instances to 1 for the defense window. Recorded backup video |
 | Annotation noise (κ = 0.68, conflicting duplicates) | Certain | Discuss as label noise that limits how finely metrics can be read (not a numerical ceiling). Do not relabel |
@@ -387,7 +387,7 @@ Done means all of these:
 - VietTrust-Eval is annotated, and the agreement is recorded.
 - All registered experiments ran from frozen configs.
 - Each Test set was evaluated one time only, after the freeze.
-- The report numbers come from stored artifacts.
+- The report numbers come from recorded artifacts.
 - The deployed app serves the evaluated bundle and no other bundle.
 - The report and the UI give the limitations and rights.
 - The five deliverables are submitted.

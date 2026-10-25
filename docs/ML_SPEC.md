@@ -47,7 +47,7 @@ As a result, the published 71.56 / 73.49 are standard macro-F1 on the same 3,963
 
 All ReviewGuard modeling uses `P_bench` (DATA_SPEC §5.1). ReviewInsight partitions are in §16.2.
 
-| Partition | Rows | Allowed use |
+| Partition | Rows | Permitted use |
 |---|---:|---|
 | Train | 14,284 | All development: CV, HPO, loss study, ablations, EDA, early stopping (inner splits) |
 | Dev | 1,589 | Only after the design freeze: one pass for each calibrated model (§8), to keep raw metrics and to fit its temperature |
@@ -246,7 +246,7 @@ The recipe has these parts:
 - AdamW (betas 0.9/0.999, eps 1e-8, weight decay 0.01, no decay on bias/LayerNorm)
 - Learning rate grid `{1e-5, 2e-5, 3e-5}`, searched independently for each backbone candidate and for M5 (the fusion head of M5 is new. If M5 uses the rate of M4 again, this can bias RQ1 against context)
 - If the best rate is at an edge of the grid, also run the next rate after that edge (5e-5 above 3e-5, 5e-6 below 1e-5) for that model (edge rule, +3 fits each).
-- Effective batch 16 (gradient accumulation allowed, recorded)
+- Effective batch 16 (gradient accumulation permitted, recorded)
 - Max 10 epochs
 - Linear decay with 10% warmup across the optimizer steps
 - Gradient clipping 1.0
@@ -412,7 +412,7 @@ The Test event covers four held-out sets, each one time:
 - VietTrust-Eval test with VietTrust-Swap test (ReviewInsight in-domain, MatchGate and the end-to-end policies, §17)
 - VietTrust-Live, if collected (runtime ReviewGuard only, RQ3c, DATA_SPEC §15), read with the VietTrust-Anchor decomposition of DATA_SPEC §15.4.
 
-Run each registered model one time on Test in fp32 (no autocast, so CPU serving can reproduce it). Keep the probabilities and labels one time. Calculate each metric from the stored predictions. Report raw and calibrated metrics for M4/M5. You can plot again from stored predictions. Do not train again, set new thresholds or select again. Then, evaluate the registered secondary slices:
+Run each registered model one time on Test in fp32 (no autocast, so CPU serving can reproduce it). Keep the probabilities and labels one time. Calculate each metric from the recorded predictions. Report raw and calibrated metrics for M4/M5. You can plot again from recorded predictions. Do not train again, set new thresholds or select again. Then, evaluate the registered secondary slices:
 
 - The 11 `P_raw`-only Test rows (DATA_SPEC §5.2)
 - Robustness transforms
@@ -516,7 +516,7 @@ Labels: the 30 pairs `ASPECT#POLARITY` of UIT-ViSD4SA (10 aspects × positive/ne
 
 ### 16.2 Partitions
 
-| Set | Allowed use |
+| Set | Permitted use |
 |---|---|
 | UIT-ViSD4SA Train (7,785) | Fitting. Building the I0 lexicon |
 | UIT-ViSD4SA Dev (1,112) | All ReviewInsight selection: learning rate, `C`, threshold, epochs (it is the benchmark's validation split) |
@@ -679,7 +679,7 @@ Use the `gcv3_product` scoring folds of Train (pre-Test, seed 42 models). For ea
 
 ### 17.6 Timing
 
-Routing, MatchGate, aggregation, `m_min`, policies and metrics are frozen at G2a. The end-to-end evaluation runs after the Test event, from stored predictions. Do not tune after this evaluation.
+Routing, MatchGate, aggregation, `m_min`, policies and metrics are frozen at G2a. The end-to-end evaluation runs after the Test event, from recorded predictions. Do not tune after this evaluation.
 
 ### 17.7 Product-match gate (RQ5b)
 

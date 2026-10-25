@@ -604,13 +604,13 @@ Use a scripted load test on the deployed service (for example `locust`, 5 minute
 
 | Level | Must cover |
 |---|---|
-| Unit — text | NFC/NFD inputs, whitespace and control handling, emoji/ZWJ preserved, segmentation wrapper, window packing on word boundaries, `K=1`, `J=6,K=3`, coverage in [0,1], copy containment edge cases (< 5 chars) |
+| Unit — text | NFC/NFD inputs, whitespace and control handling, emoji/ZWJ kept, segmentation wrapper, window packing on word boundaries, `K=1`, `J=6,K=3`, coverage in [0,1], copy containment edge cases (< 5 chars) |
 | Unit — ML | Macro-F1 equals `mean(per-class F1)` and is different from harmonic macro-P/R on a known case. Fold-local fitting (the vectorizer does not see scoring rows). Fold manifests reproducible from seed and pinned version. Losses (balanced weights, logit adjustment uses unadjusted logits at inference). Temperature fit validity rules. ECE bin edges. Bootstrap reproducible with seed |
 | Unit — decision | Each fixture in §4. Ties. Invariant violations raise an exception |
 | Unit — insight | Clause segmentation (`clauses_v1`) on punctuation and conjunctions. Lexicon negation window. Threshold application. Two polarities for one aspect are permitted. The evidence clause is a substring of the input |
 | Unit — routing/aggregation | Bucket table of PROJECT_SPEC §6.2 for each decision state and MatchGate mode. MatchGate fixtures G1–G14 and `display_only` mode. Aggregation fixtures A1–A5. Report invariants. `m_min` boundary (1 vs 2). Percentages only at `support ≥ 10` |
 | API | Schema strictness, limits, duplicate keys, 422/413/415/429/503 paths, model-choice table §3.3, batch order and errors for each row, CSV prefixing, product report codes (§3.8) and errors for each review, no text in logs (capture logs in tests) |
-| Model smoke | Bundle hash check. Synthetic input gives a valid distribution. On a small private sample, the bundle on CPU gives the stored fp32 Test-event probabilities again, with an absolute difference of 1e-4 or less and the same argmax |
+| Model smoke | Bundle hash check. Synthetic input gives a valid distribution. On a small private sample, the bundle on CPU gives the recorded fp32 Test-event probabilities again, with an absolute difference of 1e-4 or less and the same argmax |
 | End-to-end | Playwright: example product → report with strengths, weaknesses, service section, evidence toggle and the "sản phẩm khác" list. `NO_CLAIMS` empty state. Analyze → result card. Mixed-evidence display (mocked model). Explanation. Batch upload and download. Not-ready state |
 | Load | §7 scenario on the deployed URL |
 

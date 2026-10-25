@@ -78,7 +78,7 @@ These are the canonical project fields (project-defined names). Keep the private
 | `platform` | `link` | enum `shopee/tiki` | Derived from the domain. Audit field, **not** a model input |
 | `product_description` | `description` | string | Core context input |
 | `product_category` | `category` | string | Core context input (12 values ✔) |
-| `product_category_path` | `categories` | list | Stored as a Python-list string. Parse with `ast.literal_eval`. Ablation only |
+| `product_category_path` | `categories` | list | Recorded as a Python-list string. Parse with `ast.literal_eval`. Ablation only |
 | `product_name` | `product_name` | string | Ablation only (identity shortcut) |
 | `rating` | `rating` | int 1–5 | Audit/ablation only |
 | `num_sold`, `num_review` | same | int ≥ 0 | Not used in models (the scale is different between platforms, as the v2 paper says) |
@@ -188,7 +188,7 @@ Platform is a strong shortcut. It is not a model input. Divide each error analys
 | Reviews not in NFC | Train 215, Dev 28, Test 73 | Fixed by step 1 of `project_light_v1` |
 | Reviews with no letter after step 3 (emoji, digits or symbols only) | Train 56, Dev 4, Test 13 | Valid inputs. Part of the SPAM-3 signal |
 | Unique descriptions: not NFC / HTML entities / control characters / zero-width characters / replacement character | 988 / 145 / 5 / 7 / 1 of 1,669 | `project_light_v1` keeps the entities. Decision D-38 proposes to decode them |
-| UIT-ViSD4SA invalid spans | all 122 have `end > len(text)`, none has `start ≥ end`. One for each comment | Keep tags, skip in evidence scoring (§13.4) |
+| UIT-ViSD4SA invalid spans | all 122 have `end > len(text)`, none has `start ≥ end`. No comment has more than one | Keep tags, skip in evidence scoring (§13.4) |
 | UIT-ViSD4SA ↔ ViSpamReviews | 0 exact. 1 UIT text near 2 ViSpamReviews rows | None |
 | VietTrust-Eval product groups (D-23) | 40 products in 39 groups. 7 other Train products (36 rows) share a group with them | Do not include them in an in-domain pool built around VietTrust-Eval (D-39) |
 
@@ -259,7 +259,7 @@ At serving time, if a description is missing or unusable, the request goes to M4
 - The README of the repository tells the reader that the data is for research purposes. The repository has no LICENSE file. The Hugging Face copies are gated. Use the data only for this course study. Cite the two papers. Do not redistribute rows.
 - The same rules apply to UIT-ViSD4SA (§13.4), and to VietTrust-Eval and VietTrust-Anchor (§14.5, §16.5). The annotations of VietTrust-Eval and VietTrust-Anchor are derived from ViSpamReviews rows.
 - Do not commit raw or processed rows, row-level predictions, duplicate hashes or row-level product keys. Do not bake data into the Docker image or the frontend.
-- `vinai/phobert-base` is MIT-licensed. `vinai/phobert-base-v2` is AGPL-3.0. Do not use it instead of `vinai/phobert-base` without a licensing decision. `Qualcomm-AI-Research/BamiBERT` has the BSD-3-Clause-Clear license plus the Qualcomm responsible-AI license (research and educational use). `uitnlp/visobert` names no license on its model card. Its paper says that it is available for research purposes. Training and evaluation of it in this non-commercial study are research use. To serve it in the public demo, a recorded confirmation is necessary (ROADMAP D12: ask the authors, or record the terms of the card). If the team does not get this confirmation, the deployed app ships M4 on the clearly licensed backbone with the higher `cv3_row` screen score (PhoBERT-base or BamiBERT, with its seed-42 refit in the Test registry, ML_SPEC §10.1). The team fixes and records this fallback at the design freeze G2. The team does not select it from Test results. Then, the team calibrates it on Dev like M4 (ML_SPEC §8), and ViSoBERT stays a reported research result. The model page of the app shows the license of the shipped backbone.
+- `vinai/phobert-base` is MIT-licensed. `vinai/phobert-base-v2` is AGPL-3.0. Do not replace `vinai/phobert-base` with it without a licensing decision. `Qualcomm-AI-Research/BamiBERT` has the BSD-3-Clause-Clear license plus the Qualcomm responsible-AI license (research and educational use). `uitnlp/visobert` names no license on its model card. Its paper says that it is available for research purposes. Training and evaluation of it in this non-commercial study are research use. To serve it in the public demo, a recorded confirmation is necessary (ROADMAP D12: ask the authors, or record the terms of the card). If the team does not get this confirmation, the deployed app ships M4 on the clearly licensed backbone with the higher `cv3_row` screen score (PhoBERT-base or BamiBERT, with its seed-42 refit in the Test registry, ML_SPEC §10.1). The team fixes and records this fallback at the design freeze G2. The team does not select it from Test results. Then, the team calibrates it on Dev like M4 (ML_SPEC §8), and ViSoBERT stays a reported research result. The model page of the app shows the license of the shipped backbone.
 - Trained weights are derived from research-only data. Thus, share them privately with the instructor (private Kaggle dataset or private Drive link). Do not publish them as a public model card.
 - Redact phone numbers, URLs, shop names and order codes in all screenshots, figures and slides.
 
@@ -398,7 +398,7 @@ Time estimate for each annotator (realistic, not optimistic): approximately 45 s
 
 ### 14.4 Use
 
-| Subset | Allowed use |
+| Subset | Permitted use |
 |---|---|
 | dev (10 products, 84 reviews, 84 swap pairs) | Product-type list checks (first 5 dev products only), the MatchGate runtime rule (last 5 dev products, ML_SPEC §17.7), choosing the runtime ReviewInsight model (ML_SPEC §16.6), debugging the report. The team can examine them freely. Do not edit the I0 lexicon from these reviews |
 | test (30 products, 302 reviews, 302 swap pairs) | Evaluated **one time** in the Test event (ML_SPEC §10.2, §17). Not examined for design |
@@ -426,7 +426,7 @@ Annotation: each pair gets `match_gold` (§14.3 item 6), **judged against the ta
 
 - Annotate test pairs only after G2a.
 - Do not build a MatchGate resource from test products or test pairs.
-- Results on VietTrust-Swap are a **controlled stress test**, not an estimate of how often wrong-product reviews occur on marketplaces.
+- Results on VietTrust-Swap are a **controlled stress test**, not an estimate of how frequently wrong-product reviews occur on marketplaces.
 
 ## 15. Recent review set: VietTrust-Live
 
@@ -489,7 +489,7 @@ The phone and tablet listing had only 4 eligible products (92 of its 106 items h
 
 ### 15.7 Supplementary versions v2 and v3 (decisions D-33, D-34)
 
-✔ [`scripts/collect_live_v2.py`](../scripts/collect_live_v2.py) with [`src/reviewtrust/data/tiki.py`](../src/reviewtrust/data/tiki.py) collected these versions from Tiki on 2026-10-24, after a terms re-check (D-33). A rule file, committed before the first request, controlled each version ([`configs/live/live_v2.yaml`](../configs/live/live_v2.yaml), [`configs/live/live_v3.yaml`](../configs/live/live_v3.yaml)). The D10 conditions are a cap on all versions together: a maximum of 20 products and 300 reviews. The counts are in [`reproducibility/LIVE_V2_FACTS.json`](../reproducibility/LIVE_V2_FACTS.json) and [`reproducibility/LIVE_V3_FACTS.json`](../reproducibility/LIVE_V3_FACTS.json).
+✔ [`scripts/collect_live_v2.py`](../scripts/collect_live_v2.py) with [`src/reviewtrust/data/tiki.py`](../src/reviewtrust/data/tiki.py) collected these versions from Tiki on 2026-10-24, after a terms re-check (D-33). A rule file, committed before the first request, controlled each version ([`configs/live/live_v2.yaml`](../configs/live/live_v2.yaml), [`configs/live/live_v3.yaml`](../configs/live/live_v3.yaml)). The D10 conditions are a limit on all versions together: a maximum of 20 products and 300 reviews. The counts are in [`reproducibility/LIVE_V2_FACTS.json`](../reproducibility/LIVE_V2_FACTS.json) and [`reproducibility/LIVE_V3_FACTS.json`](../reproducibility/LIVE_V3_FACTS.json).
 
 | Version | Rule | Requests | Products | Reviews | Ratings 1★/2★/3★/4★/5★ | SHA-256 (private file) |
 |---|---|---:|---:|---:|---|---|
@@ -556,7 +556,7 @@ The report gives each anchor number next to its support, and each anchor number 
 
 - The rows are older than the Live reviews. Thus, an annotator can recognize their style.
 - The anchor covers one category.
-- The out-of-fold models of step (b) trained on two thirds of Train. Also, these rows were part of the cross-validation that selected the ReviewGuard recipe (the same mild selection effect as ML_SPEC §17.2).
+- The out-of-fold models of step (b) trained on two thirds of Train. Also, these rows were part of the cross-validation that selected the ReviewGuard recipe (the same small selection effect as ML_SPEC §17.2).
 
 ### 16.5 Privacy
 
