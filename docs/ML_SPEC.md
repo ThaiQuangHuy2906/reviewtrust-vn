@@ -144,7 +144,7 @@ Pin the version of transformers that you use. The notebook ran 4.27.3.
 | `gcv5_product` | `StratifiedGroupKFold(5, shuffle=True, random_state=42)`, groups = product groups | Classical group evaluation |
 | `gcv3_product` | `StratifiedGroupKFold(3, shuffle=True, random_state=42)`, groups = product groups | Neural group evaluation. Best classical model and M1c run again here for paired comparisons |
 
-**Product groups** (D-23): connected components of product keys that share a normalized description (NFC, whitespace-collapsed), calculated on Train. ✔ 1,637 groups for 1,684 products (DATA_SPEC §6). Thus, a description-reading model does not see the same description in its fitting folds and in its scoring folds.
+**Product groups** (D-23): connected components of product keys that share a normalized description (NFC, whitespace-collapsed), calculated on Train. ✔ 1,637 groups for 1,684 products (DATA_SPEC §6). Thus, a description that occurs in the scoring folds does not occur in the fitting folds.
 
 ✔ Feasibility check on `P_bench` Train with scikit-learn 1.9.1 (class supports for each scoring fold, order NO/S1/S2/S3):
 
@@ -279,7 +279,7 @@ Selection statistic: macro-F1 of pooled out-of-fold predictions (one value for e
 2. **Backbone screen and learning rate**: with L0, seed 42, on `cv3_row`, run M4-P, M4-V and M4-B on the learning-rate grid. PhoBERT-base is the default. A challenger (ViSoBERT, BamiBERT) replaces it only if its score at its best rate is higher than the score of PhoBERT-base by more than 0.005. This is the same minimum margin that the loss study uses. If the two challengers qualify, the higher one is `B*`. If the difference between their scores is 0.005 or less, ViSoBERT wins, because of its published evidence. This rule prefers the comparable, well-documented default, and it prevents a backbone change that only noise in a one-seed screen causes. From this step, M4 means M4 on `B*`. M5 is built on `B*` and searches its own rate. The non-selected candidates keep their screen results. Each gets one seed-42 Train refit for an exploratory Test comparison (§10.1). For each rate choice, select the highest score, and the smaller rate if there is a tie.
 3. **Seed variation first**: run M4 with L0 at seeds 13 and 2026 on `cv3_row`. `SD_L0` is the standard deviation of the three seed-level pooled macro-F1 values.
 4. **Loss**: run each Target candidate (L1, L2) with seed 42. Compare each candidate with L0 (seed 42) on the same rows. A candidate is eligible if its SPAM-1 F1 and its SPAM-2 F1 are each not more than 0.05 below those of L0. The best eligible candidate replaces L0 only if its macro-F1 is higher than that of L0 (seed 42) by more than `max(0.005, SD_L0)`. If not, L0 stays. If a loss replaces L0, run M4 seeds 13 and 2026 again with it (6 contingent fits). M5 uses the selected loss. Keep the results of each candidate, also of the failed candidates.
-5. **Final epochs**: calculate the value for M4 and for M5 independently. Each value is the median of the best epochs of the frozen recipe across the three seeds × three `cv3_row` folds. Round the median half-up. Then, keep the value in the range [1, 10]. A value less than 1 becomes 1. A value more than 10 becomes 10. For each non-selected backbone (exploratory refit, §10.1), use the median of the best epochs of its three seed-42 `cv3_row` folds at its selected learning rate. Use the same rounding and limits. The full-Train refit sees all of Train, not 60%. Thus, each epoch of the refit makes approximately 1.7× as many optimizer steps as a fold epoch. The report gives this standard carry-over as a limitation.
+5. **Final epochs**: calculate the value for M4 and for M5 independently. Each value is the median of the best epochs of the frozen recipe across the three seeds × three `cv3_row` folds. Round the median half-up. Then, keep the value in the range [1, 10]. A value less than 1 becomes 1. A value more than 10 becomes 10. For each non-selected backbone (exploratory refit, §10.1), use the median of the best epochs of its three seed-42 `cv3_row` folds at its selected learning rate. Use the same rounding and limits. The full-Train refit trains on all of Train, not on 60%. Thus, each epoch of the refit makes approximately 1.7× as many optimizer steps as a fold epoch. The report gives this standard carry-over as a limitation.
 6. **Seed**: production seed 42, fixed in advance. Do not pick the best seed. Do not use ensembles. An average of three seeds makes CPU latency three times larger, for a gain that the protocol cannot separate from seed variation. Also, it makes it harder to keep the evaluated model and the served model identical.
 
 ### 7.4 M5 promotion to runtime
@@ -530,29 +530,65 @@ Labels: the 30 pairs `ASPECT#POLARITY` of UIT-ViSD4SA (10 aspects × positive/ne
 | VietTrust-Eval dev (84 reviews) | Runtime model choice (§16.6). Free examination |
 | VietTrust-Eval test (302 reviews) | One time, in the Test event |
 
-ReviewInsight does not see ViSpamReviews labels. ReviewGuard does not see UIT-ViSD4SA or VietTrust-Eval aspect annotations. VietTrust-Eval rows are ViSpamReviews Train rows. Thus, the ReviewGuard predictions on them are only product-group out-of-fold predictions (§17.2).
+ReviewInsight does not use ViSpamReviews labels as inputs or training targets. The runtime choice of §16.6 uses them only to select the gold-NO-SPAM reviews. ReviewGuard does not use UIT-ViSD4SA or the aspect annotations of VietTrust-Eval for training, selection or tuning. VietTrust-Eval rows are ViSpamReviews Train rows. Thus, the ReviewGuard predictions on them are only product-group out-of-fold predictions (§17.2).
 
 ### 16.3 Models
 
 | ID | Model | Training data | Role |
 |---|---|---|---|
 | IB | Majority pair: predict `GENERAL#POSITIVE` (the most frequent Train pair) for each comment. Evidence = the full review | None | Trivial baseline: shows how much a model adds |
-| I0 | Lexicon + rules: aspect terms and polarity words with negation, applied to each clause | Lexicon mined from UIT-ViSD4SA Train spans, then reviewed by hand | Transparent floor, no GPU |
+| I0 | Lexicon + rules: aspect terms and polarity terms with negation, applied to each clause | Lexicon mined from UIT-ViSD4SA Train spans, then reviewed by hand | Transparent floor, no GPU |
 | I1 | TF-IDF word(1–2) + char_wb(3–5), as in M1 → 30 one-vs-rest Logistic Regressions | UIT-ViSD4SA Train | Classical baseline |
 | I2 | Pretrained encoder (PhoBERT-base, ViSoBERT or BamiBERT, selected on Dev) → masked mean pooling → Dropout(0.1) → Linear(768, 30), sigmoid outputs | UIT-ViSD4SA Train | Neural model |
 
 **I0 lexicon (`lexicon_v1`).** On segmented Train text:
 
 - An aspect term is a word or word bigram that occurs inside spans of aspect `a` a minimum of 20 times. Its in-span precision for `a` must also be ≥ 0.6.
-- Mine polarity words in the same way, for each polarity.
+- Mine polarity terms in the same way, for each polarity.
 - Review the two lists by hand (remove names, numbers, store names). Keep them in `configs/insight/lexicon_v1.yaml` with their hash.
 - Edits can use only UIT-ViSD4SA Train and Dev. Do not use VietTrust-Eval, which selects the runtime model (§16.6). Each edit gets a new version and hash. The final version is frozen at G2a.
 
-Rule for each clause:
+Rule for each clause, on the segmented text of the clause (D-49):
 
 - An aspect term identifies the aspect.
-- Polarity = the sign of the summed polarity words in the clause, flipped by a negator in the three preceding words. Negators: `không, chẳng, chả, chưa, ko, hông`, and `k` only as a standalone token that does not come after a digit, because "500k" means thousand.
-- Zero → neutral.
+- A polarity term `w` is a word or a word bigram of the mined polarity lists. Each `w` has a value: +1 (positive), −1 (negative) or 0 (neutral).
+- Matching: read the clause from left to right. If a bigram term and a word term start at the same token, use the bigram term. Each token is in a maximum of one matched term. Thus, if two bigram terms have a common token, the left bigram term wins.
+- Negators: `không, chẳng, chả, chưa, ko, hông`, and `k` only as a standalone token that does not come after a digit, because "500k" means thousand. A token is a negator only if the full token (NFC, lowercase) is equal to an item of this list. Thus, joined tokens such as `không_khí` or `chẳng_hạn` are not negators. In the two-token sequences `không những`, `chẳng những` and `không chỉ` ("not only"), the first token is not a negator. A negator inside a matched term is part of that term, and it is not in a negation window.
+- The negation window of `w` contains a maximum of three tokens immediately before the first token of `w`, in the same clause. Count only tokens that contain a letter or a digit. The window stops at the last token of the nearest matched term before `w`. Thus, a negator acts only on the first matched term after it.
+- If the window contains an odd number of negators, the value of `w` changes sign. If the number is even, the value does not change. A value of 0 stays 0.
+- A negator after `w` does not change `w` (for example, the question word in "tốt không?").
+- Polarity = the sign of the sum of the values in the clause. Zero → neutral.
+- A negator alone is not a polarity term. In the hand review of the lexicon, remove each one-word negator from the mined polarity lists. Keep the bigram terms that contain a negator (for example `không ổn`) with their mined value.
+
+Examples of the rule. In the two tables, each syllable is one token. The tables give the expected output of the rule, not the gold sentiment. The unit tests of `apply_i0` use the examples of the two tables. In the first table, `tốt`, `đẹp` and `bền` are positive word terms, and there are no other polarity terms:
+
+| Clause | Values after negation | Expected rule output |
+|---|---|---|
+| `pin không tốt` | `tốt` −1 | negative |
+| `không được tốt lắm` | `tốt` −1 | negative |
+| `không phải không tốt` | `tốt` +1 (two negators) | positive |
+| `không đẹp không bền` | `đẹp` −1, `bền` −1 (the window of `bền` stops at `đẹp`) | negative |
+| `không có màu nào đẹp` | `đẹp` +1 (`không` is not in the three-token window) | positive |
+| `không những tốt` | `tốt` +1 (`không những` means "not only") | positive |
+| `không :( tốt` | `tốt` −1 (`:(` does not count as a token) | negative |
+| `có tốt không` | `tốt` +1 (the negator comes after `tốt`) | positive |
+
+Two rows show known limits of I0:
+
+- `không có màu nào đẹp`: a reader understands this clause as negative. I0 gives positive, because the negator is more than three tokens before `đẹp`.
+- `có tốt không`: a reader understands this clause as a question, not as praise. I0 gives positive, because I0 uses only the negators before a polarity term.
+
+The rule does not change for these examples (D-49).
+
+Examples with bigram terms. Here the polarity terms are `tốt` +1, `rất tốt` +1, `tốt quá` +1, `đáng tiền` +1, `ổn` +1 and `không ổn` −1:
+
+| Clause | Values after negation | Expected rule output |
+|---|---|---|
+| `không đáng tiền` | `đáng tiền` −1 (the window starts before `đáng`) | negative |
+| `pin rất tốt` | `rất tốt` +1 (`tốt` is not a second term) | positive |
+| `rất tốt quá` | `rất tốt` +1 (the left bigram term wins, and `tốt quá` does not match) | positive |
+| `không ổn` | `không ổn` −1 (the negator is part of the term) | negative |
+| `không phải không ổn` | `không ổn` +1 (one negator in the window: the first `không`) | positive |
 
 **I1.** Fit the vectorizers only on Train. `LogisticRegression(C ∈ {0.5, 1, 2}, solver="liblinear")` for each label, with `C` shared across labels. Select `C` and the threshold `τ` below **jointly** on Dev: the pair with the highest pair micro-F1 (ties → smaller `C`, then `τ = 0.5`). Select the backbone, learning rate and `τ` of I2 in the same way (tie rule in **I2** below).
 
@@ -633,7 +669,7 @@ Diagnostic variants P0-gold and P1-gold replace ReviewInsight predictions with t
 
 ### 17.2 Guard predictions for VietTrust-Eval
 
-VietTrust-Eval rows are ViSpamReviews Train rows. Their guard predictions are the `gcv3_product` out-of-fold predictions of the runtime ReviewGuard recipe (seed 42). For each product, the fold model that did not see that product gives the prediction.
+VietTrust-Eval rows are ViSpamReviews Train rows. Their guard predictions are the `gcv3_product` out-of-fold predictions of the runtime ReviewGuard recipe (seed 42). For each product, the fold model that did not train on that product gives the prediction.
 
 Keep the **unscaled** logits of the fold models when the CV runs (§7). Apply the runtime temperature `T` from §8 only after the design freeze, when `T` exists. Keep the weights of the three seed-42 `gcv3_product` fold models of M4 and M5 until the Test event. These models score the swap pairs of §17.7.
 
@@ -720,7 +756,7 @@ If not, ship P1 with the gate in `display_only` mode. The two thresholds are eng
 **Guard scores for swap pairs** (one rule for each use, also for the injected stress test below):
 
 - With the review-only runtime recipe (M4), the guard score is the out-of-fold prediction of §17.2 for the source review, unchanged. M4 does not read the product.
-- If M5 is deployed, the `gcv3_product` fold model that did not see the **source** product scores the pair. This model uses the description and category of the target product. If that model trained on the target product (source and target in different folds), flag the pair.
+- If M5 is deployed, the `gcv3_product` fold model that did not train on the **source** product scores the pair. This model uses the description and category of the target product. If that model trained on the target product (source and target in different folds), flag the pair.
 
 Also report the results without the flagged pairs.
 

@@ -103,6 +103,7 @@ Nguồn: Rule 1.12 (tr. 1-1-15), danh sách lỗi thường gặp (tr. 2-0-17, 2
 | provide (v) | give, supply | 2-1-P16 | Thấp |
 | required (v) | necessary (adj) | 2-0-17 | Trung bình: trong spec là từ chuẩn mực |
 | see (v) khi trỏ tới tài liệu | refer to | 2-1-S5 | Thấp |
+| see (v) khi nói về mô hình hoặc dữ liệu | train on, occur in, use, measure | 2-1-S5 | Trung bình: chọn từ theo đúng việc mô hình làm với dữ liệu (D-49). Ví dụ: "the fold model that did not train on that product" |
 | every (adj) | all, each | 2-1-E11 | Thấp |
 | however | but | 2-0-17 | Thấp |
 | therefore | thus, as a result | 2-0-18 | Thấp |

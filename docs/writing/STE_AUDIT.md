@@ -359,3 +359,58 @@ Các dòng còn lại sau D-48:
 - `STE-INSPIRED`: độ dài câu (đếm heuristic, đọc tay các trường hợp biên), thể chủ động, danh sách dọc.
 - `REQUIRES-REVIEW`: các mục ở 12.5.
 - **Không công bố** tệp nào tuân thủ STE đầy đủ: còn TN và TV của dự án, các ngoại lệ ở 12.5, và chưa có người đã qua đào tạo STE duyệt lại.
+
+## 13. Cập nhật D-49: đóng các mục chờ duyệt của §12.5
+
+Quyết định của chủ dự án (2026-10-25):
+
+1. Cửa sổ phủ định của I0 là ba token ngay trước mỗi từ cảm xúc, chỉ trong cùng mệnh đề. Quy tắc phủ định kép và các trường hợp biên: chủ dự án chọn từ đề xuất (mục 13.1).
+2. VietTrust không có chức năng kiểm chứng giao dịch mua hàng của người viết review.
+3. Giữ thuật ngữ nghiên cứu hoặc pháp lý khi cần để giữ nghĩa. Với *see*, ưu tiên cách nói chính xác về dữ liệu huấn luyện.
+4. Không yêu cầu tuân thủ STE 100%. Không đổi ràng buộc khoa học nào chỉ để đạt STE ([STE_POLICY_VI.md](STE_POLICY_VI.md) mục 2, điểm 6).
+
+### 13.1 Quy tắc phủ định của I0 (ML_SPEC §16.3)
+
+| Điểm | Nguồn quyết định | Nội dung |
+|---|---|---|
+| Cửa sổ | Chủ dự án (quyết định 1) | Tối đa ba token ngay trước mỗi từ cảm xúc, trong cùng mệnh đề |
+| Phủ định kép | Chủ dự án chọn từ bốn phương án | Đếm chẵn/lẻ: lẻ thì đổi dấu, chẵn thì giữ. Cửa sổ dừng tại từ cảm xúc đứng trước gần nhất |
+| Token được đếm | Chủ dự án chọn từ hai phương án | Chỉ token có chữ cái hoặc chữ số; bỏ qua token chỉ gồm dấu câu hoặc emoji |
+| Quy tắc biên | Chủ dự án chọn cả bốn đề xuất | So khớp nguyên token (NFC, chữ thường); token đầu của "không những", "chẳng những", "không chỉ" không phải phủ định; phủ định không là từ cảm xúc (bỏ khi rà lexicon); bảng 8 ví dụ làm fixture cho unit test |
+| Từ NEUTRAL có giá trị 0; phủ định đứng sau không có tác dụng | Suy ra từ quy tắc cũ (tổng có dấu, cửa sổ chỉ ở phía trước) | Ghi rõ, không phải quyết định mới |
+| Cụm cảm xúc là bigram | Chủ dự án (review PR #8) | Cửa sổ tính từ token ngay trước token đầu của cụm; dừng tại token cuối của cụm đã khớp đứng trước gần nhất |
+| Unigram và bigram chồng lấn | Chủ dự án chọn từ hai phương án (review PR #8) | Khớp trái sang phải; tại mỗi token bigram được ưu tiên; mỗi token thuộc tối đa một cụm; hai bigram chung token thì bigram bên trái thắng. Phương án bị loại: tính mọi cụm khớp (một từ bị tính hai lần và có thể đổi dấu, ví dụ "pin rất tốt camera kém" thành dương) |
+| Bigram có chứa phủ định | Chủ dự án chọn từ hai phương án (review PR #8) | Giữ với giá trị đã khai thác (ví dụ `không ổn`); phủ định trong cụm thuộc về cụm, không nằm trong cửa sổ nào. Phương án bị loại: bỏ mọi cụm có phủ định (mất thành ngữ như `không sao`) |
+| Bảng ví dụ | Chủ dự án (review PR #8) | Bảng là kết quả mong đợi của quy tắc, không phải gold sentiment. Hai hàng là giới hạn đã biết của I0: `không có màu nào đẹp` (phủ định ở xa hơn ba token) và `có tốt không` (câu hỏi). Quy tắc không đổi vì hai hàng này. Thêm bảng 5 ví dụ có bigram |
+
+Phương án bị loại cho phủ định kép: "có phủ định là đảo một lần" (sai với "không phải không tốt"); "chẵn/lẻ trên đúng ba token" (sai với "không đẹp không bền"); "từ hai phủ định thì giá trị 0" (bỏ cả những phủ định kép rõ nghĩa).
+
+Không dùng dữ liệu nào để ra các quyết định này (không Train, Dev, Test hay VietTrust-Eval). Các ví dụ do người viết, không phải dòng của corpus. Một bản cài đặt thử trong thư mục tạm (không commit) cho đúng kết quả mong đợi của cả 13 ví dụ (8 ví dụ từ đơn, 5 ví dụ bigram) và hai trường hợp `k` ("giá 500 k tốt" → dương, "k tốt" → âm). `apply_i0` vẫn chưa được viết (ROADMAP B07).
+
+### 13.2 Các mục khác của §12.5
+
+| Mục | Quyết định | Thay đổi |
+|---|---|---|
+| "Make sure that a reviewer bought the product" (PROJECT_SPEC §5) | Đóng, giữ câu | Không đổi văn bản. Khớp quyết định 2 và DATA_SPEC §15.2 (bỏ dữ liệu đơn hàng khi thu thập) |
+| *forbid* (dataset cards B3, B5, B6) | Đóng, `KEEP` | Không đổi (thuật ngữ pháp lý) |
+| *honest(ly)*, *genuine* | Đóng, `KEEP` | Không đổi (thuật ngữ nghiên cứu) |
+| *see* về mô hình hoặc dữ liệu | Đóng, `FIX` 11 câu và 1 tiêu đề cột (12 lần xuất hiện) | ML_SPEC §5.1, §7.3, §16.2 (2 câu), §17.2, §17.7; DATA_SPEC §6 (tiêu đề cột), §14.3, §15.4; PROJECT_SPEC §10; SYSTEM_SPEC §8; README. Giữ 4 câu về người nhìn thật (AGENTS rule 7, DATA_SPEC §14.3 và §15.3, SYSTEM_SPEC §3.2), từ *unseen* và sổ quyết định PROJECT_SPEC §12 |
+
+ML_SPEC §16.2 nay nói rõ hơn: ReviewInsight không dùng nhãn ViSpamReviews làm đầu vào hay nhãn huấn luyện, và lựa chọn runtime của §16.6 chỉ dùng chúng để chọn các review gold NO-SPAM. Câu cũ ("does not see") bỏ sót việc dùng thứ hai này.
+
+### 13.3 Kiểm tra sau D-49 (Python 3.11.9, `.venv`)
+
+| Lệnh | Kết quả |
+|---|---|
+| `git diff --check` | PASS |
+| `python -I scripts/validate_docs.py .` | PASS — 485 pass, 0 fail (thêm 1 kiểm tra cho liên kết mới tới STE_POLICY_VI) |
+| `ruff check .` | PASS |
+| `mypy src` | PASS (29 tệp) |
+| `pytest -q -m "not data and not java and not slow and not network"` | PASS — 121 pass, 7 deselected |
+| Kiểm tra bất biến so với `main` (README, PROJECT_SPEC, DATA_SPEC, ML_SPEC, SYSTEM_SPEC) | Không mất số, code span, liên kết, tham chiếu `§` hay tiêu đề nào. Chỉ có phần thêm: quy tắc và bảng ví dụ của §16.3, tham chiếu §16.6 và §16.3 mới |
+
+### 13.4 Còn mở
+
+- Danh sách phủ định chưa có dạng không dấu và teencode (*khong*, *hok*, *hem*, *kh*, *kg*). Chỉ được thêm khi có bằng chứng của UIT-ViSD4SA Train/Dev, với phiên bản mới, trước G2a. Chưa quyết định.
+- Cờ `negation` trong `src/reviewtrust/data/quality.py` chỉ là chỉ báo EDA (đếm mọi token có trong danh sách). Nếu `apply_i0` dùng lại hằng `NEGATORS`, nó phải tự thêm quy tắc `k` sau chữ số và ngoại lệ "không những".
+- Mục 12.8 vẫn đúng, trừ dòng `REQUIRES-REVIEW`: các mục của 12.5 đã đóng ở mục 13. Dự án không công bố tệp nào tuân thủ STE đầy đủ, và theo quyết định 4 thì cũng không đặt mục tiêu đó.
