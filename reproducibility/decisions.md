@@ -275,6 +275,14 @@ Template for a new entry:
 - Affects: `README.md`, `CONTRIBUTING.md`, `.github/pull_request_template.md`, `data/README.md`, `models/README.md`, `reproducibility/README.md`, `docs/PROJECT_SPEC.md` §12, `docs/DATA_SPEC.md` §11 and §15.6, `docs/SYSTEM_SPEC.md` §1.1, `docs/PROJECT_GUIDE_VI.md`, `docs/DELIVERABLES.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/ROADMAP.md`, `docs/data/DATA_UPGRADE_VI.md`, `docs/annotation/HUONG_DAN_GAN_NHAN.md` (section 7 only), `docs/writing/STE_AUDIT.md`. There is no change to code, data, models, metrics, thresholds or protocol rules.
 - Evidence: `docs/writing/STE_AUDIT.md` section 14 (the list of corrections and the check results).
 
+### D-51 — Correct export command for the calibration round (A03)
+- Date / owner: 2026-10-25 / Thái Quang Huy ("sửa luôn cái lỗi nhỏ trong repo"), implemented with an AI coding assistant.
+- Context: IMPLEMENTATION_PLAN A03 step 1 gave the flag `--subset calib` for the export. `scripts/annotation_export.py` has no flags. Its three arguments are the task, the subset and the data folder (`aspect calib data`). The step also told the team to record the sampling rule in `configs/annotation.yaml`, but the `calibration` section of that file already contains the rule.
+- Decision: Step 1 gives the command `python -X utf8 -I scripts/annotation_export.py aspect calib data`. It also gives the location of the sampling rule: the `calibration` section of `configs/annotation.yaml`. There is no change to code, data, the calibration sample or the protocol.
+- Alternatives considered: Add a `--subset` flag to the script. Rejected, because the script usage text and IMPLEMENTATION_PLAN A02 use positional arguments.
+- Affects: `docs/IMPLEMENTATION_PLAN.md` A03 step 1, `docs/PROJECT_SPEC.md` §12.
+- Evidence: the usage text of `scripts/annotation_export.py` (lines 3–5) and the "Đã có" list of IMPLEMENTATION_PLAN A02.
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

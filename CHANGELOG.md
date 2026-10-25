@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-10-25 (A03 export command, D-51)
+
+### Fixed
+
+- D-51: IMPLEMENTATION_PLAN A03 step 1 gives the real export command (`scripts/annotation_export.py aspect calib data`, positional arguments) in place of the flag `--subset calib`, which the script does not have. The sampling rule is already in `configs/annotation.yaml` (section `calibration`). `docs/PROJECT_SPEC.md` §12 lists D-51.
+
 ## Unreleased — 2026-10-25 (documentation consistency, D-50)
 
 ### Fixed

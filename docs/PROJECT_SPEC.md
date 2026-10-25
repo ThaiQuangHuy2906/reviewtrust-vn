@@ -362,6 +362,7 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-48 | Full STE pass on the English Markdown files, with invariant checks against `main` | The owner asked for a full pass | Audit only. A global replacement of words |
 | D-49 | Explicit I0 negation rule (window, double negation, bigram terms, examples). Precise wording for "see" | The old rule did not define the window. At this time, `apply_i0` is not implemented | One sign change for one or more negators. Parity on a fixed window of three tokens. Value 0 for two or more negators. Each matched term counted. Removal of each term that contains a negator |
 | D-50 | The documentation agrees with the current state: no references to removed tasks, correct counts and statuses | Readers found references to the tasks T01 and D12 (removed in PR #2), and old counts | Add the removed tasks again |
+| D-51 | Correct export command for the calibration round (IMPLEMENTATION_PLAN A03 step 1) | The step gave a flag (`--subset`) that the script does not have | A new `--subset` flag in the script |
 | D-45 | Simpler procedure for the unlabeled Extra pools: no rule-file commit or decision entry before a run (the config hash is recorded automatically), optional pilot, no terms record; an API error skips the product | The user found the confirmation steps excessive for a course project | Removing the access protections or Live's pre-committed rule |
 
 Each new decision gets an ID, a reason, alternatives, a date and an owner in `reproducibility/decisions.md`.
