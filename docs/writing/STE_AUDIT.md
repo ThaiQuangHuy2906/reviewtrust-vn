@@ -378,10 +378,14 @@ Quyết định của chủ dự án (2026-10-25):
 | Token được đếm | Chủ dự án chọn từ hai phương án | Chỉ token có chữ cái hoặc chữ số; bỏ qua token chỉ gồm dấu câu hoặc emoji |
 | Quy tắc biên | Chủ dự án chọn cả bốn đề xuất | So khớp nguyên token (NFC, chữ thường); token đầu của "không những", "chẳng những", "không chỉ" không phải phủ định; phủ định không là từ cảm xúc (bỏ khi rà lexicon); bảng 8 ví dụ làm fixture cho unit test |
 | Từ NEUTRAL có giá trị 0; phủ định đứng sau không có tác dụng | Suy ra từ quy tắc cũ (tổng có dấu, cửa sổ chỉ ở phía trước) | Ghi rõ, không phải quyết định mới |
+| Cụm cảm xúc là bigram | Chủ dự án (review PR #8) | Cửa sổ tính từ token ngay trước token đầu của cụm; dừng tại token cuối của cụm đã khớp đứng trước gần nhất |
+| Unigram và bigram chồng lấn | Chủ dự án chọn từ hai phương án (review PR #8) | Khớp trái sang phải; tại mỗi token bigram được ưu tiên; mỗi token thuộc tối đa một cụm; hai bigram chung token thì bigram bên trái thắng. Phương án bị loại: tính mọi cụm khớp (một từ bị tính hai lần và có thể đổi dấu, ví dụ "pin rất tốt camera kém" thành dương) |
+| Bigram có chứa phủ định | Chủ dự án chọn từ hai phương án (review PR #8) | Giữ với giá trị đã khai thác (ví dụ `không ổn`); phủ định trong cụm thuộc về cụm, không nằm trong cửa sổ nào. Phương án bị loại: bỏ mọi cụm có phủ định (mất thành ngữ như `không sao`) |
+| Bảng ví dụ | Chủ dự án (review PR #8) | Bảng là kết quả mong đợi của quy tắc, không phải gold sentiment. Hai hàng là giới hạn đã biết của I0: `không có màu nào đẹp` (phủ định ở xa hơn ba token) và `có tốt không` (câu hỏi). Quy tắc không đổi vì hai hàng này. Thêm bảng 5 ví dụ có bigram |
 
 Phương án bị loại cho phủ định kép: "có phủ định là đảo một lần" (sai với "không phải không tốt"); "chẵn/lẻ trên đúng ba token" (sai với "không đẹp không bền"); "từ hai phủ định thì giá trị 0" (bỏ cả những phủ định kép rõ nghĩa).
 
-Không dùng dữ liệu nào để ra các quyết định này (không Train, Dev, Test hay VietTrust-Eval). Các ví dụ do người viết, không phải dòng của corpus. Một bản cài đặt thử trong thư mục tạm (không commit) cho đúng kết quả mong đợi của cả 8 ví dụ và hai trường hợp `k` ("giá 500 k tốt" → dương, "k tốt" → âm). `apply_i0` vẫn chưa được viết (ROADMAP B07).
+Không dùng dữ liệu nào để ra các quyết định này (không Train, Dev, Test hay VietTrust-Eval). Các ví dụ do người viết, không phải dòng của corpus. Một bản cài đặt thử trong thư mục tạm (không commit) cho đúng kết quả mong đợi của cả 13 ví dụ (8 ví dụ từ đơn, 5 ví dụ bigram) và hai trường hợp `k` ("giá 500 k tốt" → dương, "k tốt" → âm). `apply_i0` vẫn chưa được viết (ROADMAP B07).
 
 ### 13.2 Các mục khác của §12.5
 

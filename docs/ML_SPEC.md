@@ -551,17 +551,18 @@ ReviewInsight does not use ViSpamReviews labels as inputs or training targets. T
 Rule for each clause, on the segmented text of the clause (D-49):
 
 - An aspect term identifies the aspect.
-- Each polarity word `w` has a value: +1 (positive), −1 (negative) or 0 (neutral).
-- Negators: `không, chẳng, chả, chưa, ko, hông`, and `k` only as a standalone token that does not come after a digit, because "500k" means thousand. A token is a negator only if the full token (NFC, lowercase) is equal to an item of this list. Thus, joined tokens such as `không_khí` or `chẳng_hạn` are not negators. In the two-token sequences `không những`, `chẳng những` and `không chỉ` ("not only"), the first token is not a negator.
-- The negation window of `w` contains a maximum of three tokens immediately before `w`, in the same clause. Count only tokens that contain a letter or a digit. The window stops at the nearest polarity word before `w`. Thus, a negator acts only on the first polarity word after it.
+- A polarity term `w` is a word or a word bigram of the mined polarity lists. Each `w` has a value: +1 (positive), −1 (negative) or 0 (neutral).
+- Matching: read the clause from left to right. If a bigram term and a word term start at the same token, use the bigram term. Each token is in a maximum of one matched term. Thus, if two bigram terms have a common token, the left bigram term wins.
+- Negators: `không, chẳng, chả, chưa, ko, hông`, and `k` only as a standalone token that does not come after a digit, because "500k" means thousand. A token is a negator only if the full token (NFC, lowercase) is equal to an item of this list. Thus, joined tokens such as `không_khí` or `chẳng_hạn` are not negators. In the two-token sequences `không những`, `chẳng những` and `không chỉ` ("not only"), the first token is not a negator. A negator inside a matched term is part of that term, and it is not in a negation window.
+- The negation window of `w` contains a maximum of three tokens immediately before the first token of `w`, in the same clause. Count only tokens that contain a letter or a digit. The window stops at the last token of the nearest matched term before `w`. Thus, a negator acts only on the first matched term after it.
 - If the window contains an odd number of negators, the value of `w` changes sign. If the number is even, the value does not change. A value of 0 stays 0.
 - A negator after `w` does not change `w` (for example, the question word in "tốt không?").
 - Polarity = the sign of the sum of the values in the clause. Zero → neutral.
-- Negators are not polarity words. In the hand review of the lexicon, remove each negator from the mined polarity lists.
+- A negator alone is not a polarity term. In the hand review of the lexicon, remove each one-word negator from the mined polarity lists. Keep the bigram terms that contain a negator (for example `không ổn`) with their mined value.
 
-Examples of the rule. In these examples, each syllable is one token, `tốt`, `đẹp` and `bền` are positive words, and the other words are not polarity words. The unit tests of `apply_i0` use these examples:
+Examples of the rule. In the two tables, each syllable is one token. The tables give the expected output of the rule, not the gold sentiment. The unit tests of `apply_i0` use the examples of the two tables. In the first table, `tốt`, `đẹp` and `bền` are positive word terms, and there are no other polarity terms:
 
-| Clause | Values after negation | Polarity |
+| Clause | Values after negation | Expected rule output |
 |---|---|---|
 | `pin không tốt` | `tốt` −1 | negative |
 | `không được tốt lắm` | `tốt` −1 | negative |
@@ -571,6 +572,23 @@ Examples of the rule. In these examples, each syllable is one token, `tốt`, `�
 | `không những tốt` | `tốt` +1 (`không những` means "not only") | positive |
 | `không :( tốt` | `tốt` −1 (`:(` does not count as a token) | negative |
 | `có tốt không` | `tốt` +1 (the negator comes after `tốt`) | positive |
+
+Two rows show known limits of I0:
+
+- `không có màu nào đẹp`: a reader understands this clause as negative. I0 gives positive, because the negator is more than three tokens before `đẹp`.
+- `có tốt không`: a reader understands this clause as a question, not as praise. I0 gives positive, because I0 uses only the negators before a polarity term.
+
+The rule does not change for these examples (D-49).
+
+Examples with bigram terms. Here the polarity terms are `tốt` +1, `rất tốt` +1, `tốt quá` +1, `đáng tiền` +1, `ổn` +1 and `không ổn` −1:
+
+| Clause | Values after negation | Expected rule output |
+|---|---|---|
+| `không đáng tiền` | `đáng tiền` −1 (the window starts before `đáng`) | negative |
+| `pin rất tốt` | `rất tốt` +1 (`tốt` is not a second term) | positive |
+| `rất tốt quá` | `rất tốt` +1 (the left bigram term wins, and `tốt quá` does not match) | positive |
+| `không ổn` | `không ổn` −1 (the negator is part of the term) | negative |
+| `không phải không ổn` | `không ổn` +1 (one negator in the window: the first `không`) | positive |
 
 **I1.** Fit the vectorizers only on Train. `LogisticRegression(C ∈ {0.5, 1, 2}, solver="liblinear")` for each label, with `C` shared across labels. Select `C` and the threshold `τ` below **jointly** on Dev: the pair with the highest pair micro-F1 (ties → smaller `C`, then `τ = 0.5`). Select the backbone, learning rate and `τ` of I2 in the same way (tie rule in **I2** below).
 

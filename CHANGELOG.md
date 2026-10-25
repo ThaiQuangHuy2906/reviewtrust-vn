@@ -4,7 +4,7 @@
 
 ### Changed
 
-- D-49: ML_SPEC §16.3 gives an explicit I0 negation rule: a window of a maximum of three word tokens before each polarity word in the same clause, parity for double negation, full-token matching, the "không những / không chỉ" exception, negators not polarity words, and eight examples for the unit tests. `IMPLEMENTATION_PLAN.md` B07 and SYSTEM_SPEC §8 agree with it. `apply_i0` is not implemented yet.
+- D-49: ML_SPEC §16.3 gives an explicit I0 negation rule: a window of a maximum of three word tokens before the first token of each polarity term (word or bigram) in the same clause, left-to-right matching with priority for bigram terms, parity for double negation, full-token matching, the "không những / không chỉ" exception, one-word negators not polarity terms, and 13 examples of the expected rule output (not gold sentiment) for the unit tests. Two examples are known limits of I0. `IMPLEMENTATION_PLAN.md` B07 and SYSTEM_SPEC §8 agree with it. `apply_i0` is not implemented yet.
 - "See" about models or data becomes "train on", "occur in", "use" or "measure" (11 sentences in ML_SPEC, DATA_SPEC, PROJECT_SPEC, SYSTEM_SPEC and README). ML_SPEC §16.2 now names the one use of ViSpamReviews labels by ReviewInsight: the runtime choice of §16.6 selects the gold-NO-SPAM reviews.
 - `docs/writing/`: the project does not require 100% STE compliance, and research and legal terms stay when they keep the meaning. The D-48 review items are closed (`STE_AUDIT.md` section 13).
 
