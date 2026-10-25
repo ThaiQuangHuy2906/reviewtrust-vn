@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design; only the data layer of `src/reviewtrust/` (loaders, fold manifests, audits, collectors, annotation I/O) exists; no serving or web code yet (status updated 2026-10-25).
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design. Only the data layer of `src/reviewtrust/` (loaders, fold manifests, audits, collectors, annotation I/O) exists. At this time, there is no serving or web code (status updated 2026-10-25).
 
 This file controls runtime, API, UI, testing and deployment behavior.
 
@@ -28,7 +28,7 @@ FastAPI app (one container, one process, uvicorn)
          → aggregate_v1 (PROJECT_SPEC §6.3) → report
 ```
 
-One request is answered by exactly one ReviewGuard probability source. A failure in M5 returns an error; it never silently falls back to M4. A product report is computed completely or not at all; there are no partial reports.
+Only one ReviewGuard probability source answers a request. A failure in M5 returns an error. It does not silently fall back to M4. The app calculates a product report completely or not at all. There are no partial reports.
 
 ### 1.1 Repository layout
 
@@ -60,27 +60,30 @@ reviewtrust-vn/
 └── data/ models/            # git-ignored
 ```
 
-Notebooks contain no logic that the app depends on; everything reusable lives in `src/` with type hints, docstrings and tests.
+Notebooks contain no logic that the app depends on. All reusable logic is in `src/`, with type hints, docstrings and tests.
 
 ## 2. Model bundle
 
-A bundle is an immutable directory with `manifest.json` listing SHA-256 for every file:
+A bundle is an immutable directory. Its `manifest.json` lists the SHA-256 of each file. The bundle contains these items:
 
-- `review_only/` (M4 weights as `safetensors`, head config) — mandatory;
-- `context/` (M5 trainable weights, category vocabulary) — only if promoted (ML_SPEC §7.4);
-- `insight/` — the runtime ReviewInsight model (ML_SPEC §16.6): I2 weights as `safetensors` with head config, or I1 as `vocabulary.json` plus `.npy` arrays (IDF, coefficients, intercepts; loaded with `allow_pickle=False`), or I0's `lexicon_v1.yaml`; plus `insight.json` (model ID, threshold `τ`, `clauses_v1`, aspect names in Vietnamese);
-- `aggregation.json`: `routing_v1`, `relevance_v1` with its mode (`active` or `display_only`, ML_SPEC §17.7) and the hash of `product_types_v1.yaml` (bundled), `aggregate_v1`, `m_min = 2`, supported category list;
-- tokenizer files and backbone revision ID;
-- segmenter jar and model files with their hashes and VnCoreNLP version;
-- `calibration.json` per model: `T`, `applied`, Dev NLL before/after;
-- `labels.json` (fixed order), `preprocess.json` (`project_light_v1`, window policy `L=254, K=4`);
-- `card.json`: dataset hashes, fold manifest hashes, backbone of each shipped model with its Hugging Face ID, revision and license, seed 42, `final_epochs`, loss, Test metrics, limitations.
+- `review_only/` (M4 weights as `safetensors`, head config). This item is mandatory.
+- `context/` (M5 trainable weights, category vocabulary), only if M5 is promoted (ML_SPEC §7.4)
+- `insight/`: the runtime ReviewInsight model (ML_SPEC §16.6) and `insight.json` (model ID, threshold `τ`, `clauses_v1`, aspect names in Vietnamese). The model is one of these:
+  - I2 weights as `safetensors` with head config
+  - I1 as `vocabulary.json` plus `.npy` arrays (IDF, coefficients, intercepts, loaded with `allow_pickle=False`)
+  - The `lexicon_v1.yaml` of I0.
+- `aggregation.json`: `routing_v1`, `relevance_v1` with its mode (`active` or `display_only`, ML_SPEC §17.7) and the hash of `product_types_v1.yaml` (bundled), `aggregate_v1`, `m_min = 2`, supported category list
+- Tokenizer files and backbone revision ID
+- Segmenter jar and model files, with their hashes and the VnCoreNLP version
+- `calibration.json` for each model: `T`, `applied`, Dev NLL before/after
+- `labels.json` (fixed order), `preprocess.json` (`project_light_v1`, window policy `L=254, K=4`)
+- `card.json`: dataset hashes, fold manifest hashes, seed 42, `final_epochs`, loss, Test metrics and limitations. It also gives the backbone of each shipped model, with its Hugging Face ID, revision and license.
 
-`bundle_id` = first 12 hex characters of the SHA-256 of `manifest.json`. The UI footer and every response show it. The app loads only the bundle baked into the image; no request can choose a path or upload a model. Weights load with `safetensors`; never unpickle untrusted files.
+`bundle_id` = first 12 hex characters of the SHA-256 of `manifest.json`. The UI footer and each response show it. The app loads only the bundle that is baked into the image. A request cannot choose a path or upload a model. Weights load with `safetensors`. Do not unpickle untrusted files.
 
 ## 3. API
 
-Base path `/api/v1`. All JSON is UTF-8. Interactive documentation at `/docs` (FastAPI OpenAPI) — part of the "API integration" evidence for the rubric.
+Base path: `/api/v1`. All JSON is UTF-8. The interactive documentation is at `/docs` (FastAPI OpenAPI). It is part of the "API integration" evidence for the rubric.
 
 ### 3.1 `POST /api/v1/analyze`
 
@@ -96,11 +99,11 @@ Request (Pydantic model with `extra="forbid"`, strict types):
 
 | Field | Rule |
 |---|---|
-| `review_text` | Required string; 1–3,000 Unicode code points after `project_light_v1` steps 1–3; must contain at least one non-special token of the backbone |
-| `product_description` | Optional string or null; ≤ 20,000 code points |
-| `product_category` | Optional string or null; ≤ 100 code points; unknown values map to `UNK` |
+| `review_text` | Mandatory string. 1–3,000 Unicode code points after `project_light_v1` steps 1–3. Must contain a minimum of one non-special token of the backbone |
+| `product_description` | Optional string or null, ≤ 20,000 code points |
+| `product_category` | Optional string or null, ≤ 100 code points. Unknown values map to `UNK` |
 
-Request body ≤ 256 KiB (above the field limits even when every character is sent as a `\u` escape), checked before parsing. Unknown fields, wrong types, duplicate JSON keys and non-UTF-8 bodies are rejected. Limits count code points, not bytes or UTF-16 units.
+The request body must be ≤ 256 KiB. This limit is above the field limits, also when the client sends each character as a `\u` escape. The app does a check of the body size before parsing. The app rejects unknown fields, wrong types, duplicate JSON keys and non-UTF-8 bodies. Limits count code points, not bytes or UTF-16 units.
 
 Response (illustrative values, not model results):
 
@@ -130,11 +133,11 @@ Response (illustrative values, not model results):
 }
 ```
 
-Probabilities are returned at full float precision; the UI rounds for display.
+The API returns probabilities at full float precision. The UI rounds them for display.
 
 ### 3.2 `POST /api/v1/explain`
 
-Same request schema. Returns every field of the `analyze` response plus an `explanation` object:
+This endpoint uses the same request schema. It returns each field of the `analyze` response, plus an `explanation` object:
 
 ```json
 {
@@ -152,7 +155,12 @@ Same request schema. Returns every field of the `analyze` response plus an `expl
 }
 ```
 
-`status` is `complete`, `partial` (more than 128 words; counts shown) or `unavailable` (with `reason`, for example `TIMEOUT`). The prediction stays valid when the explanation is unavailable. `word_index` is the zero-based position in the whitespace-split `display_text`; for PhoBERT, underscores join the syllables of one segmented word and the UI renders them as spaces; for raw-text backbones a word is a whitespace token. An underscore typed by the user cannot be told apart from a segmentation join in this view; this is a documented display limitation, not an error. For `MIXED_EVIDENCE` the target is `ANY-SPAM`. The endpoint has a stricter rate limit.
+`status` is `complete`, `partial` (more than 128 words, with counts) or `unavailable` (with `reason`, for example `TIMEOUT`). The prediction stays valid when the explanation is unavailable. `word_index` is the zero-based position in the whitespace-split `display_text`:
+
+- For PhoBERT, underscores join the syllables of one segmented word, and the UI shows them as spaces.
+- For raw-text backbones, a word is a whitespace token.
+
+In this view, the user cannot see the difference between an underscore that the user typed and a segmentation join. This is a documented display limitation, not an error. For `MIXED_EVIDENCE`, the target is `ANY-SPAM`. The endpoint has a stricter rate limit.
 
 ### 3.3 Model choice and warnings
 
@@ -163,53 +171,58 @@ Same request schema. Returns every field of the `analyze` response plus an `expl
 | Description usable, M5 not in bundle | M4 | `CONTEXT_MODEL_NOT_DEPLOYED` |
 | Description usable, M5 in bundle | M5 | — (plus `DESCRIPTION_PARTIALLY_COVERED` if `J > K`) |
 | Category missing or unseen (M5) | M5 | `CATEGORY_UNKNOWN` |
-| Review truncated | any | `REVIEW_TRUNCATED` |
+| Review truncated | M4 or M5 | `REVIEW_TRUNCATED` |
 
-Product reports use the same table once per request (the product's description and category apply to every review) and add the report warnings of PROJECT_SPEC §6.3.
+Product reports use the same table one time for each request (the description and category of the product apply to each review). They also add the report warnings of PROJECT_SPEC §6.3.
 
 ### 3.4 `POST /api/v1/batch`
 
-Synchronous by design (D-10): stateless hosts may run several instances and lose in-memory jobs.
+This endpoint is synchronous by design (D-10). Stateless hosts can run more than one instance and lose in-memory jobs.
 
-- `multipart/form-data`, field `file`, CSV UTF-8 (optional BOM), comma delimiter, RFC 4180 quoting; ≤ 1 MiB and ≤ 200 data rows.
-- Columns: `review_text` required; `product_description`, `product_category`, `row_id` optional. Unknown or duplicate headers → 422. Blank lines are skipped and counted.
-- Each row gets either a prediction or a structured error; valid rows are processed even if others fail. Row order is preserved; `row_number` starts at 1.
-- Descriptions repeated across rows are encoded once (window cache).
-- No explanations in batch mode.
-- `Accept: application/json` (default) returns rows plus a summary faceted by `inference_mode`; `Accept: text/csv` returns a CSV of `row_number, row_id, label, decision_state, p_no_spam, p_spam_1, p_spam_2, p_spam_3, spam_probability, inference_mode, warnings, error_code`. Review text is not echoed. Any user-controlled string written to CSV (`row_id`) is prefixed with `'` if it starts with `=`, `+`, `-`, `@`, tab, carriage return or their full-width forms; numeric columns stay numeric.
+- `multipart/form-data`, field `file`, CSV UTF-8 (optional BOM), comma delimiter, RFC 4180 quoting. The file must be ≤ 1 MiB and have ≤ 200 data rows.
+- Columns: `review_text` (mandatory), `product_description`, `product_category` and `row_id` (optional). Unknown or duplicate headers → 422. The app ignores blank lines and counts them.
+- Each row gets a prediction or a structured error. The app processes valid rows, also if other rows fail. The app keeps the row order. `row_number` starts at 1.
+- If more than one row has the same description, the app encodes it one time (window cache).
+- Batch mode gives no explanations.
+- `Accept: application/json` (default) returns rows plus a summary faceted by `inference_mode`. `Accept: text/csv` returns a CSV of `row_number, row_id, label, decision_state, p_no_spam, p_spam_1, p_spam_2, p_spam_3, spam_probability, inference_mode, warnings, error_code`. The response does not contain the review text. Some user-controlled strings in the CSV (`row_id`) start with `=`, `+`, `-`, `@`, tab, carriage return or their full-width forms. The app adds the prefix `'` to these strings. Numeric columns stay numeric.
 
 ### 3.5 Other endpoints
 
 | Endpoint | Purpose |
 |---|---|
 | `POST /api/v1/product/import` | Product-page import (§3.6, flag) |
-| `GET /api/v1/model` | Bundle ID, model IDs (ReviewGuard and ReviewInsight), modes, label and aspect definitions (vi/en), preprocessing and window policy, calibration status per model, routing, MatchGate (version and mode) and aggregation versions and `m_min`, Test metrics with supports (ReviewGuard, ReviewInsight, end-to-end), limits, rate limits |
+| `GET /api/v1/model` | Bundle ID, model IDs (ReviewGuard and ReviewInsight), modes, label and aspect definitions (vi/en), preprocessing and window policy, calibration status for each model, routing, MatchGate (version and mode) and aggregation versions and `m_min`, Test metrics with supports (ReviewGuard, ReviewInsight, end-to-end), limits, rate limits |
 | `GET /healthz` | Liveness: 200 while the process runs |
-| `GET /readyz` | Readiness: 200 only after bundle hashes verified, segmenter and models warmed up with a fixed synthetic input; otherwise 503 |
+| `GET /readyz` | Readiness: 200 only after the app makes sure that the bundle hashes are correct and warms up the segmenter and models with a fixed synthetic input. If not, 503 |
 
 ### 3.6 External integration: product-page import (Target tier; feature flag, on only after the terms check)
 
-`POST /api/v1/product/import` with `{"product_url": "..."}` reads, through the marketplace's public product and review interface, the product's name, category and description and at most 50 of its most recent text reviews, and returns them in the request shape of §3.8 so the page can run the report without manual pasting. This is the app's integration with an external API (course brief, step 6).
+`POST /api/v1/product/import` with `{"product_url": "..."}` uses the public product and review interface of the marketplace. It reads these items:
 
-Enable it only after the terms-of-use and robots check of DATA_SPEC §15.2 is recorded in `reproducibility/decisions.md`. Otherwise, the flag stays off and the endpoint returns 404. The import obeys these rules:
+- The name, category and description of the product
+- A maximum of 50 of its most recent text reviews.
+
+It returns them in the request shape of §3.8. Thus, the page can run the report without manual pasting. This is the integration of the app with an external API (course brief, step 6).
+
+Enable it only after the team records the terms-of-use and robots check of DATA_SPEC §15.2 in `reproducibility/decisions.md`. If not, the flag stays off, and the endpoint returns 404. The import obeys these rules:
 
 - Allow-listed hosts only
 - Parsed product ID only (no arbitrary URL fetch)
 - HTTPS
-- 5-second timeout per call
+- 5-second timeout for each call
 - Response size cap
 - No cookies or credentials
-- At most 1 import per IP per 10 seconds and 1 upstream request per second
+- A maximum of 1 import per IP per 10 seconds and 1 upstream request per second
 - Reviewer names, IDs, avatars and images dropped on arrival
 - Phone numbers, emails and URLs in review text masked
-- Nothing stored beyond the response
-- Clear UI notice that the reviews come from the marketplace and are not verified.
+- No data kept after the response
+- Clear UI notice that the reviews come from the marketplace and that VietTrust did not do a check of them.
 
 Errors: 400 `UNSUPPORTED_URL`, 502 `LOOKUP_FAILED`, 504 `TIMEOUT`. If the flag is off or the import fails, the user pastes reviews or uploads a CSV.
 
 ### 3.7 Errors
 
-Every error body: `{"request_id", "code", "message" (Vietnamese, safe), "retryable"}`. No stack traces, no echo of submitted text.
+Each error body: `{"request_id", "code", "message" (Vietnamese, safe), "retryable"}`. Error bodies contain no stack traces and no submitted text.
 
 | HTTP | Codes (examples) |
 |---|---|
@@ -221,13 +234,17 @@ Every error body: `{"request_id", "code", "message" (Vietnamese, safe), "retryab
 | 503 | `NOT_READY` |
 | 504 | `TIMEOUT` |
 | 500 | `INFERENCE_FAILED` (non-finite logits or probabilities, model error) |
-| 502 | `LOOKUP_FAILED` (product-page import only; the analysis endpoints never depend on it) |
+| 502 | `LOOKUP_FAILED` (product-page import only. The analysis endpoints do not depend on it) |
 
-Product report codes: 413 `TOO_MANY_REVIEWS`; 422 `DUPLICATE_REVIEW_ID`, `BAD_REVIEW_ID`, `NO_VALID_REVIEW`; per-review `EMPTY_REVIEW` and `TEXT_TOO_LONG` are listed in the report's `errors` instead of failing the request.
+Product report codes:
+
+- 413 `TOO_MANY_REVIEWS`
+- 422 `DUPLICATE_REVIEW_ID`, `BAD_REVIEW_ID`, `NO_VALID_REVIEW`
+- `EMPTY_REVIEW` and `TEXT_TOO_LONG` for one review: the report lists them in its `errors`, and the request does not fail.
 
 ### 3.8 `POST /api/v1/product/analyze`
 
-The primary endpoint: one product and its reviews in, one product report out. Request (`extra="forbid"`, strict types):
+This is the primary endpoint. The input is one product and its reviews. The output is one product report. Request (`extra="forbid"`, strict types):
 
 ```json
 {
@@ -247,12 +264,12 @@ The primary endpoint: one product and its reviews in, one product report out. Re
 
 | Field | Rule |
 |---|---|
-| `product` | Required object; `name` ≤ 300, `category` ≤ 100 (unknown → `UNK`), `description` ≤ 20,000 code points; each optional or null |
-| `reviews` | 1–100 items; more → 413 `TOO_MANY_REVIEWS` |
-| `reviews[].text` | Same rules as `review_text` in §3.1; an invalid item is reported in `errors` and excluded; no valid item → 422 `NO_VALID_REVIEW` |
-| `reviews[].review_id` | Optional; 1–64 characters of `[A-Za-z0-9._-]` (else 422 `BAD_REVIEW_ID`); unique (else 422 `DUPLICATE_REVIEW_ID`); either every item has one or none has (mixing → 422 `BAD_REVIEW_ID`); when none has, they are generated as `r1, r2, …` by position |
+| `product` | Mandatory object. `name` ≤ 300, `category` ≤ 100 (unknown → `UNK`), `description` ≤ 20,000 code points. Each field is optional or null |
+| `reviews` | 1–100 items. More items → 413 `TOO_MANY_REVIEWS` |
+| `reviews[].text` | Same rules as `review_text` in §3.1. The report lists an invalid item in `errors` and does not use it. No valid item → 422 `NO_VALID_REVIEW` |
+| `reviews[].review_id` | Optional. 1–64 characters of `[A-Za-z0-9._-]` (if not, 422 `BAD_REVIEW_ID`). Unique (if not, 422 `DUPLICATE_REVIEW_ID`). All items have one, or no item has one (a mix → 422 `BAD_REVIEW_ID`). If no item has one, the app makes the IDs `r1, r2, …` by position |
 
-Body ≤ 1 MiB, checked before parsing (else 413 `PAYLOAD_TOO_LARGE`); total review text ≤ 100,000 code points (else 413 `PAYLOAD_TOO_LARGE`). The web page can also read a CSV (`review_text` and optional `review_id` columns) in the browser and send the same JSON; there is no second upload endpoint.
+The body must be ≤ 1 MiB. The app does a check of this before parsing (if not, 413 `PAYLOAD_TOO_LARGE`). The total review text must be ≤ 100,000 code points (if not, 413 `PAYLOAD_TOO_LARGE`). The web page can also read a CSV (`review_text` and optional `review_id` columns) in the browser and send the same JSON. There is no second upload endpoint.
 
 Response (illustrative values, not model results):
 
@@ -299,15 +316,36 @@ Response (illustrative values, not model results):
 }
 ```
 
-`match` is MatchGate's result for reviews that reached the product step (`null` for service, flagged and uncertain reviews): `status` (`MATCH`, `MISMATCH`, `UNCERTAIN`, `NOT_CHECKED`), `reason` (`TYPE_MENTIONED`, `COMPATIBLE_ASPECT`, `OTHER_PRODUCT_TYPE`, `INCOMPATIBLE_ASPECT`, `NO_SIGNAL`, `PRODUCT_TYPE_UNKNOWN`) and `evidence` (the matched term or clause, or null). In `display_only` mode statuses are shown but no review moves to `context_mismatch`. In the example the earphones type has no `SCREEN` among its aspects, so r4 is set aside although its spam label is `NO-SPAM`; its pairs never reach the aspect table.
+`match` is the MatchGate result for reviews that reached the product step (`null` for service, flagged and uncertain reviews). It has these fields:
 
-`service` holds the service-bucket size, the `SER&ACC` positive/negative counts over `product ∪ service`, and the service claims. A claim object in `strengths`, `weaknesses` or `service.strengths`/`service.weaknesses` has the form `{"aspect", "aspect_vi", "polarity", "count", "support", "mixed", "warnings", "evidence": [{"review_id", "clause", "score"}]}` with at most three evidence items (PROJECT_SPEC §6.3). Evidence clauses are substrings of the submitted reviews, returned only to the caller, never logged. Every review appears once in `reviews` with its bucket, so the UI can show why it was or was not used. In the example every count stays below `m_min = 2`, hence `NO_CLAIMS`. `score` is the ReviewInsight probability (I1, I2) or 1 (I0). The per-review probabilities are the same calibrated values as `/analyze`; word explanations are not computed here (use `/explain` on one review).
+- `status` (`MATCH`, `MISMATCH`, `UNCERTAIN`, `NOT_CHECKED`)
+- `reason` (`TYPE_MENTIONED`, `COMPATIBLE_ASPECT`, `OTHER_PRODUCT_TYPE`, `INCOMPATIBLE_ASPECT`, `NO_SIGNAL`, `PRODUCT_TYPE_UNKNOWN`)
+- `evidence` (the matched term or clause, or null).
 
-Two kinds of explanation exist and must never be confused in the UI: **word attributions** (`/explain`) say which words moved ReviewGuard's prediction; **evidence clauses** (product report) say which review text supports a strength or weakness.
+In `display_only` mode, the UI shows the statuses, but no review moves to `context_mismatch`. In the example, the aspects of the earphones type do not include `SCREEN`. Thus, MatchGate sets r4 aside, although its spam label is `NO-SPAM`. Its pairs do not go into the aspect table.
+
+`service` contains the service-bucket size, the `SER&ACC` positive/negative counts on `product ∪ service`, and the service claims. A claim object in `strengths`, `weaknesses` or `service.strengths`/`service.weaknesses` has the form `{"aspect", "aspect_vi", "polarity", "count", "support", "mixed", "warnings", "evidence": [{"review_id", "clause", "score"}]}` with a maximum of three evidence items (PROJECT_SPEC §6.3). Evidence clauses are substrings of the submitted reviews. The app returns them only to the caller and does not write them to logs.
+
+Each review occurs one time in `reviews`, with its bucket. Thus, the UI can show why the report used or did not use it. In the example, each count stays below `m_min = 2`. Thus, the report has the warning `NO_CLAIMS`.
+
+`score` is the ReviewInsight probability (I1, I2) or 1 (I0). The probabilities for each review are the same calibrated values as those of `/analyze`. This endpoint does not calculate word explanations (use `/explain` on one review).
+
+There are two kinds of explanation. The UI must not show one kind as the other:
+
+- **Word attributions** (`/explain`) show which words moved the prediction of ReviewGuard.
+- **Evidence clauses** (product report) show which review text supports a strength or weakness.
 
 ## 4. Probability invariants and acceptance fixtures
 
-Invariants checked on every response before it is sent: four finite probabilities in [0, 1]; `|Σp − 1| ≤ 1e-6`; `spam_probability = 1 − p_NO`; `label = argmax(p)` with ties to the first label in `[NO-SPAM, SPAM-1, SPAM-2, SPAM-3]`; `decision_state` per PROJECT_SPEC §6. A violation returns 500 `INFERENCE_FAILED`, never a repaired distribution.
+Before the app sends a response, it does a check of these invariants:
+
+- Four finite probabilities in [0, 1]
+- `|Σp − 1| ≤ 1e-6`
+- `spam_probability = 1 − p_NO`
+- `label = argmax(p)`, with ties to the first label in `[NO-SPAM, SPAM-1, SPAM-2, SPAM-3]`
+- `decision_state` as in PROJECT_SPEC §6.
+
+A violation returns 500 `INFERENCE_FAILED`. The app does not repair the distribution.
 
 Synthetic fixtures (order NO, S1, S2, S3):
 
@@ -320,9 +358,18 @@ Synthetic fixtures (order NO, S1, S2, S3):
 | [0.18, 0.08, 0.61, 0.13] | SPAM-2 | 0.82 | `SPAM_TOP` |
 | [0.30, 0.30, 0.20, 0.20] | NO-SPAM (tie) | 0.70 | `MIXED_EVIDENCE` |
 
-Report invariants checked before sending: bucket counts sum to `valid`; `valid + len(errors) = submitted`; every claim has `count ≥ m_min` and exactly `min(count, 3)` evidence items, all from the right bucket (product claims: `product`; service claims: `product` or `service`); no `flagged`, `uncertain` or `context_mismatch` review is evidence; a `context_mismatch` review has `match.status = MISMATCH` and `decision_state = NO_SPAM_TOP`; `support ≥ count`; a violation returns 500 `INFERENCE_FAILED`.
+Before the app sends a report, it does a check of these report invariants:
 
-Aggregation fixtures (`aggregate_v1`, `m_min = 2`; pairs abbreviated `ASPECT#POLARITY`). `scripts/validate_docs.py` recomputes the claims in their display order, the mixed badges, `LOW_SUPPORT` and the report warnings; evidence selection and the percentage rule are covered by the unit tests (§8):
+- The sum of the bucket counts is `valid`.
+- `valid + len(errors) = submitted`.
+- Each claim has `count ≥ m_min`. Its number of evidence items is equal to `min(count, 3)`, and all items come from the correct bucket (product claims: `product`, service claims: `product` or `service`).
+- No `flagged`, `uncertain` or `context_mismatch` review is evidence.
+- A `context_mismatch` review has `match.status = MISMATCH` and `decision_state = NO_SPAM_TOP`.
+- `support ≥ count`.
+
+A violation returns 500 `INFERENCE_FAILED`.
+
+Aggregation fixtures (`aggregate_v1`, `m_min = 2`, pairs abbreviated `ASPECT#POLARITY`). `scripts/validate_docs.py` calculates these items again: the claims in their display order, the mixed badges, `LOW_SUPPORT` and the report warnings. The unit tests (§8) cover evidence selection and the percentage rule. The fixtures are:
 
 ```json
 {
@@ -373,7 +420,7 @@ Aggregation fixtures (`aggregate_v1`, `m_min = 2`; pairs abbreviated `ASPECT#POL
 }
 ```
 
-MatchGate fixtures (`relevance_v1`, PROJECT_SPEC §6.2) use a toy type list, not the real `product_types_v1.yaml`; `aspects` are ReviewInsight's predicted aspects with a flag saying whether the evidence clause contains a `lexicon_v1` term of that aspect. `scripts/validate_docs.py` recomputes every status and reason:
+MatchGate fixtures (`relevance_v1`, PROJECT_SPEC §6.2) use a toy type list, not the real `product_types_v1.yaml`. `aspects` are the aspects that ReviewInsight predicts. Each aspect has a flag that tells if the evidence clause contains a `lexicon_v1` term of that aspect. `scripts/validate_docs.py` calculates each status and reason again. The fixtures are:
 
 ```json
 {
@@ -426,11 +473,37 @@ MatchGate fixtures (`relevance_v1`, PROJECT_SPEC §6.2) use a toy type list, not
 }
 ```
 
-G3: "Ốp lưng" starts the name, so the target is the case and naming the iPhone is allowed; G4: a laptop is neither the case nor a type it may name, and that reason is checked before the screen aspect; G7: no type in the name or description, so nothing is checked; G8: the predicted camera aspect has no explicit camera term, so it neither conflicts nor matches; G9: no name, the description gives the type, and the review without diacritics matches "điện thoại"; G10: the bundle marker "tặng" hides the case, so the target is the phone; G11, G14: a device review may name its accessory; G12: `DESIGN` fits every type, so it is no evidence of a match; G13: a one-syllable term ("ốp") is never matched without diacritics.
+Notes on the MatchGate fixtures:
 
-In A3 the two `PRICE#POSITIVE` pairs outside the product bucket do not count, so only one product review mentions price and no product claim exists (`NO_CLAIMS` ignores the service claim); four of seven reviews are flagged or uncertain (> 50%), while the service review is not counted as filtered. In A5 the three reviews set aside by MatchGate add no claim (no `SCREEN` strength, no `BATTERY` weakness) and count towards `HIGH_FILTER_SHARE`. Fixtures leave out the category warning (`ASPECT_MODEL_UNVALIDATED_CATEGORY`), which depends only on the request.
+- G3: "Ốp lưng" starts the name. Thus, the target is the case, and the review can name the iPhone.
+- G4: a laptop is not the case and not a type that the case can name. MatchGate examines this reason before the screen aspect.
+- G7: there is no type in the name or description. Thus, MatchGate does not do a check of the review.
+- G8: the predicted camera aspect has no explicit camera term. Thus, it does not conflict and does not match.
+- G9: there is no name. The description gives the type, and the review without diacritics matches "điện thoại".
+- G10: the bundle marker "tặng" hides the case. Thus, the target is the phone.
+- G11, G14: a device review can name its accessory.
+- G12: `DESIGN` fits each type. Thus, it is not evidence of a match.
+- G13: MatchGate does not match the diacritic-free form of a one-syllable term ("ốp").
 
-Behavioral fixtures: whitespace-only review → 422 `EMPTY_REVIEW`; stopword-only review "tốt" → valid prediction (DATA_SPEC §5.2); description absent → M4 + `CONTEXT_MISSING`; `J = 6, K = 3` → windows `[0, 3, 5]`; M5 raises → 500, no rerouting; CSV with good and bad rows → one result per row in order; formula-like `row_id` → prefixed in CSV; product report with 100 reviews → 200, with 101 → 413; duplicate `review_id` → 422; one empty review among valid ones → listed in `errors`, report built from the rest.
+Notes on the aggregation fixtures:
+
+- A3: the two `PRICE#POSITIVE` pairs outside the product bucket do not count. Thus, only one product review mentions price, and there is no product claim (`NO_CLAIMS` ignores the service claim). Four of seven reviews are flagged or uncertain (> 50%). The service review does not count as filtered.
+- A5: the three reviews that MatchGate sets aside add no claim (no `SCREEN` strength, no `BATTERY` weakness). They count toward `HIGH_FILTER_SHARE`.
+
+The fixtures do not include the category warning (`ASPECT_MODEL_UNVALIDATED_CATEGORY`), because it depends only on the request.
+
+Behavioral fixtures:
+
+- Whitespace-only review → 422 `EMPTY_REVIEW`
+- Stopword-only review "tốt" → valid prediction (DATA_SPEC §5.2)
+- Description absent → M4 + `CONTEXT_MISSING`
+- `J = 6, K = 3` → windows `[0, 3, 5]`
+- M5 raises an exception → 500, no rerouting
+- CSV with good and bad rows → one result for each row, in order
+- Formula-like `row_id` → prefixed in CSV
+- Product report with 100 reviews → 200, with 101 → 413
+- Duplicate `review_id` → 422
+- One empty review in a request with valid reviews → listed in `errors`, report built from the rest.
 
 ## 5. User interface (Vietnamese)
 
@@ -438,52 +511,66 @@ Behavioral fixtures: whitespace-only review → 422 `EMPTY_REVIEW`; stopword-onl
 
 | Page | Content |
 |---|---|
-| **Phân tích sản phẩm** (`/`) | Product form (name, category dropdown, optional description), review input (paste one review per line, a CSV read in the browser, or "Nhập từ link sản phẩm" — the product-page import of §3.6 when enabled), team-written example products, the product report (§5.4) |
-| **Kiểm tra một review** (`/review.html`) | Review box (with character counter), optional "Thêm thông tin sản phẩm" panel (description, category dropdown with the 12 dataset categories, which already include "Khác", plus "Không rõ" → sent as null), example buttons, result card, "Giải thích dự đoán" button |
+| **Phân tích sản phẩm** (`/`) | Product form (name, category dropdown, optional description), review input (paste one review on each line, a CSV read in the browser, or "Nhập từ link sản phẩm" — the product-page import of §3.6 when enabled), team-written example products, the product report (§5.4) |
+| **Kiểm tra một review** (`/review.html`) | Review box (with character counter), optional "Thêm thông tin sản phẩm" panel (description, category dropdown with the 12 dataset categories, which include "Khác", plus "Không rõ" → sent as null), example buttons, result card, "Giải thích dự đoán" button |
 | **Hàng loạt** (`/batch.html`, Extension tier) | CSV template download, upload, progress state, sortable table (by `P(spam)`), filters by state and mode, summary chart faceted by inference mode, CSV/JSON download |
-| **Mô hình & Nghiên cứu** (`/model.html`) | Model card from `/api/v1/model`: datasets, metric definitions, ReviewGuard Test results with supports, confusion matrix, calibration status, comparison with the paper; ReviewInsight results on UIT-ViSD4SA and VietTrust-Eval; end-to-end results with and without the guard; limitations |
+| **Mô hình & Nghiên cứu** (`/model.html`) | Model card from `/api/v1/model`: datasets, metric definitions, ReviewGuard Test results with supports, confusion matrix, calibration status, comparison with the paper. ReviewInsight results on UIT-ViSD4SA and VietTrust-Eval. End-to-end results with and without the guard. Limitations |
 | **Giới thiệu** (`/about.html`) | What the four labels and ten aspects mean, how VietTrust routes and summarizes, how to read results, privacy note, team, citations |
 
 ### 5.2 Result card
 
-Always shows: headline by state (PROJECT_SPEC §6), the four probabilities as a horizontal bar chart with exact percentages, `P(spam)` as a separate figure, the label definition in plain Vietnamese, inference mode ("Chỉ dùng nội dung review" / "Có dùng thông tin sản phẩm"), warnings in plain language, and the disclaimer:
+The result card always shows these items:
+
+- Headline by state (PROJECT_SPEC §6)
+- The four probabilities as a horizontal bar chart with exact percentages
+- `P(spam)` as a separate figure
+- The label definition in plain Vietnamese
+- Inference mode ("Chỉ dùng nội dung review" / "Có dùng thông tin sản phẩm")
+- Warnings in plain language
+- The disclaimer:
 
 > Kết quả là dự đoán của mô hình học máy theo bộ nhãn ViSpamReviews, chỉ dùng để hỗ trợ xem xét. Không phải kết luận về việc người viết nói dối hay gian lận.
 
-`MIXED_EVIDENCE` uses a neutral amber style, never the green "bình thường" style. No state uses wording such as "chắc chắn", "đã chứng minh", "người viết nói dối".
+`MIXED_EVIDENCE` uses a neutral amber style, not the green "bình thường" style. No state uses words such as "chắc chắn", "đã chứng minh", "người viết nói dối".
 
-Explanation view: the `display_text` with words shaded by signed `delta` (two colors plus +/− symbols so it does not rely on color alone), a legend and the sentence "Mức ảnh hưởng của từng từ tới xác suất mô hình, không phải nguyên nhân".
+Explanation view: the `display_text` with words shaded by signed `delta` (two colors plus +/− symbols, so that it does not rely only on color), a legend and the sentence "Mức ảnh hưởng của từng từ tới xác suất mô hình, không phải nguyên nhân".
 
 ### 5.3 Front-end rules
 
-- Plain HTML/CSS/ES modules; no build step; vendored chart code (or inline SVG), no third-party CDN at runtime.
-- Render user text with `textContent`, never `innerHTML`.
+- Plain HTML/CSS/ES modules, no build step, vendored chart code (or inline SVG), no third-party CDN at runtime.
+- Show user text with `textContent`. Do not use `innerHTML`.
 - Keyboard-reachable controls, visible focus, `aria-live` for results, WCAG AA contrast, works at 360 px width.
-- Example reviews are written by the team, not copied from the dataset.
-- Loading, empty, error, rate-limited and not-ready states each have Vietnamese copy.
+- The team writes the example reviews. Do not copy them from the dataset.
+- Loading, empty, error, rate-limited and not-ready states each have Vietnamese text.
 
 ### 5.4 Product report (dashboard)
 
 Order on screen:
 
 1. **Header**: product name and category, `submitted / valid` counts, versions and `bundle_id` in small type, the report disclaimer (PROJECT_SPEC §6.3).
-2. **Review quality**: one stacked bar of the five buckets with counts and Vietnamese labels (PROJECT_SPEC §6.2), predicted-class counts, the report warnings in plain Vietnamese. Reviews set aside by MatchGate get their own collapsed list "Có thể nói về sản phẩm khác" with the reason and the highlighted term or clause, and the note "Đây là kiểm tra tự động theo loại sản phẩm, không phải kết luận review gian lận".
-3. **Điểm mạnh** and **Điểm yếu**: one card per claim — aspect name, template sentence, "n/m review", badges ("ý kiến trái chiều", "ít dữ liệu"), and a "Xem bằng chứng" toggle that shows up to three evidence reviews with the evidence clause highlighted (highlight = background plus underline, so it does not rely on color).
-4. **Theo khía cạnh**: table of positive/neutral/negative counts per aspect (counts, not percentages, unless `support ≥ 10`).
-5. **Dịch vụ và người bán**: the service bucket count, service claims and their evidence — visibly separate from product quality.
-6. **Tất cả review**: a filterable list (by bucket) showing each review with its bucket, predicted label, decision state, MatchGate status and detected pairs; clicking one opens it in `/review.html` for probabilities and word explanations.
+2. **Review quality**: one stacked bar of the five buckets with counts and Vietnamese labels (PROJECT_SPEC §6.2), predicted-class counts, the report warnings in plain Vietnamese. Reviews that MatchGate sets aside get their own collapsed list "Có thể nói về sản phẩm khác" with the reason and the highlighted term or clause, and the note "Đây là kiểm tra tự động theo loại sản phẩm, không phải kết luận review gian lận".
+3. **Điểm mạnh** and **Điểm yếu**: one card for each claim, with aspect name, template sentence, "n/m review", badges ("ý kiến trái chiều", "ít dữ liệu"), and a "Xem bằng chứng" toggle. The toggle shows a maximum of three evidence reviews, with the evidence clause highlighted (highlight = background plus underline, so that it does not rely on color).
+4. **Theo khía cạnh**: table of positive/neutral/negative counts for each aspect (counts, not percentages, unless `support ≥ 10`).
+5. **Dịch vụ và người bán**: the service bucket count, service claims and their evidence, visibly separate from product quality.
+6. **Tất cả review**: a filterable list (by bucket) that shows each review with its bucket, predicted label, decision state, MatchGate status and detected pairs. If the user clicks a review, `/review.html` opens it with probabilities and word explanations.
 
-Empty states: "Không có điểm mạnh/yếu nào được ít nhất 2 review cùng nêu" for `NO_CLAIMS`; "Mô hình khía cạnh chưa được kiểm định cho danh mục này" for `ASPECT_MODEL_UNVALIDATED_CATEGORY`; "Chưa kiểm tra review có khớp sản phẩm không (không nhận ra loại sản phẩm từ tên hoặc mô tả)" for `CONTEXT_NOT_CHECKED`. No gauge, score, stars or traffic-light verdict for the product.
+Empty states:
+
+- `NO_CLAIMS`: "Không có điểm mạnh/yếu nào được ít nhất 2 review cùng nêu"
+- `ASPECT_MODEL_UNVALIDATED_CATEGORY`: "Mô hình khía cạnh chưa được kiểm định cho danh mục này"
+- `CONTEXT_NOT_CHECKED`: "Chưa kiểm tra review có khớp sản phẩm không (không nhận ra loại sản phẩm từ tên hoặc mô tả)".
+
+The product has no gauge, score, stars or traffic-light verdict.
 
 ## 6. Security and privacy
 
-- HTTPS (provided by the host), same-origin UI and API (no CORS needed; if split later, an explicit allow-list).
+- HTTPS (from the host), same-origin UI and API (CORS is not necessary. If the UI and API are split later, use an explicit allow-list).
 - Headers: `Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store` on API responses.
-- Rate limits per client IP per instance: 20 analyze/min, 4 explain/min, 3 product reports/min, 2 batch/5 min, 1 product import/10 s. Trust `X-Forwarded-For` only as set by the platform's front end. Instance-local limits are approximate when several instances run; cap `max-instances` accordingly.
-- Logs contain request ID, route, status, durations, bundle ID, token/window counts and error codes — never review text, descriptions, CSV contents or IPs beyond what the platform logs itself.
+- Rate limits per client IP per instance: 20 analyze/min, 4 explain/min, 3 product reports/min, 2 batch/5 min, 1 product import/10 s. Use `X-Forwarded-For` only as the front end of the platform sets it. When more than one instance runs, instance-local limits are approximate. Thus, keep the `max-instances` value small.
+- Logs contain request ID, route, status, durations, bundle ID, token/window counts and error codes. Logs do not contain review text, descriptions or CSV contents. Logs do not contain IPs, other than the IPs that the platform writes to its own logs.
 - No database, no user accounts, no persistent storage of user input.
-- Secrets (none needed for the core app) only via environment variables or the platform's secret manager.
-- Dependency audit (`pip-audit`) and secret/data scan (`gitleaks` or equivalent, plus a check that no CSV/Parquet/weights are tracked) before every release.
+- Secrets (not necessary for the core app) only through environment variables or the secret manager of the platform.
+- Dependency audit (`pip-audit`) and secret/data scan (`gitleaks` or equivalent, plus a check that no CSV/Parquet/weights are tracked) before each release.
 
 ## 7. Performance budget
 
@@ -493,55 +580,77 @@ Target hardware: 2 vCPU, 4 GiB RAM, no GPU. All values are budgets to measure be
 |---|---|
 | `analyze`, M4 | p95 ≤ 1.5 s |
 | `analyze`, M5 with ≤ 4 new windows | p95 ≤ 3 s |
-| `explain` (≤ 128 words, batched) | p95 ≤ 10 s; deadline 30 s → `unavailable` |
-| `batch` 200 rows, M4 | ≤ 60 s; deadline 120 s |
-| `product/analyze`, 50 reviews, M4 + I2 | p95 ≤ 20 s; deadline 90 s → 504 `TIMEOUT` |
+| `explain` (≤ 128 words, batched) | p95 ≤ 10 s, deadline 30 s → `unavailable` |
+| `batch` 200 rows, M4 | ≤ 60 s, deadline 120 s |
+| `product/analyze`, 50 reviews, M4 + I2 | p95 ≤ 20 s, deadline 90 s → 504 `TIMEOUT` |
 | `product/analyze`, 50 reviews, M4 + I1 | p95 ≤ 8 s |
 | Cold start to `/readyz` = 200 | ≤ 120 s |
-| Peak memory (four base-size encoders loaded: M4, M5 review encoder, M5 frozen description encoder, I2 — about 0.4–0.54 GB each in fp32 depending on the backbone) | ≤ 3.6 GiB; if exceeded, ship I1 (ML_SPEC §16.6) |
+| Peak memory (four base-size encoders loaded: M4, M5 review encoder, M5 frozen description encoder, I2, approximately 0.4–0.54 GB each in fp32, as a function of the backbone) | ≤ 3.6 GiB. If the value is more, ship I1 (ML_SPEC §16.6) |
 
-Settings: `torch.set_num_threads(2)`; one inference at a time per worker behind an `asyncio` semaphore with a bounded wait queue (excess → 429); CPU work runs in a thread pool so the event loop stays responsive; the segmenter JVM is shared behind a lock (thread safety of VnCoreNLP is not established). If budgets fail: cache description windows, reduce batch row limit, then consider ONNX/quantization as a **new** artifact that must be re-evaluated (ML_SPEC §10.3) — never silently truncate more text.
+Settings:
 
-Measure and report p50/p95 per endpoint and mode, cold start, peak RSS and throughput with a scripted load test (for example `locust`, 5 minutes, 2 concurrent users) on the deployed service.
+- `torch.set_num_threads(2)`
+- One inference at a time for each worker, behind an `asyncio` semaphore with a bounded wait queue (excess → 429)
+- CPU work runs in a thread pool, so that the event loop stays responsive.
+- The segmenter JVM is shared behind a lock (the thread safety of VnCoreNLP is not known).
+
+If the app does not meet the budgets, do these steps in this sequence:
+
+1. Cache description windows.
+2. Decrease the batch row limit.
+3. Then, you can use ONNX/quantization, but only as a **new** artifact that the team must evaluate again (ML_SPEC §10.3).
+
+Do not silently truncate more text.
+
+Use a scripted load test on the deployed service (for example `locust`, 5 minutes, 2 concurrent users). Measure and report these values: p50/p95 for each endpoint and mode, cold start, peak RSS and throughput.
 
 ## 8. Testing
 
 | Level | Must cover |
 |---|---|
-| Unit — text | NFC/NFD inputs, whitespace and control handling, emoji/ZWJ preserved, segmentation wrapper, window packing on word boundaries, `K=1`, `J=6,K=3`, coverage in [0,1], copy containment edge cases (< 5 chars) |
-| Unit — ML | macro-F1 equals `mean(per-class F1)` and differs from harmonic macro-P/R on a known case; fold-local fitting (vectorizer never sees scoring rows); fold manifests reproducible from seed and pinned version; losses (balanced weights, logit adjustment uses unadjusted logits at inference); temperature fit validity rules; ECE bin edges; bootstrap reproducible with seed |
-| Unit — decision | Every fixture in §4; ties; invariant violations raise |
-| Unit — insight | Clause segmentation (`clauses_v1`) on punctuation and conjunctions; lexicon negation window; threshold application; two polarities for one aspect allowed; evidence clause is a substring of the input |
-| Unit — routing/aggregation | Bucket table of PROJECT_SPEC §6.2 for every decision state and MatchGate mode; MatchGate fixtures G1–G14 and `display_only` mode; aggregation fixtures A1–A5; report invariants; `m_min` boundary (1 vs 2); percentages only at `support ≥ 10` |
-| API | Schema strictness, limits, duplicate keys, 422/413/415/429/503 paths, model-choice table §3.3, batch order and per-row errors, CSV prefixing, product report codes (§3.8) and per-review errors, no text in logs (capture logs in tests) |
-| Model smoke | Bundle hash verification; synthetic input gives a valid distribution; the bundle on CPU reproduces the stored fp32 Test-event probabilities on a small private sample within 1e-4 absolute, with identical argmax |
-| End-to-end | Playwright: example product → report with strengths, weaknesses, service section, evidence toggle and the "sản phẩm khác" list; `NO_CLAIMS` empty state; analyze → result card; mixed-evidence rendering (mocked model); explanation; batch upload and download; not-ready state |
+| Unit — text | NFC/NFD inputs, whitespace and control handling, emoji/ZWJ kept, segmentation wrapper, window packing on word boundaries, `K=1`, `J=6,K=3`, coverage in [0,1], copy containment edge cases (< 5 chars) |
+| Unit — ML | Macro-F1 equals `mean(per-class F1)` and is different from harmonic macro-P/R on a known case. Fold-local fitting (the vectorizer does not see scoring rows). Fold manifests reproducible from seed and pinned version. Losses (balanced weights, logit adjustment uses unadjusted logits at inference). Temperature fit validity rules. ECE bin edges. Bootstrap reproducible with seed |
+| Unit — decision | Each fixture in §4. Ties. Invariant violations raise an exception |
+| Unit — insight | Clause segmentation (`clauses_v1`) on punctuation and conjunctions. Lexicon negation window. Threshold application. Two polarities for one aspect are permitted. The evidence clause is a substring of the input |
+| Unit — routing/aggregation | Bucket table of PROJECT_SPEC §6.2 for each decision state and MatchGate mode. MatchGate fixtures G1–G14 and `display_only` mode. Aggregation fixtures A1–A5. Report invariants. `m_min` boundary (1 vs 2). Percentages only at `support ≥ 10` |
+| API | Schema strictness, limits, duplicate keys, 422/413/415/429/503 paths, model-choice table §3.3, batch order and errors for each row, CSV prefixing, product report codes (§3.8) and errors for each review, no text in logs (capture logs in tests) |
+| Model smoke | Bundle hash check. Synthetic input gives a valid distribution. On a small private sample, the bundle on CPU gives the recorded fp32 Test-event probabilities again, with an absolute difference of 1e-4 or less and the same argmax |
+| End-to-end | Playwright: example product → report with strengths, weaknesses, service section, evidence toggle and the "sản phẩm khác" list. `NO_CLAIMS` empty state. Analyze → result card. Mixed-evidence display (mocked model). Explanation. Batch upload and download. Not-ready state |
 | Load | §7 scenario on the deployed URL |
 
-CI (GitHub Actions) runs lint (`ruff`), type check (`mypy` on `src/`), unit and API tests with a tiny random-weight model, and `scripts/validate_docs.py`, on every push and pull request.
+CI (GitHub Actions) runs these checks on each push and each pull request:
+
+- Lint (`ruff`)
+- Type check (`mypy` on `src/`)
+- Unit and API tests with a tiny random-weight model
+- `scripts/validate_docs.py`.
 
 ## 9. Deployment
 
 ### 9.1 Container
 
-- Base: `python:3.11-slim-bookworm` pinned by digest (Debian 12 packages `openjdk-17-jre-headless`; the plain `slim` tag moves to newer Debian releases whose Java packages differ), or another pinned base with Eclipse Temurin 17; install a headless JRE 17 for VnCoreNLP.
-- `py_vncorenlp` 0.1.4 downloads the jar and models from the VnCoreNLP GitHub `master` branch with `wget` and loads them through `pyjnius`; its constructor calls `os.chdir(save_dir)`. Therefore: download during the image build from a pinned commit (or vendored files), verify SHA-256, use absolute paths everywhere, and only load the word segmenter (`annotators=["wseg"]`).
-- Copy the model bundle from private storage at build time; never from Git, never at request time.
-- Tokenizer and backbone files of every shipped model come from the bundle, so no Hugging Face access is needed at runtime. The segmenter stays in the image because the I1/M1 word branch (and PhoBERT, if selected) uses it.
-- Run as non-root; single uvicorn worker; port from `$PORT`.
+- Base: `python:3.11-slim-bookworm` pinned by digest, or a different pinned base with Eclipse Temurin 17. Debian 12 packages `openjdk-17-jre-headless`. The plain `slim` tag moves to newer Debian releases that have different Java packages. Install a headless JRE 17 for VnCoreNLP.
+- `py_vncorenlp` 0.1.4 downloads the jar and models from the VnCoreNLP GitHub `master` branch with `wget`, and loads them through `pyjnius`. Its constructor calls `os.chdir(save_dir)`. Thus, do these steps:
+  - Download the files during the image build from a pinned commit (or use vendored files).
+  - Make sure that the SHA-256 values are correct.
+  - Use absolute paths in all locations.
+  - Load only the word segmenter (`annotators=["wseg"]`).
+- Copy the model bundle from private storage at build time. Do not copy it from Git or at request time.
+- Tokenizer and backbone files of each shipped model come from the bundle. Thus, Hugging Face access is not necessary at runtime. The segmenter stays in the image, because the I1/M1 word branch (and PhoBERT, if selected) uses it.
+- Run as non-root, with a single uvicorn worker and the port from `$PORT`.
 
 ### 9.2 Hosting options
 
 | Option | Cost | Notes |
 |---|---|---|
-| **Google Cloud Run (default)** | Free monthly allowance (180,000 vCPU-s, 360,000 GiB-s, 2 M requests per billing account), then pay-as-you-go | Needs a billing account. Settings: 2 vCPU, 4 GiB, concurrency 2, request timeout 180 s (above the 120 s batch deadline), min-instances 0 (1 during the defense window), max-instances 2. Image in a private Artifact Registry |
-| Hugging Face Spaces (Docker) | Paid plan required to create Docker/Gradio Spaces since 2026 (official docs) | 2 vCPU / 16 GB CPU Basic once created; sleeps when idle |
+| **Google Cloud Run (default)** | Free monthly allowance (180,000 vCPU-s, 360,000 GiB-s, 2 M requests per billing account), then pay-as-you-go | A billing account is necessary. Settings: 2 vCPU, 4 GiB, concurrency 2, request timeout 180 s (above the 120 s batch deadline), min-instances 0 (1 during the defense window), max-instances 2. Image in a private Artifact Registry |
+| Hugging Face Spaces (Docker) | Since 2026, a paid plan is necessary to create Docker/Gradio Spaces (official docs) | 2 vCPU / 16 GB CPU Basic after creation. Sleeps when idle |
 | Azure for Students / other credits | Credit-based | Container Apps or App Service with the same image |
 | Local `docker run` + recorded video | Free | Mandatory backup for the defense |
 
-Render-style free tiers with 512 MB RAM cannot hold PyTorch plus a base-size encoder and are not suitable.
+Render-style free tiers with 512 MB RAM cannot hold PyTorch plus a base-size encoder. Thus, do not use them.
 
-Within the Cloud Run allowance, 2 vCPU × 4 GiB instances can be active for about 25 hours per month (180,000 vCPU-s ÷ 2 vCPU = 90,000 s; 360,000 GiB-s ÷ 4 GiB = 90,000 s). Keep min-instances at 0 except on demo day and set a budget alert.
+In the Cloud Run allowance, 2 vCPU × 4 GiB instances can be active for approximately 25 hours per month (180,000 vCPU-s ÷ 2 vCPU = 90,000 s · 360,000 GiB-s ÷ 4 GiB = 90,000 s). Keep min-instances at 0, but not on demo day. Set a budget alert.
 
 ### 9.3 Release procedure (gate G5)
 
@@ -554,10 +663,10 @@ Within the Cloud Run allowance, 2 vCPU × 4 GiB instances can be active for abou
 
 ## 10. Release checklist
 
-- [ ] Bundle hashes match `card.json`; Test metrics in the card match the report.
+- [ ] Bundle hashes are the same as those in `card.json`. Test metrics in the card are the same as those in the report.
 - [ ] Calibration status and limitations visible on the model page.
-- [ ] All tests green; load test recorded; cold start measured.
-- [ ] No raw data, weights or secrets in Git; image contains only the approved bundle.
-- [ ] Wording review: no certainty or accusation language; no product score; every claim shows its evidence.
-- [ ] Product-page import either disabled or its terms check recorded; no imported review stored or logged.
+- [ ] All tests pass. Load test recorded. Cold start measured.
+- [ ] No raw data, weights or secrets in Git. The image contains only the approved bundle.
+- [ ] Wording review: no certainty or accusation language, no product score. Each claim shows its evidence.
+- [ ] Product-page import disabled, or its terms check recorded. No imported review kept or written to logs.
 - [ ] Backup video and local run rehearsed.

@@ -239,6 +239,15 @@ Template for a new entry:
 - Affects: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `data/README.md`, `models/README.md`, `reproducibility/README.md`, `docs/PROJECT_SPEC.md`, `docs/DATA_SPEC.md`, `docs/ML_SPEC.md`, `docs/SYSTEM_SPEC.md`, `docs/REFERENCES.md`, `docs/data/DATASET_CARDS.md`, `docs/writing/`. There is no change to code, data, models, metrics, protocols or API.
 - Evidence: `docs/writing/STE_AUDIT.md` section 11 (each change with its rule and page, check results).
 
+### D-48 — Full ASD-STE100 pass on the English Markdown documents
+- Date / owner: 2026-10-25 / Thái Quang Huy ("rà soát toàn bộ các file markdown … đảm bảo không sai sót"), implemented with an AI coding assistant.
+- Context: After D-47, the English specifications still had 430 lines with semicolons (prose and tables) and 163 sentences of more than 25 words (heuristic counts, `docs/writing/STE_AUDIT.md` sections 10 and 12.3). D-46 had rejected a full rewrite.
+- Decision: Rewrite the English prose of the 11 English Markdown files sentence by sentence to agree with ASD-STE100 Issue 9. The rules are: no semicolons, a maximum of 25 words in a sentence (20 in procedures), a maximum of 6 sentences in a paragraph, vertical lists, active voice with a known agent, and approved words (each replacement with its dictionary page in `docs/writing/IT_TERMINOLOGY.md` section 4). Normative words change by the meaning of each sentence: a prohibition becomes "do not" or "must not", a permission or a possibility becomes "can", and a requirement becomes "must". The level of obligation does not change. These items do not change: headings and anchors, code blocks, JSON fixtures, validator strings, code spans, numbers, hashes, labels, links, quotations, Vietnamese text and the PROJECT_SPEC §12 decision register. Each file has an invariant check against `main` and a word-diff review.
+- Alternatives considered: (a) Keep the D-46 rule (only an audit of the binding documents). Rejected, because the owner asked for a full pass. (b) A global replacement of words. Rejected, because one word can have different meanings in different sentences (for example "may" as a permission or as a possibility).
+- Affects: the 11 files of `docs/writing/STE_AUDIT.md` section 12.1, and `docs/writing/`. There is no change to code, data, models, metrics, thresholds, protocols, API behavior or the meaning of a rule.
+- Open review items: `docs/writing/STE_AUDIT.md` section 12.5 (for example the window of the I0 negation rule, and "forbid" in the dataset cards).
+- Evidence: `docs/writing/STE_AUDIT.md` section 12 (method, metrics before and after, invariant results, check results).
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

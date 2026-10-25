@@ -17,7 +17,7 @@ A bundle contains:
 - `calibration.json`, `labels.json`, `preprocess.json`, `aggregation.json` and `card.json`
 - A `manifest.json` with the SHA-256 of each file.
 
-The deployed image must contain exactly the bundle evaluated in the Test event.
+The deployed image must contain the same bundle that the team evaluated in the Test event.
 
 The backbones have these licenses (ML_SPEC §6.0, DATA_SPEC §11):
 
