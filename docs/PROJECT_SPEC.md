@@ -1,6 +1,8 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status** (updated 2026-10-26): The two datasets (ViSpamReviews v2, UIT-ViSD4SA) passed our checks. We drew the in-domain evaluation sample and the annotator-shift anchor, and we collected VietTrust-Live (v1, v3). At this time, none of them is annotated. The fold manifests are frozen. We moved the early data layer of `src/reviewtrust/` to the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26, `reproducibility/decisions.md`). We collected an unlabeled development pool (VietTrust-Extra v1, not a Test set). At this time, there is no package code, no model, no serving code and no deployment.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status** (updated 2026-10-26): The two datasets (ViSpamReviews v2, UIT-ViSD4SA) passed our checks. We drew the in-domain evaluation sample and the annotator-shift anchor, and we collected VietTrust-Live (v1, v3). At this time, none of them is annotated. The fold manifests are frozen. We collected an unlabeled development pool (VietTrust-Extra v1, not a Test set).
+
+We moved the early data layer of `src/reviewtrust/` to the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26, `reproducibility/decisions.md`). At this time, there is no package code, no model, no serving code and no deployment.
 
 ## 0. Names
 

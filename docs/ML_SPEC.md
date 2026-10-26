@@ -723,7 +723,9 @@ The report gives these interpretation limits:
 
 ### 17.5 Context-sensitivity probe (M5, diagnostic, Extension)
 
-Use the `gcv3_product` scoring folds of Train (pre-Test, seed 42 models). For each NO-SPAM review, replace its description and category with those of a random product from a different category (seed 42). Record the change in `p_S3` and `q`, and the share of reviews with a decision state that changes. By construction, this change has no effect on M4. This probe measures if M5 reacts to a product mismatch. It is not an accuracy, because ViSpamReviews has no "review about another product" label. §17.7 evaluates mismatch detection with human labels.
+Use the `gcv3_product` scoring folds of Train (pre-Test, seed 42 models). For each NO-SPAM review, replace its description and category with those of a random product from a different category (seed 42). Record the change in `p_S3` and `q`, and the share of reviews with a decision state that changes.
+
+By construction, this change has no effect on M4. This probe measures if M5 reacts to a product mismatch. It is not an accuracy, because ViSpamReviews has no "review about another product" label. §17.7 evaluates mismatch detection with human labels.
 
 ### 17.6 Timing
 

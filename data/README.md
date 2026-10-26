@@ -1,6 +1,6 @@
 # data/
 
-This folder is a git-ignored work area for the project data: the two corpora (ViSpamReviews, UIT-ViSD4SA), the annotations, VietTrust-Live, the Extra pools and the external audit corpora. From this folder, we commit only this README.
+This folder is a git-ignored work area for the project data. It contains the two corpora (ViSpamReviews, UIT-ViSD4SA), the annotations, VietTrust-Live, the Extra pools and the external audit corpora. The dataset catalog below gives the role, version, path and source of each dataset. From this folder, we commit only this README.
 
 ```text
 data/
@@ -45,5 +45,35 @@ Steps:
 
    The archived scripts that read these files (Git tag `archive/pre-rollback-e13f25d`) do a check of their hashes.
 8. The audit, EDA and diagnostic scripts are in the Git tag `archive/pre-rollback-e13f25d`: `scripts/data_audit.py`, `scripts/candidate_pools.py`, `scripts/eda_train.py` and `scripts/diagnostic_cv.py`. The EDA figures and the DX1 result are also in the tag. `reproducibility/DATA_AUDIT.json` and `reproducibility/CANDIDATE_POOLS.json` stay in the repository (commands in [docs/data/DATA_UPGRADE_VI.md](../docs/data/DATA_UPGRADE_VI.md) §15).
+
+## Dataset catalog
+
+Each row is one dataset or one data resource. Paths are relative to `data/`, except the row that starts with `configs/`. "Facts" is the public file in `reproducibility/` with the counts and hashes. "Card" is the section in [`docs/data/DATASET_CARDS.md`](../docs/data/DATASET_CARDS.md).
+
+| Dataset | Role | Version | Path | Facts | Card | Use | Source on a new machine |
+|---|---|---|---|---|---|---|---|
+| ViSpamReviews v2 | Benchmark (ReviewGuard) | Commit `01a965c7` | `raw/vispamdetection/` | `DATA_FACTS.json` | A1 | Train for CV. Dev and Test only after their gates | Public clone (steps 1–3) |
+| UIT-ViSD4SA | Benchmark (ReviewInsight) | Commit `0a503883` | `raw/UIT-ViSD4SA/` | `INSIGHT_DATA_FACTS.json` | A2 | Official splits only | Public clone (step 5) |
+| UIT-ViSFD | Overlap check | Archive file | `raw/UIT-ViSFD.zip` | `INSIGHT_DATA_FACTS.json` | Audited, not used | Overlap check only. Not for training or evaluation | Public download (step 5) |
+| Fold manifests (4) | CV protocol | Frozen 2026-10-24 | `manifests/cv5_row.json`, `cv3_row.json`, `gcv5_product.json`, `gcv3_product.json` | `folds.md` | — | Never regenerate | Private copy from the team (step 4) |
+| VietTrust-Eval, VietTrust-Swap | Evaluation samples | Frozen 2026-10-23 | `manifests/viettrust_eval.json`, `viettrust_swap.json` | `INSIGHT_DATA_FACTS.json` | C1, C2 | Annotation and evaluation | The script of step 5 writes them |
+| VietTrust-Anchor | Annotator-shift anchor | Frozen 2026-10-23 | `manifests/viettrust_anchor.json` | `INSIGHT_DATA_FACTS.json` | C4 | Pass A06 only | The script of step 5 writes it |
+| VietTrust-Live v1 | Test set (out of time) | 2026-10-23 | `live/viettrust_live.json`, `live/raw/`, `live/terms/` | `LIVE_FACTS.json` | C3 | Test event only | Private copy from the team (no new collection) |
+| VietTrust-Live v2 | Test set (empty by rule) | 2026-10-24 | `live/v2/` | `LIVE_V2_FACTS.json` | C3 | Record only | Private copy from the team |
+| VietTrust-Live v3 | Test set (secondary) | 2026-10-24 | `live/v3/` | `LIVE_V3_FACTS.json` | C3 | Test event only | Private copy from the team |
+| Live v1 backup | Backup copy | 2026-10-23 | `viettrust_live_backup_2026-10-23.zip` | — | — | Restore only | Private copy from the team |
+| VietTrust-Tiki-Extra v1 | Unlabeled development pool | Snapshot `d43` | `external/tiki/v1/main/snapshots/d43/` (the D-42 pool is `external/tiki/v1/main/pool.jsonl`) | `TIKI_EXTRA_V1_FACTS.json` | B4 | Annotation candidates. Training waits for D-39. Never Dev or Test | Private copy from the team |
+| VietTrust-TGDD-Extra v1 | Unlabeled development pool | Snapshot `d43` | `external/tgdd/v1/main/snapshots/d43/` | `TGDD_EXTRA_V1_FACTS.json` | B5 | As Tiki-Extra | Private copy from the team |
+| VietTrust-HoangHa-Extra v1 | Unlabeled development pool | Snapshot `d43` | `external/hoangha/v1/main/snapshots/d43/` | `HOANGHA_EXTRA_V1_FACTS.json` | B6 | As Tiki-Extra | Private copy from the team |
+| VietTrust-Shopee-Extra v1 | Stopped source | — | `external/shopee/v1/` | `SHOPEE_EXTRA_V1_FACTS.json` | B3 | Evidence only | Private copy from the team |
+| FPT Shop, CellphoneS, Lazada | Observation evidence | 2026-10-24 | `external/fptshop/`, `external/cellphones/`, `external/lazada/` | — | — | Evidence only. No reviews | Private copy from the team |
+| Terms snapshots | Provenance | 2026-10-24 | `external/terms_2026-10-24/` | — | — | Evidence only | Private copy from the team |
+| ViLexNorm | External corpus | Commit `1070c6b9` | `external/ViLexNorm/` | — | B1 | Source of the informal lexicon only | Public clone (step 7) |
+| Informal lexicon v0 | Derived resource | v0 | `configs/text/informal_lexicon_v0.yaml` (in Git) | — | B1 | Coverage counts and robustness candidates. Never a model input | In the repository |
+| ViOCD | External corpus (rejected) | Revision `25e18516` | `external/ViOCD/` | — | Audited, not used | Record only | Public download (step 7) |
+| Label Studio files of 2026-10-24 | Annotation tool output, no labels | Archived A02 tools | `annotations/labelstudio/` | — | — | Private. Not labels | Private copy from the team |
+| Fact checks | Check output | 2026-10-23 | `DATA_FACTS.check.json`, `INSIGHT_DATA_FACTS.check.json` | — | — | Compare with `reproducibility/` | Steps 3 and 5 write them |
+
+The private copies go from one team member to the other through a private channel, for example the private Kaggle dataset of IMPLEMENTATION_PLAN §3.2. Do not commit data to Git, and do not publish it (AGENTS rule 8, DATA_SPEC §11). After you copy a private dataset, compare its SHA-256 with the facts file.
 
 The authors of the two corpora supply them for research use, and the annotations are derived from ViSpamReviews rows. Do not redistribute rows or annotations. Redact phone numbers, URLs, shop names and order codes in all screenshots, figures and slides (DATA_SPEC §11).

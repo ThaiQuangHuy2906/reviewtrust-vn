@@ -38,6 +38,9 @@ VietTrust là công cụ **hỗ trợ đọc review**, không phải máy phát 
 | Cách làm việc nhóm với Git | [CONTRIBUTING](../CONTRIBUTING.md) |
 | Đề cương tuần 3 đã nộp | [proposal/](proposal/README.md) |
 | Cách gán nhãn VietTrust-Eval | [annotation/HUONG_DAN_GAN_NHAN.md](annotation/HUONG_DAN_GAN_NHAN.md) |
+| Mỗi bộ dữ liệu nằm ở đâu, vai trò gì, lấy về máy thế nào | [data/README.md](../data/README.md#dataset-catalog) (danh mục dataset) và [data/DATASET_CARDS.md](data/DATASET_CARDS.md) |
+| Báo cáo đợt nâng cấp dữ liệu 24–25/10/2026 | [data/DATA_UPGRADE_VI.md](data/DATA_UPGRADE_VI.md) |
+| Quy tắc viết tiếng Anh theo ASD-STE100 và thuật ngữ | [writing/STE_POLICY_VI.md](writing/STE_POLICY_VI.md), [writing/IT_TERMINOLOGY.md](writing/IT_TERMINOLOGY.md) |
 | Ý tưởng VietTrust được gộp vào thế nào | [history/MERGE_v3.0.0_VI.md](history/MERGE_v3.0.0_VI.md) |
 | Vì sao thiết kế hiện tại khác bản cũ | [history/REVIEW_v2.0.0_VI.md](history/REVIEW_v2.0.0_VI.md) và [CHANGELOG](../CHANGELOG.md) |
 
@@ -120,6 +123,8 @@ flowchart LR
 ## 5. Từng giai đoạn từ đầu đến cuối
 
 Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi". Danh sách việc chi tiết có mã số nằm trong [ROADMAP](ROADMAP.md).
+
+Các giai đoạn ở đây trùng với các mốc của ROADMAP (giai đoạn 1 là Mốc 1, giai đoạn 2b là Mốc 2b, …). Gán nhãn (Mốc 1b) chạy song song từ tuần 4 đến tuần 11. Bảng việc theo giai đoạn và theo người: [ROADMAP — Bảng giai đoạn và phân công](ROADMAP.md#bảng-giai-đoạn-và-phân-công).
 
 ### Giai đoạn 0 — Đề cương (tuần 3, 12–17/10)
 

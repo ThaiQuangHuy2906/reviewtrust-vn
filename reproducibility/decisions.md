@@ -314,6 +314,14 @@ Template for a new entry:
 
 The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile configs (commit `38b3d51`, D-45) did not make any data.
 
+**Follow-up of the same day (second pull request).** These changes do not change a rule, a number or the protocol:
+
+- ROADMAP has a table of phases and owners. IMPLEMENTATION_PLAN §9.2 has a weekly plan for each student after the rollback. The official calendar does not change.
+- `data/README.md` has a dataset catalog with the role, version, path, facts file, card, use and source of each dataset. No data file moved.
+- PROJECT_GUIDE_VI §2 refers to the data and writing documents. IMPLEMENTATION_PLAN §4.2 has a note about the six rows of 2026-10-24.
+- STE fixes in README, PROJECT_SPEC, DATA_SPEC, ML_SPEC, the dataset cards and `data/README.md`. They split four paragraphs of more than six sentences and three sentences of more than 25 words. The meaning does not change.
+- The team does not commit data to Git. Private copies go through a private channel (AGENTS rule 8).
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

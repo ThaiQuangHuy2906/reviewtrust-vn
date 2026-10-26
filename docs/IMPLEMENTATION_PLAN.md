@@ -33,6 +33,8 @@ Lịch theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầ
 
 Hai nhánh chạy song song từ tuần 4: **SV1** lo dữ liệu ViSpamReviews và ReviewGuard; **SV2** lo khung repo, tiền xử lý, ReviewInsight, quy tắc, ứng dụng, dữ liệu mới. Cả hai cùng gán nhãn. Ai viết thì người kia nên review pull request khi có thể; review không bắt buộc (CONTRIBUTING §2).
 
+Sau rollback ngày 26/10/2026, phần kỹ thuật đang ở cuối tuần 4: còn D02 và A02 (SV2). Lịch chính thức ở bảng trên không đổi. Lịch làm việc theo từng người cho tuần 5–14 nằm ở cuối mục 9.2.
+
 **Đường găng** (trễ là trễ cả dự án): D01 → D03 → D04 → N01 → N02 → N03 → N07/N08 → N11 → E01–E04. Dữ liệu và fold phải chốt trong tuần 5; Kaggle phải chạy được trong tuần 6.
 
 ---
@@ -210,6 +212,8 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 | Phục vụ | `serving/app.py`, `serving/schemas.py`, `serving/errors.py`, `serving/bundle.py`, `serving/inference.py`, `serving/ratelimit.py`, `serving/importer.py` | `create_app(bundle_dir=None) -> FastAPI` (mặc định đọc thư mục bundle từ biến môi trường `VIETTRUST_BUNDLE`); mô hình Pydantic `extra="forbid"`; `load_bundle(path)` kiểm SHA-256; `InferenceService.predict(...)`; `import_product(url)` (sau cờ tính năng) | SYSTEM_SPEC §2–§7 |
 
 Đường dẫn trong bảng tính từ `src/reviewtrust/`.
+
+Sáu hàng "Hạ tầng dữ liệu", "Chất lượng và trùng", "VietTrust-Live", "Gán nhãn", "Kho Extra" và "Từ không chuẩn" được thêm ngày 24–25/10/2026 theo bản làm sớm, nay đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. Bốn hàng "Hạ tầng dữ liệu", "Chất lượng và trùng", "Gán nhãn", "Từ không chuẩn" là giao diện tham khảo khi nhóm làm D03, D04, A02 và N18. Hai hàng "VietTrust-Live" và "Kho Extra" mô tả collector đã lưu trữ; không có việc nào trong ROADMAP phải làm lại chúng.
 
 ### 4.3 Kiểm thử không cần mạng và GPU
 
@@ -959,3 +963,21 @@ VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:c
 | 13–14 | W01, W02, W03, W04 |
 
 T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng mọi mã việc trong ROADMAP có trong bảng này và ngược lại.
+
+**Lịch làm việc theo người (sau rollback ngày 26/10/2026).** Lịch chính thức ở bảng trên, ở mục 1 và trong ROADMAP không đổi. Bảng dưới sắp lại thứ tự làm của tuần 5 và tuần 6, vì hai việc của tuần 4 (D02, A02) chưa xong. Cột cuối là kết quả phải có vào cuối tuần. Các việc đã xong (T00, D01, D08, D09, D10, D11, D13, D14, A01) không có trong bảng.
+
+| Tuần | Huy (SV1) | Minh (SV2) | Hai người cùng làm | Cuối tuần phải có |
+|---|---|---|---|---|
+| 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn; T02 tạo nhãn và issue | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
+| 6 (02–07/11) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Cloud Run |
+| 7 (09–14/11) | N03 chọn xương sống; D07 nếu chưa xong | N13, N14, B09; B08 nếu chưa xong | B12; xong A04 | `B*` ghi trong `decisions.md`; test fixture xanh; κ tập dev |
+| 8 (16–21/11) | N04, N05 | B10, N15, N19 | N20 (tag `insight-freeze`); sau tag mới bắt đầu A05 | Tag `insight-freeze`; demo sản phẩm mẫu ra báo cáo |
+| 9 (23–28/11) | N06, N07, N08, N17, N18; N09, N16 nếu còn thời gian | Hỗ trợ chạy Kaggle; chuẩn bị bundle và Docker cho tuần 11–12 | A05 | Bảng M5 hai chế độ CV; đối chứng mô tả xáo có khoảng tin cậy |
+| 10 (30/11–05/12) | — | — | N10, N11 (tag `design-freeze`), N12; xong A05; sau tag mới bắt đầu A06 | Tag `design-freeze`; báo cáo tiến độ 2; κ tập test |
+| 11 (07–12/12) | E01, E02, E03, E04, E05 | E07, E09 | E08; xong A06 trước sự kiện Test | Dự đoán Test và hash; bảng kết quả cuối; không chạy lại Test |
+| 12 (14–19/12) | R06 | R01, R02, R03, R04, R05, R08, R09; R10 nếu còn thời gian | E06, R07 | URL công khai chạy đúng bundle đã đánh giá |
+| 13–14 (21/12–02/01) | — | — | W01, W02, W03, W04 | Nộp đủ năm sản phẩm |
+
+Nếu trễ: được lùi D07 và B08 sang tuần 7. Không lùi B02, B03, B07, N02, B11, vì chúng là bằng chứng của G1. Nếu vẫn trễ, cắt theo thứ tự của PROJECT_SPEC §5 và không bao giờ cắt M5.
+
+Đề xuất cân bằng tải, chưa áp dụng, chờ hai người duyệt: Huy làm các bước T02 cần quyền admin của repo; Huy hỗ trợ R05 (load test) ở tuần 12, vì tuần đó Minh có nhiều việc.

@@ -2,6 +2,8 @@
 
 **Date:** 2026-10-25 · **Scope:** each dataset or data-derived resource that the project has, grouped by role. The numbers come from `reproducibility/*.json` (made by the scripts that each card names). The team did a check of them again on 2026-10-24. No number in this file is a model result. Rows, texts, row IDs and product keys stay private (DATA_SPEC §12).
 
+The storage path, the version and the source of each dataset are in the dataset catalog of [`data/README.md`](../../data/README.md#dataset-catalog).
+
 Roles (do not mix them into one "bigger benchmark"):
 
 | Role | Datasets | Rule |
@@ -72,7 +74,7 @@ Roles (do not mix them into one "bigger benchmark"):
 ## B5. VietTrust-TGDD-Extra v1 (D-41–D-44) — status: frozen snapshot `d43`, resumable, unlabeled
 
 - **Purpose and limits:** as B4, from a single retailer (Thế Giới Di Động) that moderates reviews before display. No permission granted. Its user agreement forbids copying posted content for commercial purposes or for third parties.
-- **Frame:** first, category pages from the site menu (first page, display order). Then, a seeded random order of each page of the robots.txt-declared product sitemap (seed 2042, D-42, D-43). ≤ 1 product for each model (memory variants share reviews). For each product: A = the first 20 reviews of the default view (**not chronological**), B = the 1-, 2- and 3-star views (page 0 of each), ≤ 35 unique. 5 s between requests (Crawl-delay). If the review API gives an error code (for example 10004, "invalid input parameter"), the collector skips the product. Five such errors in sequence stop the source (D-44, D-45).
+- **Frame:** first, category pages from the site menu (first page, display order). Then, a seeded random order of each page of the robots.txt-declared product sitemap (seed 2042, D-42, D-43). ≤ 1 product for each model (memory variants share reviews). For each product, A = the first 20 reviews of the default view (**not chronological**). B = the 1-, 2- and 3-star views (page 0 of each). A and B together give ≤ 35 unique reviews. 5 s between requests (Crawl-delay). If the review API gives an error code (for example 10004, "invalid input parameter"), the collector skips the product. Five such errors in sequence stop the source (D-44, D-45).
 - **Collected (2026-10-24/25):** 394 products (148 phones/tablets, 233 computer items, 13 accessories · 36 from category pages, 358 from the sitemap), 5,768 reviews (A 2,983, A+B 1,780, B 1,005), ratings 1–5: 1,069/686/1,056/950/2,007, years 2018–2026, median 71 characters. 3,849 requests. Code 10004 caused 72 skipped products. The last run stopped at the 240-minute limit (resumable).
 - **Quality and leakage:** 647 records quarantined → 5,121 usable. Descriptions are short schema.org summaries (flag `schema_org_summary`).
 - **Privacy:** as B4 (comment ID hashed, and no names, gender, purchase dates, attachments or shop replies written). Private files are in `data/external/tgdd/v1/`. Counts are in `reproducibility/TGDD_EXTRA_V1_FACTS.json`.

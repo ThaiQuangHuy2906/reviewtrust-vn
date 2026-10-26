@@ -96,7 +96,9 @@ Definitions from the v1 paper (ViSpamReviews annotation guideline):
 | `SPAM-2` | Review only about brand, manufacturer, seller or delivery | "Giao hàng nhanh, đóng gói cẩn thận, ủng hộ shop" |
 | `SPAM-3` | Not a review of the product | Random characters, emoji floods, promotions, one-word filler |
 
-Annotation: three annotators, majority vote. Cohen's κ after guideline training: 0.72 (binary) and 0.68 (four-class). κ ≈ 0.68 measures the agreement between individual annotators. It is not a numerical upper bound on the macro-F1 of a model against the majority-vote labels. κ is chance-corrected, F1 is not, and the gold label is a majority of three. Read κ as evidence of label noise and as a reason for humility in error analysis. Do not relabel examples by intuition.
+Annotation: three annotators, majority vote. Cohen's κ after guideline training: 0.72 (binary) and 0.68 (four-class).
+
+κ ≈ 0.68 measures the agreement between individual annotators. It is not a numerical upper bound on the macro-F1 of a model against the majority-vote labels. κ is chance-corrected, F1 is not, and the gold label is a majority of three. Read κ as evidence of label noise and as a reason for humility in error analysis. Do not relabel examples by intuition.
 
 ## 5. Populations and counts
 
@@ -396,7 +398,7 @@ SPAM-1 occurs only 4 times. Thus, VietTrust-Eval cannot evaluate how the system 
 7. Product type: each of the 40 products gets one type from the fixed list of the guideline (the two annotators, adjudicated). This type is the gold for the target-type step of MatchGate. It also divides VietTrust-Swap into same-type and different-type pairs.
 8. Match pass: for each subset, mix the natural items (each review with its own product) and the VietTrust-Swap items (§14.6), and shuffle them with a fixed seed. Thus, an annotator cannot see which items are paired again. Each item shows only the review text and the name and category of a product. Report the share of `NONE` labels and the output of MatchGate on gold-`NONE` items. These numbers are necessary, because `NONE` removes hard cases from recall and from false rejections. If a third person is available, this person labels 50 random test items blind. Also report this κ.
 
-Time estimate for each annotator (realistic, not optimistic): approximately 45 seconds for each review in the aspect pass and 10 seconds for each item in the match pass. VietTrust-Eval: 386 × 45 s + 772 × 10 s ≈ 7.0 hours (≈ 7.6 hours with the 50-comment calibration round). The test part, in weeks 8–10, is 302 × 45 s + 604 × 10 s ≈ 5.5 hours. Adjudication and VietTrust-Live (§15) are in addition to this time.
+Time estimate for each annotator (realistic, not optimistic): approximately 45 seconds for each review in the aspect pass. The match pass takes approximately 10 seconds for each item. VietTrust-Eval: 386 × 45 s + 772 × 10 s ≈ 7.0 hours (≈ 7.6 hours with the 50-comment calibration round). The test part, in weeks 8–10, is 302 × 45 s + 604 × 10 s ≈ 5.5 hours. Adjudication and VietTrust-Live (§15) are in addition to this time.
 
 ### 14.4 Use
 
