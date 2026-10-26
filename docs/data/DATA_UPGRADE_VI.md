@@ -2,6 +2,8 @@
 
 **Ngày:** 24–25/10/2026 · **Nhánh:** `data/upgrade-20261024` → `data/shopee-extra-v1-20261024` → `data/extra-pool-v1-20261024` (xếp chồng; đã merge vào `main` qua PR #4) · **Dành cho:** Huy (SV1), Minh (SV2) và người chấm đọc phần dữ liệu. Tài liệu này không đặt quy tắc mới: mọi thay đổi so với đặc tả nằm trong [`reproducibility/decisions.md`](../../reproducibility/decisions.md) (D-33 → D-45). Thẻ dữ liệu từng tập: [DATASET_CARDS.md](DATASET_CARDS.md).
 
+**Ghi chú 26/10/2026** (`reproducibility/decisions.md`, mục Cleanup 2026-10-26): đây là báo cáo ngày 24–25/10/2026. Mã trong `src/`, `tests/`, các script làm sớm, 9 hình EDA và kết quả DX1 đã được lưu trữ nguyên vẹn ở tag Git `archive/pre-rollback-e13f25d`; các việc D02–D06 và A02 tính là chưa làm. Dữ liệu, tệp facts, audit, manifest và hash không đổi. Lệnh ở §15 và §17 chỉ chạy trên bản checkout của tag đó.
+
 Ký hiệu trạng thái: **✔ đã kiểm chứng hôm nay** (chạy lại script, khớp hash/số) · **◐ artifact có, chưa xong** · **○ chưa có** · **✖ bị chặn**.
 
 ## 1. Kết quả thực tế trong đợt này
@@ -9,17 +11,17 @@ Ký hiệu trạng thái: **✔ đã kiểm chứng hôm nay** (chạy lại scr
 | Hạng mục | Trạng thái | Minh chứng |
 |---|---|---|
 | Hai tệp facts tái sinh trong `.venv` (Python 3.11.9, pandas 3.0.5, numpy 2.4.6, scikit-learn 1.9.1) | ✔ giống từng byte bản đã commit | `cmp` với blob Git; khác biệt duy nhất là CRLF của bản làm việc trên Windows → thêm `.gitattributes` |
-| Hash 3 archive ViSpamReviews, 6 CSV, 3 JSONL UIT-ViSD4SA, UIT-ViSFD, 3 manifest Eval/Swap/Anchor, Live v1 | ✔ khớp DATA_SPEC | `tests/test_fingerprints.py`, `tests/test_data_real.py` |
+| Hash 3 archive ViSpamReviews, 6 CSV, 3 JSONL UIT-ViSD4SA, UIT-ViSFD, 3 manifest Eval/Swap/Anchor, Live v1 | ✔ khớp DATA_SPEC | `tests/test_fingerprints.py`, `tests/test_data_real.py` (đã lưu trữ 26/10/2026) |
 | Mọi con số nền trong đề bài (14.284/1.589/3.963; +34 dòng; SPAM-1 211/17/54; 99,3%; 1.684 → 1.637 nhóm; 11.122 bình luận, 122 span lỗi, 515 bình luận đa cực; 10.093 trùng UIT-ViSFD; Eval 386/40, 4 SPAM-1; Swap 386; Live 178/16, 151 năm sao; Anchor 167, 7 SPAM-1) | ✔ tính lại được | `DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, `LIVE_FACTS.json` và test dữ liệu thật |
-| Pipeline dữ liệu trong `src/reviewtrust/` (nạp, kiểm hash, schema chuẩn, nhóm sản phẩm, manifest, kiểm chất lượng, trùng lặp, Live, thu thập, gán nhãn) | ✔ 128 test xanh, `ruff` và `mypy --strict` sạch | `tests/`, `.github/workflows/ci.yml` |
-| **D04: bốn fold manifest đã đóng băng** | ✔ hỗ trợ lớp của fold nhóm khớp `DATA_FACTS.json`; chạy lại không ghi đè | [`reproducibility/folds.md`](../../reproducibility/folds.md) |
+| Pipeline dữ liệu trong `src/reviewtrust/` (nạp, kiểm hash, schema chuẩn, nhóm sản phẩm, manifest, kiểm chất lượng, trùng lặp, Live, thu thập, gán nhãn) | ✔ 128 test xanh, `ruff` và `mypy --strict` sạch (25/10/2026; mã đã lưu trữ 26/10/2026) | `tests/`, `.github/workflows/ci.yml` |
+| **D04: bốn fold manifest đã đóng băng** | ✔ hỗ trợ lớp của fold nhóm khớp `DATA_FACTS.json`; chạy lại không ghi đè (mã đã lưu trữ; manifest và hash giữ nguyên) | [`reproducibility/folds.md`](../../reproducibility/folds.md) |
 | **Thu thập thật VietTrust-Live v2, v3 (Tiki)** | ✔ v2: 0 sản phẩm (đúng luật); v3: 4 sản phẩm, 37 review | `LIVE_V2_FACTS.json`, `LIVE_V3_FACTS.json`, D-33, D-34 |
 | **Kho phát triển không nhãn VietTrust-Extra v1** (D-40–D-44) | ✔ Tiki 151 sản phẩm / 3.792 review, Thế Giới Di Động 394 / 5.768, Hoàng Hà 428 / 11.166: tổng 973 sản phẩm, 20.726 review (19.270 sau cách ly trùng); Shopee, Lazada, FPT Shop, CellphoneS không thu | `*_EXTRA_V1_FACTS.json`, §17 |
 | Kiểm tra chất lượng, trùng lặp, rò rỉ trên mọi tập | ✔ chỉ số đếm | [`reproducibility/DATA_AUDIT.json`](../../reproducibility/DATA_AUDIT.json) |
-| EDA chỉ trên Train (D06) | ✔ 9 hình + bảng số | `docs/figures/`, `docs/figures/eda_summary.json` |
-| Công cụ gán nhãn (A02): xuất/nhập Label Studio, đổi offset UTF-16, κ | ◐ code + test xong; tệp xuất cho vòng hiệu chỉnh và tập dev đã tạo (riêng tư); chưa có nhãn người | `scripts/annotation_export.py`, `annotation_import.py`, `agreement.py` |
+| EDA chỉ trên Train (D06) | ✔ 9 hình + bảng số (đã lưu trữ 26/10/2026) | `docs/figures/`, `docs/figures/eda_summary.json` |
+| Công cụ gán nhãn (A02): xuất/nhập Label Studio, đổi offset UTF-16, κ | ◐ code + test xong (đã lưu trữ 26/10/2026); tệp xuất cho vòng hiệu chỉnh và tập dev đã tạo (riêng tư); chưa có nhãn người | `scripts/annotation_export.py`, `annotation_import.py`, `agreement.py` |
 | Nguồn ngoài: ViLexNorm (chấp nhận, tạo từ điển từ không chuẩn), ViOCD (đã tải, kiểm, loại) | ✔ | D-37, `configs/text/informal_lexicon_v0.yaml` |
-| Thí nghiệm dữ liệu DX1 (CPU, chỉ Train) | ✔ | `reproducibility/diagnostics/dx1_char_lr.json` |
+| Thí nghiệm dữ liệu DX1 (CPU, chỉ Train) | ✔ (do công cụ AI chạy; đã lưu trữ 26/10/2026) | `reproducibility/diagnostics/dx1_char_lr.json` |
 | Nhãn người cho VietTrust-Eval/Swap/Live/Anchor | ○ cần hai người gán | Mục 6 |
 | Thu thập Live quy mô lớn hơn 300 review | ✖ cần Tiki cho phép bằng văn bản | Thư mẫu ở mục 12 |
 
@@ -51,7 +53,7 @@ Cột "Loại": **K** = hạn chế đã có biện pháp kiểm soát trong đ�
 | 9 | Live cỡ nhỏ | 215 review/20 sản phẩm | Khoảng tin cậy rộng | Live (tập kiểm tra) chỉ mở rộng khi Tiki cho phép bằng văn bản; kho Extra không thay được Live vì không có nhãn và không phải tập kiểm tra | Có thư trả lời | 15 phút gửi thư | ✖ |
 | 10 | Mẫu Anchor làm "bẩn" mọi mẫu mới trong danh mục | 95 sản phẩm có dòng Anchor; mọi cách loại đều làm giảm tỷ lệ spam (25,1% → 17,0% hoặc 20,5%) | Mở rộng Eval test sẽ thiên lệch | Khuyến nghị **không** mở rộng Eval test (D-39) | Nhóm ghi quyết định | 0 | T (mới phát hiện) |
 | 11 | Tính mù khi gán nhãn | Lượt spam trộn Live + Anchor | Category/định dạng có thể lộ nguồn | Công cụ hiện cùng danh mục, che SĐT/URL như nhau, trộn bằng seed; chặn xuất test trước tag | Test `test_spam_pass_presentation_is_uniform` ✔ | xong | K |
-| 12 | Cài đặt trên Windows | `pip install -e .` lỗi với đường dẫn tiếng Việt; CRLF làm lệch hash | Hai máy cá nhân không chạy được test/so facts | `pythonpath = ["src"]`, scripts tự thêm `src`, `.gitattributes` | `pytest` chạy trên máy SV1 ✔ | xong | T |
+| 12 | Cài đặt trên Windows | `pip install -e .` lỗi với đường dẫn tiếng Việt; CRLF làm lệch hash | Hai máy cá nhân không chạy được test/so facts | `pythonpath = ["src"]`, scripts tự thêm `src`, `.gitattributes` (hai cách đầu đã lưu trữ 26/10/2026) | `pytest` chạy trên máy SV1 ✔ | xong | T |
 | 13 | Chưa có nhãn người | 0/386 Eval, 0/386 Swap, 0/382 Live+Anchor | RQ4, RQ5, RQ3c chưa trả lời được | Lịch gán mục 6 | `agreement.md` có κ | ≈ 9,3 h/người | T |
 
 ## 4. Ba nhóm dữ liệu, không trộn
@@ -122,7 +124,7 @@ Số mẫu bổ sung **ròng** của đợt này: 37 review thật, 4 sản ph�
 
 ## 8. Thí nghiệm đã chạy
 
-**DX1** (chỉ Train, fold đã đóng băng, TF-IDF ký tự + hồi quy logistic cố định, không chọn gì; D-35):
+**DX1** (chỉ Train, fold đã đóng băng, TF-IDF ký tự + hồi quy logistic cố định, không chọn gì; D-35; do công cụ AI chạy ngày 24/10/2026, không phải thí nghiệm của nhóm; tệp kết quả đã lưu trữ 26/10/2026):
 
 | | `cv5_row` | `gcv5_product` | Hiệu row − group |
 |---|---:|---:|---:|
@@ -168,7 +170,7 @@ Sau vòng hiệu chỉnh, thay các ước tính trên bằng thời gian đo đ
 | Tiêu chí (trọng số) | Thay đổi của đợt này | Minh chứng | Trình bày khi bảo vệ |
 |---|---|---|---|
 | Báo cáo khoa học (30%) | Kiểm chứng tái lập, đo rò rỉ, DX1, sửa diễn giải κ, luật thu thập đăng ký trước | `DATA_AUDIT.json`, DX1, D-33…D-44 | Một slide "dữ liệu đáng tin đến đâu": bảng hash, 99,3%, 53/3.824, DX1 |
-| Code & mô hình (30%) — "mức độ đầu tư vào dữ liệu" | Pipeline có test, fold đóng băng, bộ thu thập lịch sự (robots.txt, nhịp, dừng khi bị chặn, chạy tiếp), kho Extra ba nguồn, công cụ gán nhãn | `src/reviewtrust/data/`, 128 test, CI, `*_EXTRA_V1_FACTS.json` | Demo `pytest -m data`; chạy lại `make_folds.py` thấy không ghi đè |
+| Code & mô hình (30%) — "mức độ đầu tư vào dữ liệu" | Pipeline có test, fold đóng băng, bộ thu thập lịch sự (robots.txt, nhịp, dừng khi bị chặn, chạy tiếp), kho Extra ba nguồn, công cụ gán nhãn | `src/reviewtrust/data/`, 128 test, CI (đã lưu trữ 26/10/2026), `*_EXTRA_V1_FACTS.json` | Demo `pytest -m data`; chạy lại `make_folds.py` thấy không ghi đè |
 | Ứng dụng web (30%) | `tiki.py` dùng lại cho tính năng nhập link (R09): cùng luật lịch sự, cùng bộ che dữ liệu cá nhân | `tests/test_tiki_collector.py` | Nhập một sản phẩm thật trên demo (không lưu gì) |
 | Sáng tạo (10%) | Live đa phiên bản có đăng ký trước, phân rã RQ3c bằng Anchor, phát hiện thiên lệch do Anchor, kho ứng viên đa nền tảng | D-34, D-39, D-41 | "Chúng tôi đo được giới hạn của chính dữ liệu mình" |
 
@@ -208,6 +210,8 @@ Chỉ khi có trả lời đồng ý mới viết luật Live v4 (quyết địn
 - Kho Extra: không có nhãn; không trang nào cấp phép (Tiki chưa có văn bản theo D-33); Hoàng Hà chỉ có điện thoại (dừng ở giới hạn thời gian) và gần như không có số sao, ngày đăng; mẫu A của Thế Giới Di Động không theo thời gian; tỷ lệ loại sản phẩm khác corpus.
 
 ## 15. Tái lập từ môi trường sạch (đã chạy trên máy SV1, Windows, Python 3.11.9)
+
+Ghi chú 26/10/2026: các lệnh dưới đây dùng mã đã lưu trữ ở tag `archive/pre-rollback-e13f25d`; chỉ chạy trên bản checkout của tag đó.
 
 ```text
 python -m venv .venv
@@ -306,7 +310,7 @@ Tổng: **973 sản phẩm, 20.726 review không nhãn, 19.270 review dùng đư
 
 **Giới hạn cần nói khi bảo vệ:** (1) không nguồn nào cấp phép; riêng Tiki, D-33 đã nói thu lớn hơn D10 cần văn bản cho phép — chưa có. (2) Đây không phải tập kiểm tra độc lập và chưa có nhãn; mọi dùng cho huấn luyện chờ D-39. (3) Thứ tự lấy mẫu A khác nhau giữa các nguồn (chỉ Tiki là "mới nhất"). (4) Tỷ lệ loại sản phẩm khác corpus: Tiki thiếu điện thoại, Hoàng Hà chỉ có điện thoại, Thế Giới Di Động ít phụ kiện — vì quota bỏ ở D-43 và mỗi loại được xét lần lượt đến khi hết giờ. (5) Nhãn `id_basis` của Hoàng Hà ghi `source_review_id` nhưng thực chất là mã băm nội dung (trang không có ID review).
 
-**Thu tiếp** (chỉ khi đã có cách dùng): chạy lại `python -X utf8 -I scripts/extra_pool.py collect configs/data/<nguồn>_extra_v1.yaml data main` — tiếp tục từ checkpoint, không gửi lại request đã gửi; muốn cân bằng loại sản phẩm thì cần một quyết định mới (xét luân phiên ba loại) trước khi chạy.
+**Thu tiếp** (chỉ khi đã có cách dùng; chỉ trên bản checkout của tag `archive/pre-rollback-e13f25d`): chạy lại `python -X utf8 -I scripts/extra_pool.py collect configs/data/<nguồn>_extra_v1.yaml data main` — tiếp tục từ checkpoint, không gửi lại request đã gửi; muốn cân bằng loại sản phẩm thì cần một quyết định mới (xét luân phiên ba loại) trước khi chạy.
 
 ### 17.5 Bộ dữ liệu công khai thay cho Lazada/Shopee (ứng viên, chưa dùng)
 

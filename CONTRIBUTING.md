@@ -11,9 +11,9 @@ source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Python 3.11; đủ cho data_facts.py và insight_data_facts.py; đúng phiên bản đã sinh các tệp facts
 ```
 
-`pyproject.toml` đã có (việc D02 trong [ROADMAP](docs/ROADMAP.md), một phần): hiện cài bằng `pip install -e ".[dev,eda]"`; khi D02 thêm extras `ml` và `serve` thì cài `pip install -e ".[ml,serve,dev]"` (xem IMPLEMENTATION_PLAN mục 3.1 và việc D02). Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).
+`pyproject.toml` chưa có (việc D02 trong [ROADMAP](docs/ROADMAP.md); bản làm sớm đã lưu trữ ở tag `archive/pre-rollback-e13f25d`). Khi D02 xong, cài bằng `pip install -e ".[ml,serve,dev]"` (xem IMPLEMENTATION_PLAN mục 3.1 và việc D02). Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).
 
-**Lưu ý Windows (D-35):** với Python 3.11, `pip install -e .` báo lỗi `UnicodeEncodeError` khi đường dẫn thư mục repo có chữ tiếng Việt (setuptools ghi tệp `.pth` theo bảng mã ANSI). Không cần cài editable: `pytest` đã tự thêm `src/` (`pythonpath` trong `pyproject.toml`), các script trong `scripts/` tự thêm `src/` vào `sys.path`; chỉ cần cài các gói ghim (`pip install pyyaml==6.0.3` và nhóm `dev` trong `pyproject.toml`). Tệp `.gitattributes` giữ LF cho JSON/YAML/Python để so hash facts từng byte trên Windows.
+**Lưu ý Windows (D-35):** với Python 3.11, `pip install -e .` báo lỗi `UnicodeEncodeError` khi đường dẫn thư mục repo có chữ tiếng Việt (setuptools ghi tệp `.pth` theo bảng mã ANSI). Bản làm sớm (đã lưu trữ) tránh lỗi này bằng `pythonpath = ["src"]` cho pytest và cho các script tự thêm `src/` vào `sys.path`; D02 cần chọn lại cách xử lý. Tệp `.gitattributes` giữ LF cho JSON/YAML/Python để so hash facts từng byte trên Windows.
 
 ## 2. Nhánh và commit
 
@@ -24,7 +24,7 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 
 ## 3. Trước khi mở pull request
 
-- `ruff check .`, `mypy src`, `pytest` đều xanh (CI chạy `pytest -q -m "not data and not java and not slow and not network"`; máy có `data/` hoặc Java thì chạy thêm các test đó).
+- `ruff check .`, `mypy src`, `pytest` đều xanh (khi D02 đã tạo lại `ci.yml`, CI chạy `pytest -q -m "not data and not java and not slow and not network"`; máy có `data/` hoặc Java thì chạy thêm các test đó).
 - `python -I scripts/validate_docs.py .` xanh nếu có sửa tài liệu.
 - Không có tệp dữ liệu, trọng số, khóa API, đầu ra notebook chứa văn bản review (`git status` sạch các tệp đó).
 - Thay đổi so với đặc tả đã ghi vào [reproducibility/decisions.md](reproducibility/decisions.md).
@@ -37,7 +37,7 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 3. Không mở Dev của ViSpamReviews và các tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live) trước tag `design-freeze`; không gán nhãn tập test VietTrust-Eval/VietTrust-Swap trước tag `insight-freeze` (G2a), không gán nhãn VietTrust-Live trước tag `design-freeze` (G2), và không chấm điểm bất kỳ tập test nào trước sự kiện Test; không chạy lại Test sau khi đã chạy. Khi gán nhãn VietTrust-Eval, không xem nhãn spam hay dự đoán của mô hình.
 4. Mọi số trong báo cáo phải truy được về run ID và commit.
 5. Trọng số và dự đoán lưu ở Kaggle Dataset riêng tư hoặc Drive giới hạn quyền, không lưu trong Git.
-6. Thu thập dữ liệu web: kho Extra chạy theo config trong `configs/data/` (sửa tự do; hash của config tự ghi vào mỗi lượt chạy, D-45); VietTrust-Live là tập Test nên luật chọn mẫu phải commit trước khi thu. Review thu được, checkpoint và bằng chứng nằm trong `data/` (không commit); trong Git chỉ có tệp facts chứa số đếm.
+6. Thu thập dữ liệu web: kho Extra chạy theo config trong `configs/data/` (sửa tự do; hash của config tự ghi vào mỗi lượt chạy, D-45; collector đã lưu trữ ở tag `archive/pre-rollback-e13f25d`, chỉ chạy trên bản checkout của tag); VietTrust-Live là tập Test nên luật chọn mẫu phải commit trước khi thu. Review thu được, checkpoint và bằng chứng nằm trong `data/` (không commit); trong Git chỉ có tệp facts chứa số đếm.
 
 ## 5. Phong cách code
 

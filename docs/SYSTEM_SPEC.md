@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design. Only the data layer of `src/reviewtrust/` (loaders, fold manifests, audits, collectors, annotation I/O) exists. At this time, there is no serving or web code (status updated 2026-10-25).
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design. At this time, there is no code in `src/reviewtrust/` and no serving or web code. The early data layer (loaders, fold manifests, audits, collectors, annotation I/O) is in the Git tag `archive/pre-rollback-e13f25d` (status updated 2026-10-26).
 
 This file controls runtime, API, UI, testing and deployment behavior.
 
@@ -38,8 +38,8 @@ reviewtrust-vn/
 ├── .github/                 # CI workflows, pull-request template
 ├── docs/                    # specification, PROJECT_GUIDE_VI, ROADMAP, IMPLEMENTATION_PLAN; data/ (dataset cards, data report), figures/ (EDA), annotation/, proposal/, course/, history/, writing/ (English writing policy)
 ├── src/reviewtrust/
-│   ├── data/                # loading and hash checks, schema map, product groups, manifests and folds, quality and duplicate audits, Live and Extra collectors (access guard, robots rules), annotation I/O (present)
-│   ├── text/                # normalization, informal lexicon, copy signal (present); segmentation, windows
+│   ├── data/                # loading and hash checks, schema map, product groups, manifests and folds, quality and duplicate audits, Live and Extra collectors (access guard, robots rules), annotation I/O
+│   ├── text/                # normalization, informal lexicon, copy signal, segmentation, windows
 │   ├── features/            # TF-IDF, handcrafted features
 │   ├── models/              # classical, M4, M5, losses
 │   ├── training/            # CV runner, final refit, run registry
@@ -50,11 +50,11 @@ reviewtrust-vn/
 │   ├── product/             # product report schema and orchestration
 │   └── serving/             # FastAPI app, schemas, bundle loader, rate limit
 ├── web/                     # index.html (product report), review.html, batch.html, model.html, about.html, css/, js/, vendor/, templates/
-├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml; present: annotation.yaml, live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
+├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml; annotation.yaml; present: live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
 ├── notebooks/               # Kaggle notebooks that only call src/
-├── scripts/                 # present: data_facts, insight_data_facts, make_folds, data_audit, candidate_pools, eda_train, diagnostic_cv, build_informal_lexicon, collect_live(_v2), extra_pool, shopee_extra, annotation_export/import, agreement, validate_docs; planned: presegment, build_bundle, smoke_test
-├── tests/                   # unit (present), api, e2e
-├── reproducibility/         # present: DATA_FACTS.json, INSIGHT_DATA_FACTS.json, LIVE*_FACTS.json, *_EXTRA_V1_FACTS.json, DATA_AUDIT.json, CANDIDATE_POOLS.json, diagnostics/, folds.md, decisions.md; later agreement, runs, metrics, freeze, release
+├── scripts/                 # present: data_facts, insight_data_facts, collect_live, validate_docs; planned: make_folds, annotation_export/import, agreement, presegment, build_bundle, smoke_test; archived (Git tag `archive/pre-rollback-e13f25d`): collect_live_v2, extra_pool, shopee_extra, data_audit, candidate_pools, eda_train, diagnostic_cv, build_informal_lexicon
+├── tests/                   # unit, api, e2e
+├── reproducibility/         # present: DATA_FACTS.json, INSIGHT_DATA_FACTS.json, LIVE*_FACTS.json, *_EXTRA_V1_FACTS.json, DATA_AUDIT.json, CANDIDATE_POOLS.json, folds.md, decisions.md; later agreement, runs, metrics, freeze, release
 ├── docs/annotation/         # VietTrust-Eval annotation guideline (present)
 ├── Dockerfile  pyproject.toml  requirements.lock
 └── data/ models/            # git-ignored

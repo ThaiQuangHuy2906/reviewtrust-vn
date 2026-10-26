@@ -148,7 +148,7 @@ def recent_text_reviews(client: Client, pid: int, raw_dir: Path) -> list[dict]:
 def collect(out: Path, facts_path: Path) -> None:
     """Apply the D11 rule, write the private set to `out` and the public counts to `facts_path`."""
     if (out / "viettrust_live.json").exists():   # v1 is frozen (DATA_SPEC §15.6); a new collection is a new version
-        sys.exit(f"refusing to overwrite the frozen {out / 'viettrust_live.json'}; use scripts/collect_live_v2.py")
+        sys.exit(f"refusing to overwrite the frozen {out / 'viettrust_live.json'}; the v2/v3 collector is in the Git tag archive/pre-rollback-e13f25d")
     client, raw = Client(), out / "raw"
     started = dt.datetime.now(TZ)
     products: list[dict] = []

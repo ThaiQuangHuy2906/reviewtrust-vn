@@ -1,6 +1,6 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 25/10/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 26/10/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 
@@ -238,9 +238,11 @@ Mỗi việc ghi: **mã ROADMAP · tên · người · mức**, rồi các bư�
 
 Thứ tự trong tuần: T02, D10 (đã xong) ưu tiên sớm; D02 trước mọi việc code; D01, D08, D09, D13 (đã xong); A01 (đã xong), A02 cuối tuần.
 
-#### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT — đạt điều kiện xong (kiểm 25/10/2026); còn bước 2 (bắt buộc CI xanh) và bước 3
+#### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT
 
-**Hiện trạng:** repo private, có 2 cộng tác viên; `main` bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin; chưa bật bắt buộc CI xanh; chỉ có Issue #1, chưa có issue cho các việc khác.
+**Trạng thái (kiểm 26/10/2026):** một phần. Bước 1 xong. Bước 2: đã bắt buộc pull request, chưa bắt buộc CI xanh. Bước 3 chưa làm.
+
+**Hiện trạng:** repo private, có 2 cộng tác viên (một quyền admin, một quyền write; chưa xác nhận tài khoản quyền write là của SV2); `main` bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin, cấm force push và xóa nhánh; chưa bật bắt buộc CI xanh; chỉ có Issue #1 (đã đóng); chưa có nhãn mốc/mức (chỉ có nhãn mặc định của GitHub); GitHub Project chưa kiểm chứng. Sau cleanup chỉ còn check `validate` (workflow `docs`); chỉ bắt buộc thêm check `test` sau khi D02 tạo lại `ci.yml`, nếu không mọi PR sẽ bị khóa. Các bước cài đặt cần quyền admin của repo.
 
 1. Repo `reviewtrust-vn` để **Private**; mời người còn lại (và thầy nếu thầy cần).
 2. Settings → Branches → bảo vệ `main`: bắt buộc pull request (0 lượt duyệt, D-47), bắt buộc CI xanh.
@@ -252,18 +254,42 @@ Thứ tự trong tuần: T02, D10 (đã xong) ưu tiên sớm; D02 trước mọ
 
 Kết luận: Tiki được phép có điều kiện (VietTrust-Live tối đa 20 sản phẩm, 300 review), Shopee không (`decisions.md` mục ROADMAP D10). Các lần thu thập sau có quyết định riêng: Live v2, v3 (D-33, D-34); kho phát triển không nhãn (D-40 đến D-44, việc D14).
 
-#### D02 · Khung repo, phụ thuộc, CI · SV2 · TT — một phần (24/10/2026, D-35)
+#### D02 · Khung repo, phụ thuộc, CI · SV2 · TT
 
-**Đã có:** `pyproject.toml` (Python ≥ 3.11; lõi `pandas==3.0.5`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `scipy==1.17.1`, `pyyaml`; extras `dev`, `eda`; marker `data`, `java`, `slow`, `network`; ruff line-length 110; mypy strict cho `src/`), khung `src/reviewtrust/` (`constants.py`, `paths.py`, `data/`, `text/`), `.github/workflows/ci.yml` (ruff, `mypy src`, pytest không cần dữ liệu riêng, Java hay mạng).
+**Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 (D-35) đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
-**Còn lại:**
+**Bản làm sớm đã lưu trữ (tham khảo; nhóm tự làm lại phần này):** `pyproject.toml` (Python ≥ 3.11; lõi `pandas==3.0.5`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `scipy==1.17.1`, `pyyaml`; extras `dev`, `eda`; marker `data`, `java`, `slow`, `network`; ruff line-length 110; mypy strict cho `src/`), khung `src/reviewtrust/` (`constants.py`, `paths.py`, `data/`, `text/`), `.github/workflows/ci.yml` (ruff, `mypy src`, pytest không cần dữ liệu riêng, Java hay mạng).
 
-1. Thêm extras khi việc cần đến: `ml` (`torch`, `transformers`, `tokenizers`, `sentencepiece`, `huggingface_hub`), `serve` (`fastapi`, `uvicorn`, `pydantic>=2`, `python-multipart`, `httpx`), `e2e` (`playwright`, `locust`; chỉ chạy trên máy); thêm `lightgbm`, `safetensors`, `py_vncorenlp==0.1.4` vào lõi.
+**Các bước tự làm:**
+
+1. Tạo `pyproject.toml` (package `reviewtrust`, `src/` layout, Python 3.11) với phụ thuộc lõi và các nhóm tùy chọn (extras):
+   - lõi: `pandas==3.0.5`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `scipy==1.17.1`, `lightgbm`, `pyyaml`, `safetensors`, `py_vncorenlp==0.1.4`;
+   - `ml`: `torch`, `transformers`, `tokenizers`, `sentencepiece`, `huggingface_hub`;
+   - `serve`: `fastapi`, `uvicorn`, `pydantic>=2`, `python-multipart`, `httpx` (cần cho `TestClient`);
+   - `dev`: `pytest`, `ruff`, `mypy`, `build`;
+   - `e2e` (chỉ chạy trên máy, không chạy trong CI chính): `playwright`, `locust`.
 2. Ghim phiên bản `torch`, `transformers`, `tokenizers`, `lightgbm` bằng bản ổn định mới nhất tại thời điểm làm **mà cả ba xương sống nạp được**. Model card BamiBERT ghi ví dụ "Using transformers<=5.5.0" (REFERENCES V20). Trước khi chốt, chạy một script nhỏ nạp cả ba tokenizer và ba mô hình ở revision đã ghim, kiểm PhoBERT dùng tokenizer Python (`PhobertTokenizer`, `use_fast=False`) và mã hóa đúng một câu đã tách từ. Nếu một phiên bản không thỏa cả ba, chọn phiên bản cũ hơn thỏa cả ba. Mọi bản ghim phải có wheel cho **CPython 3.11** (máy cá nhân, CI, Docker) **và 3.13** (Kaggle, mục 3.2) — kiểm bằng `pip install --dry-run --ignore-installed --only-binary=:all: --python-version 3.13 --platform manylinux_2_28_x86_64 --target <thư-mục-tạm> <danh-sách-ghim>` rồi lặp lại với `--python-version 3.11`; numpy 2.5 trở lên cần Python ≥ 3.12 nên không dùng (quyết định D-32). Sinh `requirements.lock` (`pip freeze` trong venv sạch có `.[ml,serve,dev]`), tạo `requirements-kaggle.txt` (mục 3.2) và ghi lý do chọn phiên bản vào `decisions.md`.
 3. Lấy **revision** (commit sha trên Hugging Face, ví dụ `huggingface_hub.model_info(id).sha`) của `vinai/phobert-base`, `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` và ghi vào `configs/backbones.yaml` ngay ở việc này, để mọi việc sau (D07, N01, N02) dùng cùng revision.
-4. CI: khi có extra `ml`, cài `torch` bản CPU (`pip install torch==<bản ghim> --index-url https://download.pytorch.org/whl/cpu`) rồi `pip install -e ".[ml,serve,dev]"`.
+4. Tạo khung thư mục theo SYSTEM_SPEC §1.1 với `__init__.py`, `constants.py`, `paths.py` (mục 4.1), `tests/` với một test kiểm tra `LABELS` và `PAIRS` (30 phần tử, đúng thứ tự).
+5. Thêm workflow `.github/workflows/ci.yml`: Python 3.11; cài `torch` bản **CPU** (`pip install torch==<bản ghim> --index-url https://download.pytorch.org/whl/cpu`) rồi `pip install -e ".[ml,serve,dev]"`; chạy `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow"`. Giữ `docs.yml` hiện có.
 
+**Kiểm tra:** `pip install -e ".[ml,serve,dev]"`, `ruff check .`, `mypy src`, `pytest -q -m "not data and not java"`.
 **Xong khi:** CI xanh trên `main`; `configs/backbones.yaml` có đủ ba revision; `requirements.lock` sinh từ venv sạch.
+
+**Câu lệnh cho AI:**
+
+```text
+Việc D02. Đọc SYSTEM_SPEC §1.1, CONTRIBUTING §1 và §5, mục 3.2 và 4.1 của docs/IMPLEMENTATION_PLAN.md.
+Tạo pyproject.toml (setuptools, src layout, package reviewtrust, Python 3.11) với phụ thuộc lõi và extras
+"ml", "serve", "dev", "e2e" đúng danh sách tôi đưa: <dán danh sách phụ thuộc đã ghim>.
+Tạo khung thư mục src/reviewtrust/ theo SYSTEM_SPEC §1.1 (mỗi thư mục có __init__.py rỗng),
+src/reviewtrust/constants.py và paths.py đúng mục 4.1, tests/test_constants.py,
+configs/backbones.yaml (ba xương sống: hf_id, revision, segmented, licence),
+.github/workflows/ci.yml (torch CPU từ index của PyTorch, rồi pip install -e ".[ml,serve,dev]";
+ruff, mypy src, pytest -m "not data and not java and not slow").
+Đăng ký các marker data, java, slow trong pyproject.toml. Cấu hình ruff (line-length 110) và mypy (strict cho src/).
+Không thêm thư viện ngoài danh sách.
+```
 
 #### D01 · Tải ViSpamReviews, kiểm sự thật dữ liệu · SV1 · TT — đã xong (SV1 xác nhận; tái sinh giống từng byte trong `.venv` theo D-32)
 
@@ -285,9 +311,11 @@ Sinh cùng lệnh của D08; hash khớp DATA_SPEC §14.2, §14.6 (kiểm lại 
 
 Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_GAN_NHAN.md) thêm mục 11 (VietTrust-Anchor, D-31): cả hai đọc lại mục 11 trước A06. Sửa hướng dẫn thì tăng phiên bản, ghi `decisions.md` và `CHANGELOG.md`; hướng dẫn đóng băng trước khi gán nhãn tập test.
 
-#### A02 · Công cụ gán nhãn chạy trên máy · SV2 · TT — phần lớn đã xong (24/10/2026)
+#### A02 · Công cụ gán nhãn chạy trên máy · SV2 · TT
 
-**Đã có (có test):** `scripts/annotation_export.py <task> <subset> data` (task/subset: `aspect calib|dev|test`, `type dev|test`, `match dev|test`, `spam live`; tệp test cần tag `insight-freeze`, lượt spam cần `design-freeze`), `scripts/annotation_import.py <task> <subset> <người> <export.json> data` (đổi offset UTF-16 → code point, kiểm khớp văn bản, không ghi đè), `scripts/agreement.py <lượt> data` (κ, pair F1, ghi `reproducibility/agreement/<lượt>.json`), `data/annotation_io.py`, `data/annotations.py`, `data/eval_sets.py` (`exclude_eval_rows` loại cả dòng Anchor).
+**Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
+
+**Bản làm sớm đã lưu trữ (giao diện tham khảo; nhóm tự làm lại cả code và test):** `scripts/annotation_export.py <task> <subset> data` (task/subset: `aspect calib|dev|test`, `type dev|test`, `match dev|test`, `spam live`; tệp test cần tag `insight-freeze`, lượt spam cần `design-freeze`), `scripts/annotation_import.py <task> <subset> <người> <export.json> data` (đổi offset UTF-16 → code point, kiểm khớp văn bản, không ghi đè), `scripts/agreement.py <lượt> data` (κ, pair F1, ghi `reproducibility/agreement/<lượt>.json`), `data/annotation_io.py`, `data/annotations.py`, `data/eval_sets.py` (`exclude_eval_rows` loại cả dòng Anchor).
 
 **Cách chạy Label Studio** (không đưa dữ liệu lên dịch vụ nào):
 
@@ -295,29 +323,91 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 - đặt `LABEL_STUDIO_BASE_DATA_DIR` vào `data/annotations/labelstudio/` (Git bỏ qua) trước `label-studio start`;
 - **mỗi người một bản Label Studio trên máy mình**: bản cộng đồng cho người dùng cùng một bản xem chú thích của nhau, mất tính gán nhãn mù.
 
-**Còn lại:** xuất → gán thử 5 câu tự viết (có emoji, chuỗi NFD, hai span) trong Label Studio thật → nhập ra JSONL đúng hướng dẫn §8.
+**Các bước tự làm:**
+
+1. `scripts/annotation_export.py --task {aspect,match,type} --subset {calib,dev,test} --annotator SV1` (`calib` = 50 bình luận UIT-ViSD4SA Train của vòng hiệu chỉnh, chọn bằng seed 2026 theo hướng dẫn gán nhãn §7): tạo tệp nhập cho Label Studio từ manifest, **chỉ** gồm văn bản review, tên và danh mục sản phẩm (lượt khớp sản phẩm: trộn mục `own` và `swap` bằng seed cố định, ẩn cột `pairing`). Không xuất nhãn spam, không xuất dự đoán.
+2. Cấu hình giao diện Label Studio: lượt khía cạnh dùng `<Labels>` 30 nhãn `ASPECT#POLARITY` trên `<Text>`; lượt khớp dùng `<Choices>` `MATCH/MISMATCH/NONE`; lượt loại sản phẩm dùng `<Choices>` theo danh sách loại của hướng dẫn §10.
+3. `scripts/annotation_import.py`: đọc tệp xuất JSON của Label Studio, ghi JSON Lines đúng định dạng hướng dẫn §8 vào `data/annotations/`. **Lưu ý offset:** trình duyệt đếm vị trí theo UTF-16, còn hướng dẫn dùng vị trí theo code point Unicode; emoji chiếm 2 đơn vị UTF-16. Script phải đổi offset và kiểm `raw_text[start:end]` khớp đoạn được chọn; lệch thì báo lỗi, không tự sửa.
+4. `data/eval_sets.py`: `load_eval_manifest`, `load_swap_manifest`, `sample_product_order()` (tính `product_index` cho tệp `products.<người>.jsonl` theo hướng dẫn §8; kiểm khớp manifest), `load_anchor_manifest` và `exclude_eval_rows` (loại cả dòng VietTrust-Anchor, DATA_SPEC §16.3), kèm test cho bộ lọc.
+
+Seed của vòng hiệu chỉnh là 2026 (hướng dẫn gán nhãn §7). Seed cho các lượt trộn (khớp sản phẩm, spam) do nhóm chọn khi làm A02, ghi vào `configs/annotation.yaml` và `decisions.md`; các seed của bản làm sớm (2029, 2030) chỉ để tham khảo.
+
+**Kiểm tra:** test đổi offset với chuỗi có emoji (ví dụ "Pin 😍 trâu", nhãn ở "trâu"), chuỗi NFD, chuỗi có hai span.
+**Xong khi:** xuất → gán thử 5 câu tự viết (có emoji, chuỗi NFD, hai span) trong Label Studio thật → nhập ra JSONL đúng hướng dẫn §8; test xanh.
+
+**Câu lệnh cho AI:**
+
+```text
+Việc A02. Đọc docs/annotation/HUONG_DAN_GAN_NHAN.md §8 và §10, DATA_SPEC §14.3.
+Viết scripts/annotation_export.py và scripts/annotation_import.py cho Label Studio (JSON import/export).
+Export chỉ chứa: id mục, văn bản review (đọc từ dữ liệu gốc qua row_id), tên và danh mục sản phẩm.
+Lượt match: trộn mục own và swap bằng numpy.random.default_rng(<seed trong configs/annotation.yaml>),
+không đưa trường pairing vào tệp import.
+Import: đổi offset UTF-16 của Label Studio sang offset code point, kiểm raw_text[start:end] khớp,
+ghi JSONL theo §8 (không chứa văn bản review). Viết tests/test_annotation_io.py với câu tự viết có emoji.
+Thêm data/eval_sets.py: load_eval_manifest, load_swap_manifest (kiểm SHA-256 với DATA_SPEC §14.2/§14.6),
+sample_product_order (thứ tự rút mẫu 40 sản phẩm đúng như scripts/insight_data_facts.py, kiểm khớp manifest;
+dùng để ghi product_index), load_anchor_manifest, exclude_eval_rows (loại cả dòng VietTrust-Anchor);
+test bằng manifest giả.
+```
 
 #### D14 · VietTrust-Extra v1, kho phát triển không nhãn · SV1 · MR — đã chạy 24–25/10/2026 (D-40 đến D-44)
 
 Không thuộc kế hoạch gốc; nhóm yêu cầu làm giàu dữ liệu. **Kết quả:** Tiki 151 sản phẩm / 3.792 review, Thế Giới Di Động 394 / 5.768, Hoàng Hà 428 / 11.166 — tổng 20.726 review không nhãn (19.270 sau audit), mỗi nguồn một lô 100 ứng viên gán nhãn (nhãn trống); Shopee, Lazada, FPT Shop, CellphoneS không thu (lý do trong D-40, D-41). Chi tiết: [DATA_UPGRADE_VI §17](data/DATA_UPGRADE_VI.md#17-viettrust-extra-v1-nhiều-nguồn-24102026-d-41), [DATASET_CARDS](data/DATASET_CARDS.md) B3–B6.
 
-**Quy trình cho một nguồn (D-45):** viết hoặc sửa `configs/data/<nguồn>_extra_v1.yaml` → `python -X utf8 -I scripts/extra_pool.py collect CONFIG data main` (pilot `… pilot` nếu muốn thử trước; chạy lại thì tiếp tục từ checkpoint) → `audit`, `facts`, `finalize CONFIG data main <tag>`, `export-annotation CONFIG data main 100`. Code tự đọc robots.txt, giữ nhịp, dừng khi gặp 401/403, thử thách, màn đăng nhập, URL bị robots chặn; không đăng nhập, cookie, proxy, giải CAPTCHA hay giả chữ ký. Không cần commit hay ghi quyết định trước khi chạy: hash của config tự ghi vào bản ghi lượt chạy.
+**Quy trình cho một nguồn (D-45; mã thu thập đã lưu trữ ở tag `archive/pre-rollback-e13f25d`, lệnh dưới đây chỉ chạy trên bản checkout của tag đó):** viết hoặc sửa `configs/data/<nguồn>_extra_v1.yaml` → `python -X utf8 -I scripts/extra_pool.py collect CONFIG data main` (pilot `… pilot` nếu muốn thử trước; chạy lại thì tiếp tục từ checkpoint) → `audit`, `facts`, `finalize CONFIG data main <tag>`, `export-annotation CONFIG data main 100`. Code tự đọc robots.txt, giữ nhịp, dừng khi gặp 401/403, thử thách, màn đăng nhập, URL bị robots chặn; không đăng nhập, cookie, proxy, giải CAPTCHA hay giả chữ ký. Không cần commit hay ghi quyết định trước khi chạy: hash của config tự ghi vào bản ghi lượt chạy.
 
 **Ràng buộc còn hiệu lực:** kho không bao giờ là Dev/Test/holdout; dùng để huấn luyện thì chờ D-39; review, checkpoint, bằng chứng quan sát ở `data/` (không commit).
 
 ### Tuần 5 (26–31/10) — G0: dữ liệu, fold, tiền xử lý, EDA
 
-#### D03 · Bộ nạp dữ liệu và nhóm sản phẩm · SV1 · TT — đã xong (24/10/2026, D-35)
+#### D03 · Bộ nạp dữ liệu và nhóm sản phẩm · SV1 · TT
 
-`data/vispam.py` (`load_benchmark` mặc định chỉ đọc Train, không trả cột `clean_*`), `data/groups.py`, `data/visd4sa.py`; `tests/test_data_real.py` (marker `data`) khớp DATA_SPEC §5.1, §6 (1.637 nhóm / 1.684 sản phẩm Train), §13.2.
+**Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 (D-35) đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
-#### D04 · Bốn fold manifest · SV1 · TT — đã xong (24/10/2026)
+**Bản làm sớm đã lưu trữ (tham khảo, không tính là xong):** `data/vispam.py` (`load_benchmark` mặc định chỉ đọc Train, không trả cột `clean_*`), `data/groups.py`, `data/visd4sa.py`; `tests/test_data_real.py` (marker `data`) khớp DATA_SPEC §5.1, §6 (1.637 nhóm / 1.684 sản phẩm Train), §13.2.
 
-`data/manifests.py`, `scripts/make_folds.py`; SHA-256 trong [`reproducibility/folds.md`](../reproducibility/folds.md); số dòng mỗi lớp của fold nhóm khớp `group_fold_support` trong `DATA_FACTS.json`. **Không bao giờ sinh lại fold**: script chỉ kiểm, từ chối ghi đè tệp khác.
+1. `data/vispam.py`: đọc ba tệp `full_meta_data/preprocessed/{train,dev,test}.csv` **trực tiếp từ zip** (bỏ `__MACOSX/`, `.DS_Store`) **hoặc** từ thư mục chứa ba tệp đã giải nén (trường hợp Kaggle), `keep_default_na=False`; ánh xạ cột theo DATA_SPEC §3; `row_id = "{split}:{chỉ số dòng}"`; `product_key` = `link` bỏ query string và khoảng trắng; `platform` từ tên miền; kiểm hash DATA_SPEC §2 trước khi đọc (hash zip nếu đọc từ zip; luôn kiểm hash từng tệp CSV).
+2. `data/groups.py`: `product_groups(train_df)` theo DATA_SPEC §6.
+3. `data/visd4sa.py`: đọc JSON Lines, giữ nguyên chia tập, gom nhãn mức bình luận; đếm span có offset sai nhưng vẫn giữ nhãn của chúng (DATA_SPEC §13.4).
+4. Tests với dữ liệu thật đánh dấu `@pytest.mark.data` (chạy local, bỏ qua trên CI): số dòng và số nhãn khớp DATA_SPEC §5.1; 1.637 nhóm cho 1.684 sản phẩm Train, nhóm lớn nhất 19 sản phẩm; UIT-ViSD4SA khớp bảng §13.2. Test đơn vị trên CI dùng DataFrame giả.
+5. `load_benchmark` mặc định chỉ đọc Train, có tham số `with_labels=False` cho việc kiểm Dev/Test không nhãn (chỉ đếm và hash), và không trả các cột `clean_*` trừ khi dùng cho R1 (độ lệch đã ghi ở D-35; AGENTS quy tắc 3 và 10).
 
-#### D05 · Tiền xử lý · SV2 · TT — một phần (24/10/2026): `text/normalize.py`, `text/copy_signal.py`, `text/informal.py` đã có; còn bước 2 (VnCoreNLP), 5 (cache) và `clauses_v1`
+**Kiểm tra:** `pytest -q -m data` (trên máy có `data/`), `pytest -q -m "not data and not java"` (CI).
+**Xong khi:** mọi số khớp đặc tả.
 
-1. Đã có: `text/normalize.py` (`project_light_v1` bước 1–3, `has_letter`, bỏ dấu), `text/copy_signal.py`, `text/informal.py`. Còn: `tone_normalize`, `text/segment.py`, `text/units.py`, `text/windows.py`, `text/clauses.py` theo bảng 4.2.
+**Câu lệnh cho AI:**
+
+```text
+Việc D03. Đọc DATA_SPEC §2, §3, §5.1, §6, §13 và AGENTS quy tắc 1–5.
+Viết src/reviewtrust/data/vispam.py (load_benchmark, load_raw, verify_fingerprints, DataIntegrityError),
+data/groups.py (product_groups: chép đúng thuật toán union-find và nhãn chuỗi của scripts/data_facts.py, trả pd.Series nhãn nhóm theo dòng),
+data/visd4sa.py (load_visd4sa, AspectComment, Span).
+Đọc CSV từ zip bằng zipfile, hoặc từ thư mục chứa ba CSV đã giải nén (Kaggle), bằng pandas.read_csv(..., keep_default_na=False);
+luôn kiểm SHA-256 từng CSV theo DATA_SPEC §2; không dropna, không drop_duplicates.
+load_benchmark mặc định chỉ đọc Train; with_labels=False cho kiểm Dev/Test không nhãn; không trả cột clean_* trừ khi dùng cho R1 (D-35).
+Tests: unit test trên dữ liệu giả (CI) và tests/test_data_real.py đánh dấu @pytest.mark.data
+kiểm đúng các số trong DATA_SPEC §5.1, §6 (1.637 nhóm/1.684 sản phẩm Train, max 19 sản phẩm/nhóm), §13.2.
+Đăng ký marker "data" và "java" trong pyproject.toml.
+```
+
+#### D04 · Bốn fold manifest · SV1 · TT
+
+**Trạng thái (26/10/2026):** chưa làm (mã). Bốn manifest đã được sinh một lần ngày 24/10/2026 và được giữ nguyên; hash nằm trong [`reproducibility/folds.md`](../reproducibility/folds.md).
+
+**Bản làm sớm đã lưu trữ:** `data/manifests.py`, `scripts/make_folds.py`; số dòng mỗi lớp của fold nhóm khớp `group_fold_support` trong `DATA_FACTS.json`.
+
+1. `data/manifests.py`: `make_fold_manifests` theo đúng bảng ML_SPEC §5.1 (`StratifiedKFold` và `StratifiedGroupKFold`, `shuffle=True`, `random_state=42`; nhóm = nhãn nhóm của `product_groups`; X, y theo đúng thứ tự dòng của tệp Train) với **scikit-learn 1.9.1** (phiên bản đã sinh `DATA_FACTS.json`); `inner_split` theo ML_SPEC §5.4.
+2. `scripts/make_folds.py`: sinh 4 manifest vào **một thư mục tạm** (không phải `data/manifests/`), in hash; so với cột Assignments SHA-256 và số dòng mỗi lớp mỗi fold trong `reproducibility/folds.md`. Không ghi lại `reproducibility/folds.md`.
+3. Test: không nhóm sản phẩm nào nằm ở hai fold của manifest nhóm; chạy hai lần ra cùng hash; số dòng mỗi lớp mỗi fold của `gcv3_product` và `gcv5_product` khớp **chính xác** `group_fold_support` trong `DATA_FACTS.json`. Lệch là dấu hiệu nhãn nhóm hoặc thứ tự dòng khác `scripts/data_facts.py`: sửa code, không sửa số.
+
+**Xong khi:** bốn hash trùng `reproducibility/folds.md` (đóng băng ngày 24/10/2026); chạy hai lần ra cùng hash; không ghi đè bốn manifest hay `folds.md`. **Không bao giờ sinh lại fold** vào `data/manifests/`.
+
+#### D05 · Tiền xử lý · SV2 · TT
+
+**Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 của `text/normalize.py` (`project_light_v1` bước 1–3, `has_letter`, bỏ dấu), `text/copy_signal.py`, `text/informal.py` đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. `text/informal.py` và bước bỏ dấu không thuộc D05: chúng phục vụ việc đếm độ phủ và N18 (D-37, ML_SPEC §11).
+
+1. `text/normalize.py` (`project_light_v1` bước 1–3, `tone_normalize`, `has_letter`), `text/segment.py`, `text/units.py`, `text/windows.py`, `text/copy_signal.py`, `text/clauses.py` theo bảng 4.2.
 2. `Segmenter`: tải jar và mô hình VnCoreNLP từ commit cố định, kiểm SHA-256, chỉ nạp `wseg`, đường dẫn tuyệt đối, khóa luồng; ghi phiên bản và hash vào `configs/text/segmenter.yaml`.
 3. `pack_windows` và `select_window_indices` đúng ML_SPEC §6.2 (ví dụ `J=6, K=3` → `[0, 3, 5]`; `K=1` → `[0]`).
 4. `clauses_v1` đúng ML_SPEC §16.4, giữ bản đồ offset về văn bản gốc.
@@ -330,8 +420,7 @@ Không thuộc kế hoạch gốc; nhóm yêu cầu làm giàu dữ liệu. **K�
 
 ```text
 Việc D05. Đọc DATA_SPEC §9.1, ML_SPEC §4.3, §6.0, §6.2, §16.4, SYSTEM_SPEC §8 (Unit — text), §9.1.
-normalize.py và copy_signal.py đã có (giữ nguyên tên hàm, thêm tone_normalize); viết segment.py, units.py,
-windows.py, clauses.py theo bảng 4.2 của docs/IMPLEMENTATION_PLAN.md.
+Viết các module trong src/reviewtrust/text/ theo bảng 4.2 của docs/IMPLEMENTATION_PLAN.md.
 Segmenter bọc py_vncorenlp 0.1.4: chỉ annotators=["wseg"], đường dẫn tuyệt đối, threading.Lock,
 khôi phục thư mục làm việc sau khi khởi tạo (constructor của py_vncorenlp gọi os.chdir).
 select_window_indices dùng công thức q_t = floor(t*(J-1)/(K-1) + 0.5), có trường hợp J<=K và K=1.
@@ -340,12 +429,18 @@ clauses_v1 trả cả offset trên văn bản chuẩn hóa và offset trên văn
 Viết test đủ các ca liệt kê; test Segmenter thật đánh dấu @pytest.mark.java.
 ```
 
-#### D06 · EDA chỉ trên Train · SV1 · TT — bản script đã có (24/10/2026)
+#### D06 · EDA chỉ trên Train · SV1 · TT
 
-1. Đã có: `scripts/eda_train.py` sinh 9 hình và `eda_summary.json` trong `docs/figures/` (chỉ Train của hai corpus, không có văn bản review; lệnh ở [DATA_UPGRADE_VI §15](data/DATA_UPGRADE_VI.md#15-tái-lập-từ-môi-trường-sạch-đã-chạy-trên-máy-sv1-windows-python-3119)).
-2. Còn lại: SV1 duyệt hình, chọn hình cho báo cáo tiến độ 1 (tuần 6). Ví dụ minh họa (nếu có) phải qua `exclude_eval_rows`, che số điện thoại, URL, tên shop và được diễn đạt lại.
+**Trạng thái (26/10/2026):** chưa làm. Script và 9 hình làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
-**Xong khi:** hình đã duyệt; không có văn bản thô trong Git.
+**Bản làm sớm đã lưu trữ (không tính là xong):** `scripts/eda_train.py` đã sinh 9 hình và `eda_summary.json` (trước ở `docs/figures/`, nay chỉ còn trong tag; chỉ Train của hai corpus, không có văn bản review; lệnh ở [DATA_UPGRADE_VI §15](data/DATA_UPGRADE_VI.md#15-tái-lập-từ-môi-trường-sạch-đã-chạy-trên-máy-sv1-windows-python-3119)).
+
+1. Notebook `notebooks/eda_train.ipynb` chỉ gọi hàm trong `src/`; vẽ đủ các hình DATA_SPEC §8 và phân bố khía cạnh UIT-ViSD4SA Train; lưu hình (PNG, không có văn bản review) vào `docs/figures/`.
+2. Mọi bảng ví dụ đi qua `exclude_eval_rows`; che số điện thoại, URL, tên shop; ví dụ theo lớp được diễn đạt lại thay vì chép.
+3. Xóa output notebook trước khi commit.
+4. Chọn hình cho báo cáo tiến độ 1 (tuần 6).
+
+**Xong khi:** hình đủ và đã duyệt; không có văn bản thô trong Git.
 
 #### D07 · Tỉ lệ đủ điều kiện ngữ cảnh · SV1 · MT
 
@@ -353,7 +448,7 @@ Tính `E(x)` (DATA_SPEC §10) cho cả ba xương sống trên Train; ghi số v
 
 #### A03 · Vòng hiệu chỉnh gán nhãn · SV1 + SV2 · TT
 
-1. Rút 50 bình luận UIT-ViSD4SA **Train** bằng seed 2026 (hướng dẫn gán nhãn §7; cách rút đã ghi trong `configs/annotation.yaml`, mục `calibration`) và xuất bằng công cụ A02: `python -X utf8 -I scripts/annotation_export.py aspect calib data`.
+1. Rút 50 bình luận UIT-ViSD4SA **Train** bằng seed 2026 (hướng dẫn gán nhãn §7). Khi làm A02, nhóm ghi cách rút cụ thể vào `configs/annotation.yaml`; bản làm sớm của tệp này đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. Sau đó xuất bằng công cụ A02 cho tập `calib` (`--task aspect --subset calib`).
 2. Hai người gán độc lập; `scripts/agreement.py` tính pair F1 của mỗi người so với nhãn gốc và κ giữa hai người.
 3. Pair F1 dưới 0,7 → thảo luận, làm thêm một vòng (DATA_SPEC §14.3 bước 3).
 4. `scripts/agreement.py calib data` ghi `reproducibility/agreement/calib.json`; tóm tắt vào `reproducibility/agreement.md`. Con số này là **mốc tham chiếu của người gán** cho RQ4, không phải cận trên của F1 mô hình (D-36).
@@ -836,13 +931,13 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 ### 9.1 Lệnh hay dùng
 
 ```bash
-pip install -e ".[dev,eda]"                 # cài package; Windows + đường dẫn có chữ tiếng Việt: bỏ bước này (D-35), pytest đã có pythonpath=src
-ruff check . && mypy src && pytest -q -m "not data and not java and not slow and not network"   # đúng như CI, trước khi mở PR
+pip install -e ".[ml,serve,dev]"            # sau D02 (hiện chưa có pyproject.toml); Windows + đường dẫn có chữ tiếng Việt: xem CONTRIBUTING (D-35)
+ruff check . && mypy src && pytest -q -m "not data and not java and not slow and not network"   # trước khi mở PR (sau D02; CI chạy lệnh này khi D02 tạo lại ci.yml)
 pytest -q -m data                           # test trên dữ liệu thật (chỉ máy có data/)
 pytest -q -m java                           # test tách từ thật (cần Java 17)
 python -X utf8 -I scripts/validate_docs.py .     # kiểm tài liệu
-python -X utf8 -I scripts/make_folds.py data/raw/vispamdetection data/manifests reproducibility/folds.md   # D04 đã chạy: chỉ kiểm lại, không ghi đè
-python -X utf8 -I scripts/data_audit.py ...      # audit, EDA, kho Extra: lệnh đầy đủ ở docs/data/DATA_UPGRADE_VI.md §15, §17
+python -X utf8 -I scripts/make_folds.py data/raw/vispamdetection <thư-mục-tạm> <thư-mục-tạm>/folds.md   # D04 (nhóm tự viết lại): chỉ ghi ra thư mục tạm, so hash với reproducibility/folds.md; không ghi vào data/manifests/
+python -X utf8 -I scripts/data_audit.py ...      # đã lưu trữ ở tag archive/pre-rollback-e13f25d (audit, EDA, kho Extra); lệnh đầy đủ ở docs/data/DATA_UPGRADE_VI.md §15, §17
 python -m build                             # tạo wheel cho Kaggle
 VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:create_app --reload   # chạy API local (bash)
 # PowerShell: $env:VIETTRUST_BUNDLE="models/bundles/<id>"; uvicorn --factory reviewtrust.serving.app:create_app --reload

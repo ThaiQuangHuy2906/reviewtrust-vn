@@ -283,6 +283,37 @@ Template for a new entry:
 - Affects: `docs/IMPLEMENTATION_PLAN.md` A03 step 1, `docs/PROJECT_SPEC.md` §12.
 - Evidence: the usage text of `scripts/annotation_export.py` (lines 3–5) and the "Đã có" list of IMPLEMENTATION_PLAN A02.
 
+### Cleanup 2026-10-26 — Selective rollback to the week-4 implementation state (no decision number)
+- Date / owner: 2026-10-26 / Thái Quang Huy (request, approval and delegation of the open choices), implemented with an AI coding assistant. This entry has no D-number. Thus, D-52 stays free for the next team decision.
+- Context: On 2026-10-24 and 2026-10-25, an AI assistant wrote code for tasks that the team did not assign (D-35). These tasks are part of D02, D03, D04, part of D05, the D06 script, most of A02, the DX1 diagnostic and the data audits. The team must write and explain each task itself. The data collection (D11 v2 and v3, D14) and the ASD-STE100 work (D-46 to D-51) were requested work, and they stay.
+- Decision:
+  - The annotated Git tag `archive/pre-rollback-e13f25d` keeps commit `e13f25d` without change. A private backup on drive D: keeps the data, a Git bundle, the code and the configs, with a SHA-256 check of each file.
+  - The active tree does not contain 70 files. They are `src/` (30), `tests/` (14), `pyproject.toml`, `.github/workflows/ci.yml`, `configs/annotation.yaml`, 12 scripts, the 10 EDA files of `docs/figures/` and `reproducibility/diagnostics/dx1_char_lr.json`.
+  - ROADMAP D02, D03, D04, D05, D06 and A02 are not done. T02 is partly done. The tasks that the team finished before `ec6a856` keep their status.
+  - These items do not change: all data in `data/`, the facts files, `DATA_AUDIT.json`, `CANDIDATE_POOLS.json`, the four fold manifests, `reproducibility/folds.md`, the collection configs and `configs/text/informal_lexicon_v0.yaml`.
+  - ROADMAP D04: the team script writes only to a temporary folder. Its hashes must be equal to the hashes in `reproducibility/folds.md`.
+  - IMPLEMENTATION_PLAN gets back the detailed steps of D02, A02, D03, D04, D05 and D06 from `ec6a856`. These task headings get back their `ec6a856` text, and a status line follows each heading.
+  - The owner delegated the open choices between the `ec6a856` steps and the early code. D02 uses the dependency list of `ec6a856`. The A02 export command uses the flags of `ec6a856`. `load_benchmark` reads only Train by default (D-35). D05 keeps the module list of `ec6a856`. D06 is a notebook. The team selects the shuffle seeds of A02.
+  - The Live v2/v3 and Extra collectors are in the tag only. They cannot run on the active tree, because they use the removed data modules.
+  - DX1 is a historical diagnostic of the AI assistant, not a team experiment. D-35 keeps its numbers.
+  - The configs that made the Extra pools are in Git history (table below). The facts files record each hash.
+- Alternatives considered: (a) A reset to `ec6a856`. Rejected, because it removes the data records and the documentation work. (b) Keep the code and mark the tasks as not done. Rejected, because the team writes each task itself. (c) Use the number D-52. Rejected, because the team plans to use it for the next decision.
+- Not done or not verified: a second backup copy on another physical disk, the machine of SV2 and the Kaggle dataset. C: and D: are on one SSD. The GitHub settings of T02 did not change.
+- Evidence: the private folder `D:\VietTrust_Backup\2026-10-26_pre-rollback\` (`MANIFEST_data_source.tsv` is equal to `MANIFEST_data_backupD.tsv`), the tag and the pull request.
+
+| Source | Commit | Config SHA-256 | Runs |
+|---|---|---|---|
+| Tiki | `ab32004` | `b95e750fcdc2a6db…` | Pilot, main run 1 (D-41) |
+| Tiki | `efbf9b6` | `e3b9649ac797e4d9…` | Main run 2 (D-42) |
+| Tiki | `ae74720` | `8386fb02b7632c2c…` | Main run 3 (D-43) |
+| Thế Giới Di Động | `ab32004` | `9b83c0b04cf9653d…` | Pilot, main run 1 (D-41) |
+| Thế Giới Di Động | `efbf9b6` | `b67581a56ced9df6…` | Main run 2 (D-42) |
+| Thế Giới Di Động | `ae74720` | `000722fd4b9db0e6…` | Main runs 3 and 4 (D-43, D-44; run 4 used the code of `28d5010`) |
+| Hoàng Hà Mobile | `ae74720` | `e0c8c6c69ee7323b…` | Pilot, main run (D-43) |
+| Shopee | `ed30a16` | `a366e1a5daf053a6…` | No data run (source stopped, D-40) |
+
+The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile configs (commit `38b3d51`, D-45) did not make any data.
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).
