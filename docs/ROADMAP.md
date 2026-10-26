@@ -10,6 +10,31 @@ Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối
 
 Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầu 28/09/2026; tuần 12 là tuần dự trữ; tuần 13–14 là đợt thi, nộp cuối kỳ dự kiến trong khoảng này — xác nhận với thầy). Ba nhánh chạy song song từ tuần 4: **ReviewGuard** (SV1), **ReviewInsight + quy tắc + gán nhãn** (SV2, cả hai cùng gán), **ứng dụng** (SV2, từ tuần 5).
 
+## Bảng giai đoạn và phân công
+
+Bảng này gom các việc theo giai đoạn và theo người làm, để dễ theo dõi. Trạng thái và điều kiện xong của từng việc vẫn ghi ở các bảng mốc bên dưới. Lịch làm việc theo tuần của từng người nằm ở cuối [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
+
+| Giai đoạn | Tuần theo lịch | Mốc kiểm tra | Huy (SV1) | Minh (SV2) | Hai người cùng làm |
+|---|---|---|---|---|---|
+| 0. Đề cương | 3 | — | — | — | T00 |
+| 1. Dữ liệu và khung repo | 4–5 | G0, kiểm ở tuần 6 | D01, D03, D04, D06, D07, D13, D14 | T02, D02, D05, D08, D09, D10 | — |
+| 1b. Gán nhãn (song song) | 4–11 | — | — | A02 | A01, A03, A04, A05, A06 |
+| 2. Baseline và web đầu tiên | 5–6 | G1 và báo cáo tiến độ 1, tuần 6 | B01, B02, B03 | B04, B05, B07, B08, B11 | B06 |
+| 2b. Quy tắc, ReviewInsight, báo cáo sản phẩm | 7–8 | G2a, trước 21/11 | — | B09, B10, N13, N14, N15, N19, D11 | B12, N20 |
+| 3. Mô hình neural ReviewGuard | 6–10 | G2 và báo cáo tiến độ 2, tuần 10 | N01, N02, N03, N04, N05, N06, N07, N08, N09, N16, N17, N18 | — | N10, N11, N12 |
+| 4. Hiệu chỉnh và Test | 11 | G3, G4 | E01, E02, E03, E04, E05 | E07, E09 | E06, E08 |
+| 5. Đóng gói và triển khai | 12 (tuần dự trữ) | Chuẩn bị G5 | R06 | R01, R02, R03, R04, R05, R08, R09, R10 | R07 |
+| 6. Báo cáo và bảo vệ | 13–14 | G5 | — | — | W01, W02, W03, W04 |
+
+Ý nghĩa các mốc kiểm tra ([PROJECT_SPEC §10](PROJECT_SPEC.md#10-milestones-and-gates)). Mốc chưa đạt thì chưa được bắt đầu giai đoạn sau:
+
+- **G0:** dữ liệu đã kiểm hash, fold đã chốt, có EDA trên Train, đã kiểm điều khoản sàn.
+- **G1:** có bảng baseline M0–M3 và M1c, có I0 trên UIT-ViSD4SA Dev, có số đo thời gian ba xương sống, trang Kiểm tra một review chạy công khai. Chưa qua G1 thì chưa chạy vòng chọn xương sống.
+- **G2a:** chốt quy tắc và ReviewInsight bằng tag `insight-freeze`. Chỉ sau tag này mới gán nhãn tập test VietTrust-Eval và VietTrust-Swap.
+- **G2:** chốt thiết kế ReviewGuard bằng tag `design-freeze`. Chỉ sau tag này mới dùng Dev ViSpamReviews, gán nhãn VietTrust-Live và chạm vào các tập Test.
+- **G3, G4:** hiệu chỉnh nhiệt độ trên Dev một lần, rồi chấm mọi tập Test đúng một lần.
+- **G5:** bundle triển khai trùng bundle đã đánh giá; nộp đủ năm sản phẩm.
+
 ## Mốc 0 — Đề cương (tuần 3, 12–17/10)
 
 | Mã | Việc | Ai | Mức | Xong khi |

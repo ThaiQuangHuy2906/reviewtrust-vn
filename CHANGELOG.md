@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — 2026-10-26 (plan tables, dataset catalog, STE fixes)
+
+### Added
+
+- ROADMAP: a table of phases and owners, with the meaning of each gate (PROJECT_SPEC §10).
+- IMPLEMENTATION_PLAN §9.2: a weekly plan for each student after the rollback. The official calendar does not change.
+- `data/README.md`: a dataset catalog (role, version, path, facts file, card, use, source on a new machine). No data file moved.
+- PROJECT_GUIDE_VI §2: rows for the dataset catalog, the data report and the writing policy.
+
+### Changed
+
+- IMPLEMENTATION_PLAN §4.2: a note about the six rows of 2026-10-24. The rows do not change.
+- STE fixes (Rules 6.4 and 6.6) in README, PROJECT_SPEC, DATA_SPEC, ML_SPEC, the dataset cards and `data/README.md`. The meaning does not change.
+
 ## Unreleased — 2026-10-26 (selective rollback to the week-4 implementation state)
 
 ### Removed
