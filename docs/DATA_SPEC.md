@@ -178,7 +178,7 @@ Platform is a strong shortcut. It is not a model input. Divide each error analys
 | Reviews containing URLs | 138 | Keep as a feature. Redact in screenshots |
 | Reviews containing phone-number-like strings | 55 | Redact in report figures and slides |
 
-✔ **Extended audit (2026-10-24, [`scripts/data_audit.py`](../scripts/data_audit.py), output [`reproducibility/DATA_AUDIT.json`](../reproducibility/DATA_AUDIT.json), counts only, Dev and Test label-free).** A near-duplicate is a pair of texts with character 5-gram sets (NFC, lowercase, whitespace collapsed) that have Jaccard ≥ 0.8. The audit calculates this only for texts with a minimum of 10 distinct 5-grams. Results:
+✔ **Extended audit (2026-10-24, `scripts/data_audit.py` (archived in the Git tag `archive/pre-rollback-e13f25d`), output [`reproducibility/DATA_AUDIT.json`](../reproducibility/DATA_AUDIT.json), counts only, Dev and Test label-free).** A near-duplicate is a pair of texts with character 5-gram sets (NFC, lowercase, whitespace collapsed) that have Jaccard ≥ 0.8. The audit calculates this only for texts with a minimum of 10 distinct 5-grams. Results:
 
 | Check (`P_bench` unless stated) | Result | Action |
 |---|---|---|
@@ -499,7 +499,7 @@ It is not possible to collect the identical set again (listings and reviews chan
 
 ### 15.7 Supplementary versions v2 and v3 (decisions D-33, D-34)
 
-✔ [`scripts/collect_live_v2.py`](../scripts/collect_live_v2.py) with [`src/reviewtrust/data/tiki.py`](../src/reviewtrust/data/tiki.py) collected these versions from Tiki on 2026-10-24, after a terms re-check (D-33). A rule file, committed before the first request, controlled each version ([`configs/live/live_v2.yaml`](../configs/live/live_v2.yaml), [`configs/live/live_v3.yaml`](../configs/live/live_v3.yaml)). The D10 conditions are a limit on all versions together: a maximum of 20 products and 300 reviews. The counts are in [`reproducibility/LIVE_V2_FACTS.json`](../reproducibility/LIVE_V2_FACTS.json) and [`reproducibility/LIVE_V3_FACTS.json`](../reproducibility/LIVE_V3_FACTS.json).
+✔ `scripts/collect_live_v2.py` with `src/reviewtrust/data/tiki.py` (archived in the Git tag `archive/pre-rollback-e13f25d`) collected these versions from Tiki on 2026-10-24, after a terms re-check (D-33). A rule file, committed before the first request, controlled each version ([`configs/live/live_v2.yaml`](../configs/live/live_v2.yaml), [`configs/live/live_v3.yaml`](../configs/live/live_v3.yaml)). The D10 conditions are a limit on all versions together: a maximum of 20 products and 300 reviews. The counts are in [`reproducibility/LIVE_V2_FACTS.json`](../reproducibility/LIVE_V2_FACTS.json) and [`reproducibility/LIVE_V3_FACTS.json`](../reproducibility/LIVE_V3_FACTS.json).
 
 | Version | Rule | Requests | Products | Reviews | Ratings 1★/2★/3★/4★/5★ | SHA-256 (private file) |
 |---|---|---:|---:|---:|---|---|

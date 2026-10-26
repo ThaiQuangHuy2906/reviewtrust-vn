@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — 2026-10-26 (selective rollback to the week-4 implementation state)
+
+### Removed
+
+- The early code of 2026-10-24 and 2026-10-25 is not in the active tree: `src/reviewtrust/` (30 files), `tests/` (14), `pyproject.toml`, `.github/workflows/ci.yml`, `configs/annotation.yaml` and 12 scripts. The Git tag `archive/pre-rollback-e13f25d` keeps it without change.
+- The 9 EDA figures, `docs/figures/eda_summary.json` and `reproducibility/diagnostics/dx1_char_lr.json` are not in the active tree. The tag keeps them.
+
+### Changed
+
+- ROADMAP D02, D03, D04, D05, D06 and A02 are "not done" again. T02 is "partly done" (GitHub settings checked on 2026-10-26). IMPLEMENTATION_PLAN gets back the detailed steps of these tasks from `ec6a856`.
+- The status lines and the references to removed files agree with this state. The changed files are README, CONTRIBUTING, the pull-request template, `data/README.md`, `reproducibility/README.md`, PROJECT_SPEC, SYSTEM_SPEC, DATA_SPEC, the dataset cards, DATA_UPGRADE_VI, ROADMAP and IMPLEMENTATION_PLAN. No rule, number or interface changes.
+- `scripts/collect_live.py`: the message of the v1 guard refers to the Git tag. The guard does not change.
+
+### Unchanged
+
+- All data, the facts files, the audits, the four fold manifests, `reproducibility/folds.md`, the collection configs and `configs/text/informal_lexicon_v0.yaml`.
+
 ## Unreleased — 2026-10-25 (A03 export command, D-51)
 
 ### Fixed

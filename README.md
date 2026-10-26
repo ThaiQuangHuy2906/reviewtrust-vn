@@ -4,7 +4,7 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (status updated 2026-10-25). The two datasets passed our checks against the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). The fold manifests are frozen. The data pipeline (`src/reviewtrust/data/`) is implemented and tested. We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-45). At this time, there is no trained model and no serving code. No score in this repository is a VietTrust result.
+**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (status updated 2026-10-26). The two datasets passed our checks against the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). The fold manifests are frozen. We moved the early code of the data pipeline (`src/reviewtrust/`) to the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26, `reproducibility/decisions.md`). The team writes this code again, task by task. We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-45). At this time, there is no package code, no trained model and no serving code. No score in this repository is a VietTrust result.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
 
@@ -80,7 +80,7 @@ For details and evidence, refer to [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](
 | [`AGENTS.md`](AGENTS.md) | Implementation contract for coding agents (Claude Code, Codex and others read it automatically) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Team workflow: branches, commits, pull requests, data rules |
 | [`reproducibility/`](reproducibility/README.md) | Dataset facts with SHA-256 (`DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, `LIVE*_FACTS.json`, `*_EXTRA_V1_FACTS.json`), data audit, frozen fold hashes (`folds.md`), `decisions.md` (decision log). Subsequently, the run index and aggregate metrics |
-| [`scripts/`](scripts/data_facts.py) | `data_facts.py` and `insight_data_facts.py` regenerate the dataset facts. Also `make_folds.py`, `data_audit.py`, `eda_train.py`, the Live and Extra collectors (`collect_live*.py`, `extra_pool.py`) and the annotation tools. `validate_docs.py` does a check of this documentation (in CI) |
+| [`scripts/`](scripts/data_facts.py) | `data_facts.py` and `insight_data_facts.py` regenerate the dataset facts. `collect_live.py` collected VietTrust-Live v1. The other scripts of 2026-10-24 and 2026-10-25 are in the Git tag `archive/pre-rollback-e13f25d`. `validate_docs.py` does a check of this documentation (in CI) |
 
 Reading order for humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTEM → DELIVERABLES → ROADMAP → IMPLEMENTATION_PLAN. Reading order for agents: AGENTS → PROJECT → DATA → ML → SYSTEM.
 
@@ -115,16 +115,14 @@ Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM 
 
 ```text
 reviewtrust-vn/
-├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md  pyproject.toml
-├── .github/                 # CI (ruff, mypy, pytest; documentation checks) and pull-request template
-├── docs/                    # specification, guide, roadmap, plan; data/ (dataset cards, data report), figures/, annotation/, proposal/, course/, history/, writing/
-├── src/reviewtrust/         # data/ (loaders, hashes, folds, audits, collectors, annotation I/O), text/ (normalization, informal lexicon, copy signal)
-├── tests/                   # unit tests; data-marked tests need data/
-├── configs/                 # annotation.yaml, live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
-├── scripts/                 # facts, folds, audit, EDA, collectors, annotation tools, validate_docs.py
+├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md
+├── .github/                 # CI (documentation checks) and pull-request template
+├── docs/                    # specification, guide, roadmap, plan; data/ (dataset cards, data report), annotation/, proposal/, course/, history/, writing/
+├── configs/                 # live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
+├── scripts/                 # data_facts.py, insight_data_facts.py, collect_live.py, validate_docs.py
 ├── reproducibility/         # facts, audit, fold hashes, decisions.md (public, aggregate only)
 ├── data/  models/           # git-ignored working areas (README only in Git)
-└── (to be created)          # web/, notebooks/, models, serving — see SYSTEM_SPEC §1.1
+└── (to be created)          # src/reviewtrust/, tests/, pyproject.toml, web/, notebooks/, models, serving — see SYSTEM_SPEC §1.1
 ```
 
 ## Quick start
@@ -144,12 +142,11 @@ python -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_F
     --swap-manifest data/manifests/viettrust_swap.json \
     --anchor-manifest data/manifests/viettrust_anchor.json                          # must match reproducibility/INSIGHT_DATA_FACTS.json
 python -I scripts/validate_docs.py .                                                  # documentation checks
-pip install -e ".[dev,eda]" && pytest -q -m "not java and not slow and not network"   # data pipeline tests (Windows path with Vietnamese letters: skip the install, D-35)
 ```
 
-Then, do the tasks in [`docs/ROADMAP.md`](docs/ROADMAP.md). The fold manifests are frozen (ROADMAP D04). To recreate the same files on a new machine, do step 4 of [`data/README.md`](data/README.md). The next tasks are:
+Then, do the tasks in [`docs/ROADMAP.md`](docs/ROADMAP.md). The fold manifests are frozen (ROADMAP D04). On a new machine, do step 4 of [`data/README.md`](data/README.md). The next tasks are:
 
-- Complete the dependencies and backbone revisions (ROADMAP D02) and the segmenter and clause code (ROADMAP D05).
+- Make the repository skeleton, the dependencies and the backbone revisions (ROADMAP D02). Then write the data loaders, the fold script, the text code and the annotation tools (ROADMAP D03, D04, D05, A02).
 - Train M0–M3 and I0–I1 on CPU.
 - Annotate VietTrust-Eval (the calibration round first).
 - Publish the first API/UI slice.
