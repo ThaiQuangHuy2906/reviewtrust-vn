@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — 2026-10-30 (A02 annotation tools)
+
+### Added
+
+- Private Label Studio exports and write-once imports, exact UTF-16 span conversion and frozen-source identity checks.
+- Verified sample manifests, product sampling and display filtering for unfinished Eval and Anchor sets. Test and Live exports require their freeze gates.
+- Synthetic tests and a real Label Studio server API round trip. The UI round trip remains pending; no corpus annotation was created.
+- A Vietnamese local setup and annotation-tool guide.
+
 ## Unreleased — 2026-10-30 (D02 foundations)
 
 ### Added

@@ -1,0 +1,10 @@
+{
+  "label_studio": "1.23.2",
+  "transport": "documented local server API",
+  "synthetic_items": 5,
+  "export_annotation_import_passed": true,
+  "real_ui_roundtrip": "pending: no browser available",
+  "corpus_annotations_created": false,
+  "private_identity_rechecked_against_source": true,
+  "optional_note_roundtrip_passed": true
+}

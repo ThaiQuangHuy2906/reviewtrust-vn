@@ -244,6 +244,8 @@ Thứ tự trong tuần: T02, D10 (đã xong) ưu tiên sớm; D02 trước mọ
 
 #### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT
 
+**Cập nhật 30/10/2026: một phần.** Đã xác nhận repo private và tài khoản Minh `AIVIETNAM-AIO-Heart208` có quyền write. CI `test` và docs `validate` đã xanh trên `main` sau PR #81. Đã tạo 67 issue cho việc còn mở; nhãn mới áp dụng một phần. **Minh yêu cầu dừng việc issue/nhãn/phân công, nên không tiếp tục phần này.** Project và toàn bộ thiết lập bảo vệ nhánh chưa kiểm chứng; integration không có quyền administration. Các đoạn 26/10 bên dưới là bản ghi lịch sử, không phải kết quả kiểm mới.
+
 **Trạng thái (kiểm 26/10/2026):** một phần. Bước 1 xong. Bước 2: đã bắt buộc pull request, chưa bắt buộc CI xanh. Bước 3 chưa làm.
 
 **Hiện trạng:** repo private, có 2 cộng tác viên (một quyền admin, một quyền write; chưa xác nhận tài khoản quyền write là của SV2); `main` bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin, cấm force push và xóa nhánh; chưa bật bắt buộc CI xanh; chỉ có Issue #1 (đã đóng); chưa có nhãn mốc/mức (chỉ có nhãn mặc định của GitHub); GitHub Project chưa kiểm chứng. Sau cleanup chỉ còn check `validate` (workflow `docs`); chỉ bắt buộc thêm check `test` sau khi D02 tạo lại `ci.yml`, nếu không mọi PR sẽ bị khóa. Các bước cài đặt cần quyền admin của repo.
@@ -260,7 +262,7 @@ Kết luận: Tiki được phép có điều kiện (VietTrust-Live tối đa 2
 
 #### D02 · Khung repo, phụ thuộc, CI · SV2 · TT
 
-**Cập nhật 30/10/2026:** khung package, cấu hình, lock file và workflow đã được triển khai; cài editable đầy đủ đã qua trên Python 3.11.18. Cả ba tokenizer/encoder đã qua kiểm câu tự viết trên CPU ở revision ghim (`reproducibility/week4/backbone_smoke.json`); wheel Linux đã kiểm cho Python 3.11/3.13. CI xanh trên `main` còn pending, vì vậy chưa đóng D02. Ngoại lệ nguồn duy nhất `py_vncorenlp==0.1.4` đã được Minh đồng ý (D-53); các phụ thuộc bên thứ ba khác vẫn dùng wheel.
+**Cập nhật 30/10/2026: D02 hoàn thành.** [PR #81](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/81) đã merge; [CI `test` trên main](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/41017365887) và [docs `validate`](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/41017365857) đều xanh ở commit `a306ee61eee30fdd5ad0eceb0db7ac55e26a94e2`. Cài editable đầy đủ đã qua trên Python 3.11.18; cả ba tokenizer/encoder qua kiểm câu tự viết trên CPU (`reproducibility/week4/backbone_smoke.json`); wheel Linux đã kiểm cho Python 3.11/3.13. Ngoại lệ nguồn duy nhất `py_vncorenlp==0.1.4` được Minh đồng ý (D-53); các phụ thuộc bên thứ ba khác vẫn dùng wheel.
 
 **Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 (D-35) đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
@@ -318,6 +320,8 @@ Sinh cùng lệnh của D08; hash khớp DATA_SPEC §14.2, §14.6 (kiểm lại 
 Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_GAN_NHAN.md) thêm mục 11 (VietTrust-Anchor, D-31): cả hai đọc lại mục 11 trước A06. Sửa hướng dẫn thì tăng phiên bản, ghi `decisions.md` và `CHANGELOG.md`; hướng dẫn đóng băng trước khi gán nhãn tập test.
 
 #### A02 · Công cụ gán nhãn chạy trên máy · SV2 · TT
+
+**Cập nhật 30/10/2026: một phần.** Đã triển khai xuất/nhập theo cờ, kiểm offset và bộ lọc bảo vệ; phục hồi đúng hash ba manifest mẫu, không tạo bốn fold. Đã thử năm câu synthetic qua API của máy chủ Label Studio 1.23.2 thật và nhập lại thành công. Kiểm chọn span trên giao diện còn pending vì môi trường không có browser khả dụng; chưa đóng A02. Cách chạy hiện hành: [công cụ gán nhãn local](annotation/CONG_CU_GAN_NHAN.md). Không có nhãn corpus thật được tạo.
 
 **Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
