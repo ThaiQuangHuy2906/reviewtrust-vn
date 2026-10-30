@@ -370,6 +370,7 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-53 | Allow the official source distribution for exactly `py_vncorenlp==0.1.4`; keep wheels for other third-party dependencies | Minh explicitly approved the exception after the wheel-only check failed | Change the pin; allow source builds for all packages |
 | D-54 | Track tasks in ROADMAP without mandatory GitHub issues, issue labels or assignee maintenance; Project is optional | Minh requested a simpler T02 workflow | Continue mandatory issue tracking for every task |
 | D-55 | Declare annotation source offsets explicitly; validate both code-point and UTF-16 inputs against raw text | The real Label Studio UI export uses code points; the old UTF-16 assumption rejected a valid emoji-adjacent span | Guess the unit; shift or repair annotations |
+| D-56 | Consolidate the related annotation and tracking work in one PR; use descriptive English branch names | Minh requested one coherent delivery without task-code branch names | Keep separate task-code branches and PRs for this delivery |
 
 Each new decision gets an ID, a reason, alternatives, a date and an owner in `reproducibility/decisions.md`.
 

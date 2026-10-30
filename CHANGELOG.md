@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-10-30 (consolidated annotation workflow)
+
+### Changed
+
+- D-56 consolidates the related annotation and task-tracking work into one delivery branch and one PR.
+- Branch names use descriptive English words; ROADMAP codes remain in PR descriptions for traceability.
+
 ## Unreleased — 2026-10-30 (A02 source offset correction)
 
 ### Fixed

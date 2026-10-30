@@ -2,7 +2,7 @@
 
 VietTrust 4.2.0 · Cập nhật 30/10/2026. Công cụ này chuẩn bị dữ liệu theo [hướng dẫn gán nhãn](HUONG_DAN_GAN_NHAN.md). Nó không thay hai thành viên gán nhãn thật.
 
-**Trạng thái A02: hoàn thành trên bản local ngày 30/10/2026.** Minh đã gán năm câu tự viết trong UI; tệp export nguyên vẹn đã nhập thành công năm bản ghi sau bản sửa đơn vị offset D-55. Emoji, NFD, hai cặp và câu không có span đều qua kiểm tra; 42 test local xanh. Bằng chứng ở `reproducibility/week4/annotation_smoke.json`. Mục 2 dưới đây là quy trình tái kiểm; Huy nên thử trên bản local riêng trước khi bắt đầu gán nhãn độc lập. Xem CI hiện hành ở PR #82 trước khi merge.
+**Trạng thái A02: hoàn thành trên bản local ngày 30/10/2026.** Minh đã gán năm câu tự viết trong UI; tệp export nguyên vẹn đã nhập thành công năm bản ghi sau bản sửa đơn vị offset D-55. Emoji, NFD, hai cặp và câu không có span đều qua kiểm tra; 42 test local xanh. Bằng chứng ở `reproducibility/week4/annotation_smoke.json`. Mục 2 dưới đây là quy trình tái kiểm; Huy nên thử trên bản local riêng trước khi bắt đầu gán nhãn độc lập. Xem CI hiện hành ở PR `feature/local-annotation-workflow` trước khi merge.
 
 ## 1. Hai môi trường riêng
 

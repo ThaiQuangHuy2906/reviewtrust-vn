@@ -369,6 +369,13 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Verification: 42 tests passed, including both declared offset units, emoji/NFD/multiple-span cases, rejection of a wrong unit without fallback and an actual CLI regression. The unchanged UI export imported five records with `--offset-unit codepoint`; the emoji-adjacent output span, two-pair case and empty-pair case passed inspection. Update A02 UI evidence to passed on this local checkout. All changes are local; no commit, push, merge or issue changes are authorized by this correction. GitHub CI for this unpushed fix remains pending.
 - Publication follow-up: Minh subsequently authorized commit and push. Publish the A02 fix to its feature branch and verify CI on PR #82. Keep T02's tracking change in a separate PR as CONTRIBUTING requires. Do not merge either PR without a separate user instruction.
 
+### D-56 — Consolidated delivery and descriptive branch names
+- Date / owner: 2026-10-30 / Nguyễn Văn Minh, explicit request to unify the delivery and replace task-code branch names.
+- Decision: deliver the related annotation-tool and task-tracking changes in one branch, `feature/local-annotation-workflow`, and one replacement PR into main. Branch names use an English type and descriptive kebab-case words; do not embed ROADMAP codes in branch names. Keep task codes in the PR description for traceability.
+- This request supersedes the earlier one-PR-per-ROADMAP-task split for this delivery. Update CONTRIBUTING to organize PRs around a coherent goal, with related tasks listed in the description.
+- Preserve every source commit and private artifact. Create and verify the replacement branch/PR before closing the two superseded PRs and retiring their two obsolete branch names. Delete an obsolete ref only when its current tip is an ancestor of the replacement and matches the inspected remote tip.
+- No merge into main is authorized. Issue deletion remains pending the personal repository owner's action; do not substitute issue closure. Model/data protocols and completion evidence do not change.
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

@@ -45,7 +45,7 @@ Nhóm dùng AI để viết code, nên chất lượng phụ thuộc vào **các
 
 ### 2.1 Vòng lặp cho một việc
 
-1. **Tạo nhánh** `feat/<MÃ>-<mô-tả>` từ `main` mới nhất (CONTRIBUTING §2).
+1. **Tạo nhánh** có tên tiếng Anh mô tả công việc, ví dụ `feature/local-annotation-workflow`, từ `main` mới nhất (CONTRIBUTING §2, D-56). Mã ROADMAP ghi trong mô tả PR, không đưa vào tên nhánh.
 2. **Dán câu lệnh** của việc đó (mục 5) vào công cụ AI, kèm khung chung ở 2.2.
 3. **Yêu cầu AI viết test trước**, chạy để thấy test đỏ, rồi mới viết code cho test xanh.
 4. **Tự chạy** `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"` trên máy mình (thêm `-m data` hoặc `-m java` khi việc đụng tới dữ liệu thật hay tách từ). Không tin câu "đã chạy test" của AI nếu chưa thấy kết quả.
@@ -319,7 +319,7 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 
 #### A02 · Công cụ gán nhãn chạy trên máy · SV2 · TT
 
-**Cập nhật 30/10/2026: A02 hoàn thành kiểm local.** Đã triển khai xuất/nhập, kiểm offset và bộ lọc bảo vệ; phục hồi đúng hash ba manifest mẫu, không tạo bốn fold. Minh đã gán năm câu tự viết trên UI Label Studio 1.23.2; export nguyên vẹn nhập thành công năm bản ghi với `--offset-unit codepoint` (D-55). Emoji, NFD, hai cặp và câu không có span qua kiểm tra; 42 test local xanh. Bằng chứng: `reproducibility/week4/annotation_smoke.json`. Kiểm CI hiện hành ở PR #82 trước khi merge bản sửa D-55. Cách chạy: [công cụ gán nhãn local](annotation/CONG_CU_GAN_NHAN.md). Chưa gán nhãn corpus thật.
+**Cập nhật 30/10/2026: A02 hoàn thành kiểm local.** Đã triển khai xuất/nhập, kiểm offset và bộ lọc bảo vệ; phục hồi đúng hash ba manifest mẫu, không tạo bốn fold. Minh đã gán năm câu tự viết trên UI Label Studio 1.23.2; export nguyên vẹn nhập thành công năm bản ghi với `--offset-unit codepoint` (D-55). Emoji, NFD, hai cặp và câu không có span qua kiểm tra; 42 test local xanh. Bằng chứng: `reproducibility/week4/annotation_smoke.json`. Kiểm CI hiện hành ở PR `feature/local-annotation-workflow` trước khi merge bản sửa D-55. Cách chạy: [công cụ gán nhãn local](annotation/CONG_CU_GAN_NHAN.md). Chưa gán nhãn corpus thật.
 
 **Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
