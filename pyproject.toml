@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reviewtrust"
+version = "4.2.0"
+description = "VietTrust research and private annotation tools"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "pandas==3.0.5", "numpy==2.4.6", "scikit-learn==1.9.1", "scipy==1.17.1",
+  "lightgbm==4.7.0", "pyyaml==6.0.3", "safetensors==0.8.0", "py_vncorenlp==0.1.4",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch==2.15.0", "transformers[sentencepiece]==5.5.0", "tokenizers==0.22.2",
+  "sentencepiece==0.2.2", "huggingface_hub==1.33.0",
+]
+serve = [
+  "fastapi==0.162.0", "uvicorn==0.54.0", "pydantic==2.14.2",
+  "python-multipart==0.0.32", "httpx==0.28.1",
+]
+dev = ["pytest==9.2.0", "ruff==0.17.3", "mypy==2.4.1", "build==1.6.1"]
+e2e = ["playwright", "locust"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+reviewtrust = ["py.typed"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["pandas.*", "yaml.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--strict-markers"
+markers = [
+  "data: private corpus checks (local only)",
+  "java: real segmenter checks (local only)",
+  "slow: long-running checks",
+  "network: checks that need Internet access",
+]

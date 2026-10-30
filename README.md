@@ -6,7 +6,7 @@
 
 **Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (status updated 2026-10-26). The two datasets passed our checks against the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-45). The fold manifests are frozen.
 
-We moved the early code of the data pipeline (`src/reviewtrust/`) to the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26, `reproducibility/decisions.md`). The team writes this code again, task by task. At this time, there is no package code, no trained model and no serving code. No score in this repository is a VietTrust result.
+We moved the early data pipeline to the Git tag `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilds it task by task. Week-4 package foundations are now being implemented (D02, decisions D-52 and D-53). There is no trained model or serving code. No score in this repository is a VietTrust model result.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
 
@@ -124,7 +124,10 @@ reviewtrust-vn/
 ├── scripts/                 # data_facts.py, insight_data_facts.py, collect_live.py, validate_docs.py
 ├── reproducibility/         # facts, audit, fold hashes, decisions.md (public, aggregate only)
 ├── data/  models/           # git-ignored working areas (README only in Git)
-└── (to be created)          # src/reviewtrust/, tests/, pyproject.toml, web/, notebooks/, models, serving — see SYSTEM_SPEC §1.1
+├── src/reviewtrust/         # week-4 package foundations; later modules start as empty packages
+├── tests/                  # tests for the implemented week-4 tools
+├── pyproject.toml  requirements.lock  requirements-kaggle.txt
+└── (to be created)          # web/, notebooks/, trained models, serving — see SYSTEM_SPEC §1.1
 ```
 
 ## Quick start

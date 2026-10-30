@@ -23,6 +23,7 @@ Statistics that could influence modelling choices (pair counts, conflicting pola
 the UIT-ViSD4SA Train split only. For Dev and Test the script publishes only aggregate sizes and per-aspect comment
 counts (as DATA_SPEC does for ViSpamReviews class counts) and label-free checks.
 """
+
 from __future__ import annotations
 
 import collections
@@ -50,13 +51,29 @@ VISFD, VISPAM = opt("--visfd"), opt("--vispam")
 EVAL_MANIFEST, SWAP_MANIFEST = opt("--eval-manifest"), opt("--swap-manifest")
 ANCHOR_MANIFEST = opt("--anchor-manifest")
 SPLITS = ["train", "dev", "test"]
-ASPECTS = ["SCREEN", "CAMERA", "FEATURES", "BATTERY", "PERFORMANCE", "STORAGE", "DESIGN", "PRICE", "GENERAL", "SER&ACC"]
+ASPECTS = [
+    "SCREEN",
+    "CAMERA",
+    "FEATURES",
+    "BATTERY",
+    "PERFORMANCE",
+    "STORAGE",
+    "DESIGN",
+    "PRICE",
+    "GENERAL",
+    "SER&ACC",
+]
 POLARITIES = ["POSITIVE", "NEUTRAL", "NEGATIVE"]
-EVAL_CATEGORY = "Điện Thoai - Máy Tính"   # spelling as in ViSpamReviews
+EVAL_CATEGORY = "Điện Thoai - Máy Tính"  # spelling as in ViSpamReviews
 EVAL_MIN_TRAIN_ROWS, EVAL_N_PRODUCTS, EVAL_N_DEV, EVAL_SEED = 5, 40, 10, 2026
 SWAP_SEED = 2027
 ANCHOR_SEED = 2028
-ANCHOR_QUOTA = {"NO-SPAM": 80, "SPAM-1": 40, "SPAM-2": 40, "SPAM-3": 40}   # rows per label; all rows if fewer exist
+ANCHOR_QUOTA = {
+    "NO-SPAM": 80,
+    "SPAM-1": 40,
+    "SPAM-2": 40,
+    "SPAM-3": 40,
+}  # rows per label; all rows if fewer exist
 
 
 def norm(t: str) -> str:
@@ -73,8 +90,11 @@ def pct(values, qs=(0.5, 0.9, 0.99, 1.0)) -> dict:
     return {f"p{int(q * 100)}": round(float(s.quantile(q)), 1) for q in qs}
 
 
-F: dict = {"generator": "scripts/insight_data_facts.py (VietTrust)", "pandas_version": pd.__version__,
-           "numpy_version": np.__version__}
+F: dict = {
+    "generator": "scripts/insight_data_facts.py (VietTrust)",
+    "pandas_version": pd.__version__,
+    "numpy_version": np.__version__,
+}
 
 # ---------------------------------------------------------------- UIT-ViSD4SA
 raw = {s: (SRC / "data" / f"{s}.jsonl").read_bytes() for s in SPLITS}
@@ -96,31 +116,41 @@ F["visd4sa_comments_without_span"] = {s: sum(1 for r in rec[s] if not r["labels"
 # Comment-level aspect presence per split (counts only)
 F["visd4sa_comment_aspect_presence"] = {
     s: {a: sum(1 for r in rec[s] if any(t.split("#")[0] == a for _, _, t in r["labels"])) for a in ASPECTS}
-    for s in SPLITS}
+    for s in SPLITS
+}
 # Train-only label statistics
 tr = rec["train"]
 pair = collections.Counter(t for r in tr for t in {x[2] for x in r["labels"]})
 F["visd4sa_train_comment_pairs"] = {a: {p: pair.get(f"{a}#{p}", 0) for p in POLARITIES} for a in ASPECTS}
 F["visd4sa_train_comments_with_conflicting_polarity"] = sum(
-    1 for r in tr if len({x[2] for x in r["labels"]}) > len({x[2].split("#")[0] for x in r["labels"]}))
-F["visd4sa_train_aspects_per_comment"] = dict(sorted(collections.Counter(
-    len({x[2].split("#")[0] for x in r["labels"]}) for r in tr).items()))
+    1 for r in tr if len({x[2] for x in r["labels"]}) > len({x[2].split("#")[0] for x in r["labels"]})
+)
+F["visd4sa_train_aspects_per_comment"] = dict(
+    sorted(collections.Counter(len({x[2].split("#")[0] for x in r["labels"]}) for r in tr).items())
+)
 F["visd4sa_train_chars"] = pct([len(r["text"]) for r in tr])
 F["visd4sa_train_syllables"] = pct([len(r["text"].split()) for r in tr])
-F["visd4sa_train_span_chars"] = pct([b - a for r in tr for a, b, _ in r["labels"] if 0 <= a < b <= len(r["text"])])
+F["visd4sa_train_span_chars"] = pct(
+    [b - a for r in tr for a, b, _ in r["labels"] if 0 <= a < b <= len(r["text"])]
+)
 
 texts = {s: [norm(r["text"]) for r in rec[s]] for s in SPLITS}
 sets = {s: set(texts[s]) for s in SPLITS}
-F["visd4sa_cross_split_duplicate_texts"] = {"train_dev": len(sets["train"] & sets["dev"]),
-                                            "train_test": len(sets["train"] & sets["test"]),
-                                            "dev_test": len(sets["dev"] & sets["test"])}
+F["visd4sa_cross_split_duplicate_texts"] = {
+    "train_dev": len(sets["train"] & sets["dev"]),
+    "train_test": len(sets["train"] & sets["test"]),
+    "dev_test": len(sets["dev"] & sets["test"]),
+}
 
 # ---------------------------------------------------------------- UIT-ViSFD overlap (not used for training)
 if VISFD:
     zb = Path(VISFD).read_bytes()
     F["visfd_archive"] = sha_bytes(zb)
     with zipfile.ZipFile(io.BytesIO(zb)) as z:
-        vf = {s.lower(): pd.read_csv(io.BytesIO(z.read(f"{s}.csv")), keep_default_na=False) for s in ["Train", "Dev", "Test"]}
+        vf = {
+            s.lower(): pd.read_csv(io.BytesIO(z.read(f"{s}.csv")), keep_default_na=False)
+            for s in ["Train", "Dev", "Test"]
+        }
     F["visfd_comments"] = {s: len(vf[s]) for s in SPLITS}
     where: dict = collections.defaultdict(set)
     labs: dict = collections.defaultdict(set)
@@ -140,8 +170,12 @@ if VISFD:
                 same_labels += frozenset(x[2] for x in r["labels"]) in labs[k]
                 for other in sorted(where[k] - {s}):
                     leak[f"visd4sa_{s}->visfd_{other}"] += 1
-    F["visd4sa_visfd_overlap"] = {"visd4sa_texts_found_in_visfd": shared, "same_split": same_split,
-                                  "same_comment_label_set": same_labels, "split_mismatches": dict(sorted(leak.items()))}
+    F["visd4sa_visfd_overlap"] = {
+        "visd4sa_texts_found_in_visfd": shared,
+        "same_split": same_split,
+        "same_comment_label_set": same_labels,
+        "split_mismatches": dict(sorted(leak.items())),
+    }
 
 # ---------------------------------------------------------------- ViSpamReviews: overlap + VietTrust-Eval sample
 if VISPAM:
@@ -168,20 +202,35 @@ if VISPAM:
 
     def lab(d):
         vc = d.spam_label.value_counts()
-        return {names[i]: int(vc.get(i, 0)) for i in range(4)} | {"total": int(len(d))}
+        return {names[i]: int(vc.get(i, 0)) for i in range(4)} | {"total": len(d)}
 
-    F["viettrust_eval_design"] = {"source": "P_bench Train", "category": EVAL_CATEGORY,
-                                  "min_train_rows_per_product": EVAL_MIN_TRAIN_ROWS, "n_products": EVAL_N_PRODUCTS,
-                                  "n_dev_products": EVAL_N_DEV, "seed": EVAL_SEED,
-                                  "sampler": "numpy.random.default_rng(seed).choice(sorted eligible product keys, replace=False); first n_dev = dev"}
-    F["viettrust_eval_pool"] = {"rows": int(len(pool)), "products": int(len(size)),
-                                "eligible_products": len(eligible), "rows_in_eligible_products": int(size[eligible].sum()),
-                                "labels": lab(pool)}
-    F["viettrust_eval_sample"] = {s: lab(ev[ev.subset == s]) | {"products": int(ev[ev.subset == s].product_key.nunique())}
-                                  for s in ["dev", "test"]}
+    F["viettrust_eval_design"] = {
+        "source": "P_bench Train",
+        "category": EVAL_CATEGORY,
+        "min_train_rows_per_product": EVAL_MIN_TRAIN_ROWS,
+        "n_products": EVAL_N_PRODUCTS,
+        "n_dev_products": EVAL_N_DEV,
+        "seed": EVAL_SEED,
+        "sampler": "numpy.random.default_rng(seed).choice(sorted eligible product keys, replace=False); first n_dev = dev",
+    }
+    F["viettrust_eval_pool"] = {
+        "rows": len(pool),
+        "products": len(size),
+        "eligible_products": len(eligible),
+        "rows_in_eligible_products": int(size[eligible].sum()),
+        "labels": lab(pool),
+    }
+    F["viettrust_eval_sample"] = {
+        s: lab(ev[ev.subset == s]) | {"products": int(ev[ev.subset == s].product_key.nunique())}
+        for s in ["dev", "test"]
+    }
     F["viettrust_eval_sample_products_with_any_spam"] = {
-        s: int(ev[ev.subset == s].groupby("product_key").spam_label.apply(lambda x: (x > 0).any()).sum()) for s in ["dev", "test"]}
-    manifest = json.dumps([{"row_id": r, "subset": s} for r, s in zip(ev.row_id, ev.subset)], ensure_ascii=False).encode()
+        s: int(ev[ev.subset == s].groupby("product_key").spam_label.apply(lambda x: (x > 0).any()).sum())
+        for s in ["dev", "test"]
+    }
+    manifest = json.dumps(
+        [{"row_id": r, "subset": s} for r, s in zip(ev.row_id, ev.subset)], ensure_ascii=False
+    ).encode()
     F["viettrust_eval_manifest_sha256"] = sha_bytes(manifest)
     if EVAL_MANIFEST:
         Path(EVAL_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
@@ -194,16 +243,24 @@ if VISPAM:
     swaps = []
     for r, s, k in zip(ev.row_id, ev.subset, ev.product_key):
         cands = [p for p in by_subset[s] if p != k]
-        swaps.append({"row_id": r, "subset": s, "target_product_key": cands[int(swap_rng.integers(len(cands)))]})
+        swaps.append(
+            {"row_id": r, "subset": s, "target_product_key": cands[int(swap_rng.integers(len(cands)))]}
+        )
     received = collections.Counter((w["subset"], w["target_product_key"]) for w in swaps)
-    F["viettrust_swap_design"] = {"seed": SWAP_SEED, "pairs_per_review": 1,
-                                  "sampler": "for each manifest row in order: numpy.random.default_rng(seed).integers over the other products of the same subset (sample order)"}
+    F["viettrust_swap_design"] = {
+        "seed": SWAP_SEED,
+        "pairs_per_review": 1,
+        "sampler": "for each manifest row in order: numpy.random.default_rng(seed).integers over the other products of the same subset (sample order)",
+    }
     F["viettrust_swap_pairs"] = {}
     for s in ["dev", "test"]:
         got = [received.get((s, k), 0) for k in by_subset[s]]
-        F["viettrust_swap_pairs"][s] = {"pairs": sum(got), "received_per_product_min": min(got),
-                                        "received_per_product_median": float(np.median(got)),
-                                        "received_per_product_max": max(got)}
+        F["viettrust_swap_pairs"][s] = {
+            "pairs": sum(got),
+            "received_per_product_min": min(got),
+            "received_per_product_median": float(np.median(got)),
+            "received_per_product_max": max(got),
+        }
     swap_manifest = json.dumps(swaps, ensure_ascii=False).encode()
     F["viettrust_swap_manifest_sha256"] = sha_bytes(swap_manifest)
     if SWAP_MANIFEST:
@@ -222,12 +279,19 @@ if VISPAM:
     picked = [picked[i] for i in an_rng.permutation(len(picked))]
     an = an_pool.set_index("row_id").loc[picked]
     an_platform = np.where(an.link.str.contains("tiki.vn"), "tiki", "shopee")
-    F["viettrust_anchor_design"] = {"source": "P_bench Train", "category": EVAL_CATEGORY,
-                                    "excluded": "every row of the 40 VietTrust-Eval products",
-                                    "quota_per_label": ANCHOR_QUOTA, "seed": ANCHOR_SEED,
-                                    "sampler": "for each label in order NO-SPAM, SPAM-1, SPAM-2, SPAM-3: numpy.random.default_rng(seed).choice(row IDs of that label in file order, min(quota, available), replace=False); the same generator then permutes the list"}
-    F["viettrust_anchor_pool"] = {"rows": len(an_pool), "products": int(an_pool.product_key.nunique()),
-                                  "labels": lab(an_pool)}
+    F["viettrust_anchor_design"] = {
+        "source": "P_bench Train",
+        "category": EVAL_CATEGORY,
+        "excluded": "every row of the 40 VietTrust-Eval products",
+        "quota_per_label": ANCHOR_QUOTA,
+        "seed": ANCHOR_SEED,
+        "sampler": "for each label in order NO-SPAM, SPAM-1, SPAM-2, SPAM-3: numpy.random.default_rng(seed).choice(row IDs of that label in file order, min(quota, available), replace=False); the same generator then permutes the list",
+    }
+    F["viettrust_anchor_pool"] = {
+        "rows": len(an_pool),
+        "products": int(an_pool.product_key.nunique()),
+        "labels": lab(an_pool),
+    }
     F["viettrust_anchor_sample"] = lab(an) | {"products": int(an.product_key.nunique())}
     F["viettrust_anchor_sample_by_platform"] = {p: lab(an[an_platform == p]) for p in ["shopee", "tiki"]}
     anchor_manifest = json.dumps([{"row_id": r} for r in picked], ensure_ascii=False).encode()
@@ -236,5 +300,7 @@ if VISPAM:
         Path(ANCHOR_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
         Path(ANCHOR_MANIFEST).write_bytes(anchor_manifest)
 
-OUT.write_text(json.dumps(F, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")  # LF on every OS
+OUT.write_text(
+    json.dumps(F, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"
+)  # LF on every OS
 print(json.dumps({k: F[k] for k in F if not k.endswith("files")}, ensure_ascii=False)[:3000])

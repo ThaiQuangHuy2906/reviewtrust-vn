@@ -2,7 +2,7 @@
 
 **Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status** (updated 2026-10-26): The two datasets (ViSpamReviews v2, UIT-ViSD4SA) passed our checks. We drew the in-domain evaluation sample and the annotator-shift anchor, and we collected VietTrust-Live (v1, v3). At this time, none of them is annotated. The fold manifests are frozen. We collected an unlabeled development pool (VietTrust-Extra v1, not a Test set).
 
-We moved the early data layer of `src/reviewtrust/` to the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26, `reproducibility/decisions.md`). At this time, there is no package code, no model, no serving code and no deployment.
+We moved the early data layer to the Git tag `archive/pre-rollback-e13f25d` on 2026-10-26. Week-4 package foundations are being implemented (D-52, D-53). There is no trained model, serving code or deployment.
 
 ## 0. Names
 
@@ -366,6 +366,8 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-50 | The documentation agrees with the current state: no references to removed tasks, correct counts and statuses | Readers found references to the tasks T01 and D12 (removed in PR #2), and old counts | Add the removed tasks again |
 | D-51 | Correct export command for the calibration round (IMPLEMENTATION_PLAN A03 step 1) | The step gave a flag (`--subset`) that the script does not have | A new `--subset` flag in the script |
 | D-45 | Simpler procedure for the unlabeled Extra pools: no rule-file commit or decision entry before a run (the config hash is recorded automatically), optional pilot, no terms record; an API error skips the product | The user found the confirmation steps excessive for a course project | Removing the access protections or Live's pre-committed rule |
+| D-52 | Week-4 implementation: package foundations, annotation seeds and CLI, private manifest recovery and GitHub verification | Minh requested D02, A02 and the remaining T02 work | Restore all archived code; implement later-week tasks |
+| D-53 | Allow the official source distribution for exactly `py_vncorenlp==0.1.4`; keep wheels for other third-party dependencies | Minh explicitly approved the exception after the wheel-only check failed | Change the pin; allow source builds for all packages |
 
 Each new decision gets an ID, a reason, alternatives, a date and an owner in `reproducibility/decisions.md`.
 

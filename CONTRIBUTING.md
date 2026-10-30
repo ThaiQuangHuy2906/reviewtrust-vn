@@ -11,7 +11,7 @@ source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Python 3.11; đủ cho data_facts.py và insight_data_facts.py; đúng phiên bản đã sinh các tệp facts
 ```
 
-`pyproject.toml` chưa có (việc D02 trong [ROADMAP](docs/ROADMAP.md); bản làm sớm đã lưu trữ ở tag `archive/pre-rollback-e13f25d`). Khi D02 xong, cài bằng `pip install -e ".[ml,serve,dev]"` (xem IMPLEMENTATION_PLAN mục 3.1 và việc D02). Java 17 cần cho VnCoreNLP. Dữ liệu tải theo [data/README.md](data/README.md).
+`pyproject.toml` đã được triển khai ở D02. Dùng Python 3.11 và cài bằng `python -m pip install -e ".[ml,serve,dev]" --only-binary=:all: --no-binary=py-vncorenlp`. Ngoại lệ gói nguồn chỉ dành cho đúng `py_vncorenlp==0.1.4`, đã được Minh duyệt ở D-53. Java 17 cần khi chạy VnCoreNLP ở D05. Dữ liệu tải theo [data/README.md](data/README.md). Chỉ đóng D02 khi đủ tiêu chí kiểm tra trong plan.
 
 **Lưu ý Windows (D-35):** với Python 3.11, `pip install -e .` báo lỗi `UnicodeEncodeError` khi đường dẫn thư mục repo có chữ tiếng Việt (setuptools ghi tệp `.pth` theo bảng mã ANSI). Bản làm sớm (đã lưu trữ) tránh lỗi này bằng `pythonpath = ["src"]` cho pytest và cho các script tự thêm `src/` vào `sys.path`; D02 cần chọn lại cách xử lý. Tệp `.gitattributes` giữ LF cho JSON/YAML/Python để so hash facts từng byte trên Windows.
 
