@@ -321,7 +321,7 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 
 #### A02 · Công cụ gán nhãn chạy trên máy · SV2 · TT
 
-**Cập nhật 30/10/2026: một phần.** Đã triển khai xuất/nhập theo cờ, kiểm offset và bộ lọc bảo vệ; phục hồi đúng hash ba manifest mẫu, không tạo bốn fold. Đã thử năm câu synthetic qua API của máy chủ Label Studio 1.23.2 thật và nhập lại thành công. Kiểm chọn span trên giao diện còn pending vì môi trường không có browser khả dụng; chưa đóng A02. Cách chạy hiện hành: [công cụ gán nhãn local](annotation/CONG_CU_GAN_NHAN.md). Không có nhãn corpus thật được tạo.
+**Cập nhật 30/10/2026: A02 hoàn thành kiểm local.** Đã triển khai xuất/nhập, kiểm offset và bộ lọc bảo vệ; phục hồi đúng hash ba manifest mẫu, không tạo bốn fold. Minh đã gán năm câu tự viết trên UI Label Studio 1.23.2; export nguyên vẹn nhập thành công năm bản ghi với `--offset-unit codepoint` (D-55). Emoji, NFD, hai cặp và câu không có span qua kiểm tra; 42 test local xanh. Bằng chứng: `reproducibility/week4/annotation_smoke.json`. Kiểm CI hiện hành ở PR #82 trước khi merge bản sửa D-55. Cách chạy: [công cụ gán nhãn local](annotation/CONG_CU_GAN_NHAN.md). Chưa gán nhãn corpus thật.
 
 **Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
@@ -337,7 +337,7 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 
 1. `scripts/annotation_export.py --task {aspect,match,type} --subset {calib,dev,test} --annotator SV1` (`calib` = 50 bình luận UIT-ViSD4SA Train của vòng hiệu chỉnh, chọn bằng seed 2026 theo hướng dẫn gán nhãn §7): tạo tệp nhập cho Label Studio từ manifest, **chỉ** gồm văn bản review, tên và danh mục sản phẩm (lượt khớp sản phẩm: trộn mục `own` và `swap` bằng seed cố định, ẩn cột `pairing`). Không xuất nhãn spam, không xuất dự đoán.
 2. Cấu hình giao diện Label Studio: lượt khía cạnh dùng `<Labels>` 30 nhãn `ASPECT#POLARITY` trên `<Text>`; lượt khớp dùng `<Choices>` `MATCH/MISMATCH/NONE`; lượt loại sản phẩm dùng `<Choices>` theo danh sách loại của hướng dẫn §10.
-3. `scripts/annotation_import.py`: đọc tệp xuất JSON của Label Studio, ghi JSON Lines đúng định dạng hướng dẫn §8 vào `data/annotations/`. **Lưu ý offset:** trình duyệt đếm vị trí theo UTF-16, còn hướng dẫn dùng vị trí theo code point Unicode; emoji chiếm 2 đơn vị UTF-16. Script phải đổi offset và kiểm `raw_text[start:end]` khớp đoạn được chọn; lệch thì báo lỗi, không tự sửa.
+3. `scripts/annotation_import.py`: đọc tệp xuất JSON của Label Studio, ghi JSON Lines đúng định dạng hướng dẫn §8 vào `data/annotations/`. **Lưu ý offset (D-55):** khai báo đơn vị nguồn qua `--offset-unit codepoint|utf16`. Lượt UI Label Studio 1.23.2 đã kiểm xuất code point, nên dùng `--offset-unit codepoint`; nguồn UTF-16 cần chuyển sang code point (mặc định cũ là `utf16`). Luôn kiểm `raw_text[start:end]` khớp đoạn được chọn; không đoán đơn vị, không chuẩn hóa hay tự sửa offset khi lệch.
 4. `data/eval_sets.py`: `load_eval_manifest`, `load_swap_manifest`, `sample_product_order()` (tính `product_index` cho tệp `products.<người>.jsonl` theo hướng dẫn §8; kiểm khớp manifest), `load_anchor_manifest` và `exclude_eval_rows` (loại cả dòng VietTrust-Anchor, DATA_SPEC §16.3), kèm test cho bộ lọc.
 
 Seed của vòng hiệu chỉnh là 2026 (hướng dẫn gán nhãn §7). Seed cho các lượt trộn (khớp sản phẩm, spam) do nhóm chọn khi làm A02, ghi vào `configs/annotation.yaml` và `decisions.md`; các seed của bản làm sớm (2029, 2030) chỉ để tham khảo.
@@ -353,7 +353,7 @@ Viết scripts/annotation_export.py và scripts/annotation_import.py cho Label S
 Export chỉ chứa: id mục, văn bản review (đọc từ dữ liệu gốc qua row_id), tên và danh mục sản phẩm.
 Lượt match: trộn mục own và swap bằng numpy.random.default_rng(<seed trong configs/annotation.yaml>),
 không đưa trường pairing vào tệp import.
-Import: đổi offset UTF-16 của Label Studio sang offset code point, kiểm raw_text[start:end] khớp,
+Import: khai báo đơn vị nguồn tường minh; chỉ đổi UTF-16 khi nguồn dùng UTF-16, giữ code point khi nguồn dùng code point; kiểm raw_text[start:end] khớp,
 ghi JSONL theo §8 (không chứa văn bản review). Viết tests/test_annotation_io.py với câu tự viết có emoji.
 Thêm data/eval_sets.py: load_eval_manifest, load_swap_manifest (kiểm SHA-256 với DATA_SPEC §14.2/§14.6),
 sample_product_order (thứ tự rút mẫu 40 sản phẩm đúng như scripts/insight_data_facts.py, kiểm khớp manifest;

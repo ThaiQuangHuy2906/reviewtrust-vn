@@ -25,9 +25,18 @@ def utf16_to_codepoint(text: str, offset: int) -> int:
     raise SchemaError("Offset exceeds the text length.")
 
 
-def checked_span(text: str, start: int, end: int, selected: str) -> tuple[int, int]:
-    """Check an exact raw-text selection; do not normalize or repair it."""
-    left, right = utf16_to_codepoint(text, start), utf16_to_codepoint(text, end)
+def checked_span(
+    text: str, start: int, end: int, selected: str, *, offset_unit: str = "utf16"
+) -> tuple[int, int]:
+    """Check the declared offset unit exactly; never infer, normalize or repair."""
+    if offset_unit == "utf16":
+        left, right = utf16_to_codepoint(text, start), utf16_to_codepoint(text, end)
+    elif offset_unit == "codepoint":
+        if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text):
+            raise SchemaError("Code-point span is outside the text.")
+        left, right = start, end
+    else:
+        raise SchemaError("Unknown source offset unit.")
     if left >= right or text[left:right] != selected:
         raise SchemaError("Selected text does not match the raw span.")
     return left, right

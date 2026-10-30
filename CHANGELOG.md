@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-10-30 (A02 source offset correction)
+
+### Fixed
+
+- The verified Label Studio UI export uses code-point offsets. The importer previously assumed UTF-16 and rejected the valid span after an emoji.
+- D-55 adds an explicit source offset option. Both units require exact raw-text span matches; no unit guessing or annotation repair is performed.
+
 ## Unreleased — 2026-10-30 (A02 annotation tools)
 
 ### Added

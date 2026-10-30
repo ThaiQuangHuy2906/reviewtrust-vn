@@ -25,6 +25,59 @@ def test_completion_flags_cannot_be_strings():
         )
 
 
+def test_cli_codepoint_export_requires_explicit_unit(tmp_path):
+    config = load_annotation_config(REPO / "configs/annotation.yaml")
+    bundle = tmp_path / "bundle"
+    items = smoke_items()
+    export_bundle(items, "aspect", "calib", "SV2", bundle, config)
+    tasks = copy.deepcopy(to_tasks(items))
+    for task in tasks:
+        task["annotations"] = [{"result": []}]
+    tasks[0]["annotations"][0]["result"] = [
+        {
+            "from_name": "pairs",
+            "to_name": "text",
+            "type": "labels",
+            "value": {"start": 6, "end": 10, "text": "trâu", "labels": ["BATTERY#POSITIVE"]},
+        }
+    ]
+    source = tmp_path / "export.json"
+    source.write_text(json.dumps(tasks, ensure_ascii=False), encoding="utf-8")
+    output = tmp_path / "labels.jsonl"
+    command = [
+        sys.executable,
+        "-I",
+        str(REPO / "scripts/annotation_import.py"),
+        "--task",
+        "aspect",
+        "--subset",
+        "calib",
+        "--annotator",
+        "SV2",
+        "--data",
+        str(tmp_path),
+        "--bundle",
+        str(bundle),
+        "--input",
+        str(source),
+        "--output",
+        str(output),
+    ]
+    rejected = subprocess.run(command, capture_output=True, text=True, check=False)
+    assert rejected.returncode == 1
+    assert not output.exists()
+    accepted = subprocess.run(
+        command + ["--offset-unit", "codepoint"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert accepted.returncode == 0
+    records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
+    assert len(records) == 5
+    assert records[0]["pairs"][0]["spans"] == [[6, 10]]
+
+
 def test_cli_rejects_reassigned_private_identity(tmp_path):
     config = load_annotation_config(REPO / "configs/annotation.yaml")
     bundle = tmp_path / "bundle"

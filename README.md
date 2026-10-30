@@ -6,7 +6,7 @@
 
 **Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (status updated 2026-10-26). The two datasets passed our checks against the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-45). The fold manifests are frozen.
 
-We moved the early data pipeline to the Git tag `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilds it task by task. D02 package foundations passed CI on main through PR #81 on 2026-10-30. A02 annotation tools passed local tests and a Label Studio server API check; the UI check remains pending. There is no trained model or serving code. No score in this repository is a VietTrust model result.
+We moved the early data pipeline to the Git tag `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilds it task by task. D02 package foundations passed CI on main through PR #81 on 2026-10-30. A02 passed 42 local tests and the real UI round trip with five synthetic tasks on Minh's checkout. D-55 fixes the source offset assumption; check the latest CI result on PR #82 before merging. There is no trained model or serving code. No score in this repository is a VietTrust model result.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
 
@@ -62,7 +62,7 @@ For details and evidence, refer to [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](
 
 ## Documentation map
 
-For the local annotation tools and the remaining UI check, use [the A02 guide](docs/annotation/CONG_CU_GAN_NHAN.md).
+For the local annotation tools and the UI verification procedure, use [the A02 guide](docs/annotation/CONG_CU_GAN_NHAN.md).
 
 | File | Purpose / authority |
 |---|---|

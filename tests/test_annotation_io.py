@@ -33,15 +33,15 @@ def config():
     return load_annotation_config(REPO / "configs/annotation.yaml")
 
 
-def annotate(task, spans):
+def annotate(task, spans, *, offset_unit="utf16"):
     result = copy.deepcopy(task)
     text = task["data"]["review"]
     results = []
     for selected, tag in spans:
         left = text.index(selected)
         right = left + len(selected)
-        start = len(text[:left].encode("utf-16-le")) // 2
-        end = len(text[:right].encode("utf-16-le")) // 2
+        start = left if offset_unit == "codepoint" else len(text[:left].encode("utf-16-le")) // 2
+        end = right if offset_unit == "codepoint" else len(text[:right].encode("utf-16-le")) // 2
         results.append(
             {
                 "from_name": "pairs",
@@ -60,6 +60,21 @@ def test_surrogate_and_exact_raw_offsets():
         utf16_to_codepoint("😍", 1)
     with pytest.raises(SchemaError):
         checked_span("Ma\u0300n", 0, 4, "Màn")
+
+
+def test_offset_unit_is_explicit_and_never_falls_back():
+    assert checked_span("Pin 😍 trâu", 6, 10, "trâu", offset_unit="codepoint") == (6, 10)
+    with pytest.raises(SchemaError):
+        checked_span("Pin 😍 trâu", 6, 10, "trâu")
+    with pytest.raises(SchemaError):
+        checked_span("Pin 😍 trâu", 7, 11, "trâu", offset_unit="codepoint")
+    with pytest.raises(SchemaError):
+        checked_span("Ma\u0300n", 0, 4, "Màn", offset_unit="codepoint")
+    for start, end in ((True, 4), (-1, 2), (0, 99), (0, 1.5)):
+        with pytest.raises(SchemaError):
+            checked_span("abc", start, end, "a", offset_unit="codepoint")
+    with pytest.raises(SchemaError):
+        checked_span("abc", 0, 1, "a", offset_unit="auto")
 
 
 @pytest.mark.parametrize("offset", [-1, True, 1.5, None, 99])
@@ -113,7 +128,8 @@ def test_invalid_subset_combinations(task, subset):
         require_gate(task, subset, lambda _: True)
 
 
-def test_roundtrip_preserves_emoji_nfd_and_multiple_pairs(config, tmp_path):
+@pytest.mark.parametrize("offset_unit", ["utf16", "codepoint"])
+def test_roundtrip_preserves_emoji_nfd_and_multiple_pairs(config, tmp_path, offset_unit):
     output = tmp_path / "bundle"
     items = smoke_items()
     export_bundle(items, "aspect", "calib", "SV2", output, config)
@@ -126,11 +142,13 @@ def test_roundtrip_preserves_emoji_nfd_and_multiple_pairs(config, tmp_path):
         [("không nóng", "PERFORMANCE#POSITIVE")],
         [],
     ]
-    exported = [annotate(task, spans) for task, spans in zip(tasks, selections, strict=True)]
+    exported = [
+        annotate(task, spans, offset_unit=offset_unit) for task, spans in zip(tasks, selections, strict=True)
+    ]
     # Label Studio server IDs are unrelated to the opaque ID inside task data.
     for index, task in enumerate(exported):
         task["id"] = 8000 + index
-    records = import_annotations(exported[::-1], tasks, sidecar, config)
+    records = import_annotations(exported[::-1], tasks, sidecar, config, offset_unit=offset_unit)
     assert len(records) == 5
     assert records[0]["pairs"][0]["spans"] == [[6, 10]]
     assert len(records[2]["pairs"]) == 2

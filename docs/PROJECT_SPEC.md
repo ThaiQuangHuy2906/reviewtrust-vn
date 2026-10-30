@@ -368,6 +368,7 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-45 | Simpler procedure for the unlabeled Extra pools: no rule-file commit or decision entry before a run (the config hash is recorded automatically), optional pilot, no terms record; an API error skips the product | The user found the confirmation steps excessive for a course project | Removing the access protections or Live's pre-committed rule |
 | D-52 | Week-4 implementation: package foundations, annotation seeds and CLI, private manifest recovery and GitHub verification | Minh requested D02, A02 and the remaining T02 work | Restore all archived code; implement later-week tasks |
 | D-53 | Allow the official source distribution for exactly `py_vncorenlp==0.1.4`; keep wheels for other third-party dependencies | Minh explicitly approved the exception after the wheel-only check failed | Change the pin; allow source builds for all packages |
+| D-55 | Declare annotation source offsets explicitly; validate both code-point and UTF-16 inputs against raw text | The real Label Studio UI export uses code points; the old UTF-16 assumption rejected a valid emoji-adjacent span | Guess the unit; shift or repair annotations |
 
 Each new decision gets an ID, a reason, alternatives, a date and an owner in `reproducibility/decisions.md`.
 

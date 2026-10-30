@@ -31,6 +31,12 @@ def main() -> int:
     parser.add_argument("--subset", required=True, choices=("calib", "dev", "test", "live"))
     parser.add_argument("--annotator", required=True, choices=("SV1", "SV2"))
     parser.add_argument("--input", type=Path, required=True, help="Label Studio JSON export")
+    parser.add_argument(
+        "--offset-unit",
+        choices=("utf16", "codepoint"),
+        default="utf16",
+        help="Declared source span unit; the verified Label Studio 1.23.2 UI uses codepoint",
+    )
     parser.add_argument("--bundle", type=Path, required=True, help="Original private annotation bundle")
     parser.add_argument("--data", type=Path, default=data_root())
     parser.add_argument("--config", type=Path, default=repository / "configs/annotation.yaml")
@@ -63,7 +69,7 @@ def main() -> int:
         exported = json.loads(args.input.read_text(encoding="utf-8"))
         if not isinstance(exported, list) or not all(isinstance(task, dict) for task in exported):
             raise DataError("Expected a Label Studio task array.")
-        records = import_annotations(exported, tasks, sidecar, config)
+        records = import_annotations(exported, tasks, sidecar, config, offset_unit=args.offset_unit)
         subset = "smoke" if sidecar.get("synthetic") else args.subset
         prefixes = {"aspect": "", "match": "match_", "type": "products_", "spam": ""}
         name = f"{prefixes[args.task]}{subset}.{args.annotator}.jsonl"

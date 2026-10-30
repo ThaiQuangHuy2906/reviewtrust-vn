@@ -269,7 +269,7 @@ def export_bundle(
         write_once(path, content)
 
 
-def _aspect_results(results: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
+def _aspect_results(results: list[dict[str, Any]], text: str, *, offset_unit: str) -> list[dict[str, Any]]:
     pairs: dict[str, list[list[int]]] = {}
     for result in results:
         if (
@@ -284,7 +284,9 @@ def _aspect_results(results: list[dict[str, Any]], text: str) -> list[dict[str, 
             raise SchemaError("Unknown aspect label.")
         if not isinstance(value.get("text"), str):
             raise SchemaError("Missing selected span text.")
-        start, end = checked_span(text, value.get("start"), value.get("end"), value["text"])
+        start, end = checked_span(
+            text, value.get("start"), value.get("end"), value["text"], offset_unit=offset_unit
+        )
         for tag in labels:
             span = [start, end]
             if span in pairs.setdefault(tag, []):
@@ -298,8 +300,12 @@ def import_annotations(
     tasks: list[dict[str, Any]],
     sidecar: dict[str, Any],
     config: dict[str, Any],
+    *,
+    offset_unit: str = "utf16",
 ) -> list[dict[str, Any]]:
     """Validate task identity and text before converting a Label Studio export."""
+    if offset_unit not in ("utf16", "codepoint"):
+        raise SchemaError("Unknown source offset unit.")
     if canonical_sha256(config) != sidecar.get("config_sha256"):
         raise SchemaError("Annotation configuration changed after export.")
     if canonical_sha256(tasks) != sidecar.get("tasks_sha256"):
@@ -349,7 +355,10 @@ def import_annotations(
             "note": note,
         }
         if task_kind == "aspect":
-            record.update(row_id=identity["row_id"], pairs=_aspect_results(results, data["review"]))
+            record.update(
+                row_id=identity["row_id"],
+                pairs=_aspect_results(results, data["review"], offset_unit=offset_unit),
+            )
         else:
             if len(results) != 1:
                 raise SchemaError("A choice task needs exactly one result.")
