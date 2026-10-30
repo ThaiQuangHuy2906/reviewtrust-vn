@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — 2026-10-30 (D02 foundations)
+
+### Added
+
+- Python 3.11 package foundations, fixed label orders, configurable data paths and offline CI checks.
+- Pinned backbone revisions, a synthetic compatibility script, Kaggle requirements and an installed-environment lock.
+- Decisions D-52 and D-53. Minh approved the source-only exception for exactly py_vncorenlp 0.1.4.
+
+### Changed
+
+- Lint fixes in the existing scripts. Regenerated data facts equal the committed facts byte for byte.
+- The documentation scanner excludes private data subdirectories, virtual environments, caches and build outputs. Project documentation checks remain enabled.
+
 ## Unreleased — 2026-10-26 (plan tables, dataset catalog, STE fixes)
 
 ### Added

@@ -260,6 +260,8 @@ Kết luận: Tiki được phép có điều kiện (VietTrust-Live tối đa 2
 
 #### D02 · Khung repo, phụ thuộc, CI · SV2 · TT
 
+**Cập nhật 30/10/2026:** khung package, cấu hình, lock file và workflow đã được triển khai; cài editable đầy đủ đã qua trên Python 3.11.18. Cả ba tokenizer/encoder đã qua kiểm câu tự viết trên CPU ở revision ghim (`reproducibility/week4/backbone_smoke.json`); wheel Linux đã kiểm cho Python 3.11/3.13. CI xanh trên `main` còn pending, vì vậy chưa đóng D02. Ngoại lệ nguồn duy nhất `py_vncorenlp==0.1.4` đã được Minh đồng ý (D-53); các phụ thuộc bên thứ ba khác vẫn dùng wheel.
+
 **Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 (D-35) đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
 **Bản làm sớm đã lưu trữ (tham khảo; nhóm tự làm lại phần này):** `pyproject.toml` (Python ≥ 3.11; lõi `pandas==3.0.5`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `scipy==1.17.1`, `pyyaml`; extras `dev`, `eda`; marker `data`, `java`, `slow`, `network`; ruff line-length 110; mypy strict cho `src/`), khung `src/reviewtrust/` (`constants.py`, `paths.py`, `data/`, `text/`), `.github/workflows/ci.yml` (ruff, `mypy src`, pytest không cần dữ liệu riêng, Java hay mạng).
@@ -272,10 +274,10 @@ Kết luận: Tiki được phép có điều kiện (VietTrust-Live tối đa 2
    - `serve`: `fastapi`, `uvicorn`, `pydantic>=2`, `python-multipart`, `httpx` (cần cho `TestClient`);
    - `dev`: `pytest`, `ruff`, `mypy`, `build`;
    - `e2e` (chỉ chạy trên máy, không chạy trong CI chính): `playwright`, `locust`.
-2. Ghim phiên bản `torch`, `transformers`, `tokenizers`, `lightgbm` bằng bản ổn định mới nhất tại thời điểm làm **mà cả ba xương sống nạp được**. Model card BamiBERT ghi ví dụ "Using transformers<=5.5.0" (REFERENCES V20). Trước khi chốt, chạy một script nhỏ nạp cả ba tokenizer và ba mô hình ở revision đã ghim, kiểm PhoBERT dùng tokenizer Python (`PhobertTokenizer`, `use_fast=False`) và mã hóa đúng một câu đã tách từ. Nếu một phiên bản không thỏa cả ba, chọn phiên bản cũ hơn thỏa cả ba. Mọi bản ghim phải có wheel cho **CPython 3.11** (máy cá nhân, CI, Docker) **và 3.13** (Kaggle, mục 3.2) — kiểm bằng `pip install --dry-run --ignore-installed --only-binary=:all: --python-version 3.13 --platform manylinux_2_28_x86_64 --target <thư-mục-tạm> <danh-sách-ghim>` rồi lặp lại với `--python-version 3.11`; numpy 2.5 trở lên cần Python ≥ 3.12 nên không dùng (quyết định D-32). Sinh `requirements.lock` (`pip freeze` trong venv sạch có `.[ml,serve,dev]`), tạo `requirements-kaggle.txt` (mục 3.2) và ghi lý do chọn phiên bản vào `decisions.md`.
+2. Ghim phiên bản `torch`, `transformers`, `tokenizers`, `lightgbm` bằng bản ổn định mới nhất tại thời điểm làm **mà cả ba xương sống nạp được**. Model card BamiBERT ghi ví dụ "Using transformers<=5.5.0" (REFERENCES V20). Trước khi chốt, chạy một script nhỏ nạp cả ba tokenizer và ba mô hình ở revision đã ghim, kiểm PhoBERT dùng tokenizer Python (`PhobertTokenizer`, `use_fast=False`) và mã hóa đúng một câu đã tách từ. Nếu một phiên bản không thỏa cả ba, chọn phiên bản cũ hơn thỏa cả ba. Mọi bản ghim phải có wheel (trừ ngoại lệ nguồn `py_vncorenlp==0.1.4`, D-53) cho **CPython 3.11** (máy cá nhân, CI, Docker) **và 3.13** (Kaggle, mục 3.2) — kiểm bằng `pip install --dry-run --ignore-installed --only-binary=:all: --python-version 3.13 --platform manylinux_2_28_x86_64 --target <thư-mục-tạm> <danh-sách-ghim>` rồi lặp lại với `--python-version 3.11`; numpy 2.5 trở lên cần Python ≥ 3.12 nên không dùng (quyết định D-32). Sinh `requirements.lock` (`pip freeze` trong venv sạch có `.[ml,serve,dev]`), tạo `requirements-kaggle.txt` (mục 3.2) và ghi lý do chọn phiên bản vào `decisions.md`.
 3. Lấy **revision** (commit sha trên Hugging Face, ví dụ `huggingface_hub.model_info(id).sha`) của `vinai/phobert-base`, `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` và ghi vào `configs/backbones.yaml` ngay ở việc này, để mọi việc sau (D07, N01, N02) dùng cùng revision.
 4. Tạo khung thư mục theo SYSTEM_SPEC §1.1 với `__init__.py`, `constants.py`, `paths.py` (mục 4.1), `tests/` với một test kiểm tra `LABELS` và `PAIRS` (30 phần tử, đúng thứ tự).
-5. Thêm workflow `.github/workflows/ci.yml`: Python 3.11; cài `torch` bản **CPU** (`pip install torch==<bản ghim> --index-url https://download.pytorch.org/whl/cpu`) rồi `pip install -e ".[ml,serve,dev]"`; chạy `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow"`. Giữ `docs.yml` hiện có.
+5. Thêm workflow `.github/workflows/ci.yml`: Python 3.11; cài `torch` bản **CPU** (`pip install torch==<bản ghim> --index-url https://download.pytorch.org/whl/cpu`) rồi `pip install -e ".[ml,serve,dev]" --only-binary=:all: --no-binary=py-vncorenlp` (ngoại lệ nguồn đã duyệt D-53); chạy `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"`. Giữ `docs.yml` hiện có.
 
 **Kiểm tra:** `pip install -e ".[ml,serve,dev]"`, `ruff check .`, `mypy src`, `pytest -q -m "not data and not java"`.
 **Xong khi:** CI xanh trên `main`; `configs/backbones.yaml` có đủ ba revision; `requirements.lock` sinh từ venv sạch.
@@ -935,7 +937,7 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 ### 9.1 Lệnh hay dùng
 
 ```bash
-pip install -e ".[ml,serve,dev]"            # sau D02 (hiện chưa có pyproject.toml); Windows + đường dẫn có chữ tiếng Việt: xem CONTRIBUTING (D-35)
+pip install -r requirements.lock -e ".[ml,serve,dev]" --only-binary=:all: --no-binary=py-vncorenlp  # D02; ngoại lệ nguồn duy nhất D-53
 ruff check . && mypy src && pytest -q -m "not data and not java and not slow and not network"   # trước khi mở PR (sau D02; CI chạy lệnh này khi D02 tạo lại ci.yml)
 pytest -q -m data                           # test trên dữ liệu thật (chỉ máy có data/)
 pytest -q -m java                           # test tách từ thật (cần Java 17)

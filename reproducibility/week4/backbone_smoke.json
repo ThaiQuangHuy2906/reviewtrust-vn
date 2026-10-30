@@ -1,0 +1,25 @@
+{
+  "torch": "2.15.0+cpu",
+  "transformers": "5.5.0",
+  "synthetic_input": true,
+  "backbones": {
+    "phobert": {
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "tokenizer": "PhobertTokenizer",
+      "hidden_size": 768,
+      "passed": true
+    },
+    "visobert": {
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "tokenizer": "XLMRobertaTokenizer",
+      "hidden_size": 768,
+      "passed": true
+    },
+    "bamibert": {
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "tokenizer": "TokenizersBackend",
+      "hidden_size": 768,
+      "passed": true
+    }
+  }
+}

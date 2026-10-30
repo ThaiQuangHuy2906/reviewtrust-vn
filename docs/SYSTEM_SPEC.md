@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design. At this time, there is no code in `src/reviewtrust/` and no serving or web code. The early data layer (loaders, fold manifests, audits, collectors, annotation I/O) is in the Git tag `archive/pre-rollback-e13f25d` (status updated 2026-10-26).
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design. Week-4 package foundations are being implemented (updated 2026-10-30, D-52 and D-53). There is no serving or web code. The early data implementation remains archived in the Git tag `archive/pre-rollback-e13f25d`.
 
 This file controls runtime, API, UI, testing and deployment behavior.
 

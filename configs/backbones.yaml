@@ -1,0 +1,21 @@
+version: backbones_v1
+backbones:
+  phobert:
+    hf_id: vinai/phobert-base
+    revision: 01daacda68afe13d83023d16ec647239e344a1e6
+    segmented: true
+    use_fast: false
+    use_safetensors: false
+    licence: MIT
+  visobert:
+    hf_id: uitnlp/visobert
+    revision: 196a62afad9cbe4f52a54aabad828b13f0eec59a
+    segmented: false
+    use_safetensors: false
+    licence: research-only; public serving confirmation pending
+  bamibert:
+    hf_id: Qualcomm-AI-Research/BamiBERT
+    revision: 57bc1340debbe4e348ec549047a763caebe4a977
+    segmented: false
+    use_safetensors: true
+    licence: BSD-3-Clause-Clear and Qualcomm responsible-AI license
