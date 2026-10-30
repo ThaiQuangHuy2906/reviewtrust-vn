@@ -244,17 +244,15 @@ Thứ tự trong tuần: T02, D10 (đã xong) ưu tiên sớm; D02 trước mọ
 
 #### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT
 
-**Cập nhật 30/10/2026: một phần.** Đã xác nhận repo private và tài khoản Minh `AIVIETNAM-AIO-Heart208` có quyền write. CI `test` và docs `validate` đã xanh trên `main` sau PR #81. Đã tạo 67 issue cho việc còn mở; nhãn mới áp dụng một phần. **Minh yêu cầu dừng việc issue/nhãn/phân công, nên không tiếp tục phần này.** Project và toàn bộ thiết lập bảo vệ nhánh chưa kiểm chứng; integration không có quyền administration. Các đoạn 26/10 bên dưới là bản ghi lịch sử, không phải kết quả kiểm mới.
+**Cập nhật 30/10/2026: một phần.** Đã xác nhận repo private và tài khoản Minh `AIVIETNAM-AIO-Heart208` có quyền write. CI `test` và docs `validate` đã xanh trên `main` sau PR #81. Chi tiết bảo vệ nhánh chưa xác minh đầy đủ vì integration không có quyền administration.
 
-**Trạng thái (kiểm 26/10/2026):** một phần. Bước 1 xong. Bước 2: đã bắt buộc pull request, chưa bắt buộc CI xanh. Bước 3 chưa làm.
-
-**Hiện trạng:** repo private, có 2 cộng tác viên (một quyền admin, một quyền write; chưa xác nhận tài khoản quyền write là của SV2); `main` bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin, cấm force push và xóa nhánh; chưa bật bắt buộc CI xanh; chỉ có Issue #1 (đã đóng); chưa có nhãn mốc/mức (chỉ có nhãn mặc định của GitHub); GitHub Project chưa kiểm chứng. Sau cleanup chỉ còn check `validate` (workflow `docs`); chỉ bắt buộc thêm check `test` sau khi D02 tạo lại `ci.yml`, nếu không mọi PR sẽ bị khóa. Các bước cài đặt cần quyền admin của repo.
+**Phạm vi theo D-54:** theo dõi mã việc, người phụ trách, trạng thái và bằng chứng trực tiếp trong ROADMAP/IMPLEMENTATION_PLAN. Bỏ yêu cầu tạo/quản lý issue, nhãn issue và assignee. GitHub Project chỉ là tùy chọn, không phải điều kiện hoàn thành T02. Các issue đã tạo trước đây chỉ là lịch sử; tác vụ này không thay đổi chúng.
 
 1. Repo `reviewtrust-vn` để **Private**; mời người còn lại (và thầy nếu thầy cần).
-2. Settings → Branches → bảo vệ `main`: bắt buộc pull request (0 lượt duyệt, D-47), bắt buộc CI xanh.
-3. Tạo GitHub Project, nhập mỗi dòng ROADMAP thành một issue có nhãn mốc (`M0`…`M6`) và nhãn mức (`TT`, `MT`, `MR`).
+2. Settings → Branches/Rules → bảo vệ `main`: bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin, cấm force push và xóa nhánh; required checks là `test` và `validate`. Hai check đã chạy thành công; người có quyền admin còn cần xác minh chúng thực sự được đặt là bắt buộc.
+3. Ghi ngày kiểm, kết quả settings và liên kết run CI vào dòng T02 trong ROADMAP. Giữ nguyên phân công, chỉ đánh dấu hoàn thành khi đủ bằng chứng.
 
-**Xong khi:** đẩy thẳng lên `main` bị từ chối.
+**Xong khi:** repo private, quyền cộng tác đúng và các thiết lập bảo vệ `main` ở bước 2 đã được xác minh qua settings. Không thử push trực tiếp lên `main` để kiểm.
 
 #### D10 · Kiểm tra điều khoản của sàn · SV2 · MT — đã xong (23/10/2026)
 
@@ -864,7 +862,7 @@ Năm sản phẩm theo DELIVERABLES §1 và checklist §7: báo cáo PDF, mã ng
 
 ## 6. Quy trình cho các thời điểm không được làm sai
 
-Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bước, đánh dấu vào issue tương ứng, hai người cùng xác nhận.
+Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bước, ghi trạng thái và bằng chứng tại mã việc tương ứng trong ROADMAP, hai người cùng xác nhận.
 
 ### 6.1 Chốt G2a (`insight-freeze`) — việc N20, tuần 8
 
@@ -974,7 +972,7 @@ T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng mọi m
 
 | Tuần | Huy (SV1) | Minh (SV2) | Hai người cùng làm | Cuối tuần phải có |
 |---|---|---|---|---|
-| 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn; T02 tạo nhãn và issue | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
+| 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn; T02 xác minh bảo vệ nhánh và required checks | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
 | 6 (02–07/11) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Cloud Run |
 | 7 (09–14/11) | N03 chọn xương sống; D07 nếu chưa xong | N13, N14, B09; B08 nếu chưa xong | B12; xong A04 | `B*` ghi trong `decisions.md`; test fixture xanh; κ tập dev |
 | 8 (16–21/11) | N04, N05 | B10, N15, N19 | N20 (tag `insight-freeze`); sau tag mới bắt đầu A05 | Tag `insight-freeze`; demo sản phẩm mẫu ra báo cáo |

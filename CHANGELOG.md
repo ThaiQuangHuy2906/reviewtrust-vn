@@ -7,6 +7,14 @@
 - The verified Label Studio UI export uses code-point offsets. The importer previously assumed UTF-16 and rejected the valid span after an emoji.
 - D-55 adds an explicit source offset option. Both units require exact raw-text span matches; no unit guessing or annotation repair is performed.
 
+## Unreleased — 2026-10-30 (T02 tracking simplification)
+
+### Changed
+
+- D-54 removes mandatory GitHub issues, issue labels and assignee maintenance from T02. ROADMAP records task progress and evidence; GitHub Project is optional.
+- Repository access, pull requests, required CI checks and branch protection remain T02 requirements.
+- Task completion remains tied to recorded evidence in the plan.
+
 ## Unreleased — 2026-10-30 (A02 annotation tools)
 
 ### Added

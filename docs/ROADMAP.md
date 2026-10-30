@@ -4,7 +4,7 @@
 
 **Ghi chú 26/10/2026:** mã làm sớm ngày 24–25/10/2026 của D02, D03, D04, D05, D06 và A02 đã được lưu trữ ở tag Git `archive/pre-rollback-e13f25d` (`reproducibility/decisions.md`, mục Cleanup 2026-10-26). Các việc này tính là chưa làm; dữ liệu và artifact đã đóng băng giữ nguyên.
 
-Danh sách việc theo từng mốc, có mã số để tạo GitHub Issue (mỗi dòng một issue, gắn nhãn mốc và nhãn mức, theo dõi trên GitHub Projects). **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard; **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng và dữ liệu mới (xem [PROJECT_GUIDE_VI §10](PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người)). Đổi theo thực tế của nhóm. Chỉ đóng issue khi đạt cột "Xong khi". Cách làm từng việc (file, hàm, test, lệnh, câu lệnh cho AI) nằm trong [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
+Danh sách việc theo từng mốc, dùng mã việc để theo dõi trực tiếp trong tài liệu này. Theo D-54, không bắt buộc tạo GitHub issue, nhãn issue hoặc quản lý assignee; GitHub Project là tùy chọn. **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard; **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng và dữ liệu mới (xem [PROJECT_GUIDE_VI §10](PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người)). Đổi theo thực tế của nhóm. Chỉ đánh dấu việc hoàn thành khi đạt cột "Xong khi"; ghi bằng chứng và ngày hoàn thành ngay tại dòng tương ứng. Cách làm từng việc (file, hàm, test, lệnh, câu lệnh cho AI) nằm trong [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
 
 Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối thiểu (bắt buộc phải xong), **MT** = Mục tiêu, **MR** = Mở rộng (chỉ làm khi mọi việc MT đã xong). Hết thời gian thì bỏ MR trước, rồi bỏ MT theo thứ tự cắt giảm trong PROJECT_SPEC §5.
 
@@ -40,7 +40,7 @@ Bảng này gom các việc theo giai đoạn và theo người làm, để dễ
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | T00 | Đề cương VietTrust (tiếng Việt + tiếng Anh) trong `docs/proposal/` — **đã xong 18/10/2026** | SV1+SV2 | TT | PDF dưới 10 trang |
-| T02 | **Một phần (30/10/2026).** Đã kiểm repo private, Minh có quyền write, `main` được bảo vệ; CI xanh trên `main`. Đã tạo 67 issue còn mở, áp dụng nhãn một phần; **dừng việc issue/nhãn/phân công theo yêu cầu Minh**. Project và chi tiết branch protection (0 lượt duyệt, áp dụng admin, cấm force push/xóa, required checks) chưa xác minh lại vì integration thiếu quyền administration | SV2 | TT | `main` cần pull request |
+| T02 | **Một phần (30/10/2026; phạm vi theo D-54).** Đã kiểm repo private, Minh có quyền write, `main` được bảo vệ; CI xanh trên `main`. Không bắt buộc issue/nhãn/assignee; theo dõi bằng ROADMAP, Project tùy chọn. Còn xác minh chi tiết branch protection: yêu cầu PR, 0 lượt duyệt, áp dụng admin, cấm force push/xóa và required checks `test`, `validate`; integration thiếu quyền administration | SV2 | TT | Repo private, quyền cộng tác đúng; bảo vệ `main` và required checks được xác minh qua settings |
 
 ## Mốc 1 — Dữ liệu (G0, tuần 4–5, 19/10–31/10)
 
