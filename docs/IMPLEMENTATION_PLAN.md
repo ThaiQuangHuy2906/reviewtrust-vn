@@ -45,7 +45,7 @@ Nhóm dùng AI để viết code, nên chất lượng phụ thuộc vào **các
 
 ### 2.1 Vòng lặp cho một việc
 
-1. **Tạo nhánh** `feat/<MÃ>-<mô-tả>` từ `main` mới nhất (CONTRIBUTING §2).
+1. **Tạo nhánh** có tên tiếng Anh mô tả công việc, ví dụ `feature/local-annotation-workflow`, từ `main` mới nhất (CONTRIBUTING §2, D-56). Mã ROADMAP ghi trong mô tả PR, không đưa vào tên nhánh.
 2. **Dán câu lệnh** của việc đó (mục 5) vào công cụ AI, kèm khung chung ở 2.2.
 3. **Yêu cầu AI viết test trước**, chạy để thấy test đỏ, rồi mới viết code cho test xanh.
 4. **Tự chạy** `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"` trên máy mình (thêm `-m data` hoặc `-m java` khi việc đụng tới dữ liệu thật hay tách từ). Không tin câu "đã chạy test" của AI nếu chưa thấy kết quả.
@@ -244,15 +244,15 @@ Thứ tự trong tuần: T02, D10 (đã xong) ưu tiên sớm; D02 trước mọ
 
 #### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT
 
-**Trạng thái (kiểm 26/10/2026):** một phần. Bước 1 xong. Bước 2: đã bắt buộc pull request, chưa bắt buộc CI xanh. Bước 3 chưa làm.
+**Cập nhật 30/10/2026: một phần.** Đã xác nhận repo private và tài khoản Minh `AIVIETNAM-AIO-Heart208` có quyền write. CI `test` và docs `validate` đã xanh trên `main` sau PR #81. Chi tiết bảo vệ nhánh chưa xác minh đầy đủ vì integration không có quyền administration.
 
-**Hiện trạng:** repo private, có 2 cộng tác viên (một quyền admin, một quyền write; chưa xác nhận tài khoản quyền write là của SV2); `main` bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin, cấm force push và xóa nhánh; chưa bật bắt buộc CI xanh; chỉ có Issue #1 (đã đóng); chưa có nhãn mốc/mức (chỉ có nhãn mặc định của GitHub); GitHub Project chưa kiểm chứng. Sau cleanup chỉ còn check `validate` (workflow `docs`); chỉ bắt buộc thêm check `test` sau khi D02 tạo lại `ci.yml`, nếu không mọi PR sẽ bị khóa. Các bước cài đặt cần quyền admin của repo.
+**Phạm vi theo D-54:** theo dõi mã việc, người phụ trách, trạng thái và bằng chứng trực tiếp trong ROADMAP/IMPLEMENTATION_PLAN. Bỏ yêu cầu tạo/quản lý issue, nhãn issue và assignee. GitHub Project chỉ là tùy chọn, không phải điều kiện hoàn thành T02. Các issue đã tạo trước đây chỉ là lịch sử; tác vụ này không thay đổi chúng.
 
 1. Repo `reviewtrust-vn` để **Private**; mời người còn lại (và thầy nếu thầy cần).
-2. Settings → Branches → bảo vệ `main`: bắt buộc pull request (0 lượt duyệt, D-47), bắt buộc CI xanh.
-3. Tạo GitHub Project, nhập mỗi dòng ROADMAP thành một issue có nhãn mốc (`M0`…`M6`) và nhãn mức (`TT`, `MT`, `MR`).
+2. Settings → Branches/Rules → bảo vệ `main`: bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin, cấm force push và xóa nhánh; required checks là `test` và `validate`. Hai check đã chạy thành công; người có quyền admin còn cần xác minh chúng thực sự được đặt là bắt buộc.
+3. Ghi ngày kiểm, kết quả settings và liên kết run CI vào dòng T02 trong ROADMAP. Giữ nguyên phân công, chỉ đánh dấu hoàn thành khi đủ bằng chứng.
 
-**Xong khi:** đẩy thẳng lên `main` bị từ chối.
+**Xong khi:** repo private, quyền cộng tác đúng và các thiết lập bảo vệ `main` ở bước 2 đã được xác minh qua settings. Không thử push trực tiếp lên `main` để kiểm.
 
 #### D10 · Kiểm tra điều khoản của sàn · SV2 · MT — đã xong (23/10/2026)
 
@@ -260,7 +260,7 @@ Kết luận: Tiki được phép có điều kiện (VietTrust-Live tối đa 2
 
 #### D02 · Khung repo, phụ thuộc, CI · SV2 · TT
 
-**Cập nhật 30/10/2026:** khung package, cấu hình, lock file và workflow đã được triển khai; cài editable đầy đủ đã qua trên Python 3.11.18. Cả ba tokenizer/encoder đã qua kiểm câu tự viết trên CPU ở revision ghim (`reproducibility/week4/backbone_smoke.json`); wheel Linux đã kiểm cho Python 3.11/3.13. CI xanh trên `main` còn pending, vì vậy chưa đóng D02. Ngoại lệ nguồn duy nhất `py_vncorenlp==0.1.4` đã được Minh đồng ý (D-53); các phụ thuộc bên thứ ba khác vẫn dùng wheel.
+**Cập nhật 30/10/2026: D02 hoàn thành.** [PR #81](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/81) đã merge; [CI `test` trên main](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/41017365887) và [docs `validate`](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/41017365857) đều xanh ở commit `a306ee61eee30fdd5ad0eceb0db7ac55e26a94e2`. Cài editable đầy đủ đã qua trên Python 3.11.18; cả ba tokenizer/encoder qua kiểm câu tự viết trên CPU (`reproducibility/week4/backbone_smoke.json`); wheel Linux đã kiểm cho Python 3.11/3.13. Ngoại lệ nguồn duy nhất `py_vncorenlp==0.1.4` được Minh đồng ý (D-53); các phụ thuộc bên thứ ba khác vẫn dùng wheel.
 
 **Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 (D-35) đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
@@ -319,6 +319,8 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 
 #### A02 · Công cụ gán nhãn chạy trên máy · SV2 · TT
 
+**Cập nhật 30/10/2026: A02 hoàn thành kiểm local.** Đã triển khai xuất/nhập, kiểm offset và bộ lọc bảo vệ; phục hồi đúng hash ba manifest mẫu, không tạo bốn fold. Minh đã gán năm câu tự viết trên UI Label Studio 1.23.2; export nguyên vẹn nhập thành công năm bản ghi với `--offset-unit codepoint` (D-55). Emoji, NFD, hai cặp và câu không có span qua kiểm tra; 42 test local xanh. Bằng chứng: `reproducibility/week4/annotation_smoke.json`. Kiểm CI hiện hành ở PR `feature/local-annotation-workflow` trước khi merge bản sửa D-55. Cách chạy: [công cụ gán nhãn local](annotation/CONG_CU_GAN_NHAN.md). Chưa gán nhãn corpus thật.
+
 **Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
 **Bản làm sớm đã lưu trữ (giao diện tham khảo; nhóm tự làm lại cả code và test):** `scripts/annotation_export.py <task> <subset> data` (task/subset: `aspect calib|dev|test`, `type dev|test`, `match dev|test`, `spam live`; tệp test cần tag `insight-freeze`, lượt spam cần `design-freeze`), `scripts/annotation_import.py <task> <subset> <người> <export.json> data` (đổi offset UTF-16 → code point, kiểm khớp văn bản, không ghi đè), `scripts/agreement.py <lượt> data` (κ, pair F1, ghi `reproducibility/agreement/<lượt>.json`), `data/annotation_io.py`, `data/annotations.py`, `data/eval_sets.py` (`exclude_eval_rows` loại cả dòng Anchor).
@@ -333,7 +335,7 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 
 1. `scripts/annotation_export.py --task {aspect,match,type} --subset {calib,dev,test} --annotator SV1` (`calib` = 50 bình luận UIT-ViSD4SA Train của vòng hiệu chỉnh, chọn bằng seed 2026 theo hướng dẫn gán nhãn §7): tạo tệp nhập cho Label Studio từ manifest, **chỉ** gồm văn bản review, tên và danh mục sản phẩm (lượt khớp sản phẩm: trộn mục `own` và `swap` bằng seed cố định, ẩn cột `pairing`). Không xuất nhãn spam, không xuất dự đoán.
 2. Cấu hình giao diện Label Studio: lượt khía cạnh dùng `<Labels>` 30 nhãn `ASPECT#POLARITY` trên `<Text>`; lượt khớp dùng `<Choices>` `MATCH/MISMATCH/NONE`; lượt loại sản phẩm dùng `<Choices>` theo danh sách loại của hướng dẫn §10.
-3. `scripts/annotation_import.py`: đọc tệp xuất JSON của Label Studio, ghi JSON Lines đúng định dạng hướng dẫn §8 vào `data/annotations/`. **Lưu ý offset:** trình duyệt đếm vị trí theo UTF-16, còn hướng dẫn dùng vị trí theo code point Unicode; emoji chiếm 2 đơn vị UTF-16. Script phải đổi offset và kiểm `raw_text[start:end]` khớp đoạn được chọn; lệch thì báo lỗi, không tự sửa.
+3. `scripts/annotation_import.py`: đọc tệp xuất JSON của Label Studio, ghi JSON Lines đúng định dạng hướng dẫn §8 vào `data/annotations/`. **Lưu ý offset (D-55):** khai báo đơn vị nguồn qua `--offset-unit codepoint|utf16`. Lượt UI Label Studio 1.23.2 đã kiểm xuất code point, nên dùng `--offset-unit codepoint`; nguồn UTF-16 cần chuyển sang code point (mặc định cũ là `utf16`). Luôn kiểm `raw_text[start:end]` khớp đoạn được chọn; không đoán đơn vị, không chuẩn hóa hay tự sửa offset khi lệch.
 4. `data/eval_sets.py`: `load_eval_manifest`, `load_swap_manifest`, `sample_product_order()` (tính `product_index` cho tệp `products.<người>.jsonl` theo hướng dẫn §8; kiểm khớp manifest), `load_anchor_manifest` và `exclude_eval_rows` (loại cả dòng VietTrust-Anchor, DATA_SPEC §16.3), kèm test cho bộ lọc.
 
 Seed của vòng hiệu chỉnh là 2026 (hướng dẫn gán nhãn §7). Seed cho các lượt trộn (khớp sản phẩm, spam) do nhóm chọn khi làm A02, ghi vào `configs/annotation.yaml` và `decisions.md`; các seed của bản làm sớm (2029, 2030) chỉ để tham khảo.
@@ -349,7 +351,7 @@ Viết scripts/annotation_export.py và scripts/annotation_import.py cho Label S
 Export chỉ chứa: id mục, văn bản review (đọc từ dữ liệu gốc qua row_id), tên và danh mục sản phẩm.
 Lượt match: trộn mục own và swap bằng numpy.random.default_rng(<seed trong configs/annotation.yaml>),
 không đưa trường pairing vào tệp import.
-Import: đổi offset UTF-16 của Label Studio sang offset code point, kiểm raw_text[start:end] khớp,
+Import: khai báo đơn vị nguồn tường minh; chỉ đổi UTF-16 khi nguồn dùng UTF-16, giữ code point khi nguồn dùng code point; kiểm raw_text[start:end] khớp,
 ghi JSONL theo §8 (không chứa văn bản review). Viết tests/test_annotation_io.py với câu tự viết có emoji.
 Thêm data/eval_sets.py: load_eval_manifest, load_swap_manifest (kiểm SHA-256 với DATA_SPEC §14.2/§14.6),
 sample_product_order (thứ tự rút mẫu 40 sản phẩm đúng như scripts/insight_data_facts.py, kiểm khớp manifest;
@@ -860,7 +862,7 @@ Năm sản phẩm theo DELIVERABLES §1 và checklist §7: báo cáo PDF, mã ng
 
 ## 6. Quy trình cho các thời điểm không được làm sai
 
-Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bước, đánh dấu vào issue tương ứng, hai người cùng xác nhận.
+Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bước, ghi trạng thái và bằng chứng tại mã việc tương ứng trong ROADMAP, hai người cùng xác nhận.
 
 ### 6.1 Chốt G2a (`insight-freeze`) — việc N20, tuần 8
 
@@ -970,7 +972,7 @@ T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng mọi m
 
 | Tuần | Huy (SV1) | Minh (SV2) | Hai người cùng làm | Cuối tuần phải có |
 |---|---|---|---|---|
-| 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn; T02 tạo nhãn và issue | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
+| 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn; T02 xác minh bảo vệ nhánh và required checks | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
 | 6 (02–07/11) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Cloud Run |
 | 7 (09–14/11) | N03 chọn xương sống; D07 nếu chưa xong | N13, N14, B09; B08 nếu chưa xong | B12; xong A04 | `B*` ghi trong `decisions.md`; test fixture xanh; κ tập dev |
 | 8 (16–21/11) | N04, N05 | B10, N15, N19 | N20 (tag `insight-freeze`); sau tag mới bắt đầu A05 | Tag `insight-freeze`; demo sản phẩm mẫu ra báo cáo |

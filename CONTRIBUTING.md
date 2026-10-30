@@ -18,9 +18,9 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 ## 2. Nhánh và commit
 
 - `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR). Review không bắt buộc (branch protection của `main` trên GitHub yêu cầu 0 lượt duyệt), nhưng PR phải qua các kiểm tra ở mục 3 trước khi merge.
-- Tên nhánh: `<loại>/<mã-việc>-<mô-tả-ngắn>`, ví dụ `feat/D03-data-loader`, `fix/B04-api-422`, `feat/B09-aggregation`, `docs/W01-report-ch3`, `exp/N04-loss-study`.
+- Tên nhánh: `<type>/<descriptive-name>`, dùng tiếng Anh và kebab-case, ví dụ `feature/local-annotation-workflow`, `fix/annotation-offset-units`, `docs/project-tracking`, `experiment/context-sensitivity`. Không đưa mã ROADMAP như A02/T02 vào tên nhánh (D-56).
 - Commit theo dạng `<loại>(<phạm vi>): <mô tả>`; loại gồm `feat`, `fix`, `docs`, `test`, `refactor`, `exp`, `chore`. Ví dụ: `feat(data): load benchmark CSVs from author zip`.
-- Một PR giải quyết một việc trong ROADMAP; ghi mã việc trong tiêu đề.
+- Một PR tập trung vào một mục tiêu rõ ràng; có thể gộp các việc liên quan để review thống nhất. Tiêu đề mô tả thay đổi bằng từ ngữ rõ nghĩa; ghi các mã ROADMAP liên quan trong mô tả PR để truy vết (D-56).
 
 ## 3. Trước khi mở pull request
 

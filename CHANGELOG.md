@@ -1,5 +1,36 @@
 # Changelog
 
+## Unreleased — 2026-10-30 (consolidated annotation workflow)
+
+### Changed
+
+- D-56 consolidates the related annotation and task-tracking work into one delivery branch and one PR.
+- Branch names use descriptive English words; ROADMAP codes remain in PR descriptions for traceability.
+
+## Unreleased — 2026-10-30 (A02 source offset correction)
+
+### Fixed
+
+- The verified Label Studio UI export uses code-point offsets. The importer previously assumed UTF-16 and rejected the valid span after an emoji.
+- D-55 adds an explicit source offset option. Both units require exact raw-text span matches; no unit guessing or annotation repair is performed.
+
+## Unreleased — 2026-10-30 (T02 tracking simplification)
+
+### Changed
+
+- D-54 removes mandatory GitHub issues, issue labels and assignee maintenance from T02. ROADMAP records task progress and evidence; GitHub Project is optional.
+- Repository access, pull requests, required CI checks and branch protection remain T02 requirements.
+- Task completion remains tied to recorded evidence in the plan.
+
+## Unreleased — 2026-10-30 (A02 annotation tools)
+
+### Added
+
+- Private Label Studio exports and write-once imports, exact UTF-16 span conversion and frozen-source identity checks.
+- Verified sample manifests, product sampling and display filtering for unfinished Eval and Anchor sets. Test and Live exports require their freeze gates.
+- Synthetic tests and a real Label Studio server API round trip. The UI round trip remains pending; no corpus annotation was created.
+- A Vietnamese local setup and annotation-tool guide.
+
 ## Unreleased — 2026-10-30 (D02 foundations)
 
 ### Added

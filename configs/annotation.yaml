@@ -1,0 +1,14 @@
+version: annotation_v1
+guideline_version: "3.3.0"
+calibration:
+  seed: 2026
+  size: 50
+  sampler: "default_rng(seed).choice(arange(n_train), size=50, replace=False); draw order"
+match:
+  shuffle_seed: 2029
+live:
+  shuffle_seed: 2030
+completed:
+  eval_dev: false
+  eval_test: false
+  live_anchor: false
