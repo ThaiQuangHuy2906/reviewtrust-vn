@@ -4,7 +4,9 @@
 
 **Ghi chú 26/10/2026** (`reproducibility/decisions.md`, mục Cleanup 2026-10-26): đây là báo cáo ngày 24–25/10/2026. Mã trong `src/`, `tests/`, các script làm sớm, 9 hình EDA và kết quả DX1 đã được lưu trữ nguyên vẹn ở tag Git `archive/pre-rollback-e13f25d`; các việc D02–D06 và A02 tính là chưa làm. Dữ liệu, tệp facts, audit, manifest và hash không đổi. Lệnh ở §15 và §17 chỉ chạy trên bản checkout của tag đó.
 
-Ký hiệu trạng thái: **✔ đã kiểm chứng hôm nay** (chạy lại script, khớp hash/số) · **◐ artifact có, chưa xong** · **○ chưa có** · **✖ bị chặn**.
+**Trạng thái mới hơn, 01/11/2026:** D02/A02 và D03/D04 đã có bằng chứng triển khai lại; B01 mới bắt đầu. D05/D06 vẫn chưa làm. Xem [PROJECT_STATUS](../PROJECT_STATUS.md). Các bảng và kết quả DX1 dưới đây giữ phạm vi lịch sử ngày 24–25/10; chúng không phải lần chạy Week 5 mới hoặc bằng chứng đã đạt gate.
+
+Ký hiệu trong báo cáo lịch sử này: **✔ đã kiểm chứng trong đợt 24–25/10/2026** · **◐ artifact có, chưa xong** · **○ chưa có** · **✖ bị chặn**.
 
 ## 1. Kết quả thực tế trong đợt này
 

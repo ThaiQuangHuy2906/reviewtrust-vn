@@ -1,6 +1,6 @@
 # VietTrust — Machine Learning Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** protocol only. At this time, there is no trained VietTrust model.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-01. This file specifies the ML protocol. The initial B01 metrics passed local tests with synthetic inputs. Calibration, statistical inference and evidence-hit work remain pending. There is no trained VietTrust model or new model score. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
 
 This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). The data facts come from [DATA_SPEC](DATA_SPEC.md). The serving behavior comes from [SYSTEM_SPEC](SYSTEM_SPEC.md). The user-facing semantics of routing and claims come from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
 
@@ -86,7 +86,7 @@ Do not replace LightGBM silently. A replacement gets a new model ID.
 
 ### 4.1 M1 / M2
 
-- Word branch: segmented `project_light_v1` text, `TfidfVectorizer(ngram_range=(1,2), min_df=2, sublinear_tf=True, lowercase=False, token_pattern=r"(?u)\b\w+\b")`.
+- Word branch: segmented `project_light_v2` text, `TfidfVectorizer(ngram_range=(1,2), min_df=2, sublinear_tf=True, lowercase=False, token_pattern=r"(?u)\b\w+\b")`.
 - Character branch: unsegmented normalized text, `TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5), min_df=2, sublinear_tf=True, lowercase=False)`.
 - Horizontal concatenation, then L2 row normalization. Fit the two vectorizers inside each training fold.
 - M1: `LogisticRegression(C ∈ {0.5, 1, 2}, solver="lbfgs", max_iter=2000)`. M2: `LinearSVC(C ∈ {0.5, 1, 2}, max_iter=5000)`. Canonical models use `class_weight=None`. The `class_weight="balanced"` variants `M1w` and `M2w` are part of classical selection (§7.3). Thus, comparison C1 does not mix architecture with imbalance handling.
@@ -203,7 +203,7 @@ The three backbones have hidden size 768, and the project uses them with a maxim
 
 ### 6.1 M4 — review-only encoder
 
-`raw review → project_light_v1 → tone normalization → [RDRSegmenter, PhoBERT only] → backbone tokenizer → ≤ 256 tokens → backbone (pinned revision) → masked mean pooling over non-special tokens → Linear(768,256) → LayerNorm → GELU → Dropout(0.2) → Linear(256,4)`.
+`raw review → project_light_v2 → tone normalization → [RDRSegmenter, PhoBERT only] → backbone tokenizer → ≤ 256 tokens → backbone (pinned revision) → masked mean pooling over non-special tokens → Linear(768,256) → LayerNorm → GELU → Dropout(0.2) → Linear(256,4)`.
 
 **Length policy.** Content capacity: `L = 256 − 2`. If the review is longer, keep the longest prefix of whole word units with a joint tokenization that fits in `L`. If one word is longer than `L`, truncate it and flag it `PATHOLOGICAL_WORD_TRUNCATED`. Record the truncation rate (expected ≈ 0%, DATA_SPEC §8). If more than 1% of Train reviews are truncated, run a registered head+tail ablation before the freeze.
 
@@ -598,7 +598,7 @@ Examples with bigram terms. Here the polarity terms are `tốt` +1, `rất tốt
 
 ### 16.4 Evidence clauses
 
-Clause segmentation (`clauses_v1`) operates on the step-3 text of DATA_SPEC §9.1. It keeps a map from normalized to raw character offsets. Thus, each clause also has raw-text offsets. Unit tests use NFD and multi-space input. The rules are:
+Clause segmentation (`clauses_v1`) operates on the step-3 text of DATA_SPEC §9.1. It keeps a map from normalized to raw character offsets, including entity decoding. Thus, each clause also has raw-text offsets. Unit tests use HTML entities, NFD and multi-space input. The rules are:
 
 - Split at `. ! ? ; ,` and at line breaks, and before the whole words `nhưng`, `tuy nhiên`, `mà`, `song`.
 - Drop clauses with no letter.

@@ -1,8 +1,8 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status** (updated 2026-10-26): The two datasets (ViSpamReviews v2, UIT-ViSD4SA) passed our checks. We drew the in-domain evaluation sample and the annotator-shift anchor, and we collected VietTrust-Live (v1, v3). At this time, none of them is annotated. The fold manifests are frozen. We collected an unlabeled development pool (VietTrust-Extra v1, not a Test set).
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-01. The dataset checks, samples, Live collection and frozen fold manifests retain their recorded evidence. The team's corpus annotation remains pending. The Extra pools remain unlabeled development data.
 
-We moved the early data layer to the Git tag `archive/pre-rollback-e13f25d` on 2026-10-26. Week-4 package foundations are being implemented (D-52, D-53). There is no trained model, serving code or deployment.
+We archived the early data layer in `archive/pre-rollback-e13f25d` on 2026-10-26. The rebuilt package, annotation tools, D03 loaders and D04 reconstruction now have local evidence. Huy completed his Week-5 scope and started B01 metrics. D05 and full B01 remain pending. There is no trained model, serving implementation or deployment. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for task evidence and shared-delivery limits.
 
 ## 0. Names
 
@@ -302,8 +302,12 @@ If a gate fails, the next stage does not start. These rules apply:
 
 - No neural HPO before G1
 - No VietTrust-Eval test labels and no VietTrust-Swap test labels before G2a
-- No ViSpamReviews Dev and no Test set before G2
+- ViSpamReviews Dev labels require G2, with R1's registered Dev exception.
+- ViSpamReviews and UIT-ViSD4SA Test labels require G2.
+- Each registered model runs once on its Test sets in the coordinated Test event after G2.
 - No "production" wording before G5.
+
+Hash checks and label-free structural checks do not constitute model selection or evaluation. They do not permit access to held-out labels.
 
 The team builds the application together with the research, not after the research ends. The single-review slice comes at G1 (week 6), and the product report slice comes at G2a (week 8).
 
@@ -352,7 +356,7 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-35 | Data slice of `src/reviewtrust/` with the agreed module names, write-once storage, one fingerprint module; fold manifests frozen (D04); Windows editable-install workaround | Reproducible, tested data layer before any model | Notebook code; regenerating folds per run |
 | D-36 | κ, calibration F1 and the oracle policy are human reference points, not ceilings (wording only) | Agreement is not an upper bound on model F1 | Keep "ceiling" |
 | D-37 | ViLexNorm (Train split) only for an informal-word lexicon; ViOCD audited and not used; other corpora rejected | License, label mapping and overlap with ViSpamReviews Test | Training on external corpora |
-| D-38 | **Proposal, awaiting the team:** `project_light_v2` decodes HTML entities in reviews and descriptions | 145 of 1,669 descriptions hold entities | Keep v1 and document; decode descriptions only |
+| D-38 | **Adopted 2026-10-30:** `project_light_v2` decodes HTML entities once in reviews and descriptions before the unchanged v1 steps | Huy confirmed team agreement; 145 of 1,669 descriptions hold entities | Keep v1 and document; decode descriptions only |
 | D-39 | **Proposal, awaiting the team:** VietTrust-InDomain (400 in-domain reviews for ReviewInsight training); do not extend VietTrust-Eval test | Anchor stratification makes any Eval-test extension label-biased | Extending VietTrust-Eval test |
 | D-40 | VietTrust-Shopee-Extra v1, an unlabeled development pool, by the user's scope change (no Shopee permission); stopped by a login wall and a CAPTCHA, 0 records | Stop rules forbid passing challenges | Login, proxies, CAPTCHA solving |
 | D-41 | VietTrust-Extra v1: multi-source unlabeled development pool (never Test); robots.txt, ≥ 3 s pacing and stop rules are hard rules; rule file committed before each pilot (procedure simplified by D-45). Tiki and Thế Giới Di Động collected; FPT Shop, CellphoneS, Lazada not | More in-domain unlabeled text for annotation candidates and later D-39 studies | Circumventing Lazada's signed review API; Shopee |
@@ -371,6 +375,11 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-54 | Track tasks in ROADMAP without mandatory GitHub issues, issue labels or assignee maintenance; Project is optional | Minh requested a simpler T02 workflow | Continue mandatory issue tracking for every task |
 | D-55 | Declare annotation source offsets explicitly; validate both code-point and UTF-16 inputs against raw text | The real Label Studio UI export uses code points; the old UTF-16 assumption rejected a valid emoji-adjacent span | Guess the unit; shift or repair annotations |
 | D-56 | Consolidate the related annotation and tracking work in one PR; use descriptive English branch names | Minh requested one coherent delivery without task-code branch names | Keep separate task-code branches and PRs for this delivery |
+| D-57 | Remove Huy's proposed T02 support task and record his Week-4 completion; T02 remains assigned to Minh | Huy explicitly removed the support task from his work | Keep the support task outstanding; reassign or close Minh's T02 without evidence |
+| D-58 | Implement D03, reconstruct D04 only in temporary storage and start B01 metrics; preserve held-out gates and frozen hashes | Huy requested his Week-5 implementation | Restore all archived code; replace frozen manifests; score held-out data |
+| D-59 | Add opt-in `guided_v2` aspect selection with strict region links and raw-offset checks | Huy requested sequential aspect/polarity selection | Thirty visible pair buttons as the only interface; independent selectors that create unintended pair combinations |
+| D-60 | Compact the guided workspace and select only the generic marking tool by default | Huy reported excessive text and scrolling | Repeated instruction cards; automatic aspect or polarity selection |
+| D-61 | Synchronize current documentation after Huy's local Week-5 completion and record the applicable STE review | Huy requested consistent, current documents | Claim complete B01, group gates, shared Git delivery or full STE compliance without evidence |
 
 Each new decision gets an ID, a reason, alternatives, a date and an owner in `reproducibility/decisions.md`.
 

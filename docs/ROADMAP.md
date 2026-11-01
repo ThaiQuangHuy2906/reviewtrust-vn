@@ -1,12 +1,16 @@
 # Lộ trình thực hiện VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 26/10/2026)
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 01/11/2026)
 
-**Ghi chú 26/10/2026:** mã làm sớm ngày 24–25/10/2026 của D02, D03, D04, D05, D06 và A02 đã được lưu trữ ở tag Git `archive/pre-rollback-e13f25d` (`reproducibility/decisions.md`, mục Cleanup 2026-10-26). Các việc này tính là chưa làm; dữ liệu và artifact đã đóng băng giữ nguyên.
+**Lịch sử rollback 26/10/2026:** mã làm sớm của D02–D06 và A02 đã được lưu trữ ở tag `archive/pre-rollback-e13f25d`. Tại thời điểm đó, các việc này tính là chưa làm. Sau đó, D02/A02 và D03/D04 có bằng chứng mới như các dòng bên dưới; D05/D06 vẫn chưa làm. Dữ liệu và artifact đã đóng băng giữ nguyên. Xem [trạng thái tổng hợp hiện hành](PROJECT_STATUS.md).
 
 Danh sách việc theo từng mốc, dùng mã việc để theo dõi trực tiếp trong tài liệu này. Theo D-54, không bắt buộc tạo GitHub issue, nhãn issue hoặc quản lý assignee; GitHub Project là tùy chọn. **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard; **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng và dữ liệu mới (xem [PROJECT_GUIDE_VI §10](PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người)). Đổi theo thực tế của nhóm. Chỉ đánh dấu việc hoàn thành khi đạt cột "Xong khi"; ghi bằng chứng và ngày hoàn thành ngay tại dòng tương ứng. Cách làm từng việc (file, hàm, test, lệnh, câu lệnh cho AI) nằm trong [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
 
 Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối thiểu (bắt buộc phải xong), **MT** = Mục tiêu, **MR** = Mở rộng (chỉ làm khi mọi việc MT đã xong). Hết thời gian thì bỏ MR trước, rồi bỏ MT theo thứ tự cắt giảm trong PROJECT_SPEC §5.
+
+**Tuần 4 của Huy — hoàn thành (xác nhận 30/10/2026, D-57).** D01, D13 và phần việc chung A01 đã xong; D14 mức Mở rộng đã chạy. Đã bỏ đề xuất Huy hỗ trợ T02 bằng quyền chủ repo. T02 vẫn thuộc Minh (SV2); trạng thái T02 không quyết định việc hoàn thành tuần 4 của Huy.
+
+**Tuần 5 của Huy — hoàn thành phần việc trên bản local (kiểm 01/11/2026).** D03, D04 và phần bắt đầu B01 đã kiểm; nhóm chốt D-38 v2; Kaggle qua kiểm GPU/HTTPS; export UI năm câu tự viết của Huy đã nhập đúng định dạng. Bằng chứng: `reproducibility/week5/README.md` và `reproducibility/week5/annotation_smoke.json`. B01 còn phần tuần 6; trạng thái này không xác nhận CI trên `main` hoặc mốc G0/G1 của nhóm.
 
 Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầu 28/09/2026; tuần 12 là tuần dự trữ; tuần 13–14 là đợt thi, nộp cuối kỳ dự kiến trong khoảng này — xác nhận với thầy). Ba nhánh chạy song song từ tuần 4: **ReviewGuard** (SV1), **ReviewInsight + quy tắc + gán nhãn** (SV2, cả hai cùng gán), **ứng dụng** (SV2, từ tuần 5).
 
@@ -48,9 +52,9 @@ Bảng này gom các việc theo giai đoạn và theo người làm, để dễ
 |---|---|---|---|---|
 | D01 | **Đã hoàn thành (SV1 xác nhận).** Cài đúng phiên bản (Python 3.11, pandas 3.0.5, numpy 2.4.6, scikit-learn 1.9.1, scipy 1.17.1; D-32), clone ViSpamReviews vào `data/raw/` theo commit, chạy `scripts/data_facts.py`, so với `reproducibility/DATA_FACTS.json` | SV1 | TT | Trùng khớp hoàn toàn |
 | D02 | **Hoàn thành 30/10/2026 qua PR #81.** Khung package, phụ thuộc/lock, ba revision và kiểm tokenizer/encoder đã qua; CI `test` và docs `validate` xanh trên `main` ở commit `a306ee61`. Ngoại lệ nguồn duy nhất `py_vncorenlp==0.1.4` đã duyệt ở D-53; chưa chạy Kaggle GPU | SV2 | TT | CI xanh trên `main` |
-| D03 | **Chưa làm (bản làm sớm 24/10/2026, D-35, đã lưu trữ).** `src/reviewtrust/data/`: đọc 3 tệp benchmark từ zip, ánh xạ cột chuẩn, sinh `row_id`, `product_key`, **nhóm sản phẩm** (sản phẩm dùng chung mô tả, D-23); đọc UIT-ViSD4SA; test số dòng/nhãn | SV1 | TT | Test khớp DATA_SPEC §5.1, §6 và §13.2 |
-| D04 | **Chưa làm (mã). Bốn manifest sinh một lần ngày 24/10/2026 được giữ nguyên; hash trong `reproducibility/folds.md`, không bao giờ sinh lại. Script của nhóm chỉ ghi ra thư mục tạm để so hash, không ghi vào `data/manifests/` hay `folds.md`.** `scripts/make_folds.py`: 4 fold manifest (nhóm theo nhóm sản phẩm); lưu riêng tư vào `data/manifests/`, ghi SHA-256 vào `reproducibility/folds.md` | SV1 | TT | Chạy lại ra cùng hash |
-| D05 | **Chưa làm (bản làm sớm 24/10/2026 của `project_light_v1`, `has_letter`, bỏ dấu, copy containment, từ điển từ không chuẩn đã lưu trữ).** `src/reviewtrust/text/`: `project_light_v1`, wrapper VnCoreNLP (đường dẫn tuyệt đối, khóa luồng), copy containment, tách mệnh đề `clauses_v1`; cache tách từ `segmented_v1` cho Kaggle; test Unicode/emoji | SV2 | TT | Test DATA_SPEC §9.1 và SYSTEM_SPEC §8 xanh |
+| D03 | **Hoàn thành kiểm local 30/10/2026 (D-58).** Loader benchmark/raw từ zip hoặc CSV đã giải nén, ánh xạ schema, kiểm hash, giữ dòng và nhãn, nhóm sản phẩm đúng D-23; loader UIT giữ nhãn của span sai offset. Test dữ liệu thật khớp số Train, nhóm và số dòng các tập; không đọc nhãn held-out. Bằng chứng: `reproducibility/week5/README.md` | SV1 | TT | Test khớp DATA_SPEC §5.1, §6 và §13.2 |
+| D04 | **Hoàn thành kiểm local 30/10/2026 (D-58).** `scripts/make_folds.py` tái lập bốn mapping vào thư mục tạm hai lần: hash và supports đều khớp bản đóng băng. Có inner split và kiểm nhóm không trùng fold. Giữ nguyên byte của bốn manifest gốc và `reproducibility/folds.md`; không sinh lại vào `data/manifests/` | SV1 | TT | Chạy lại ra cùng hash |
+| D05 | **Chưa làm. D-38 đã chốt v2 ngày 30/10/2026.** `src/reviewtrust/text/`: `project_light_v2` (giải mã HTML entity đúng một lần rồi các bước cũ), wrapper VnCoreNLP (đường dẫn tuyệt đối, khóa luồng), copy containment, tách mệnh đề `clauses_v1` và bản đồ offset có entity; cache tách từ mang phiên bản v2 cho Kaggle; test Unicode/emoji. Bản làm sớm v1 vẫn được lưu trữ | SV2 | TT | Test DATA_SPEC §9.1 và SYSTEM_SPEC §8 xanh |
 | D06 | **Chưa làm (script và 9 hình làm sớm ngày 24/10/2026 đã lưu trữ).** Notebook EDA **chỉ trên Train** của cả hai corpus: các hình bắt buộc trong DATA_SPEC §8, phân bố khía cạnh UIT-ViSD4SA, che PII | SV1 | TT | Hình lưu trong `docs/figures/` (không có văn bản thô) |
 | D07 | Kiểm tra tỉ lệ đủ điều kiện ngữ cảnh `E(x)` sau tiền xử lý | SV1 | MT | Ghi số vào `decisions.md`; nếu < 100% thì thêm M4_E |
 | D08 | **Đã xong 23/10/2026 (commit `0a503883`; `decisions.md` mục ROADMAP D08, D09).** Clone UIT-ViSD4SA, kiểm SHA-256 (DATA_SPEC §13.1), chạy `scripts/insight_data_facts.py`, ghi commit hash vào `decisions.md` | SV2 | TT | Khớp `reproducibility/INSIGHT_DATA_FACTS.json` |
@@ -74,7 +78,7 @@ Bảng này gom các việc theo giai đoạn và theo người làm, để dễ
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| B01 | `src/reviewtrust/evaluation/metrics.py`: macro-F1, per-class, confusion, NLL, Brier, ECE15, AP; pair/aspect micro- và macro-F1, evidence hit; bootstrap theo cụm, p-value bootstrap; test so với công thức | SV1 | TT | Test ML xanh |
+| B01 | **Đã bắt đầu 30/10/2026 (Week 5, D-58).** `evaluation/metrics.py` có macro-F1, per-class, confusion, NLL, Brier, ECE15, AP/ROC-AUC và pair/aspect F1; test công thức qua. Chưa hoàn tất B01: calibration, bootstrap, Holm, Wilson và evidence hit tiếp tục ở Week 6. Không có kết quả mô hình | SV1 | TT | Test ML xanh |
 | B02 | M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`, chọn `C` theo ML_SPEC §7.3 | SV1 | TT | Bảng pooled-OOF + per-fold |
 | B03 | Chạy lại mô hình cổ điển tốt nhất và M1c trên `cv3_row` và `gcv3_product` | SV1 | TT | Có dự đoán OOF để so cặp với M4/M5 |
 | B04 | `src/reviewtrust/serving/`: FastAPI `/analyze`, `/model`, `/healthz`, `/readyz` với M1; schema strict; lỗi chuẩn | SV2 | TT | Test API xanh |

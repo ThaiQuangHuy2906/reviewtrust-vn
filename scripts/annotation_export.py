@@ -30,6 +30,12 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=repository / "configs/annotation.yaml")
     parser.add_argument("--output", type=Path)
     parser.add_argument(
+        "--aspect-interface",
+        choices=("pairs_v1", "guided_v2"),
+        default="pairs_v1",
+        help="Aspect UI: legacy pair buttons or a per-span Vietnamese menu",
+    )
+    parser.add_argument(
         "--smoke", action="store_true", help="Use five self-written sentences; aspect/calib only."
     )
     args = parser.parse_args()
@@ -41,7 +47,15 @@ def main() -> int:
         items = smoke_items() if args.smoke else build_items(args.task, args.subset, args.data, config)
         name = f"{args.task}_{'smoke' if args.smoke else args.subset}.{args.annotator}"
         output = private_path(args.data, args.output or args.data / "annotations/labelstudio" / name)
-        export_bundle(items, args.task, args.subset, args.annotator, output, config)
+        export_bundle(
+            items,
+            args.task,
+            args.subset,
+            args.annotator,
+            output,
+            config,
+            aspect_interface=args.aspect_interface,
+        )
     except (DataError, OSError, ValueError, KeyError, TypeError) as error:
         print(f"Export failed ({type(error).__name__}); no review text is logged.", file=sys.stderr)
         return 1

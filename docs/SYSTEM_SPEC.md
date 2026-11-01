@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** design. Week-4 package foundations are being implemented (updated 2026-10-30, D-52 and D-53). There is no serving or web code. The early data implementation remains archived in the Git tag `archive/pre-rollback-e13f25d`.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-01. Runtime behavior remains a design contract. The package foundations, annotation tools, D03 loaders, D04 reconstruction and initial B01 metrics have local evidence. There is no serving implementation, product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
 
 This file controls runtime, API, UI, testing and deployment behavior.
 
@@ -14,7 +14,7 @@ FastAPI app (one container, one process, uvicorn)
    ├── /                 static files (no build step, no CDN)
    ├── /api/v1/*         REST API, OpenAPI docs at /docs
    ├── InferenceService  (ReviewGuard, loaded once at startup)
-   │     preprocess (project_light_v1)
+   │     preprocess (project_light_v2)
    │     → Segmenter (VnCoreNLP RDRSegmenter, in-process JVM, guarded by a lock; used when the shipped backbone is PhoBERT and by the I1 word branch)
    │     → Model choice: context mode iff M5 is in the bundle and E(x) holds; else review-only
    │     → M4 or M5 (PyTorch, CPU, eval mode, no grad)
@@ -31,6 +31,8 @@ FastAPI app (one container, one process, uvicorn)
 Only one ReviewGuard probability source answers a request. A failure in M5 returns an error. It does not silently fall back to M4. The app calculates a product report completely or not at all. There are no partial reports.
 
 ### 1.1 Repository layout
+
+The tree describes the target layout. The `data/` package and `evaluation/metrics.py` contain the Week-5 implementation. Most later packages contain only their initial `__init__.py`. The web application, notebooks and Dockerfile remain planned.
 
 ```text
 reviewtrust-vn/
@@ -52,9 +54,9 @@ reviewtrust-vn/
 ├── web/                     # index.html (product report), review.html, batch.html, model.html, about.html, css/, js/, vendor/, templates/
 ├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml; annotation.yaml; present: live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
 ├── notebooks/               # Kaggle notebooks that only call src/
-├── scripts/                 # present: data_facts, insight_data_facts, collect_live, validate_docs; planned: make_folds, annotation_export/import, agreement, presegment, build_bundle, smoke_test; archived (Git tag `archive/pre-rollback-e13f25d`): collect_live_v2, extra_pool, shopee_extra, data_audit, candidate_pools, eda_train, diagnostic_cv, build_informal_lexicon
+├── scripts/                 # present: facts, check_backbones, collect_live, make_folds, annotation_export/import, validate_docs; planned: agreement, presegment, build_bundle, smoke_test; earlier collectors, audits and EDA remain archived
 ├── tests/                   # unit, api, e2e
-├── reproducibility/         # present: DATA_FACTS.json, INSIGHT_DATA_FACTS.json, LIVE*_FACTS.json, *_EXTRA_V1_FACTS.json, DATA_AUDIT.json, CANDIDATE_POOLS.json, folds.md, decisions.md; later agreement, runs, metrics, freeze, release
+├── reproducibility/         # present: facts, DATA_AUDIT.json, CANDIDATE_POOLS.json, folds.md, decisions.md, week4/, week5/; later agreement, runs, metrics, freeze, release
 ├── docs/annotation/         # VietTrust-Eval annotation guideline (present)
 ├── Dockerfile  pyproject.toml  requirements.lock
 └── data/ models/            # git-ignored
@@ -76,7 +78,7 @@ A bundle is an immutable directory. Its `manifest.json` lists the SHA-256 of eac
 - Tokenizer files and backbone revision ID
 - Segmenter jar and model files, with their hashes and the VnCoreNLP version
 - `calibration.json` for each model: `T`, `applied`, Dev NLL before/after
-- `labels.json` (fixed order), `preprocess.json` (`project_light_v1`, window policy `L=254, K=4`)
+- `labels.json` (fixed order), `preprocess.json` (`project_light_v2`, window policy `L=254, K=4`)
 - `card.json`: dataset hashes, fold manifest hashes, seed 42, `final_epochs`, loss, Test metrics and limitations. It also gives the backbone of each shipped model, with its Hugging Face ID, revision and license.
 
 `bundle_id` = first 12 hex characters of the SHA-256 of `manifest.json`. The UI footer and each response show it. The app loads only the bundle that is baked into the image. A request cannot choose a path or upload a model. Weights load with `safetensors`. Do not unpickle untrusted files.
@@ -99,7 +101,7 @@ Request (Pydantic model with `extra="forbid"`, strict types):
 
 | Field | Rule |
 |---|---|
-| `review_text` | Mandatory string. 1–3,000 Unicode code points after `project_light_v1` steps 1–3. Must contain a minimum of one non-special token of the backbone |
+| `review_text` | Mandatory string. 1–3,000 Unicode code points after `project_light_v2` entity decoding and steps 1–3. Must contain a minimum of one non-special token of the backbone |
 | `product_description` | Optional string or null, ≤ 20,000 code points |
 | `product_category` | Optional string or null, ≤ 100 code points. Unknown values map to `UNK` |
 
@@ -608,7 +610,7 @@ Use a scripted load test on the deployed service (for example `locust`, 5 minute
 
 | Level | Must cover |
 |---|---|
-| Unit — text | NFC/NFD inputs, whitespace and control handling, emoji/ZWJ kept, segmentation wrapper, window packing on word boundaries, `K=1`, `J=6,K=3`, coverage in [0,1], copy containment edge cases (< 5 chars) |
+| Unit — text | Single-pass HTML entity decoding and raw-offset mapping, NFC/NFD inputs, whitespace and control handling, emoji/ZWJ kept, segmentation wrapper, window packing on word boundaries, `K=1`, `J=6,K=3`, coverage in [0,1], copy containment edge cases (< 5 chars) |
 | Unit — ML | Macro-F1 equals `mean(per-class F1)` and is different from harmonic macro-P/R on a known case. Fold-local fitting (the vectorizer fit uses no scoring rows). Fold manifests reproducible from seed and pinned version. Losses (balanced weights, logit adjustment uses unadjusted logits at inference). Temperature fit validity rules. ECE bin edges. Bootstrap reproducible with seed |
 | Unit — decision | Each fixture in §4. Ties. Invariant violations raise an exception |
 | Unit — insight | Clause segmentation (`clauses_v1`) on punctuation and conjunctions. Lexicon negation window (the examples of ML_SPEC §16.3). Threshold application. Two polarities for one aspect are permitted. The evidence clause is a substring of the input |

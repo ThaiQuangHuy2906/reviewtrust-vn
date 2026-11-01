@@ -2,6 +2,8 @@
 
 Ngày 2026-10-25 · quyết định D-46 (mục 1–9) và D-47 (mục 10–11) · chính sách: [STE_POLICY_VI.md](STE_POLICY_VI.md) · thuật ngữ: [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md). Số dòng trong bảng là số dòng **trước khi sửa** (commit `984545a`).
 
+**Đọc trạng thái hiện hành:** mục 1–14 giữ bằng chứng và số kiểm của ngày ghi nhận, gồm các kết quả trước rollback. Mục 15 ghi đợt đồng bộ sau Week 5 ngày 01/11/2026 (D-61). Không dùng kết quả cũ ở mục 14 để suy ra trạng thái T02, số test hoặc code hiện tại.
+
 ## 1. Baseline
 
 | Mục | Giá trị |
@@ -463,3 +465,27 @@ Văn bản tiếng Anh mới (README, `models/README.md`, `data/README.md`, DATA
 - T02: chưa bật "bắt buộc CI xanh" trong branch protection của `main`; chưa có issue cho từng việc ROADMAP.
 - Google Cloud hoặc nơi chạy dự phòng (IMPLEMENTATION_PLAN 3.3): chưa có quyết định trong `decisions.md`.
 - `ruff format --check` báo 21 tệp có thể định dạng lại; CI và AGENTS.md không yêu cầu format.
+
+## 15. Đồng bộ sau Week 5 của Huy (D-61)
+
+**Ngày:** 01/11/2026. Huy yêu cầu đồng bộ toàn bộ Markdown và đặc tả theo kết quả Week 5, đồng thời áp dụng ASD-STE100 khi phù hợp. Danh mục đầy đủ và kết quả kiểm nằm trong [DOC_SYNC](../../reproducibility/week5/DOC_SYNC.md). Trạng thái triển khai nằm trong [PROJECT_STATUS](../PROJECT_STATUS.md).
+
+### 15.1 Nguồn và phạm vi
+
+- Bản `ASD-STE100_ISSUE9.pdf` local có SHA-256 `d1f4ea9e7cd6e46b47aa9057209f99e78c0e9cfc4e27a5b07895b05c1a166431`, khớp bản đã dùng ở các mục trước.
+- Đã đọc lại phần liên quan của Part 1 bằng văn bản trích từ PDF: chủ động (3.6), câu rõ (4.1–4.2), một chỉ dẫn (5.2), điều kiện trước hành động (5.4), câu mô tả ngắn (6.3), đoạn một chủ đề (6.5), thuật ngữ nhất quán (9.4). Không sao chép tiêu chuẩn hoặc từ điển vào Git.
+- Tiếng Anh mới trong README, bốn spec, các README dữ liệu/model/bằng chứng và ghi chú trạng thái: `STE-INSPIRED`. Dùng lại [IT_TERMINOLOGY](IT_TERMINOLOGY.md); không đổi thuật ngữ khoa học để giảm số từ.
+- Tiếng Việt: áp dụng mục 10 của [STE_POLICY_VI](STE_POLICY_VI.md), không đánh giá bằng từ điển hoặc giới hạn số từ tiếng Anh.
+- Lệnh, định danh, nhãn, hash, công thức, trích dẫn và hồ sơ lịch sử: giữ nghĩa và phạm vi gốc. Các chỉnh sửa lệnh hoặc đường dẫn theo triển khai được liệt kê riêng trong DOC_SYNC, không coi là thay đổi từ vựng STE.
+
+### 15.2 Cách giữ nghĩa
+
+- “Hoàn thành Week 5” giới hạn ở phạm vi local của Huy; không đồng nghĩa B01 hoàn tất hoặc G0/G1 đã đạt.
+- “Vòng UI đã qua” nghĩa là vận chuyển/định dạng năm câu tự viết đã qua, không phải chất lượng nhãn corpus.
+- “Kaggle đã qua” giới hạn ở GPU, phép tính tensor và HTTPS có bằng chứng; tương thích package dự án còn chờ N01.
+- Ngày hợp đồng, ngày kiểm nguồn và ngày cập nhật trạng thái là ba loại thông tin riêng. Không viết lại lịch sử để làm kết quả cũ trông như kiểm mới.
+- D-38 v2 đã chốt; D05 chưa triển khai. D03/D04 giữ dữ liệu và nhóm D-23. Không đổi hash, sample, nhãn, RQ, ngưỡng, seed hoặc gate để khớp trạng thái.
+
+### 15.3 Giới hạn và kiểm cuối
+
+Không có chứng nhận hoặc phép kiểm tuân thủ STE đầy đủ trong đợt này. Rà soát cấu trúc và câu chữ không thay việc tra toàn bộ từ điển. Các số test ở mục 1–14 là lịch sử. Lượt kiểm hiện hành được ghi riêng trong DOC_SYNC sau khi chạy; không dùng trạng thái của các audit trước làm kết luận cho checkout này.

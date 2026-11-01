@@ -2,6 +2,8 @@
 
 **Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** each number marked ✔ comes from the real artifact. [`scripts/data_facts.py`](../scripts/data_facts.py) calculated the ViSpamReviews numbers (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)). [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) calculated the numbers of UIT-ViSD4SA, the VietTrust-Eval sample, the VietTrust-Swap pairing and the VietTrust-Anchor sample (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
 
+**Implementation status, 2026-11-01:** D03 loaders and D04 fold reconstruction passed local checks. Raw data, split assignments and frozen hashes did not change. The team adopted `project_light_v2`; D05 implementation remains pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for evidence and remaining work.
+
 This file controls data facts. If a downloaded artifact does not agree with this file, do these steps before you train a model:
 
 1. Stop.
@@ -187,9 +189,9 @@ Platform is a strong shortcut. It is not a model input. Divide each error analys
 | Near-duplicate pairs inside Train | 447 pairs with 216 rows. 18 pairs have different labels | Keep. Template and annotation-noise evidence (Train only) |
 | Dev / Test rows with a near-duplicate in Train | Dev 15 of 1,525 eligible. Test 53 of 3,824 | Report. Do not remove official rows |
 | Dev / Test rows equal to a Train text: case-sensitive key / case-insensitive key | Dev 5 / 13, Test 6 / 36 (the table above counts `P_raw`, thus Test 7) | Report the two definitions |
-| Reviews not in NFC | Train 215, Dev 28, Test 73 | Fixed by step 1 of `project_light_v1` |
+| Reviews not in NFC | Train 215, Dev 28, Test 73 | Fixed by NFC normalization (step 1 of §9.1) |
 | Reviews with no letter after step 3 (emoji, digits or symbols only) | Train 56, Dev 4, Test 13 | Valid inputs. Part of the SPAM-3 signal |
-| Unique descriptions: not NFC / HTML entities / control characters / zero-width characters / replacement character | 988 / 145 / 5 / 7 / 1 of 1,669 | `project_light_v1` keeps the entities. Decision D-38 proposes to decode them |
+| Unique descriptions: not NFC / HTML entities / control characters / zero-width characters / replacement character | 988 / 145 / 5 / 7 / 1 of 1,669 | D-38 adopts entity decoding in `project_light_v2`; the raw audit counts stay unchanged |
 | UIT-ViSD4SA invalid spans | all 122 have `end > len(text)`, none has `start ≥ end`. No comment has more than one | Keep tags, skip in evidence scoring (§13.4) |
 | UIT-ViSD4SA ↔ ViSpamReviews | 0 exact. 1 UIT text near 2 ViSpamReviews rows | None |
 | VietTrust-Eval product groups (D-23) | 40 products in 39 groups. 7 other Train products (36 rows) share a group with them | Do not include them in an in-domain pool built around VietTrust-Eval (D-39) |
@@ -228,15 +230,19 @@ The report must have these EDA figures (Train only):
 
 ## 9. Preprocessing profiles
 
-### 9.1 `project_light_v1` (all project models M1–M5)
+### 9.1 `project_light_v2` (all project models M1–M5)
 
 This profile is deterministic and versioned. It is identical in training and serving:
+
+Before step 1, apply Python's `html.unescape` exactly once to each review and description (D-38, adopted 2026-10-30). Then apply the steps below in their original order. For example, `Pin &amp; sạc` becomes `Pin & sạc`; `&amp;amp;` becomes `&amp;`. The historical `project_light_v1` has the same steps without entity decoding. The raw corpus files and the NFC/whitespace product-group rule of §6 do not change. Do not reuse a v1 preprocessing cache as v2.
 
 1. Unicode NFC.
 2. Change each Unicode whitespace character to a space. Change each run of spaces to one space. Remove the spaces at the two ends.
 3. Remove C0/C1 control characters (but not the characters that step 2 changed to spaces).
 4. Keep case, emoji, punctuation, repeated characters, teencode, URLs and numbers. Do not remove stopwords. Do not change the text to lowercase.
 5. Do tone normalization as recommended for PhoBERT. Then, do VnCoreNLP RDRSegmenter word segmentation (`py_vncorenlp`, pinned version and model files). The segmented text goes to PhoBERT and to the word n-gram branch of M1/M2. ViSoBERT and BamiBERT read the step-3 text, without tone normalization or segmentation, as in their papers (ML_SPEC §6.0). The step-3 text also goes to the character n-grams, the M3 features and the copy containment.
+
+Clause maps back to raw text include entity decoding. A decoded character maps to the complete original entity range. D05 tests must cover entity decoding together with NFC, whitespace and raw evidence offsets. Decoding does not change the annotation text or its gold offsets.
 
 Rejected input: after step 3, the review is empty, or the tokenization of the backbone gives no token other than special tokens. At serving time, such inputs return HTTP 422. We expect no such input in `P_bench` (no review is empty). The loader asserts this.
 
@@ -250,7 +256,7 @@ Keep `preprocess_version`, the segmenter version and model-file hashes, the tone
 
 ## 10. Context eligibility
 
-`E(x)` means: the description is present and, after `project_light_v1` (+ segmentation for PhoBERT), it contains a minimum of one non-special token of the backbone in use. `E(x)` does not depend on labels.
+`E(x)` means: the description is present and, after `project_light_v2` (+ segmentation for PhoBERT), it contains a minimum of one non-special token of the backbone in use. `E(x)` does not depend on labels.
 
 ✔ Each `P_bench` row has a non-empty description. Thus, we expect `E` to hold for 100% of rows. After preprocessing, make sure that this is correct, and record the count. If the count is 100%, M4 trained on all rows is the matched review-only control for M5, and an extra `M4_E` model is not necessary. If the count is less than 100%, train `M4_E` on all the eligible rows and on no other rows (ML_SPEC §6.4).
 

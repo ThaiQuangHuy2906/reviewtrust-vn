@@ -1,0 +1,196 @@
+{
+  "date": "2026-11-01",
+  "branch": "feature/week-five-foundations",
+  "scope": {
+    "D03": "local_verification_passed",
+    "D04": "local_verification_passed",
+    "B01": "metrics_started_not_complete",
+    "D38": "project_light_v2_adopted_D05_implementation_pending",
+    "label_studio": "user_UI_roundtrip_passed_compact_layout_ready",
+    "kaggle": "gpu_tensor_and_https_passed_user_evidence_session_saved_and_stopped",
+    "week5_Huy": "local_scope_complete_B01_started_only_group_gates_not_claimed"
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "pandas": "3.0.5",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "pinned_check_tools": {
+    "directory": ".cache/week5-checks",
+    "pytest": "9.2.0",
+    "ruff": "0.17.3",
+    "mypy": "2.4.1"
+  },
+  "checks": {
+    "ruff_check": "PASS",
+    "mypy_src": {
+      "status": "PASS",
+      "source_files": 27
+    },
+    "pytest": {
+      "status": "PASS",
+      "passed": 87
+    },
+    "validate_docs": {
+      "status": "PASS",
+      "passed": 461,
+      "failed": 0
+    },
+    "git_diff_check": "PASS",
+    "independent_code_review": "two_findings_fixed_with_red_green_regressions",
+    "github_ci": "NOT_RUN",
+    "annotation_guided_tests": {
+      "status": "PASS",
+      "passed": 16
+    },
+    "annotation_code_review": {
+      "status": "PASS_SCOPED_READ_ONLY_REVIEW",
+      "confirmed_findings": 0,
+      "focused_tests": 50
+    }
+  },
+  "fold_reconstruction": {
+    "runs": 2,
+    "assignment_hashes": {
+      "cv5_row": "4b03b9d003fcaaba8b8ec0f67f9dd6ef1293a3226e01b8839a24a6f293f03213",
+      "cv3_row": "75ab7e969cb397602b09856f456e8ca2da57da5375954c046080cc310597d430",
+      "gcv5_product": "107ca5ddfc84e7d24e99249572aeff860c50b3f440e411c36c3ca1e20267e75e",
+      "gcv3_product": "5e29e0e5424097aa6fca4700f98d55310d26bd0e858f9778fb572c89a5a269d5"
+    },
+    "supports_match": true,
+    "original_manifest_bytes_unchanged": true,
+    "folds_md_unchanged": true
+  },
+  "wheel": {
+    "path": "dist/reviewtrust-4.2.0-py3-none-any.whl",
+    "sha256": "d035e3be7d5201a9ffd581ad2a638d074f74a4f928c6a0b774cc0560e296061d",
+    "import_smoke": "PASS",
+    "default_missing_git_gate_closed": true,
+    "synthetic_verified_gate": "PASS",
+    "scope": "D03_D04_B01_build_before_D59_not_rebuilt_for_guided_UI"
+  },
+  "label_studio": {
+    "version": "1.23.2",
+    "pip_check": "PASS",
+    "synthetic_bundle_items": 5,
+    "server_start": "USER_STARTED_HTTP_200_OBSERVED",
+    "rejection_reason": "blocked by policy",
+    "ui_roundtrip": "PASS_TOOL_ROUNDTRIP",
+    "assistant_server_start_attempts": "AUTOMATIC_REVIEW_REJECTED_NO_RETRY",
+    "user_project": "created_with_five_synthetic_tasks_user_screenshot",
+    "aspect_interface": "guided_v2",
+    "bundle": "data/annotations/labelstudio/week5_ui.SV1",
+    "xml_sha256": "dfd5202989b060dab0ffc9327a7048dd221eb4c4dbaa96b808b6211ffaafad83",
+    "original_bundle_preserved": true,
+    "tasks_identical_to_original_smoke_bundle": true,
+    "preview": {
+      "status": "PASS_LIMITED_TO_ISOLATED_COMPONENT",
+      "assets": "installed Label Studio 1.23.2 frontend; in-memory Playwright routes; no new server",
+      "frontend_commit": "df96d79183156e556d91825d15fa7721f1145e1a",
+      "self_written_text_only": true,
+      "emoji_span": [
+        6,
+        10
+      ],
+      "selected_pair": "BATTERY#POSITIVE",
+      "missing_pair_validation": false,
+      "empty_annotation_validation": true,
+      "complete_pair_validation": true,
+      "viewport_widths_px": [
+        1440,
+        320
+      ],
+      "font_stress": {
+        "computed_size_percent": 200,
+        "viewport_width_px": 900,
+        "long_synthetic_product_name": true
+      },
+      "horizontal_overflow_observed": false,
+      "contrast_checks": {
+        "step_number": 6.7,
+        "hint": 7.27,
+        "placeholder": 4.76
+      },
+      "screenshots": "tmp/week5-guided-preview/",
+      "user_project_modified_by_assistant": false
+    },
+    "ui_evidence": "reproducibility/week5/annotation_smoke.json",
+    "source_export": "data/annotations/week5-guided-ui-export.SV1.json.json",
+    "private_import_output": "data/annotations/week5-guided-smoke.SV1.jsonl",
+    "compact": {
+      "bundle": "data/annotations/labelstudio/week5_compact.SV1",
+      "interface": "guided_v2",
+      "xml_sha256": "95b7d8a760ea2580186ea1026eba20cd435171f21f73675bed3c1bda8713d998",
+      "source_and_old_bundles_preserved": true,
+      "same_task_bytes_and_identities": true,
+      "sdk_parse": "PASS",
+      "user_project_applied": "NOT_VERIFIED_MANUAL_PASTE_REQUIRED",
+      "preview": {
+        "method": "installed 1.23.2 frontend, synthetic text only, no new server",
+        "baseline": {
+          "viewport_width": 1440,
+          "panel_width": 1000,
+          "panel_height": 1236
+        },
+        "wide": {
+          "viewport_width": 1440,
+          "panel_width": 1088,
+          "panel_height": 540
+        },
+        "laptop": {
+          "viewport_width": 1280,
+          "panel_width": 928,
+          "panel_height": 540
+        },
+        "narrow": {
+          "viewport_width": 320,
+          "panel_width": 268,
+          "panel_height": 998
+        },
+        "font_stress": {
+          "computed_percent": 200,
+          "viewport_width": 900,
+          "brand_font_px": 38,
+          "long_synthetic_name": true
+        },
+        "horizontal_overflow_observed": false,
+        "marking_tool_only_preselected": true,
+        "missing_pair_rejected": true,
+        "pair_selected": "BATTERY#POSITIVE",
+        "emoji_span": [
+          6,
+          10
+        ],
+        "note_enter_adds_one": true,
+        "note_edit_replaces_one": true,
+        "pair_change_preserves_span": true,
+        "hotkey_toggles_and_restores": true,
+        "delete_removes_evidence_and_taxonomy": true,
+        "empty_annotation_valid": true,
+        "screenshots": "tmp/week5-compact-preview/",
+        "native_frontend_warnings": "relationMode deprecation and MobX warning after deletion; checked final state valid; no vendor patch"
+      }
+    }
+  },
+  "kaggle": {
+    "evidence_source": "user_provided_screenshot_and_json",
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "gpu": "Tesla T4",
+    "cuda_available": true,
+    "gpu_tensor_check": true,
+    "internet_https_ok": true,
+    "save_version": "CONFIRMED_BY_USER",
+    "stop_session": "CONFIRMED_BY_USER",
+    "project_dependency_compatibility": "NOT_VERIFIED_N01_PENDING"
+  },
+  "scientific_protocol": {
+    "corpus_rows_modified": false,
+    "held_out_labels_used": false,
+    "model_training_or_scoring_performed": false,
+    "G0_or_later_gate_claimed_passed": false
+  },
+  "git_delivery": "local_uncommitted_not_pushed"
+}

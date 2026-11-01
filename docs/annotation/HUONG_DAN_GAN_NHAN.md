@@ -6,6 +6,8 @@
 
 ## 1. Ba quy tắc không được vi phạm
 
+**Công cụ, cập nhật 01/11/2026:** giao diện gọn và menu tiếng Việt không đổi các quy tắc của bản 3.3.0 này. Cách mở và thao tác nằm trong [hướng dẫn Label Studio](CHAY_LABEL_STUDIO_VI.md); quy trình tạo bundle/nhập nhãn nằm trong [công cụ A02](CONG_CU_GAN_NHAN.md). Năm câu tự viết của Huy đã kiểm xong công cụ; vòng hiệu chỉnh 50 bình luận thật vẫn thuộc A03.
+
 1. **Gán nhãn mù.** Không xem nhãn spam ViSpamReviews, không xem dự đoán của bất kỳ mô hình nào, không xem nhãn của người kia cho đến khi cả hai nộp xong. Công cụ chỉ hiện: văn bản review, tên sản phẩm, danh mục.
 2. **Tập test chỉ gán sau tag `insight-freeze`** (mốc G2a, tuần 8); VietTrust-Live và VietTrust-Anchor chỉ gán sau tag `design-freeze` (G2, tuần 10), trong cùng một lượt. Tập dev gán trong tuần 4–7.
 3. **Không đưa văn bản review ra ngoài** (không chụp màn hình gửi nhóm chat, không dán vào issue/PR). Thảo luận bằng `row_id`.

@@ -4,9 +4,11 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Date:** 2026-10-23 · **Status:** implementation-ready specification, data stage in progress (status updated 2026-10-26). The two datasets passed our checks against the real public artifacts. We drew the in-domain evaluation sample, its swap pairing and the annotator-shift anchor. We collected VietTrust-Live (v1, v3). We collected VietTrust-Extra v1, an unlabeled multi-source development pool, from Tiki, Thế Giới Di Động and Hoàng Hà Mobile (not a Test set, decisions D-40 to D-45). The fold manifests are frozen.
+**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-01. Huy completed his local Week-5 scope. The data stage continues. The two datasets passed checks against the public artifacts. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
 
-We moved the early data pipeline to the Git tag `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilds it task by task. D02 package foundations passed CI on main through PR #81 on 2026-10-30. A02 passed 42 local tests and the real UI round trip with five synthetic tasks on Minh's checkout. D-55 fixes the source offset assumption; check the latest CI result for `feature/local-annotation-workflow` before merging. There is no trained model or serving code. No score in this repository is a VietTrust model result.
+We archived the early pipeline in `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilt D02, the annotation tools, D03 loaders and D04 fold reconstruction. Huy started the B01 metrics and completed his synthetic annotation round trip and Kaggle GPU/HTTPS check. The team adopted `project_light_v2`; D05 implementation remains pending.
+
+The Week-5 changes remain local and uncommitted. Their GitHub CI and integration into `main` are not verified. There is no trained VietTrust model, serving implementation or deployment. Refer to [the current status and evidence](docs/PROJECT_STATUS.md) before choosing the next task.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
 
@@ -63,9 +65,11 @@ For details and evidence, refer to [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](
 ## Documentation map
 
 For the local annotation tools and the UI verification procedure, use [the A02 guide](docs/annotation/CONG_CU_GAN_NHAN.md).
+For Huy's Windows setup, use [the Vietnamese Label Studio quick-start guide (VS Code + CMD)](docs/annotation/CHAY_LABEL_STUDIO_VI.md).
 
 | File | Purpose / authority |
 |---|---|
+| [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) | Current implementation status, local evidence, remaining work and gate limits after Huy's Week 5 |
 | [`docs/PROJECT_GUIDE_VI.md`](docs/PROJECT_GUIDE_VI.md) | **Start here.** End-to-end guide in Vietnamese: what the project does, each phase, key concepts, golden rules |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Task checklist by milestone with owners and done criteria (Vietnamese) |
 | [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) | Step-by-step implementation plan for weeks 4–14 (Vietnamese): module interfaces, files, tests, commands, prompts for AI coding tools, freeze/Test/release runbooks, decision points. It does not override the specs |
@@ -84,7 +88,7 @@ For the local annotation tools and the UI verification procedure, use [the A02 g
 | [`AGENTS.md`](AGENTS.md) | Implementation contract for coding agents (Claude Code, Codex and others read it automatically) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Team workflow: branches, commits, pull requests, data rules |
 | [`reproducibility/`](reproducibility/README.md) | Dataset facts with SHA-256 (`DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, `LIVE*_FACTS.json`, `*_EXTRA_V1_FACTS.json`), data audit, frozen fold hashes (`folds.md`), `decisions.md` (decision log). Subsequently, the run index and aggregate metrics |
-| [`scripts/`](scripts/data_facts.py) | `data_facts.py` and `insight_data_facts.py` regenerate the dataset facts. `collect_live.py` collected VietTrust-Live v1. The other scripts of 2026-10-24 and 2026-10-25 are in the Git tag `archive/pre-rollback-e13f25d`. `validate_docs.py` does a check of this documentation (in CI) |
+| [`scripts/`](scripts/data_facts.py) | Current tools include facts checks, backbone checks, temporary fold reconstruction and annotation export/import. `collect_live.py` records the Live-v1 rule. Earlier collectors, audits and EDA scripts remain archived. `validate_docs.py` checks the documents |
 
 Reading order for humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTEM → DELIVERABLES → ROADMAP → IMPLEMENTATION_PLAN. Reading order for agents: AGENTS → PROJECT → DATA → ML → SYSTEM.
 
@@ -120,14 +124,14 @@ Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM 
 ```text
 reviewtrust-vn/
 ├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md
-├── .github/                 # CI (documentation checks) and pull-request template
+├── .github/                 # CI (Ruff, mypy, unit tests, documentation) and pull-request template
 ├── docs/                    # specification, guide, roadmap, plan; data/ (dataset cards, data report), annotation/, proposal/, course/, history/, writing/
 ├── configs/                 # live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
-├── scripts/                 # data_facts.py, insight_data_facts.py, collect_live.py, validate_docs.py
+├── scripts/                 # facts, backbone checks, make_folds, annotation export/import, docs checks, Live-v1 rule
 ├── reproducibility/         # facts, audit, fold hashes, decisions.md (public, aggregate only)
 ├── data/  models/           # git-ignored working areas (README only in Git)
-├── src/reviewtrust/         # week-4 package foundations; later modules start as empty packages
-├── tests/                  # tests for the implemented week-4 tools
+├── src/reviewtrust/         # package foundations, annotation tools, data loaders/folds and initial metrics
+├── tests/                  # synthetic tests and private-data checks for implemented modules
 ├── pyproject.toml  requirements.lock  requirements-kaggle.txt
 └── (to be created)          # web/, notebooks/, trained models, serving — see SYSTEM_SPEC §1.1
 ```
@@ -138,12 +142,13 @@ reviewtrust-vn/
 git clone <this-repo> && cd reviewtrust-vn
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Python 3.11; versions that produced the facts files
-git clone https://github.com/sonlam1102/vispamdetection.git data/raw/vispamdetection
+git clone -c core.autocrlf=false https://github.com/sonlam1102/vispamdetection.git data/raw/vispamdetection
 git -C data/raw/vispamdetection checkout 01a965c7dc67a1059153d2cfc26b681fc8b9cfb4
-git clone https://github.com/kimkim00/UIT-ViSD4SA.git data/raw/UIT-ViSD4SA
-python -I scripts/data_facts.py data/raw/vispamdetection data/DATA_FACTS.check.json        # must equal reproducibility/DATA_FACTS.json
+git clone -c core.autocrlf=false https://github.com/kimkim00/UIT-ViSD4SA.git data/raw/UIT-ViSD4SA
+git -C data/raw/UIT-ViSD4SA checkout 0a503883101dd6ead3c55a4c4a3e382d35981c6a
+python -X utf8 -I scripts/data_facts.py data/raw/vispamdetection data/DATA_FACTS.check.json # must equal reproducibility/DATA_FACTS.json
 curl -L -o data/raw/UIT-ViSFD.zip https://raw.githubusercontent.com/LuongPhan/UIT-ViSFD/main/UIT-ViSFD.zip   # only for the overlap check (DATA_SPEC §13.3)
-python -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_FACTS.check.json \
+python -X utf8 -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_FACTS.check.json \
     --visfd data/raw/UIT-ViSFD.zip --vispam data/raw/vispamdetection \
     --eval-manifest data/manifests/viettrust_eval.json \
     --swap-manifest data/manifests/viettrust_swap.json \
@@ -151,13 +156,13 @@ python -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_F
 python -I scripts/validate_docs.py .                                                  # documentation checks
 ```
 
-Then, do the tasks in [`docs/ROADMAP.md`](docs/ROADMAP.md). The fold manifests are frozen (ROADMAP D04). On a new machine, do step 4 of [`data/README.md`](data/README.md). The next tasks are:
+Then, refer to [the current status](docs/PROJECT_STATUS.md) and [ROADMAP](docs/ROADMAP.md). The fold manifests are frozen. On a new machine, do step 4 of [data/README.md](data/README.md). The remaining tasks include:
 
-- Make the repository skeleton, the dependencies and the backbone revisions (ROADMAP D02). Then write the data loaders, the fold script, the text code and the annotation tools (ROADMAP D03, D04, D05, A02).
-- Train M0–M3 and I0–I1 on CPU.
-- Annotate VietTrust-Eval (the calibration round first).
-- Publish the first API/UI slice.
-- Then, move to Kaggle for M4/M5/I2.
+- Finish B01 and implement D05 preprocessing with `project_light_v2`.
+- Prepare Train-only EDA, the baselines and the pinned Kaggle project environment for Week 6.
+- Complete the 50-comment calibration round before corpus annotation.
+- Build the first API/UI slice and verify G0/G1 before the later stages.
+- Run later experiments and annotation passes only after their specified gates.
 
 For the course milestones, refer to PROJECT_SPEC §10.
 

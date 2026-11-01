@@ -1,0 +1,24 @@
+{
+  "verified_on": "2026-11-01",
+  "annotator": "SV1",
+  "kind": "actual_user_UI_export_of_five_self_written_sentences",
+  "source": "data/annotations/week5-guided-ui-export.SV1.json.json",
+  "source_sha256": "fc4b74a40f47d3aeef7a7c6aa51366496444ea9dde18045ec18bdb2ae2616a20",
+  "bundle": "data/annotations/labelstudio/week5_ui.SV1",
+  "output": "data/annotations/week5-guided-smoke.SV1.jsonl",
+  "output_sha256": "da243d446bd5a1f4a2f513e1ff03393b983b29be8cb2bce6572c8f6c801f78c9",
+  "offset_unit": "codepoint",
+  "records": 5,
+  "checks": {
+    "five_independent_submitted_tasks": true,
+    "exact_raw_offsets": true,
+    "emoji_adjacent_span": true,
+    "nfd_imported_without_normalization": true,
+    "two_expected_pairs": true,
+    "negation_pair": true,
+    "empty_pairs_preserved": true
+  },
+  "status": "PASS_TOOL_ROUNDTRIP",
+  "source_and_output_unchanged": true,
+  "corpus_annotation_quality": "NOT_ASSESSED; demonstration spans differ in items 2 and 3; no automatic span repair"
+}

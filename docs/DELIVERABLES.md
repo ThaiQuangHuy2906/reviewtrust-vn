@@ -1,6 +1,8 @@
 # VietTrust — Sản phẩm nộp, báo cáo, slide và demo
 
-**Phiên bản hợp đồng:** 4.2.0 · **Ngày:** 23/10/2026 (cập nhật 25/10/2026)
+**Phiên bản hợp đồng:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 01/11/2026)
+
+**Trạng thái:** bản đề cương đã có; các yêu cầu nộp cuối kỳ trong tài liệu này vẫn là kế hoạch. Kết quả Week 5 của Huy là code và kiểm local, không phải mô hình đã huấn luyện, bundle đã Test hoặc URL ứng dụng. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để lấy bằng chứng thực hiện; không dùng bảng yêu cầu làm bằng chứng đã nộp.
 
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
 

@@ -1,6 +1,8 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 26/10/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 01/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+
+**Trạng thái sau Week 5:** Huy đã hoàn thành D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã thống nhất trên bản local. D05, phần còn lại của B01 và các gate của nhóm chưa được đánh dấu hoàn thành. Xem [trạng thái và bằng chứng hiện hành](PROJECT_STATUS.md). Bảng lịch là kế hoạch; các dòng kết quả có ngày là bằng chứng thực hiện.
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 
@@ -33,7 +35,7 @@ Lịch theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầ
 
 Hai nhánh chạy song song từ tuần 4: **SV1** lo dữ liệu ViSpamReviews và ReviewGuard; **SV2** lo khung repo, tiền xử lý, ReviewInsight, quy tắc, ứng dụng, dữ liệu mới. Cả hai cùng gán nhãn. Ai viết thì người kia nên review pull request khi có thể; review không bắt buộc (CONTRIBUTING §2).
 
-Sau rollback ngày 26/10/2026, phần kỹ thuật đang ở cuối tuần 4: còn D02 và A02 (SV2). Lịch chính thức ở bảng trên không đổi. Lịch làm việc theo từng người cho tuần 5–14 nằm ở cuối mục 9.2.
+Sau rollback ngày 26/10/2026, D02 và A02 từng phải làm lại. D02 đã có bằng chứng CI trên `main`; A02 đã qua vòng UI trên local. D03/D04 và phần bắt đầu B01 của Huy cũng đã qua kiểm local. Lịch chính thức ở bảng trên giữ nguyên để truy vết kế hoạch ban đầu. Khi chọn việc tiếp theo, dùng lịch theo người ở mục 9.2 và các cập nhật có ngày.
 
 **Đường găng** (trễ là trễ cả dự án): D01 → D03 → D04 → N01 → N02 → N03 → N07/N08 → N11 → E01–E04. Dữ liệu và fold phải chốt trong tuần 5; Kaggle phải chạy được trong tuần 6.
 
@@ -125,7 +127,7 @@ Quy tắc bắt buộc:
 ### 3.2 Kaggle (GPU)
 
 1. Mỗi người một tài khoản Kaggle, **xác minh số điện thoại** để bật GPU và Internet trong notebook. Image Kaggle hiện dựng trên Colab runtime với **Python 3.13** (Kaggle/docker-python, `Dockerfile.tmpl`, kiểm ngày 23/10/2026), khác Python 3.11 trên máy: `requirements-kaggle.txt` dùng đúng các bản ghim của D02 (có wheel cho cả hai) và notebook đầu tiên (N01) in `python --version` vào bản ghi run. Việc tách từ VnCoreNLP chạy trên máy (cache của D05), nên Kaggle không cần Java.
-2. Tạo **Kaggle Dataset riêng tư** `viettrust-data`: tải lên ba tệp **đã giải nén** `full_meta_data/preprocessed/{train,dev,test}.csv` của ViSpamReviews, ba tệp `data/*.jsonl` của UIT-ViSD4SA, thư mục `manifests/` (fold manifest, schema map; không có văn bản) và cache tách từ `interim/segmented_v1.parquet` (việc D05, bước 5; thêm phần Dev/Test ở tuần 11). Kaggle có thể tự giải nén tệp `.zip` khi tải lên, nên không dựa vào hash của zip: `verify_fingerprints` phải kiểm **hash từng tệp CSV** (DATA_SPEC §2) và chấp nhận cả zip lẫn thư mục đã giải nén. Chia sẻ dataset riêng tư cho người còn lại.
+2. Tạo **Kaggle Dataset riêng tư** `viettrust-data`: tải lên ba tệp **đã giải nén** `full_meta_data/preprocessed/{train,dev,test}.csv` của ViSpamReviews, ba tệp `data/*.jsonl` của UIT-ViSD4SA, thư mục `manifests/` (fold manifest, schema map; không có văn bản) và cache tách từ `interim/segmented_v2.parquet` (D05; thêm phần Dev/Test ở tuần 11). Cache phải ghi `project_light_v2`; không dùng cache v1 dưới tên v2. Kaggle có thể tự giải nén tệp `.zip` khi tải lên, nên `verify_fingerprints` phải kiểm **hash từng tệp CSV** (DATA_SPEC §2) và chấp nhận cả zip lẫn thư mục đã giải nén. Chia sẻ dataset riêng tư cho người còn lại. Việc có tệp held-out trong storage không cho phép đọc nhãn trước gate.
 3. Tạo Kaggle Dataset riêng tư `viettrust-code`: mỗi lần cần chạy, tải lên wheel của package (`python -m build` tạo `dist/reviewtrust-<phiên-bản>-py3-none-any.whl`), tệp `requirements-kaggle.txt` và thư mục `configs/`. Ghi số phiên bản dataset vào bản ghi run. Cách này không cần đưa token GitHub vào Kaggle.
 4. Tạo Kaggle Dataset riêng tư `viettrust-artifacts` để lưu đầu ra (dự đoán OOF, trọng số, nhật ký); tải về máy vào `artifacts/` (thư mục bị Git bỏ qua).
 5. Xem hạn mức GPU tuần trong trang tài khoản (thường khoảng 30 giờ, Kaggle không công bố số cố định; REFERENCES V12). Mỗi phiên tối đa 12 giờ, nên mọi run phải lưu checkpoint mỗi epoch và chạy tiếp được.
@@ -170,19 +172,19 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 
 | Module | File | Hàm/lớp công khai (giao diện thống nhất) | Theo đặc tả |
 |---|---|---|---|
-| Dữ liệu ViSpamReviews | `data/vispam.py` | `load_benchmark(repo_dir) -> pd.DataFrame` (cột chuẩn DATA_SPEC §3, có `row_id`, `split`, `label`, `product_key`, `platform`); `load_raw(repo_dir)`; `verify_fingerprints(repo_dir)` ném `DataIntegrityError` khi hash lệch | DATA_SPEC §2, §3, §5 |
+| Dữ liệu ViSpamReviews | `data/vispam.py` | `load_benchmark(repo_dir, splits=("train",), *, with_labels=True, reproduction=False, has_gate=None)` trả DataFrame chuẩn; `load_raw(repo_dir, splits=("train",), *, with_labels=True, has_gate=None)`; `verify_fingerprints(repo_dir)` ném `DataIntegrityError` khi hash lệch. `with_labels=False` dùng cho kiểm cấu trúc held-out; `reproduction=True` chỉ mở cột R1 và ngoại lệ Dev đã đăng ký | DATA_SPEC §2, §3, §5 |
 | Nhóm sản phẩm | `data/groups.py` | `product_groups(train_df) -> pd.Series` (nhãn nhóm của từng dòng Train: thành phần liên thông của `product_key` và mô tả chuẩn hóa NFC + gộp khoảng trắng; **dùng đúng thuật toán và nhãn chuỗi của `scripts/data_facts.py`**, vì `StratifiedGroupKFold` chia theo thứ tự sắp xếp của nhãn nhóm) | DATA_SPEC §6, D-23 |
-| Hạ tầng dữ liệu | `data/errors.py`, `data/storage.py`, `data/fingerprints.py` | `DataError`, `SchemaError`, `FrozenArtifactError`, `CollectionStopped`; `atomic_write`, `write_once`, `json_bytes`; mọi SHA-256 đã ghi (`LIVE_DATASETS`, …) | DATA_SPEC §2, §13, §15 |
+| Hạ tầng dữ liệu | `data/errors.py`, `data/storage.py`, `data/fingerprints.py`, `data/partitions.py` | Hiện có `DataError`, `DataIntegrityError`, `SchemaError`, `FrozenArtifactError`; `atomic_write`, `write_once`, `json_bytes`; các hash đã đăng ký; `require_label_access(split, *, insight=False, has_gate=None)`. Git mặc định kiểm tag `design-freeze`; runner không có Git phải xác minh bằng chứng freeze trước khi trả `True` | DATA_SPEC §2, §13, §15; ML_SPEC §8 |
 | Chất lượng và trùng | `data/quality.py`, `data/dedup.py` | `text_flags(text, informal) -> dict`; `dup_key(text)`, `near_duplicates(a, b, threshold)` | DATA_SPEC §7 |
 | VietTrust-Live | `data/tiki.py`, `data/live.py` | `PoliteClient`, `CachedApi`, `Rule.from_yaml`, `collect`, `redact`, `html_to_text`; `load_live(path, version)`, `validate_live(ds)` | DATA_SPEC §15 |
-| Gán nhãn | `data/annotations.py`, `data/annotation_io.py` | kiểm bản ghi gán nhãn, chuyển offset UTF-16, độ đồng thuận; `to_tasks(items)`, `label_config(task)` (Label Studio) | DATA_SPEC §14.3 |
+| Gán nhãn | `data/annotations.py`, `data/annotation_io.py`, `data/annotation_ui.py` | Kiểm bản ghi và span; khai báo đơn vị `codepoint` hoặc `utf16`; `to_tasks(items)`; `label_config(task, *, aspect_interface="pairs_v1")`; `export_bundle(..., aspect_interface="pairs_v1")`; `import_annotations(..., offset_unit="utf16")`. `guided_v2` là tùy chọn tường minh; độ đồng thuận còn thuộc A03–A05 | DATA_SPEC §14.3 |
 | Kho Extra (D-40–D-45) | `data/access.py`, `data/extra_pool.py`, `data/protected.py`, `data/tiki_extra.py`, `data/tgdd.py`, `data/hoangha.py`, `data/shopee.py` | `GuardedFetcher` (robots.txt, nhịp, ngân sách, dừng), `RobotsRules`, `DiskCache`; `collect_pool`, `overlap_audit`, `select_annotation_batch`, `pool_facts`; `protected_texts`; `TikiSource`, `TgddSource`, `HoangHaSource` | DATA_SPEC §17 |
 | Từ không chuẩn | `text/informal.py` | `load_informal_tokens(path) -> frozenset[str]` (`configs/text/informal_lexicon_v0.yaml`) | DATA_SPEC §17 |
-| UIT-ViSD4SA | `data/visd4sa.py` | `load_visd4sa(root, split) -> list[AspectComment]`; `AspectComment(text, pairs: frozenset[str], spans: list[Span], invalid_spans: int)` | DATA_SPEC §13 |
-| Manifest | `data/manifests.py` | `canonical_sha256(obj)`; `make_fold_manifests(train_df, groups) -> dict[str, dict[str, int]]`; `save_manifest(name, mapping) -> str` (trả hash); `load_manifest(name)`; `inner_split(fit_row_ids, labels, groups, fold_id, grouped) -> (fit, stop)` (`fold_id` là số thứ tự fold bắt đầu từ 0, đúng giá trị lưu trong manifest, nên `random_state = 1000 + fold_id`; `groups` là nhãn nhóm sản phẩm của `product_groups`; dòng theo thứ tự tệp Train) | ML_SPEC §5.1, §5.4 |
+| UIT-ViSD4SA | `data/visd4sa.py` | `load_visd4sa(root, split, *, has_gate=None) -> list[AspectComment]`; `AspectComment(text, pairs: frozenset[str], spans: list[Span], invalid_spans: int)`; `verify_visd4sa(root)` kiểm hash/số dòng mà không phân tích nhãn. UIT Dev được dùng theo protocol ReviewInsight; nhãn Test cần gate | DATA_SPEC §13 |
+| Manifest | `data/manifests.py` | `canonical_sha256(obj)`; `make_fold_manifests(train_df, groups) -> dict[str, dict[str, int]]`; `save_manifest(name, mapping, *, directory=...) -> str` yêu cầu đích ngoài thư mục đóng băng, ghi một lần và trả hash; `load_manifest(name, *, directory=None)` kiểm metadata/hash; `inner_split(fit_row_ids, labels, groups, fold_id, grouped) -> (fit, stop)` (`fold_id` bắt đầu từ 0, `random_state = 1000 + fold_id`; dòng theo thứ tự Train) | ML_SPEC §5.1, §5.4 |
 | Tập tự xây dựng | `data/eval_sets.py` | `load_eval_manifest()`, `load_swap_manifest()` (kiểm SHA-256 byte tệp với DATA_SPEC §14.2, §14.6); `sample_product_order() -> list[str]` (tính lại thứ tự rút mẫu 40 sản phẩm đúng như `scripts/insight_data_facts.py`, kiểm khớp manifest; chỉ số 0–9 là dev); `load_anchor_manifest()` (kiểm SHA-256 với DATA_SPEC §16.2); `exclude_eval_rows(df, subsets)` dùng cho mọi bảng ví dụ, loại cả dòng VietTrust-Anchor cho đến khi A06 xong | DATA_SPEC §14, §16 |
-| Chuẩn hóa | `text/normalize.py` | `project_light_v1(text) -> str` (bước 1–3 của hồ sơ `project_light_v1`); `tone_normalize(text) -> str` (bảng trong `configs/text/tone_v1.yaml`, có hash); `has_letter(text) -> bool` | DATA_SPEC §9.1 |
-| Tách từ | `text/segment.py` | `class Segmenter` (bọc `py_vncorenlp`, chỉ `wseg`, đường dẫn tuyệt đối, khóa luồng); `segment(text) -> str`; `class CachedSegmenter(path)` (đọc cache `segmented_v1` theo `row_id`, dùng trên Kaggle) | DATA_SPEC §9.1, SYSTEM_SPEC §9.1 |
+| Chuẩn hóa | `text/normalize.py` | `project_light_v2(text) -> str` (`html.unescape` đúng một lần rồi bước 1–3; D-38 đã chốt 30/10/2026); `tone_normalize(text) -> str` (bảng trong `configs/text/tone_v1.yaml`, có hash); `has_letter(text) -> bool` | DATA_SPEC §9.1 |
+| Tách từ | `text/segment.py` | `class Segmenter` (bọc `py_vncorenlp`, chỉ `wseg`, đường dẫn tuyệt đối, khóa luồng); `segment(text) -> str`; `class CachedSegmenter(path)` (đọc cache `segmented_v2` theo `row_id`, có metadata `project_light_v2`, dùng trên Kaggle) | DATA_SPEC §9.1, SYSTEM_SPEC §9.1 |
 | Đơn vị từ | `text/units.py` | `word_units(text, backbone) -> list[str]` (PhoBERT: từ đã tách; ViSoBERT/BamiBERT: token theo khoảng trắng của văn bản bước 3) | ML_SPEC §6.0 |
 | Cửa sổ mô tả | `text/windows.py` | `pack_windows(units, count_tokens, L=254) -> list[list[str]]`; `select_window_indices(J, K=4) -> list[int]`; `token_coverage(...) -> float` | ML_SPEC §6.2 |
 | Tín hiệu chép | `text/copy_signal.py` | `copy_containment(review, description) -> float` | ML_SPEC §4.3 |
@@ -213,7 +215,7 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 
 Đường dẫn trong bảng tính từ `src/reviewtrust/`.
 
-Sáu hàng "Hạ tầng dữ liệu", "Chất lượng và trùng", "VietTrust-Live", "Gán nhãn", "Kho Extra" và "Từ không chuẩn" được thêm ngày 24–25/10/2026 theo bản làm sớm, nay đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. Bốn hàng "Hạ tầng dữ liệu", "Chất lượng và trùng", "Gán nhãn", "Từ không chuẩn" là giao diện tham khảo khi nhóm làm D03, D04, A02 và N18. Hai hàng "VietTrust-Live" và "Kho Extra" mô tả collector đã lưu trữ; không có việc nào trong ROADMAP phải làm lại chúng.
+**Phạm vi bảng tại 01/11/2026:** các hàng ViSpamReviews, nhóm sản phẩm, hạ tầng dữ liệu, UIT, manifest và công cụ gán nhãn đã có triển khai local. Hàng đo lường mới có `evaluation/metrics.py`; các module calibration/thống kê vẫn là kế hoạch. Các hàng tiền xử lý, mô hình, ứng dụng và thí nghiệm mô tả giao diện phải triển khai, không phải danh sách tính năng đã xong. `data/quality.py`, `data/dedup.py`, `text/informal.py` và các collector Live/Extra vẫn ở tag `archive/pre-rollback-e13f25d`; không có việc nào yêu cầu làm lại collector. `CollectionStopped` chỉ thuộc collector đã lưu trữ, không thuộc `data/errors.py` hiện hành.
 
 ### 4.3 Kiểm thử không cần mạng và GPU
 
@@ -225,7 +227,7 @@ Sáu hàng "Hạ tầng dữ liệu", "Chất lượng và trùng", "VietTrust-L
 
 Mỗi notebook Kaggle chỉ có bốn khối, không có logic riêng:
 
-1. **Cài đặt:** `pip install --no-deps /kaggle/input/viettrust-code/reviewtrust-<phiên-bản>-py3-none-any.whl` rồi `pip install -r /kaggle/input/viettrust-code/requirements-kaggle.txt` (chỉ các gói cần ghim thêm: `transformers`, `tokenizers`, `sentencepiece`, `safetensors`, `pyyaml` và **`scikit-learn==1.9.1`**; **không** cài lại `torch`, `numpy`, `pandas` của Kaggle để không làm hỏng môi trường GPU). In và ghi vào `RunRecord` phiên bản thực tế của `torch`, `transformers`, `numpy`, `scikit-learn`, loại GPU; dừng nếu `sklearn.__version__ != "1.9.1"`. Fold manifest được đọc từ tệp, nhưng phần tách early stopping (`inner_split`) được sinh lại lúc chạy bằng `train_test_split`/`StratifiedGroupKFold`, và phiên bản khác có thể chia khác (ML_SPEC §5.1, §5.4), nên phải ghim scikit-learn giống máy cá nhân (nếu gói này kéo theo nâng `numpy`/`scipy`, ghi phiên bản thực tế; không ép hạ cấp). Kaggle **không chạy tách từ**: văn bản đã tách cho PhoBERT đọc từ cache `segmented_v1` trong `viettrust-data` (việc D05, bước 5), nên không cần Java hay `py_vncorenlp` trên Kaggle.
+1. **Cài đặt:** `pip install --no-deps /kaggle/input/viettrust-code/reviewtrust-<phiên-bản>-py3-none-any.whl` rồi `pip install -r /kaggle/input/viettrust-code/requirements-kaggle.txt` (chỉ các gói cần ghim thêm: `transformers`, `tokenizers`, `sentencepiece`, `safetensors`, `pyyaml` và **`scikit-learn==1.9.1`**; **không** cài lại `torch`, `numpy`, `pandas` của Kaggle để không làm hỏng môi trường GPU). In và ghi vào `RunRecord` phiên bản thực tế của `torch`, `transformers`, `numpy`, `scikit-learn`, loại GPU; dừng nếu `sklearn.__version__ != "1.9.1"`. Fold manifest được đọc từ tệp, nhưng phần tách early stopping (`inner_split`) được sinh lại lúc chạy bằng `train_test_split`/`StratifiedGroupKFold`, và phiên bản khác có thể chia khác (ML_SPEC §5.1, §5.4), nên phải ghim scikit-learn giống máy cá nhân (nếu gói này kéo theo nâng `numpy`/`scipy`, ghi phiên bản thực tế; không ép hạ cấp). Kaggle **không chạy tách từ**: văn bản đã tách cho PhoBERT đọc từ cache `segmented_v2` trong `viettrust-data` (việc D05, bước 5), nên không cần Java hay `py_vncorenlp` trên Kaggle.
 2. **Cấu hình:** đọc YAML từ `viettrust-code/configs/`, đặt đường dẫn dữ liệu `/kaggle/input/viettrust-data/`, đầu ra `/kaggle/working/`.
 3. **Chạy:** gọi `run_cv(...)` hoặc `refit_full_train(...)`; hàm tự lưu checkpoint mỗi epoch vào `/kaggle/working/checkpoints/<run_id>/` và chạy tiếp nếu thấy checkpoint.
 4. **Lưu:** dự đoán `.npz`, `RunRecord` JSON, nhật ký huấn luyện vào `/kaggle/working/outputs/`; bấm "Save Version" rồi tạo phiên bản mới của dataset `viettrust-artifacts` từ output.
@@ -239,6 +241,8 @@ Không in văn bản review, không để output có bảng dữ liệu. Ghi th�
 Mỗi việc ghi: **mã ROADMAP · tên · người · mức**, rồi các bước làm, file, lệnh kiểm tra, điều kiện xong và câu lệnh riêng cho AI (dán sau khung chung ở 2.2). Mức: **TT** tối thiểu, **MT** mục tiêu, **MR** mở rộng.
 
 ### Tuần 4 (19–24/10) — khởi động và dữ liệu
+
+**Phạm vi của Huy — hoàn thành (xác nhận 30/10/2026, D-57).** D01, D13 và phần việc chung A01 đã xong; D14 mức Mở rộng đã chạy. Đã bỏ đề xuất Huy hỗ trợ xác minh bảo vệ nhánh bằng quyền chủ repo. T02 vẫn thuộc Minh (SV2) và không phải điều kiện hoàn thành tuần 4 của Huy.
 
 Thứ tự trong tuần: T02, D10 (đã xong) ưu tiên sớm; D02 trước mọi việc code; D01, D08, D09, D13 (đã xong); A01 (đã xong), A02 cuối tuần.
 
@@ -321,24 +325,26 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 
 **Cập nhật 30/10/2026: A02 hoàn thành kiểm local.** Đã triển khai xuất/nhập, kiểm offset và bộ lọc bảo vệ; phục hồi đúng hash ba manifest mẫu, không tạo bốn fold. Minh đã gán năm câu tự viết trên UI Label Studio 1.23.2; export nguyên vẹn nhập thành công năm bản ghi với `--offset-unit codepoint` (D-55). Emoji, NFD, hai cặp và câu không có span qua kiểm tra; 42 test local xanh. Bằng chứng: `reproducibility/week4/annotation_smoke.json`. Kiểm CI hiện hành ở PR `feature/local-annotation-workflow` trước khi merge bản sửa D-55. Cách chạy: [công cụ gán nhãn local](annotation/CONG_CU_GAN_NHAN.md). Chưa gán nhãn corpus thật.
 
-**Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
+**Trạng thái trước triển khai (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. Trạng thái này đã được thay bằng bằng chứng A02 ngày 30/10 ở trên.
 
-**Bản làm sớm đã lưu trữ (giao diện tham khảo; nhóm tự làm lại cả code và test):** `scripts/annotation_export.py <task> <subset> data` (task/subset: `aspect calib|dev|test`, `type dev|test`, `match dev|test`, `spam live`; tệp test cần tag `insight-freeze`, lượt spam cần `design-freeze`), `scripts/annotation_import.py <task> <subset> <người> <export.json> data` (đổi offset UTF-16 → code point, kiểm khớp văn bản, không ghi đè), `scripts/agreement.py <lượt> data` (κ, pair F1, ghi `reproducibility/agreement/<lượt>.json`), `data/annotation_io.py`, `data/annotations.py`, `data/eval_sets.py` (`exclude_eval_rows` loại cả dòng Anchor).
+**Giao diện hiện hành:** CLI dùng các cờ `--task`, `--subset`, `--annotator`, `--bundle`, `--input` và `--output` như [hướng dẫn công cụ](annotation/CONG_CU_GAN_NHAN.md). Không dùng cú pháp positional của bản lưu trữ. `scripts/agreement.py` vẫn chưa có trong checkout hiện tại.
+
+**Cập nhật 01/11/2026:** Huy đã hoàn thành vòng UI năm câu tự viết. D-59 thêm `guided_v2`; D-60 làm giao diện gọn. Xem [hướng dẫn CMD trên máy Huy](annotation/CHAY_LABEL_STUDIO_VI.md). Đây là kiểm công cụ; A03 hiệu chỉnh 50 bình luận thật còn thuộc Week 6.
 
 **Cách chạy Label Studio** (không đưa dữ liệu lên dịch vụ nào):
 
-- cài trong môi trường ảo riêng (`python -m venv .venv-ls`, `pip install label-studio`) để không xung đột phiên bản đã ghim;
-- đặt `LABEL_STUDIO_BASE_DATA_DIR` vào `data/annotations/labelstudio/` (Git bỏ qua) trước `label-studio start`;
+- cài Label Studio **1.23.2** trong `.venv-ls` riêng để không xung đột với môi trường nghiên cứu;
+- đặt `LABEL_STUDIO_BASE_DATA_DIR` vào thư mục riêng của từng người trước `label-studio start`; máy Huy dùng `data/annotations/labelstudio/huy-week5`, cổng 8081;
 - **mỗi người một bản Label Studio trên máy mình**: bản cộng đồng cho người dùng cùng một bản xem chú thích của nhau, mất tính gán nhãn mù.
 
 **Các bước tự làm:**
 
 1. `scripts/annotation_export.py --task {aspect,match,type} --subset {calib,dev,test} --annotator SV1` (`calib` = 50 bình luận UIT-ViSD4SA Train của vòng hiệu chỉnh, chọn bằng seed 2026 theo hướng dẫn gán nhãn §7): tạo tệp nhập cho Label Studio từ manifest, **chỉ** gồm văn bản review, tên và danh mục sản phẩm (lượt khớp sản phẩm: trộn mục `own` và `swap` bằng seed cố định, ẩn cột `pairing`). Không xuất nhãn spam, không xuất dự đoán.
-2. Cấu hình giao diện Label Studio: lượt khía cạnh dùng `<Labels>` 30 nhãn `ASPECT#POLARITY` trên `<Text>`; lượt khớp dùng `<Choices>` `MATCH/MISMATCH/NONE`; lượt loại sản phẩm dùng `<Choices>` theo danh sách loại của hướng dẫn §10.
+2. Cấu hình lượt khía cạnh theo bundle đã xuất: mặc định `pairs_v1` dùng 30 nhãn; tùy chọn `--aspect-interface guided_v2` dùng một công cụ đánh dấu và menu khía cạnh/cảm xúc theo từng vùng. Bản gọn của Huy giữ cùng hợp đồng `guided_v2`. Lượt khớp dùng `<Choices>` `MATCH/MISMATCH/NONE`; lượt loại sản phẩm dùng `<Choices>` theo hướng dẫn §10. Không sửa bundle đã xuất để vượt kiểm hash.
 3. `scripts/annotation_import.py`: đọc tệp xuất JSON của Label Studio, ghi JSON Lines đúng định dạng hướng dẫn §8 vào `data/annotations/`. **Lưu ý offset (D-55):** khai báo đơn vị nguồn qua `--offset-unit codepoint|utf16`. Lượt UI Label Studio 1.23.2 đã kiểm xuất code point, nên dùng `--offset-unit codepoint`; nguồn UTF-16 cần chuyển sang code point (mặc định cũ là `utf16`). Luôn kiểm `raw_text[start:end]` khớp đoạn được chọn; không đoán đơn vị, không chuẩn hóa hay tự sửa offset khi lệch.
 4. `data/eval_sets.py`: `load_eval_manifest`, `load_swap_manifest`, `sample_product_order()` (tính `product_index` cho tệp `products.<người>.jsonl` theo hướng dẫn §8; kiểm khớp manifest), `load_anchor_manifest` và `exclude_eval_rows` (loại cả dòng VietTrust-Anchor, DATA_SPEC §16.3), kèm test cho bộ lọc.
 
-Seed của vòng hiệu chỉnh là 2026 (hướng dẫn gán nhãn §7). Seed cho các lượt trộn (khớp sản phẩm, spam) do nhóm chọn khi làm A02, ghi vào `configs/annotation.yaml` và `decisions.md`; các seed của bản làm sớm (2029, 2030) chỉ để tham khảo.
+Seed của vòng hiệu chỉnh là 2026 (hướng dẫn gán nhãn §7). Các seed trộn hiện hành đã được ghi trong `configs/annotation.yaml` ở A02. Đọc cấu hình đó; không tự chọn lại seed khi gán nhãn.
 
 **Kiểm tra:** test đổi offset với chuỗi có emoji (ví dụ "Pin 😍 trâu", nhãn ở "trâu"), chuỗi NFD, chuỗi có hai span.
 **Xong khi:** xuất → gán thử 5 câu tự viết (có emoji, chuỗi NFD, hai span) trong Label Studio thật → nhập ra JSONL đúng hướng dẫn §8; test xanh.
@@ -371,7 +377,9 @@ Không thuộc kế hoạch gốc; nhóm yêu cầu làm giàu dữ liệu. **K�
 
 #### D03 · Bộ nạp dữ liệu và nhóm sản phẩm · SV1 · TT
 
-**Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 (D-35) đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
+**Cập nhật 30/10/2026: hoàn thành kiểm local (D-58).** Bộ nạp zip/CSV, schema, nhóm sản phẩm và UIT đã qua test đơn vị và kiểm số tổng hợp trên dữ liệu thật. ViSpamReviews Dev/Test chỉ đọc không nhãn; UIT Test chỉ kiểm hash và số dòng. Không chấm mô hình. Xem `reproducibility/week5/README.md`.
+
+**Trạng thái trước triển khai (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 (D-35) đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
 
 **Bản làm sớm đã lưu trữ (tham khảo, không tính là xong):** `data/vispam.py` (`load_benchmark` mặc định chỉ đọc Train, không trả cột `clean_*`), `data/groups.py`, `data/visd4sa.py`; `tests/test_data_real.py` (marker `data`) khớp DATA_SPEC §5.1, §6 (1.637 nhóm / 1.684 sản phẩm Train), §13.2.
 
@@ -380,6 +388,8 @@ Không thuộc kế hoạch gốc; nhóm yêu cầu làm giàu dữ liệu. **K�
 3. `data/visd4sa.py`: đọc JSON Lines, giữ nguyên chia tập, gom nhãn mức bình luận; đếm span có offset sai nhưng vẫn giữ nhãn của chúng (DATA_SPEC §13.4).
 4. Tests với dữ liệu thật đánh dấu `@pytest.mark.data` (chạy local, bỏ qua trên CI): số dòng và số nhãn khớp DATA_SPEC §5.1; 1.637 nhóm cho 1.684 sản phẩm Train, nhóm lớn nhất 19 sản phẩm; UIT-ViSD4SA khớp bảng §13.2. Test đơn vị trên CI dùng DataFrame giả.
 5. `load_benchmark` mặc định chỉ đọc Train, có tham số `with_labels=False` cho việc kiểm Dev/Test không nhãn (chỉ đếm và hash), và không trả các cột `clean_*` trừ khi dùng cho R1 (độ lệch đã ghi ở D-35; AGENTS quy tắc 3 và 10).
+
+**Giao diện gate (D-58):** các loader kiểm Git mặc định trước khi mở nhãn held-out. Runner wheel/Kaggle có thể truyền `has_gate(tag)` sau khi đã xác minh bằng chứng freeze của cấu hình/run; không truyền một hàm luôn trả `True`. Thiếu Git và thiếu verifier thì chặn nhãn. Ngoại lệ Dev của R1 chỉ mở bằng `reproduction=True`; nó không mở Test.
 
 **Kiểm tra:** `pytest -q -m data` (trên máy có `data/`), `pytest -q -m "not data and not java"` (CI).
 **Xong khi:** mọi số khớp đặc tả.
@@ -401,7 +411,9 @@ kiểm đúng các số trong DATA_SPEC §5.1, §6 (1.637 nhóm/1.684 sản ph�
 
 #### D04 · Bốn fold manifest · SV1 · TT
 
-**Trạng thái (26/10/2026):** chưa làm (mã). Bốn manifest đã được sinh một lần ngày 24/10/2026 và được giữ nguyên; hash nằm trong [`reproducibility/folds.md`](../reproducibility/folds.md).
+**Cập nhật 30/10/2026: hoàn thành kiểm local (D-58).** Hai lần chạy CLI vào hai thư mục tạm đều trùng bốn hash và supports. Bốn manifest gốc và `folds.md` giữ nguyên byte. `save_manifest(..., directory=...)` chỉ ghi một lần ngoài nơi lưu đã đóng băng; CLI chỉ dùng thư mục tạm. `load_manifest` kiểm cả metadata và hash mapping.
+
+**Trạng thái trước triển khai (26/10/2026):** chưa làm (mã). Bốn manifest đã được sinh một lần ngày 24/10/2026 và được giữ nguyên; hash nằm trong [`reproducibility/folds.md`](../reproducibility/folds.md).
 
 **Bản làm sớm đã lưu trữ:** `data/manifests.py`, `scripts/make_folds.py`; số dòng mỗi lớp của fold nhóm khớp `group_fold_support` trong `DATA_FACTS.json`.
 
@@ -413,15 +425,17 @@ kiểm đúng các số trong DATA_SPEC §5.1, §6 (1.637 nhóm/1.684 sản ph�
 
 #### D05 · Tiền xử lý · SV2 · TT
 
+**D-38 đã chốt 30/10/2026:** triển khai `project_light_v2`: `html.unescape` đúng một lần cho review và mô tả, rồi các bước cũ. D05 vẫn chưa triển khai. Giữ văn bản thô và nhóm sản phẩm đã đóng băng; ghi phiên bản v2 trong cache/run/bundle, không dùng lại cache v1 dưới tên v2. Bản đồ offset của mệnh đề phải tính cả bước giải mã entity.
+
 **Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 của `text/normalize.py` (`project_light_v1` bước 1–3, `has_letter`, bỏ dấu), `text/copy_signal.py`, `text/informal.py` đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. `text/informal.py` và bước bỏ dấu không thuộc D05: chúng phục vụ việc đếm độ phủ và N18 (D-37, ML_SPEC §11).
 
-1. `text/normalize.py` (`project_light_v1` bước 1–3, `tone_normalize`, `has_letter`), `text/segment.py`, `text/units.py`, `text/windows.py`, `text/copy_signal.py`, `text/clauses.py` theo bảng 4.2.
+1. `text/normalize.py` (`project_light_v2`: giải mã entity rồi bước 1–3, `tone_normalize`, `has_letter`), `text/segment.py`, `text/units.py`, `text/windows.py`, `text/copy_signal.py`, `text/clauses.py` theo bảng 4.2.
 2. `Segmenter`: tải jar và mô hình VnCoreNLP từ commit cố định, kiểm SHA-256, chỉ nạp `wseg`, đường dẫn tuyệt đối, khóa luồng; ghi phiên bản và hash vào `configs/text/segmenter.yaml`.
 3. `pack_windows` và `select_window_indices` đúng ML_SPEC §6.2 (ví dụ `J=6, K=3` → `[0, 3, 5]`; `K=1` → `[0]`).
 4. `clauses_v1` đúng ML_SPEC §16.4, giữ bản đồ offset về văn bản gốc.
-5. `scripts/presegment.py` và `CachedSegmenter` trong `text/segment.py`: tách từ **một lần trên máy** (có Java) cho văn bản PhoBERT cần (review và mô tả ViSpamReviews, bình luận UIT-ViSD4SA), ghi `data/interim/segmented_v1.parquet` (khóa `row_id`, văn bản đã tách; không bao giờ commit) kèm SHA-256 và phiên bản segmenter vào `configs/text/segmenter.yaml`. Bây giờ chỉ làm ViSpamReviews Train và UIT-ViSD4SA Train/Dev; Dev/Test, VietTrust-Live và các phép biến đổi độ bền trên Test làm ở tuần 11, ngay trước E02 (mục 6.3). `CachedSegmenter` báo lỗi khi thiếu khóa, không tự tách. Test: kết quả của `CachedSegmenter` trùng `Segmenter` trên câu tự viết.
+5. `scripts/presegment.py` và `CachedSegmenter` trong `text/segment.py`: tách từ **một lần trên máy** (có Java) cho văn bản PhoBERT cần (review và mô tả ViSpamReviews, bình luận UIT-ViSD4SA), ghi `data/interim/segmented_v2.parquet` (khóa `row_id`, văn bản đã tách; không bao giờ commit) kèm SHA-256 và phiên bản segmenter vào `configs/text/segmenter.yaml`. Bây giờ chỉ làm ViSpamReviews Train và UIT-ViSD4SA Train/Dev; Dev/Test, VietTrust-Live và các phép biến đổi độ bền trên Test làm ở tuần 11, ngay trước E02 (mục 6.3). `CachedSegmenter` báo lỗi khi thiếu khóa, không tự tách. Test: kết quả của `CachedSegmenter` trùng `Segmenter` trên câu tự viết.
 
-**Kiểm tra:** các ca trong SYSTEM_SPEC §8 dòng "Unit — text"; `project_light_v1` giữ emoji và chuỗi ZWJ; chuỗi NFD thành NFC; ký tự điều khiển bị bỏ; mệnh đề tách trước "nhưng", "tuy nhiên", "mà", "song".
+**Kiểm tra:** các ca trong SYSTEM_SPEC §8 dòng "Unit — text"; `project_light_v2` giải mã entity đúng một lần, giữ emoji và chuỗi ZWJ; chuỗi NFD thành NFC; ký tự điều khiển bị bỏ; mệnh đề tách trước "nhưng", "tuy nhiên", "mà", "song". Kiểm offset sau entity, NFD và khoảng trắng cùng xuất hiện; nhãn gốc không bị sửa.
 **Xong khi:** test xanh; `pytest -m java` xanh trên máy có Java.
 
 **Câu lệnh cho AI:**
@@ -462,6 +476,8 @@ Tính `E(x)` (DATA_SPEC §10) cho cả ba xương sống trên Train; ghi số v
 4. `scripts/agreement.py calib data` ghi `reproducibility/agreement/calib.json`; tóm tắt vào `reproducibility/agreement.md`. Con số này là **mốc tham chiếu của người gán** cho RQ4, không phải cận trên của F1 mô hình (D-36).
 
 #### B01 · Module đo lường · SV1 · TT (bắt đầu tuần 5, xong tuần 6)
+
+**Cập nhật 30/10/2026: đã bắt đầu theo lịch Week 5.** `evaluation/metrics.py` và test công thức đã qua. Phần calibration, bootstrap, Holm, Wilson và evidence hit chưa làm; không đánh dấu B01 hoàn tất. Xem `reproducibility/week5/README.md`.
 
 1. `evaluation/metrics.py`, `evaluation/calibration.py`, `evaluation/bootstrap.py`, `evaluation/stats.py` theo bảng 4.2.
 2. Test bắt buộc: macro-F1 bằng trung bình F1 bốn lớp và **khác** trung bình điều hòa của macro-P/macro-R trên một ví dụ dựng sẵn (ML_SPEC §1.3); ECE15 đúng biên bin (bin cuối đóng); `fit_temperature` trả `applied=false` khi tối ưu chạm biên hoặc NLL tăng; bootstrap cùng seed cho cùng kết quả; Holm đúng trên ví dụ sách giáo khoa; Wilson đúng với k=0 và k=n.
@@ -968,7 +984,7 @@ VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:c
 
 T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng mọi mã việc trong ROADMAP có trong bảng này và ngược lại.
 
-**Lịch làm việc theo người (sau rollback ngày 26/10/2026).** Lịch chính thức ở bảng trên, ở mục 1 và trong ROADMAP không đổi. Bảng dưới sắp lại thứ tự làm của tuần 5 và tuần 6, vì hai việc của tuần 4 (D02, A02) chưa xong. Cột cuối là kết quả phải có vào cuối tuần. Các việc đã xong (T00, D01, D08, D09, D10, D11, D13, D14, A01) không có trong bảng.
+**Lịch làm việc theo người (sắp lại sau rollback ngày 26/10/2026).** Bảng dưới giữ phân công đã thống nhất cho tuần 5–14. Khi lập bảng, D02/A02 chưa xong; hai việc này đã có bằng chứng mới ở các mục tương ứng. Cột cuối nêu điều kiện dự kiến của nhóm, không xác nhận nhóm đã đạt. Lịch ban đầu ở bảng trên được giữ để truy vết. Trạng thái mới nhất nằm trong [PROJECT_STATUS](PROJECT_STATUS.md).
 
 | Tuần | Huy (SV1) | Minh (SV2) | Hai người cùng làm | Cuối tuần phải có |
 |---|---|---|---|---|
@@ -982,6 +998,8 @@ T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng mọi m
 | 12 (14–19/12) | R06 | R01, R02, R03, R04, R05, R08, R09; R10 nếu còn thời gian | E06, R07 | URL công khai chạy đúng bundle đã đánh giá |
 | 13–14 (21/12–02/01) | — | — | W01, W02, W03, W04 | Nộp đủ năm sản phẩm |
 
+**Cập nhật 01/11/2026:** Huy đã hoàn thành phần việc tuần 5 trên bản local: D03, D04, bắt đầu B01, chốt D-38 cùng nhóm, kiểm Kaggle GPU/HTTPS và vòng Label Studio năm câu tự viết. Bằng chứng nằm trong `reproducibility/week5/README.md` và `reproducibility/week5/annotation_smoke.json`. Chưa xác minh CI trên `main` trong lượt local này; không coi G0/G1 hoặc toàn bộ B01 đã hoàn thành.
+
 Nếu trễ: được lùi D07 và B08 sang tuần 7. Không lùi B02, B03, B07, N02, B11, vì chúng là bằng chứng của G1. Nếu vẫn trễ, cắt theo thứ tự của PROJECT_SPEC §5 và không bao giờ cắt M5.
 
-Đề xuất cân bằng tải, chưa áp dụng, chờ hai người duyệt: Huy làm các bước T02 cần quyền admin của repo; Huy hỗ trợ R05 (load test) ở tuần 12, vì tuần đó Minh có nhiều việc.
+Đề xuất cân bằng tải còn lại, chưa áp dụng, chờ hai người duyệt: Huy hỗ trợ R05 (load test) ở tuần 12, vì tuần đó Minh có nhiều việc.

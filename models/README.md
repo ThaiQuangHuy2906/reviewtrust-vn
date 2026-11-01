@@ -1,6 +1,8 @@
 # models/
 
-This folder is git-ignored. It contains checkpoints and release bundles.
+This git-ignored folder is reserved for checkpoints and release bundles.
+
+**Status, 2026-11-01:** the layout below is planned. There is no trained VietTrust model or evaluated release bundle. The Week-5 metric tests and Kaggle GPU check do not create either artifact. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md).
 
 ```text
 models/

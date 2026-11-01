@@ -4,6 +4,8 @@
 
 Each literature number has its dataset version, population, metric definition and protocol. Do not show an experiment that the project did not run as a result.
 
+**Implementation record, 2026-11-01:** local Week-5 checks are recorded in [PROJECT_STATUS](PROJECT_STATUS.md). That update does not change the literature verification dates below. Published results remain external evidence, not new VietTrust measurements.
+
 ## 1. Dataset and baselines
 
 1. Co Van Dinh, Son T. Luu, Anh Gia-Tuan Nguyen. *Detecting Spam Reviews on Vietnamese E-Commerce Websites.* In *Intelligent Information and Database Systems* (ACIIDS 2022), Springer, pp. 595–607. arXiv: <https://arxiv.org/abs/2207.14636>

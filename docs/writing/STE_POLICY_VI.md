@@ -5,6 +5,7 @@
 ## 1. Nguồn
 
 - **ASD-STE100 Simplified Technical English, Issue 9, 2025-01-15** (ASD). Bản PDF đã đối chiếu: 434 trang, SHA-256 `d1f4ea9e7cd6e46b47aa9057209f99e78c0e9cfc4e27a5b07895b05c1a166431`.
+- Đối chiếu 01/11/2026: [trang tải bản chính thức của STEMG](https://asd-ste100.org/STE_downloads.html) vẫn nêu Issue 9. Bản PDF local dùng cho đợt D-61 có cùng hash ở trên. Ngày kiểm này không thay ngày phát hành tiêu chuẩn hoặc ngày kiểm của các audit cũ.
 - Cấu trúc đã xác minh trực tiếp trên PDF: Part 1 có 9 section và 53 rule (General introduction, tr. vii; đếm lại: 14 + 2 + 7 + 5 + 5 + 6 + 3 + 7 + 4); 8 General Recommendations GR-1–GR-8, **không phải rule STE** (tr. 1-9-9); Part 2 có 875 từ approved và 1274 từ not approved (tr. 2-0-3).
 - Trích dẫn luôn dùng **số trang in** của tài liệu (ví dụ `tr. 1-5-1`, `tr. 2-1-R17`), không dùng số trang PDF.
 - **Bản quyền:** ASD cấm phân phối lại tài liệu khi chưa được phép (General introduction, tr. iv). Không commit PDF (`.gitignore` có mẫu `ASD-STE100*.pdf`), không chép từ điển hay đoạn dài; chỉ diễn giải quy tắc và ghi số trang. Bản gốc lấy tại `www.asd-ste100.org`.
@@ -32,7 +33,7 @@ Khi các yêu cầu xung đột, thứ tự là: tính toàn vẹn khoa học �
 | Lịch sử | `CHANGELOG.md`, các mục cũ của `reproducibility/decisions.md`, `docs/history/`, sổ đăng ký quyết định PROJECT_SPEC §12 | `EXCLUDED`; mục mới viết theo hướng `STE-INSPIRED` |
 | Sinh tự động | `reproducibility/folds.md` (do `scripts/make_folds.py` ghi), `reproducibility/*.json` | `EXCLUDED` |
 | Đã phát hành | `docs/proposal/` (LaTeX, PDF) | `EXCLUDED` |
-| Tiếng Việt | hướng dẫn, ROADMAP, IMPLEMENTATION_PLAN, DELIVERABLES, CONTRIBUTING, hướng dẫn gán nhãn, báo cáo dữ liệu | `EXCLUDED` (STE chỉ dành cho tiếng Anh) |
+| Tiếng Việt | hướng dẫn, ROADMAP, IMPLEMENTATION_PLAN, DELIVERABLES, CONTRIBUTING, hướng dẫn gán nhãn, báo cáo dữ liệu | `EXCLUDED` khỏi đánh giá STE tiếng Anh; áp dụng các nguyên tắc về độ rõ ràng ở mục 10 |
 | Máy đọc hoặc nguyên văn | code, lệnh, đường dẫn, API path, khóa JSON/YAML, biến môi trường, nhãn (`NO-SPAM`…), tên metric, hash, số liệu, văn bản review tiếng Việt, trích dẫn | `EXCLUDED`; khi đếm từ tính là một từ (Rule 8.6) |
 
 ## 4. Quy tắc áp dụng
@@ -118,3 +119,16 @@ Không công bố "tỷ lệ tuân thủ" hay "100% compliant": dự án không 
 - *forbid* khi thuật lại điều khoản pháp lý của bên thứ ba (dataset cards B3, B5, B6).
 - Thuật ngữ nghiên cứu: *honest(ly)*, *genuine*, *faithful*, *false*, *valid*, *derived* (D-49).
 - *see* chỉ dùng cho người nhìn thật (người gán nhãn, người dùng). Khi nói về mô hình hoặc dữ liệu, dùng cách nói chính xác về dữ liệu huấn luyện: *train on*, *occur in*, *use* (D-49). *unseen* (sản phẩm hoặc danh mục chưa có trong Train) là thuật ngữ nghiên cứu, giữ nguyên.
+
+## 10. Áp dụng nguyên tắc về độ rõ ràng cho tiếng Việt
+
+Theo yêu cầu đồng bộ sau Week 5 của Huy (D-61), tài liệu tiếng Việt áp dụng các nguyên tắc sau khi phù hợp:
+
+1. Nêu chủ thể và hành động rõ ràng. Dùng câu chủ động khi biết người hoặc thành phần thực hiện.
+2. Dùng một thuật ngữ cho cùng một khái niệm. Phân biệt quy tắc kỹ thuật, trạng thái triển khai và bằng chứng kiểm tra.
+3. Viết một chỉ dẫn chính mỗi câu. Dùng các bước có số khi thứ tự ảnh hưởng kết quả.
+4. Nếu có điều kiện, đặt điều kiện trước hành động. Giữ ngoại lệ cạnh quy tắc mà ngoại lệ giới hạn.
+5. Phân biệt yêu cầu, khuyến nghị, quyền thực hiện và kết quả đã quan sát. Không đổi khuyến nghị thành yêu cầu chỉ để thay từ.
+6. Giữ nguyên lệnh, đường dẫn, API, nhãn, số liệu, hash, phủ định và mức độ chắc chắn.
+
+Đây là cách viết theo nguyên tắc về độ rõ ràng. Không áp từ điển tiếng Anh hoặc giới hạn số từ tiếng Anh vào câu tiếng Việt. Các thay đổi tiếng Anh mới được ghi `STE-INSPIRED` nếu chưa kiểm đủ mọi rule và mục từ; không suy ra tuân thủ đầy đủ từ số từ, lint hoặc test.

@@ -2,6 +2,8 @@
 
 Cập nhật 30/10/2026. Phân công ROADMAP giữ nguyên. Đây là hướng dẫn cho người có quyền phù hợp, không phải bằng chứng rằng các thiết lập đã được bật.
 
+**Phạm vi khi đọc lại ngày 01/11/2026:** các kết quả bên dưới là ghi nhận ngày 30/10, chưa phải lần kiểm GitHub mới. T02 vẫn thuộc Minh. D-57 đã bỏ đề xuất Huy hỗ trợ T02; không đưa hướng dẫn này vào việc còn thiếu của Huy. Trạng thái hiện hành được tổng hợp ở [PROJECT_STATUS](../../docs/PROJECT_STATUS.md).
+
 Theo D-54, T02 không còn bắt buộc issue, nhãn issue hoặc assignee; GitHub Project là tùy chọn. Theo dõi tiến độ và bằng chứng trực tiếp trong ROADMAP. Tệp `github_issues.json` chỉ giữ lịch sử, không phải danh sách phải tiếp tục xử lý.
 
 ## Đã kiểm tra bằng kết nối GitHub
