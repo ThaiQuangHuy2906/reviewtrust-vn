@@ -28,6 +28,7 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 - `python -I scripts/validate_docs.py .` xanh nếu có sửa tài liệu.
 - Không có tệp dữ liệu, trọng số, khóa API, đầu ra notebook chứa văn bản review (`git status` sạch các tệp đó).
 - Thay đổi so với đặc tả đã ghi vào [reproducibility/decisions.md](reproducibility/decisions.md).
+- Trước khi đóng việc hoặc chuyển task/tuần/mốc, rà soát toàn bộ Markdown theo [AGENTS.md](AGENTS.md#before-finishing-any-task). Đồng bộ các tài liệu bị ảnh hưởng, dẫn bằng chứng và ghi rõ phần còn chờ cùng người phụ trách.
 - Thí nghiệm mới: cấu hình YAML trong `configs/`, bản ghi run theo [ML_SPEC §15](docs/ML_SPEC.md#15-run-records-and-reproducibility).
 
 ## 4. Quy tắc về dữ liệu và kết quả
@@ -53,3 +54,5 @@ Các tệp trong `docs/` là hợp đồng chung. Sửa chúng bằng PR riêng,
 Văn bản tiếng Anh mới hoặc viết lại theo [docs/writing/STE_POLICY_VI.md](docs/writing/STE_POLICY_VI.md) (ASD-STE100 Issue 9) và danh mục thuật ngữ [docs/writing/IT_TERMINOLOGY.md](docs/writing/IT_TERMINOLOGY.md). Không commit PDF của ASD-STE100. Spec ràng buộc chỉ sửa theo quy trình ở trên.
 
 Khi viết tiếng Việt, dùng câu chủ động, thuật ngữ nhất quán và một chỉ dẫn chính mỗi câu. Đặt điều kiện trước hành động. Giữ nguyên số liệu, ngoại lệ, lệnh và mức bắt buộc. Đây là áp dụng nguyên tắc về độ rõ ràng, không phải tuyên bố tiếng Việt tuân thủ STE.
+
+Trạng thái triển khai dùng [PROJECT_STATUS](docs/PROJECT_STATUS.md) làm đầu mối; lịch theo người dùng [IMPLEMENTATION_PLAN mục 9.2](docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần). Khi sửa quy trình, cập nhật hướng dẫn đang dùng và dẫn về nguồn này. Giữ hồ sơ có ngày cũ với phạm vi lịch sử; không dùng kết quả cũ làm bằng chứng kiểm mới.

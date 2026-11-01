@@ -18,7 +18,7 @@ Tài liệu này tổng hợp trạng thái và bằng chứng. Các quy tắc k
 | D-38 — Hợp đồng tiền xử lý | Nhóm đã chốt `project_light_v2` | Giải mã HTML entity đúng một lần cho review và mô tả trước các bước cũ. Minh chưa triển khai D05; không đổi dữ liệu thô hoặc nhóm D-23 |
 | Label Studio — Vòng thử của Huy | Hoàn thành kiểm công cụ | Export từ UI nhập lại đủ năm câu tự viết, gồm emoji, NFD, nhiều cặp và kết quả rỗng. Không phải nhãn corpus hoặc kết quả hiệu chỉnh A03 |
 | Label Studio — Giao diện gọn D-60 | Đã tạo và kiểm preview/tương tác | Bundle `week5_compact.SV1` dùng cùng `guided_v2`. Chưa có xác nhận Huy đã dán giao diện này vào project đang dùng |
-| Kaggle — GPU và Internet | Đã qua theo bằng chứng Huy cung cấp | Python 3.13.15, PyTorch 2.11.0+cu128, Tesla T4; CUDA, phép tính GPU và HTTPS đều qua. Huy xác nhận Save/Stop. Tương thích phụ thuộc dự án còn kiểm ở N01 |
+| Kaggle — GPU, Internet và notebook riêng tư | Đã qua theo bằng chứng và xác nhận của Huy | Python 3.13.15, PyTorch 2.11.0+cu128, Tesla T4; CUDA, phép tính GPU và HTTPS đều qua. Huy xác nhận Save/Stop và Private ngày 01/11/2026. Trợ lý chưa kiểm trực tiếp tài khoản; tương thích phụ thuộc dự án còn kiểm ở N01 |
 | Commit/push, PR và merge của Week 5 | Đã tích hợp vào `main` theo yêu cầu Huy | PR #85 đã merge tại `b2e53a4`. Nội dung commit merge khớp nhánh đã kiểm; `ci` và `docs` của commit merge đều thành công. Hồ sơ bàn giao phân biệt CI của commit triển khai, PR và `main` |
 
 Bằng chứng tổng hợp nằm trong [checklist Week 5](../reproducibility/week5/README.md), [validation.json](../reproducibility/week5/validation.json) và [annotation_smoke.json](../reproducibility/week5/annotation_smoke.json). Các tệp JSON chỉ chứa trạng thái, hash và số tổng hợp.
@@ -57,3 +57,13 @@ Giữ ngày của hợp đồng 4.2.0, nguồn dữ liệu, lần thu thập, k�
 Các mục cũ trong CHANGELOG, sổ quyết định, audit STE và `docs/history/` là lịch sử. Không dùng số test hoặc trạng thái chờ ở các mục cũ làm kết luận cho checkout hiện tại. Đợt đồng bộ này được ghi riêng trong [DOC_SYNC.md](../reproducibility/week5/DOC_SYNC.md).
 
 `validation.json` và `doc_sync_validation.json` giữ snapshot kiểm local trước bàn giao. Trạng thái commit/push, merge và CI mới hơn nằm trong `delivery.json`; không viết lại snapshot cũ để làm bằng chứng mới.
+
+## 6. Đối chiếu trước Week 6 — chỉ phần của Huy
+
+**Kết luận đối chiếu 01/11/2026:** không còn đầu việc bắt buộc thuộc Week 5 của Huy chưa hoàn thành theo lịch hiện hành ở IMPLEMENTATION_PLAN mục 9.2. D03/D04 và phần bắt đầu B01 đã qua kiểm; D-38 đã chốt; vòng công cụ Label Studio, Kaggle GPU/HTTPS và xác nhận notebook Private đã đủ trong phạm vi đã ghi. PR #85/#86 đã tích hợp kết quả; CI `ci` và `docs` trên `main` ở `665e725` đều thành công.
+
+- XML gọn trên project đã đăng nhập vẫn chưa được trợ lý quan sát. Đây là cải tiến tùy chọn, không yêu cầu gán lại năm câu và không phải việc còn thiếu để đóng Week 5.
+- D06, hoàn tất B01, B02/B03, N01/N02, A03 và phần chung A04/B06 thuộc Week 6. D07 có thể sang Week 7. Các việc này giữ điều kiện và thứ tự trong kế hoạch; đóng Week 5 cá nhân không tự đóng G0/G1.
+- Khi bắt đầu Week 6, đối chiếu phụ thuộc D05 theo hợp đồng v2 và các gate của từng việc. T02 vẫn thuộc Minh; không chuyển việc đó cho Huy.
+
+Đợt rà soát tài liệu trước khi chuyển tuần được ghi tại [DOC_SYNC mục 6](../reproducibility/week5/DOC_SYNC.md#6-rà-soát-trước-week-6-d-62). Theo AGENTS, trước khi đóng việc hoặc chuyển task/tuần/mốc tiếp theo, phải rà soát toàn bộ Markdown và đồng bộ các tài liệu bị ảnh hưởng.

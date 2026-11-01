@@ -424,6 +424,16 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 
 - Integration follow-up, 2026-11-01: Huy then explicitly requested merging the completed work. This authorizes merging through a pull request into `main` and updating the delivery evidence. PR #85 merged head `8cc4d24` at commit `b2e53a4`. The merge tree matches the checked branch tree. Record the PR checks and the merge commit's own CI in `week5/delivery.json`; preserve the earlier local snapshots. The authorization does not change branch protection, data gates, task ownership or the remaining Week-6 scope.
 
+### D-62 — Review Huy's Week-5 readiness and require documentation synchronization at each handoff
+- Date / owner: 2026-11-01 / Thái Quang Huy, explicit request to review his remaining work, remove obsolete Markdown instructions and require documentation review before each new task or week.
+- Scope: review all tracked Markdown files and compare Huy's Week-5 tasks with the accepted schedule, implemented interfaces and recorded evidence. Do not implement Week-6 tasks or change Minh's ownership. Publish this follow-up through a PR under Huy's earlier explicit push and merge requests for the Week-5 delivery. Keep the normal checks; do not bypass branch protection.
+- Findings: the report outline still named `project_light_v1`; the implementation plan had two different weekly indexes, an obsolete main-CI statement, a task-code PR-title instruction and incomplete R1/ablation/gate exceptions. The annotation guide repeated the old UI procedure with an immutable bundle name. Correct these documents against the existing contracts.
+- Decision: use one current per-person schedule in IMPLEMENTATION_PLAN §9.2 and PROJECT_STATUS for current evidence. Keep old results, published proposals and validation snapshots as dated history. Use `project_light_v2` in the report outline, as D-38 already requires. Shorten the current UI procedure and retain the legacy result-format contract.
+- Deferred suggestion: the earlier plan proposed that Huy help with R05 in Week 12, subject to both members' approval. Preserve that suggestion here instead of the active schedule. It remains unapproved; R05 ownership stays with Minh. This review does not assign extra work to Huy.
+- Workflow: before closing a task or moving to another task, week or milestone, review all tracked Markdown and synchronize affected documents. Record evidence, remaining work and its owner. Run the applicable checks and inspect the final diff. AGENTS, CONTRIBUTING, the AI prompt and the PR checklist use this requirement.
+- Readiness: no mandatory Huy Week-5 coding task remains under the accepted schedule. Huy confirmed that the Kaggle notebook is Private. This is user confirmation, not an assistant inspection of the account. Compact-XML use in Huy's authenticated project remains optional and unverified. Full B01, D06, A03 and project dependency checks on Kaggle remain Week-6 work; group gates keep their existing requirements.
+- Invariants: preserve dataset rows, labels, splits, hashes, frozen folds, model-selection rules, the Test protocol and guideline 3.3.0. This decision changes documentation and the handoff workflow, not runtime behavior.
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — 2026-11-01 (Week-5 readiness and documentation handoff)
+
+### Fixed
+
+- The report outline now names `project_light_v2`, as D-38 requires.
+- The implementation plan uses one current weekly index and the recorded merge evidence. Its PR instructions and R1, ablation and annotation-gate exceptions agree with the controlling documents.
+- The annotation guide links to the current compact UI procedure and uses fresh names for new smoke bundles. Existing bundles and completed annotations retain their original contents.
+
+### Changed
+
+- D-62 adds a mandatory Markdown review and synchronization before closing a task or moving to another task, week or milestone.
+- Huy confirmed that his Kaggle notebook is Private. The status record distinguishes this confirmation from observed runtime checks and lists the remaining Week-6 scope.
+
 ## Unreleased — 2026-11-01 (Week-5 integration)
 
 ### Changed
