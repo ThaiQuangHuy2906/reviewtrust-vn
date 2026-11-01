@@ -422,6 +422,8 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Authority: local documentation and its verification only. No code behavior, dependency upgrade, corpus annotation, model run, server launch, commit, push or merge is authorized by this synchronization.
 - Publication follow-up, 2026-11-01: Huy explicitly requested pushing the completed Week-5 work. This authorizes the necessary local commits and a normal push of `feature/week-five-foundations`. Keep private data outside Git, verify the pushed commit and check its CI. This request does not authorize merging into `main` or changing branch protection. The preceding local-only statements describe the earlier implementation and documentation checks.
 
+- Integration follow-up, 2026-11-01: Huy then explicitly requested merging the completed work. This authorizes merging through a pull request into `main` and updating the delivery evidence. PR #85 merged head `8cc4d24` at commit `b2e53a4`. The merge tree matches the checked branch tree. Record the PR checks and the merge commit's own CI in `week5/delivery.json`; preserve the earlier local snapshots. The authorization does not change branch protection, data gates, task ownership or the remaining Week-6 scope.
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

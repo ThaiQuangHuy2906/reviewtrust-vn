@@ -1,6 +1,6 @@
 # Đồng bộ tài liệu sau Week 5 của Huy
 
-VietTrust 4.2.0 · 01/11/2026 · D-61 · Hồ sơ đợt đồng bộ và kiểm local trước bàn giao Git. Trạng thái push/CI về sau nằm trong [delivery.json](delivery.json).
+VietTrust 4.2.0 · 01/11/2026 · D-61 · Hồ sơ đợt đồng bộ và kiểm local trước bàn giao Git. Trạng thái push, merge và CI về sau nằm trong [delivery.json](delivery.json).
 
 ## 1. Phạm vi và kết quả cần giữ
 

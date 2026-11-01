@@ -4,11 +4,11 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-01. Huy completed his local Week-5 scope. The data stage continues. The two datasets passed checks against the public artifacts. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
+**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-01. Huy completed his Week-5 scope. The data stage continues. The two datasets passed checks against the public artifacts. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
 
 We archived the early pipeline in `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilt D02, the annotation tools, D03 loaders and D04 fold reconstruction. Huy started the B01 metrics and completed his synthetic annotation round trip and Kaggle GPU/HTTPS check. The team adopted `project_light_v2`; D05 implementation remains pending.
 
-The Week-5 implementation is published on `feature/week-five-foundations`. Both GitHub workflows passed for implementation commit `0e80cfa`. The [delivery record](reproducibility/week5/delivery.json) identifies that commit and its CI runs. Integration into `main` remains pending. There is no trained VietTrust model, serving implementation or deployment. Refer to [the current status and evidence](docs/PROJECT_STATUS.md) before choosing the next task.
+The Week-5 work was merged into `main` through [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85), at commit `b2e53a4`. Both GitHub workflows passed for that merge commit. The [delivery record](reproducibility/week5/delivery.json) identifies the implementation commit, merge commit and their CI runs. There is no trained VietTrust model, serving implementation or deployment. Refer to [the current status and evidence](docs/PROJECT_STATUS.md) before choosing the next task.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
 

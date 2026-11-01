@@ -1,6 +1,7 @@
 {
   "date": "2026-11-01",
-  "authorization": "Huy explicitly requested committing and pushing the completed Week-5 work",
+  "authorization": "Huy explicitly requested committing and pushing the completed Week-5 work, then merging it through a pull request into main",
+  "evidence_scope": "The implementation fields and local snapshots describe the initial publication. main_integration records the later observed merge and CI of that merge commit.",
   "repository": "ThaiQuangHuy2906/reviewtrust-vn",
   "branch": "feature/week-five-foundations",
   "branch_url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/tree/feature/week-five-foundations",
@@ -40,12 +41,70 @@
     "scope": "Record the observed publication and CI of the implementation commit; no product code changes",
     "validate_docs": {"status": "PASS", "passed": 534, "failed": 0}
   },
+  "main_integration": {
+    "authorization": "Huy explicitly requested: Bạn merge cho tôi luôn đi",
+    "pull_request": 85,
+    "pull_request_url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85",
+    "base_branch": "main",
+    "base_sha_before_merge": "d43992e237adcc900eb490308f792fad38b3a90b",
+    "reviewed_head_sha": "8cc4d24eae93aab6629212ec557518b4012f0c6d",
+    "merge_method": "merge",
+    "merged": true,
+    "merged_at_utc": "2026-11-01T11:28:29Z",
+    "merge_commit": "b2e53a49f1464061be902ca2e76f1dd1319bbfdc",
+    "merge_commit_url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/commit/b2e53a49f1464061be902ca2e76f1dd1319bbfdc",
+    "merge_tree_matches_checked_head": true,
+    "merge_tree": "8e29a7a2140eece8223b7579c6dc2872d2c45c3c",
+    "pre_merge_local_checks": {
+      "ruff": "PASS",
+      "mypy": {"status": "PASS", "source_files": 27},
+      "pytest": {"status": "PASS", "passed": 87, "duration_seconds": 51.89},
+      "validate_docs": {"status": "PASS", "passed": 534, "failed": 0},
+      "diff_check": "PASS"
+    },
+    "pr_ci": [
+      {
+        "workflow": "ci",
+        "event": "pull_request",
+        "run_id": 41301894921,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/41301894921"
+      },
+      {
+        "workflow": "docs",
+        "event": "pull_request",
+        "run_id": 41301894868,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/41301894868"
+      }
+    ],
+    "main_ci": [
+      {
+        "workflow": "ci",
+        "event": "push",
+        "run_id": 41302037779,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/41302037779"
+      },
+      {
+        "workflow": "docs",
+        "event": "push",
+        "run_id": 41302037770,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/41302037770"
+      }
+    ]
+  },
   "completion_scope": {
     "Huy_Week5": "complete_personal_scope",
     "B01": "started_remaining_work_in_Week6",
     "D05": "Minh_pending",
     "group_G0_G1_passed": false,
-    "main_merged": false,
+    "main_merged": true,
     "branch_protection_changed": false,
     "private_annotations_or_corpus_committed": false
   },

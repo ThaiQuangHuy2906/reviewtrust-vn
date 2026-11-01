@@ -2,7 +2,7 @@
 
 This folder contains public, aggregate-only evidence that lets a person with data access reproduce the study. Do not put raw rows, review text, annotations, row IDs, row-level product keys, row-level predictions, logits, secrets or tokens here (DATA_SPEC §12).
 
-**Status, 2026-11-01:** Huy's local Week-5 checks are in `week5/`. The model runs, agreement results, freeze records and release artifacts below remain planned unless a row states otherwise. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md) for current evidence.
+**Status, 2026-11-01:** Huy's Week-5 checks and Git delivery evidence are in `week5/`. The work was merged into `main` through PR #85. The model runs, agreement results, freeze records and release artifacts below remain planned unless a row states otherwise. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md) for current evidence.
 
 | File | Content | Created by |
 |---|---|---|
