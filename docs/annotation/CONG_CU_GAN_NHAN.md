@@ -76,30 +76,25 @@ Lượt thử này không đổi các cờ `completed` của Eval/Anchor. Gán 5
 
 ### 2.1. Giao diện chọn từng khía cạnh và cảm xúc (D-59)
 
-Tùy chọn `--aspect-interface guided_v2` thay bảng 30 nút bằng một công cụ đánh dấu đoạn và menu phân cấp tiếng Việt. Mã nguồn hiện hành tạo bố cục gọn D-60. Bundle `week5_ui.SV1` đã có từ D-59 vẫn giữ bố cục ba bước và hash cũ. Cả hai xuất cùng mã chuẩn, ví dụ `Pin → Tích cực` thành `BATTERY#POSITIVE`. Khi không truyền tùy chọn, CLI vẫn mặc định `pairs_v1` để giữ tương thích.
+Tùy chọn `--aspect-interface guided_v2` tạo giao diện gọn D-60 với một công cụ đánh dấu và menu **khía cạnh → cảm xúc** cho từng đoạn. Ví dụ `Pin → Tích cực` xuất thành `BATTERY#POSITIVE`. Khi không truyền tùy chọn, CLI vẫn mặc định `pairs_v1` để giữ tương thích. Cách thao tác hiện hành nằm trong [hướng dẫn Label Studio mục 4](CHAY_LABEL_STUDIO_VI.md#4-thao-tác-gán-nhãn-với-bản-gọn).
 
-Tạo bundle mới, không ghi đè bundle đã xuất:
-
-```powershell
-.venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task aspect --subset calib --annotator SV1 --data data --smoke --aspect-interface guided_v2 --output data/annotations/labelstudio/week5_ui.SV1
-```
-
-Bundle này đã được tạo trên bản local của Huy; dùng tệp có sẵn. Trong project kiểm công cụ chưa có annotation đã Submit, mở **Settings → Labeling Interface**, thay toàn bộ cấu hình bằng `label_config.xml` của bundle mới và Save. Năm task của bundle mới giống hệt bundle `week5_smoke.SV1`, nên không import lại task. Nếu đã Submit bằng giao diện cũ, giữ project đó và tạo project mới với bundle mới; không trộn hai giao diện trong cùng lượt xuất.
-
-1. Nếu công cụ chưa bật, bấm **Đánh dấu ý kiến** hoặc **Đánh dấu** theo bundle đang dùng. Bôi đúng đoạn trong bảng năm câu ở mục 2.
-2. Bấm vào đoạn vừa tô nếu menu chưa hiện.
-3. Mở menu nhãn của đoạn đang chọn. Bấm mũi tên cạnh khía cạnh, rồi chọn cảm xúc. Ví dụ: **Pin → Tích cực**.
-4. Với câu có nhiều ý, lặp lại cho từng đoạn. Có thể chọn nhiều cặp cụ thể cho cùng một đoạn. Không ghép chéo các khía cạnh và cực không được chọn.
-5. Kiểm nhãn rồi bấm **Submit**. Với `...`, không tạo đoạn và vẫn Submit. Bản D-59 lưu ghi chú bằng **+ Add**; bản gọn D-60 thêm bằng **Enter**, sửa bằng biểu tượng sửa rồi **Save**.
-6. Export **JSON đầy đủ**, lưu thành `data/annotations/week5-guided-ui-export.SV1.json`.
-
-Nhập bằng đúng bundle mới:
+**Huy đã hoàn thành lượt thử; không chạy lại để đóng Week 5.** Nếu cần kiểm trên máy mới hoặc sau khi đổi phiên bản Label Studio, dùng tên bundle và output chưa tồn tại. Ví dụ một lượt mới:
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 -I scripts/annotation_import.py --task aspect --subset calib --annotator SV1 --data data --bundle data/annotations/labelstudio/week5_ui.SV1 --input data/annotations/week5-guided-ui-export.SV1.json --output data/annotations/week5-guided-smoke.SV1.jsonl --offset-unit codepoint
+.venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task aspect --subset calib --annotator SV1 --data data --smoke --aspect-interface guided_v2 --output data/annotations/labelstudio/aspect_smoke_guided.SV1.r2
 ```
 
-Importer kiểm hash bundle, ghép đoạn và menu theo cùng ID vùng, kiểm đủ đường dẫn khía cạnh/cực và giữ kiểm offset trên văn bản gốc. Tệp JSONL giữ định dạng §8 của hướng dẫn 3.3.0. Bundle cũ không có trường phiên bản vẫn dùng `pairs_v1`. Không sửa XML hay sidecar của bundle cũ để vượt kiểm hash. Chỉ đánh dấu lượt UI của Huy hoàn tất khi export từ project của Huy nhập đủ năm bản ghi và các ca ở mục 2 đều qua.
+Tạo project kiểm công cụ cho lượt mới, dùng XML và `tasks.json` của cùng bundle theo mục 2. Chỉ áp dụng trực tiếp XML mới vào project cũ khi hai bundle đã xác minh cùng task, ánh xạ và định dạng `guided_v2`, như trường hợp của Huy ở mục 2.2. Nếu project dùng `pairs_v1`, giữ project đó và tạo project mới; không trộn hai định dạng trong cùng export.
+
+Sau khi gán năm câu và export JSON đầy đủ, nhập bằng đúng bundle của lượt mới:
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -I scripts/annotation_import.py --task aspect --subset calib --annotator SV1 --data data --bundle data/annotations/labelstudio/aspect_smoke_guided.SV1.r2 --input data/annotations/aspect_smoke_guided_export.SV1.r2.json --output data/annotations/aspect_smoke_guided.SV1.r2.jsonl --offset-unit codepoint
+```
+
+Thay `--input` bằng tên export thực tế; nếu các tên ví dụ đã tồn tại, dùng tên mới. Importer kiểm hash bundle, nối đoạn với menu theo ID vùng và kiểm offset trên văn bản gốc. JSONL giữ định dạng §8 của hướng dẫn 3.3.0. Không sửa XML hoặc sidecar của bundle đã xuất để vượt kiểm hash.
+
+Bundle lịch sử `week5_ui.SV1` giữ giao diện ba bước D-59 và hash cũ; không tái tạo bundle đó bằng generator hiện hành. Bản gọn và bản D-59 cùng dùng `guided_v2`; bản cũ không có trường phiên bản vẫn được đọc theo `pairs_v1`.
 
 ### 2.2. Bản gọn để giảm cuộn (D-60)
 

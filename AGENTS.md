@@ -68,7 +68,13 @@ Read these files in this sequence: `docs/PROJECT_SPEC.md` → `docs/DATA_SPEC.md
 
 ## Before finishing any task
 
+- Before you close a task or move to another task, week or milestone, review all tracked Markdown files for consistency with the completed work. Update the affected documents before the handoff.
+- Keep `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md`, `docs/IMPLEMENTATION_PLAN.md`, relevant specifications, operating guides and `README.md` consistent. Use links to the controlling document instead of repeating a full procedure or schedule.
+- Record what is complete, its evidence, unresolved items, their owners and the next permitted step. Distinguish local checks, user confirmations, CI, merged work and group gates. Do not mark another person's work or a future-week task complete without evidence.
+- Remove obsolete instructions from current procedures. Preserve dated decisions, published proposals and validation snapshots as historical records. Keep scientific rules, frozen hashes, labels and task ownership unless an authorized decision changes them.
+- Apply `docs/writing/STE_POLICY_VI.md` to new or revised text. Record documentation changes in `CHANGELOG.md`; record contract or workflow changes in `reproducibility/decisions.md`.
 - Run `ruff check .`, `mypy src` and `pytest`. If the documentation changed, also run `python -I scripts/validate_docs.py .`.
+- Inspect the final diff and report documentation checks and unresolved inconsistencies. Complete this documentation review before you start the next task or week. A passing validator does not replace the content review.
 - Identify unknown results, versions, hashes or latencies as pending. Do not fill them with plausible values.
 - Before you change behavior, record each deviation from `docs/` in `reproducibility/decisions.md`.
 

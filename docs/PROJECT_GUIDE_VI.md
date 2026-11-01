@@ -2,7 +2,7 @@
 
 **Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 01/11/2026) · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
 
-**Tiến độ hiện hành:** Huy đã hoàn thành phần việc Week 5 trên bản local. D03/D04 đã kiểm; B01 mới bắt đầu; D-38 đã chốt v2 nhưng D05 chưa triển khai. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để biết bằng chứng, phần Week 6 và các mốc của nhóm còn chờ. Không coi sơ đồ hay bảng kế hoạch trong hướng dẫn này là danh sách tính năng đã hoàn thành.
+**Tiến độ hiện hành:** phần việc Week 5 của Huy đã được merge vào `main` qua PR #85/#86 và có CI xanh. D03/D04 đã kiểm; B01 mới bắt đầu; D-38 đã chốt v2 nhưng D05 chưa triển khai. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để biết bằng chứng và phần còn lại. Lịch theo người ở [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) xác định việc của từng tuần. Các sơ đồ dưới đây mô tả thiết kế, không xác nhận tính năng đã hoàn thành.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -135,6 +135,10 @@ Các giai đoạn ở đây trùng với các mốc của ROADMAP (giai đoạn 
 - **Xong khi:** đã nộp và nhận phản hồi.
 
 ### Giai đoạn 1 — Dữ liệu (G0, tuần 4–5, 19/10–31/10)
+
+Thời gian trong tiêu đề là lịch ban đầu. Lịch hiện hành chuyển D06 và A03 sang Week 6, D07 sang Week 6 hoặc Week 7; G0 được kiểm khi đủ điều kiện trong PROJECT_SPEC §10.
+
+Bốn manifest đã đóng băng. Khi kiểm lại hoặc dùng máy mới, theo [data/README bước 4](../data/README.md); chỉ tái lập vào thư mục tạm và không ghi đè bản gốc.
 
 - **Mục tiêu:** có dữ liệu đúng, kiểm chứng được, chia fold một lần và dùng mãi.
 - **Việc làm:** tải ViSpamReviews theo commit và UIT-ViSD4SA; chạy `scripts/data_facts.py` và `scripts/insight_data_facts.py`, so với hai tệp facts trong `reproducibility/`; sinh manifest VietTrust-Eval (riêng tư) và kiểm hash; viết bộ nạp dữ liệu trong `src/reviewtrust/data/`; tạo 4 fold manifest (`cv5_row`, `cv3_row`, `gcv5_product`, `gcv3_product`) bằng đúng phiên bản scikit-learn đã ghim ([ML_SPEC §5.1](ML_SPEC.md#51-frozen-fold-manifests-train-only)); EDA **chỉ trên Train** ([DATA_SPEC §8](DATA_SPEC.md#8-train-only-exploratory-facts)).

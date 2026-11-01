@@ -2,7 +2,7 @@
 
 **Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 01/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
 
-**Trạng thái sau Week 5:** Huy đã hoàn thành D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã thống nhất trên bản local. D05, phần còn lại của B01 và các gate của nhóm chưa được đánh dấu hoàn thành. Xem [trạng thái và bằng chứng hiện hành](PROJECT_STATUS.md). Bảng lịch là kế hoạch; các dòng kết quả có ngày là bằng chứng thực hiện.
+**Trạng thái sau Week 5:** phần việc của Huy đã được merge vào `main` qua PR #85; PR #86 bổ sung hồ sơ bàn giao. D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã có bằng chứng. D05, phần còn lại của B01 và các gate của nhóm giữ trạng thái trong [PROJECT_STATUS](PROJECT_STATUS.md). Mục 9.2 là lịch hiện hành theo người; các mục công việc bên dưới mô tả phạm vi và cách thực hiện.
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 
@@ -23,7 +23,7 @@ Lịch theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầ
 | Tuần | Ngày | Mốc | Kết quả phải có cuối tuần |
 |---|---|---|---|
 | 4 | 19–24/10 | G0 bắt đầu | Repo có khung code và CI; dữ liệu tải và kiểm hash; kiểm tra điều khoản sàn; công cụ gán nhãn chạy được |
-| 5 | 26–31/10 | Chuẩn bị G0 | Bộ nạp dữ liệu, nhóm sản phẩm, 4 fold manifest đã chốt hash; tiền xử lý; EDA; vòng hiệu chỉnh gán nhãn |
+| 5 | 26–31/10 | Chuẩn bị G0 | Bộ nạp dữ liệu, nhóm sản phẩm, 4 fold manifest đã chốt hash; bắt đầu B01; chốt D-38; kiểm công cụ Label Studio và tài khoản Kaggle |
 | 6 | 02–07/11 | **G0 dữ liệu**, **G1 baseline** · báo cáo tiến độ 1 | M0–M3, M1c, IB/I0/I1 có bảng; API + trang Kiểm tra một review chạy M1 trên Cloud Run; đo thời gian ba xương sống |
 | 7 | 09–14/11 | — | Vòng chọn xương sống xong, có `B*`; I2 chọn xương sống; tập dev VietTrust-Eval gán nhãn xong; module định tuyến, MatchGate, tổng hợp qua fixture |
 | 8 | 16–21/11 | **G2a** (`insight-freeze`, trước 21/11) | Trang Phân tích sản phẩm chạy M1 + I0; ReviewInsight runtime, MatchGate, quy tắc đã chốt; bắt đầu gán nhãn tập test |
@@ -35,7 +35,7 @@ Lịch theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầ
 
 Hai nhánh chạy song song từ tuần 4: **SV1** lo dữ liệu ViSpamReviews và ReviewGuard; **SV2** lo khung repo, tiền xử lý, ReviewInsight, quy tắc, ứng dụng, dữ liệu mới. Cả hai cùng gán nhãn. Ai viết thì người kia nên review pull request khi có thể; review không bắt buộc (CONTRIBUTING §2).
 
-Sau rollback ngày 26/10/2026, D02 và A02 từng phải làm lại. D02 đã có bằng chứng CI trên `main`; A02 đã qua vòng UI trên local. D03/D04 và phần bắt đầu B01 của Huy cũng đã qua kiểm local. Lịch chính thức ở bảng trên giữ nguyên để truy vết kế hoạch ban đầu. Khi chọn việc tiếp theo, dùng lịch theo người ở mục 9.2 và các cập nhật có ngày.
+Sau rollback ngày 26/10/2026, D02 và A02 từng phải làm lại. D02/A02 và phần việc Week 5 của Huy đã có bằng chứng mới. Bảng trên tóm tắt mốc của nhóm; khi chọn việc và thời điểm thực hiện, dùng lịch theo người ở mục 9.2. D05, D06 và A03 thực hiện ở Week 6; D07 có thể sang Week 7. Trạng thái thực hiện nằm trong PROJECT_STATUS.
 
 **Đường găng** (trễ là trễ cả dự án): D01 → D03 → D04 → N01 → N02 → N03 → N07/N08 → N11 → E01–E04. Dữ liệu và fold phải chốt trong tuần 5; Kaggle phải chạy được trong tuần 6.
 
@@ -52,8 +52,9 @@ Nhóm dùng AI để viết code, nên chất lượng phụ thuộc vào **các
 3. **Yêu cầu AI viết test trước**, chạy để thấy test đỏ, rồi mới viết code cho test xanh.
 4. **Tự chạy** `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"` trên máy mình (thêm `-m data` hoặc `-m java` khi việc đụng tới dữ liệu thật hay tách từ). Không tin câu "đã chạy test" của AI nếu chưa thấy kết quả.
 5. **Tự review** theo danh sách 2.3, từng dòng.
-6. **Mở pull request** có mã việc trong tiêu đề; người kia review theo 2.3 khi có thể (không bắt buộc, CONTRIBUTING §2); CI xanh mới merge.
-7. **Đánh dấu xong** trong ROADMAP khi đạt cột "Xong khi", ghi số liệu vào `reproducibility/` nếu việc có số liệu.
+6. **Mở pull request** có tiêu đề mô tả thay đổi bằng từ ngữ rõ ràng; ghi mã việc trong mô tả PR (D-56). Người kia review theo 2.3 khi có thể (không bắt buộc, CONTRIBUTING §2); CI xanh mới merge.
+7. **Rà soát toàn bộ Markdown**, đồng bộ tài liệu bị ảnh hưởng theo AGENTS trước khi đóng việc hoặc chuyển task/tuần/mốc. Dẫn bằng chứng; ghi rõ phần còn chờ và người phụ trách.
+8. **Đánh dấu xong** trong ROADMAP khi đạt cột "Xong khi", ghi số liệu tổng hợp vào `reproducibility/` nếu việc có số liệu.
 
 Một câu lệnh chỉ giao **một việc nhỏ, kiểm được** (một module hoặc một script). Không giao "làm cả ReviewGuard".
 
@@ -67,14 +68,16 @@ Trước khi viết: đọc AGENTS.md và các mục đặc tả được nêu b
 không tự đổi số, tên, quy tắc. Nếu đặc tả mâu thuẫn hoặc thiếu, DỪNG và hỏi, không đoán.
 
 Quy tắc bắt buộc:
-- Chỉ tạo/sửa các file được liệt kê. Không sửa docs/ trừ khi được yêu cầu.
-- Viết test trước (pytest), dùng dữ liệu giả tự tạo trong test; không đọc data/ thật trong test.
+- Giữ phạm vi file của việc. Trước khi kết thúc, rà soát toàn bộ Markdown và đồng bộ tài liệu bị ảnh hưởng theo AGENTS;
+  không tự đổi quy tắc khoa học hoặc mở rộng phạm vi triển khai.
+- Với thay đổi hành vi, viết test trước (pytest). Test CI dùng dữ liệu giả;
+  test dữ liệu thật có marker riêng và chỉ chạy khi được phép theo gate.
 - Không in, log hay lưu văn bản review, mô tả sản phẩm, nhãn từng dòng ra màn hình/notebook/Git.
 - Mọi hàm công khai có type hint và docstring ngắn; không dùng biến toàn cục cho cấu hình.
 - Không thêm thư viện mới nếu không được nêu; nếu cần, đề xuất và chờ đồng ý.
 - Seed, đường dẫn, siêu tham số lấy từ tham số hàm hoặc file YAML trong configs/.
-- Kết thúc: chạy `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"` và dán kết quả thật;
-  liệt kê các giả định và những chỗ chưa chắc.
+- Kết thúc: chạy các kiểm tra theo AGENTS, gồm kiểm tài liệu nếu có thay đổi; dán kết quả thật.
+  Liệt kê phần còn chờ, người phụ trách và giới hạn kiểm. Chỉ chuyển task hoặc tuần sau khi đã đồng bộ tài liệu.
 ```
 
 ### 2.3 Danh sách review code do AI viết
@@ -83,10 +86,10 @@ Quy tắc bắt buộc:
 
 | # | Kiểm tra | Vì sao |
 |---|---|---|
-| 1 | Mọi thứ học từ dữ liệu (TF-IDF, từ vựng danh mục, trọng số lớp, prior logit adjustment, scaler, nhiệt độ) được fit **chỉ trên phần fit của fold** | Rò rỉ dữ liệu làm điểm CV đẹp giả (ML_SPEC §5.3) |
-| 2 | Không có mô hình nào được huấn luyện, chọn, hiệu chỉnh hay chấm điểm trên Dev ViSpamReviews hay bất kỳ tập Test nào trước tag `design-freeze`, và không ai xem ví dụ của các tập đó. Chỉ được phép kiểm toàn vẹn dạng đếm và hash (như `DATA_FACTS.json` đã làm) | AGENTS quy tắc 10 |
+| 1 | Trong CV, mọi thứ học từ dữ liệu (TF-IDF, từ vựng danh mục, trọng số lớp, prior logit adjustment, scaler, nhiệt độ) được fit **chỉ trên phần fit của fold**. Hiệu chỉnh nhiệt độ sau G2 tuân theo ML_SPEC §8 | Rò rỉ dữ liệu làm điểm CV đẹp giả (ML_SPEC §5.3) |
+| 2 | Nhãn ViSpamReviews Dev/Test và UIT Test cần `design-freeze`; giữ ngoại lệ Dev của R1 đã đăng ký. Trước gate chỉ kiểm hash và cấu trúc không nhãn. Gán nhãn Eval/Swap test sau `insight-freeze`; Live/Anchor sau `design-freeze`. Chạy mỗi mô hình đã đăng ký trên tập Test tương ứng đúng một lần trong sự kiện đã đóng băng | AGENTS quy tắc 7, 10–11; ML_SPEC §8–§10 |
 | 3 | Đọc CSV có `keep_default_na=False`; không `dropna`, không `drop_duplicates` trên dữ liệu chính thức | AGENTS quy tắc 4 |
-| 4 | Không dùng cột `clean_*`, `platform`, `product_name`, `rating` làm đầu vào | AGENTS quy tắc 3, 5 |
+| 4 | ReviewGuard chỉ dùng đầu vào đã đăng ký. Chỉ R1 dùng `clean_tokenized_comment`; `platform`, `product_name`, `rating`, `num_sold`, `num_review` chỉ dùng trong ablation đã đăng ký | AGENTS quy tắc 3, 5 |
 | 5 | Metric chính là `f1_score(labels=[0,1,2,3], average="macro", zero_division=0)`; không chọn theo accuracy | ML_SPEC §1.1 |
 | 6 | Seed được truyền vào và ghi vào bản ghi run; không có `random.seed()` giấu trong module | Tái lập |
 | 7 | Không `print(df.head())`, không log văn bản; notebook đã xóa output trước khi commit | DATA_SPEC §11, §12 |
@@ -103,6 +106,7 @@ Quy tắc bắt buộc:
 - Đã tự review theo 2.3; người còn lại review khi có thể (không bắt buộc, CONTRIBUTING §2).
 - Nếu việc tạo ra số liệu: số đã ghi vào `reproducibility/` (dạng tổng hợp, không có dòng dữ liệu) kèm run ID và commit.
 - Nếu việc thay đổi hành vi so với đặc tả: đã có mục trong `decisions.md`.
+- Toàn bộ Markdown đã được rà soát và tài liệu bị ảnh hưởng đã đồng bộ theo AGENTS. Trạng thái, bằng chứng, lịch theo người và hướng dẫn đang dùng không mâu thuẫn.
 
 ---
 
@@ -374,6 +378,8 @@ Không thuộc kế hoạch gốc; nhóm yêu cầu làm giàu dữ liệu. **K�
 **Ràng buộc còn hiệu lực:** kho không bao giờ là Dev/Test/holdout; dùng để huấn luyện thì chờ D-39; review, checkpoint, bằng chứng quan sát ở `data/` (không commit).
 
 ### Tuần 5 (26–31/10) — G0: dữ liệu, fold, tiền xử lý, EDA
+
+Đây là nhóm việc của lịch ban đầu. Lịch hiện hành theo người ở mục 9.2: D03, D04 và bắt đầu B01 thuộc Week 5 của Huy; D05, D06 và A03 thực hiện ở Week 6, D07 ở Week 6 hoặc Week 7. G0 chưa được xác nhận hoàn thành.
 
 #### D03 · Bộ nạp dữ liệu và nhóm sản phẩm · SV1 · TT
 
@@ -922,7 +928,7 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 | Tuần 4–5 | Dữ liệu lệch hash hoặc số | Dừng, không huấn luyện; tìm nguyên nhân (sai commit, giải nén lẫn `__MACOSX`) | `decisions.md` |
 | Tuần 4 | Không có thẻ cho Google Cloud | Chọn nơi chạy dự phòng SYSTEM_SPEC §9.2 ngay | `decisions.md` |
 | Tuần 4–6 | D10: sàn không cho phép | Bỏ D11, A06, R09; RQ3c "không kiểm tra được"; demo bằng sản phẩm tự viết | `decisions.md`, ROADMAP |
-| Tuần 5 | Pair F1 vòng hiệu chỉnh < 0,7 | Thảo luận, làm thêm một vòng; vẫn thấp thì báo cáo trung thực như mốc tham chiếu | `agreement.md` |
+| Tuần 6 (A03) | Pair F1 vòng hiệu chỉnh < 0,7 | Thảo luận, làm thêm một vòng; vẫn thấp thì báo cáo trung thực như mốc tham chiếu | `agreement.md` |
 | Tuần 6 | Tổng giờ GPU ước tính vượt hạn mức | Cắt theo thứ tự ML_SPEC §7.5 và §16.7; dùng hạn mức của cả hai tài khoản | `decisions.md` |
 | Tuần 6–7 | Một xương sống không nạp được với phiên bản `transformers` đã ghim | Thử phiên bản khác thỏa cả ba; nếu không thể, bỏ xương sống đó khỏi vòng chọn và ghi lý do | `decisions.md` |
 | Tuần 8 | Chưa kịp chốt G2a trước 21/11 | Cắt đúng thứ tự PROJECT_SPEC §5: MatchGate và VietTrust-Swap trước (hoặc để MatchGate ở `display_only`), rồi seed phụ của I2, rồi thu vòng chọn I2 còn một xương sống (PhoBERT-base, hoặc `B*` nếu đã chọn), rồi bỏ I2 và dùng I1 (ML_SPEC §16.7); không lùi việc gán nhãn test quá tuần 8 | `decisions.md` |
@@ -969,25 +975,11 @@ VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:c
 
 ### 9.2 Chỉ mục việc theo tuần
 
-| Tuần | Việc |
-|---|---|
-| 4 | T02, D10, D02, D01, D08, D09, D13, D14, A01, A02 |
-| 5 | D03, D04, D05, D06, D07, A03, B01 |
-| 6 | B02, B03, B04, B05, B11, B07, B08, N01, N02, A04, B06 |
-| 7 | N03, N13, N14, B09, B12, A04, D11 |
-| 8 | B10, N15, N19, N20, N04, N05, A05 |
-| 9 | N06, N07, N08, N17, N18, N09, N16 |
-| 10 | N10, N11, N12, A05, A06 |
-| 11 | E01, E02, E03, E07, E04, E08, E09, E05 |
-| 12 | E06, R01, R08, R09, R02, R10, R03, R04, R05, R06, R07 |
-| 13–14 | W01, W02, W03, W04 |
-
-T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng mọi mã việc trong ROADMAP có trong bảng này và ngược lại.
-
-**Lịch làm việc theo người (sắp lại sau rollback ngày 26/10/2026).** Bảng dưới giữ phân công đã thống nhất cho tuần 5–14. Khi lập bảng, D02/A02 chưa xong; hai việc này đã có bằng chứng mới ở các mục tương ứng. Cột cuối nêu điều kiện dự kiến của nhóm, không xác nhận nhóm đã đạt. Lịch ban đầu ở bảng trên được giữ để truy vết. Trạng thái mới nhất nằm trong [PROJECT_STATUS](PROJECT_STATUS.md).
+**Lịch hiện hành theo người.** Bảng này hợp nhất chỉ mục và lịch đã sắp lại sau rollback. Phạm vi việc, người làm và điều kiện xong vẫn theo ROADMAP; trạng thái thực hiện và bằng chứng nằm trong [PROJECT_STATUS](PROJECT_STATUS.md). Cột cuối nêu đầu ra của nhóm, không tự xác nhận gate đã đạt. Bản lịch trước điều chỉnh còn trong lịch sử Git.
 
 | Tuần | Huy (SV1) | Minh (SV2) | Hai người cùng làm | Cuối tuần phải có |
 |---|---|---|---|---|
+| 4 (19–24/10) | D01, D13; D14 đã chạy theo phạm vi được yêu cầu | D08, D09, D10, D11 đã có bằng chứng thu thập | A01 | Dữ liệu, facts và manifest theo các bằng chứng có ngày trong ROADMAP; mã làm sớm được xử lý theo rollback |
 | 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn; T02 xác minh bảo vệ nhánh và required checks | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
 | 6 (02–07/11) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Cloud Run |
 | 7 (09–14/11) | N03 chọn xương sống; D07 nếu chưa xong | N13, N14, B09; B08 nếu chưa xong | B12; xong A04 | `B*` ghi trong `decisions.md`; test fixture xanh; κ tập dev |
@@ -998,8 +990,8 @@ T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng mọi m
 | 12 (14–19/12) | R06 | R01, R02, R03, R04, R05, R08, R09; R10 nếu còn thời gian | E06, R07 | URL công khai chạy đúng bundle đã đánh giá |
 | 13–14 (21/12–02/01) | — | — | W01, W02, W03, W04 | Nộp đủ năm sản phẩm |
 
-**Cập nhật 01/11/2026:** Huy đã hoàn thành phần việc tuần 5 trên bản local: D03, D04, bắt đầu B01, chốt D-38 cùng nhóm, kiểm Kaggle GPU/HTTPS và vòng Label Studio năm câu tự viết. Bằng chứng nằm trong `reproducibility/week5/README.md` và `reproducibility/week5/annotation_smoke.json`. Chưa xác minh CI trên `main` trong lượt local này; không coi G0/G1 hoặc toàn bộ B01 đã hoàn thành.
+T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng bảng trên có đủ mọi mã việc của ROADMAP trừ T00; không có mã lạ.
+
+**Cập nhật 01/11/2026:** Huy đã hoàn thành phần việc Week 5: D03, D04, bắt đầu B01, chốt D-38 cùng nhóm, kiểm Kaggle GPU/HTTPS và vòng Label Studio năm câu tự viết. PR #85 đã merge phần triển khai; PR #86 đã merge hồ sơ, với CI xanh trên `main` ở `665e725`. Huy cũng xác nhận notebook Kaggle giữ Private. Bằng chứng và giới hạn nằm trong PROJECT_STATUS và `reproducibility/week5/delivery.json`. G0/G1 và toàn bộ B01 vẫn chưa được đánh dấu hoàn thành.
 
 Nếu trễ: được lùi D07 và B08 sang tuần 7. Không lùi B02, B03, B07, N02, B11, vì chúng là bằng chứng của G1. Nếu vẫn trễ, cắt theo thứ tự của PROJECT_SPEC §5 và không bao giờ cắt M5.
-
-Đề xuất cân bằng tải còn lại, chưa áp dụng, chờ hai người duyệt: Huy hỗ trợ R05 (load test) ở tuần 12, vì tuần đó Minh có nhiều việc.

@@ -2,9 +2,9 @@
 
 VietTrust 4.2.0 · Hướng dẫn lập 30/10/2026; trạng thái đối chiếu 01/11/2026. Mục tiêu: tài khoản của Huy bật được GPU và Internet, rồi chạy một phép tính tự viết. Chưa chạy mô hình VietTrust hoặc đọc corpus.
 
-**Đã qua theo bằng chứng Huy cung cấp:** Python 3.13.15, PyTorch 2.11.0+cu128, Tesla T4; ba phép kiểm CUDA, tensor GPU và HTTPS đều `true`. Huy xác nhận đã Save và Stop session. Chi tiết ở `reproducibility/week5/validation.json`; hướng dẫn dưới đây dùng để tái kiểm khi cần.
+**Đã qua theo bằng chứng Huy cung cấp:** Python 3.13.15, PyTorch 2.11.0+cu128, Tesla T4; ba phép kiểm CUDA, tensor GPU và HTTPS đều `true`. Huy xác nhận đã Save và Stop session; ngày 01/11/2026, Huy xác nhận notebook đang **Private**. Kết quả runtime cũ nằm trong `reproducibility/week5/validation.json`; xác nhận mới nằm trong PROJECT_STATUS. Hướng dẫn dưới đây dùng để tái kiểm khi cần.
 
-Đây là kiểm GPU/HTTPS trên runtime có sẵn, chưa phải kiểm tương thích package hoặc phụ thuộc của VietTrust. Trạng thái còn lại của Week 5 và N01 nằm trong [PROJECT_STATUS](PROJECT_STATUS.md). Việc xác minh điện thoại và quyền riêng tư là các bước Huy tự kiểm trên tài khoản; không suy ra trạng thái riêng của chúng chỉ từ JSON CUDA.
+Đây là kiểm GPU/HTTPS trên runtime có sẵn, chưa phải kiểm tương thích package hoặc phụ thuộc của VietTrust. Trạng thái còn lại và N01 nằm trong [PROJECT_STATUS](PROJECT_STATUS.md). Quyền riêng tư được ghi theo xác nhận của Huy, không phải kiểm trực tiếp tài khoản bởi trợ lý. JSON CUDA xác nhận lượt chạy có quyền dùng GPU; nó không cho biết chi tiết hồ sơ xác minh điện thoại.
 
 ## 1. Đăng nhập và xác minh
 

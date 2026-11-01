@@ -166,6 +166,8 @@ Then, refer to [the current status](docs/PROJECT_STATUS.md) and [ROADMAP](docs/R
 
 For the course milestones, refer to PROJECT_SPEC §10.
 
+Before you close a task or start another task or week, follow the [documentation review and synchronization rules](AGENTS.md#before-finishing-any-task).
+
 ## Warnings that must survive into the report
 
 - ReviewGuard predictions use the label definitions of the ViSpamReviews annotation guideline (inter-annotator Cohen's κ = 0.68 for the four-class task). They are not proof of intent, truthfulness or fraud. `SPAM-2` reviews can be honest.

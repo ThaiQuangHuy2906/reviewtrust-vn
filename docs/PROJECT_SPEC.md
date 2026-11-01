@@ -380,6 +380,7 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-59 | Add opt-in `guided_v2` aspect selection with strict region links and raw-offset checks | Huy requested sequential aspect/polarity selection | Thirty visible pair buttons as the only interface; independent selectors that create unintended pair combinations |
 | D-60 | Compact the guided workspace and select only the generic marking tool by default | Huy reported excessive text and scrolling | Repeated instruction cards; automatic aspect or polarity selection |
 | D-61 | Synchronize current documentation after Huy's local Week-5 completion and record the applicable STE review | Huy requested consistent, current documents | Claim complete B01, group gates, shared Git delivery or full STE compliance without evidence |
+| D-62 | Review Huy's Week-5 readiness and synchronize affected Markdown before each task, week or milestone handoff | Huy requested a final scope and documentation review before Week 6 | Keep conflicting schedules or obsolete procedures; move to the next task before documentation review |
 
 Each new decision gets an ID, a reason, alternatives, a date and an owner in `reproducibility/decisions.md`.
 

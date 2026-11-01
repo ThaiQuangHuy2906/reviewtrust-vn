@@ -94,3 +94,39 @@ Reviewer phát hiện câu rút gọn trong CONTRIBUTING chỉ cấm chạy lạ
 Chi tiết máy đọc: [doc_sync_validation.json](doc_sync_validation.json). Các kết quả Week 5 trước đợt đồng bộ vẫn được giữ trong `validation.json` và `annotation_smoke.json`.
 
 Giới hạn: không xác minh lại GitHub settings/CI, phiên Kaggle hoặc project Label Studio đã đăng nhập của Huy. Không tuyên bố tuân thủ STE đầy đủ. Không chạy mô hình hoặc gán corpus trong đợt đồng bộ tài liệu.
+
+## 6. Rà soát trước Week 6 (D-62)
+
+**Ngày:** 01/11/2026. **Mốc đối chiếu:** `665e725` trên `main`, sau PR #85/#86. Đây là lượt rà soát mới; mục 1–5 và các JSON kiểm local cũ giữ kết quả của đợt trước.
+
+**Phạm vi:** toàn bộ 36 tệp Markdown được Git theo dõi trong danh mục mục 2; phần việc còn thiếu chỉ xét Huy theo lịch hiện hành. Đã đối chiếu kế hoạch, code và test liên quan D03/D04/B01, hồ sơ vòng UI, kết quả Kaggle và bằng chứng merge. Không bắt đầu nhiệm vụ Week 6, mở nhãn held-out hoặc kiểm thay phần T02 của Minh.
+
+| Vấn đề đã xác nhận | Cách xử lý |
+|---|---|
+| Dàn ý báo cáo còn dùng `project_light_v1` | Dùng v2 theo D-38 và DATA_SPEC §9.1 |
+| Hai bảng trong chỉ mục tuần ghi khác phạm vi Week 5 | Hợp nhất thành một lịch theo người ở IMPLEMENTATION_PLAN §9.2, giữ đủ mã việc ROADMAP; bản cũ còn trong Git |
+| Kế hoạch và hướng dẫn tổng quan còn dùng trạng thái chỉ local hoặc chưa kiểm CI trên main | Dẫn bằng chứng PR #85/#86 và CI ở `665e725`; dùng PROJECT_STATUS làm đầu mối |
+| Đề xuất Huy hỗ trợ R05 chưa được duyệt nằm cuối lịch đang dùng | Chuyển ghi chú sang D-62 để truy vết; không áp dụng đề xuất, R05 vẫn thuộc Minh |
+| Câu lệnh AI yêu cầu mã việc trong tiêu đề PR và cấm đồng bộ docs ngoài danh sách file | Sửa theo D-56 và quy tắc bàn giao mới trong AGENTS |
+| Checklist AI bỏ sót ngoại lệ R1/ablation và phân biệt gate gán nhãn với chấm Test | Sửa đúng AGENTS và ML_SPEC; không nới quyền đọc nhãn |
+| Hướng dẫn guided lặp quy trình UI cũ và dùng lại tên bundle bất biến | Dẫn về hướng dẫn thao tác hiện hành; dùng tên mới khi thực sự cần tái kiểm; giữ bản cũ |
+| Quyền riêng tư notebook chưa có xác nhận | Huy xác nhận Private trong lượt rà soát; ghi rõ nguồn là xác nhận của Huy |
+
+Không có tệp Markdown nào được xác định là hoàn toàn không liên quan. Ba tệp `docs/history/`, hồ sơ đề cương, các quyết định và audit có ngày vẫn cần cho truy vết. Nội dung thừa được xử lý tại các hướng dẫn hiện hành; không xóa lịch sử hoặc kết quả khoa học để rút ngắn tài liệu.
+
+**Kết luận riêng Huy:** đủ điều kiện đóng phạm vi Week 5 theo lịch đã thống nhất. Việc áp dụng XML gọn trên project đã đăng nhập vẫn là tùy chọn chưa được quan sát. Toàn bộ B01, D06, A03 và tương thích phụ thuộc dự án trên Kaggle giữ lịch Week 6. G0/G1 là gate của nhóm, không tự được đóng bởi kết luận cá nhân này.
+
+| Kiểm trên các sửa đổi D-62 | Kết quả |
+|---|---|
+| Danh mục Markdown | PASS — đủ 36 tệp; một lịch hiện hành theo người, đủ mã việc ROADMAP |
+| Ruff; mypy | PASS; PASS trên 27 tệp nguồn |
+| pytest | PASS — 87 test, 51,25 giây, gồm hai test dữ liệu riêng |
+| `python -I scripts/validate_docs.py .` | PASS — 546 kiểm qua, 0 lỗi |
+| `git diff --check` | PASS |
+| Bất biến nội dung | PASS — 17 tệp được bảo vệ không đổi; DATA_SPEC, ML_SPEC, SYSTEM_SPEC giữ nguyên, PROJECT_SPEC chỉ thêm dòng đăng ký D-62 |
+| Artifact đóng băng và vòng UI | PASS — bốn manifest đều có 14.284 dòng và hash mapping đúng; hash export/JSONL của Huy không đổi |
+| Hồ sơ cũ | PASS — giữ nội dung quyết định và audit cũ; không sửa snapshot kiểm trước bàn giao |
+
+Các kết quả ở bảng trên là kiểm local trước bàn giao D-62. Đợt sửa này được bàn giao qua PR từ `docs/week-five-readiness-review`, nối tiếp yêu cầu push/merge Week 5 của Huy; trạng thái Git và CI được đối chiếu riêng theo commit của PR. CI ở `665e725` là bằng chứng của lần merge trước, không thay kết quả kiểm local ở bảng trên. Báo cáo kiểm bất biến riêng tư nằm trong `tmp/week5-readiness-review/`; không chứa văn bản hoặc nhãn từng dòng.
+
+Kiểm tĩnh không chứng minh mọi câu chữ đều hoàn hảo; các giới hạn về tài khoản Kaggle và project Label Studio ở trên vẫn được giữ. Phần tiếng Anh mới dùng `STE-INSPIRED`, phần tiếng Việt áp dụng nguyên tắc rõ ràng theo chính sách của repo.

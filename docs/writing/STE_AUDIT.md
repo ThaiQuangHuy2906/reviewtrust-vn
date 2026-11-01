@@ -489,3 +489,9 @@ Văn bản tiếng Anh mới (README, `models/README.md`, `data/README.md`, DATA
 ### 15.3 Giới hạn và kiểm cuối
 
 Không có chứng nhận hoặc phép kiểm tuân thủ STE đầy đủ trong đợt này. Rà soát cấu trúc và câu chữ không thay việc tra toàn bộ từ điển. Các số test ở mục 1–14 là lịch sử. Lượt kiểm hiện hành được ghi riêng trong DOC_SYNC sau khi chạy; không dùng trạng thái của các audit trước làm kết luận cho checkout này.
+
+## 16. Rà soát trước Week 6 và quy tắc bàn giao (D-62)
+
+Ngày 01/11/2026, Huy yêu cầu rà soát lại phần việc của mình và toàn bộ Markdown trước Week 6. Phần sửa tiếng Anh trong AGENTS, CHANGELOG và sổ quyết định dùng câu chủ động, điều kiện rõ và thuật ngữ hiện hành. Nhãn áp dụng là `STE-INSPIRED`; không tuyên bố đã kiểm đủ từ điển hoặc tuân thủ STE đầy đủ.
+
+Các sửa `project_light_v1` → `project_light_v2`, lịch theo người và ngoại lệ R1/ablation là sửa sai lệch tài liệu theo hợp đồng đã có. Chúng không phải thay thế từ vựng để đạt STE. Quy tắc khoa học, số liệu, hash, fixture, phiên bản hướng dẫn 3.3.0 và các đoạn audit trước được giữ nguyên. Quy tắc mới về đồng bộ tài liệu nằm trong AGENTS và D-62; phạm vi và kết quả kiểm nằm ở [DOC_SYNC mục 6](../../reproducibility/week5/DOC_SYNC.md#6-rà-soát-trước-week-6-d-62).
