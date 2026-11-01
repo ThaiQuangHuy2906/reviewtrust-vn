@@ -2,7 +2,7 @@
 
 **Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 01/11/2026 · **Nhánh bàn giao:** `feature/week-five-foundations`.
 
-**Huy đã hoàn thành phần việc Week 5 và đã push nhánh:** D03, D04, phần bắt đầu B01, quyết định D-38 cùng nhóm, kiểm Kaggle và vòng thử Label Studio. Commit triển khai `0e80cfa` đã có trên remote; cả hai workflow `ci` và `docs` của commit này đều xanh. Bằng chứng ở [delivery.json](../reproducibility/week5/delivery.json). Chưa merge vào `main`; chưa xác nhận G0/G1 của nhóm.
+**Huy đã hoàn thành phần việc Week 5 và kết quả đã được merge vào `main`:** D03, D04, phần bắt đầu B01, quyết định D-38 cùng nhóm, kiểm Kaggle và vòng thử Label Studio. [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85) đã merge tại commit `b2e53a4` theo yêu cầu của Huy. Hai workflow `ci` và `docs` trên commit merge đều thành công. Bằng chứng commit, merge và CI nằm trong [delivery.json](../reproducibility/week5/delivery.json). Chưa xác nhận G0/G1 của nhóm.
 
 Tài liệu này tổng hợp trạng thái và bằng chứng. Các quy tắc kỹ thuật vẫn do [PROJECT_SPEC](PROJECT_SPEC.md), [DATA_SPEC](DATA_SPEC.md), [ML_SPEC](ML_SPEC.md) và [SYSTEM_SPEC](SYSTEM_SPEC.md) quy định. Phân công và điều kiện xong nằm trong [ROADMAP](ROADMAP.md); lịch theo từng người nằm ở [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
 
@@ -19,7 +19,7 @@ Tài liệu này tổng hợp trạng thái và bằng chứng. Các quy tắc k
 | Label Studio — Vòng thử của Huy | Hoàn thành kiểm công cụ | Export từ UI nhập lại đủ năm câu tự viết, gồm emoji, NFD, nhiều cặp và kết quả rỗng. Không phải nhãn corpus hoặc kết quả hiệu chỉnh A03 |
 | Label Studio — Giao diện gọn D-60 | Đã tạo và kiểm preview/tương tác | Bundle `week5_compact.SV1` dùng cùng `guided_v2`. Chưa có xác nhận Huy đã dán giao diện này vào project đang dùng |
 | Kaggle — GPU và Internet | Đã qua theo bằng chứng Huy cung cấp | Python 3.13.15, PyTorch 2.11.0+cu128, Tesla T4; CUDA, phép tính GPU và HTTPS đều qua. Huy xác nhận Save/Stop. Tương thích phụ thuộc dự án còn kiểm ở N01 |
-| Commit/push và CI của Week 5 | Hoàn thành bàn giao nhánh theo yêu cầu Huy | Commit triển khai `0e80cfa` khớp remote; `ci` và `docs` đều thành công. Hồ sơ bàn giao ghi SHA và URL các lượt CI; chưa merge `main` |
+| Commit/push, PR và merge của Week 5 | Đã tích hợp vào `main` theo yêu cầu Huy | PR #85 đã merge tại `b2e53a4`. Nội dung commit merge khớp nhánh đã kiểm; `ci` và `docs` của commit merge đều thành công. Hồ sơ bàn giao phân biệt CI của commit triển khai, PR và `main` |
 
 Bằng chứng tổng hợp nằm trong [checklist Week 5](../reproducibility/week5/README.md), [validation.json](../reproducibility/week5/validation.json) và [annotation_smoke.json](../reproducibility/week5/annotation_smoke.json). Các tệp JSON chỉ chứa trạng thái, hash và số tổng hợp.
 
@@ -27,7 +27,6 @@ Bằng chứng tổng hợp nằm trong [checklist Week 5](../reproducibility/we
 
 | Phần còn lại | Người hoặc phạm vi | Thời điểm và phụ thuộc |
 |---|---|---|
-| PR và tích hợp kết quả Week 5 vào `main` | Chưa thực hiện | Huy đã cho phép commit/push nhánh. Yêu cầu đó chưa bao gồm merge; CI của nhánh không tự xác nhận CI sau tích hợp vào `main` |
 | Áp dụng XML giao diện gọn | Huy, nếu chưa áp dụng | Là cải tiến bổ sung. Giữ năm task và annotation đã xong; không import hoặc gán lại |
 | Hoàn tất B01; B02, B03; D06; N01, N02 | Huy, Week 6 | Theo điều kiện và thứ tự của kế hoạch; các bước chạy mô hình phải qua gate tương ứng |
 | D07 | Huy, Week 6 nếu kịp hoặc Week 7 | Cần D05 và tokenizer ở revision đã ghim |
@@ -57,4 +56,4 @@ Giữ ngày của hợp đồng 4.2.0, nguồn dữ liệu, lần thu thập, k�
 
 Các mục cũ trong CHANGELOG, sổ quyết định, audit STE và `docs/history/` là lịch sử. Không dùng số test hoặc trạng thái chờ ở các mục cũ làm kết luận cho checkout hiện tại. Đợt đồng bộ này được ghi riêng trong [DOC_SYNC.md](../reproducibility/week5/DOC_SYNC.md).
 
-`validation.json` và `doc_sync_validation.json` giữ snapshot kiểm local trước bàn giao. Trạng thái commit/push và CI mới hơn nằm trong `delivery.json`; không viết lại snapshot cũ để làm bằng chứng mới.
+`validation.json` và `doc_sync_validation.json` giữ snapshot kiểm local trước bàn giao. Trạng thái commit/push, merge và CI mới hơn nằm trong `delivery.json`; không viết lại snapshot cũ để làm bằng chứng mới.

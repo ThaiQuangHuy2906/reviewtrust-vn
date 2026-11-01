@@ -2,11 +2,11 @@
 
 Kế hoạch thực thi: `docs/IMPLEMENTATION_PLAN.md` mục D03, D04, B01 và lịch theo người ở mục 9.2. Bắt đầu 30/10/2026 trên nhánh local `feature/week-five-foundations`.
 
-**Trạng thái 01/11/2026:** Huy đã xong phạm vi Week 5. Commit triển khai `0e80cfa` đã push lên `feature/week-five-foundations`; hai workflow GitHub của commit này đều xanh. Xem [delivery.json](delivery.json) và [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) để biết bước bàn giao và việc tiếp theo. Các lượt kiểm local bên dưới giữ kết quả của lần chạy trước bàn giao; D-61 có hồ sơ riêng trong [DOC_SYNC.md](DOC_SYNC.md).
+**Trạng thái 01/11/2026:** Huy đã xong phạm vi Week 5. [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85) đã merge kết quả vào `main` tại commit `b2e53a4`. Xem [delivery.json](delivery.json) và [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) để biết bằng chứng CI và việc tiếp theo. Các lượt kiểm local bên dưới giữ kết quả của lần chạy trước bàn giao; D-61 có hồ sơ riêng trong [DOC_SYNC.md](DOC_SYNC.md).
 
 ## Ràng buộc
 
-- Đợt triển khai ban đầu giữ các sửa đổi Week 4/D-57 và chưa có quyền commit/push. Huy sau đó yêu cầu push kết quả Week 5 ngày 01/11/2026; phần bàn giao được ghi riêng theo publication follow-up của D-61.
+- Đợt triển khai ban đầu giữ các sửa đổi Week 4/D-57 và chưa có quyền commit/push. Huy sau đó yêu cầu push rồi yêu cầu merge kết quả Week 5 ngày 01/11/2026. Phần bàn giao và tích hợp được ghi riêng trong các follow-up của D-61.
 - Giữ nguyên corpus, nhãn, chia tập và bốn manifest đã đóng băng. Chỉ ghi kết quả tái lập fold vào thư mục tạm riêng tư.
 - Hash và commit nguồn đã kiểm trước khi đọc dữ liệu. Không ghi văn bản, nhãn riêng tư hoặc khóa sản phẩm ra nhật ký và Git.
 - ViSpamReviews Dev/Test chỉ kiểm cấu trúc không nhãn; UIT-ViSD4SA Test chỉ kiểm hash/số dòng trước G2. Ngoại lệ Dev của R1 được giữ trong API và chỉ kiểm bằng fixture giả. Test loader dùng dữ liệu giả cho các đường có nhãn ngoài Train.

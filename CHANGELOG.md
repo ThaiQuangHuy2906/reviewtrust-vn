@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 2026-11-01 (Week-5 integration)
+
+### Changed
+
+- Huy requested merging the completed Week-5 work. PR #85 integrated the reviewed branch into `main` at `b2e53a4`.
+- Current status and delivery records now distinguish the initial push, PR checks and CI on the merge commit. Earlier local validation snapshots retain their original results.
+- Huy's Week-5 scope is complete. The remaining B01 work, D05 implementation and group gates retain their recorded owners and requirements.
+
 ## Unreleased — 2026-11-01 (Week-5 documentation synchronization)
 
 ### Changed
