@@ -4,6 +4,8 @@
 
 The storage path, the version and the source of each dataset are in the dataset catalog of [`data/README.md`](../../data/README.md#dataset-catalog).
 
+**Implementation status, 2026-11-01:** the dataset versions and counts below retain their original evidence dates. D03/D04 passed local checks without changing these datasets. Huy's five synthetic tool tasks do not add corpus annotations. Refer to [PROJECT_STATUS](../PROJECT_STATUS.md).
+
 Roles (do not mix them into one "bigger benchmark"):
 
 | Role | Datasets | Rule |

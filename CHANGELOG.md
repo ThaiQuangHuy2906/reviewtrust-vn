@@ -1,5 +1,54 @@
 # Changelog
 
+## Unreleased — 2026-11-01 (Week-5 documentation synchronization)
+
+### Changed
+
+- D-61 adds a current status record for Huy's completed local Week-5 scope, evidence and remaining shared delivery.
+- Specifications and guides distinguish implemented data tools, pending preprocessing, partial B01 metrics and later annotation work.
+- The module table and operating instructions describe the implemented interfaces and explicit source offset units.
+- English changes follow the project's Issue-9 writing policy. Vietnamese changes apply clarity principles without a claim of full STE compliance.
+- Historical records, scientific requirements, frozen hashes and annotation rules retain their original meaning.
+
+## Unreleased — 2026-11-01 (compact annotation workspace)
+
+### Changed
+
+- D-60: compact reading and labeling columns replace repeated instruction cards; the marking tool starts selected, while all aspect/polarity decisions remain manual.
+- Optional notes use one editable Enter-to-add value. The canonical `guided_v2` result schema and old immutable bundles remain supported.
+- Huy's submitted five-task synthetic UI export imported successfully. Week-5 local evidence now distinguishes the completed tool round trip from later corpus annotation calibration.
+
+## Unreleased — 2026-10-31 (guided annotation interface)
+
+### Added
+
+- D-59: opt-in `guided_v2` aspect UI with Vietnamese aspect/polarity menus, three numbered steps, readable review text, scoped colors and responsive spacing.
+- Strict conversion of per-region taxonomy paths into the existing canonical pair/span schema, with explicit bundle versioning and support for existing `pairs_v1` bundles.
+- Synthetic tests for exact offsets, empty annotations, multiple pairs, invalid region links and the export/import CLI. Huy's five-task UI round trip remains pending.
+
+## Unreleased — 2026-10-30 (D-38 preprocessing decision)
+
+### Changed
+
+- Huy confirmed the team's choice of `project_light_v2`: decode HTML entities once in reviews and descriptions before the existing normalization steps.
+- DATA_SPEC, ML_SPEC, SYSTEM_SPEC and the implementation guides agree on v2 and raw-offset mapping. Raw data, frozen groups and folds remain unchanged. D05 implementation is pending.
+
+## Unreleased — 2026-10-30 (Week-5 data foundations)
+
+### Added
+
+- D03: verified benchmark/raw loaders, exact product-description groups and UIT aspect comments with invalid-offset labels preserved.
+- D04: temporary reconstruction of the four frozen fold manifests, checked hashes, immutable storage and fold-local early-stopping splits.
+- B01 started: fixed-label classification, probability, pair and aspect metrics with synthetic formula tests. Calibration and statistical inference remain pending.
+- D-58 and the Week-5 evidence checklist. Held-out labels stay behind the design freeze, with the registered R1 Dev exception.
+
+## Unreleased — 2026-10-30 (Huy's Week-4 task scope)
+
+### Changed
+
+- D-57 removes Huy's proposed repository-owner support for T02 and records his confirmed Week-4 completion in ROADMAP and IMPLEMENTATION_PLAN.
+- T02 remains assigned to Minh with its existing requirements and pending verification.
+
 ## Unreleased — 2026-10-30 (consolidated annotation workflow)
 
 ### Changed

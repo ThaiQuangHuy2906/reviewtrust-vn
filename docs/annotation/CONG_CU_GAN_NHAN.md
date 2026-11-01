@@ -1,8 +1,10 @@
 # Công cụ gán nhãn local — A02
 
-VietTrust 4.2.0 · Cập nhật 30/10/2026. Công cụ này chuẩn bị dữ liệu theo [hướng dẫn gán nhãn](HUONG_DAN_GAN_NHAN.md). Nó không thay hai thành viên gán nhãn thật.
+VietTrust 4.2.0 · Cập nhật 01/11/2026. Công cụ này chuẩn bị dữ liệu theo [hướng dẫn gán nhãn](HUONG_DAN_GAN_NHAN.md). Hai thành viên tự gán nhãn; công cụ chỉ hỗ trợ thao tác và kiểm định dạng.
 
-**Trạng thái A02: hoàn thành trên bản local ngày 30/10/2026.** Minh đã gán năm câu tự viết trong UI; tệp export nguyên vẹn đã nhập thành công năm bản ghi sau bản sửa đơn vị offset D-55. Emoji, NFD, hai cặp và câu không có span đều qua kiểm tra; 42 test local xanh. Bằng chứng ở `reproducibility/week4/annotation_smoke.json`. Mục 2 dưới đây là quy trình tái kiểm; Huy nên thử trên bản local riêng trước khi bắt đầu gán nhãn độc lập. Xem CI hiện hành ở PR `feature/local-annotation-workflow` trước khi merge.
+**Mở lại trên máy Huy:** xem [Chạy Label Studio bằng CMD trong VS Code](CHAY_LABEL_STUDIO_VI.md), gồm lệnh mở/dừng, áp dụng giao diện gọn, export và xử lý lỗi. Các lệnh PowerShell bên dưới là quy trình kỹ thuật chung.
+
+**Trạng thái công cụ:** Minh hoàn thành vòng UI local ngày 30/10/2026; bằng chứng ở `reproducibility/week4/annotation_smoke.json`. Huy cũng đã hoàn thành vòng UI năm câu tự viết, nhập lại đủ năm bản ghi; bằng chứng kiểm ngày 01/11 nằm ở `reproducibility/week5/annotation_smoke.json`. Các ca emoji, NFD, nhiều cặp và kết quả rỗng đều qua kiểm kỹ thuật. Không cần Huy gán lại năm câu. A03 hiệu chỉnh 50 bình luận corpus vẫn chưa làm trong lượt này. Xem [PROJECT_STATUS](../PROJECT_STATUS.md) để phân biệt kiểm local và phần bàn giao repo chung.
 
 ## 1. Hai môi trường riêng
 
@@ -72,13 +74,55 @@ Nhập kết quả:
 
 Lượt thử này không đổi các cờ `completed` của Eval/Anchor. Gán 50 bình luận calib thật thuộc A03; gán dev thật thuộc A04, không phải điều kiện để đóng A02.
 
+### 2.1. Giao diện chọn từng khía cạnh và cảm xúc (D-59)
+
+Tùy chọn `--aspect-interface guided_v2` thay bảng 30 nút bằng một công cụ đánh dấu đoạn và menu phân cấp tiếng Việt. Mã nguồn hiện hành tạo bố cục gọn D-60. Bundle `week5_ui.SV1` đã có từ D-59 vẫn giữ bố cục ba bước và hash cũ. Cả hai xuất cùng mã chuẩn, ví dụ `Pin → Tích cực` thành `BATTERY#POSITIVE`. Khi không truyền tùy chọn, CLI vẫn mặc định `pairs_v1` để giữ tương thích.
+
+Tạo bundle mới, không ghi đè bundle đã xuất:
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task aspect --subset calib --annotator SV1 --data data --smoke --aspect-interface guided_v2 --output data/annotations/labelstudio/week5_ui.SV1
+```
+
+Bundle này đã được tạo trên bản local của Huy; dùng tệp có sẵn. Trong project kiểm công cụ chưa có annotation đã Submit, mở **Settings → Labeling Interface**, thay toàn bộ cấu hình bằng `label_config.xml` của bundle mới và Save. Năm task của bundle mới giống hệt bundle `week5_smoke.SV1`, nên không import lại task. Nếu đã Submit bằng giao diện cũ, giữ project đó và tạo project mới với bundle mới; không trộn hai giao diện trong cùng lượt xuất.
+
+1. Nếu công cụ chưa bật, bấm **Đánh dấu ý kiến** hoặc **Đánh dấu** theo bundle đang dùng. Bôi đúng đoạn trong bảng năm câu ở mục 2.
+2. Bấm vào đoạn vừa tô nếu menu chưa hiện.
+3. Mở menu nhãn của đoạn đang chọn. Bấm mũi tên cạnh khía cạnh, rồi chọn cảm xúc. Ví dụ: **Pin → Tích cực**.
+4. Với câu có nhiều ý, lặp lại cho từng đoạn. Có thể chọn nhiều cặp cụ thể cho cùng một đoạn. Không ghép chéo các khía cạnh và cực không được chọn.
+5. Kiểm nhãn rồi bấm **Submit**. Với `...`, không tạo đoạn và vẫn Submit. Bản D-59 lưu ghi chú bằng **+ Add**; bản gọn D-60 thêm bằng **Enter**, sửa bằng biểu tượng sửa rồi **Save**.
+6. Export **JSON đầy đủ**, lưu thành `data/annotations/week5-guided-ui-export.SV1.json`.
+
+Nhập bằng đúng bundle mới:
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -I scripts/annotation_import.py --task aspect --subset calib --annotator SV1 --data data --bundle data/annotations/labelstudio/week5_ui.SV1 --input data/annotations/week5-guided-ui-export.SV1.json --output data/annotations/week5-guided-smoke.SV1.jsonl --offset-unit codepoint
+```
+
+Importer kiểm hash bundle, ghép đoạn và menu theo cùng ID vùng, kiểm đủ đường dẫn khía cạnh/cực và giữ kiểm offset trên văn bản gốc. Tệp JSONL giữ định dạng §8 của hướng dẫn 3.3.0. Bundle cũ không có trường phiên bản vẫn dùng `pairs_v1`. Không sửa XML hay sidecar của bundle cũ để vượt kiểm hash. Chỉ đánh dấu lượt UI của Huy hoàn tất khi export từ project của Huy nhập đủ năm bản ghi và các ca ở mục 2 đều qua.
+
+### 2.2. Bản gọn để giảm cuộn (D-60)
+
+**Khuyến nghị dùng cho lượt tiếp theo.** Bản gọn đặt bình luận và menu nhãn cạnh nhau ở cửa sổ rộng, xếp dọc khi hẹp. Công cụ đánh dấu được bật sẵn; khía cạnh và cảm xúc vẫn do người gán nhãn tự chọn. Ghi chú còn một dòng: nhấn Enter để thêm; muốn sửa thì bấm biểu tượng sửa và **Save**.
+
+Bundle `data/annotations/labelstudio/week5_compact.SV1` đã được tạo riêng, giữ đúng năm task và ánh xạ cũ. Để áp dụng, mở **Settings → Labeling Interface**, dán toàn bộ `label_config.xml` của bundle này rồi Save. Giữ các task và annotation đã có; không import lần hai, không cần gán lại năm câu đã hoàn tất. Kết quả của bản gọn vẫn dùng hợp đồng `guided_v2`, gồm `evidence`, `pairs`, `note` và offset trên văn bản gốc.
+
+- Kéo chuột để đánh dấu ý kiến; nếu menu chưa hiện, bấm đoạn vừa tô.
+- Trong menu, mở khía cạnh rồi chọn cực. Bấm lại đoạn đã tô để sửa cặp.
+- Phím **1** bật/tắt công cụ đánh dấu. Khi cần xóa đoạn, chọn đoạn rồi dùng **Delete selected region** trong phần chi tiết của Label Studio.
+- Không có ý kiến thì để trống và Submit. Không dùng Skip.
+
+Lượt UI của Huy đã nhập thành công năm bản ghi từ `data/annotations/week5-guided-ui-export.SV1.json.json`; tệp gốc và kết quả được giữ nguyên. Bằng chứng kỹ thuật: `reproducibility/week5/annotation_smoke.json`. Đây là kiểm công cụ, không thay vòng hiệu chỉnh chất lượng A03. Với annotation thật, chọn đủ cụm thể hiện ý kiến theo hướng dẫn, gồm từ chỉ khía cạnh khi có; không mặc định chỉ chọn tính từ.
+
+Nếu xuất một lượt mới sau khi áp dụng bản gọn, dùng chính bundle `week5_compact.SV1` và tên tệp đầu ra mới khi import. Không sửa hay ghi đè bundle đã dùng cho lượt trước.
+
 ## 3. Chuẩn bị calib và dev
 
 Các lệnh dưới chỉ chuẩn bị mục gán nhãn; không tính là đã thực hiện A03/A04:
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task aspect --subset calib --annotator SV2 --data data --output data/annotations/labelstudio/aspect_calib_v2.SV2
-.venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task aspect --subset dev --annotator SV2 --data data --output data/annotations/labelstudio/aspect_dev_v2.SV2
+.venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task aspect --subset calib --annotator SV2 --data data --aspect-interface guided_v2 --output data/annotations/labelstudio/aspect_calib_guided.SV2
+.venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task aspect --subset dev --annotator SV2 --data data --aspect-interface guided_v2 --output data/annotations/labelstudio/aspect_dev_guided.SV2
 .venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task type --subset dev --annotator SV2 --data data --output data/annotations/labelstudio/type_dev_v2.SV2
 .venv/Scripts/python.exe -X utf8 -I scripts/annotation_export.py --task match --subset dev --annotator SV2 --data data --output data/annotations/labelstudio/match_dev_v2.SV2
 ```
@@ -104,4 +148,4 @@ Với một tệp export thật, dùng cùng ba cờ task/subset/annotator khi i
 .venv/Scripts/python.exe -X utf8 -I scripts/validate_docs.py .
 ```
 
-Test synthetic và kiểm API máy chủ thật không thay thế lượt kiểm giao diện. Trạng thái bằng chứng được ghi trong `reproducibility/week4/`.
+Test synthetic và kiểm API máy chủ thật không thay thế lượt kiểm giao diện. Bằng chứng của Minh nằm trong `reproducibility/week4/`; bằng chứng của Huy nằm trong `reproducibility/week5/`. Các số test trong ghi chép có ngày giữ ý nghĩa của lần kiểm đó.

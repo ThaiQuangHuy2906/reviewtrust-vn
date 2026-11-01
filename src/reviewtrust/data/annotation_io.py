@@ -14,6 +14,7 @@ import numpy as np
 import yaml
 
 from reviewtrust.constants import PAIRS, PRODUCT_TYPES
+from reviewtrust.data.annotation_ui import guided_aspect_config
 from reviewtrust.data.annotations import GUIDELINE_VERSION, MATCH_LABELS, checked_span, validate_annotation
 from reviewtrust.data.errors import FrozenArtifactError, SchemaError
 from reviewtrust.data.eval_sets import (
@@ -53,8 +54,14 @@ def to_tasks(items: list[AnnotationItem]) -> list[dict[str, Any]]:
     ]
 
 
-def label_config(task: str) -> str:
+def label_config(task: str, *, aspect_interface: str = "pairs_v1") -> str:
     """Build a Label Studio interface with no label, source or pairing metadata."""
+    if aspect_interface not in ("pairs_v1", "guided_v2") or (
+        task != "aspect" and aspect_interface != "pairs_v1"
+    ):
+        raise SchemaError("Unknown or incompatible annotation interface.")
+    if task == "aspect" and aspect_interface == "guided_v2":
+        return guided_aspect_config()
     header = (
         '<View><Header value="Sản phẩm"/><Text name="product" value="$product_name"/>'
         '<Text name="category" value="$category"/>'
@@ -241,6 +248,8 @@ def export_bundle(
     annotator: str,
     output: Path,
     config: dict[str, Any],
+    *,
+    aspect_interface: str = "pairs_v1",
 ) -> None:
     """Write a blind task file plus a private identity sidecar, exactly once."""
     if annotator not in ("SV1", "SV2"):
@@ -251,7 +260,7 @@ def export_bundle(
     if any(path.exists() for path in paths):
         raise FrozenArtifactError("Annotation export already exists.")
     tasks = to_tasks(items)
-    xml = label_config(task)
+    xml = label_config(task, aspect_interface=aspect_interface)
     sidecar = {
         "task": task,
         "subset": subset,
@@ -263,13 +272,84 @@ def export_bundle(
         "items": {str(index + 1): item.identity for index, item in enumerate(items)},
         "synthetic": all(str(item.identity.get("row_id", "")).startswith("synthetic:") for item in items),
     }
+    if task == "aspect":
+        sidecar["aspect_interface"] = aspect_interface
     for path, content in zip(
         paths, (json_bytes(tasks), json_bytes(sidecar), xml.encode("utf-8")), strict=True
     ):
         write_once(path, content)
 
 
-def _aspect_results(results: list[dict[str, Any]], text: str, *, offset_unit: str) -> list[dict[str, Any]]:
+def _guided_aspect_results(
+    results: list[dict[str, Any]], text: str, *, offset_unit: str
+) -> list[dict[str, Any]]:
+    """Join per-region taxonomy paths to checked spans without guessing pairs."""
+    spans: dict[str, tuple[int, int]] = {}
+    selections: dict[str, list[str]] = {}
+    selection_spans: dict[str, tuple[int, int]] = {}
+    for result in results:
+        region_id = result.get("id")
+        value = result.get("value")
+        if (
+            not isinstance(region_id, str)
+            or not region_id
+            or result.get("to_name") != "text"
+            or not isinstance(value, dict)
+        ):
+            raise SchemaError("Invalid guided region identity.")
+        if result.get("from_name") == "evidence" and result.get("type") == "labels":
+            if region_id in spans or value.get("labels") != ["OPINION"]:
+                raise SchemaError("Invalid or duplicate guided span.")
+            start, end = value.get("start"), value.get("end")
+            if type(start) is not int or type(end) is not int or not isinstance(value.get("text"), str):
+                raise SchemaError("Missing selected span text.")
+            spans[region_id] = checked_span(text, start, end, value["text"], offset_unit=offset_unit)
+        elif result.get("from_name") == "pairs" and result.get("type") == "taxonomy":
+            paths = value.get("taxonomy")
+            if region_id in selections or not isinstance(paths, list) or not paths:
+                raise SchemaError("Missing or duplicate guided pair selection.")
+            selected = []
+            for path in paths:
+                if (
+                    not isinstance(path, list)
+                    or len(path) != 2
+                    or not all(isinstance(part, str) for part in path)
+                ):
+                    raise SchemaError("Incomplete guided aspect path.")
+                tag = f"{path[0]}#{path[1]}"
+                if tag not in PAIRS or tag in selected:
+                    raise SchemaError("Unknown or duplicate guided pair.")
+                selected.append(tag)
+            selections[region_id] = selected
+            if any(key in value for key in ("start", "end", "text")):
+                start, end = value.get("start"), value.get("end")
+                if type(start) is not int or type(end) is not int or not isinstance(value.get("text"), str):
+                    raise SchemaError("Incomplete taxonomy span metadata.")
+                selection_spans[region_id] = checked_span(
+                    text, start, end, value["text"], offset_unit=offset_unit
+                )
+        else:
+            raise SchemaError("Unexpected guided aspect control.")
+    if spans.keys() != selections.keys():
+        raise SchemaError("Each guided span needs exactly one taxonomy result.")
+    if any(span != spans[region_id] for region_id, span in selection_spans.items()):
+        raise SchemaError("Taxonomy span metadata does not match its evidence.")
+    pairs: dict[str, list[list[int]]] = {}
+    for region_id, span in spans.items():
+        for tag in selections[region_id]:
+            if list(span) in pairs.setdefault(tag, []):
+                raise SchemaError("Duplicate annotation span.")
+            pairs[tag].append(list(span))
+    return [{"pair": tag, "spans": sorted(pairs[tag])} for tag in PAIRS if tag in pairs]
+
+
+def _aspect_results(
+    results: list[dict[str, Any]], text: str, *, offset_unit: str, interface: str = "pairs_v1"
+) -> list[dict[str, Any]]:
+    if interface == "guided_v2":
+        return _guided_aspect_results(results, text, offset_unit=offset_unit)
+    if interface != "pairs_v1":
+        raise SchemaError("Unknown aspect interface.")
     pairs: dict[str, list[list[int]]] = {}
     for result in results:
         if (
@@ -357,7 +437,12 @@ def import_annotations(
         if task_kind == "aspect":
             record.update(
                 row_id=identity["row_id"],
-                pairs=_aspect_results(results, data["review"], offset_unit=offset_unit),
+                pairs=_aspect_results(
+                    results,
+                    data["review"],
+                    offset_unit=offset_unit,
+                    interface=sidecar.get("aspect_interface", "pairs_v1"),
+                ),
             )
         else:
             if len(results) != 1:

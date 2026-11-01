@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-01",
+  "decision": "D-61",
+  "branch": "feature/week-five-foundations",
+  "scope": "local_documentation_synchronization_after_Huy_Week5",
+  "markdown_inventory": {
+    "before": 34,
+    "after": 36,
+    "changed_existing": 27,
+    "new": [
+      "docs/PROJECT_STATUS.md",
+      "reproducibility/week5/DOC_SYNC.md"
+    ],
+    "coverage": "PASS"
+  },
+  "invariants": {
+    "status": "PASS",
+    "markdown_before": 34,
+    "markdown_after": 36,
+    "inventory_complete": true,
+    "changed_existing_markdown": [
+      ".github/pull_request_template.md",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "data/README.md",
+      "docs/DATA_SPEC.md",
+      "docs/DELIVERABLES.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/KAGGLE_SETUP_VI.md",
+      "docs/ML_SPEC.md",
+      "docs/PROJECT_GUIDE_VI.md",
+      "docs/PROJECT_SPEC.md",
+      "docs/REFERENCES.md",
+      "docs/ROADMAP.md",
+      "docs/SYSTEM_SPEC.md",
+      "docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+      "docs/annotation/CONG_CU_GAN_NHAN.md",
+      "docs/annotation/HUONG_DAN_GAN_NHAN.md",
+      "docs/data/DATASET_CARDS.md",
+      "docs/data/DATA_UPGRADE_VI.md",
+      "docs/writing/STE_AUDIT.md",
+      "docs/writing/STE_POLICY_VI.md",
+      "models/README.md",
+      "reproducibility/README.md",
+      "reproducibility/decisions.md",
+      "reproducibility/week4/GITHUB_HANDOFF.md",
+      "reproducibility/week5/README.md"
+    ],
+    "new_markdown": [
+      "docs/PROJECT_STATUS.md",
+      "reproducibility/week5/DOC_SYNC.md"
+    ],
+    "byte_preserved_files": [
+      "AGENTS.md",
+      "docs/writing/IT_TERMINOLOGY.md",
+      "docs/proposal/README.md",
+      "reproducibility/folds.md",
+      "docs/history/ADDENDUM_v3.1.0_VI.md",
+      "docs/history/MERGE_v3.0.0_VI.md",
+      "docs/history/REVIEW_v2.0.0_VI.md"
+    ],
+    "spec_headings_hashes_prior_table_rows_preserved": true,
+    "scientific_code_and_api_fixtures_preserved": true,
+    "annotation_rules_and_guideline_version_preserved": true,
+    "historical_decisions_changelog_ste_audit_preserved": true,
+    "private_annotation_source_and_output_hashes_unchanged": true
+  },
+  "checks": {
+    "ruff": {
+      "status": "PASS",
+      "version": "0.17.3"
+    },
+    "mypy_src": {
+      "status": "PASS",
+      "version": "2.4.1",
+      "source_files": 27
+    },
+    "pytest": {
+      "status": "PASS",
+      "version": "9.2.0",
+      "passed": 87,
+      "duration_seconds": 51.01
+    },
+    "validate_docs": {
+      "status": "PASS",
+      "passed": 530,
+      "failed": 0
+    },
+    "git_diff_check": "PASS"
+  },
+  "independent_review": {
+    "mode": "read_only_snapshot_scoped",
+    "initial_confirmed_findings": {
+      "P2": 1
+    },
+    "accepted_and_fixed": 1,
+    "follow_up_verified": true,
+    "remaining_confirmed_findings": 0,
+    "correction": "Preserve exactly one Test inference per registered model and corresponding set; recalculate only from saved predictions.",
+    "not_reverified": [
+      "GitHub settings and CI",
+      "private Kaggle session",
+      "logged-in Label Studio project",
+      "full STE compliance"
+    ]
+  },
+  "writing": {
+    "standard": "ASD-STE100 Issue 9 (2025-01-15)",
+    "local_source_sha256": "d1f4ea9e7cd6e46b47aa9057209f99e78c0e9cfc4e27a5b07895b05c1a166431",
+    "english_changes": "STE-INSPIRED",
+    "vietnamese_changes": "clarity_principles_only",
+    "full_compliance_claimed": false
+  },
+  "boundaries": {
+    "contract_version": "4.2.0",
+    "annotation_guideline_version": "3.3.0",
+    "product_code_behavior_changed": false,
+    "dependencies_changed": false,
+    "raw_corpus_or_frozen_manifests_changed": false,
+    "historical_validation_and_annotation_evidence_replaced": false,
+    "server_started": false,
+    "model_run": false,
+    "shared_git_mutation": false
+  }
+}

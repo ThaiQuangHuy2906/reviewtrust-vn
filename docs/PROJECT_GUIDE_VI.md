@@ -1,6 +1,8 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (cập nhật 25/10/2026) · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 01/11/2026) · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+
+**Tiến độ hiện hành:** Huy đã hoàn thành phần việc Week 5 trên bản local. D03/D04 đã kiểm; B01 mới bắt đầu; D-38 đã chốt v2 nhưng D05 chưa triển khai. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để biết bằng chứng, phần Week 6 và các mốc của nhóm còn chờ. Không coi sơ đồ hay bảng kế hoạch trong hướng dẫn này là danh sách tính năng đã hoàn thành.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -142,7 +144,7 @@ Các giai đoạn ở đây trùng với các mốc của ROADMAP (giai đoạn 
 ### Giai đoạn 2 — Baseline và web đầu tiên (G1, tuần 5–6, báo cáo tiến độ 1 tuần 02–07/11)
 
 - **Mục tiêu:** có kết quả thật đầu tiên và một ứng dụng chạy được.
-- **Việc làm:** tiền xử lý `project_light_v1` + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; M1c; đo thời gian một epoch của ba xương sống trên Kaggle; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1, triển khai thử lên Cloud Run (B11); kiểm tra điều khoản của sàn cho VietTrust-Live (đã xong 23/10/2026, D10); viết test cho metric và API.
+- **Việc làm:** tiền xử lý `project_light_v2` (D-38) + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; M1c; đo thời gian một epoch của ba xương sống trên Kaggle; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1, triển khai thử lên Cloud Run (B11); kiểm tra điều khoản của sàn cho VietTrust-Live (đã xong 23/10/2026, D10); viết test cho metric và API.
 - **Đầu ra:** bảng kết quả baseline, ứng dụng chạy local, **báo cáo tiến độ 1**.
 - **Xong khi:** CI xanh, trang Kiểm tra một review chạy, bảng baseline có đủ F1 từng lớp.
 
@@ -237,7 +239,7 @@ reviewtrust-vn/
 └── Dockerfile  pyproject.toml  requirements.lock
 ```
 
-Chi tiết: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout).
+Đây là bố cục đích. Chi tiết và phần đã có: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout). `web/`, notebook và Dockerfile chưa được triển khai; package dữ liệu và metric đã có phạm vi local ghi trong PROJECT_STATUS.
 
 ---
 
@@ -253,6 +255,8 @@ Chi tiết: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout).
 | Triển khai | Docker → Google Cloud Run (cần tài khoản thanh toán, đặt cảnh báo ngân sách) |
 | Đề cương, báo cáo | LaTeX theo mẫu FIT-HCMUS, biên dịch XeLaTeX (Overleaf hoặc máy cá nhân) |
 | Làm việc nhóm | GitHub: nhánh, pull request, CI; review chéo khi có thể, không bắt buộc ([CONTRIBUTING](../CONTRIBUTING.md) §2) |
+
+Máy Huy mở lại Label Studio bằng [hướng dẫn CMD trong VS Code](annotation/CHAY_LABEL_STUDIO_VI.md). Phần Kaggle có [hướng dẫn tái kiểm GPU/Internet](KAGGLE_SETUP_VI.md). Kiểm GPU Week 5 chưa thay kiểm môi trường dự án ở N01.
 
 ---
 

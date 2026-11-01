@@ -2,13 +2,15 @@
 
 This folder is a git-ignored work area for the project data. It contains the two corpora (ViSpamReviews, UIT-ViSD4SA), the annotations, VietTrust-Live, the Extra pools and the external audit corpora. The dataset catalog below gives the role, version, path and source of each dataset. From this folder, we commit only this README.
 
+**Status, 2026-11-01:** D03 loaders and D04 reconstruction passed local checks. The private corpora and frozen manifests did not change. Huy's five self-written tool tasks are not corpus annotations. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md) for evidence and remaining work.
+
 ```text
 data/
 ├── raw/vispamdetection/   # author repository clone at the pinned commit (DATA_SPEC §2)
 ├── raw/UIT-ViSD4SA/       # aspect-sentiment corpus, files pinned by SHA-256 (DATA_SPEC §13)
 ├── raw/UIT-ViSFD.zip      # only for the overlap check, never for training (DATA_SPEC §13.3)
 ├── annotations/           # labels of both annotators and the adjudicated sets (private)
-│   └── labelstudio/       # Label Studio task files, configs and private item keys (2026-10-24 files from the archived A02 tools)
+│   └── labelstudio/       # private application database, immutable task bundles, configs and item keys
 ├── external/ViLexNorm/    # ViLexNorm clone (lexicon source only, CC BY-NC-SA 4.0; DATA_SPEC §17)
 ├── external/ViOCD/        # ViOCD files (audited, not used; DATA_SPEC §17)
 ├── external/shopee/v1/    # Shopee-Extra v1 (D-40): probe evidence; pool checkpoints if a source is ever verified
@@ -32,7 +34,7 @@ Steps:
 1. Clone the author repository and check out commit `01a965c7dc67a1059153d2cfc26b681fc8b9cfb4`.
 2. Make sure that the archive and file SHA-256 values are the same as the values in [DATA_SPEC §2](../docs/DATA_SPEC.md#2-acquisition-and-fingerprints).
 3. Run `python -I scripts/data_facts.py data/raw/vispamdetection data/DATA_FACTS.check.json`. Make sure that `data/DATA_FACTS.check.json` is the same as `reproducibility/DATA_FACTS.json` (with the pinned versions in README Quick start, the two files are identical).
-4. We froze the fold manifests (ML_SPEC §5.1) on 2026-10-24. The code that made them is in the Git tag `archive/pre-rollback-e13f25d`. On a new machine, copy the four private files into `data/manifests/`. Then compare the `assignments_sha256` value of each file with the Assignments SHA-256 column of `reproducibility/folds.md`. When the team writes `scripts/make_folds.py` again (ROADMAP D04), run it only on a temporary output folder. Do not write to `data/manifests/` or `reproducibility/folds.md`.
+4. We froze the fold manifests (ML_SPEC §5.1) on 2026-10-24. On a new machine, copy the four private files into `data/manifests/`. Compare their `assignments_sha256` values with the Assignments SHA-256 column of `reproducibility/folds.md`. The rebuilt D04 script passed local checks on 2026-10-30. For a reconstruction check, run `python -X utf8 -I scripts/make_folds.py data/raw/vispamdetection tmp/fold-check-new` from the repository root. Use a new temporary output directory. Do not replace the frozen manifests or `reproducibility/folds.md`.
 5. Do a check of `reproducibility/INSIGHT_DATA_FACTS.json`:
    1. Clone UIT-ViSD4SA.
    2. Download `UIT-ViSFD.zip` (overlap check only).
@@ -55,7 +57,7 @@ Each row is one dataset or one data resource. Paths are relative to `data/`, exc
 | ViSpamReviews v2 | Benchmark (ReviewGuard) | Commit `01a965c7` | `raw/vispamdetection/` | `DATA_FACTS.json` | A1 | Train for CV. Dev and Test only after their gates | Public clone (steps 1–3) |
 | UIT-ViSD4SA | Benchmark (ReviewInsight) | Commit `0a503883` | `raw/UIT-ViSD4SA/` | `INSIGHT_DATA_FACTS.json` | A2 | Official splits only | Public clone (step 5) |
 | UIT-ViSFD | Overlap check | Archive file | `raw/UIT-ViSFD.zip` | `INSIGHT_DATA_FACTS.json` | Audited, not used | Overlap check only. Not for training or evaluation | Public download (step 5) |
-| Fold manifests (4) | CV protocol | Frozen 2026-10-24 | `manifests/cv5_row.json`, `cv3_row.json`, `gcv5_product.json`, `gcv3_product.json` | `folds.md` | — | Never regenerate | Private copy from the team (step 4) |
+| Fold manifests (4) | CV protocol | Frozen 2026-10-24 | `manifests/cv5_row.json`, `cv3_row.json`, `gcv5_product.json`, `gcv3_product.json` | `folds.md` | — | Keep frozen files. Reconstruct only in temporary storage | Private copy from the team (step 4) |
 | VietTrust-Eval, VietTrust-Swap | Evaluation samples | Frozen 2026-10-23 | `manifests/viettrust_eval.json`, `viettrust_swap.json` | `INSIGHT_DATA_FACTS.json` | C1, C2 | Annotation and evaluation | The script of step 5 writes them |
 | VietTrust-Anchor | Annotator-shift anchor | Frozen 2026-10-23 | `manifests/viettrust_anchor.json` | `INSIGHT_DATA_FACTS.json` | C4 | Pass A06 only | The script of step 5 writes it |
 | VietTrust-Live v1 | Test set (out of time) | 2026-10-23 | `live/viettrust_live.json`, `live/raw/`, `live/terms/` | `LIVE_FACTS.json` | C3 | Test event only | Private copy from the team (no new collection) |
@@ -72,6 +74,7 @@ Each row is one dataset or one data resource. Paths are relative to `data/`, exc
 | Informal lexicon v0 | Derived resource | v0 | `configs/text/informal_lexicon_v0.yaml` (in Git) | — | B1 | Coverage counts and robustness candidates. Never a model input | In the repository |
 | ViOCD | External corpus (rejected) | Revision `25e18516` | `external/ViOCD/` | — | Audited, not used | Record only | Public download (step 7) |
 | Label Studio files of 2026-10-24 | Annotation tool output, no labels | Archived A02 tools | `annotations/labelstudio/` | — | — | Private. Not labels | Private copy from the team |
+| Label Studio current local files | Application state and tool checks | A02, D-59, D-60 | `annotations/labelstudio/huy-week5/`, `week5_ui.SV1/`, `week5_compact.SV1/`; exports in `annotations/` | `week5/annotation_smoke.json` | — | Five self-written tasks only. Corpus passes need their own bundles | Private backup; [CMD guide](../docs/annotation/CHAY_LABEL_STUDIO_VI.md) |
 | Fact checks | Check output | 2026-10-23 | `DATA_FACTS.check.json`, `INSIGHT_DATA_FACTS.check.json` | — | — | Compare with `reproducibility/` | Steps 3 and 5 write them |
 
 The private copies go from one team member to the other through a private channel, for example the private Kaggle dataset of IMPLEMENTATION_PLAN §3.2. Do not commit data to Git, and do not publish it (AGENTS rule 8, DATA_SPEC §11). After you copy a private dataset, compare its SHA-256 with the facts file.
