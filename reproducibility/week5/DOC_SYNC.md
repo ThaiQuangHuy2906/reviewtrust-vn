@@ -1,6 +1,6 @@
 # Đồng bộ tài liệu sau Week 5 của Huy
 
-VietTrust 4.2.0 · 01/11/2026 · D-61 · Thực hiện trên bản local, chưa commit hoặc push.
+VietTrust 4.2.0 · 01/11/2026 · D-61 · Hồ sơ đợt đồng bộ và kiểm local trước bàn giao Git. Trạng thái push/CI về sau nằm trong [delivery.json](delivery.json).
 
 ## 1. Phạm vi và kết quả cần giữ
 
@@ -13,7 +13,7 @@ VietTrust 4.2.0 · 01/11/2026 · D-61 · Thực hiện trên bản local, chưa 
 - [x] Chạy Ruff, mypy, pytest, kiểm tài liệu và `git diff --check`.
 - [x] Rà soát độc lập phần tài liệu, xử lý các lỗi xác nhận được.
 
-Kết luận trạng thái: D03/D04 đã kiểm local; B01 mới bắt đầu; D-38 chốt v2; vòng công cụ Label Studio và Kaggle GPU/HTTPS của Huy đã qua. D05, phần còn lại của B01, gán nhãn corpus, bàn giao Git và G0/G1 vẫn giữ trạng thái chờ phù hợp.
+Kết luận tại lúc kết thúc đợt đồng bộ: D03/D04 đã kiểm local; B01 mới bắt đầu; D-38 chốt v2; vòng công cụ Label Studio và Kaggle GPU/HTTPS của Huy đã qua. Khi đó, bàn giao Git chưa thực hiện. Huy đã yêu cầu push sau đợt này; hồ sơ bàn giao mới được dẫn ở trên. D05, phần còn lại của B01, gán nhãn corpus và G0/G1 vẫn giữ trạng thái chờ phù hợp.
 
 ## 2. Danh mục Markdown đã rà soát
 

@@ -8,7 +8,7 @@
 
 We archived the early pipeline in `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilt D02, the annotation tools, D03 loaders and D04 fold reconstruction. Huy started the B01 metrics and completed his synthetic annotation round trip and Kaggle GPU/HTTPS check. The team adopted `project_light_v2`; D05 implementation remains pending.
 
-The Week-5 changes remain local and uncommitted. Their GitHub CI and integration into `main` are not verified. There is no trained VietTrust model, serving implementation or deployment. Refer to [the current status and evidence](docs/PROJECT_STATUS.md) before choosing the next task.
+The Week-5 implementation is published on `feature/week-five-foundations`. Both GitHub workflows passed for implementation commit `0e80cfa`. The [delivery record](reproducibility/week5/delivery.json) identifies that commit and its CI runs. Integration into `main` remains pending. There is no trained VietTrust model, serving implementation or deployment. Refer to [the current status and evidence](docs/PROJECT_STATUS.md) before choosing the next task.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
 
