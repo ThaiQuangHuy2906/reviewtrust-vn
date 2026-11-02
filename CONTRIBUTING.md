@@ -17,8 +17,11 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 
 ## 2. Nhánh và commit
 
-- `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR). Theo D-47, review không bắt buộc; PR phải qua các kiểm tra ở mục 3 trước khi merge. Thiết lập quản trị cần xác minh theo T02; không suy ra trạng thái GitHub hiện tại từ chính sách trong tài liệu.
-- Tên nhánh: `<type>/<descriptive-name>`, dùng tiếng Anh và kebab-case, ví dụ `feature/local-annotation-workflow`, `fix/annotation-offset-units`, `docs/project-tracking`, `experiment/context-sensitivity`. Không đưa mã ROADMAP như A02/T02 vào tên nhánh (D-56).
+Quy trình: **tạo nhánh → làm một việc → chạy kiểm tra → mở PR → merge khi được phép**. Ghi tiến độ và bằng chứng trong ROADMAP; issue và GitHub Project là tùy chọn.
+
+- `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR). Các kiểm tra local ở mục 3 phải qua; ghi kết quả trong PR. Theo D-47, review chéo không bắt buộc.
+- CI tự chạy trên push và PR để báo kết quả kiểm tra. Theo D-63, không có đầu việc cấu hình hoặc xác minh bảo vệ nhánh và required checks trên GitHub. Không dùng các thiết lập đó làm điều kiện đóng việc, tuần hoặc mốc.
+- Tên nhánh: `<type>/<descriptive-name>`, dùng tiếng Anh và kebab-case, ví dụ `feature/local-annotation-workflow`, `fix/annotation-offset-units`, `docs/project-tracking`, `experiment/context-sensitivity`. Không đưa mã ROADMAP như D03/A02 vào tên nhánh (D-56).
 - Commit theo dạng `<loại>(<phạm vi>): <mô tả>`; loại gồm `feat`, `fix`, `docs`, `test`, `refactor`, `exp`, `chore`. Ví dụ: `feat(data): load benchmark CSVs from author zip`.
 - Một PR tập trung vào một mục tiêu rõ ràng; có thể gộp các việc liên quan để review thống nhất. Tiêu đề mô tả thay đổi bằng từ ngữ rõ nghĩa; ghi các mã ROADMAP liên quan trong mô tả PR để truy vết (D-56).
 

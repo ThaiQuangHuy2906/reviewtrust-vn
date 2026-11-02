@@ -2,7 +2,7 @@
 
 Ngày 2026-10-25 · quyết định D-46 (mục 1–9) và D-47 (mục 10–11) · chính sách: [STE_POLICY_VI.md](STE_POLICY_VI.md) · thuật ngữ: [IT_TERMINOLOGY.md](IT_TERMINOLOGY.md). Số dòng trong bảng là số dòng **trước khi sửa** (commit `984545a`).
 
-**Đọc trạng thái hiện hành:** mục 1–14 giữ bằng chứng và số kiểm của ngày ghi nhận, gồm các kết quả trước rollback. Mục 15 ghi đợt đồng bộ sau Week 5 ngày 01/11/2026 (D-61). Không dùng kết quả cũ ở mục 14 để suy ra trạng thái T02, số test hoặc code hiện tại.
+**Đọc trạng thái hiện hành:** mục 1–14 giữ bằng chứng và số kiểm của ngày ghi nhận, gồm các kết quả trước rollback. Mục 15 ghi đợt đồng bộ sau Week 5 ngày 01/11/2026 (D-61). Mục 17 ghi việc đơn giản hóa quy trình ngày 02/11/2026 (D-63). Không dùng kết quả cũ để suy ra cấu hình GitHub, số test hoặc code hiện tại.
 
 ## 1. Baseline
 
@@ -495,3 +495,11 @@ Không có chứng nhận hoặc phép kiểm tuân thủ STE đầy đủ trong
 Ngày 01/11/2026, Huy yêu cầu rà soát lại phần việc của mình và toàn bộ Markdown trước Week 6. Phần sửa tiếng Anh trong AGENTS, CHANGELOG và sổ quyết định dùng câu chủ động, điều kiện rõ và thuật ngữ hiện hành. Nhãn áp dụng là `STE-INSPIRED`; không tuyên bố đã kiểm đủ từ điển hoặc tuân thủ STE đầy đủ.
 
 Các sửa `project_light_v1` → `project_light_v2`, lịch theo người và ngoại lệ R1/ablation là sửa sai lệch tài liệu theo hợp đồng đã có. Chúng không phải thay thế từ vựng để đạt STE. Quy tắc khoa học, số liệu, hash, fixture, phiên bản hướng dẫn 3.3.0 và các đoạn audit trước được giữ nguyên. Quy tắc mới về đồng bộ tài liệu nằm trong AGENTS và D-62; phạm vi và kết quả kiểm nằm ở [DOC_SYNC mục 6](../../reproducibility/week5/DOC_SYNC.md#6-rà-soát-trước-week-6-d-62).
+
+## 17. Đơn giản hóa quy trình cộng tác (D-63)
+
+Ngày 02/11/2026, Huy yêu cầu bỏ đầu việc T02 và phần cấu hình required checks. Đã rà soát 36 tệp Markdown được Git theo dõi để xác định tài liệu đang dùng, nguồn quy định và hồ sơ lịch sử. ROADMAP, lịch theo người và PROJECT_STATUS không còn đầu việc quản trị đang chờ. Hướng dẫn GitHub cũ chỉ giữ các quan sát có ngày, không còn thủ tục phải tiếp tục thực hiện.
+
+Phần tiếng Anh mới trong AGENTS, README, PROJECT_SPEC, README bằng chứng, CHANGELOG và D-63 dùng câu ngắn, chủ động và thuật ngữ nhất quán. Phần tiếng Việt áp dụng mục 10 của STE_POLICY_VI. Nhãn áp dụng là `STE-INSPIRED`; không tuyên bố tuân thủ STE đầy đủ.
+
+D-63 thay đổi quy trình cộng tác theo yêu cầu của Huy. Các mục lịch sử về quy trình trước đây không còn là yêu cầu hiện hành. CI và kiểm local tiếp tục chạy; dữ liệu, nhãn, hash, giao thức chọn mô hình và gate khoa học giữ nguyên. Kết quả kiểm sau thay đổi nằm trong D-63.

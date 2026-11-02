@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — 2026-11-02 (Simpler collaboration workflow)
+
+### Changed
+
+- D-63 removes T02 from active task tracking, implementation instructions, the per-person schedule and pending work.
+- The matching GitHub issue #14 is closed as `not_planned`, with its historical content retained.
+- GitHub branch-protection verification and required-check configuration are optional. They are no longer task, week or milestone completion criteria. CI continues to run on pushes and pull requests.
+- CONTRIBUTING defines the shared workflow: branch, scoped change, checks, pull request and authorized merge. The local checks, optional peer review and scientific gates retain their requirements.
+- The old GitHub handoff now contains historical observations only. Earlier decisions, validation snapshots and delivery records retain their dates and evidence.
+
 ## Unreleased — 2026-11-01 (Week-5 readiness and documentation handoff)
 
 ### Fixed

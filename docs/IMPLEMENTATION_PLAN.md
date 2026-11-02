@@ -1,6 +1,6 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 01/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 02/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
 
 **Trạng thái sau Week 5:** phần việc của Huy đã được merge vào `main` qua PR #85; PR #86 bổ sung hồ sơ bàn giao. D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã có bằng chứng. D05, phần còn lại của B01 và các gate của nhóm giữ trạng thái trong [PROJECT_STATUS](PROJECT_STATUS.md). Mục 9.2 là lịch hiện hành theo người; các mục công việc bên dưới mô tả phạm vi và cách thực hiện.
 
@@ -52,7 +52,7 @@ Nhóm dùng AI để viết code, nên chất lượng phụ thuộc vào **các
 3. **Yêu cầu AI viết test trước**, chạy để thấy test đỏ, rồi mới viết code cho test xanh.
 4. **Tự chạy** `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"` trên máy mình (thêm `-m data` hoặc `-m java` khi việc đụng tới dữ liệu thật hay tách từ). Không tin câu "đã chạy test" của AI nếu chưa thấy kết quả.
 5. **Tự review** theo danh sách 2.3, từng dòng.
-6. **Mở pull request** có tiêu đề mô tả thay đổi bằng từ ngữ rõ ràng; ghi mã việc trong mô tả PR (D-56). Người kia review theo 2.3 khi có thể (không bắt buộc, CONTRIBUTING §2); CI xanh mới merge.
+6. **Mở pull request** có tiêu đề mô tả thay đổi bằng từ ngữ rõ ràng; ghi mã việc và kết quả kiểm tra trong mô tả PR (D-56). Người kia review theo 2.3 khi có thể (không bắt buộc, CONTRIBUTING §2). Theo D-63, không có bước cấu hình hoặc xác minh quản trị GitHub để đóng việc; CI tiếp tục báo kết quả kiểm tra.
 7. **Rà soát toàn bộ Markdown**, đồng bộ tài liệu bị ảnh hưởng theo AGENTS trước khi đóng việc hoặc chuyển task/tuần/mốc. Dẫn bằng chứng; ghi rõ phần còn chờ và người phụ trách.
 8. **Đánh dấu xong** trong ROADMAP khi đạt cột "Xong khi", ghi số liệu tổng hợp vào `reproducibility/` nếu việc có số liệu.
 
@@ -101,7 +101,7 @@ Quy tắc bắt buộc:
 
 ### 2.4 Định nghĩa "xong" cho mọi pull request
 
-- `ruff check .`, `mypy src`, `pytest -q -m "not data and not java and not slow and not network"`, `python -I scripts/validate_docs.py .` xanh trên CI; các test `data`/`java` liên quan xanh trên máy.
+- Các kiểm tra local `ruff check .`, `mypy src`, `pytest` và `python -I scripts/validate_docs.py .` xanh theo CONTRIBUTING §3; các test `data`/`java` liên quan xanh trên máy. Ghi riêng kết quả local và CI, không yêu cầu cấu hình required checks trên GitHub.
 - Có test cho mọi hàm công khai mới; test không cần mạng, GPU hay dữ liệu thật.
 - Đã tự review theo 2.3; người còn lại review khi có thể (không bắt buộc, CONTRIBUTING §2).
 - Nếu việc tạo ra số liệu: số đã ghi vào `reproducibility/` (dạng tổng hợp, không có dòng dữ liệu) kèm run ID và commit.
@@ -246,21 +246,9 @@ Mỗi việc ghi: **mã ROADMAP · tên · người · mức**, rồi các bư�
 
 ### Tuần 4 (19–24/10) — khởi động và dữ liệu
 
-**Phạm vi của Huy — hoàn thành (xác nhận 30/10/2026, D-57).** D01, D13 và phần việc chung A01 đã xong; D14 mức Mở rộng đã chạy. Đã bỏ đề xuất Huy hỗ trợ xác minh bảo vệ nhánh bằng quyền chủ repo. T02 vẫn thuộc Minh (SV2) và không phải điều kiện hoàn thành tuần 4 của Huy.
+**Phạm vi của Huy — hoàn thành (xác nhận 30/10/2026, D-57).** D01, D13 và phần việc chung A01 đã xong; D14 mức Mở rộng đã chạy.
 
-Thứ tự trong tuần: T02, D10 (đã xong) ưu tiên sớm; D02 trước mọi việc code; D01, D08, D09, D13 (đã xong); A01 (đã xong), A02 cuối tuần.
-
-#### T02 · Repo GitHub riêng tư và bảo vệ nhánh · SV2 · TT
-
-**Cập nhật 30/10/2026: một phần.** Đã xác nhận repo private và tài khoản Minh `AIVIETNAM-AIO-Heart208` có quyền write. CI `test` và docs `validate` đã xanh trên `main` sau PR #81. Chi tiết bảo vệ nhánh chưa xác minh đầy đủ vì integration không có quyền administration.
-
-**Phạm vi theo D-54:** theo dõi mã việc, người phụ trách, trạng thái và bằng chứng trực tiếp trong ROADMAP/IMPLEMENTATION_PLAN. Bỏ yêu cầu tạo/quản lý issue, nhãn issue và assignee. GitHub Project chỉ là tùy chọn, không phải điều kiện hoàn thành T02. Các issue đã tạo trước đây chỉ là lịch sử; tác vụ này không thay đổi chúng.
-
-1. Repo `reviewtrust-vn` để **Private**; mời người còn lại (và thầy nếu thầy cần).
-2. Settings → Branches/Rules → bảo vệ `main`: bắt buộc pull request (0 lượt duyệt, D-47), áp dụng cả với admin, cấm force push và xóa nhánh; required checks là `test` và `validate`. Hai check đã chạy thành công; người có quyền admin còn cần xác minh chúng thực sự được đặt là bắt buộc.
-3. Ghi ngày kiểm, kết quả settings và liên kết run CI vào dòng T02 trong ROADMAP. Giữ nguyên phân công, chỉ đánh dấu hoàn thành khi đủ bằng chứng.
-
-**Xong khi:** repo private, quyền cộng tác đúng và các thiết lập bảo vệ `main` ở bước 2 đã được xác minh qua settings. Không thử push trực tiếp lên `main` để kiểm.
+Thứ tự trong tuần: D10 (đã xong) ưu tiên sớm; D02 trước mọi việc code; D01, D08, D09, D13 (đã xong); A01 (đã xong), A02 cuối tuần. Quy trình cộng tác theo [CONTRIBUTING mục 2–3](../CONTRIBUTING.md#2-nhánh-và-commit); D-63 đã bỏ đầu việc quản trị GitHub.
 
 #### D10 · Kiểm tra điều khoản của sàn · SV2 · MT — đã xong (23/10/2026)
 
@@ -980,7 +968,7 @@ VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:c
 | Tuần | Huy (SV1) | Minh (SV2) | Hai người cùng làm | Cuối tuần phải có |
 |---|---|---|---|---|
 | 4 (19–24/10) | D01, D13; D14 đã chạy theo phạm vi được yêu cầu | D08, D09, D10, D11 đã có bằng chứng thu thập | A01 | Dữ liệu, facts và manifest theo các bằng chứng có ngày trong ROADMAP; mã làm sớm được xử lý theo rollback |
-| 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn; T02 xác minh bảo vệ nhánh và required checks | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
+| 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
 | 6 (02–07/11) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Cloud Run |
 | 7 (09–14/11) | N03 chọn xương sống; D07 nếu chưa xong | N13, N14, B09; B08 nếu chưa xong | B12; xong A04 | `B*` ghi trong `decisions.md`; test fixture xanh; κ tập dev |
 | 8 (16–21/11) | N04, N05 | B10, N15, N19 | N20 (tag `insight-freeze`); sau tag mới bắt đầu A05 | Tag `insight-freeze`; demo sản phẩm mẫu ra báo cáo |

@@ -260,6 +260,8 @@ reviewtrust-vn/
 | Đề cương, báo cáo | LaTeX theo mẫu FIT-HCMUS, biên dịch XeLaTeX (Overleaf hoặc máy cá nhân) |
 | Làm việc nhóm | GitHub: nhánh, pull request, CI; review chéo khi có thể, không bắt buộc ([CONTRIBUTING](../CONTRIBUTING.md) §2) |
 
+Theo D-63, quy trình cộng tác là **tạo nhánh → làm việc → chạy kiểm tra → mở PR → merge khi được phép**. CI tự báo kết quả; không có đầu việc xác minh cấu hình quản trị GitHub để đóng tuần hoặc mốc. Chi tiết nằm trong [CONTRIBUTING mục 2–3](../CONTRIBUTING.md#2-nhánh-và-commit).
+
 Máy Huy mở lại Label Studio bằng [hướng dẫn CMD trong VS Code](annotation/CHAY_LABEL_STUDIO_VI.md). Phần Kaggle có [hướng dẫn tái kiểm GPU/Internet](KAGGLE_SETUP_VI.md). Kiểm GPU Week 5 chưa thay kiểm môi trường dự án ở N01.
 
 ---

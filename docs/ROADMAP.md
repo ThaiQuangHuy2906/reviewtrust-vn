@@ -1,6 +1,6 @@
 # Lộ trình thực hiện VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 01/11/2026)
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 02/11/2026)
 
 **Lịch sử rollback 26/10/2026:** mã làm sớm của D02–D06 và A02 đã được lưu trữ ở tag `archive/pre-rollback-e13f25d`. Tại thời điểm đó, các việc này tính là chưa làm. Sau đó, D02/A02 và D03/D04 có bằng chứng mới như các dòng bên dưới; D05/D06 vẫn chưa làm. Dữ liệu và artifact đã đóng băng giữ nguyên. Xem [trạng thái tổng hợp hiện hành](PROJECT_STATUS.md).
 
@@ -8,7 +8,9 @@ Danh sách việc theo từng mốc, dùng mã việc để theo dõi trực ti�
 
 Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối thiểu (bắt buộc phải xong), **MT** = Mục tiêu, **MR** = Mở rộng (chỉ làm khi mọi việc MT đã xong). Hết thời gian thì bỏ MR trước, rồi bỏ MT theo thứ tự cắt giảm trong PROJECT_SPEC §5.
 
-**Tuần 4 của Huy — hoàn thành (xác nhận 30/10/2026, D-57).** D01, D13 và phần việc chung A01 đã xong; D14 mức Mở rộng đã chạy. Đã bỏ đề xuất Huy hỗ trợ T02 bằng quyền chủ repo. T02 vẫn thuộc Minh (SV2); trạng thái T02 không quyết định việc hoàn thành tuần 4 của Huy.
+**Tuần 4 của Huy — hoàn thành (xác nhận 30/10/2026, D-57).** D01, D13 và phần việc chung A01 đã xong; D14 mức Mở rộng đã chạy.
+
+**Quy trình từ 02/11/2026 (D-63):** làm theo [CONTRIBUTING mục 2–3](../CONTRIBUTING.md#2-nhánh-và-commit). Không còn đầu việc xác minh cấu hình quản trị GitHub trong phân công hoặc điều kiện chuyển tuần. CI vẫn tự chạy để báo kết quả kiểm tra.
 
 **Tuần 5 của Huy — hoàn thành và đã tích hợp (đối chiếu 01/11/2026).** D03, D04 và phần bắt đầu B01 đã kiểm; nhóm chốt D-38 v2; Kaggle qua kiểm GPU/HTTPS; export UI năm câu tự viết đã nhập đúng định dạng. PR #85/#86 đã merge và CI của `main` ở `665e725` đã qua. Huy xác nhận notebook Kaggle giữ Private. Bằng chứng và giới hạn ở [PROJECT_STATUS](PROJECT_STATUS.md) và `reproducibility/week5/`. B01 còn phần Week 6; G0/G1 của nhóm chưa được xác nhận.
 
@@ -21,7 +23,7 @@ Bảng này gom các việc theo giai đoạn và theo người làm, để dễ
 | Giai đoạn | Tuần theo lịch | Mốc kiểm tra | Huy (SV1) | Minh (SV2) | Hai người cùng làm |
 |---|---|---|---|---|---|
 | 0. Đề cương | 3 | — | — | — | T00 |
-| 1. Dữ liệu và khung repo | 4–6; D07 có thể sang 7 | G0, kiểm ở tuần 6 | D01, D03, D04, D06, D07, D13, D14 | T02, D02, D05, D08, D09, D10 | — |
+| 1. Dữ liệu và khung repo | 4–6; D07 có thể sang 7 | G0, kiểm ở tuần 6 | D01, D03, D04, D06, D07, D13, D14 | D02, D05, D08, D09, D10 | — |
 | 1b. Gán nhãn (song song) | 4–11 | — | — | A02 | A01, A03, A04, A05, A06 |
 | 2. Baseline và web đầu tiên | 5–6 | G1 và báo cáo tiến độ 1, tuần 6 | B01, B02, B03 | B04, B05, B07, B08, B11 | B06 |
 | 2b. Quy tắc, ReviewInsight, báo cáo sản phẩm | 7–8 | G2a, trước 21/11 | — | B09, B10, N13, N14, N15, N19, D11 | B12, N20 |
@@ -44,7 +46,6 @@ Bảng này gom các việc theo giai đoạn và theo người làm, để dễ
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | T00 | Đề cương VietTrust (tiếng Việt + tiếng Anh) trong `docs/proposal/` — **đã xong 18/10/2026** | SV1+SV2 | TT | PDF dưới 10 trang |
-| T02 | **Một phần (30/10/2026; phạm vi theo D-54).** Đã kiểm repo private, Minh có quyền write, `main` được bảo vệ; CI xanh trên `main`. Không bắt buộc issue/nhãn/assignee; theo dõi bằng ROADMAP, Project tùy chọn. Còn xác minh chi tiết branch protection: yêu cầu PR, 0 lượt duyệt, áp dụng admin, cấm force push/xóa và required checks `test`, `validate`; integration thiếu quyền administration | SV2 | TT | Repo private, quyền cộng tác đúng; bảo vệ `main` và required checks được xác minh qua settings |
 
 ## Mốc 1 — Dữ liệu (G0, tuần 4–5, 19/10–31/10)
 

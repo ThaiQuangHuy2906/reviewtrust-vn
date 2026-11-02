@@ -1,16 +1,18 @@
 # Trạng thái triển khai VietTrust sau Week 5 của Huy
 
-**Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 01/11/2026 · **Nhánh bàn giao:** `feature/week-five-foundations`.
+**Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 02/11/2026 · **Nhánh bàn giao Week 5:** `feature/week-five-foundations`.
 
 **Huy đã hoàn thành phần việc Week 5 và kết quả đã được merge vào `main`:** D03, D04, phần bắt đầu B01, quyết định D-38 cùng nhóm, kiểm Kaggle và vòng thử Label Studio. [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85) đã merge tại commit `b2e53a4` theo yêu cầu của Huy. Hai workflow `ci` và `docs` trên commit merge đều thành công. Bằng chứng commit, merge và CI nằm trong [delivery.json](../reproducibility/week5/delivery.json). Chưa xác nhận G0/G1 của nhóm.
 
 Tài liệu này tổng hợp trạng thái và bằng chứng. Các quy tắc kỹ thuật vẫn do [PROJECT_SPEC](PROJECT_SPEC.md), [DATA_SPEC](DATA_SPEC.md), [ML_SPEC](ML_SPEC.md) và [SYSTEM_SPEC](SYSTEM_SPEC.md) quy định. Phân công và điều kiện xong nằm trong [ROADMAP](ROADMAP.md); lịch theo từng người nằm ở [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
 
+**Quy trình từ 02/11/2026 (D-63):** Huy yêu cầu bỏ đầu việc quản trị GitHub và yêu cầu cấu hình required checks. Các việc này đã được gỡ khỏi lịch và phần còn chờ; issue quản trị #14 đã đóng với lý do `not_planned`. CI vẫn chạy; quy trình hiện hành nằm trong [CONTRIBUTING mục 2–3](../CONTRIBUTING.md#2-nhánh-và-commit). Phần triển khai Week 6 và G0/G1 giữ nguyên trạng thái đã ghi.
+
 ## 1. Kết quả đã có
 
 | Việc | Trạng thái tại ngày đối chiếu | Bằng chứng và giới hạn |
 |---|---|---|
-| Week 4 của Huy | Hoàn thành theo xác nhận của Huy | D01, D13, phần chung A01; D14 Mở rộng đã chạy. D-57 bỏ đề xuất Huy hỗ trợ T02; T02 vẫn thuộc Minh |
+| Week 4 của Huy | Hoàn thành theo xác nhận của Huy | D01, D13, phần chung A01; D14 Mở rộng đã chạy. D-57 ghi phạm vi hoàn thành của Huy |
 | D02 — Khung package và CI | Đã ghi nhận hoàn thành qua PR #81 ngày 30/10/2026 | ROADMAP ghi CI trên `main` ở commit `a306ee61`. CI cho kết quả Week 5 được ghi riêng theo commit bàn giao |
 | D03 — Loader và nhóm sản phẩm | Hoàn thành kiểm local | Hash nguồn, schema, số tổng hợp và test dữ liệu thật qua. Giữ văn bản gốc, dòng, nhãn và chia tập |
 | D04 — Bốn fold manifest | Hoàn thành kiểm local | Tái lập hai lần vào thư mục tạm; bốn hash và supports khớp. Manifest gốc và `folds.md` giữ nguyên byte |
@@ -32,7 +34,6 @@ Bằng chứng tổng hợp nằm trong [checklist Week 5](../reproducibility/we
 | D07 | Huy, Week 6 nếu kịp hoặc Week 7 | Cần D05 và tokenizer ở revision đã ghim |
 | D05 và các việc ReviewInsight/ứng dụng của Week 6 | Minh | D05 phải dùng hợp đồng v2 đã chốt; việc chọn v2 chưa phải bằng chứng đã có code tiền xử lý |
 | A03; bắt đầu A04; B06 | Hai người, Week 6 | A03 gán 50 bình luận UIT Train và kiểm với nhãn gốc. Năm câu thử công cụ không thay vòng này |
-| T02 | Minh | Giữ trạng thái xác minh quản trị đang chờ. Không đưa việc hỗ trợ T02 trở lại phần việc của Huy |
 
 ## 3. Các mốc chưa được xác nhận hoàn thành
 
@@ -64,6 +65,6 @@ Các mục cũ trong CHANGELOG, sổ quyết định, audit STE và `docs/histor
 
 - XML gọn trên project đã đăng nhập vẫn chưa được trợ lý quan sát. Đây là cải tiến tùy chọn, không yêu cầu gán lại năm câu và không phải việc còn thiếu để đóng Week 5.
 - D06, hoàn tất B01, B02/B03, N01/N02, A03 và phần chung A04/B06 thuộc Week 6. D07 có thể sang Week 7. Các việc này giữ điều kiện và thứ tự trong kế hoạch; đóng Week 5 cá nhân không tự đóng G0/G1.
-- Khi bắt đầu Week 6, đối chiếu phụ thuộc D05 theo hợp đồng v2 và các gate của từng việc. T02 vẫn thuộc Minh; không chuyển việc đó cho Huy.
+- Khi bắt đầu Week 6, đối chiếu phụ thuộc D05 theo hợp đồng v2 và các gate của từng việc. Quy trình cộng tác hiện hành theo D-63 không có đầu việc xác minh cấu hình GitHub.
 
 Đợt rà soát tài liệu trước khi chuyển tuần được ghi tại [DOC_SYNC mục 6](../reproducibility/week5/DOC_SYNC.md#6-rà-soát-trước-week-6-d-62). Theo AGENTS, trước khi đóng việc hoặc chuyển task/tuần/mốc tiếp theo, phải rà soát toàn bộ Markdown và đồng bộ các tài liệu bị ảnh hưởng.
