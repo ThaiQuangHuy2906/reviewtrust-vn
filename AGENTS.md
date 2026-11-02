@@ -64,7 +64,7 @@ Read these files in this sequence: `docs/PROJECT_SPEC.md` → `docs/DATA_SPEC.md
 25. API models use `extra="forbid"`. Use the limits and errors of SYSTEM_SPEC §3 (for the product report, §3.8).
 26. Do not write request text to logs. The CSV export adds a prefix to formula-like strings. Show user text with `textContent`.
 27. Save weights with `safetensors`. Save classical arrays as `.npy`, and load them with `allow_pickle=False`. The app loads only the bundle that is baked into the image. Before `/readyz` returns 200, the app makes sure that the bundle hashes are correct.
-28. CI runs `ruff`, `mypy src`, `pytest` and the documentation checks on each push and each pull request.
+28. CI runs `ruff`, `mypy src`, `pytest` and the documentation checks on each push and each pull request. Configuring or verifying GitHub branch protection and required status checks is optional (D-63). It is not a task, week or milestone completion criterion. Follow the collaboration workflow in [CONTRIBUTING](CONTRIBUTING.md#2-nhánh-và-commit).
 
 ## Before finishing any task
 

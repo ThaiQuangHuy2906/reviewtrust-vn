@@ -1,6 +1,6 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-01. The dataset checks, samples, Live collection and frozen fold manifests retain their recorded evidence. The team's corpus annotation remains pending. The Extra pools remain unlabeled development data.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-02. The dataset checks, samples, Live collection and frozen fold manifests retain their recorded evidence. The team's corpus annotation remains pending. The Extra pools remain unlabeled development data.
 
 We archived the early data layer in `archive/pre-rollback-e13f25d` on 2026-10-26. The rebuilt package, annotation tools, D03 loaders and D04 reconstruction now have local evidence. Huy completed his Week-5 scope and started B01 metrics. D05 and full B01 remain pending. There is no trained model, serving implementation or deployment. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for task evidence and shared-delivery limits.
 
@@ -317,6 +317,8 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 
 ## 12. Decision register
 
+This register retains historical decisions. D-63 controls the current collaboration workflow; its steps are in [CONTRIBUTING](../CONTRIBUTING.md#2-nhánh-và-commit).
+
 | ID | Decision | Reason | Alternatives rejected |
 |---|---|---|---|
 | D-01 | Benchmark = the authors' preprocessed row set (19,836); inputs taken from its raw columns | Same Test rows as the paper; deployable preprocessing | Raw 19,870 as primary (breaks comparability); authors' `clean_*` text (not reproducible at inference) |
@@ -381,6 +383,7 @@ Data owner (acquisition, fingerprints, leakage audit, annotation logistics) · M
 | D-60 | Compact the guided workspace and select only the generic marking tool by default | Huy reported excessive text and scrolling | Repeated instruction cards; automatic aspect or polarity selection |
 | D-61 | Synchronize current documentation after Huy's local Week-5 completion and record the applicable STE review | Huy requested consistent, current documents | Claim complete B01, group gates, shared Git delivery or full STE compliance without evidence |
 | D-62 | Review Huy's Week-5 readiness and synchronize affected Markdown before each task, week or milestone handoff | Huy requested a final scope and documentation review before Week 6 | Keep conflicting schedules or obsolete procedures; move to the next task before documentation review |
+| D-63 | Remove T02 from active work; GitHub administration and required-check configuration are optional; keep CI and local checks | Huy requested a simpler collaboration workflow | Keep or rename the administration checklist; remove automated quality checks |
 
 Each new decision gets an ID, a reason, alternatives, a date and an owner in `reproducibility/decisions.md`.
 
