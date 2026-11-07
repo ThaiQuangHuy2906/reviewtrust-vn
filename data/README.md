@@ -4,6 +4,8 @@ This folder is a git-ignored work area for the project data. It contains the two
 
 **Status, 2026-11-01:** D03 loaders and D04 reconstruction passed local checks. The private corpora and frozen manifests did not change. Huy's five self-written tool tasks are not corpus annotations. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md) for evidence and remaining work.
 
+**D05 update, 2026-11-06:** `interim/segmented_v2.parquet` contains 23,181 rows from ViSpamReviews Train and UIT-ViSD4SA Train/Dev. The [preprocessing guide](../docs/PREPROCESSING_VI.md) defines its keys, metadata and integrity checks. The four private fold files are absent on this machine. Restore the verified private copies before CV. D05 did not regenerate them.
+
 ```text
 data/
 ├── raw/vispamdetection/   # author repository clone at the pinned commit (DATA_SPEC §2)

@@ -1,0 +1,20 @@
+version: tone_v1
+source: https://github.com/vncorenlp/VnCoreNLP/blob/62bbc58fe5d113c898eae112656be97dcf50b3a0/src/main/java/vn/corenlp/wordsegmenter/Utils.java
+source_sha256: 95185e1935fbd8ec501364e652e3c2403b7a928acc6b0783773d34928e99295c
+replacements:
+  òa: oà
+  óa: oá
+  ỏa: oả
+  õa: oã
+  ọa: oạ
+  òe: oè
+  óe: oé
+  ỏe: oẻ
+  õe: oẽ
+  ọe: oẹ
+  ùy: uỳ
+  úy: uý
+  ủy: uỷ
+  ũy: uỹ
+  ụy: uỵ
+  Ủy: Uỷ

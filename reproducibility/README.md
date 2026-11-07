@@ -12,6 +12,7 @@ This folder contains public, aggregate-only evidence that lets a person with dat
 | `folds.md` | SHA-256 of each fold manifest, scikit-learn version (frozen 2026-10-24) | Original script archived. The rebuilt D04 CLI checks temporary reconstructions and never changes this file |
 | `week4/` | Minh's local annotation-tool evidence and historical GitHub observations | A02 evidence. The GitHub record contains no pending administration task under D-63 |
 | `week5/` | Huy's checklist, local validation, synthetic UI round trip and documentation synchronization audit | D03, D04, start of B01, D-38, D-59–D-61. No model results or corpus annotations |
+| `d05/` | Minh's preprocessing handoff, cache counts/hashes, tokenizer checks and documentation review | D05 local evidence, 2026-11-06. No corpus text, labels or model scores |
 | `LIVE_FACTS.json`, `LIVE_V2_FACTS.json`, `LIVE_V3_FACTS.json` | VietTrust-Live v1/v2/v3: rule hash, requests, counts, dataset SHA-256 | `scripts/collect_live.py` (present), `scripts/collect_live_v2.py` (archived) |
 | `DATA_AUDIT.json`, `CANDIDATE_POOLS.json` | Extended data audit (duplicates, overlap, quality flags) and candidate in-domain pools, counts only | `scripts/data_audit.py`, `scripts/candidate_pools.py` (archived) |
 | `diagnostics/` (archived) | Train-only diagnostics (DX1 character-LR, row vs group CV). Decision D-35 keeps the results | `scripts/diagnostic_cv.py` (archived) |

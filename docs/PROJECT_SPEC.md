@@ -1,8 +1,8 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-02. The dataset checks, samples, Live collection and frozen fold manifests retain their recorded evidence. The team's corpus annotation remains pending. The Extra pools remain unlabeled development data.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-06. The dataset checks, samples, Live collection and frozen fold manifests retain their recorded evidence. The team's corpus annotation remains pending. The Extra pools remain unlabeled development data.
 
-We archived the early data layer in `archive/pre-rollback-e13f25d` on 2026-10-26. The rebuilt package, annotation tools, D03 loaders and D04 reconstruction now have local evidence. Huy completed his Week-5 scope and started B01 metrics. D05 and full B01 remain pending. There is no trained model, serving implementation or deployment. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for task evidence and shared-delivery limits.
+We archived the early data layer in `archive/pre-rollback-e13f25d` on 2026-10-26. The rebuilt package, annotation tools, D03 loaders and D04 reconstruction now have local evidence. Huy completed his Week-5 scope and started B01 metrics. Minh implemented D05 on 2026-11-06. Full B01 remains pending. There is no trained model, serving implementation or deployment. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for task evidence and shared-delivery limits.
 
 ## 0. Names
 
