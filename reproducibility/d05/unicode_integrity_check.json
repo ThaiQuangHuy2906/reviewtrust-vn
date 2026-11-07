@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-07",
+  "source_hashes_verified": true,
+  "cache_rows": 23181,
+  "cache_sha256": "26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518",
+  "archived_cache_sha256": "7d258748dbae48e300cf3171d8c895d08ea0b35cf9405460d6f7b64836d0aec9",
+  "bridge_version": "utf8_java_string_v1",
+  "fields_checked": 37465,
+  "supplementary_unicode_fields": 4317,
+  "changed_fields": 4317,
+  "changed_review_fields": 1648,
+  "changed_description_fields": 2669,
+  "unicode_mismatches": 0,
+  "held_out_preprocessing": false,
+  "passed": true
+}

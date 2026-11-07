@@ -4,9 +4,9 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-02. Huy completed his Week-5 scope. The data stage continues. The two datasets passed checks against the public artifacts. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
+**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-06. Huy completed his Week-5 scope. The data stage continues. The two datasets passed checks against the public artifacts. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
 
-We archived the early pipeline in `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilt D02, the annotation tools, D03 loaders and D04 fold reconstruction. Huy started the B01 metrics and completed his synthetic annotation round trip and Kaggle GPU/HTTPS check. The team adopted `project_light_v2`; D05 implementation remains pending.
+We archived the early pipeline in `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilt D02, the annotation tools, D03 loaders and D04 fold reconstruction. Huy started the B01 metrics and completed his synthetic annotation round trip and Kaggle GPU/HTTPS check. Minh implemented D05 with `project_light_v2` and a private segmentation cache. Refer to the [D05 handoff](reproducibility/d05/README.md) for local checks and delivery limits.
 
 The Week-5 work was merged into `main` through [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85), at commit `b2e53a4`. Both GitHub workflows passed for that merge commit. The [delivery record](reproducibility/week5/delivery.json) identifies the implementation commit, merge commit and their CI runs. There is no trained VietTrust model, serving implementation or deployment. Refer to [the current status and evidence](docs/PROJECT_STATUS.md) before choosing the next task.
 
@@ -160,7 +160,7 @@ python -I scripts/validate_docs.py .                                            
 
 Then, refer to [the current status](docs/PROJECT_STATUS.md) and [ROADMAP](docs/ROADMAP.md). The fold manifests are frozen. On a new machine, do step 4 of [data/README.md](data/README.md). The remaining tasks include:
 
-- Finish B01 and implement D05 preprocessing with `project_light_v2`.
+- Finish B01. Reuse D05 through the [preprocessing guide](docs/PREPROCESSING_VI.md).
 - Prepare Train-only EDA, the baselines and the pinned Kaggle project environment for Week 6.
 - Complete the 50-comment calibration round before corpus annotation.
 - Build the first API/UI slice and verify G0/G1 before the later stages.

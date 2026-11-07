@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-07",
+  "scope": "D05 correctness review, no model evaluation",
+  "branch": "feature/shared-text-preprocessing",
+  "base_commit": "07f8ec341d6b00e5e9a74463c871c1abfd87941f",
+  "ci": "not_run",
+  "push": "not_done",
+  "merge": "not_done",
+  "versions": {
+    "py_vncorenlp": "0.1.4",
+    "pyarrow": "26.0.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.3",
+    "mypy": "2.4.1",
+    "transformers": "5.5.0"
+  },
+  "checks": {
+    "ruff check .": {
+      "exit_code": 0,
+      "seconds": 0.03
+    },
+    "mypy src": {
+      "exit_code": 0,
+      "seconds": 0.33
+    },
+    "pytest": {
+      "exit_code": 0,
+      "seconds": 79.69,
+      "passed": 142,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "windows_jvm_access_violation_diagnostic": true
+    },
+    "pytest -m java": {
+      "exit_code": 0,
+      "seconds": 2.38,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 141,
+      "windows_jvm_access_violation_diagnostic": true
+    },
+    "python -I scripts/validate_docs.py .": {
+      "exit_code": 0,
+      "seconds": 0.27,
+      "passed": 584,
+      "failed": 0,
+      "failures": []
+    },
+    "git diff --check": {
+      "exit_code": 0,
+      "seconds": 0.05
+    }
+  },
+  "status": "passed",
+  "synthetic_differential_cases_passed": 16953
+}

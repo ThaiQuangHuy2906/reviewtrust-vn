@@ -1,0 +1,35 @@
+version: segmenter_v2
+preprocess_version: project_light_v2
+package: py_vncorenlp
+package_version: 0.1.4
+jar_version: '1.2'
+source: https://github.com/vncorenlp/VnCoreNLP
+commit: 62bbc58fe5d113c898eae112656be97dcf50b3a0
+annotators:
+- wseg
+resource_dir: models/vncorenlp
+max_heap_size: -Xmx2g
+files:
+  VnCoreNLP-1.2.jar: 9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793
+  models/wordsegmenter/vi-vocab: 0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5
+  models/wordsegmenter/wordsegmenter.rdr: 9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06
+tone:
+  path: configs/text/tone_v1.yaml
+  version: tone_v1
+  sha256: a66149f6979b511aa53b5122f8124c5aa2978eb3b2e400c8e0fd50980f4cf03e
+transform_order:
+- html_unescape_once
+- NFC
+- unicode_whitespace
+- remove_C0_C1
+- tone_v1
+- RDRSegmenter
+cache:
+  version: segmented_v2
+  path: data/interim/segmented_v2.parquet
+  sha256: 26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518
+  splits:
+  - vispam:train
+  - uit:train
+  - uit:dev
+bridge_version: utf8_java_string_v1

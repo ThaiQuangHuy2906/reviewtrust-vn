@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-07",
+  "scope": "Final D05 local artifact audit",
+  "wheel_built_and_installed_without_dependencies": true,
+  "wheel_sha256": "7b72d0f798f62454b2e1092eb5b09d7938d87381eec16fd58ba8ab84b461b485",
+  "imported_installed_package": true,
+  "wheel_has_exact_current_python_sources": true,
+  "wheel_contains_no_corpus_or_weights": true,
+  "explicit_artifact_config_verified": true,
+  "source_hashes_verified": true,
+  "cache_rows": 23181,
+  "exact_permitted_key_population": true,
+  "all_guard_descriptions_present": true,
+  "old_unicode_cache_rejected": true,
+  "installed_wheel_java_unicode_passed": true,
+  "raw_backbone_paths_passed": true,
+  "cache_sha256": "26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518",
+  "passed": true
+}

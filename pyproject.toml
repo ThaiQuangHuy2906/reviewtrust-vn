@@ -11,6 +11,7 @@ requires-python = ">=3.11,<3.14"
 dependencies = [
   "pandas==3.0.5", "numpy==2.4.6", "scikit-learn==1.9.1", "scipy==1.17.1",
   "lightgbm==4.7.0", "pyyaml==6.0.3", "safetensors==0.8.0", "py_vncorenlp==0.1.4",
+  "pyarrow==26.0.1",
 ]
 
 [project.optional-dependencies]
@@ -40,7 +41,7 @@ python_version = "3.11"
 strict = true
 
 [[tool.mypy.overrides]]
-module = ["pandas.*", "yaml.*", "sklearn.*"]
+module = ["pandas.*", "yaml.*", "sklearn.*", "pyarrow.*", "py_vncorenlp.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

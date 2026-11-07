@@ -1,5 +1,57 @@
 # Changelog
 
+## Unreleased — 2026-11-07 (D05 final acceptance audit)
+
+### Added
+
+- Minh's confirmation of D05 local completion and a final audit with no new critical finding in the checked scope.
+- Evidence from an isolated wheel installation: current source files, external config loading, Java Unicode, exact permitted cache keys and rejection of the old Unicode cache.
+- A separate final validation record. Runtime code, dependency pins, cache bytes and scientific gates did not change in this review.
+
+## Unreleased — 2026-11-07 (D05 Java Unicode correction and hands-on demo)
+
+### Fixed
+
+- The pinned Python/Java bridge truncated supplementary Unicode in the Java String text constructor. An explicit UTF-8 byte constructor preserves emoji and other supplementary characters.
+- Segmenter v2 records the bridge version and rejects old cache metadata. The corrected cache replaces 4,317 affected fields, with all 23,181 official rows preserved.
+- The original cache, sidecar and config remain in a private archive. Earlier aggregate validation snapshots remain historical evidence, superseded for Unicode acceptance.
+
+### Added
+
+- Real-Java tests for supplementary emoji, ZWJ, musical symbols and CJK characters. Aggregate verification checks all 37,465 permitted source fields.
+- `scripts/demo_preprocessing.py` and self-written examples for normalization, clauses/offsets, containment, windows, cache and actual Java backbone preparation.
+- Hands-on commands in the preprocessing guide and new evidence under `reproducibility/d05/`. D-66 records the correction and cache lifecycle.
+
+## Unreleased — 2026-11-07 (D05 correctness review)
+
+### Fixed
+
+- Segmenter configuration now rejects missing wseg fingerprints, malformed hashes and a transform order that the implementation does not execute.
+- Tone normalization caches parsed tables by their bytes. A changed file cannot silently reuse an old table from the same path.
+- Backbone preparation and cache generation use the tone table verified by the selected Segmenter configuration, with a digest check on each use.
+- Explicit configurations in a relocated `configs/text/` tree resolve relative resources from that artifact root, independently of the installed wheel location.
+
+### Added
+
+- Regression tests for these failures and a synthetic cache build with all 23,181 permitted row keys. The review also checked 16,953 synthetic HTML and Unicode cases.
+- D-65 and a separate review validation record. The original private cache and the 2026-11-06 validation snapshot retain their bytes.
+
+## Unreleased — 2026-11-06 (D05 shared preprocessing)
+
+### Added
+
+- Shared `project_light_v2` normalization, raw-offset maps, tone normalization, backbone paths, word windows, copy containment and evidence clauses.
+- A locked, hash-verified `py_vncorenlp==0.1.4` wrapper and private Parquet cache v2. The cache contains only ViSpamReviews Train and UIT-ViSD4SA Train/Dev.
+- Pinned VnCoreNLP resources and the upstream tone table. PyArrow 26.0.1 supplies Parquet support without changes to existing pins.
+- Synthetic regression tests, a real Java test and aggregate cache/tokenizer evidence in `reproducibility/d05/`.
+- A preprocessing guide for Minh and Huy, including cache integrity checks and Kaggle paths.
+
+### Changed
+
+- Current status, roadmap, implementation instructions and affected guides now describe D05 local evidence. Scientific rules and earlier validation snapshots retain their meaning.
+- D-64 records resource, dependency and cache choices. The handoff distinguishes local checks from CI, merge and group gates.
+- The documentation review records the four private fold files absent on this machine and the Windows JVM startup diagnostic. Neither observation changes a frozen hash.
+
 ## Unreleased — 2026-11-02 (Simpler collaboration workflow)
 
 ### Changed

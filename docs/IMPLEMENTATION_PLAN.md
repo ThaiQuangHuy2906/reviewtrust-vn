@@ -1,6 +1,6 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 02/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 07/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
 
 **Trạng thái sau Week 5:** phần việc của Huy đã được merge vào `main` qua PR #85; PR #86 bổ sung hồ sơ bàn giao. D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã có bằng chứng. D05, phần còn lại của B01 và các gate của nhóm giữ trạng thái trong [PROJECT_STATUS](PROJECT_STATUS.md). Mục 9.2 là lịch hiện hành theo người; các mục công việc bên dưới mô tả phạm vi và cách thực hiện.
 
@@ -231,7 +231,7 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 
 Mỗi notebook Kaggle chỉ có bốn khối, không có logic riêng:
 
-1. **Cài đặt:** `pip install --no-deps /kaggle/input/viettrust-code/reviewtrust-<phiên-bản>-py3-none-any.whl` rồi `pip install -r /kaggle/input/viettrust-code/requirements-kaggle.txt` (chỉ các gói cần ghim thêm: `transformers`, `tokenizers`, `sentencepiece`, `safetensors`, `pyyaml` và **`scikit-learn==1.9.1`**; **không** cài lại `torch`, `numpy`, `pandas` của Kaggle để không làm hỏng môi trường GPU). In và ghi vào `RunRecord` phiên bản thực tế của `torch`, `transformers`, `numpy`, `scikit-learn`, loại GPU; dừng nếu `sklearn.__version__ != "1.9.1"`. Fold manifest được đọc từ tệp, nhưng phần tách early stopping (`inner_split`) được sinh lại lúc chạy bằng `train_test_split`/`StratifiedGroupKFold`, và phiên bản khác có thể chia khác (ML_SPEC §5.1, §5.4), nên phải ghim scikit-learn giống máy cá nhân (nếu gói này kéo theo nâng `numpy`/`scipy`, ghi phiên bản thực tế; không ép hạ cấp). Kaggle **không chạy tách từ**: văn bản đã tách cho PhoBERT đọc từ cache `segmented_v2` trong `viettrust-data` (việc D05, bước 5), nên không cần Java hay `py_vncorenlp` trên Kaggle.
+1. **Cài đặt:** `pip install --no-deps /kaggle/input/viettrust-code/reviewtrust-<phiên-bản>-py3-none-any.whl` rồi `pip install -r /kaggle/input/viettrust-code/requirements-kaggle.txt` (chỉ các gói cần ghim thêm: `transformers`, `tokenizers`, `sentencepiece`, `safetensors`, `pyyaml`, `pyarrow==26.0.1` và **`scikit-learn==1.9.1`**; **không** cài lại `torch`, `numpy`, `pandas` của Kaggle để không làm hỏng môi trường GPU). In và ghi vào `RunRecord` phiên bản thực tế của `torch`, `transformers`, `numpy`, `scikit-learn`, loại GPU; dừng nếu `sklearn.__version__ != "1.9.1"`. Fold manifest được đọc từ tệp, nhưng phần tách early stopping (`inner_split`) được sinh lại lúc chạy bằng `train_test_split`/`StratifiedGroupKFold`, và phiên bản khác có thể chia khác (ML_SPEC §5.1, §5.4), nên phải ghim scikit-learn giống máy cá nhân (nếu gói này kéo theo nâng `numpy`/`scipy`, ghi phiên bản thực tế; không ép hạ cấp). Kaggle **không chạy tách từ**: văn bản đã tách cho PhoBERT đọc từ cache `segmented_v2` trong `viettrust-data` (việc D05, bước 5), nên không cần Java hay `py_vncorenlp` trên Kaggle.
 2. **Cấu hình:** đọc YAML từ `viettrust-code/configs/`, đặt đường dẫn dữ liệu `/kaggle/input/viettrust-data/`, đầu ra `/kaggle/working/`.
 3. **Chạy:** gọi `run_cv(...)` hoặc `refit_full_train(...)`; hàm tự lưu checkpoint mỗi epoch vào `/kaggle/working/checkpoints/<run_id>/` và chạy tiếp nếu thấy checkpoint.
 4. **Lưu:** dự đoán `.npz`, `RunRecord` JSON, nhật ký huấn luyện vào `/kaggle/working/outputs/`; bấm "Save Version" rồi tạo phiên bản mới của dataset `viettrust-artifacts` từ output.
@@ -419,9 +419,9 @@ kiểm đúng các số trong DATA_SPEC §5.1, §6 (1.637 nhóm/1.684 sản ph�
 
 #### D05 · Tiền xử lý · SV2 · TT
 
-**D-38 đã chốt 30/10/2026:** triển khai `project_light_v2`: `html.unescape` đúng một lần cho review và mô tả, rồi các bước cũ. D05 vẫn chưa triển khai. Giữ văn bản thô và nhóm sản phẩm đã đóng băng; ghi phiên bản v2 trong cache/run/bundle, không dùng lại cache v1 dưới tên v2. Bản đồ offset của mệnh đề phải tính cả bước giải mã entity.
+**D-38 đã chốt 30/10/2026:** `project_light_v2` giải mã `html.unescape` đúng một lần cho review và mô tả, rồi các bước cũ. D05 đã triển khai ngày 06/11/2026. Giữ văn bản thô và nhóm sản phẩm đã đóng băng; ghi phiên bản v2 trong cache/run/bundle, không dùng lại cache v1 dưới tên v2. Bản đồ offset của mệnh đề tính cả bước giải mã entity.
 
-**Trạng thái (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 của `text/normalize.py` (`project_light_v1` bước 1–3, `has_letter`, bỏ dấu), `text/copy_signal.py`, `text/informal.py` đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. `text/informal.py` và bước bỏ dấu không thuộc D05: chúng phục vụ việc đếm độ phủ và N18 (D-37, ML_SPEC §11).
+**Trạng thái (07/11/2026):** Minh xác nhận hoàn thành D05 sau sửa Unicode D-66. Code, Java thật, cache v2 và wheel cài tách biệt có bằng chứng local trong [hồ sơ D05](../reproducibility/d05/README.md). Chưa push, CI hoặc merge. Cách chạy và giao diện cho Huy nằm trong [hướng dẫn tiền xử lý](PREPROCESSING_VI.md). Bản làm sớm v1 vẫn ở tag `archive/pre-rollback-e13f25d`. `text/informal.py` và bước bỏ dấu không thuộc D05; chúng phục vụ việc đếm độ phủ và N18 (D-37, ML_SPEC §11).
 
 1. `text/normalize.py` (`project_light_v2`: giải mã entity rồi bước 1–3, `tone_normalize`, `has_letter`), `text/segment.py`, `text/units.py`, `text/windows.py`, `text/copy_signal.py`, `text/clauses.py` theo bảng 4.2.
 2. `Segmenter`: tải jar và mô hình VnCoreNLP từ commit cố định, kiểm SHA-256, chỉ nạp `wseg`, đường dẫn tuyệt đối, khóa luồng; ghi phiên bản và hash vào `configs/text/segmenter.yaml`.
@@ -430,7 +430,7 @@ kiểm đúng các số trong DATA_SPEC §5.1, §6 (1.637 nhóm/1.684 sản ph�
 5. `scripts/presegment.py` và `CachedSegmenter` trong `text/segment.py`: tách từ **một lần trên máy** (có Java) cho văn bản PhoBERT cần (review và mô tả ViSpamReviews, bình luận UIT-ViSD4SA), ghi `data/interim/segmented_v2.parquet` (khóa `row_id`, văn bản đã tách; không bao giờ commit) kèm SHA-256 và phiên bản segmenter vào `configs/text/segmenter.yaml`. Bây giờ chỉ làm ViSpamReviews Train và UIT-ViSD4SA Train/Dev; Dev/Test, VietTrust-Live và các phép biến đổi độ bền trên Test làm ở tuần 11, ngay trước E02 (mục 6.3). `CachedSegmenter` báo lỗi khi thiếu khóa, không tự tách. Test: kết quả của `CachedSegmenter` trùng `Segmenter` trên câu tự viết.
 
 **Kiểm tra:** các ca trong SYSTEM_SPEC §8 dòng "Unit — text"; `project_light_v2` giải mã entity đúng một lần, giữ emoji và chuỗi ZWJ; chuỗi NFD thành NFC; ký tự điều khiển bị bỏ; mệnh đề tách trước "nhưng", "tuy nhiên", "mà", "song". Kiểm offset sau entity, NFD và khoảng trắng cùng xuất hiện; nhãn gốc không bị sửa.
-**Xong khi:** test xanh; `pytest -m java` xanh trên máy có Java.
+**Xong khi:** test xanh; `pytest -m java` xanh trên máy có Java; tài nguyên đúng hash và cache v2 của ba split được phép đã kiểm. Kết quả local không thay CI, merge hoặc gate của nhóm.
 
 **Câu lệnh cho AI:**
 

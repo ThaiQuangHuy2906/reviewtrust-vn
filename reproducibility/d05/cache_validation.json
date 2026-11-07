@@ -1,0 +1,39 @@
+{
+  "cache_rows": 23181,
+  "cache_sha256": "7d258748dbae48e300cf3171d8c895d08ea0b35cf9405460d6f7b64836d0aec9",
+  "cache_version": "segmented_v2",
+  "empty_step3_fields": 0,
+  "held_out_preprocessing": false,
+  "manifest_hashes": {
+    "viettrust_anchor.json": "4a509cbc2147c6d81075ca5e8c1f6f0f9aa5ddfa944c91b24776796dfb9e78b3",
+    "viettrust_eval.json": "bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d",
+    "viettrust_swap.json": "48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f"
+  },
+  "manifest_hashes_unchanged": true,
+  "preprocess_version": "project_light_v2",
+  "review_clauses": 97356,
+  "round_trip_verified_fields": 37465,
+  "rows_by_split": {
+    "uit:dev": 1112,
+    "uit:train": 7785,
+    "vispam:train": 14284
+  },
+  "segmented_fields": 37465,
+  "source_hashes": {
+    "data/dev.jsonl": "b6c423509120eaa3e00e650c095fb8f05a55910e72cf6fdf3f7e502f1c5c12d0",
+    "data/test.jsonl": "81a4620c9551e6994cda0d55887ee8871e5733c9a62d31f240674050ba7d9e92",
+    "data/train.jsonl": "5c958ea9fea7ce200851d8e358596f98f423c6f80850e348772e820cda76c7a3",
+    "full_meta_data.zip": "c2f6e3285cc9efe38ef8cbb9e3860eb7bdb027e4b64fec18f8974ebaa4554f01",
+    "full_meta_data.zip:full_meta_data/preprocessed/dev.csv": "c2b7fe1f65dcd4c1777f7bda545938734e4fe2324e948f308a92e4d8eb5cea29",
+    "full_meta_data.zip:full_meta_data/preprocessed/test.csv": "38a1bddb246d511098d98db798f79252e0d29e098be6be7b780e0e9ea66c38d1",
+    "full_meta_data.zip:full_meta_data/preprocessed/train.csv": "4513d5228fb24f49cf7153864846f9243224e3cc6f8f0625da617a698f0d32cc",
+    "vispamdetection_dataset.zip": "8a996af1150dacef142587c118abc03d7fa54111bdc8cf60bfef6e38351a1e55",
+    "vispamdetectionv2.zip": "e1d2f7a89000de7d7df005562d8bdc090d581c4c4d51ed58ab59899d3da6eb67",
+    "vispamdetectionv2.zip:dev.csv": "41590b19b7fce166e67847007cd33c049b786d303221373b6c32896b7df9cf8b",
+    "vispamdetectionv2.zip:test.csv": "9ad8343ba356d5140f0445f6502ac476b97fff25bfd36eae0515fe6728612f97",
+    "vispamdetectionv2.zip:train.csv": "a1e4e6345a51056a53db09c4fa904a8485379f4fea68e7eda99a2da66ad98855"
+  },
+  "source_hashes_verified": true,
+  "training_or_model_evaluation": false,
+  "unique_segmentation_inputs": 24792
+}

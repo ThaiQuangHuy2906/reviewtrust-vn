@@ -1,0 +1,48 @@
+{
+  "phobert": {
+    "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+    "tokenizer": "PhobertTokenizer",
+    "passed": true,
+    "synthetic_only": true,
+    "unicode_input_verified": true,
+    "windows_total": 9,
+    "windows_used": 4,
+    "token_coverage": 0.41435185185185186,
+    "tokenizer_hashes": {
+      "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+      "config.json": "71df79a67a65b1ee472938d0dff77297c0d77e20fef1af41e0013b1d384efb0d",
+      "tokenizer.json": "70ca5afd1c45f0481a73372cc1c2b6dae7acf2f15931ba3c81e2ac044ffe63ef",
+      "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    }
+  },
+  "visobert": {
+    "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+    "tokenizer": "XLMRobertaTokenizer",
+    "passed": true,
+    "synthetic_only": true,
+    "unicode_input_verified": true,
+    "windows_total": 15,
+    "windows_used": 4,
+    "token_coverage": 0.22555555555555556,
+    "tokenizer_hashes": {
+      "config.json": "99f4bc7d491384004a7b9798a7c37a3f8c8c33e566cbb70dd7241acd1211a4fe",
+      "sentencepiece.bpe.model": "02aaf05cda4db99e86b7c76eba6258867ce4d043da0fed19c87a7d46c8b53a65"
+    }
+  },
+  "bamibert": {
+    "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+    "tokenizer": "TokenizersBackend",
+    "passed": true,
+    "synthetic_only": true,
+    "unicode_input_verified": true,
+    "windows_total": 15,
+    "windows_used": 4,
+    "token_coverage": 0.2376182526432944,
+    "tokenizer_hashes": {
+      "config.json": "353049455318fb3fcdc42f4e275211834809143eeb67b5728d4eff556be05d5f",
+      "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+      "tokenizer.json": "183448efae14b63980e4000b292eee87a60459e2fd8190d5969691512cdb5fe6",
+      "tokenizer_config.json": "bfbeb28d815cf0debebd2131d2f75f3507e7f0b6df627b069721b31468779f69"
+    }
+  }
+}
