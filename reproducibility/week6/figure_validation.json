@@ -1,0 +1,14 @@
+{
+  "figures": {
+    "docs/figures/train_category_class.png": "2582cec79493a27f4eb8c908194a5e7c1db3d7db1cd17caf7bb52d65dc7c7864",
+    "docs/figures/train_class_distribution.png": "f8dae1f361287955818d6b3eb0865c62bbab558677fdb75132862a71d7d549ca",
+    "docs/figures/train_copy_containment.png": "ed18cb393f6e35f2eb0536a93cb7e8456c18cba4a1caa6d68a20c3a78b2d82f6",
+    "docs/figures/train_lengths_by_class.png": "bbcca7df0977f43a06bee30bdb2f108ce15903550801ebc1c9db921635d5044d",
+    "docs/figures/train_ngrams_by_class.png": "5df63ca9bb97a9d9e47d793c8957098c05b233ef49aa57bdaae482b89ea8bc0d",
+    "docs/figures/train_platform_class.png": "ce0f7b0f76deb02de27a3e5fa64ab211071f9b2113de5d649902f995681814ad",
+    "docs/figures/train_reviews_per_product.png": "3a17c2d051ee9790945873fe449cca36a2bfb18d8bb7bc32e6539b7804ffd6c1",
+    "docs/figures/uit_train_aspect_polarity.png": "7f295761762a1be626af5e842b5cfef2fe088d771013baa541a269a79da7f87c"
+  },
+  "raw_examples_saved": false,
+  "visual_review": "PASS: all eight aggregate figures inspected; corrected long category labels and title cropping"
+}

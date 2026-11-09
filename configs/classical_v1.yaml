@@ -1,0 +1,6 @@
+version: classical_v1
+seed: 42
+C_grid: [0.5, 1.0, 2.0]
+models: [M0, M1, M1w, M2, M2w, M3]
+preprocess_version: project_light_v2
+m1c_C: selected_M1

@@ -94,7 +94,9 @@ Chuẩn hóa thay xuống dòng bằng khoảng trắng. Bản đồ offset gi�
 
 ## 5. Giới hạn bàn giao
 
-Chưa chạy huấn luyện, đánh giá mô hình hoặc D07. Chưa mở rộng cache sang ViSpamReviews Dev/Test, UIT Test hoặc VietTrust-Live. Bốn fold manifest không có trong `data/manifests/` của máy này. Huy/nhóm cần khôi phục bản riêng tư đúng hash trước khi chạy CV, theo hướng dẫn dữ liệu hiện hành. D05 không tạo lại chúng và không sửa quy tắc nhóm D-23.
+Lượt D05 chưa chạy mô hình hoặc D07. Cache chưa mở rộng sang ViSpamReviews Dev/Test, UIT Test hoặc VietTrust-Live. Khi kiểm D05, máy Minh thiếu bốn fold manifest; máy Huy đã kiểm đủ bốn bản đúng hash trong Week 6. Không tạo lại manifest đóng băng. Trạng thái huấn luyện hiện hành nằm ở [PROJECT_STATUS](PROJECT_STATUS.md).
+
+**Windows và đường dẫn Unicode (D-73):** khi đường dẫn nguồn chứa ký tự ngoài ASCII hoặc khoảng trắng, wrapper đưa riêng ba tài nguyên Java công khai đã kiểm hash vào thư mục tạm có tên ASCII, định danh theo hash. Mỗi tệp staging được kiểm lại; không sửa đường dẫn cấu hình nguồn, hash hoặc văn bản. Nếu thư mục tạm cũng không phù hợp, đặt `TMP` tới một thư mục ASCII không có khoảng trắng trước khi chạy. Không chuyển corpus vào thư mục staging này.
 
 Trên Windows này, pytest in chẩn đoán `access violation` trong lúc khởi tạo PyJNIus/JVM, nhưng test hoàn tất với mã thoát 0. Lượt tạo cache ngoài pytest không in chẩn đoán đó. Hồ sơ D05 giữ hiện tượng này và kết quả chạy, không đổi pin để che nó.
 

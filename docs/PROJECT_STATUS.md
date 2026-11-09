@@ -1,14 +1,16 @@
 # Trạng thái triển khai VietTrust
 
-**Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 07/11/2026 · **Nhánh D05 của Minh:** `feature/shared-text-preprocessing`.
+**Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 10/11/2026 · **Nhánh Week 6 của Huy:** `feature/week-six-reviewguard`.
 
-**D05 đã triển khai và kiểm local:** Minh hoàn thiện tiền xử lý v2, tài nguyên Java ghim hash và cache riêng tư 23.181 dòng. [Hồ sơ D05](../reproducibility/d05/README.md) ghi từng nhóm kiểm và giới hạn. Lượt này chưa push, chưa có CI hoặc merge. Không tự đóng G0/G1 hoặc công việc khác.
+**D05 đã tích hợp:** [PR #89](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/89) đã merge vào `main` tại `51359d9` ngày 07/11/2026. Hai check `test` và `validate` trên commit merge thành công. [Hồ sơ D05](../reproducibility/d05/README.md) giữ các snapshot local trước bàn giao; các trường chưa push/CI/merge trong snapshot mô tả thời điểm đó.
+
+**Week 6 của Huy đang triển khai local (D-72/D-73):** môi trường đã cài theo lock; cache D05 tái lập trên máy Huy có 23.181 dòng, đúng hash đã đăng ký. Đã bổ sung B01, code CV cổ điển, code neural/timing và công cụ A03. EDA có tám hình tổng hợp đã kiểm trực quan. [Bằng chứng G0 local](../reproducibility/week6/g0_evidence.json) ghi đủ kiểm nguồn, fold và EDA trước khi chạy baseline; chưa tuyên bố nhóm đã ký nghiệm thu G0/G1. Phạm vi và phần còn chờ nằm trong [checklist Week 6](../reproducibility/week6/README.md).
 
 **Rà soát D05 ngày 07/11:** đã sửa kiểm cấu hình thiếu hash/thứ tự xử lý, cache bảng thanh điệu cũ, đường dùng bảng theo cấu hình đã chọn và đường dẫn khi chuyển cây artifact (D-65). Kết quả mới nằm trong `reproducibility/d05/review_validation.json`; giữ snapshot kiểm ngày 06/11 và cache thật. Việc khác và gate của nhóm không đổi.
 
 **Sửa Unicode D-66 trong lượt demo ngày 07/11:** test trực tiếp phát hiện emoji hỏng sau Java. Đã sửa bridge UTF-8 và tạo lại cache bằng `segmenter_v2`. Kiểm Unicode trên 37.465 trường đạt; cache cũ được lưu riêng trong archive. Bằng chứng hiện hành ở `unicode_cache_validation.json`, `unicode_integrity_check.json` và `demo_validation.json` trong hồ sơ D05; các kết quả D-65 phía trên là lịch sử trước sửa Unicode. [Hướng dẫn tiền xử lý](PREPROCESSING_VI.md) có các lệnh tự thử.
 
-**Minh xác nhận D05 hoàn thành ngày 07/11:** lượt rà cuối chưa phát hiện lỗi nghiêm trọng mới trong phạm vi đã kiểm. Wheel đã build, cài tách biệt và chạy Java/cache với config tường minh; cache có đúng tập khóa của ba split, cache Unicode cũ bị từ chối. Bằng chứng ở `final_artifact_audit.json` và `final_validation.json` trong hồ sơ D05. Đây vẫn là nghiệm thu local, chưa có CI hoặc merge cho D05. Chẩn đoán JVM Windows và việc thiếu fold file trước CV giữ giới hạn đã ghi.
+**Minh xác nhận D05 hoàn thành ngày 07/11:** wheel, Java/cache và cache Unicode cũ có kiểm local trong `final_artifact_audit.json` và `final_validation.json`. Bằng chứng Git mới hơn là PR #89 phía trên. Máy Minh thiếu bốn fold trong lượt D05; máy Huy có đủ bốn tệp đúng hash. D-73 sửa hai ranh giới đường dẫn Unicode trên máy Huy, giữ nguyên pin và đầu ra cache.
 
 **Huy đã hoàn thành phần việc Week 5 và kết quả đã được merge vào `main`:** D03, D04, phần bắt đầu B01, quyết định D-38 cùng nhóm, kiểm Kaggle và vòng thử Label Studio. [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85) đã merge tại commit `b2e53a4` theo yêu cầu của Huy. Hai workflow `ci` và `docs` trên commit merge đều thành công. Bằng chứng commit, merge và CI nằm trong [delivery.json](../reproducibility/week5/delivery.json). Chưa xác nhận G0/G1 của nhóm.
 
@@ -24,11 +26,17 @@ Tài liệu này tổng hợp trạng thái và bằng chứng. Các quy tắc k
 | D02 — Khung package và CI | Đã ghi nhận hoàn thành qua PR #81 ngày 30/10/2026 | ROADMAP ghi CI trên `main` ở commit `a306ee61`. CI cho kết quả Week 5 được ghi riêng theo commit bàn giao |
 | D03 — Loader và nhóm sản phẩm | Hoàn thành kiểm local | Hash nguồn, schema, số tổng hợp và test dữ liệu thật qua. Giữ văn bản gốc, dòng, nhãn và chia tập |
 | D04 — Bốn fold manifest | Hoàn thành kiểm local | Tái lập hai lần vào thư mục tạm; bốn hash và supports khớp. Manifest gốc và `folds.md` giữ nguyên byte |
-| B01 — Hàm đánh giá | Đạt phần bắt đầu của Week 5 | Đã có metric phân loại, xác suất, cặp và khía cạnh. Calibration, bootstrap, Holm, Wilson và evidence hit còn thuộc phần Week 6 |
+| B01 — Hàm đánh giá | Đã bổ sung và kiểm local trong Week 6 | Calibration, bootstrap theo cụm, Holm, Wilson và evidence hit có regression bằng dữ liệu giả. Không fit temperature trên Dev thật |
 | D-38 — Hợp đồng tiền xử lý | Nhóm đã chốt `project_light_v2` | D05 đã triển khai quyết định này. Không đổi dữ liệu thô hoặc nhóm D-23 |
-| D05 — Tiền xử lý dùng chung | Đã triển khai và kiểm local ngày 06/11 | Module text, Java thật, cache v2 và ba tokenizer ghim revision đã được kiểm. Cache chỉ gồm ViSpamReviews Train và UIT Train/Dev. Bằng chứng trong `reproducibility/d05/` |
+| D05 — Tiền xử lý dùng chung | Đã merge qua PR #89 | Cache trên máy Huy tái lập đúng hash ở `reproducibility/week6/cache_validation.json`; giữ nguyên ba split cho phép |
+| D06 — EDA Train | Đã tạo và kiểm trực quan local | Tám hình tổng hợp trong `docs/figures/`; notebook sạch output. N-gram lọc Eval/Anchor; không lưu ví dụ thô |
+| B02/B03 — Baseline | Đã chạy xong local trên Train | [Bảng CV](../reproducibility/metrics/classical_cv.json): M2w tốt nhất, `C=0.5`; M1c dùng `C=2` của M1. OOF riêng tư; M1 đã fit toàn Train để bàn giao tích hợp |
+| N01/N02 — Neural và thời gian | Đã có bằng chứng hoàn tất cả hai theo notebook Huy xuất ngày 07/11 | N01: macro-F1 0,737693 trên một fold M4/PhoBERT. N02: đủ năm epoch timing trên CUDA/Tesla T4; D-75 giữ Target 97 fit với dự toán 39,809 giờ so với khoảng 48,533 giờ còn lại do Huy báo. Chưa chọn backbone hoặc nghiệm thu nhóm. [Bằng chứng](../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75) |
+| Hồ sơ gốc N02 | Đã tải và kiểm độc lập gói JSON ngày 07/11 | ZIP 17.419 byte, đủ 12 JSON; năm config/result khớp registry, hash nguồn/fold/config và code. Số đo ZIP khác snapshot notebook cũ; giữ hai nguồn riêng, D-75 ghi đối chiếu. Không cần ZIP checkpoint/cache timing |
+| A03 — Hiệu chỉnh gán nhãn | Hoàn tất; Huy xác nhận đã thảo luận khác biệt ngày 07/11 | [Agreement](../reproducibility/agreement.md): F1 với nhãn UIT của SV1 là 0,883721; SV2 là 0,827815. Cả hai đạt ngưỡng 0,7; không cần vòng hai. Giữ nguyên nhãn và số đo |
+| A04 — Gán nhãn dev | 10/11: đã nhập lượt SV1 của Huy từ Excel vào project 3/4/5; đủ 84 aspect, 10 type và 168 match | 310 span khớp văn bản gốc; ba JSONL qua importer, giữ nhãn do Huy cung cấp. [D-76](../reproducibility/decisions.md#d-76--import-huys-independently-annotated-a04-workbook) ghi nguồn và kiểm kỹ thuật. Còn SV2, agreement trước thống nhất và bộ adjudicated; chưa đóng A04 chung |
 | Label Studio — Vòng thử của Huy | Hoàn thành kiểm công cụ | Export từ UI nhập lại đủ năm câu tự viết, gồm emoji, NFD, nhiều cặp và kết quả rỗng. Không phải nhãn corpus hoặc kết quả hiệu chỉnh A03 |
-| Label Studio — Giao diện gọn D-60 | Đã tạo và kiểm preview/tương tác | Bundle `week5_compact.SV1` dùng cùng `guided_v2`. Chưa có xác nhận Huy đã dán giao diện này vào project đang dùng |
+| Label Studio — Giao diện gọn D-60 | Đã tạo và kiểm preview/tương tác; lượt calib Week 6 đã nhập thành công | Bundle `week5_compact.SV1` dùng cùng `guided_v2`. Chưa xác nhận áp dụng vào project thử Week 5; project calib Week 6 dùng bundle riêng đã kiểm |
 | Kaggle — GPU, Internet và notebook riêng tư | Đã qua theo bằng chứng và xác nhận của Huy | Python 3.13.15, PyTorch 2.11.0+cu128, Tesla T4; CUDA, phép tính GPU và HTTPS đều qua. Huy xác nhận Save/Stop và Private ngày 01/11/2026. Trợ lý chưa kiểm trực tiếp tài khoản; tương thích phụ thuộc dự án còn kiểm ở N01 |
 | Commit/push, PR và merge của Week 5 | Đã tích hợp vào `main` theo yêu cầu Huy | PR #85 đã merge tại `b2e53a4`. Nội dung commit merge khớp nhánh đã kiểm; `ci` và `docs` của commit merge đều thành công. Hồ sơ bàn giao phân biệt CI của commit triển khai, PR và `main` |
 
@@ -38,29 +46,27 @@ Bằng chứng tổng hợp nằm trong [checklist Week 5](../reproducibility/we
 
 | Phần còn lại | Người hoặc phạm vi | Thời điểm và phụ thuộc |
 |---|---|---|
-| Áp dụng XML giao diện gọn | Huy, nếu chưa áp dụng | Là cải tiến bổ sung. Giữ năm task và annotation đã xong; không import hoặc gán lại |
-| Hoàn tất B01; B02, B03; D06; N01, N02 | Huy, Week 6 | Theo điều kiện và thứ tự của kế hoạch; các bước chạy mô hình phải qua gate tương ứng |
+| Áp dụng XML giao diện gọn cho project thử Week 5 | Huy, nếu chưa áp dụng | Là cải tiến bổ sung. Project calib Week 6 đã dùng bản gọn. Giữ năm task và annotation Week 5; không import hoặc gán lại |
+| Bàn giao B02/B03 và M1 | Huy → Minh, Week 6 | CV và M1 arrays đã có local; Minh tích hợp theo [hướng dẫn Week 6](WEEK6_HUY_VI.md). Chưa commit/push/CI cho nhánh này |
 | D07 | Huy, Week 6 nếu kịp hoặc Week 7 | Cần D05 và tokenizer ở revision đã ghim |
-| Bàn giao Git của D05 | Minh, khi có yêu cầu | Code và tài liệu đang ở nhánh local. Chưa push, CI hoặc merge |
 | Các việc ReviewInsight/ứng dụng còn lại của Week 6 | Minh | Theo thứ tự và gate của kế hoạch; chưa thực hiện trong lượt D05 |
-| Bốn fold manifest riêng tư thiếu trên máy này | Huy/nhóm quản lý dữ liệu | Khôi phục bản đúng hash trước CV. D05 không tái tạo manifest và không thay D-23 |
-| A03; bắt đầu A04; B06 | Hai người, Week 6 | A03 gán 50 bình luận UIT Train và kiểm với nhãn gốc. Năm câu thử công cụ không thay vòng này |
+| Hoàn tất A04 chung; hoàn thiện và nộp B06 | Hai người, Week 6–7 | A03 và lượt A04 của Huy đã xong. Cần SV2, agreement rồi thống nhất bất đồng theo lịch Week 7. Báo cáo còn phần Minh và chưa có xác nhận đã nộp |
 
 ## 3. Các mốc chưa được xác nhận hoàn thành
 
-- Chưa hoàn tất toàn bộ B01; chưa có bảng kết quả mô hình VietTrust từ đợt Week 5 này.
-- Chưa xác nhận G0 hoặc G1 của nhóm đã đạt. Hoàn thành Week 5 của một người không tự đóng gate của nhóm.
+- B01 đã có triển khai local; kết quả baseline Train, một fold neural smoke và năm số đo N02 đã có. Chưa có vòng chọn neural hoặc số Test.
+- G0 đã có bằng chứng kỹ thuật local; chưa ghi nhận ký nghiệm thu nhóm. G1 còn thiếu ReviewInsight, URL ứng dụng và nghiệm thu nhóm; năm số đo Kaggle đã có.
 - Chưa dùng nhãn ViSpamReviews Dev/Test hoặc UIT Test trong các kiểm dữ liệu thật Week 5. Các đường có nhãn held-out được kiểm bằng dữ liệu giả và trạng thái gate giả lập.
-- Chưa gán nhãn corpus cho A03–A06 trong lượt thử công cụ của Huy. Hướng dẫn gán nhãn vẫn là bản 3.3.0.
-- Chưa kiểm tương thích wheel/phụ thuộc dự án trên Kaggle. Wheel đã ghi trong bằng chứng được build trước D-59/D-60.
-- Chưa xác minh giao diện gọn trên project đã đăng nhập của Huy; preview tách biệt chỉ dùng câu tự viết.
+- A03 hoàn tất theo hai bộ nhãn, điểm agreement và xác nhận đã thảo luận của Huy. Lượt A04 của Huy đã nhập và kiểm kỹ thuật; chưa có bộ SV2 dev để tính agreement hoặc thống nhất. A05/A06 giữ gate và lịch đã đăng ký. Hướng dẫn vẫn là bản 3.3.0.
+- N01/N02 và việc giữ JSON gốc N02 đã có bằng chứng. ZIP metadata được kiểm độc lập; giữ riêng snapshot notebook và số đo ZIP mới. Phần kỹ thuật riêng của Huy trong Week 6 đã đủ bằng chứng; trách nhiệm chung A04/B06 và G0/G1 chưa đóng. D07 có thể sang Week 7. Code Week 6 còn local, chưa commit/push/CI/merge.
+- Chưa quan sát trực tiếp giao diện gọn trên project thử Week 5. Project calib Week 6 dùng bundle gọn riêng và export đã qua kiểm import.
 
 ## 4. Hướng dẫn dùng lại
 
 - [Mở/dừng Label Studio bằng CMD trong VS Code](annotation/CHAY_LABEL_STUDIO_VI.md).
 - [Tạo bundle, export/import nhãn và điều kiện mở tập](annotation/CONG_CU_GAN_NHAN.md).
 - [Quy tắc gán nhãn hiện hành](annotation/HUONG_DAN_GAN_NHAN.md).
-- [Tái kiểm Kaggle GPU/Internet](KAGGLE_SETUP_VI.md).
+- [Các bước Huy còn phải làm trong Week 6](WEEK6_HUY_VI.md); [tái kiểm Kaggle GPU/Internet](KAGGLE_SETUP_VI.md).
 - [Dùng tiền xử lý và cache D05 trên máy/Kaggle](PREPROCESSING_VI.md).
 
 ## 5. Cách đọc tài liệu có ngày cũ

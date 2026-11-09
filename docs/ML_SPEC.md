@@ -1,6 +1,6 @@
 # VietTrust — Machine Learning Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-01. This file specifies the ML protocol. The initial B01 metrics passed local tests with synthetic inputs. Calibration, statistical inference and evidence-hit work remain pending. There is no trained VietTrust model or new model score. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-07. This file specifies the ML protocol. B01 now includes calibration, statistical inference and evidence-hit utilities tested on synthetic inputs. The Week-6 classical runner uses frozen Train CV only. Huy supplied a completed GPU smoke fold and five N02 timings; D-75 records the budget. Neural selection and calibration on real ViSpamReviews Dev remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for actual results and implementation evidence.
 
 This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). The data facts come from [DATA_SPEC](DATA_SPEC.md). The serving behavior comes from [SYSTEM_SPEC](SYSTEM_SPEC.md). The user-facing semantics of routing and claims come from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
 

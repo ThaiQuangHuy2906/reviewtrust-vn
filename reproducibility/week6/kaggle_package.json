@@ -1,0 +1,28 @@
+{
+  "archives": {
+    "viettrust-code.zip": "ad82d774b282827cb2114c1c86e32cd234f48fa79277d08016cccab72ff8ac65",
+    "viettrust-data.zip": "46ceed769569a50bbc763f36d93450dceab21a182c2d909c9d6407162733505f"
+  },
+  "cache_rows": 23181,
+  "code_files": 15,
+  "data_files": 12,
+  "dataset_visibility_required": "Private",
+  "gpu_verified": true,
+  "held_out_storage": "Private bytes only; loading labels remains gated",
+  "previous_code_archive_sha256": "b4b3fd1b1352232467142e06e62eab7f446aae70cc23dc98cd6c95bcce0d1b46",
+  "previous_wheel_sha256": "996175b8e29d4f12316b704fca71fb57733bf20362a53233c65a35f6db5792fb",
+  "repair_decision": "D-69",
+  "uploaded": true,
+  "verification_evidence": {
+    "bundle_id": "ebab17ca090e",
+    "date": "2026-11-07",
+    "decision": "D-70",
+    "notebook": "viettrust-week6-huy.ipynb",
+    "notebook_sha256": "6249318b456660b1d563cec7fd4dc73fd623816e6a4bc8f97cbdfe0a606d9d09",
+    "private_output_zip_independently_verified": false,
+    "remote_account_directly_inspected": false,
+    "source": "user-supplied Kaggle notebook outputs"
+  },
+  "version": "kaggle_package_v1",
+  "wheel_sha256": "ebab17ca090ee0c8051d1334d3a8b4741ceabb8d74c280a3978140d6a3236be4"
+}

@@ -6,6 +6,8 @@ VietTrust 4.2.0 · Hướng dẫn lập 30/10/2026; trạng thái đối chiếu
 
 Đây là kiểm GPU/HTTPS trên runtime có sẵn, chưa phải kiểm tương thích package hoặc phụ thuộc của VietTrust. Trạng thái còn lại và N01 nằm trong [PROJECT_STATUS](PROJECT_STATUS.md). Quyền riêng tư được ghi theo xác nhận của Huy, không phải kiểm trực tiếp tài khoản bởi trợ lý. JSON CUDA xác nhận lượt chạy có quyền dùng GPU; nó không cho biết chi tiết hồ sơ xác minh điện thoại.
 
+**Bước tiếp theo của Week 6:** dùng [hướng dẫn N01/N02](WEEK6_HUY_VI.md#4-chạy-n01n02-trên-kaggle) và `notebooks/kaggle_reviewguard_cv.ipynb`. Bộ code/data đã được chuẩn bị local; lần kiểm GPU Week 5 bên dưới không thay kết quả chạy mô hình và timing Week 6.
+
 ## 1. Đăng nhập và xác minh
 
 1. Mở [Kaggle](https://www.kaggle.com/) trong trình duyệt của Huy. Đăng nhập tài khoản sẽ dùng cho dự án.

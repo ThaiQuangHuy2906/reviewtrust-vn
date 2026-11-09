@@ -503,3 +503,39 @@ Ngày 02/11/2026, Huy yêu cầu bỏ đầu việc T02 và phần cấu hình r
 Phần tiếng Anh mới trong AGENTS, README, PROJECT_SPEC, README bằng chứng, CHANGELOG và D-63 dùng câu ngắn, chủ động và thuật ngữ nhất quán. Phần tiếng Việt áp dụng mục 10 của STE_POLICY_VI. Nhãn áp dụng là `STE-INSPIRED`; không tuyên bố tuân thủ STE đầy đủ.
 
 D-63 thay đổi quy trình cộng tác theo yêu cầu của Huy. Các mục lịch sử về quy trình trước đây không còn là yêu cầu hiện hành. CI và kiểm local tiếp tục chạy; dữ liệu, nhãn, hash, giao thức chọn mô hình và gate khoa học giữ nguyên. Kết quả kiểm sau thay đổi nằm trong D-63.
+
+## 18. Bàn giao Week 6 local (D-72/D-73)
+
+Ngày 07/11/2026, đã rà toàn bộ Markdown được Git theo dõi và các tài liệu mới của Week 6. Cập nhật trạng thái D05 đã merge, B01/D06/B02/B03 có kiểm local và M1 đã fit Train; giữ N01/N02 GPU, A03/A04, công việc ứng dụng của Minh, gate nhóm và B06 ở trạng thái đúng bằng chứng. Các snapshot có ngày trong hồ sơ D05/Week 4/Week 5 và báo cáo dữ liệu cũ được giữ nguyên; ghi chú trạng thái mới hơn dẫn tới PROJECT_STATUS.
+
+Phần tiếng Việt dùng câu trực tiếp, điều kiện rõ và phân biệt code, kiểm local, chạy GPU, CI, merge và nghiệm thu nhóm theo STE_POLICY_VI mục 10. Các đoạn tiếng Anh mới mang nhãn `STE-INSPIRED`; chưa kiểm đủ từ điển hoặc mọi quy tắc STE. Số CV lấy trực tiếp từ artifact tổng hợp. Lần chạy bị dừng, cảnh báo JVM Windows và các kết quả còn thiếu được ghi riêng trong hồ sơ Week 6.
+
+## 19. Kết quả hiệu chỉnh A03
+
+Ngày 07/11/2026, cập nhật trạng thái sau khi nhập đủ 50 câu SV1 và tính agreement hai người. Số F1 và supports lấy từ artifact tổng hợp; phân biệt đạt ngưỡng với việc hai người thảo luận khác biệt chưa được xác nhận. Các đoạn tiếng Anh mới trong README, PROJECT_SPEC, CHANGELOG và bản tóm tắt agreement mang nhãn `STE-INSPIRED`. Phần tiếng Việt áp dụng STE_POLICY_VI mục 10. Không thay hướng dẫn, nhãn, hash, điều kiện khoa học hoặc các snapshot lịch sử.
+
+Ngày 07/11, bổ sung hướng dẫn xác định mount Input cho notebook Kaggle sau lỗi lookup wheel rỗng. Tiếng Anh mới trong CHANGELOG và ghi chú D-72 dùng nhãn `STE-INSPIRED`; tiếng Việt theo mục 10. Phân biệt regression khởi động local với chạy GPU thật; giữ nguyên pin, hash và trạng thái gate.
+
+## 20. Bằng chứng N01 từ notebook Kaggle
+
+Ngày 07/11/2026, đồng bộ trạng thái N01 theo notebook Huy xuất. Phân biệt một fold smoke đã chạy với N02 và nghiệm thu nhóm còn chờ. Số liệu lấy từ output tổng hợp. Giữ nguyên notebook, không thêm file hoặc dữ liệu từng dòng. Tiếng Việt theo mục 10. Tiếng Anh mới mang nhãn `STE-INSPIRED`; hợp đồng khoa học giữ nguyên.
+
+## 21. Sửa notebook và tokenizer theo D-74
+
+Ngày 07/11/2026, cập nhật hướng dẫn sau lỗi N02 có traceback. Tiếng Việt theo mục 10; tiếng Anh mới mang nhãn `STE-INSPIRED`. Phân biệt N01 trước sửa, kiểm CPU tổng hợp và N02 CUDA còn chờ. Sửa quy trình cài đặt, khôi phục ZIP và output theo identity wheel. Bỏ chỉ dẫn chèn cell thủ công đã lỗi thời. Giữ pin, hash dữ liệu, quyền sở hữu và gate khoa học. Xóa output cũ trong hai notebook vì người dùng yêu cầu sửa; không tạo kết quả thay thế.
+
+## 22. Bằng chứng N02 và ngân sách D-75
+
+Ngày 07/11/2026, cập nhật theo notebook timing mới và quota do Huy báo. Giữ nguyên file bằng chứng và output; phân biệt số đo từng epoch, thời gian cache, dự toán ngân sách và hạn mức chưa kiểm trực tiếp. N02 đã hoàn tất; nghiệm thu nhóm, phần Minh và việc nộp B06 còn chờ. Tiếng Việt theo mục 10, tiếng Anh mới mang nhãn `STE-INSPIRED`. Không đổi giao thức, pin, hash dữ liệu, nhãn, lịch hoặc chủ sở hữu; không dùng timing để chọn backbone.
+
+Làm rõ việc lưu output N02: JSON gốc theo ML_SPEC §15 cần được giữ; ZIP checkpoint/cache timing là tùy chọn. Không biến khuyến nghị tải toàn bộ thành điều kiện hoàn thành mới. Giữ nguyên yêu cầu tái hiện và artifact của các thí nghiệm sau; tách trạng thái số đo đã có với JSON gốc chưa kiểm byte độc lập.
+
+Đã nhận và kiểm JSON gốc N02; giữ số đo ZIP và notebook ban đầu thành hai nguồn riêng vì thời gian khác nhau. Huy xác nhận thảo luận A03 đã hoàn tất và A04 chưa bắt đầu. Cập nhật các đoạn trạng thái hiện hành, phân biệt công việc kỹ thuật riêng, việc chung, kiểm local và bàn giao Git. Không biến việc của Minh thành việc của Huy, không đóng B06 hoặc gate nhóm khi thiếu bằng chứng. Giữ nguyên nhãn, số agreement, hợp đồng và snapshot cũ; tiếng Việt theo mục 10, tiếng Anh mới mang nhãn `STE-INSPIRED`.
+
+## 23. Hướng dẫn CMD cho A04 — 09/11/2026
+
+Hướng dẫn hiện có chuyển sang Command Prompt theo môi trường Huy xác nhận. Phân biệt project đã tạo, task đã Submit, export, JSONL đã kiểm và nghiệm thu nhóm. Giải thích nhãn AI có người duyệt theo yêu cầu gán độc lập hiện hành của DATA_SPEC §14.3; không bổ sung quy tắc khoa học. Tiếng Việt theo mục 10, tiếng Anh mới trong CHANGELOG mang nhãn `STE-INSPIRED`. Giữ tên file, ID, số task, lịch và quyền sở hữu; không thay dữ liệu hoặc nội dung guideline 3.3.0.
+
+## 24. Nhập Excel A04 của Huy — 10/11/2026
+
+Phân biệt nguồn nhãn do Huy xác nhận, kiểm định dạng và đối chiếu kỹ thuật với kiểm chất lượng ngữ nghĩa. Ghi đúng phần hoàn tất là lượt SV1; không gọi đó là gold chung hoặc kết quả agreement. Sửa các đoạn trạng thái chưa bắt đầu đã lỗi thời và bỏ bước tạo lại project. Giữ snapshot có ngày cũ, quy tắc độc lập, chủ sở hữu, lịch và gate. Tiếng Việt theo mục 10; tiếng Anh mới trong README, PROJECT_SPEC, CHANGELOG và D-76 mang nhãn `STE-INSPIRED`.

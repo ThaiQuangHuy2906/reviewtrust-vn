@@ -1,0 +1,59 @@
+{
+  "C": 2.0,
+  "artifact_directory": "models/baseline_m1_week6",
+  "calibration_applied": false,
+  "code_commit": "51359d94284045f01eb7ec1073c15a3a9486ee66",
+  "code_dirty": true,
+  "execution_identity": {
+    "lock_sha256": "d295fd2e4381015dfdd9c39b4b06351e94171e8365f0ad6f19f91b244b7f83d6",
+    "python": "3.11.9",
+    "source_files": {
+      "configs/text/segmenter.yaml": "72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba",
+      "configs/text/tone_v1.yaml": "a66149f6979b511aa53b5122f8124c5aa2978eb3b2e400c8e0fd50980f4cf03e",
+      "src/reviewtrust/data/fingerprints.py": "63efe57353a3c4e25fc7bdc49751c74670ed8f23ba62c26abe08130690b1a3a8",
+      "src/reviewtrust/data/groups.py": "b71800fcc52b24fe10703a247e759f41c6d5370cfbf3e6e0ffc6e64840c1d452",
+      "src/reviewtrust/data/manifests.py": "c89a433c998172bcd5284c07c245350a9a122b0a24e43f2f5e437058204632a7",
+      "src/reviewtrust/data/vispam.py": "bd43592aa040f9ef91d14c8a346626d2d14ede7b8976959e93406f6f3528dbee",
+      "src/reviewtrust/evaluation/metrics.py": "d5773ba4b55ec2f10aa0bba96f5416393d9c553de1e382886c994be1fe0e8fbb",
+      "src/reviewtrust/features/handcrafted.py": "f1179b8e176727188f5f467c7c3484eb7fc62f73233f79c52da618b760719ae3",
+      "src/reviewtrust/features/tfidf.py": "753be7a69b347cd5c241f3a0e284297bfa6bd18887349ddbcdae555b62b4e030",
+      "src/reviewtrust/models/classical.py": "1891399d33d31cb3a0fba762f2aaa1c226cb707ac6e71a2f8a1ee77aad97c131",
+      "src/reviewtrust/text/copy_signal.py": "46bd1a98633147e66aaec2a4a4206c2c71b8363da0c6699d687f102d80437ed6",
+      "src/reviewtrust/text/normalize.py": "6783695803a57dae0be21c541e6d5cb419f74b7e066087210513d582fc73c1c7",
+      "src/reviewtrust/text/segment.py": "f1885af08cbd0040b4a0a5d54f2aa92b558a175eb486a90d0d3443a88ba98325",
+      "src/reviewtrust/training/classical.py": "e51f805d0f48e593ff9fab50329d3aadd746e5061b96efeb2e98ed6c8b2c9576",
+      "src/reviewtrust/training/cv.py": "c881c85e077f911315b21057a6f037dde0a1364e3ccdfe69b3fe43bcb9a01650",
+      "src/reviewtrust/training/registry.py": "bb3558a3e4a6db004d3935803395a2842d998fe4afecb485ae4b8d54854832b5",
+      "src/reviewtrust/training/selection.py": "a22ee35e7b6b9418a336cf90696988d1a44c51da9b16996aea51b9c81ab895d6",
+      "src/reviewtrust/training/threading.py": "a9ece430ee0293d2655c200939159439345c736c966a896e63b3b0da86f24c6e"
+    },
+    "source_sha256": "65011e25e35b5da6e44f564166482fd19b146913e0e31af957ed6295f1accc54",
+    "versions": {
+      "lightgbm": "4.7.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "regex": "2026.9.29",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.7.0"
+    }
+  },
+  "files": {
+    "card.json": "6179487bc2c8675f4940957b80a56d5aa7558a1b42cdbeeea73013e767efdcb8",
+    "char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+    "char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+    "coefficients.npy": "77c8dacbcad9fd5e04d0c3ab88986547c4c4ecca019392296030aa1b8db175e3",
+    "intercepts.npy": "42a5efb179ae9cb71b4a2b8b0049a87cf28ba4e5272b5a07e94551801753628c",
+    "word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+    "word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5"
+  },
+  "fit_seconds": 9.139508399999613,
+  "held_out_evaluated": false,
+  "loader_max_absolute_error": 0.0,
+  "loader_parity_rows": 64,
+  "model_id": "M1",
+  "production_release": false,
+  "seed": 42,
+  "train_rows": 14284,
+  "version": "m1_handoff_v1"
+}

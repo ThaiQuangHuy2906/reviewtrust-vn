@@ -1,8 +1,8 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 07/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 10/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
 
-**Trạng thái sau Week 5:** phần việc của Huy đã được merge vào `main` qua PR #85; PR #86 bổ sung hồ sơ bàn giao. D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã có bằng chứng. D05, phần còn lại của B01 và các gate của nhóm giữ trạng thái trong [PROJECT_STATUS](PROJECT_STATUS.md). Mục 9.2 là lịch hiện hành theo người; các mục công việc bên dưới mô tả phạm vi và cách thực hiện.
+**Trạng thái sau Week 5:** phần việc của Huy đã được merge vào `main` qua PR #85; PR #86 bổ sung hồ sơ bàn giao. D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã có bằng chứng. D05 đã merge qua PR #89. B01, D06 và B02/B03 có kết quả local Week 6; N01/N02 và hồ sơ JSON gốc đã kiểm, ngân sách D-75 giữ Target. A03 đã hoàn tất; lượt A04 của Huy đã nhập từ Excel và kiểm đủ 84/168/10 bản ghi. A04 còn bộ nhãn độc lập của Minh, agreement và thống nhất bất đồng. Gate nhóm, B06 và phần Minh còn lại theo [PROJECT_STATUS](PROJECT_STATUS.md); các bước Huy thực hiện tiếp ở [hướng dẫn Week 6](WEEK6_HUY_VI.md). Mục 9.2 là lịch hiện hành theo người; các mục công việc bên dưới mô tả phạm vi và cách thực hiện.
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 
@@ -174,6 +174,8 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 
 ### 4.2 Bảng module
 
+Bảng này giữ giao diện đích cho cả các tuần sau. Trong Week 6, classical CV, B01, mô hình neural và runner smoke/timing đã có code; neural CV để chọn mô hình, refit sau freeze, robustness và ứng dụng vẫn là việc sau. Phạm vi chạy thật và các bước còn chờ nằm trong PROJECT_STATUS và hồ sơ Week 6.
+
 | Module | File | Hàm/lớp công khai (giao diện thống nhất) | Theo đặc tả |
 |---|---|---|---|
 | Dữ liệu ViSpamReviews | `data/vispam.py` | `load_benchmark(repo_dir, splits=("train",), *, with_labels=True, reproduction=False, has_gate=None)` trả DataFrame chuẩn; `load_raw(repo_dir, splits=("train",), *, with_labels=True, has_gate=None)`; `verify_fingerprints(repo_dir)` ném `DataIntegrityError` khi hash lệch. `with_labels=False` dùng cho kiểm cấu trúc held-out; `reproduction=True` chỉ mở cột R1 và ngoại lệ Dev đã đăng ký | DATA_SPEC §2, §3, §5 |
@@ -231,10 +233,10 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 
 Mỗi notebook Kaggle chỉ có bốn khối, không có logic riêng:
 
-1. **Cài đặt:** `pip install --no-deps /kaggle/input/viettrust-code/reviewtrust-<phiên-bản>-py3-none-any.whl` rồi `pip install -r /kaggle/input/viettrust-code/requirements-kaggle.txt` (chỉ các gói cần ghim thêm: `transformers`, `tokenizers`, `sentencepiece`, `safetensors`, `pyyaml`, `pyarrow==26.0.1` và **`scikit-learn==1.9.1`**; **không** cài lại `torch`, `numpy`, `pandas` của Kaggle để không làm hỏng môi trường GPU). In và ghi vào `RunRecord` phiên bản thực tế của `torch`, `transformers`, `numpy`, `scikit-learn`, loại GPU; dừng nếu `sklearn.__version__ != "1.9.1"`. Fold manifest được đọc từ tệp, nhưng phần tách early stopping (`inner_split`) được sinh lại lúc chạy bằng `train_test_split`/`StratifiedGroupKFold`, và phiên bản khác có thể chia khác (ML_SPEC §5.1, §5.4), nên phải ghim scikit-learn giống máy cá nhân (nếu gói này kéo theo nâng `numpy`/`scipy`, ghi phiên bản thực tế; không ép hạ cấp). Kaggle **không chạy tách từ**: văn bản đã tách cho PhoBERT đọc từ cache `segmented_v2` trong `viettrust-data` (việc D05, bước 5), nên không cần Java hay `py_vncorenlp` trên Kaggle.
-2. **Cấu hình:** đọc YAML từ `viettrust-code/configs/`, đặt đường dẫn dữ liệu `/kaggle/input/viettrust-data/`, đầu ra `/kaggle/working/`.
-3. **Chạy:** gọi `run_cv(...)` hoặc `refit_full_train(...)`; hàm tự lưu checkpoint mỗi epoch vào `/kaggle/working/checkpoints/<run_id>/` và chạy tiếp nếu thấy checkpoint.
-4. **Lưu:** dự đoán `.npz`, `RunRecord` JSON, nhật ký huấn luyện vào `/kaggle/working/outputs/`; bấm "Save Version" rồi tạo phiên bản mới của dataset `viettrust-artifacts` từ output.
+1. **Cài đặt:** notebook tìm đúng một wheel `reviewtrust-*.whl` bên dưới `/kaggle/input` có `requirements-kaggle.txt` và `configs/neural_smoke_v1.yaml` bên cạnh. Gọi `pip install --force-reinstall --no-deps <wheel>` rồi `pip install -r <CODE>/requirements-kaggle.txt`; `CODE` là thư mục chứa wheel thực tế. Xóa các import VietTrust cũ sau khi thay wheel cùng phiên bản. Giữ torch/numpy/pandas có sẵn của Kaggle. Kiểm các phiên bản trong `requirements-kaggle.txt`, CUDA và cả ba tokenizer trước khi fit. Dừng nếu `sklearn.__version__ != "1.9.1"`; phần chia early stopping phụ thuộc phiên bản này (ML_SPEC §5.1, §5.4). Ghi phiên bản thực tế và GPU vào `RunRecord`. Kaggle đọc cache `segmented_v2` của D05, nên không cần Java hoặc `py_vncorenlp` cho N01/N02. Phiên mới cần chạy **Run All** từ đầu.
+2. **Cấu hình:** đọc YAML từ `CODE/configs/`. Tìm đúng một cache dưới `/kaggle/input`, có `raw/` và `manifests/` cùng gốc. `prepare_kaggle_data` khôi phục đúng ZIP nguồn từ commit tác giả nếu Kaggle đã giải nén chúng, rồi kiểm hash. Thiếu hoặc trùng bundle thì dừng. Đặt mode ở một cell. Đầu ra N01/N02 ở `/kaggle/working/viettrust-week6/<BUNDLE_ID>/<MODE>/`; `BUNDLE_ID` là tiền tố SHA-256 wheel. Giữ kết quả bản code cũ riêng biệt và giữ kiểm identity khi chạy tiếp.
+3. **Chạy:** N01/N02 gọi `run_neural_smoke(CONFIG, DATA, OUTPUT, mode=MODE)`. `smoke` chạy một fold M4; `timing` đo ba M4, M5 và I2. Runner lưu checkpoint và bản ghi theo run. Vòng chọn mô hình sau này phải theo gate và ML_SPEC, không dùng smoke làm vòng chọn.
+4. **Lưu:** xuất `summary.json`, bản ghi và ZIP sau khi runner hoàn tất. Riêng N02 timing, giữ notebook và các JSON gốc: `summary.json`, `runs.json`, `config.json` và `result.json` của năm job; có thể tải một ZIP metadata nhỏ. ZIP đầy đủ chứa checkpoint/cache timing là tùy chọn. Với các run khác, giữ dự đoán `.npy` và checkpoint `safetensors` theo yêu cầu tái hiện/chạy tiếp tương ứng. Artifact riêng tư nằm ngoài Git. Tải output cần giữ trước khi dừng phiên. Thao tác cập nhật Input và các bản notebook hiện hành theo [hướng dẫn Week 6](WEEK6_HUY_VI.md#4-chạy-n01n02-trên-kaggle).
 
 Không in văn bản review, không để output có bảng dữ liệu. Ghi thời gian GPU của mỗi run vào `RunRecord` để theo dõi hạn mức.
 
@@ -319,7 +321,7 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 
 **Trạng thái trước triển khai (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. Trạng thái này đã được thay bằng bằng chứng A02 ngày 30/10 ở trên.
 
-**Giao diện hiện hành:** CLI dùng các cờ `--task`, `--subset`, `--annotator`, `--bundle`, `--input` và `--output` như [hướng dẫn công cụ](annotation/CONG_CU_GAN_NHAN.md). Không dùng cú pháp positional của bản lưu trữ. `scripts/agreement.py` vẫn chưa có trong checkout hiện tại.
+**Giao diện hiện hành:** CLI dùng các cờ `--task`, `--subset`, `--annotator`, `--bundle`, `--input` và `--output` như [hướng dẫn công cụ](annotation/CONG_CU_GAN_NHAN.md). Không dùng cú pháp positional của bản lưu trữ. `scripts/agreement.py calib data` đã có trong Week 6; công cụ cần đủ hai tệp nhãn calib độc lập trước khi tính điểm. Xem [hướng dẫn Week 6](WEEK6_HUY_VI.md).
 
 **Cập nhật 01/11/2026:** Huy đã hoàn thành vòng UI năm câu tự viết. D-59 thêm `guided_v2`; D-60 làm giao diện gọn. Xem [hướng dẫn CMD trên máy Huy](annotation/CHAY_LABEL_STUDIO_VI.md). Đây là kiểm công cụ; A03 hiệu chỉnh 50 bình luận thật còn thuộc Week 6.
 
@@ -421,7 +423,7 @@ kiểm đúng các số trong DATA_SPEC §5.1, §6 (1.637 nhóm/1.684 sản ph�
 
 **D-38 đã chốt 30/10/2026:** `project_light_v2` giải mã `html.unescape` đúng một lần cho review và mô tả, rồi các bước cũ. D05 đã triển khai ngày 06/11/2026. Giữ văn bản thô và nhóm sản phẩm đã đóng băng; ghi phiên bản v2 trong cache/run/bundle, không dùng lại cache v1 dưới tên v2. Bản đồ offset của mệnh đề tính cả bước giải mã entity.
 
-**Trạng thái (07/11/2026):** Minh xác nhận hoàn thành D05 sau sửa Unicode D-66. Code, Java thật, cache v2 và wheel cài tách biệt có bằng chứng local trong [hồ sơ D05](../reproducibility/d05/README.md). Chưa push, CI hoặc merge. Cách chạy và giao diện cho Huy nằm trong [hướng dẫn tiền xử lý](PREPROCESSING_VI.md). Bản làm sớm v1 vẫn ở tag `archive/pre-rollback-e13f25d`. `text/informal.py` và bước bỏ dấu không thuộc D05; chúng phục vụ việc đếm độ phủ và N18 (D-37, ML_SPEC §11).
+**Trạng thái (07/11/2026):** D05 đã merge qua PR #89 tại `51359d9`, CI merge xanh. [Hồ sơ D05](../reproducibility/d05/README.md) giữ bằng chứng local trước merge. Huy đã tái lập cache đúng hash; D-73 xử lý đường dẫn tài nguyên Java trên Windows. Cách dùng nằm trong [hướng dẫn tiền xử lý](PREPROCESSING_VI.md). Bản làm sớm v1 vẫn ở tag `archive/pre-rollback-e13f25d`. `text/informal.py` và bước bỏ dấu không thuộc D05; chúng phục vụ việc đếm độ phủ và N18 (D-37, ML_SPEC §11).
 
 1. `text/normalize.py` (`project_light_v2`: giải mã entity rồi bước 1–3, `tone_normalize`, `has_letter`), `text/segment.py`, `text/units.py`, `text/windows.py`, `text/copy_signal.py`, `text/clauses.py` theo bảng 4.2.
 2. `Segmenter`: tải jar và mô hình VnCoreNLP từ commit cố định, kiểm SHA-256, chỉ nạp `wseg`, đường dẫn tuyệt đối, khóa luồng; ghi phiên bản và hash vào `configs/text/segmenter.yaml`.
@@ -447,7 +449,7 @@ Viết test đủ các ca liệt kê; test Segmenter thật đánh dấu @pytest
 
 #### D06 · EDA chỉ trên Train · SV1 · TT
 
-**Trạng thái (26/10/2026):** chưa làm. Script và 9 hình làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`.
+**Trạng thái (07/11/2026):** có `data/eda.py`, `scripts/eda_train.py`, notebook sạch output và tám hình tổng hợp mới. Bằng chứng ở `reproducibility/week6/`. Script và 9 hình ngày 24/10/2026 vẫn là hồ sơ đã lưu trữ.
 
 **Bản làm sớm đã lưu trữ (không tính là xong):** `scripts/eda_train.py` đã sinh 9 hình và `eda_summary.json` (trước ở `docs/figures/`, nay chỉ còn trong tag; chỉ Train của hai corpus, không có văn bản review; lệnh ở [DATA_UPGRADE_VI §15](data/DATA_UPGRADE_VI.md#15-tái-lập-từ-môi-trường-sạch-đã-chạy-trên-máy-sv1-windows-python-3119)).
 
@@ -464,6 +466,8 @@ Tính `E(x)` (DATA_SPEC §10) cho cả ba xương sống trên Train; ghi số v
 
 #### A03 · Vòng hiệu chỉnh gán nhãn · SV1 + SV2 · TT
 
+**Kết quả 07/11/2026:** export của Huy đã nhập đủ 50 câu, đúng bundle và offset codepoint. [Agreement](../reproducibility/agreement.md) ghi F1 với nhãn UIT: SV1 0,883721; SV2 0,827815. Không cần vòng hai; Huy xác nhận hai người đã thảo luận khác biệt. A03 hoàn tất; các bước dưới giữ quy trình đã đăng ký.
+
 1. Rút 50 bình luận UIT-ViSD4SA **Train** bằng seed 2026 (hướng dẫn gán nhãn §7). Khi làm A02, nhóm ghi cách rút cụ thể vào `configs/annotation.yaml`; bản làm sớm của tệp này đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. Sau đó xuất bằng công cụ A02 cho tập `calib` (`--task aspect --subset calib`).
 2. Hai người gán độc lập; `scripts/agreement.py` tính pair F1 của mỗi người so với nhãn gốc và κ giữa hai người.
 3. Pair F1 dưới 0,7 → thảo luận, làm thêm một vòng (DATA_SPEC §14.3 bước 3).
@@ -471,7 +475,7 @@ Tính `E(x)` (DATA_SPEC §10) cho cả ba xương sống trên Train; ghi số v
 
 #### B01 · Module đo lường · SV1 · TT (bắt đầu tuần 5, xong tuần 6)
 
-**Cập nhật 30/10/2026: đã bắt đầu theo lịch Week 5.** `evaluation/metrics.py` và test công thức đã qua. Phần calibration, bootstrap, Holm, Wilson và evidence hit chưa làm; không đánh dấu B01 hoàn tất. Xem `reproducibility/week5/README.md`.
+**Cập nhật 07/11/2026:** B01 đã bổ sung calibration, bootstrap, Holm, Wilson và evidence hit, có regression tổng hợp. Các bước bên dưới là tiêu chí đã triển khai; kiểm hiện hành ghi ở `reproducibility/week6/`. Snapshot bắt đầu B01 của Week 5 vẫn giữ nguyên.
 
 1. `evaluation/metrics.py`, `evaluation/calibration.py`, `evaluation/bootstrap.py`, `evaluation/stats.py` theo bảng 4.2.
 2. Test bắt buộc: macro-F1 bằng trung bình F1 bốn lớp và **khác** trung bình điều hòa của macro-P/macro-R trên một ví dụ dựng sẵn (ML_SPEC §1.3); ECE15 đúng biên bin (bin cuối đóng); `fit_temperature` trả `applied=false` khi tối ưu chạm biên hoặc NLL tăng; bootstrap cùng seed cho cùng kết quả; Holm đúng trên ví dụ sách giáo khoa; Wilson đúng với k=0 và k=n.
@@ -567,6 +571,8 @@ Test bằng FastAPI TestClient và một bundle giả nhỏ tạo trong test. Kh
 
 #### N01 · Code mô hình neural và notebook Kaggle · SV1 · TT
 
+**Bằng chứng 07/11/2026:** notebook Huy xuất ghi M4/PhoBERT chạy xong `cv3_row` fold 0 trên CUDA/Tesla T4. Đã đạt điều kiện chạy thử N01. [Hồ sơ Week 6](../reproducibility/week6/README.md#n01--bằng-chứng-kaggle-do-huy-xuất) ghi kết quả và giới hạn kiểm. N02 đã có năm số đo và ngân sách D-75; gate nhóm còn chờ.
+
 1. `models/backbones.py`: ba `BackboneSpec`; **đọc** `revision` từ `configs/backbones.yaml` đã ghi ở D02 (không lấy lại từ Hugging Face, vì có thể ra commit mới hơn) và luôn truyền `revision=` khi nạp; PhoBERT dùng `use_fast=False`; ViSoBERT cần `sentencepiece`; BamiBERT dùng phiên bản `transformers` đã ghim ở D02.
 2. `models/neural.py`: `M4Model` (masked mean pooling trên token không đặc biệt → `Linear(768,256)` → LayerNorm → GELU → Dropout(0.2) → `Linear(256,4)`), `M5Model` (ML_SPEC §6.3, `z ∈ R^1057`), `InsightModel` (Dropout(0.1) → `Linear(768,30)`).
 3. `models/losses.py`: L0–L2 (L3, L4 chỉ khi làm mức Mở rộng); logit adjustment cộng `τ·log π` khi huấn luyện, dự đoán bằng logit chưa cộng.
@@ -591,6 +597,8 @@ Test: kích thước, masked mean, logit adjustment, resume cho kết quả gi�
 ```
 
 #### N02 · Đo thời gian và lập ngân sách GPU · SV1 · TT
+
+**Hoàn tất theo bằng chứng 07/11/2026:** `viettrust-week6-huy.ipynb` ghi đủ năm epoch timing trên CUDA/Tesla T4, không có exception. [D-75](../reproducibility/decisions.md#d-75--n02-measured-cuda-timing-and-target-budget) ghi bảng dự toán, hạn mức do Huy báo và quyết định giữ Target 97 fit. Chưa chọn backbone hoặc đóng G1. Quy trình dưới dùng để tái lập hoặc cập nhật ngân sách.
 
 Trên Kaggle, đo một fold-epoch của M4 với **mỗi** xương sống, một fold-epoch M5 (dùng một cache cửa sổ mô tả **tạm** mã hóa bằng PhoBERT-base chỉ để đo giờ, vì `B*` chưa có) và một epoch I2. Điền bảng sau vào `decisions.md`:
 

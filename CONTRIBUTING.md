@@ -17,7 +17,7 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 
 ## 2. Nhánh và commit
 
-D05 đã có [hướng dẫn chạy tiền xử lý/cache](docs/PREPROCESSING_VI.md). Hướng dẫn này bổ sung cách tải tài nguyên Java đúng hash và đọc cache trên Kaggle.
+Week 6 có [hướng dẫn bàn giao M1, gán nhãn và chạy Kaggle](docs/WEEK6_HUY_VI.md). EDA dùng extra `.[eda]` với matplotlib đã ghim. D-73 bổ sung xử lý đường dẫn Unicode trên Windows, giữ nguyên pin. D05 đã có [hướng dẫn chạy tiền xử lý/cache](docs/PREPROCESSING_VI.md). Hướng dẫn này bổ sung cách tải tài nguyên Java đúng hash và đọc cache trên Kaggle.
 
 Quy trình: **tạo nhánh → làm một việc → chạy kiểm tra → mở PR → merge khi được phép**. Ghi tiến độ và bằng chứng trong ROADMAP; issue và GitHub Project là tùy chọn.
 

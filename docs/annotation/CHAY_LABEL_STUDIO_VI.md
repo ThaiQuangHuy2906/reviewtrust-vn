@@ -1,10 +1,16 @@
 # Chạy Label Studio trên máy Huy
 
-VietTrust 4.2.0 · Cập nhật 01/11/2026 · Windows · Label Studio **1.23.2**.
+VietTrust 4.2.0 · Cập nhật 10/11/2026 · Windows · Label Studio **1.23.2**.
 
 Tài liệu này dùng **Command Prompt (CMD) trong Terminal của VS Code**. Môi trường `.venv-ls` đã cài trên máy Huy. Năm câu thử Week 5 đã gán, export và nhập lại thành công; mở lại ứng dụng không cần gán lại.
 
-Trạng thái triển khai và các bước còn chờ được tổng hợp trong [PROJECT_STATUS](../PROJECT_STATUS.md). Giao diện gọn đã kiểm riêng; việc áp dụng vào project của Huy chưa được xác nhận.
+Trạng thái triển khai và các bước còn chờ được tổng hợp trong [PROJECT_STATUS](../PROJECT_STATUS.md). Giao diện gọn đã kiểm riêng; việc áp dụng vào project thử Week 5 của Huy chưa được xác nhận. Project calib Week 6 dưới đây dùng giao diện gọn từ bundle riêng.
+
+**Calib Week 6 của Huy:** project riêng ID 2 đã có đúng 50 task với giao diện gọn, chưa có nhãn lúc chuẩn bị ngày 07/11/2026. Chạy lệnh khởi động ở mục 1, sau đó mở [project calib SV1](http://127.0.0.1:8081/projects/2/data?labeling=1). Không import lại task và không dùng project thử Week 5 cho lượt này. [Hướng dẫn Week 6 mục 2](../WEEK6_HUY_VI.md#2-huy-tự-hoàn-thành-a03) có lệnh CMD tương ứng.
+
+**Kết quả sau gán, 07/11/2026:** export `week6_calib_export.SV1.json` đã nhập đủ 50 câu thành `data/annotations/calib.SV1.jsonl`. [Agreement](../../reproducibility/agreement.md) ghi cả hai người đạt ngưỡng, không cần gán lại calib. Thảo luận khác biệt và tiến độ dev được theo dõi riêng trong PROJECT_STATUS.
+
+**Dev A04, kiểm 10/11/2026:** đã nhập nhãn Huy tự gán trong Excel vào ba project hiện có: [aspect ID 3](http://127.0.0.1:8081/projects/3/data?labeling=1), [type ID 4](http://127.0.0.1:8081/projects/4/data?labeling=1), [match ID 5](http://127.0.0.1:8081/projects/5/data?labeling=1). Số task hoàn tất lần lượt 84/84, 10/10 và 168/168. Các JSONL cuối đã qua importer. Mở để xem nhãn đã nhập; không tạo lại project hoặc import lại task. Lượt SV1 đã xong; A04 chung còn SV2, agreement và thống nhất bất đồng theo [hướng dẫn A04](../WEEK6_HUY_VI.md#3-bắt-đầu-a04).
 
 ## 1. Mở lại hằng ngày
 

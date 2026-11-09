@@ -5,6 +5,7 @@ import importlib.metadata
 import json
 import os
 import re
+import tempfile
 import threading
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
@@ -16,6 +17,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import yaml
 
+from reviewtrust.data.errors import FrozenArtifactError
 from reviewtrust.data.fingerprints import verify_digest
 from reviewtrust.data.storage import write_once
 from reviewtrust.text.normalize import PREPROCESS_VERSION, tone_normalize
@@ -133,6 +135,38 @@ def _artifact_root(config_path: Path) -> Path:
     return parent.parent.parent if parent.name == "text" and parent.parent.name == "configs" else _ROOT
 
 
+def _jvm_resource_directory(source: Path, files: dict[str, str]) -> Path:
+    """Stage pinned public resources only when the JVM path is not URL-safe ASCII.
+
+    pyjnius encodes Windows JVM options differently from Java's native code
+    page, and VnCoreNLP 1.2 does not decode escaped URLs in its model paths.
+    A deterministic resource copy avoids both issues without changing bytes
+    or preprocessing identity. The JVM locks its JAR, so this reusable model
+    staging directory is not deleted during process teardown.
+    """
+    safe_path = re.compile(r"[A-Za-z0-9_./:\\-]+")
+    source = source.resolve()
+    if safe_path.fullmatch(source.as_posix()):
+        return source
+    base = Path(tempfile.gettempdir()).resolve()
+    if not safe_path.fullmatch(base.as_posix()):
+        raise RuntimeError("Java model staging requires an ASCII temporary directory without spaces; set TMP.")
+    identity = hashlib.sha256(json.dumps(files, sort_keys=True).encode("ascii")).hexdigest()
+    staged = base / "viettrust-vncorenlp" / identity
+    for name, expected in files.items():
+        target = _resource_path(staged, name)
+        if not target.exists():
+            payload = _resource_path(source, name).read_bytes()
+            verify_digest(payload, expected)
+            try:
+                write_once(target, payload)
+            except FrozenArtifactError:
+                # Another process may have staged the same immutable resource.
+                pass
+        verify_digest(target.read_bytes(), expected)
+    return staged
+
+
 def download_resources(config_path: Path = DEFAULT_CONFIG, *, root: Path | None = None) -> None:
     """Fetch only the pinned wseg files, verifying bytes before write-once storage."""
     config = load_segmenter_config(config_path)
@@ -172,11 +206,12 @@ class Segmenter:
                 return
             from py_vncorenlp import VnCoreNLP
 
+            java_resources = _jvm_resource_directory(self.resource_dir, self.config["files"])
             previous = Path.cwd()
             try:
                 model = VnCoreNLP(
                     annotators=["wseg"],
-                    save_dir=self.resource_dir.as_posix(),
+                    save_dir=java_resources.as_posix(),
                     max_heap_size=self.config["max_heap_size"],
                 )
                 model.javaclass_String = _Utf8JavaStrings(model.javaclass_String)
