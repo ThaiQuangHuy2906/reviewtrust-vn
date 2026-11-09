@@ -1,8 +1,10 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 09/11/2026) · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 10/11/2026) · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
 
-**Tiến độ hiện hành, 09/11/2026:** phần việc Week 5 của Huy đã được merge vào `main` qua PR #85/#86 và có CI xanh. D03/D04 đã kiểm; B01 mới bắt đầu. Minh hoàn thành D05 v2 và có kết quả baseline IB/I1 trên UIT Dev. B07/B08 đã hoàn thành local với lexicon đã rà và bảng IB/I0/I1 Dev; [hướng dẫn baseline](../reproducibility/insight/README.md) ghi cách thực hiện. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để biết bằng chứng local và phần còn lại. Lịch theo người ở [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) xác định việc của từng tuần. Các sơ đồ dưới đây mô tả thiết kế, không xác nhận tính năng đã hoàn thành.
+**Tiến độ hiện hành, 07/11/2026:** Week 5 của Huy đã tích hợp. D05 của Minh đã merge qua PR #89, CI merge xanh. Week 6 có thêm bộ đánh giá, EDA, CV cổ điển và neural. N01 và năm số đo N02 đã qua theo notebook Huy xuất trên Kaggle CUDA; D-75 giữ ngân sách Target. Các việc ứng dụng của Minh và nghiệm thu nhóm còn chờ. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để phân biệt code, kiểm local, chạy corpus và gate. Lịch theo người ở [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) giữ nguyên. Các sơ đồ dưới đây mô tả thiết kế.
+
+**Đồng bộ 10/11/2026:** B07/B08 của Minh đã merge qua PR #90; IB/I0/I1 có số UIT Dev thật. A03 và lượt A04 SV1 của Huy đã hoàn tất. A04 chung còn SV2, agreement và thống nhất bất đồng; B06 chưa có xác nhận nộp. Các việc API/web/Cloud Run và gate nhóm vẫn còn chờ theo PROJECT_STATUS.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -243,7 +245,7 @@ reviewtrust-vn/
 └── Dockerfile  pyproject.toml  requirements.lock
 ```
 
-Đây là bố cục đích. Chi tiết và phần đã có: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout). `web/`, notebook và Dockerfile chưa được triển khai; package dữ liệu và metric đã có phạm vi local ghi trong PROJECT_STATUS.
+Đây là bố cục đích. Chi tiết và phần đã có: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout). Notebook EDA và Kaggle Week 6 đã có; `web/` và Dockerfile phục vụ vẫn còn chờ. Phạm vi dữ liệu, đánh giá, kết quả CV và neural CPU/GPU được ghi riêng trong PROJECT_STATUS.
 
 ---
 
@@ -262,7 +264,7 @@ reviewtrust-vn/
 
 Theo D-63, quy trình cộng tác là **tạo nhánh → làm việc → chạy kiểm tra → mở PR → merge khi được phép**. CI tự báo kết quả; không có đầu việc xác minh cấu hình quản trị GitHub để đóng tuần hoặc mốc. Chi tiết nằm trong [CONTRIBUTING mục 2–3](../CONTRIBUTING.md#2-nhánh-và-commit).
 
-Máy Huy mở lại Label Studio bằng [hướng dẫn CMD trong VS Code](annotation/CHAY_LABEL_STUDIO_VI.md). Phần Kaggle có [hướng dẫn tái kiểm GPU/Internet](KAGGLE_SETUP_VI.md). Kiểm GPU Week 5 chưa thay kiểm môi trường dự án ở N01.
+Máy Huy mở lại Label Studio bằng [hướng dẫn CMD trong VS Code](annotation/CHAY_LABEL_STUDIO_VI.md). Phần Kaggle có [hướng dẫn tái kiểm GPU/Internet](KAGGLE_SETUP_VI.md). Notebook Week 6 Huy xuất đã ghi N01 và đủ năm timing N02 trên CUDA. D-75 ghi ngân sách; các việc còn chờ theo PROJECT_STATUS.
 
 ---
 

@@ -1,6 +1,8 @@
 # VietTrust — Machine Learning Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-09. This file specifies the ML protocol. The initial B01 metrics passed local tests with synthetic inputs. Calibration, statistical inference and evidence-hit work remain pending. IB and I1 now have local UIT Dev results. I0 has Dev results with a completed itemwise lexicon review. Goal 1 (B07/B08) is complete locally under D-70. ReviewGuard training and all Test results remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. This file specifies the ML protocol. B01 now includes calibration, statistical inference and evidence-hit utilities tested on synthetic inputs. The Week-6 classical runner uses frozen Train CV only. Huy supplied a completed GPU smoke fold and five N02 timings; D-75 records the budget. Neural selection and calibration on real ViSpamReviews Dev remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for actual results and implementation evidence.
+
+Minh's B07/B08 implementation and UIT Dev results were merged through PR #90 on 2026-11-09. D-77 preserves both TF-IDF input interfaces when integrating the branches. Registered vectorizers, training boundaries and saved scores remain unchanged. N14, runtime selection and Test remain separate tasks.
 
 This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). The data facts come from [DATA_SPEC](DATA_SPEC.md). The serving behavior comes from [SYSTEM_SPEC](SYSTEM_SPEC.md). The user-facing semantics of routing and claims come from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
 

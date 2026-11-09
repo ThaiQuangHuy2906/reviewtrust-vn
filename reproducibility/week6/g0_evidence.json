@@ -1,0 +1,56 @@
+{
+  "G1": "pending",
+  "date": "2026-11-07",
+  "eda_figures": {
+    "docs/figures/train_category_class.png": "2582cec79493a27f4eb8c908194a5e7c1db3d7db1cd17caf7bb52d65dc7c7864",
+    "docs/figures/train_class_distribution.png": "f8dae1f361287955818d6b3eb0865c62bbab558677fdb75132862a71d7d549ca",
+    "docs/figures/train_copy_containment.png": "ed18cb393f6e35f2eb0536a93cb7e8456c18cba4a1caa6d68a20c3a78b2d82f6",
+    "docs/figures/train_lengths_by_class.png": "bbcca7df0977f43a06bee30bdb2f108ce15903550801ebc1c9db921635d5044d",
+    "docs/figures/train_ngrams_by_class.png": "5df63ca9bb97a9d9e47d793c8957098c05b233ef49aa57bdaae482b89ea8bc0d",
+    "docs/figures/train_platform_class.png": "ce0f7b0f76deb02de27a3e5fa64ab211071f9b2113de5d649902f995681814ad",
+    "docs/figures/train_reviews_per_product.png": "3a17c2d051ee9790945873fe449cca36a2bfb18d8bb7bc32e6539b7804ffd6c1",
+    "docs/figures/uit_train_aspect_polarity.png": "7f295761762a1be626af5e842b5cfef2fe088d771013baa541a269a79da7f87c"
+  },
+  "facts_records_sha256": {
+    "DATA_FACTS.json": "95c158c8772c9793f4c64f779b38fa53585f7ccfa74ff1fbb9e42d745a07adc2",
+    "INSIGHT_DATA_FACTS.json": "fe45dbd2d05b25d3a5da41f035816ad02547f0a72d6d2031cdd1cf968d2b2d3c"
+  },
+  "folds": {
+    "cv3_row": {
+      "rows": 14284,
+      "sha256": "75ab7e969cb397602b09856f456e8ca2da57da5375954c046080cc310597d430"
+    },
+    "cv5_row": {
+      "rows": 14284,
+      "sha256": "4b03b9d003fcaaba8b8ec0f67f9dd6ef1293a3226e01b8839a24a6f293f03213"
+    },
+    "gcv3_product": {
+      "rows": 14284,
+      "sha256": "5e29e0e5424097aa6fca4700f98d55310d26bd0e858f9778fb572c89a5a269d5"
+    },
+    "gcv5_product": {
+      "rows": 14284,
+      "sha256": "107ca5ddfc84e7d24e99249572aeff860c50b3f440e411c36c3ca1e20267e75e"
+    }
+  },
+  "group_signoff": "not_claimed",
+  "label_access": "ViSpamReviews Train only; held-out bytes checked by hash, not labels",
+  "local_requirements_passed": true,
+  "product_groups": 1637,
+  "products": 1684,
+  "source_hashes_verified": true,
+  "terms_check": "Recorded ROADMAP D10, 2026-10-23; no new collection",
+  "train_class_counts": [
+    10507,
+    211,
+    1103,
+    2463
+  ],
+  "train_rows": 14284,
+  "uit_structural_counts": {
+    "dev": 1112,
+    "test": 2225,
+    "train": 7785
+  },
+  "version": "g0_local_v1"
+}

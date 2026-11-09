@@ -1,8 +1,10 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-09. The dataset checks, samples, Live collection and frozen fold manifests retain their recorded evidence. The team's corpus annotation remains pending. The Extra pools remain unlabeled development data.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. The dataset checks, samples, Live collection and frozen fold manifests retain their recorded evidence. Both annotators met the calibration threshold. Huy confirmed that both annotators discussed their differences, completing A03. His A04 workbook was imported and validated; Minh's independent pass, dev agreement and adjudication remain pending. The Extra pools remain unlabeled development data.
 
-We archived the early data layer in `archive/pre-rollback-e13f25d` on 2026-10-26. The rebuilt package, annotation tools, D03 loaders and D04 reconstruction now have local evidence. Huy completed his Week-5 scope and started B01 metrics. Minh implemented D05 on 2026-11-06. IB and I1 have local UIT Dev results from 2026-11-09. I0 has Dev results with a completed itemwise lexicon review. Goal 1 (B07/B08) is complete locally under D-70. Full B01, ReviewGuard training, serving and deployment remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for task evidence and shared-delivery limits.
+We archived the early data layer in `archive/pre-rollback-e13f25d` on 2026-10-26. D05 was merged through PR #89 on 2026-11-07. Huy's Week-6 work adds B01 evaluation utilities, Train EDA, classical CV and neural/timing runners. His exported notebooks record a completed M4/PhoBERT smoke fold and five N02 timing jobs on Kaggle CUDA. D-75 records the Target budget and reported quotas. Group acceptance, the serving implementation and deployment remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for local results, shared-delivery limits and gates.
+
+Minh's B07/B08 implementation and UIT Dev results were merged through PR #90 on 2026-11-09, with passing test and documentation checks. D-77 records integration into Huy's branch. Evidence selection, runtime selection, group gates and Test retain their registered conditions.
 
 ## 0. Names
 
@@ -384,6 +386,10 @@ This register retains historical decisions. D-63 controls the current collaborat
 | D-61 | Synchronize current documentation after Huy's local Week-5 completion and record the applicable STE review | Huy requested consistent, current documents | Claim complete B01, group gates, shared Git delivery or full STE compliance without evidence |
 | D-62 | Review Huy's Week-5 readiness and synchronize affected Markdown before each task, week or milestone handoff | Huy requested a final scope and documentation review before Week 6 | Keep conflicting schedules or obsolete procedures; move to the next task before documentation review |
 | D-63 | Remove T02 from active work; GitHub administration and required-check configuration are optional; keep CI and local checks | Huy requested a simpler collaboration workflow | Keep or rename the administration checklist; remove automated quality checks |
+| D-72 | Implement Huy's Week-6 scope and shared annotation tools, preserving held-out gates and private artifacts | Huy requested execution after the readiness review | Fabricated human labels or GPU timings; closing Minh's remaining tasks without evidence |
+| D-73 | Resolve invalid Windows snapshot paths through wide APIs; stage verified Java resources at a safe runtime path when necessary | Pinned runtimes failed at non-ASCII path boundaries | Remove thread limits, change pins or corrupt scientific inputs |
+| D-74 | Repair pinned tokenizer API compatibility and Kaggle session setup; retain source hashes and separate run identities | Huy's N02 attempt stopped in XLM-RoBERTa tokenization | Change model pins, bypass fingerprints or reuse incompatible completed runs |
+| D-75 | Retain the Target plan after five measured N02 CUDA jobs and a budget comparison with reported quotas | Huy supplied the completed timing notebook and remaining GPU hours | Treat estimates as measurements, select a backbone from timing or bypass G1 |
 
 Each new decision gets an ID, a reason, alternatives, a date and an owner in `reproducibility/decisions.md`.
 

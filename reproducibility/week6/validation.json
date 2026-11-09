@@ -1,0 +1,594 @@
+{
+  "a04_cmd_guidance": {
+    "AI_assisted_labels_claimed_as_independent": false,
+    "AI_prelabeling_performed": false,
+    "B06_submission_confirmed": null,
+    "CMD_import_arguments_verified": "Current CLI help inspected; prior direct cmd.exe help probe passed. No unfinished A04 import was executed.",
+    "aspect_project": {
+      "id": 3,
+      "label_config_matches_bundle": true,
+      "submitted_tasks": 0,
+      "tasks": 84
+    },
+    "date": "2026-11-09",
+    "documentation_check": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 668
+    },
+    "existing_environment_note": "Known Windows JVM startup diagnostic printed; suite continued and exited 0. Three tokenizer-resource cases skipped.",
+    "final_SV1_dev_JSONL_observed": false,
+    "git_diff_check": "passed",
+    "git_publication_performed": false,
+    "group_G0_G1_acceptance_confirmed": false,
+    "independent_annotation_contract": "DATA_SPEC 14.3 and annotation guideline 1/7 unchanged",
+    "markdown_files_reviewed": 39,
+    "mypy_src_files": 57,
+    "new_helper_files_created": false,
+    "pytest": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 288,
+      "seconds": 110.91,
+      "skipped": 3,
+      "terminal_session": 80048
+    },
+    "ruff_check_all": "passed",
+    "scope": "Existing CMD guide and read-only local A04 preparation check; no annotation or database mutation",
+    "type_and_match_projects_observed": false,
+    "unresolved_documentation_inconsistencies": []
+  },
+  "a04_excel_import": {
+    "A04_group_complete": false,
+    "AI_labels_generated_or_imported": false,
+    "SV1_independent_pass_complete": true,
+    "SV2_dev_files_present": false,
+    "aspect_spans": 310,
+    "backup_sha256": "776d08f575f610d38e1e85b1842ce7fa6e58fb7162133e1abe619be3cc622aab",
+    "checks": {
+      "aspect": {
+        "export_sha256": "fede746ffb0a80b5fbebb1a47ebe39427de268036b873373a019cd5c6a093093",
+        "matches_workbook": true,
+        "records": 84,
+        "sha256": "40edc73936a51d9055625a3f0ba67f3ae728ffcf21a86a648059cd3b1a848d41"
+      },
+      "match": {
+        "export_sha256": "7ab21c3c940a464f7aa9ef25a20977fe9faa5c2f826887d139d4e3b17a6601cc",
+        "matches_workbook": true,
+        "records": 168,
+        "sha256": "6e9ecd2d38cceba53d3ea1980000c15986973b4ce8be5c069e64bac0b77e2c7d"
+      },
+      "type": {
+        "export_sha256": "7b39d3ce1b440eacd85444c2d117adb54a67761af2003e40c0d13d9e5dec2084",
+        "matches_workbook": true,
+        "records": 10,
+        "sha256": "a6cc8b107af266e7bd52199d2ea982292f99fb6ac032c6c173c18c30c1df236f"
+      }
+    },
+    "commit_push_merge_performed": false,
+    "completed_annotations_preserved": true,
+    "date": "2026-11-10",
+    "decision": "D-71",
+    "dev_adjudication": "pending agreement",
+    "dev_agreement": "pending SV2",
+    "empty_aspect_items": 2,
+    "empty_drafts_consumed_by_normal_submit": 1,
+    "label_studio_projects": {
+      "3": {
+        "complete": 84,
+        "tasks": 84
+      },
+      "4": {
+        "complete": 10,
+        "tasks": 10
+      },
+      "5": {
+        "complete": 168,
+        "tasks": 168
+      }
+    },
+    "label_studio_version": "1.23.2",
+    "labels_semantically_changed": false,
+    "local_workbook_git_exclusion": true,
+    "new_reusable_helper_files": 0,
+    "original_source_and_tasks_preserved": true,
+    "protocol_changed": false,
+    "source_provenance": "Huy states that he annotated the workbook himself outside Label Studio; no AI result file was read or imported.",
+    "source_sha256": "5c208f79b0eaaa87d0d3fe5d51b1c5b1f354bc0b0ca1b4ab351079eff2c8699a",
+    "validation": {
+      "documentation_check": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 668
+      },
+      "existing_environment_note": "Known Windows JVM access-violation diagnostic printed during segmenter initialization; suite continued and exited 0. Three optional tokenizer-resource cases skipped.",
+      "git_diff_check": "passed",
+      "mypy_src_files": 57,
+      "pytest": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 288,
+        "seconds": 90.22,
+        "skipped": 3,
+        "terminal_session": 97585
+      },
+      "ruff_check_all": "passed",
+      "tracked_markdown_reviewed": 39,
+      "unresolved_documentation_inconsistencies": []
+    }
+  },
+  "authorized_merge": {
+    "PR": 91,
+    "PR_url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/91",
+    "authorization": "Huy explicitly requested push and merge into main.",
+    "date": "2026-11-10",
+    "local_validation": {
+      "documentation": {
+        "failed": 0,
+        "passed": 702
+      },
+      "existing_environment_note": "Known Windows JVM diagnostic printed; pytest continued and exited 0. Three optional tokenizer-resource tests skipped.",
+      "mypy": {
+        "passed": true,
+        "source_files": 63
+      },
+      "pytest": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 341,
+        "seconds": 79.69,
+        "skipped": 3
+      },
+      "ruff": "passed"
+    },
+    "markdown_files_reviewed": 45,
+    "merge_status_source": "GitHub PR #91 timeline and mergeCommit; this record is prepared before execution.",
+    "pre_merge_main": "0bd2fc65eec3e16450138bd40c4b1930aee55a39",
+    "previous_head_CI": {
+      "ci": {
+        "conclusion": "success",
+        "id": 42669351016
+      },
+      "docs": {
+        "conclusion": "success",
+        "id": 42669351920
+      }
+    },
+    "previous_pushed_head": "204ad8917c059b4832e345ebe12b45830491ac60",
+    "source_workflow_config_changes": false
+  },
+  "branch": "feature/week-six-reviewguard",
+  "code_commit": "51359d94284045f01eb7ec1073c15a3a9486ee66",
+  "code_dirty": true,
+  "commands": {
+    "git_diff_check": {
+      "exit_code": 0,
+      "stdout": ""
+    },
+    "mypy_src": {
+      "exit_code": 0,
+      "stdout": "Success: no issues found in 57 source files"
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found."
+    },
+    "pytest": {
+      "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q",
+      "diagnostic": "Windows JVM initialization printed an access-violation diagnostic; suite continued and process exited 0",
+      "evidence": "Observed terminal completion in this delivery turn; test session 93320",
+      "exit_code": 0,
+      "passed": 270,
+      "runtime_seconds": 78.6,
+      "skip_reason": "Pinned tokenizer resources unavailable for three backbone-tokenizer integration cases",
+      "skipped": 3
+    },
+    "ruff_check": {
+      "exit_code": 0,
+      "stdout": "All checks passed!"
+    },
+    "validate_docs": {
+      "exit_code": 0,
+      "stdout": "{\n \"passed\": 637,\n \"failed\": 0,\n \"failures\": []\n}"
+    }
+  },
+  "current_delivery_record": "authorized_merge: GitHub PR #91 controls final merge commit and CI. Other delivery fields are dated snapshots.",
+  "d69_repair": {
+    "date": "2026-11-07",
+    "decision": "D-69",
+    "documentation_check": {
+      "failed": 0,
+      "passed": 662
+    },
+    "existing_environment_note": "Windows JVM startup may emit a diagnostic while pytest still exits 0; three tokenizer-resource tests remain skipped.",
+    "git_diff_check": "passed",
+    "mypy_src_files": 57,
+    "notebook_execution": "NOT EXECUTED after repair",
+    "notebook_structure": {
+      "jupyter.ipynb": "valid, 13 cells, clean, NOT EXECUTED",
+      "notebooks/kaggle_reviewguard_cv.ipynb": "valid, 9 cells, clean, NOT EXECUTED"
+    },
+    "pytest": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 288,
+      "seconds": 80.2,
+      "skipped": 3
+    },
+    "red_regression": "2 failures reproduced the missing legacy builder before repair",
+    "ruff_check_all": "passed"
+  },
+  "date": "2026-11-07",
+  "external_actions": {
+    "deployment": false,
+    "kaggle_upload": false,
+    "submission": false
+  },
+  "git_delivery": {
+    "CI": "not_run_for_this_branch",
+    "committed": false,
+    "merged": false,
+    "pushed": false
+  },
+  "initial_snapshot_note": "Top-level initial checks and pending list precede the later calibration, N01, D-69 and N02 sections; refer to the latest section and PROJECT_STATUS for current status.",
+  "markdown_review": {
+    "review": "DOC_REVIEW.md",
+    "tracked_files": 39,
+    "unresolved_content_inconsistencies": []
+  },
+  "n02_cuda_evidence": {
+    "budget_arithmetic": "passed",
+    "date": "2026-11-07",
+    "decision": "D-70",
+    "documentation_check": {
+      "failed": 0,
+      "passed": 663
+    },
+    "error_outputs": 0,
+    "estimated_hours": 39.80941710241491,
+    "evidence_notebook_structure": "valid, 13 cells; preserved outputs executed by Huy",
+    "existing_environment_note": "Known Windows JVM startup diagnostic persists; full suite completed with exit code 0.",
+    "expected_timing_jobs": 5,
+    "focused_neural_runner_pytest": {
+      "exit_code": 0,
+      "passed": 22,
+      "seconds": 14.1
+    },
+    "git_diff_check": "passed",
+    "gpu": "Tesla T4 CUDA",
+    "initial_pytest": {
+      "exit_code": 1,
+      "failed": 2,
+      "failure": "Guard tests referenced removed temporary jupyter.ipynb download",
+      "passed": 286,
+      "seconds": 112.32,
+      "skipped": 3
+    },
+    "markdown_files_reviewed": 39,
+    "mypy_src_files": 57,
+    "notebook_preserved": true,
+    "notebook_sha256": "6249318b456660b1d563cec7fd4dc73fd623816e6a4bc8f97cbdfe0a606d9d09",
+    "notebook_structure": "valid 13-cell notebook; executed by Huy, not by assistant",
+    "pytest": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 288,
+      "seconds": 89.89,
+      "skipped": 3
+    },
+    "reported_available_hours_approx": 48.53333333333333,
+    "ruff_check_all": "passed",
+    "template_structure": "valid, 10 cells, clean, NOT EXECUTED",
+    "timing_and_partition_checks": "passed",
+    "unresolved_documentation_inconsistencies": []
+  },
+  "n02_metadata_retention": {
+    "date": "2026-11-07",
+    "decision": "D-70 clarification",
+    "documentation_check": {
+      "failed": 0,
+      "passed": 663
+    },
+    "evidence_notebook_unchanged": true,
+    "existing_environment_note": "Known Windows JVM diagnostic persists; pytest completed successfully.",
+    "git_diff_check": "passed",
+    "kaggle_export_executed_by_assistant": false,
+    "markdown_files_reviewed": 39,
+    "mypy_src_files": 57,
+    "pytest": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 288,
+      "seconds": 158.25,
+      "skipped": 3
+    },
+    "ruff_check_all": "passed",
+    "synthetic_export_probe": "passed: 12 JSONs only, incomplete records rejected",
+    "unresolved_documentation_inconsistencies": []
+  },
+  "notebook_text_repair": {
+    "code_cells_unchanged": true,
+    "date": "2026-11-07",
+    "documentation_check": {
+      "failed": 0,
+      "passed": 662
+    },
+    "encoding": "UTF-8",
+    "existing_environment_note": "Known Windows JVM startup diagnostic persists; pytest completed with exit code 0.",
+    "git_diff_check": "passed",
+    "layout_metadata_outputs_unchanged": true,
+    "markdown_vietnamese_verified": true,
+    "mypy_src_files": 57,
+    "notebook_execution": "NOT EXECUTED",
+    "notebook_structure": "both valid and clean",
+    "notebooks": {
+      "jupyter.ipynb": "3aded7f24683edaed67a43cfc55793c3965c05fcfd497a783f675ab9b67d0ac3",
+      "notebooks/kaggle_reviewguard_cv.ipynb": "6821339ce06338a9f646328539230668f5d051219ed811c119da80c1d096afd3"
+    },
+    "pytest": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 288,
+      "seconds": 86.96,
+      "skipped": 3
+    },
+    "ruff_check_all": "passed",
+    "tracked_markdown_reviewed": 39
+  },
+  "notebooks": {
+    "eda_train.ipynb": {
+      "cells": 8,
+      "clean": true,
+      "notebook_executed": false
+    },
+    "kaggle_reviewguard_cv.ipynb": {
+      "cells": 9,
+      "clean": true,
+      "notebook_executed": false
+    },
+    "validation_tool": "jupyter-notebook/scripts/validate_notebook.py --require-clean"
+  },
+  "pending": [
+    "SV1 calibration annotations and A03 agreement",
+    "Actual A04 dev annotation progress",
+    "N01 GPU smoke",
+    "N02 GPU timings and budget decision",
+    "Minh ReviewInsight/API/web/Cloud Run",
+    "G0/G1 group acceptance",
+    "B06 submission"
+  ],
+  "privacy": {
+    "corpus_rows_saved_in_notebooks": false,
+    "private_arrays_tasks_and_labels_ignored": true,
+    "public_file_inventory_checked": true,
+    "public_json_row_fields_absent": true
+  },
+  "results": {
+    "M1_C": 2.0,
+    "M1_full_train_rows": 14284,
+    "best_classical": "M2w",
+    "classical_fold_fits": 112,
+    "held_out_evaluated": false,
+    "selected_C": 0.5
+  },
+  "scope": "Local Week-6 implementation, Train CV and private packaging; no external publication",
+  "synchronization_delivery": {
+    "Huy_scope_commit": "4aea920",
+    "branch": "feature/week-six-reviewguard",
+    "canonical_Huy_decisions": {
+      "D-67": "D-72",
+      "D-68": "D-73",
+      "D-69": "D-74",
+      "D-70": "D-75",
+      "D-71": "D-76"
+    },
+    "cleanup": {
+      "candidate_bytes": 95224572,
+      "candidate_files": 3204,
+      "candidates": [
+        {
+          "bytes": 5707824,
+          "files": 50,
+          "path": "tmp"
+        },
+        {
+          "bytes": 263670,
+          "files": 58,
+          "path": "build"
+        },
+        {
+          "bytes": 444543,
+          "files": 27,
+          "path": ".playwright-cli"
+        },
+        {
+          "bytes": 88042382,
+          "files": 2947,
+          "path": ".cache/week5-checks"
+        },
+        {
+          "bytes": 766153,
+          "files": 122,
+          "path": ".cache/week6-final-wheel"
+        }
+      ],
+      "freed_bytes": 0,
+      "manual_CMD_commands": "DOC_REVIEW.md: integration handoff",
+      "private_data_labels_models_and_evidence_preserved": true,
+      "reason": "Tool reported only: blocked by policy",
+      "removed_files": 0,
+      "status": "blocked_by_automatic_approval"
+    },
+    "current_completion": {
+      "A03_complete": true,
+      "A04_SV1_complete": true,
+      "A04_SV2_agreement_adjudication": "pending",
+      "API_web_Cloud_Run": "pending",
+      "B06_submission_confirmed": null,
+      "G0_G1_group_acceptance": "unconfirmed",
+      "Huy_dedicated_technical_tasks": [
+        "B01",
+        "B02",
+        "B03",
+        "D06",
+        "N01",
+        "N02"
+      ],
+      "Minh_B07_B08_merged": true,
+      "N03": "only after G1"
+    },
+    "date": "2026-11-10",
+    "decision": "D-77",
+    "delivery": {
+      "CI": "success for verified implementation commit",
+      "CI_history": [
+        {
+          "commit": "9da62b6ccbe9070a87bb3ca52c82db821ccfb10a",
+          "conclusion": "failure",
+          "id": 42668228970,
+          "reason": "mypy: matplotlib and matplotlib.pyplot imports missing; CI omitted the pinned eda extra",
+          "workflow": "ci"
+        },
+        {
+          "commit": "9da62b6ccbe9070a87bb3ca52c82db821ccfb10a",
+          "conclusion": "success",
+          "id": 42668229136,
+          "workflow": "docs"
+        },
+        {
+          "commit": "7ab0d2881a6284781b9e5ba2b3107a5bfdb1026b",
+          "conclusion": "success",
+          "id": 42668733939,
+          "pytest": {
+            "deselected": 11,
+            "passed": 332,
+            "seconds": 27.82,
+            "skipped": 1
+          },
+          "url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/42668733939",
+          "workflow": "ci"
+        },
+        {
+          "commit": "7ab0d2881a6284781b9e5ba2b3107a5bfdb1026b",
+          "conclusion": "success",
+          "id": 42668733992,
+          "url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/actions/runs/42668733992",
+          "workflow": "docs"
+        }
+      ],
+      "branch_url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/tree/feature/week-six-reviewguard",
+      "committed": true,
+      "implementation_commit": "7ab0d2881a6284781b9e5ba2b3107a5bfdb1026b",
+      "integration_commit": "9da62b6ccbe9070a87bb3ca52c82db821ccfb10a",
+      "merged_into_main": false,
+      "pushed": true,
+      "remote_commit_verified": true,
+      "snapshot": "After verified implementation push and successful CI; the commit containing this record changes documentation only."
+    },
+    "historical_snapshot_note": "Other sections retain their dated local state, identifiers and verification results. This section is the current handoff. Minh's published D-67 through D-71 keep their meanings.",
+    "integration_fix": {
+      "default_I1_interface_preserved": true,
+      "defect_reproduced": "I1 array input raises ValueError with named DataFrame selectors",
+      "focused_tests_passed": 61,
+      "named_dataframe_interface_explicit": true,
+      "registered_features_and_saved_scores_changed": false
+    },
+    "local_validation": {
+      "N02_metadata_ZIP_sha256_unchanged": true,
+      "documentation": {
+        "exit_code": 0,
+        "failed": 0,
+        "failures": [],
+        "passed": 702
+      },
+      "git_diff_check": "passed",
+      "known_environment_note": "Existing Windows JVM diagnostic printed; test process continued and exited 0. Three optional tokenizer-resource tests skipped.",
+      "markdown_files_reviewed": 45,
+      "mypy_src": {
+        "passed": true,
+        "source_files": 63
+      },
+      "notebook_execution": "not executed by assistant; original supplied outputs preserved",
+      "original_workbook_notebook_and_three_JSONL_hashes": "unchanged",
+      "pytest": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 341,
+        "seconds": 72.97,
+        "skipped": 3
+      },
+      "ruff_check_all": "passed",
+      "three_notebook_structure_and_code_syntax": "passed; not executed",
+      "unresolved_documentation_inconsistencies": []
+    },
+    "upstream_PR": 90,
+    "upstream_PR_test_and_docs": "success",
+    "upstream_main": "0bd2fc65eec3e16450138bd40c4b1930aee55a39"
+  },
+  "version": "week6_validation_v1",
+  "week6_huy_completion_review": {
+    "A03_complete": true,
+    "A03_discussion_confirmed": true,
+    "A04_Huy_started": false,
+    "B06_submission_confirmed": null,
+    "B06_submission_note": "User did not answer the report-submission part of the question; no completion is inferred.",
+    "D07_schedule": "Week 6 or Week 7; not an added Week-6 completion requirement",
+    "Huy_dedicated_technical_tasks_complete": [
+      "B01",
+      "B02",
+      "B03",
+      "D06",
+      "N01",
+      "N02"
+    ],
+    "Minh_remaining_work_marked_complete": false,
+    "Week6_git_delivery": {
+      "CI": "not_run_for_this_branch",
+      "committed": false,
+      "merged": false,
+      "pushed": false
+    },
+    "all_Week6_Huy_responsibilities_complete": false,
+    "archive_verified": true,
+    "date": "2026-11-07",
+    "decision": "D-70 receipt and status clarification",
+    "documentation_check": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 663
+    },
+    "existing_environment_note": "Known Windows JVM startup access-violation diagnostic printed; suite continued and process exited 0. Three tokenizer-resource integration cases remain skipped.",
+    "git_diff_check": "passed",
+    "group_G0_G1_acceptance_confirmed": false,
+    "markdown_files_reviewed": 39,
+    "markdown_review": "39 tracked Markdown files and current Week-6 guides checked for status consistency; stale README next steps and reproducibility GPU index corrected; dated snapshots preserved.",
+    "measurement_snapshot_difference_recorded": true,
+    "metadata_archive_audit": "artifact_audit.json: n02_cuda_evidence.metadata_archive_receipt",
+    "mypy_src_files": 57,
+    "next_neural_stage": "N03 only after G1",
+    "notebook_preserved": true,
+    "notebook_sha256": "6249318b456660b1d563cec7fd4dc73fd623816e6a4bc8f97cbdfe0a606d9d09",
+    "original_json_files_verified": 12,
+    "pytest": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 288,
+      "seconds": 92.07,
+      "skipped": 3,
+      "terminal_session": 94024
+    },
+    "remaining_Huy_shared_actions": [
+      "Start independent A04 dev annotation in Week 6; complete in Week 7",
+      "Complete shared B06 and confirm submission"
+    ],
+    "ruff_check_all": "passed",
+    "source": "Latest direct user reply and independent local metadata audit",
+    "unresolved_documentation_inconsistencies": []
+  },
+  "wheel_build": {
+    "audit": "artifact_audit.json",
+    "exit_code": 0,
+    "isolated_import_and_current_sources": true,
+    "source_files": 57
+  }
+}

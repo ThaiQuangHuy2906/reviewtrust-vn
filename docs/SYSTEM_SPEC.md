@@ -1,6 +1,8 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-09. Runtime behavior remains a design contract. The package foundations, annotation tools, D03 loaders, D04 reconstruction, D05 preprocessing and initial B01 metrics have local evidence. ReviewInsight baselines now include local IB/I1 Dev results. I0 has Dev results with a completed itemwise lexicon review. Goal 1 (B07/B08) is complete locally under D-70. There is no serving implementation, product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. Runtime behavior remains a design contract. D05 is merged. B01, Train EDA and classical CV have local evidence. A private uncalibrated M1 array handoff is available for G1 integration. Neural code has synthetic CPU tests. Huy's exported notebooks record a completed Kaggle smoke fold and five N02 timings; D-75 records the budget. There is no serving implementation, product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+
+Minh's B07/B08 code and UIT Dev results were merged through PR #90 on 2026-11-09. This baseline completion does not establish a serving model, an API or a deployment.
 
 This file controls runtime, API, UI, testing and deployment behavior.
 
@@ -32,7 +34,7 @@ Only one ReviewGuard probability source answers a request. A failure in M5 retur
 
 ### 1.1 Repository layout
 
-The tree describes the target layout. The `data/` package and `evaluation/metrics.py` contain the Week-5 implementation. D05 adds the shared `text/` modules and `scripts/presegment.py`. ReviewInsight adds baseline rules, mining, I1 and `features/tfidf.py`, with local UIT Dev evidence from 2026-11-09. Other later packages remain mostly empty. The web application, notebooks and Dockerfile remain planned. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for current task limits.
+The tree describes the target layout. Week-6 local work adds evaluation utilities, classical models/CV, neural models and training/timing runners, EDA and two clean notebooks. The web application, serving implementation and Dockerfile remain planned. Use PROJECT_STATUS to distinguish local tests, corpus runs, GPU runs and merged work.
 
 ```text
 reviewtrust-vn/
@@ -54,9 +56,9 @@ reviewtrust-vn/
 ├── web/                     # index.html (product report), review.html, batch.html, model.html, about.html, css/, js/, vendor/, templates/
 ├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml; annotation.yaml; present: live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
 ├── notebooks/               # Kaggle notebooks that only call src/
-├── scripts/                 # present: facts, check_backbones, collect_live, make_folds, annotation_export/import, presegment, validate_docs; planned: agreement, build_bundle, smoke_test; earlier collectors, audits and EDA remain archived
+├── scripts/                 # present: facts, check_backbones, collect_live, make_folds, annotation_export/import, agreement, presegment, validate_docs; planned: build_bundle, smoke_test; earlier collectors, audits and EDA remain archived
 ├── tests/                   # unit, api, e2e
-├── reproducibility/         # present: facts, DATA_AUDIT.json, CANDIDATE_POOLS.json, folds.md, decisions.md, week4/, week5/; later agreement, runs, metrics, freeze, release
+├── reproducibility/         # present: facts, DATA_AUDIT.json, CANDIDATE_POOLS.json, folds.md, decisions.md, week4/, week5/, week6/, agreement, runs, metrics; later freeze, release
 ├── docs/annotation/         # VietTrust-Eval annotation guideline (present)
 ├── Dockerfile  pyproject.toml  requirements.lock
 └── data/ models/            # git-ignored

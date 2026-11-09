@@ -4,6 +4,8 @@
 
 D05 triển khai `project_light_v2` theo [DATA_SPEC §9.1](DATA_SPEC.md). Quy tắc cửa sổ và mệnh đề nằm trong [ML_SPEC](ML_SPEC.md). Kết quả local nằm trong [hồ sơ D05](../reproducibility/d05/README.md). Hồ sơ này không xác nhận CI, merge hoặc G0/G1.
 
+**Đồng bộ 10/11/2026:** D05 đã merge qua PR #89. B07/B08 của Minh đã merge qua PR #90, có đường xử lý mệnh đề trong `insight/text.py`. Đường xử lý này giữ nguyên cache D05 và offset trên văn bản gốc; xem [hồ sơ Goal 1](../reproducibility/insight/README.md). Máy Huy có đủ bốn fold đúng hash; ghi nhận thiếu fold trên máy Minh trong snapshot cũ không mô tả máy Huy hiện tại.
+
 ## 1. Chuẩn bị và tạo cache
 
 Chạy từ thư mục gốc repo, trong môi trường Python 3.11 của dự án. Cài phụ thuộc theo [CONTRIBUTING](../CONTRIBUTING.md#1-cài-đặt-lần-đầu). D05 bổ sung `pyarrow==26.0.1` để đọc và ghi Parquet. Giữ các pin khác.
@@ -94,7 +96,9 @@ Chuẩn hóa thay xuống dòng bằng khoảng trắng. Bản đồ offset gi�
 
 ## 5. Giới hạn bàn giao
 
-Lượt D05 không chạy huấn luyện, đánh giá mô hình hoặc D07. Sau D05, ngày 09/11, lượt [baseline ReviewInsight](../reproducibility/insight/README.md) dùng lại cache cho IB/I1 trên UIT Train/Dev và thêm cache mệnh đề riêng bằng cùng segmenter cho đường I0. Cache D05 giữ nguyên byte; không mở rộng sang ViSpamReviews Dev/Test, UIT Test hoặc VietTrust-Live. Bốn fold manifest không có trong `data/manifests/` của máy này. Huy/nhóm cần khôi phục bản riêng tư đúng hash trước khi chạy CV, theo hướng dẫn dữ liệu hiện hành. D05 không tạo lại chúng và không sửa quy tắc nhóm D-23.
+Lượt D05 chưa chạy mô hình hoặc D07. Cache chưa mở rộng sang ViSpamReviews Dev/Test, UIT Test hoặc VietTrust-Live. Khi kiểm D05, máy Minh thiếu bốn fold manifest; máy Huy đã kiểm đủ bốn bản đúng hash trong Week 6. Không tạo lại manifest đóng băng. Trạng thái huấn luyện hiện hành nằm ở [PROJECT_STATUS](PROJECT_STATUS.md).
+
+**Windows và đường dẫn Unicode (D-73):** khi đường dẫn nguồn chứa ký tự ngoài ASCII hoặc khoảng trắng, wrapper đưa riêng ba tài nguyên Java công khai đã kiểm hash vào thư mục tạm có tên ASCII, định danh theo hash. Mỗi tệp staging được kiểm lại; không sửa đường dẫn cấu hình nguồn, hash hoặc văn bản. Nếu thư mục tạm cũng không phù hợp, đặt `TMP` tới một thư mục ASCII không có khoảng trắng trước khi chạy. Không chuyển corpus vào thư mục staging này.
 
 Trên Windows này, pytest in chẩn đoán `access violation` trong lúc khởi tạo PyJNIus/JVM, nhưng test hoàn tất với mã thoát 0. Lượt tạo cache ngoài pytest không in chẩn đoán đó. Hồ sơ D05 giữ hiện tượng này và kết quả chạy, không đổi pin để che nó.
 

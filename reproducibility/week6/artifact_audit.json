@@ -1,0 +1,508 @@
+{
+  "cache_verified_rows": 23181,
+  "d69_repair": {
+    "code_archive_sha256": "ad82d774b282827cb2114c1c86e32cd234f48fa79277d08016cccab72ff8ac65",
+    "cuda_absence_stops_before_dataset_access": true,
+    "cuda_n02_timing": "pending",
+    "data_archive_sha256": "46ceed769569a50bbc763f36d93450dceab21a182c2d909c9d6407162733505f",
+    "data_archive_unchanged": true,
+    "date": "2026-11-07",
+    "decision": "D-69",
+    "failing_notebook_sha256": "9d4a9365b82e889be2e0735433ed408d44350a3a2bcf141fa2f143f492c35f47",
+    "failure": "AttributeError: XLMRobertaTokenizer has no attribute build_inputs_with_special_tokens",
+    "five_branch_synthetic_cpu_check": [
+      "M4/phobert",
+      "M4/visobert",
+      "M4/bamibert",
+      "M5/phobert",
+      "I2/phobert"
+    ],
+    "held_out_evaluated": false,
+    "isolated_wheel_imports": 57,
+    "new_code_uploaded": false,
+    "notebook_execution_after_repair": "NOT EXECUTED",
+    "notebook_outputs_clean": true,
+    "notebook_vietnamese_text": "restored UTF-8; code cells and layout unchanged",
+    "notebooks": {
+      "jupyter.ipynb": "3aded7f24683edaed67a43cfc55793c3965c05fcfd497a783f675ab9b67d0ac3",
+      "notebooks/kaggle_reviewguard_cv.ipynb": "6821339ce06338a9f646328539230668f5d051219ed811c119da80c1d096afd3"
+    },
+    "real_tokenizer_interfaces": {
+      "bamibert": "TokenizersBackend",
+      "phobert": "PhobertTokenizer",
+      "visobert": "XLMRobertaTokenizer"
+    },
+    "real_tokenizers_use_pinned_revisions": true,
+    "selection_performed": false,
+    "source_python_files_match_wheel": 57,
+    "synthetic_models": "one-layer random encoders, pinned vocabulary sizes, synthetic fixtures",
+    "synthetic_outputs_removed": true,
+    "wheel_sha256": "ebab17ca090ee0c8051d1334d3a8b4741ceabb8d74c280a3978140d6a3236be4"
+  },
+  "external_backbone_config": true,
+  "held_out_labels_parsed": false,
+  "isolated_wheel_import": true,
+  "kaggle_uploaded": false,
+  "m1_loader_hashes_verified": true,
+  "n02_cuda_evidence": {
+    "assistant_executed_notebook": false,
+    "budget": {
+      "backbone_selected": false,
+      "blocks": [
+        {
+          "block": "M4 backbone screen",
+          "estimated_hours": 5.832423432449999,
+          "fits": 27
+        },
+        {
+          "block": "M4 extra seeds",
+          "estimated_hours": 1.3499764913499992,
+          "fits": 6
+        },
+        {
+          "block": "M4 loss study",
+          "estimated_hours": 1.3499764913499992,
+          "fits": 6
+        },
+        {
+          "block": "M4 product group",
+          "estimated_hours": 2.0249647370249986,
+          "fits": 9
+        },
+        {
+          "block": "M5 learning rates",
+          "estimated_hours": 1.8890781599499973,
+          "fits": 9
+        },
+        {
+          "block": "M5 extra seeds",
+          "estimated_hours": 1.2593854399666649,
+          "fits": 6
+        },
+        {
+          "block": "M5 product group",
+          "estimated_hours": 1.8890781599499973,
+          "fits": 9
+        },
+        {
+          "block": "M5 shuffled descriptions",
+          "estimated_hours": 1.2593854399666649,
+          "fits": 6
+        },
+        {
+          "block": "M4/M5 full Train refits",
+          "estimated_hours": 2.2179576416191646,
+          "fits": 6
+        },
+        {
+          "block": "Other backbone refits",
+          "estimated_hours": 0.7649866784316662,
+          "fits": 2
+        },
+        {
+          "block": "I2",
+          "estimated_hours": 1.9835726868527823,
+          "fits": 11
+        }
+      ],
+      "cache_estimate_hours": 10.026748323019998,
+      "contingent_and_extension_included": false,
+      "decision": "retain Target; no cuts now; recheck quota and runtime before later batches",
+      "full_train_refit_multiplier": 1.7,
+      "g1_signoff": false,
+      "kind": "planning scenario, not observed total or guaranteed upper bound",
+      "m5_cache_build_allowance": 33,
+      "overhead_reserve_fraction": 0.25,
+      "planned_epochs_per_fit": 10,
+      "quota_balances_assumed_independent": true,
+      "reported_available_hours_approx": 48.53333333333333,
+      "reported_margin_hours_approx": 8.72391623091842,
+      "target_fits": 97,
+      "total_estimate_hours": 39.80941710241491,
+      "training_estimate_hours": 21.820785358911934
+    },
+    "code_bundle_id": "ebab17ca090e",
+    "code_cell_execution_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "cuda_build": "13.0",
+    "data_hash_preflight_passed": true,
+    "date": "2026-11-07",
+    "decision": "D-70",
+    "description_cache": {
+      "encoded_windows": 3402,
+      "setup_seconds": 1093.8270897839998,
+      "temporary_for_timing": true,
+      "unique_descriptions": 1637
+    },
+    "error_outputs": 0,
+    "gpu_name": "Tesla T4",
+    "held_out_evaluated": false,
+    "maintained_template": {
+      "cells": 10,
+      "execution": "NOT EXECUTED; structural validation only; existing preflight separated from fitting cell",
+      "path": "notebooks/kaggle_reviewguard_cv.ipynb",
+      "sha256": "b93083112aa7f7970f1d352b32cef1a56306296bca0c1ffb10da3d44a150a3ff"
+    },
+    "measured_jobs": [
+      {
+        "backbone": "phobert",
+        "device": "cuda",
+        "effective_batch_size": 16,
+        "epoch_hours": 0.02166370652694444,
+        "epoch_seconds": 77.989343497,
+        "fit_rows": 8569,
+        "gpu_name": "Tesla T4",
+        "model_id": "M4",
+        "optimizer_steps": 533,
+        "run_id": "timing.M4.phobert.cv3_row.fold0.seed42",
+        "score_rows": 0,
+        "setup_and_checkpoint_seconds": 10.53574573100002,
+        "stop_rows": 953,
+        "stop_seconds": 5.325663103000011,
+        "task": "reviewguard",
+        "train_seconds": 72.66368039399998
+      },
+      {
+        "backbone": "visobert",
+        "device": "cuda",
+        "effective_batch_size": 16,
+        "epoch_hours": 0.022499608189166655,
+        "epoch_seconds": 80.99858948099995,
+        "fit_rows": 8569,
+        "gpu_name": "Tesla T4",
+        "model_id": "M4",
+        "optimizer_steps": 535,
+        "run_id": "timing.M4.visobert.cv3_row.fold0.seed42",
+        "score_rows": 0,
+        "setup_and_checkpoint_seconds": 6.413037963000022,
+        "stop_rows": 953,
+        "stop_seconds": 7.159666823999942,
+        "task": "reviewguard",
+        "train_seconds": 73.83892265700001
+      },
+      {
+        "backbone": "bamibert",
+        "device": "cuda",
+        "effective_batch_size": 16,
+        "epoch_hours": 0.020641390088888885,
+        "epoch_seconds": 74.30900431999999,
+        "fit_rows": 8569,
+        "gpu_name": "Tesla T4",
+        "model_id": "M4",
+        "optimizer_steps": 533,
+        "run_id": "timing.M4.bamibert.cv3_row.fold0.seed42",
+        "score_rows": 0,
+        "setup_and_checkpoint_seconds": 6.941036574999998,
+        "stop_rows": 953,
+        "stop_seconds": 6.443409857999995,
+        "task": "reviewguard",
+        "train_seconds": 67.86559446199999
+      },
+      {
+        "backbone": "phobert",
+        "device": "cuda",
+        "effective_batch_size": 16,
+        "epoch_hours": 0.020989757332777748,
+        "epoch_seconds": 75.5631263979999,
+        "fit_rows": 8569,
+        "gpu_name": "Tesla T4",
+        "model_id": "M5",
+        "optimizer_steps": 532,
+        "run_id": "timing.M5.phobert.cv3_row.fold0.seed42",
+        "score_rows": 0,
+        "setup_and_checkpoint_seconds": 4.130636433000063,
+        "stop_rows": 953,
+        "stop_seconds": 5.227381109999897,
+        "task": "reviewguard",
+        "train_seconds": 70.335745288
+      },
+      {
+        "backbone": "phobert",
+        "device": "cuda",
+        "effective_batch_size": 16,
+        "epoch_hours": 0.018032478971388932,
+        "epoch_seconds": 64.91692429700015,
+        "fit_rows": 7785,
+        "gpu_name": "Tesla T4",
+        "model_id": "I2",
+        "optimizer_steps": 487,
+        "run_id": "timing.I2.phobert.cv3_row.fold0.seed42",
+        "score_rows": 0,
+        "setup_and_checkpoint_seconds": 4.091910739000014,
+        "stop_rows": 1112,
+        "stop_seconds": 5.849508874000094,
+        "task": "insight",
+        "train_seconds": 59.06741542300006
+      }
+    ],
+    "metadata_archive_receipt": {
+      "archive_extracted": false,
+      "assistant_executed_kaggle_jobs": false,
+      "audit_correction": "An initial audit assertion incorrectly compared the canonical assignment hash with the wrapper-file byte hash; corrected to the existing manifest contract without changing files or expected hashes.",
+      "budget_decision_unchanged": true,
+      "bytes": 17419,
+      "crc_verified": true,
+      "date": "2026-11-07",
+      "description_cache": {
+        "coverage_mean": 0.994143935140545,
+        "coverage_min": 0.32111492936235203,
+        "description_set_sha256": "5ebe506f75487303b74f18daa47b79c0363e5cdb9d3f7c300d6866715b9d8e6e",
+        "encoded_windows": 3402,
+        "encoder_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+        "preprocess_version": "project_light_v2",
+        "setup_seconds": 1058.5230353719999,
+        "temporary_for_timing": true,
+        "unique_descriptions": 1637,
+        "window_policy": {
+          "K": 4,
+          "L": 254
+        }
+      },
+      "exact_inventory_verified": true,
+      "expected_file_count": 12,
+      "git_commit_recorded_on_kaggle": null,
+      "ignored_by_git": true,
+      "initial_comparison": "Direct equality with the earlier notebook summary failed because measured timings differ; subsequent checks validated internal consistency and pinned identities.",
+      "known_config_backbone_fold_dataset_hashes_verified": true,
+      "manifest_verification": "Canonical fold assignments via load_manifest, not the manifest wrapper file hash; I2 uses the official UIT fingerprint-set hash in its run record.",
+      "measured_jobs": [
+        {
+          "backbone": "phobert",
+          "device": "cuda",
+          "effective_batch_size": 16,
+          "epoch_hours": 0.022013481271111097,
+          "epoch_seconds": 79.24853257599995,
+          "fit_rows": 8569,
+          "gpu_name": "Tesla T4",
+          "model_id": "M4",
+          "optimizer_steps": 531,
+          "run_id": "timing.M4.phobert.cv3_row.fold0.seed42",
+          "setup_and_checkpoint_seconds": 11.049281805000078,
+          "stop_rows": 953,
+          "stop_seconds": 5.457063051999967,
+          "task": "reviewguard",
+          "train_seconds": 73.79146952399998
+        },
+        {
+          "backbone": "visobert",
+          "device": "cuda",
+          "effective_batch_size": 16,
+          "epoch_hours": 0.02258621582611113,
+          "epoch_seconds": 81.31037697400006,
+          "fit_rows": 8569,
+          "gpu_name": "Tesla T4",
+          "model_id": "M4",
+          "optimizer_steps": 535,
+          "run_id": "timing.M4.visobert.cv3_row.fold0.seed42",
+          "setup_and_checkpoint_seconds": 6.518570315999909,
+          "stop_rows": 953,
+          "stop_seconds": 7.2162071699999615,
+          "task": "reviewguard",
+          "train_seconds": 74.0941698040001
+        },
+        {
+          "backbone": "bamibert",
+          "device": "cuda",
+          "effective_batch_size": 16,
+          "epoch_hours": 0.0206832655516667,
+          "epoch_seconds": 74.45975598600012,
+          "fit_rows": 8569,
+          "gpu_name": "Tesla T4",
+          "model_id": "M4",
+          "optimizer_steps": 532,
+          "run_id": "timing.M4.bamibert.cv3_row.fold0.seed42",
+          "setup_and_checkpoint_seconds": 6.762812609999969,
+          "stop_rows": 953,
+          "stop_seconds": 6.471572064000043,
+          "task": "reviewguard",
+          "train_seconds": 67.98818392200008
+        },
+        {
+          "backbone": "phobert",
+          "device": "cuda",
+          "effective_batch_size": 16,
+          "epoch_hours": 0.02083807477972218,
+          "epoch_seconds": 75.01706920699985,
+          "fit_rows": 8569,
+          "gpu_name": "Tesla T4",
+          "model_id": "M5",
+          "optimizer_steps": 532,
+          "run_id": "timing.M5.phobert.cv3_row.fold0.seed42",
+          "setup_and_checkpoint_seconds": 4.8208493530003125,
+          "stop_rows": 953,
+          "stop_seconds": 5.271406724999906,
+          "task": "reviewguard",
+          "train_seconds": 69.74566248199994
+        },
+        {
+          "backbone": "phobert",
+          "device": "cuda",
+          "effective_batch_size": 16,
+          "epoch_hours": 0.0180335664586111,
+          "epoch_seconds": 64.92083925099996,
+          "fit_rows": 7785,
+          "gpu_name": "Tesla T4",
+          "model_id": "I2",
+          "optimizer_steps": 487,
+          "run_id": "timing.I2.phobert.cv3_row.fold0.seed42",
+          "setup_and_checkpoint_seconds": 4.6349817790001,
+          "stop_rows": 1112,
+          "stop_seconds": 5.863782420000007,
+          "task": "insight",
+          "train_seconds": 59.057056830999954
+        }
+      ],
+      "measurement_provenance_note": "Different measured snapshot from the earlier notebook; both sources are preserved. No user confirmation of a rerun is inferred.",
+      "members": {
+        "runs.json": {
+          "bytes": 20639,
+          "sha256": "9c262b677b31bf4c1d8c81a0524f4aaca6603870fa11bf58016dd6423eff5aad"
+        },
+        "summary.json": {
+          "bytes": 5563,
+          "sha256": "3b46ee7d3d7b93857f5a56c31906dd69ff6feae5428c77e359ad24487cfaed05"
+        },
+        "timing.I2.phobert.cv3_row.fold0.seed42/config.json": {
+          "bytes": 1287,
+          "sha256": "62de5f4577a1957e44bb9c6022efff15f697e2cdddcd2d4dc045169df53dae47"
+        },
+        "timing.I2.phobert.cv3_row.fold0.seed42/result.json": {
+          "bytes": 4137,
+          "sha256": "6d8453f2cee6b155319994d80c271cfb16f94b5df64e651ae97f3baef7db5f07"
+        },
+        "timing.M4.bamibert.cv3_row.fold0.seed42/config.json": {
+          "bytes": 1300,
+          "sha256": "e7fbefe650512aec7c84ef34ca862b1061f23ba69df473d2bf8d2f49670e07f9"
+        },
+        "timing.M4.bamibert.cv3_row.fold0.seed42/result.json": {
+          "bytes": 4881,
+          "sha256": "fc34a7adccbf241a7c860a4f291e81494d370720db91f933f1c0c299086de280"
+        },
+        "timing.M4.phobert.cv3_row.fold0.seed42/config.json": {
+          "bytes": 1288,
+          "sha256": "1626684e73998d5dc4c0d960a648cfada643906186a209cb51f920e7e8141ce6"
+        },
+        "timing.M4.phobert.cv3_row.fold0.seed42/result.json": {
+          "bytes": 4866,
+          "sha256": "bbe83acf554816089915fdada01a5b33e8563f4f600ee4de1441f6af3b60c695"
+        },
+        "timing.M4.visobert.cv3_row.fold0.seed42/config.json": {
+          "bytes": 1286,
+          "sha256": "deed3f3a97d0664a2f3839308789acf1613603591949765d39bb01112662d29b"
+        },
+        "timing.M4.visobert.cv3_row.fold0.seed42/result.json": {
+          "bytes": 4867,
+          "sha256": "2491609a9fbbad016240e0c3cd9c15a5f47d8300dc51f926c2d5df59c8efc8a7"
+        },
+        "timing.M5.phobert.cv3_row.fold0.seed42/config.json": {
+          "bytes": 1285,
+          "sha256": "d042450ed5263f0f9b2f6df09db0f73077637c04d5a09c1fa77e53aa039c81f7"
+        },
+        "timing.M5.phobert.cv3_row.fold0.seed42/result.json": {
+          "bytes": 5983,
+          "sha256": "030b39f8c8390f357434509e6acaed1a7cd944d21cd492fa54bc359ae1b9435c"
+        }
+      },
+      "path": "artifacts/week6/kaggle/viettrust-week6-timing-records-ebab17ca090e.zip",
+      "prior_planning_estimate_hours_retained": 39.80941710241491,
+      "registry_result_config_consistency_verified": true,
+      "run_record_schema_verified": true,
+      "runtime_identity": {
+        "source_sha256": "de4479d0e5e1bcd94e0fafe76471f92b78cac230ec1f5b8d432fb873375da2f8"
+      },
+      "runtime_identity_matches_current_source": true,
+      "same_planning_scenario_estimate_hours": 39.424230861844784,
+      "sha256": "acce09ba2d69b7f58a87d18f3edb418717aa85bfae40664d4820358927fe2f79",
+      "summary_matches_prior_notebook": false,
+      "uncompressed_bytes": 57382
+    },
+    "notebook": "viettrust-week6-huy.ipynb",
+    "notebook_preserved": true,
+    "notebook_sha256": "6249318b456660b1d563cec7fd4dc73fd623816e6a4bc8f97cbdfe0a606d9d09",
+    "private_zip_download_confirmed": null,
+    "private_zip_independently_verified": false,
+    "private_zip_path": "/kaggle/working/viettrust-week6-timing-ebab17ca090e.zip",
+    "provenance": "Huy exported the executed Kaggle notebook; assistant inspected saved outputs only",
+    "quota_provenance": "Huy reported 01:28 / 30 hrs used for the first account and approximately 20 hours remaining for the second",
+    "retention": {
+      "expected_file_count": 12,
+      "full_timing_zip_required": false,
+      "later_experiment_retention_requirements_unchanged": true,
+      "local_original_json_retention_confirmed": true,
+      "original_json_bytes_independently_verified": true,
+      "original_run_records_required": true,
+      "required_files": [
+        "summary.json",
+        "runs.json",
+        "each of five jobs/config.json",
+        "each of five jobs/result.json"
+      ],
+      "scope": "N02 timing only",
+      "suggested_archive": "viettrust-week6-timing-records-ebab17ca090e.zip",
+      "temporary_checkpoints_and_description_cache_optional": true,
+      "verification_scope": "Original metadata ZIP CRC, exact inventory, cross-file consistency, and known config/fold/corpus/runtime-source hashes; full checkpoint/cache archive not inspected."
+    },
+    "selection_performed": false,
+    "status": "N02 complete from user-supplied Kaggle outputs and reported quotas",
+    "tokenizer_preflight_passed": true,
+    "torch_version": "2.11.0+cu130"
+  },
+  "pending_checks": {
+    "calibration_agreement": {
+      "exit_code": 2,
+      "output": "Calibration pending: missing SV1.\nNo labels were scored. No result artifacts were created.",
+      "status": "pending"
+    },
+    "neural_smoke": {
+      "exit_code": 2,
+      "output": "{\"status\": \"pending\", \"reason\": \"CUDA_REQUIRED\", \"gpu_run_completed\": false}",
+      "status": "pending"
+    }
+  },
+  "private_zip_integrity": true,
+  "snapshot_note": "Earlier top-level and D-69 checks retain their original local/repair-time state; n02_cuda_evidence records the later user-supplied run.",
+  "version": "week6_artifact_audit_v1",
+  "week6_huy_completion_review": {
+    "A03_complete": true,
+    "A03_discussion_confirmed": true,
+    "A04_Huy_started": false,
+    "B06_submission_confirmed": null,
+    "B06_submission_note": "User did not answer the report-submission part of the question; no completion is inferred.",
+    "D07_schedule": "Week 6 or Week 7; not an added Week-6 completion requirement",
+    "Huy_dedicated_technical_tasks_complete": [
+      "B01",
+      "B02",
+      "B03",
+      "D06",
+      "N01",
+      "N02"
+    ],
+    "Minh_remaining_work_marked_complete": false,
+    "Week6_git_delivery": {
+      "CI": "not_run_for_this_branch",
+      "committed": false,
+      "merged": false,
+      "pushed": false
+    },
+    "all_Week6_Huy_responsibilities_complete": false,
+    "date": "2026-11-07",
+    "group_G0_G1_acceptance_confirmed": false,
+    "next_neural_stage": "N03 only after G1",
+    "remaining_Huy_shared_actions": [
+      "Start independent A04 dev annotation in Week 6; complete in Week 7",
+      "Complete shared B06 and confirm submission"
+    ],
+    "source": "Latest direct user reply and independent local metadata audit"
+  },
+  "wheel_no_private_data": true,
+  "wheel_python_files_equal_current_source": 57,
+  "wheel_sha256": "996175b8e29d4f12316b704fca71fb57733bf20362a53233c65a35f6db5792fb"
+}

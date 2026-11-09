@@ -1,6 +1,6 @@
 # Các file cần xem — Goal 1
 
-B07/B08 hoàn thành local. Mở các file sau để kiểm:
+B07/B08 đã merge qua [PR #90](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/90) ngày 09/11/2026 tại `0bd2fc6`, với hai check `test` và `validate` thành công. Các JSON kiểm local bên dưới giữ nguyên snapshot trước bàn giao. D-77 ghi tích hợp với nhánh Huy. Mở các file sau để kiểm:
 
 | Phần | File |
 |---|---|

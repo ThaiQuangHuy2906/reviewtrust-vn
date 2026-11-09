@@ -5,6 +5,7 @@ positive or negative population returns None for undefined ranking metrics.
 """
 
 from collections.abc import Sequence
+from numbers import Integral
 from typing import Any
 
 import numpy as np
@@ -182,3 +183,50 @@ def pair_macro_f1(gold: Any, predicted: Any) -> float:
 def aspect_f1(gold: Any, predicted: Any) -> dict[str, float]:
     """Collapse each aspect's polarities and return ten-aspect micro/macro F1."""
     return _pair_scores(gold, predicted, aspects=True)
+
+
+def evidence_hit(
+    predicted_clause: tuple[int, int],
+    gold_spans: Sequence[tuple[int, int, str]],
+    pair: str,
+    text_length: int,
+) -> bool | None:
+    """Check ML_SPEC §16.4 overlap for one correctly predicted pair.
+
+    Offsets are half-open raw-text Python code points. For a ``Clause``, pass
+    ``(clause.raw_start, clause.raw_end)``. A hit needs overlap at least half
+    the shorter item's length, with any valid same-tag gold span. Invalid
+    gold offsets are ignored. None excludes a pair without a valid same-tag
+    span from evidence-hit support; False is a scored miss. Average non-None
+    outcomes over correctly predicted pairs, grouped by clause count (1, 2–3,
+    >=4), and report the full-review IB baseline alongside them (§16.5).
+    """
+    if pair not in PAIRS:
+        raise ValueError("Unknown aspect-polarity pair.")
+    if isinstance(text_length, bool) or not isinstance(text_length, Integral) or text_length < 0:
+        raise ValueError("Expected a nonnegative raw text length in code points.")
+
+    def valid(start: int, end: int) -> bool:
+        return (
+            not isinstance(start, bool)
+            and not isinstance(end, bool)
+            and isinstance(start, Integral)
+            and isinstance(end, Integral)
+            and 0 <= start < end <= text_length
+        )
+
+    left, right = predicted_clause
+    if not valid(left, right):
+        raise ValueError("Predicted clause offsets are outside the raw text.")
+    same_tag = []
+    for start, end, tag in gold_spans:
+        if tag not in PAIRS:
+            raise ValueError("Unknown gold aspect-polarity pair.")
+        if tag == pair and valid(start, end):
+            same_tag.append((start, end))
+    if not same_tag:
+        return None
+    return any(
+        2 * max(0, min(right, end) - max(left, start)) >= min(right - left, end - start)
+        for start, end in same_tag
+    )

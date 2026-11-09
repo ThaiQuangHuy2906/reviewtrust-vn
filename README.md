@@ -4,13 +4,15 @@
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-09. Huy completed his Week-5 scope. The data stage continues. The two datasets passed checks against the public artifacts. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
+**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-10. Huy completed his Week-5 scope. Week-6 local work now includes evaluation utilities, aggregate Train EDA, classical CV and neural runners. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
 
-We archived the early pipeline in `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilt D02, the annotation tools, D03 loaders and D04 fold reconstruction. Huy started the B01 metrics and completed his synthetic annotation round trip and Kaggle GPU/HTTPS check. Minh implemented D05 with `project_light_v2` and a private segmentation cache. Refer to the [D05 handoff](reproducibility/d05/README.md) for local checks and delivery limits.
+We archived the early pipeline in `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilt D02, the annotation tools, D03 loaders and D04 fold reconstruction. D05 was merged through PR #89 at `51359d9`, with passing merge CI. Huy rebuilt its private cache to the registered hash. Refer to the [Week-6 checklist](reproducibility/week6/README.md) for current local evidence and the [D05 handoff](reproducibility/d05/README.md) for its earlier snapshots.
 
-The Week-5 work was merged into `main` through [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85), at commit `b2e53a4`. Both GitHub workflows passed for that merge commit. The [delivery record](reproducibility/week5/delivery.json) identifies the implementation commit, merge commit and their CI runs. ReviewGuard training, serving and deployment remain pending. Refer to [the current status and evidence](docs/PROJECT_STATUS.md) before choosing the next task.
+The Week-5 work was merged into `main` through [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85), at commit `b2e53a4`. Its [delivery record](reproducibility/week5/delivery.json) retains the checked commits and CI runs. The Week-6 classical study uses Train only. Huy's exported notebooks record a completed M4/PhoBERT smoke fold and all five N02 timing jobs on Kaggle CUDA. D-75 retains the Target budget against his reported quotas. Group acceptance, the serving implementation and deployment remain pending. Refer to [the current status and evidence](docs/PROJECT_STATUS.md) before choosing the next task.
 
-**ReviewInsight update, 2026-11-09:** Goal 1 (B07/B08) is complete locally under D-70. IB, reviewed lexicon/I0 and I1 have implementation, tests and actual UIT Dev results. Pair micro-F1 is 0.242120 / 0.601036 / 0.711554. The [file index](reproducibility/insight/README.md) lists code, configuration and results. Shared gates, Test, CI and publication retain their separate status.
+Both annotators completed the 50-comment calibration sample and met the registered F1 threshold. The [agreement report](reproducibility/agreement.md) records aggregate results. Huy confirmed that both annotators discussed their differences, completing A03. His A04 workbook has been imported and validated: 84 aspect records, 168 match records and 10 product-type records. Minh's independent pass, dev agreement and adjudication remain pending.
+
+**ReviewInsight update:** Minh's B07/B08 work was merged through [PR #90](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/90) on 2026-11-09, with passing test and documentation checks. IB/I0/I1 pair micro-F1 on UIT Dev is 0.242120 / 0.601036 / 0.711554. The [file index](reproducibility/insight/README.md) lists code, configuration and results. Huy's branch integrates this work under D-77. Group gates, Test and deployment remain pending.
 
 The [collaboration workflow](CONTRIBUTING.md#2-nhánh-và-commit) is branch → scoped change → checks → pull request → authorized merge. CI continues to report test results. GitHub administration and required-check configuration are optional under D-63.
 
@@ -134,10 +136,10 @@ reviewtrust-vn/
 ├── scripts/                 # facts, backbone checks, make_folds, annotation export/import, docs checks, Live-v1 rule
 ├── reproducibility/         # facts, audit, fold hashes, decisions.md (public, aggregate only)
 ├── data/  models/           # git-ignored working areas (README only in Git)
-├── src/reviewtrust/         # package foundations, annotation tools, data loaders/folds and initial metrics
+├── src/reviewtrust/         # data, text, evaluation, classical/neural models and training utilities
 ├── tests/                  # synthetic tests and private-data checks for implemented modules
 ├── pyproject.toml  requirements.lock  requirements-kaggle.txt
-└── (to be created)          # web/, notebooks/, trained models, serving — see SYSTEM_SPEC §1.1
+└── (to be created)          # web/, production bundles, serving — see SYSTEM_SPEC §1.1
 ```
 
 ## Quick start
@@ -162,10 +164,10 @@ python -I scripts/validate_docs.py .                                            
 
 Then, refer to [the current status](docs/PROJECT_STATUS.md) and [ROADMAP](docs/ROADMAP.md). The fold manifests are frozen. On a new machine, do step 4 of [data/README.md](data/README.md). The remaining tasks include:
 
-- Finish B01. Reuse D05 through the [preprocessing guide](docs/PREPROCESSING_VI.md).
-- Prepare Train-only EDA, the baselines and the pinned Kaggle project environment for Week 6.
-- Complete the 50-comment calibration round before corpus annotation.
-- Build the first API/UI slice and verify G0/G1 before the later stages.
+- Complete Minh's independent A04 pass, then calculate dev agreement and adjudicate disagreements. Huy's SV1 pass is complete; retain the independent originals.
+- Complete the shared B06 report and confirm its submission.
+- Complete Minh's first API/UI deployment, then verify G0/G1 before the later stages. B07/B08 baselines are merged through PR #90.
+- Complete D07 in Week 6 or Week 7, as the schedule permits.
 - Run later experiments and annotation passes only after their specified gates.
 
 For the course milestones, refer to PROJECT_SPEC §10.

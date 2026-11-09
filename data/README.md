@@ -4,7 +4,7 @@ This folder is a git-ignored work area for the project data. It contains the two
 
 **Status, 2026-11-01:** D03 loaders and D04 reconstruction passed local checks. The private corpora and frozen manifests did not change. Huy's five self-written tool tasks are not corpus annotations. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md) for evidence and remaining work.
 
-**D05 update, 2026-11-06:** `interim/segmented_v2.parquet` contains 23,181 rows from ViSpamReviews Train and UIT-ViSD4SA Train/Dev. The [preprocessing guide](../docs/PREPROCESSING_VI.md) defines its keys, metadata and integrity checks. The four private fold files are absent on this machine. Restore the verified private copies before CV. D05 did not regenerate them.
+**D05 update, 2026-11-06:** `interim/segmented_v2.parquet` contains 23,181 rows from ViSpamReviews Train and UIT-ViSD4SA Train/Dev. The [preprocessing guide](../docs/PREPROCESSING_VI.md) defines its keys, metadata and integrity checks. The four private fold files were absent on Minh's machine during D05. Huy's checkout has all four files with the frozen hashes. The Week-6 cache rebuild reproduced the registered hash and all 23,181 rows; see `reproducibility/week6/cache_validation.json`. No frozen fold was regenerated for this work.
 
 **ReviewInsight update, 2026-11-09:** the [baseline runner](../reproducibility/insight/README.md) reuses this cache for UIT Train/Dev. It keeps candidate terms, clause caches and row predictions in git-ignored `artifacts/insight/`. The D05 cache and corpus files retain their hashes.
 
@@ -78,7 +78,7 @@ Each row is one dataset or one data resource. Paths are relative to `data/`, exc
 | Informal lexicon v0 | Derived resource | v0 | `configs/text/informal_lexicon_v0.yaml` (in Git) | — | B1 | Coverage counts and robustness candidates. Never a model input | In the repository |
 | ViOCD | External corpus (rejected) | Revision `25e18516` | `external/ViOCD/` | — | Audited, not used | Record only | Public download (step 7) |
 | Label Studio files of 2026-10-24 | Annotation tool output, no labels | Archived A02 tools | `annotations/labelstudio/` | — | — | Private. Not labels | Private copy from the team |
-| Label Studio current local files | Application state and tool checks | A02, D-59, D-60 | `annotations/labelstudio/huy-week5/`, `week5_ui.SV1/`, `week5_compact.SV1/`; exports in `annotations/` | `week5/annotation_smoke.json` | — | Five self-written tasks only. Corpus passes need their own bundles | Private backup; [CMD guide](../docs/annotation/CHAY_LABEL_STUDIO_VI.md) |
+| Label Studio current local files | Application state, calibration and Huy's A04 pass | A02, A03, A04; checked 2026-11-10 | Database `annotations/labelstudio/huy-week5/`; separate Week-6 bundles and exports in `annotations/` | `week6/validation.json`, section `a04_excel_import` | — | Five self-written tasks, 50 calibration tasks and completed SV1 A04: 84 aspect, 10 type, 168 match. Keep all annotations private | Private database backup; [CMD guide](../docs/annotation/CHAY_LABEL_STUDIO_VI.md) |
 | Fact checks | Check output | 2026-10-23 | `DATA_FACTS.check.json`, `INSIGHT_DATA_FACTS.check.json` | — | — | Compare with `reproducibility/` | Steps 3 and 5 write them |
 
 The private copies go from one team member to the other through a private channel, for example the private Kaggle dataset of IMPLEMENTATION_PLAN §3.2. Do not commit data to Git, and do not publish it (AGENTS rule 8, DATA_SPEC §11). After you copy a private dataset, compare its SHA-256 with the facts file.

@@ -1,0 +1,14 @@
+version: neural_smoke_v1
+backbone: phobert
+manifest: cv3_row
+fold: 0
+seed: 42
+loss_id: L0
+learning_rate: 0.00002
+max_epochs: 10
+batch_size: 16
+gradient_accumulation_steps: 1
+device: cuda
+backbones_config: configs/backbones.yaml
+segmenter_config: configs/text/segmenter.yaml
+local_files_only: false

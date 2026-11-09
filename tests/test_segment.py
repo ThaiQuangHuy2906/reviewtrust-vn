@@ -299,12 +299,21 @@ def test_relocated_config_resolves_resources_outside_installed_package(fake_reso
     original_tone = DEFAULT_CONFIG.parent / "tone_v1.yaml"
     (target_config.parent / "tone_v1.yaml").write_bytes(original_tone.read_bytes())
     monkeypatch.setattr(module, "_ROOT", tmp_path / "site-packages")
+    expected_source = artifact / "models/vncorenlp"
 
     class FakeJava:
         javaclass_String = staticmethod(lambda *args: None)
 
         def __init__(self, *, save_dir, **kwargs):
-            assert Path(save_dir) == artifact / "models/vncorenlp"
+            java_resources = Path(save_dir)
+            if java_resources != expected_source:
+                assert save_dir.isascii() and " " not in save_dir
+            for name in (
+                "VnCoreNLP-1.2.jar",
+                "models/wordsegmenter/vi-vocab",
+                "models/wordsegmenter/wordsegmenter.rdr",
+            ):
+                assert (java_resources / name).read_bytes() == (expected_source / name).read_bytes()
 
         def word_segment(self, text):
             return [text]
@@ -313,6 +322,7 @@ def test_relocated_config_resolves_resources_outside_installed_package(fake_reso
     # All files exist with matching hashes; no network request is needed.
     module.download_resources(target_config)
     segmenter = Segmenter(target_config)
+    assert segmenter.resource_dir == expected_source
     assert segmenter.tone_table_path == target_config.parent / "tone_v1.yaml"
     assert prepare_text("hòa", "phobert", segmenter) == "hoà"
 

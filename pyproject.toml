@@ -12,6 +12,7 @@ dependencies = [
   "pandas==3.0.5", "numpy==2.4.6", "scikit-learn==1.9.1", "scipy==1.17.1",
   "lightgbm==4.7.0", "pyyaml==6.0.3", "safetensors==0.8.0", "py_vncorenlp==0.1.4",
   "pyarrow==26.0.1",
+  "regex==2026.9.29",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +25,7 @@ serve = [
   "python-multipart==0.0.32", "httpx==0.28.1",
 ]
 dev = ["pytest==9.2.0", "ruff==0.17.3", "mypy==2.4.1", "build==1.6.1"]
+eda = ["matplotlib==3.11.2"]
 e2e = ["playwright", "locust"]
 
 [tool.setuptools.packages.find]

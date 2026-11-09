@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased — 2026-11-10 (authorized Week-6 merge)
+
+- Prepared PR #91 for Huy's explicit request to merge the pushed Week-6 branch into main. Current status and the Week-6 index point to the PR's merge commit and checks. Earlier JSON delivery fields retain their pre-merge snapshot scope.
+- Rechecked the current main and branch, local validation and GitHub CI. This handoff changes no code, dataset, labels, scientific gate or completion claim.
+
+## Unreleased — 2026-11-10 (Week-6 integration and cleanup)
+
+- Integrated Minh's merged B07/B08 work from PR #90 into Huy's feature branch. Updated current status, specifications, guides and the progress draft with actual IB/I0/I1 Dev results and their delivery evidence. Kept group gates, API/web/deployment and B06 submission pending.
+- Preserved both TF-IDF input interfaces and added a regression for equivalent features from arrays and named DataFrames. Kept registered vectorizers, fitting boundaries and saved experiment results unchanged.
+- Resolved duplicate decision identifiers: Minh keeps published D-67–D-71; Huy's entries use D-72–D-76. D-77 records aliases for unchanged historical JSON/notebook snapshots.
+- Identified obsolete build copies, temporary previews and duplicate check packages. Automatic approval blocked filesystem deletion; retained these files and supplied scoped CMD cleanup commands. Kept datasets, labels, model resources, canonical figures/manifests and original run evidence. Exact inventory and verification records are in `reproducibility/week6/validation.json`.
+- Added the existing pinned EDA extra to the CI installation after the first pushed run reported missing Matplotlib imports in mypy. Kept type checks and tests unchanged. Updated the annotation-data index and historical setup guides to point to completed Week-6 evidence.
+- Pushed the integrated branch. Both GitHub workflows passed on `7ab0d28`; CI reported 332 passed, one skipped and 11 deselected tests. Local verification reported 341 passed and three skipped tests. The delivery record retains the initial failed run and later success. The branch is not merged into main.
+
+## Unreleased — 2026-11-10 (A04 workbook imported into Label Studio)
+
+- Imported Huy's supplied human annotations into the three existing projects: 84 aspect tasks, 10 product-type tasks and 168 match tasks. Preserved original task data and 310 exact evidence spans, including two aspect records with no pairs. Kept the source workbook unchanged and private.
+- Backed up the database, retained earlier annotations and used Label Studio's normal annotation API and JSON exporter. The existing importer validated all three final JSONL files, and their records match the workbook. No AI result file was used; annotation rules and gates remain unchanged (D-76).
+- Updated current status and instructions to distinguish Huy's completed SV1 pass from pending SV2, agreement, adjudication, B06 and group acceptance. Technical validation does not establish semantic label accuracy.
+
+## Unreleased — 2026-11-09 (CMD instructions for independent dev annotation)
+
+- Updated Huy's existing Week-6 guide for VS Code Command Prompt, the existing 84-task aspect project and the three private A04 exports. The aspect project has no submitted tasks at this check. Preserved all tasks, labels and files.
+- Explained that AI-proposed labels followed by human approval do not meet the existing independent annotation protocol in DATA_SPEC §14.3. Kept the protocol, ownership, deadlines and gates unchanged; B06 submission remains unconfirmed.
+
 ## Unreleased — 2026-11-09 (Goal 1 final verification)
 
 - Document the PowerShell UTF-8 pipe setting and observed I1 false positives on two self-written sentences. Keep the registered model configuration and Dev scores unchanged.
@@ -19,6 +44,68 @@
 - Resource/schema validation, convergence checks, complete snapshots and an aggregate-only saved-run checker.
 - A task guide that explains inputs, processing, outputs and verification. B07/B08 complete locally under D-70.
 - Versioned review/resource/config metadata and a consolidated handoff. Source hashes, terms, decisions, thresholds and Dev scores are unchanged.
+## Unreleased — 2026-11-07 (N02 records received and A03 confirmation)
+
+- Remove completed Week-6 preparation from the README next steps and update the reproducibility index to include the verified GPU evidence.
+
+- Verified the retained 17,419-byte N02 metadata archive: exactly 12 JSON files, consistent registry/config/result records, expected fingerprints and matching runtime source. Preserved both this measurement set and the earlier notebook snapshot; their timings differ. The Target budget decision remains unchanged.
+- Recorded Huy's confirmation that A03 discussion is complete and A04 has not started. Huy's dedicated technical tasks are complete by existing evidence; shared A04/B06 work and group gates remain open. Week-6 code is still local.
+
+## Unreleased — 2026-11-07 (N02 CUDA evidence and D-75 budget)
+
+- Clarified N02 retention: preserve the notebook and original run/config/result JSON files. Downloading temporary timing checkpoints and cache arrays is optional; a small metadata archive is sufficient. Later experiment and release retention requirements remain unchanged.
+- Verified Huy's exported timing notebook: five completed CUDA jobs on Tesla T4, expected partitions and no exception outputs. Preserved the supplied notebook and its output bytes.
+- Recorded measured epoch times, separate M5 cache setup, reported GPU balances and a 97-fit Target budget. The 39.809-hour planning scenario includes 10 epochs per fit, repeated cache setup and a 25% reserve; approximately 48.533 hours were reported available. Retained Target without cuts; group gates remain pending.
+- Synchronized current status, the Week-6 handoff and draft progress report. Archive retention and independent private-artifact checks remain unconfirmed.
+- Moved notebook guard regressions from a temporary download to the maintained template. Separated preflight and fitting cells while retaining all guard assertions and the supplied evidence notebook.
+
+## Unreleased — 2026-11-07 (D-74 Kaggle repair)
+
+- Reproduced the N02 tokenizer failure, then replaced legacy special-token assembly with the public tokenizer call. Retained exact content IDs, masks, whole-word truncation and model pins.
+- Verified all three real pinned tokenizers and five synthetic N02 branches with small CPU encoders. GPU timing remains pending.
+- Updated both existing notebooks: session installation, tokenizer preflight, verified archive restoration, wheel-specific output directories and export guards. Cleared stale outputs and marked the repaired notebooks NOT EXECUTED.
+- Rebuilt the existing wheel and code archive. Preserved the data archive and earlier N01 evidence; added no launcher or duplicate data bundle.
+- Restored Vietnamese Markdown in both notebooks after text was saved as question marks. Preserved all code cells, metadata and outputs.
+
+## Unreleased — 2026-11-07 (N01 Kaggle evidence)
+
+- Recorded Huy's exported notebook: one completed M4/PhoBERT smoke fold on Kaggle CUDA, with aggregate metrics and no exception outputs.
+- Updated current status and handoff documents. N02 timing, budget decisions and group gates remain pending.
+- Recorded the restoration of source ZIP bytes after Kaggle extraction, retaining the pinned commit and fingerprint checks.
+
+## Unreleased — 2026-11-07 (Kaggle input paths)
+
+- Corrected fixed Dataset mount paths in the Week-6 notebook. Startup now discovers the unique code bundle and data cache under `/kaggle/input` and reports missing or ambiguous inputs clearly.
+- Reproduced the empty wheel lookup with relocated synthetic inputs. Added startup regressions for direct paths, nested paths, missing inputs and duplicate bundles. Package installation is mocked in these tests.
+- Kept wheel/archive bytes, dependency pins, corpus hashes and training configuration unchanged. Actual Kaggle training remains pending.
+
+## Unreleased — 2026-11-07 (calibration results)
+
+- Validated Huy's completed 50-task Label Studio export and imported private SV1 labels with declared code-point offsets. Preserved the original export and SV2 file.
+- Scored the registered UIT Train calibration sample: pair micro-F1 is 0.883721 for SV1 and 0.827815 for SV2. Both meet 0.7. No additional round is required. Saved aggregate agreement and synchronized current status documents.
+- Kept discussion of differences unconfirmed and dev annotation pending. No corpus labels, annotation rules, frozen hashes or group gates changed.
+
+## Unreleased — 2026-11-07 (SV1 calibration project setup)
+
+- Prepared Huy's separate local calibration project with the verified 50-task blind bundle, zero annotations and zero predictions. Preserved the Week-5 project and annotations; kept a private database backup.
+- Documented direct local startup commands. Automatic command review blocked both server startup attempts, so the user must start the server. Removed temporary setup helpers and the separate launcher at Huy's request. No corpus labels were created or scored.
+
+## Unreleased — 2026-11-07 (Huy Week 6, D-72/D-73)
+
+### Added
+
+- B01 temperature fitting, paired cluster bootstrap, Holm, Wilson and evidence-hit utilities with synthetic regressions.
+- Eight aggregate Train EDA figures and a clean notebook; protected Eval/Anchor rows are excluded from displayed n-grams.
+- B02/B03 pipelines, immutable private OOF arrays and aggregate run records. The final study completed 112 fold fits on frozen Train manifests; M2w with C=0.5 leads the classical screen.
+- A private full-Train M1 C=2 JSON/NumPy handoff with verified loader parity for Minh's G1 integration.
+- Pinned neural backbone adapters, M4/M5/I2, losses, checkpoint/resume, one-fold smoke and measured-epoch runners. GPU execution remains pending.
+- Two local private Kaggle archives, a clean Kaggle notebook, the shared A03 agreement CLI and prepared SV1 calib/dev annotation bundles. These steps do not create human annotations or upload data.
+- A Week-6 runbook, progress-report draft and synchronized status documents. No group gate, submission, deployment, CI or merge is claimed for this local branch.
+
+### Fixed
+
+- Windows Unicode module discovery at the pinned threadpoolctl boundary and Java resource loading from paths with non-ASCII characters or spaces. Pins and the registered segmentation cache hash remain unchanged.
+- Resume transactions now bind to source/environment identities and verify private prediction hashes. Interrupted earlier jobs remain as historical records.
 
 ## Unreleased — 2026-11-07 (D05 final acceptance audit)
 
