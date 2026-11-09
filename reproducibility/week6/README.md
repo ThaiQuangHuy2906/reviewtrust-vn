@@ -1,6 +1,6 @@
 # Week 6 — Huy và các công cụ dùng chung
 
-Đối chiếu ngày 10/11/2026. Nhánh local: `feature/week-six-reviewguard`, từ `main` tại `51359d9` (D05, PR #89). Phạm vi D-72/D-73 và cập nhật A04 D-76; lịch và chủ sở hữu theo [IMPLEMENTATION_PLAN mục 9.2](../../docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
+Đối chiếu ngày 10/11/2026. Nhánh `feature/week-six-reviewguard` bắt đầu từ `51359d9` (D05, PR #89), nay tích hợp `main` tại `0bd2fc6` (B07/B08 của Minh, PR #90). D-72 đến D-76 ghi việc Huy; D-77 ghi tích hợp, dọn file và ánh xạ mã quyết định trong snapshot cũ. Lịch và chủ sở hữu theo [IMPLEMENTATION_PLAN mục 9.2](../../docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
 
 ## Checklist đã có bằng chứng
 
@@ -14,18 +14,19 @@
 - [x] A03 hoàn tất: đủ 50 câu SV1 và điểm hai người; Huy xác nhận đã thảo luận khác biệt. SV1 0,883721; SV2 0,827815 với nhãn UIT, đều đạt 0,7. [Báo cáo agreement](../agreement.md) chỉ chứa số tổng hợp.
 - [x] Hồ sơ N02: đã nhận ZIP metadata 17.419 byte, đủ 12 JSON và kiểm registry/config/hash/runtime source. ZIP checkpoint/cache timing là tùy chọn.
 - [x] A04 SV1 của Huy: nhập Excel vào ba project hiện có, xuất lại và kiểm đủ 84/168/10 JSONL. Giữ nguyên 310 span khớp văn bản gốc. D-76 và `validation.json` mục `a04_excel_import` ghi nguồn, hash và giới hạn.
-- [x] B06: bản nháp báo cáo có số CV thật; chưa nộp.
+- [x] B07/B08 của Minh: đã merge qua PR #90, có IB/I0/I1 trên UIT Dev và kiểm CI.
+- [x] B06: bản nháp báo cáo có số CV và ReviewInsight thật; chưa có xác nhận đã nộp.
 - [x] Rà Markdown, đồng bộ trạng thái, kiểm code/docs và kiểm diff trước bàn giao.
 
 ## Việc còn chờ
 
 - [ ] A04 chung còn SV2 độc lập, agreement trước thống nhất và bộ adjudicated. Lượt SV1 đã hoàn tất; không tính nhãn một người là gold chung.
-- [ ] Minh hoàn tất B07/B08 (IB/I0/I1), B04/B05 (API/web) và B11 (Cloud Run). Các việc này giữ nguyên chủ sở hữu.
+- [ ] Minh hoàn tất B04/B05 (API/web) và B11 (Cloud Run). Các việc này giữ nguyên chủ sở hữu; B07/B08 đã có bằng chứng merge.
 - [ ] Nhóm nghiệm thu G0/G1 theo hợp đồng và hoàn tất việc nộp B06. Bằng chứng kỹ thuật G0 local không tự thay xác nhận nhóm.
 
 Các bước Huy cần làm nằm trong [hướng dẫn Week 6](../../docs/WEEK6_HUY_VI.md). [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) là đầu mối trạng thái; [báo cáo tiến độ](../../docs/progress/PROGRESS_WEEK6_VI.md) là bản nháp.
 
-Phần kỹ thuật riêng của Huy trong Week 6 đã đủ bằng chứng; A03 và lượt A04 của Huy cũng hoàn tất. A04 chung còn agreement và thống nhất sau khi có SV2; B06 chưa có xác nhận đã nộp. D07 được phép sang Week 7; G0/G1 và phần Minh giữ chủ sở hữu, không suy ra hoàn tất từ kết quả của Huy. Phần code Week 6 vẫn local, chưa commit/push/CI/merge.
+Phần kỹ thuật riêng của Huy trong Week 6 đã đủ bằng chứng; A03 và lượt A04 của Huy cũng hoàn tất. A04 chung còn agreement và thống nhất sau khi có SV2; B06 chưa có xác nhận đã nộp. D07 được phép sang Week 7; G0/G1 và phần Minh giữ chủ sở hữu, không suy ra hoàn tất từ kết quả của Huy. `synchronization_delivery` trong [validation.json](validation.json) ghi trạng thái commit/push/CI mới nhất; các trường kiểm cũ mô tả snapshot theo ngày.
 
 ## N01 — bằng chứng Kaggle do Huy xuất
 
@@ -87,7 +88,7 @@ Số đo trong ZIP khác snapshot notebook phía trên: M4/PhoBERT 79,249; M4/Vi
 | `eda_summary.json`, `figure_validation.json` | Số Train, bộ lọc hiển thị và hash tám hình mới |
 | `../metrics/classical_cv.json`, `../runs.json` | Study hoàn chỉnh và bản ghi từng fold; các run cũ bị dừng vẫn được giữ theo identity |
 | `m1_handoff.json` | Hash array/vocabulary, thời gian fit và sai số kiểm loader; không chứa vocabulary |
-| `kaggle_package.json`, `artifact_audit.json` | Hash gói, wheel hiện hành, import cô lập và kiểm trạng thái pending |
+| `kaggle_package.json`, `artifact_audit.json` | Hash gói/wheel dùng cho bằng chứng N01/N02 ngày 07/11, import cô lập và kiểm trạng thái tại thời điểm đó |
 | `validation.json`, `DOC_REVIEW.md` | Kiểm cuối và phạm vi rà tài liệu |
 | `../agreement/calib.json`, `../agreement.md` | Kết quả hiệu chỉnh 50 câu của cả hai người; F1 với nhãn UIT, κ và supports; không phải nhãn từng dòng |
 
@@ -97,4 +98,4 @@ Study cũ đã dừng sau ba job, tương ứng 15 fold records; không dùng c�
 
 ## Giới hạn
 
-Không đọc nhãn ViSpamReviews Dev/Test hoặc UIT Test, không chọn backbone trước G1 và không tạo nhãn thay người. G0/G1 nhóm, GPU, CI, merge, triển khai và đã nộp là các trạng thái riêng. Lượt Week 6 này chưa commit/push.
+Không đọc nhãn ViSpamReviews Dev/Test hoặc UIT Test, không chọn backbone trước G1 và không tạo nhãn thay người. G0/G1 nhóm, GPU, CI, merge, triển khai và đã nộp là các trạng thái riêng. D-77 ánh xạ mã quyết định cũ trong JSON/notebook sang D-72–D-76; mã của Minh D-67–D-71 giữ nguyên. Gói Kaggle cũ được giữ để tái lập bằng chứng; trước lượt chạy mới phải build từ nguồn hiện hành theo hướng dẫn, không coi wheel ngày 07/11 là bản build của nhánh đã tích hợp.

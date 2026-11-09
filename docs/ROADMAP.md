@@ -12,6 +12,8 @@ Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối
 
 **Quy trình từ 02/11/2026 (D-63):** làm theo [CONTRIBUTING mục 2–3](../CONTRIBUTING.md#2-nhánh-và-commit). Không còn đầu việc xác minh cấu hình quản trị GitHub trong phân công hoặc điều kiện chuyển tuần. CI vẫn tự chạy để báo kết quả kiểm tra.
 
+**Goal 1 của Minh — đã merge 09/11 (D-70):** B07/B08 vào `main` qua PR #90 tại `0bd2fc6`, hai check `test` và `validate` thành công. Có code, kiểm thử, review ledger và bảng Dev thật. [Danh mục file](../reproducibility/insight/README.md) dẫn bằng chứng. Trạng thái gate nhóm không suy ra từ hoàn thành cá nhân.
+
 **Tuần 5 của Huy — hoàn thành và đã tích hợp (đối chiếu 01/11/2026).** D03, D04 và phần bắt đầu B01 đã kiểm; nhóm chốt D-38 v2; Kaggle qua kiểm GPU/HTTPS; export UI năm câu tự viết đã nhập đúng định dạng. PR #85/#86 đã merge và CI của `main` ở `665e725` đã qua. Huy xác nhận notebook Kaggle giữ Private. Bằng chứng và giới hạn ở [PROJECT_STATUS](PROJECT_STATUS.md) và `reproducibility/week5/`. B01 còn phần Week 6; G0/G1 của nhóm chưa được xác nhận.
 
 Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầu 28/09/2026; tuần 12 là tuần dự trữ; tuần 13–14 là đợt thi, nộp cuối kỳ dự kiến trong khoảng này — xác nhận với thầy). Ba nhánh chạy song song từ tuần 4: **ReviewGuard** (SV1), **ReviewInsight + quy tắc + gán nhãn** (SV2, cả hai cùng gán), **ứng dụng** (SV2, từ tuần 5).
@@ -87,8 +89,8 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | B04 | `src/reviewtrust/serving/`: FastAPI `/analyze`, `/model`, `/healthz`, `/readyz` với M1; schema strict; lỗi chuẩn | SV2 | TT | Test API xanh |
 | B05 | `web/`: trang Kiểm tra một review + Giới thiệu, gọi API, trạng thái tải/lỗi | SV2 | TT | Chạy local, dùng được trên điện thoại |
 | B11 | **Triển khai thử sớm** lát cắt M1 (trang Kiểm tra một review) lên Cloud Run bằng Dockerfile tạm, để phát hiện sớm lỗi Java/VnCoreNLP, bộ nhớ, thanh toán | SV2 | TT | URL công khai chạy trước báo cáo tiến độ 1 |
-| B07 | IB và I0: baseline cặp phổ biến nhất; từ điển khía cạnh/cảm xúc từ span Train UIT-ViSD4SA, rà tay, chỉ sửa theo UIT Train/Dev, lưu `configs/insight/lexicon_v1.yaml` | SV2 | TT | Có hash lexicon; điểm IB, I0 trên UIT Dev |
-| B08 | I1: TF-IDF + 30 Logistic Regression, chọn `C` và ngưỡng `τ` trên UIT Dev | SV2 | TT | Bảng pair/aspect F1 trên Dev |
+| B07 | **Đã merge qua PR #90 ngày 09/11/2026, D-70.** IB/I0, khai thác Train và review ledger đầy đủ; lexicon_v3 có hash; I0 Dev micro-F1 0,601036. [Bằng chứng](../reproducibility/insight/README.md) | SV2 | TT | Code/test, lexicon đã rà và điểm IB/I0 Dev đã có |
+| B08 | **Đã merge qua PR #90 ngày 09/11/2026.** TF-IDF + 30 LR; C=2, τ=0,3; Dev micro-F1 0,711554. [Bảng kết quả](../reproducibility/metrics/insight_dev.json) | SV2 | TT | Bảng pair/aspect F1, chín cấu hình, Train-only và convergence đã kiểm |
 | B06 | **Đã chuẩn bị [bản nháp](progress/PROGRESS_WEEK6_VI.md); chưa ghi nhận đã nộp.** Báo cáo tiến độ 1 (DELIVERABLES §3) | SV1+SV2 | TT | Đã nộp |
 
 ## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a, tuần 7–8, chốt trước 21/11)

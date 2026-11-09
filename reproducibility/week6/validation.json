@@ -331,6 +331,118 @@
     "selected_C": 0.5
   },
   "scope": "Local Week-6 implementation, Train CV and private packaging; no external publication",
+  "synchronization_delivery": {
+    "Huy_scope_commit": "4aea920",
+    "branch": "feature/week-six-reviewguard",
+    "canonical_Huy_decisions": {
+      "D-67": "D-72",
+      "D-68": "D-73",
+      "D-69": "D-74",
+      "D-70": "D-75",
+      "D-71": "D-76"
+    },
+    "cleanup": {
+      "candidate_bytes": 95224572,
+      "candidate_files": 3204,
+      "candidates": [
+        {
+          "bytes": 5707824,
+          "files": 50,
+          "path": "tmp"
+        },
+        {
+          "bytes": 263670,
+          "files": 58,
+          "path": "build"
+        },
+        {
+          "bytes": 444543,
+          "files": 27,
+          "path": ".playwright-cli"
+        },
+        {
+          "bytes": 88042382,
+          "files": 2947,
+          "path": ".cache/week5-checks"
+        },
+        {
+          "bytes": 766153,
+          "files": 122,
+          "path": ".cache/week6-final-wheel"
+        }
+      ],
+      "freed_bytes": 0,
+      "manual_CMD_commands": "DOC_REVIEW.md: integration handoff",
+      "private_data_labels_models_and_evidence_preserved": true,
+      "reason": "Tool reported only: blocked by policy",
+      "removed_files": 0,
+      "status": "blocked_by_automatic_approval"
+    },
+    "current_completion": {
+      "A03_complete": true,
+      "A04_SV1_complete": true,
+      "A04_SV2_agreement_adjudication": "pending",
+      "API_web_Cloud_Run": "pending",
+      "B06_submission_confirmed": null,
+      "G0_G1_group_acceptance": "unconfirmed",
+      "Huy_dedicated_technical_tasks": [
+        "B01",
+        "B02",
+        "B03",
+        "D06",
+        "N01",
+        "N02"
+      ],
+      "Minh_B07_B08_merged": true,
+      "N03": "only after G1"
+    },
+    "date": "2026-11-10",
+    "decision": "D-77",
+    "delivery": {
+      "CI": "pending push",
+      "committed": "pending merge commit",
+      "merged_into_main": false,
+      "pushed": false,
+      "snapshot": "Before integration merge commit and push; later delivery evidence is recorded separately."
+    },
+    "historical_snapshot_note": "Other sections retain their dated local state, identifiers and verification results. This section is the current handoff. Minh's published D-67 through D-71 keep their meanings.",
+    "integration_fix": {
+      "default_I1_interface_preserved": true,
+      "defect_reproduced": "I1 array input raises ValueError with named DataFrame selectors",
+      "focused_tests_passed": 61,
+      "named_dataframe_interface_explicit": true,
+      "registered_features_and_saved_scores_changed": false
+    },
+    "local_validation": {
+      "documentation": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 699
+      },
+      "git_diff_check": "passed",
+      "known_environment_note": "Existing Windows JVM diagnostic printed; test process continued and exited 0. Three optional tokenizer-resource tests skipped.",
+      "markdown_files_reviewed": 45,
+      "mypy_src": {
+        "passed": true,
+        "source_files": 63
+      },
+      "notebook_execution": "not executed by assistant; original supplied outputs preserved",
+      "original_workbook_notebook_and_three_JSONL_hashes": "unchanged",
+      "pytest": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 341,
+        "seconds": 72.97,
+        "skipped": 3
+      },
+      "ruff_check_all": "passed",
+      "three_notebook_structure_and_code_syntax": "passed; not executed",
+      "unresolved_documentation_inconsistencies": []
+    },
+    "upstream_PR": 90,
+    "upstream_PR_test_and_docs": "success",
+    "upstream_main": "0bd2fc65eec3e16450138bd40c4b1930aee55a39"
+  },
   "version": "week6_validation_v1",
   "week6_huy_completion_review": {
     "A03_complete": true,

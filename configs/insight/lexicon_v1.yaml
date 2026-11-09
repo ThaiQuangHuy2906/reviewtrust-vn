@@ -1,0 +1,582 @@
+version: lexicon_v3
+status: reviewed
+review_status: complete
+source: UIT-ViSD4SA/train
+source_sha256: 5c958ea9fea7ce200851d8e358596f98f423c6f80850e348772e820cda76c7a3
+preprocess_version: project_light_v2
+counting: occurrence_union_per_target_v1
+reviewed_by: delegated_project_review
+review_method: itemwise_editorial_review
+review_date: '2026-11-09'
+candidate_sha256: aa3b48d5ea2be6518f06e4c01e7c37e9d565a6f8bca050228b6293252b0cf0cd
+review_ledger_sha256: 2c8ef652aaa49c8c41de193bfd0f27fa6415011ec32848314fe0cd55bad7971a
+acceptance_policy: recorded_decisions_and_Dev_validation_D70
+aspects:
+  SCREEN:
+  - hd
+  - màn
+  - màn_hình hiển_thị
+  - màn_hình lớn
+  - màn_hình to
+  - màn_hình đẹp
+  - độ_phân_giải
+  CAMERA:
+  - cam
+  - cam chụp
+  - cam sau
+  - cam trước
+  - cam đẹp
+  - camera
+  - camera chụp
+  - camera sau
+  - camera trước
+  - camera tạm
+  - camera đẹp
+  - camera ổn
+  - chụp
+  - chụp hình
+  - chụp đêm
+  - chụp đẹp
+  - chụp ảnh
+  - gọi video
+  - lỗi camera
+  - máy chụp
+  - máy_ảnh
+  - phông
+  - quay video
+  - quay_phim
+  - selfie
+  - thiếu sáng
+  - xoá phông
+  - zoom
+  - ảnh
+  - ảnh đẹp
+  FEATURES:
+  - 4g
+  - bluetooth
+  - bàn_phím
+  - bảo_mật
+  - bắt sóng
+  - bắt wifi
+  - chập_chờn
+  - cảm_biến
+  - cảm_ứng
+  - cảm_ứng nhạy
+  - ghi_âm
+  - kết_nối
+  - loa
+  - loa nghe
+  - loa ngoài
+  - loa to
+  - loa trong
+  - loạn cảm_ứng
+  - mic
+  - mất sóng
+  - mở khoá
+  - nhạc
+  - nhận_diện khuôn_mặt
+  - rung
+  - rè
+  - sóng
+  - sóng 4g
+  - sóng wifi
+  - sóng yếu
+  - vân tay
+  - wifi
+  - wifi bắt
+  - wifi kém
+  - wifi yếu
+  - âm_thanh
+  BATTERY:
+  - bin
+  - có sạc
+  - dung_lượng pin
+  - hao pin
+  - hết pin
+  - khi sạc
+  - khá trâu
+  - lâu hết
+  - mah
+  - máy pin
+  - mới hết
+  - mới sạc
+  - phải sạc
+  - pin
+  - pin dùng
+  - pin khoẻ
+  - pin lâu
+  - pin mau
+  - pin nhanh
+  - pin ok
+  - pin sài
+  - pin sạc
+  - pin sử_dụng
+  - pin trâu
+  - pin trâu_bò
+  - pin tuột
+  - pin tốt
+  - pin tụt
+  - pin xài
+  - pin ổn
+  - sac
+  - sạc
+  - sạc lâu
+  - sạc nhanh
+  - sạc pin
+  - sạc đầy
+  - sạt
+  - trâu
+  - trâu lắm
+  - trâu_bò
+  - tuột pin
+  - tụt pin
+  - xạc
+  - đầy pin
+  PERFORMANCE:
+  - bao mượt
+  - bị giật
+  - bị lag
+  - bị nóng
+  - bị treo
+  - bị đơ
+  - bị đứng
+  - chip
+  - chiến game
+  - choi game
+  - chíp
+  - chơi game
+  - chạy
+  - chạy mượt
+  - con chip
+  - các tác_vụ
+  - các ứng_dụng
+  - cấu_hình
+  - cấu_hình cao
+  - cấu_hình mạnh
+  - cấu_hình thấp
+  - cấu_hình tốt
+  - cấu_hình ổn
+  - dùng mượt
+  - fps
+  - game
+  - game mượt
+  - game mượt_mà
+  - game ngon
+  - game nhẹ
+  - game nặng
+  - game ok
+  - game tốt
+  - game ổn
+  - giao_diện
+  - giật
+  - giật giật
+  - giật lag
+  - hay đơ
+  - hiệu_năng
+  - hiệu_năng tốt
+  - hơi lag
+  - hơi nóng
+  - hệ_điều_hành
+  - khá mượt
+  - không nóng
+  - ko nóng
+  - lag
+  - load
+  - lác
+  - lắc
+  - max setting
+  - máy chơi
+  - máy chạy
+  - máy mượt
+  - máy nóng
+  - máy đơ
+  - mướt
+  - mượt
+  - mượt lắm
+  - mượt_mà
+  - nhanh nóng
+  - nóng
+  - nóng máy
+  - ram
+  - rất mượt
+  - rất mượt_mà
+  - sập nguồn
+  - treo
+  - treo máy
+  - tác_vụ
+  - tự khởi_động
+  - vào game
+  - văng
+  - văng ra
+  - xài mượt
+  - xử_lý
+  - đa_nhiệm
+  - đơ
+  - đơ màn_hình
+  - đơ máy
+  - đơ đơ
+  - đồ_hoạ
+  - đứng máy
+  STORAGE:
+  - bộ_nhớ
+  DESIGN:
+  - cầm nắm
+  - dày
+  - gọn
+  - kiểu_dáng
+  - máy thiết_kế
+  - máy đẹp
+  - mẫu_mã
+  - mẫu_mã đẹp
+  - mặt lưng
+  - mỏng
+  - ngoại_hình
+  - nhỏ gọn
+  - nhựa
+  - sang_trọng
+  - sản_phẩm đẹp
+  - thiết_kế
+  - thiết_kế đẹp
+  - vừa tay
+  - đẹp_mắt
+  PRICE:
+  - giá rẻ
+  - giá_cả
+  - rẻ
+  - túi_tiền
+  - vừa túi_tiền
+  - đắt
+  GENERAL:
+  - dùng ok
+  - dùng tốt
+  - dùng ổn
+  - hài_lòng
+  - hài_lòng về
+  - hài_lòng với
+  - khá hài_lòng
+  - khá ok
+  - máy dùng
+  - máy ngon
+  - máy ok
+  - máy sài
+  - máy tốt
+  - máy xài
+  - máy ổn
+  - mọi thứ
+  - nhìn_chung
+  - nói_chung
+  - nói_chung là
+  - nói_chung máy
+  - quá ngon
+  - quá ok
+  - quá tuyệt_vời
+  - quá tốt
+  - rất hài_lòng
+  - rất ngon
+  - rất ok
+  - rất tuyệt
+  - rất tuyệt_vời
+  - rất tốt
+  - sai_lầm
+  - sài ok
+  - sản_phẩm
+  - sản_phẩm dùng
+  - sản_phẩm tuyệt_vời
+  - sản_phẩm tốt
+  - thấy ok
+  - thấy ổn
+  - tuyệt_vời
+  - xài ok
+  - xài tốt
+  - xài ổn
+  - đáng mua
+  - đều ok
+  - đều tốt
+  - đều ổn
+  SER&ACC:
+  - bán hàng
+  - chu_đáo
+  - giao hàng
+  - khách_hàng
+  - nhiệt_tình
+  - nhiệt_tình chu_đáo
+  - nhân_viên
+  - nhân_viên bán
+  - nhân_viên nhiệt_tình
+  - nhân_viên phục_vụ
+  - nhân_viên tư_vấn
+  - nv
+  - phục_vụ
+  - phục_vụ nhiệt_tình
+  - phục_vụ tận_tình
+  - phục_vụ tốt
+  - rất nhiệt_tình
+  - sẽ ủng_hộ
+  - thái_độ
+  - thân_thiện
+  - tư_vấn
+  - tư_vấn nhiệt_tình
+  - tận_tình
+  - ủng_hộ
+polarities:
+  bao mượt: 1
+  bị giật: -1
+  bị lag: -1
+  bị loạn: -1
+  bị lỗi: -1
+  bị đơ: -1
+  bị đứng: -1
+  bực_mình: -1
+  cam đẹp: 1
+  camera tạm: 0
+  camera đẹp: 1
+  camera ổn: 1
+  chu_đáo: 1
+  chán: -1
+  chạy mượt: 1
+  chấp_nhận được: 0
+  chất_lượng cao: 1
+  chậm: -1
+  chập_chờn: -1
+  chụp đẹp: 1
+  cùi: -1
+  cũng ok: 1
+  cũng tạm: 0
+  cũng tốt: 1
+  cảm_ơn: 1
+  cảm_ứng nhạy: 1
+  cấu_hình cao: 1
+  cấu_hình mạnh: 1
+  cấu_hình tốt: 1
+  cấu_hình ổn: 1
+  cực trâu: 1
+  dùng mượt: 1
+  dùng ok: 1
+  dùng tốt: 1
+  dùng ổn: 1
+  dễ_thương: 1
+  dở: -1
+  game mượt: 1
+  game mượt_mà: 1
+  game ngon: 1
+  game ok: 1
+  game tốt: 1
+  game ổn: 1
+  giá rẻ: 1
+  giật: -1
+  giật giật: -1
+  gọn: 1
+  hao pin: -1
+  hay đơ: -1
+  hiệu_năng tốt: 1
+  hài_lòng: 1
+  hài_lòng về: 1
+  hài_lòng với: 1
+  hình đẹp: 1
+  hơi chậm: -1
+  hơi kém: -1
+  hơi yếu: -1
+  hư: -1
+  hợp_lí: 1
+  k nhạy: -1
+  khoẻ: 1
+  khá hài_lòng: 1
+  khá mượt: 1
+  khá ngon: 1
+  khá ok: 1
+  khá trâu: 1
+  khá tốt: 1
+  khá đẹp: 1
+  khá ổn: 1
+  khó_chịu: -1
+  không hài_lòng: -1
+  không mượt: -1
+  không nghe: -1
+  không nhạy: -1
+  không nhận: -1
+  không nóng: 1
+  không đẹp: -1
+  khỏi bàn: 1
+  khỏi chê: 1
+  ko nghe: -1
+  ko nhạy: -1
+  ko nóng: 1
+  kém: -1
+  lag: -1
+  loa to: 1
+  loạn: -1
+  loạn cảm_ứng: -1
+  là hài_lòng: 1
+  là ngon: 1
+  là ok: 1
+  là tốt: 1
+  là ổn: 1
+  lâu hết: 1
+  lại ok: 1
+  lỗi camera: -1
+  mau hết: -1
+  màn_hình đẹp: 1
+  máy mượt: 1
+  máy ngon: 1
+  máy nóng: -1
+  máy ok: 1
+  máy tốt: 1
+  máy đơ: -1
+  máy đẹp: 1
+  máy ổn: 1
+  mướt: 1
+  mượt: 1
+  mượt_mà: 1
+  mạnh_mẽ: 1
+  mẫu_mã đẹp: 1
+  mỏng: 1
+  mờ: -1
+  ngon: 1
+  ngon rồi: 1
+  ngon_lành: 1
+  nhanh hết: -1
+  nhanh nóng: -1
+  nhiều lỗi: -1
+  nhiệt_tình: 1
+  nhiệt_tình chu_đáo: 1
+  nhoè: -1
+  nhân_viên nhiệt_tình: 1
+  nhỏ gọn: 1
+  nét: 1
+  ok: 1
+  ok hết: 1
+  ok lắm: 1
+  ok rồi: 1
+  oke: 1
+  phê: 1
+  phục_vụ nhiệt_tình: 1
+  phục_vụ tận_tình: 1
+  phục_vụ tốt: 1
+  pin khoẻ: 1
+  pin lâu: 1
+  pin mau: -1
+  pin ok: 1
+  pin trâu: 1
+  pin trâu_bò: 1
+  pin tuột: -1
+  pin tốt: 1
+  pin tụt: -1
+  pin ổn: 1
+  quá chán: -1
+  quá kém: -1
+  quá ngon: 1
+  quá ok: 1
+  quá thất_vọng: -1
+  quá tuyệt: 1
+  quá tuyệt_vời: 1
+  quá tệ: -1
+  quá tốt: 1
+  quá yếu: -1
+  quá đẹp: 1
+  quá ổn: 1
+  rè: -1
+  rất chậm: -1
+  rất hài_lòng: 1
+  rất khó_chịu: -1
+  rất kém: -1
+  rất mượt: 1
+  rất mượt_mà: 1
+  rất ngon: 1
+  rất nhiệt_tình: 1
+  rất nhạy: 1
+  rất nóng: -1
+  rất ok: 1
+  rất thích: 1
+  rất thất_vọng: -1
+  rất trâu: 1
+  rất tuyệt: 1
+  rất tuyệt_vời: 1
+  rất tệ: -1
+  rất tốt: 1
+  rất đẹp: 1
+  rất ưng_ý: 1
+  rất ổn: 1
+  rẻ: 1
+  sai_lầm: -1
+  sang_trọng: 1
+  siêu đẹp: 1
+  sài ok: 1
+  sóng yếu: -1
+  sướng: 1
+  sạc nhanh: 1
+  sản_phẩm tuyệt_vời: 1
+  sản_phẩm tốt: 1
+  sản_phẩm đẹp: 1
+  sập nguồn: -1
+  sắc nét: 1
+  sẽ ủng_hộ: 1
+  tay nhạy: 1
+  thiết_kế đẹp: 1
+  thoải_mái: 1
+  thân_thiện: 1
+  thì ok: 1
+  thì tạm: 0
+  thì ổn: 1
+  thích nhất: 1
+  thất_vọng: -1
+  thất_vọng khi: -1
+  thất_vọng về: -1
+  thấy ok: 1
+  thấy ổn: 1
+  thứ ok: 1
+  to rõ: 1
+  treo: -1
+  treo máy: -1
+  trâu: 1
+  trâu_bò: 1
+  tuyệt: 1
+  tuyệt_vời: 1
+  tuột nhanh: -1
+  tuột pin: -1
+  tư_vấn nhiệt_tình: 1
+  tạm: 0
+  tạm được: 0
+  tạm ổn: 0
+  tận_tình: 1
+  tệ: -1
+  tệ quá: -1
+  tốt: 1
+  tụt nhanh: -1
+  tụt pin: -1
+  vui_vẻ: 1
+  văng: -1
+  vỡ: -1
+  vừa tay: 1
+  vừa túi_tiền: 1
+  wifi kém: -1
+  wifi yếu: -1
+  xuất_sắc: 1
+  xài mượt: 1
+  xài ok: 1
+  xài tốt: 1
+  xài ổn: 1
+  xước: -1
+  xấu: -1
+  xịn: 1
+  xứng_đáng: 1
+  yếu: -1
+  ám vàng: -1
+  êm: 1
+  đáng mua: 1
+  đơ: -1
+  đơ máy: -1
+  đơ đơ: -1
+  đắt: -1
+  đẹp: 1
+  đẹp_mắt: 1
+  đều ok: 1
+  đều tốt: 1
+  đều ổn: 1
+  đỉnh: 1
+  đồng_tiền_bát_gạo: 1
+  đứng máy: -1
+  ưng_ý: 1
+  ảnh đẹp: 1
+  ổn: 1
+  ổn_định: 1
+  ủng_hộ: 1

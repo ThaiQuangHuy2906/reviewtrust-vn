@@ -1,0 +1,28 @@
+version: insight_baselines_v4
+dataset: UIT-ViSD4SA
+fit_split: train
+selection_split: dev
+preprocess_version: project_light_v2
+segmenter_config: configs/text/segmenter.yaml
+cache: data/interim/segmented_v2.parquet
+seed: 42
+mining:
+  min_occurrences: 20
+  min_precision: 0.6
+  counting: occurrence_union_per_target_v1
+i1:
+  C:
+  - 0.5
+  - 1
+  - 2
+  thresholds:
+  - 0.3
+  - 0.4
+  - 0.5
+  solver: liblinear
+  comparison: greater_or_equal
+  selection: pair_micro_f1_then_smaller_C_then_threshold_0.5
+  unresolved_tie: stop
+lexicon: configs/insight/lexicon_v1.yaml
+lexicon_sha256: c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee
+review_ledger: artifacts/insight/lexicon_review_v2/decisions.json

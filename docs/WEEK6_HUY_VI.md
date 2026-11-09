@@ -91,7 +91,7 @@ Archive data chứa các byte nguồn đã kiểm hash, gồm cả tập held-ou
 
 ## 5. Phần còn thiếu để đóng Week 6
 
-Phần kỹ thuật riêng của Huy (B01, B02/B03, D06, N01/N02) đã có bằng chứng hoàn tất; JSON gốc N02 đã lưu và kiểm. A03 và lượt dev A04 của Huy cũng đã hoàn tất. A04 chung cần bộ SV2, agreement trước thống nhất và bộ adjudicated theo lịch tuần 7. B06 là việc chung, chưa có xác nhận đã nộp. D07 có thể sang tuần 7 theo lịch. Minh còn B07/B08 (IB/I0/I1), B04/B05 (API/web) và B11 (URL Cloud Run); gói M1 ở mục 1 là đầu vào bàn giao cho các việc đó.
+Phần kỹ thuật riêng của Huy (B01, B02/B03, D06, N01/N02) đã có bằng chứng hoàn tất; JSON gốc N02 đã lưu và kiểm. A03 và lượt dev A04 của Huy cũng đã hoàn tất. A04 chung cần bộ SV2, agreement trước thống nhất và bộ adjudicated theo lịch tuần 7. B06 là việc chung, chưa có xác nhận đã nộp. D07 có thể sang tuần 7 theo lịch. B07/B08 của Minh đã merge qua PR #90; còn B04/B05 (API/web) và B11 (URL Cloud Run). Gói M1 ở mục 1 là đầu vào bàn giao cho các việc ứng dụng.
 
 Bản nháp [báo cáo tiến độ 1](progress/PROGRESS_WEEK6_VI.md) có kết quả Train thật và các ô đang chờ. Hai người bổ sung phần còn thiếu, xác nhận G0/G1 theo hợp đồng và nộp B06. Các kiểm local và bản nháp không tự xác nhận gate, CI, merge, triển khai hoặc đã nộp báo cáo.
 

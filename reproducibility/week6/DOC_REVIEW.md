@@ -100,3 +100,21 @@ Rà Markdown hiện hành và snapshot cũ; thay đổi tập trung vào hướn
 Đã rà 39 Markdown được Git theo dõi cùng các tài liệu Week 6 local. Sửa trạng thái hiện hành tại README, PROJECT_SPEC, PROJECT_STATUS, ROADMAP, IMPLEMENTATION_PLAN, hướng dẫn gán nhãn, hướng dẫn Week 6, báo cáo tiến độ và checklist. Giữ các xác nhận chưa bắt đầu A04 ngày 07–09/11 trong CHANGELOG và audit cũ làm lịch sử. Thay quy trình tạo lại project và gán lại bằng cách xem ba lượt đã nhập.
 
 D-76 ghi việc Huy cung cấp Excel tự gán, nhập 84/10/168 annotation vào project hiện có và kiểm JSONL với nguồn đóng băng. Giữ nhãn gốc, 310 span, phiên bản guideline 3.3.0, thứ tự trộn và gate. Số hoàn tất thuộc lượt SV1; SV2, agreement trước thống nhất và bộ adjudicated còn chờ. B06 chưa có xác nhận nộp; không đóng G0/G1 hoặc việc của Minh. Nhãn và dữ liệu thô không được thêm vào tài liệu hoặc Git. Bằng chứng kiểm nằm trong `validation.json` mục `a04_excel_import`.
+
+## Tích hợp hai nhánh và bàn giao — 10/11/2026
+
+Rà 45 Markdown được Git theo dõi sau khi tích hợp `main` tại `0bd2fc6`. B07/B08 của Minh đã merge qua PR #90 và CI qua, vì vậy bỏ các dòng hiện hành còn coi baseline ReviewInsight là chưa có. Bản nháp B06 đã có IB/I0/I1 thật; việc nộp vẫn chưa được xác nhận. Giữ nguyên kết quả Huy, lịch, chủ sở hữu và các điều kiện G0/G1. D-77 ghi lỗi giao diện TF-IDF khi ghép code và kiểm tương đương hai dạng đầu vào; không chạy lại thí nghiệm để thay số đã ghi.
+
+Minh giữ mã đã công bố D-67–D-71; Huy dùng D-72–D-76. JSON và notebook lịch sử không đổi byte vì đổi số quyết định; ánh xạ nằm trong D-77 và hồ sơ kiểm mới. Giữ nguyên notebook Huy xuất và gói N02 đã chạy; chúng không đại diện bản build mới của toàn bộ nhánh đã tích hợp. Các snapshot mô tả cache hoặc thư mục tạm cũ giữ giá trị tại ngày kiểm.
+
+Đã đối chiếu năm thư mục tạm: 3.204 file, 95.224.572 byte. Lệnh xóa bị duyệt tự động từ chối với thông báo `blocked by policy`; không file nào bị xóa. Các lệnh CMD dưới đây dành cho Huy, chạy tại thư mục gốc repo sau khi đóng tiến trình kiểm tra. Chúng chỉ xóa các bản tạm đã rà; không đụng `data/`, `models/`, `artifacts/`, `dist/`, workbook hoặc notebook gốc.
+
+```bat
+if exist "tmp" rmdir /s /q "tmp"
+if exist "build" rmdir /s /q "build"
+if exist ".playwright-cli" rmdir /s /q ".playwright-cli"
+if exist ".cache\week5-checks" rmdir /s /q ".cache\week5-checks"
+if exist ".cache\week6-final-wheel" rmdir /s /q ".cache\week6-final-wheel"
+```
+
+Ruff, mypy trên 63 source file và 341 test qua; ba test tài nguyên tokenizer bỏ qua. JVM vẫn có diagnostic Windows đã ghi trước đây nhưng pytest kết thúc exit 0. Hồ sơ `synchronization_delivery` trong `validation.json` ghi riêng kiểm local, push và CI; không coi chúng là nghiệm thu nhóm hoặc đã nộp B06.

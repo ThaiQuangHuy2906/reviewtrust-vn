@@ -1,0 +1,71 @@
+{
+  "scope": "local only; no CI, publication or shared gate confirmation",
+  "checks": {
+    "ruff": {
+      "command": "C:\\Python\\ML\\reviewtrust-vn\\.venv\\Scripts\\python.exe -m ruff check .",
+      "exit_code": 0,
+      "summary": "All checks passed!"
+    },
+    "mypy": {
+      "command": "C:\\Python\\ML\\reviewtrust-vn\\.venv\\Scripts\\python.exe -m mypy src",
+      "exit_code": 0,
+      "summary": "Success: no issues found in 41 source files"
+    },
+    "pytest": {
+      "command": "C:\\Python\\ML\\reviewtrust-vn\\.venv\\Scripts\\python.exe -m pytest -q",
+      "exit_code": 0,
+      "summary": [
+        "195 passed in 67.83s (0:01:07)"
+      ],
+      "windows_jvm_access_violation_diagnostic": true,
+      "skipped": 0
+    },
+    "docs": {
+      "command": "C:\\Python\\ML\\reviewtrust-vn\\.venv\\Scripts\\python.exe -I scripts/validate_docs.py .",
+      "exit_code": 0,
+      "result": {
+        "passed": 617,
+        "failed": 0,
+        "failures": []
+      }
+    },
+    "diff": {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  },
+  "final_review_20261109": {
+    "scope": "B07/B08 local baseline completion; no Test, CI, push or merge",
+    "fresh_run_dir": "artifacts/insight/goal1_final_review_20261109",
+    "fresh_run_exit_code": 0,
+    "original_report_comparison": {
+      "metrics": true,
+      "grid": true,
+      "selection": true,
+      "prediction_sha256_by_C": true,
+      "candidate_sha256": true,
+      "lexicon_sha256": true,
+      "cache_sha256": true,
+      "clause_cache": true,
+      "dataset_hashes": true,
+      "source_code_hashes": true
+    },
+    "saved_run_checks": "all six tasks passed for original and fresh runs",
+    "ruff": "passed",
+    "mypy": "passed; 41 source files",
+    "pytest": "195 passed in 69.30s; zero skips; exit code 0",
+    "windows_jvm_access_violation_diagnostic": true,
+    "docs": {
+      "passed": 619,
+      "failed": 0
+    },
+    "tracked_markdown_reviewed": 39,
+    "diff_check_exit_code": 0,
+    "known_limits": [
+      "I1 false positives on two self-written sentences",
+      "Windows PyJNIus initialization diagnostic persists despite successful test completion",
+      "I1 evidence selection and serving persistence belong to later tasks"
+    ],
+    "implementation_changed": false
+  }
+}

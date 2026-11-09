@@ -1,6 +1,8 @@
 # VietTrust — Machine Learning Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-07. This file specifies the ML protocol. B01 now includes calibration, statistical inference and evidence-hit utilities tested on synthetic inputs. The Week-6 classical runner uses frozen Train CV only. Huy supplied a completed GPU smoke fold and five N02 timings; D-75 records the budget. Neural selection and calibration on real ViSpamReviews Dev remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for actual results and implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. This file specifies the ML protocol. B01 now includes calibration, statistical inference and evidence-hit utilities tested on synthetic inputs. The Week-6 classical runner uses frozen Train CV only. Huy supplied a completed GPU smoke fold and five N02 timings; D-75 records the budget. Neural selection and calibration on real ViSpamReviews Dev remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for actual results and implementation evidence.
+
+Minh's B07/B08 implementation and UIT Dev results were merged through PR #90 on 2026-11-09. D-77 preserves both TF-IDF input interfaces when integrating the branches. Registered vectorizers, training boundaries and saved scores remain unchanged. N14, runtime selection and Test remain separate tasks.
 
 This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). The data facts come from [DATA_SPEC](DATA_SPEC.md). The serving behavior comes from [SYSTEM_SPEC](SYSTEM_SPEC.md). The user-facing semantics of routing and claims come from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
 
@@ -537,7 +539,7 @@ ReviewInsight does not use ViSpamReviews labels as inputs or training targets. T
 | ID | Model | Training data | Role |
 |---|---|---|---|
 | IB | Majority pair: predict `GENERAL#POSITIVE` (the most frequent Train pair) for each comment. Evidence = the full review | None | Trivial baseline: shows how much a model adds |
-| I0 | Lexicon + rules: aspect terms and polarity terms with negation, applied to each clause | Lexicon mined from UIT-ViSD4SA Train spans, then reviewed by hand | Transparent floor, no GPU |
+| I0 | Lexicon + rules: aspect terms and polarity terms with negation, applied to each clause | Lexicon mined from UIT-ViSD4SA Train spans, then reviewed item by item with recorded decisions | Transparent floor, no GPU |
 | I1 | TF-IDF word(1–2) + char_wb(3–5), as in M1 → 30 one-vs-rest Logistic Regressions | UIT-ViSD4SA Train | Classical baseline |
 | I2 | Pretrained encoder (PhoBERT-base, ViSoBERT or BamiBERT, selected on Dev) → masked mean pooling → Dropout(0.1) → Linear(768, 30), sigmoid outputs | UIT-ViSD4SA Train | Neural model |
 
@@ -545,7 +547,7 @@ ReviewInsight does not use ViSpamReviews labels as inputs or training targets. T
 
 - An aspect term is a word or word bigram that occurs inside spans of aspect `a` a minimum of 20 times. Its in-span precision for `a` must also be ≥ 0.6.
 - Mine polarity terms in the same way, for each polarity.
-- Review the two lists by hand (remove names, numbers, store names). Keep them in `configs/insight/lexicon_v1.yaml` with their hash.
+- Review both lists item by item (remove names, numbers, store names). Record each keep/drop decision and reason. Keep the reviewed resource in `configs/insight/lexicon_v1.yaml` with its hash. Recorded review decisions and Dev validation satisfy B07 under D-70; no separate personal-signature gate applies.
 - Edits can use only UIT-ViSD4SA Train and Dev. Do not use VietTrust-Eval, which selects the runtime model (§16.6). Each edit gets a new version and hash. The final version is frozen at G2a.
 
 Rule for each clause, on the segmented text of the clause (D-49):
@@ -558,7 +560,7 @@ Rule for each clause, on the segmented text of the clause (D-49):
 - If the window contains an odd number of negators, the value of `w` changes sign. If the number is even, the value does not change. A value of 0 stays 0.
 - A negator after `w` does not change `w` (for example, the question word in "tốt không?").
 - Polarity = the sign of the sum of the values in the clause. Zero → neutral.
-- A negator alone is not a polarity term. In the hand review of the lexicon, remove each one-word negator from the mined polarity lists. Keep the bigram terms that contain a negator (for example `không ổn`) with their mined value.
+- A negator alone is not a polarity term. In the itemwise lexicon review, remove each one-word negator from the mined polarity lists. Keep the bigram terms that contain a negator (for example `không ổn`) with their mined value.
 
 Examples of the rule. In the two tables, each syllable is one token. The tables give the expected output of the rule, not the gold sentiment. The unit tests of `apply_i0` use the examples of the two tables. In the first table, `tốt`, `đẹp` and `bền` are positive word terms, and there are no other polarity terms:
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-11-10 (Week-6 integration and cleanup)
+
+- Integrated Minh's merged B07/B08 work from PR #90 into Huy's feature branch. Updated current status, specifications, guides and the progress draft with actual IB/I0/I1 Dev results and their delivery evidence. Kept group gates, API/web/deployment and B06 submission pending.
+- Preserved both TF-IDF input interfaces and added a regression for equivalent features from arrays and named DataFrames. Kept registered vectorizers, fitting boundaries and saved experiment results unchanged.
+- Resolved duplicate decision identifiers: Minh keeps published D-67–D-71; Huy's entries use D-72–D-76. D-77 records aliases for unchanged historical JSON/notebook snapshots.
+- Identified obsolete build copies, temporary previews and duplicate check packages. Automatic approval blocked filesystem deletion; retained these files and supplied scoped CMD cleanup commands. Kept datasets, labels, model resources, canonical figures/manifests and original run evidence. Exact inventory and verification records are in `reproducibility/week6/validation.json`.
+
 ## Unreleased — 2026-11-10 (A04 workbook imported into Label Studio)
 
 - Imported Huy's supplied human annotations into the three existing projects: 84 aspect tasks, 10 product-type tasks and 168 match tasks. Preserved original task data and 310 exact evidence spans, including two aspect records with no pairs. Kept the source workbook unchanged and private.
@@ -11,6 +18,25 @@
 - Updated Huy's existing Week-6 guide for VS Code Command Prompt, the existing 84-task aspect project and the three private A04 exports. The aspect project has no submitted tasks at this check. Preserved all tasks, labels and files.
 - Explained that AI-proposed labels followed by human approval do not meet the existing independent annotation protocol in DATA_SPEC §14.3. Kept the protocol, ownership, deadlines and gates unchanged; B06 submission remains unconfirmed.
 
+## Unreleased — 2026-11-09 (Goal 1 final verification)
+
+- Document the PowerShell UTF-8 pipe setting and observed I1 false positives on two self-written sentences. Keep the registered model configuration and Dev scores unchanged.
+- Clarify the boundary between baseline completion and later evidence selection, model persistence, runtime selection and Test tasks.
+
+## Unreleased — 2026-11-09 (compact Goal 1 file index)
+
+- Remove duplicate guides, narrative review files, transient inventories and obsolete configs v1–v3. Keep code, tests, config v4, resources and actual run evidence.
+- Replace incoming guide links with one short file index. Update the test fixture to use config v4. Algorithms and scores do not change.
+
+## Unreleased — 2026-11-09 (Goal 1 complete locally)
+
+### Added
+
+- IB, Train-span lexicon mining, itemwise review decisions and D-49 I0 rules, with actual UIT Dev results.
+- I1 with the registered TF-IDF branches, thirty liblinear estimators and joint C/threshold selection.
+- Resource/schema validation, convergence checks, complete snapshots and an aggregate-only saved-run checker.
+- A task guide that explains inputs, processing, outputs and verification. B07/B08 complete locally under D-70.
+- Versioned review/resource/config metadata and a consolidated handoff. Source hashes, terms, decisions, thresholds and Dev scores are unchanged.
 ## Unreleased — 2026-11-07 (N02 records received and A03 confirmation)
 
 - Remove completed Week-6 preparation from the README next steps and update the reproducibility index to include the verified GPU evidence.

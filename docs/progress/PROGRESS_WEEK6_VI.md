@@ -1,8 +1,8 @@
 # Báo cáo tiến độ 1 — bản nháp Week 6
 
-Ngày lập: 07/11/2026. VietTrust 4.2.0. Thành viên: Thái Quang Huy và Nguyễn Văn Minh.
+Ngày lập: 07/11/2026; đồng bộ 10/11/2026. VietTrust 4.2.0. Thành viên: Thái Quang Huy và Nguyễn Văn Minh.
 
-**Trạng thái: bản nháp local, chưa ghi nhận đã nộp.** Mẫu nội dung theo [DELIVERABLES §3](../DELIVERABLES.md#3-báo-cáo-tiến-độ). Đã có bằng chứng N01/N02 Kaggle và ngân sách D-75. Cần bổ sung ReviewInsight, URL ứng dụng và tiến độ gán dev trước khi nghiệm thu nhóm.
+**Trạng thái: bản nháp, chưa ghi nhận đã nộp.** Mẫu nội dung theo [DELIVERABLES §3](../DELIVERABLES.md#3-báo-cáo-tiến-độ). Đã có bằng chứng N01/N02 Kaggle, ngân sách D-75, kết quả ReviewInsight của Minh và lượt A04 SV1 của Huy. URL ứng dụng và nghiệm thu nhóm còn chờ.
 
 ## 1. Dữ liệu và phương pháp
 
@@ -68,6 +68,18 @@ Mean ± sample SD dưới đây tính trên năm fold; không thay thống kê p
 
 Đã ghi nhận điều khoản dữ liệu theo D10 và kiểm lại sự tồn tại của các hồ sơ facts. Chồng lấn sản phẩm và UIT-ViSFD là các số tổng hợp đã đăng ký trong DATA_FACTS/INSIGHT_DATA_FACTS; không đưa UIT-ViSFD vào huấn luyện. Bảng đầy đủ và hash nguồn dùng [hồ sơ G0](../../reproducibility/week6/g0_evidence.json).
 
+### 2.2 ReviewInsight — kết quả UIT Dev của Minh
+
+B07/B08 đã merge qua [PR #90](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/90) ngày 09/11/2026 tại `0bd2fc6`; hai check `test` và `validate` thành công. Mô hình và lexicon chỉ học từ UIT Train; Dev dùng chọn cấu hình theo ML_SPEC §16. Đây không phải điểm Test.
+
+| Mô hình | Pair micro-F1 trên UIT Dev |
+|---|---:|
+| IB | 0.242120 |
+| I0 | 0.601036 |
+| I1 (`C=2`, `τ=0.3`) | 0.711554 |
+
+Lexicon có 557 mục được giữ sau 1.136 quyết định rà. Resource, hash, bảng chín cấu hình I1 và các metric nằm trong [hồ sơ Goal 1](../../reproducibility/insight/README.md) và [insight_dev.json](../../reproducibility/metrics/insight_dev.json). I1 chưa lưu estimator phục vụ; N14, chọn runtime và Test vẫn theo việc riêng. D-77 giữ nguyên cả hai giao diện TF-IDF khi tích hợp với ReviewGuard; không thay các kết quả đã lưu.
+
 ## 3. Code neural, đánh giá và gán nhãn
 
 B01 đã có calibration, bootstrap theo cụm, Holm, Wilson và evidence hit với test dữ liệu giả. N01 có ba backbone ghim revision, M4/M5/I2, loss và checkpoint/resume. Notebook Huy xuất ghi M4/PhoBERT chạy xong trên CUDA/Tesla T4: `cv3_row` fold 0, seed 42, bốn epoch, chọn epoch 2 theo stop NLL. Macro-F1 trên phần score của fold là 0,737693. Không đánh giá held-out hoặc chọn backbone. [Hồ sơ Week 6](../../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75) ghi đủ năm số đo N02: M4/PhoBERT 77,989; M4/ViSoBERT 80,999; M4/BamiBERT 74,309; M5/PhoBERT 75,563; I2/PhoBERT 64,917 giây mỗi epoch. Cache mô tả M5 mất riêng 1.093,827 giây. D-75 giữ Target 97 fit với kịch bản dự toán 39,809 giờ so với khoảng 48,533 giờ còn lại do Huy báo; đây không phải tổng giờ đã chạy.
@@ -88,7 +100,6 @@ Ngày 10/11/2026, lượt A04 của Huy đã nhập từ Excel vào Label Studio
 | Việc | Chủ sở hữu | Bằng chứng còn thiếu |
 |---|---|---|
 | Hoàn tất A04 chung | Huy và Minh | Lượt SV1 đã nhập và kiểm đủ; cần SV2 độc lập, agreement trước thống nhất và bộ adjudicated theo lịch Week 7 |
-| B07/B08 | Minh | IB/I0/I1, hash lexicon và điểm UIT Dev |
 | B04/B05/B11 | Minh | Test API/web và URL Cloud Run chạy M1 |
 | G0/G1 | Nhóm | Xác nhận nghiệm thu theo PROJECT_SPEC §10; không suy ra từ kiểm local |
 | B06 | Nhóm | Bổ sung phần còn thiếu và xác nhận đã nộp |
@@ -97,4 +108,4 @@ Máy local chỉ có CPU. Notebook Huy xuất đã ghi smoke GPU và đủ năm 
 
 ## 5. Kiểm chứng và bước tiếp theo
 
-Hồ sơ kiểm cuối nằm trong [validation.json](../../reproducibility/week6/validation.json). D05 đã merge qua PR #89; toàn bộ phần Week 6 của nhánh này hiện là kết quả local, chưa có bằng chứng CI/merge. Trước khi đóng việc, nhóm rà trạng thái, hoàn tất các hàng còn chờ và kiểm điều kiện G1. D07 có thể sang tuần 7; N03 chỉ bắt đầu sau G1.
+Hồ sơ kiểm cuối nằm trong [validation.json](../../reproducibility/week6/validation.json), mục `synchronization_delivery`. D05 đã merge qua PR #89; B07/B08 đã merge qua PR #90. Bàn giao nhánh Huy không tự đóng các gate nhóm hoặc xác nhận nộp báo cáo. Nhóm cần hoàn tất các hàng còn chờ và kiểm điều kiện G1. D07 có thể sang tuần 7; N03 chỉ bắt đầu sau G1.

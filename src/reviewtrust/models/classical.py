@@ -48,9 +48,9 @@ def make_classical(model_id: str, C: float | None = None) -> Any:
     if type(value) not in (float, int) or value not in (0.5, 1, 2):
         raise ValueError("C must be one of the registered values.")
     features = (
-        FeatureUnion([("text", make_tfidf()), ("context", make_context())])
+        FeatureUnion([("text", make_tfidf(named_columns=True)), ("context", make_context())])
         if model_id == "M1c"
-        else make_tfidf()
+        else make_tfidf(named_columns=True)
     )
     balanced = "balanced" if model_id.endswith("w") else None
     classifier = (

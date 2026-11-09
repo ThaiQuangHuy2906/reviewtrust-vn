@@ -10,8 +10,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, Normalizer, OneHotEncoder
 
 
-def make_tfidf() -> Any:
-    """Create the exact ML_SPEC §4.1 text representation, fitted by its caller."""
+def make_tfidf(*, named_columns: bool = False) -> Any:
+    """Fit ML_SPEC §4.1 features on [segmented, light] or named DataFrame columns."""
     branches = ColumnTransformer(
         [
             (
@@ -23,7 +23,7 @@ def make_tfidf() -> Any:
                     lowercase=False,
                     token_pattern=r"(?u)\b\w+\b",
                 ),
-                "segmented_text",
+                "segmented_text" if named_columns else 0,
             ),
             (
                 "char",
@@ -34,11 +34,13 @@ def make_tfidf() -> Any:
                     sublinear_tf=True,
                     lowercase=False,
                 ),
-                "light_text",
+                "light_text" if named_columns else 1,
             ),
         ],
         sparse_threshold=1.0,
     )
+    if not named_columns:
+        return Pipeline([("branches", branches), ("l2", Normalizer(norm="l2"))])
     return Pipeline(
         [
             ("branches", branches),

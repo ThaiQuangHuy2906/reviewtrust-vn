@@ -21,13 +21,36 @@ def test_tfidf_fits_only_training_vocabulary_and_keeps_case_and_single_tokens():
     module = importlib.import_module("reviewtrust.features.tfidf")
     fit = pd.DataFrame({"light_text": ["Pin A", "Pin A"], "segmented_text": ["Pin A", "Pin A"]})
     score = pd.DataFrame({"light_text": ["ScoringOnly Ω"], "segmented_text": ["ScoringOnly Ω"]})
-    transformer = module.make_tfidf()
+    transformer = module.make_tfidf(named_columns=True)
     matrix = transformer.fit_transform(fit)
     word = transformer.named_steps["branches"].named_transformers_["word"]
     assert set(word.vocabulary_) == {"Pin", "A", "Pin A"}
     assert "ScoringOnly" not in word.vocabulary_
     assert np.linalg.norm(matrix.toarray(), axis=1) == pytest.approx([1, 1])
     assert transformer.transform(score).shape[1] == matrix.shape[1]
+
+
+def test_tfidf_array_and_named_dataframe_share_the_registered_representation():
+    module = importlib.import_module("reviewtrust.features.tfidf")
+    segmented = ["Pin_tot A", "Pin_tot A", "Man_hinh B", "Man_hinh B"]
+    light = ["Pin tot A", "Pin tot A", "Man hinh B", "Man hinh B"]
+    frame = pd.DataFrame({"unrelated": [10, 20, 30, 40], "light_text": light, "segmented_text": segmented})
+    array_model = module.make_tfidf()
+    frame_model = module.make_tfidf(named_columns=True)
+    array_values = array_model.fit_transform(np.column_stack([segmented, light]))
+    frame_values = frame_model.fit_transform(frame)
+    np.testing.assert_allclose(frame_values.toarray(), array_values.toarray())
+    assert frame_values.format == "csr"
+    for name in ("word", "char"):
+        array_branch = array_model.named_steps["branches"].named_transformers_[name]
+        frame_branch = frame_model.named_steps["branches"].named_transformers_[name]
+        assert array_branch.vocabulary_ == frame_branch.vocabulary_
+        np.testing.assert_array_equal(array_branch.idf_, frame_branch.idf_)
+    score = pd.DataFrame({"light_text": ["Unknown Pin tot"], "segmented_text": ["Unknown Pin_tot"]})
+    np.testing.assert_allclose(
+        frame_model.transform(score).toarray(),
+        array_model.transform(score[["segmented_text", "light_text"]].to_numpy()).toarray(),
+    )
 
 
 def test_classical_selection_uses_pooled_scores_and_fixed_ties():

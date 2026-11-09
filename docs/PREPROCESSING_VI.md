@@ -4,6 +4,8 @@
 
 D05 triển khai `project_light_v2` theo [DATA_SPEC §9.1](DATA_SPEC.md). Quy tắc cửa sổ và mệnh đề nằm trong [ML_SPEC](ML_SPEC.md). Kết quả local nằm trong [hồ sơ D05](../reproducibility/d05/README.md). Hồ sơ này không xác nhận CI, merge hoặc G0/G1.
 
+**Đồng bộ 10/11/2026:** D05 đã merge qua PR #89. B07/B08 của Minh đã merge qua PR #90, có đường xử lý mệnh đề trong `insight/text.py`. Đường xử lý này giữ nguyên cache D05 và offset trên văn bản gốc; xem [hồ sơ Goal 1](../reproducibility/insight/README.md). Máy Huy có đủ bốn fold đúng hash; ghi nhận thiếu fold trên máy Minh trong snapshot cũ không mô tả máy Huy hiện tại.
+
 ## 1. Chuẩn bị và tạo cache
 
 Chạy từ thư mục gốc repo, trong môi trường Python 3.11 của dự án. Cài phụ thuộc theo [CONTRIBUTING](../CONTRIBUTING.md#1-cài-đặt-lần-đầu). D05 bổ sung `pyarrow==26.0.1` để đọc và ghi Parquet. Giữ các pin khác.

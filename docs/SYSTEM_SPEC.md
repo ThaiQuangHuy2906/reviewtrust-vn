@@ -1,6 +1,8 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-07. Runtime behavior remains a design contract. D05 is merged. B01, Train EDA and classical CV have local evidence. A private uncalibrated M1 array handoff is available for G1 integration. Neural code has synthetic CPU tests. Huy's exported notebooks record a completed Kaggle smoke fold and five N02 timings; D-75 records the budget. There is no serving implementation, product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. Runtime behavior remains a design contract. D05 is merged. B01, Train EDA and classical CV have local evidence. A private uncalibrated M1 array handoff is available for G1 integration. Neural code has synthetic CPU tests. Huy's exported notebooks record a completed Kaggle smoke fold and five N02 timings; D-75 records the budget. There is no serving implementation, product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+
+Minh's B07/B08 code and UIT Dev results were merged through PR #90 on 2026-11-09. This baseline completion does not establish a serving model, an API or a deployment.
 
 This file controls runtime, API, UI, testing and deployment behavior.
 

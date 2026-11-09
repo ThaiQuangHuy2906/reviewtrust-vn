@@ -12,6 +12,8 @@ The Week-5 work was merged into `main` through [PR #85](https://github.com/ThaiQ
 
 Both annotators completed the 50-comment calibration sample and met the registered F1 threshold. The [agreement report](reproducibility/agreement.md) records aggregate results. Huy confirmed that both annotators discussed their differences, completing A03. His A04 workbook has been imported and validated: 84 aspect records, 168 match records and 10 product-type records. Minh's independent pass, dev agreement and adjudication remain pending.
 
+**ReviewInsight update:** Minh's B07/B08 work was merged through [PR #90](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/90) on 2026-11-09, with passing test and documentation checks. IB/I0/I1 pair micro-F1 on UIT Dev is 0.242120 / 0.601036 / 0.711554. The [file index](reproducibility/insight/README.md) lists code, configuration and results. Huy's branch integrates this work under D-77. Group gates, Test and deployment remain pending.
+
 The [collaboration workflow](CONTRIBUTING.md#2-nhánh-và-commit) is branch → scoped change → checks → pull request → authorized merge. CI continues to report test results. GitHub administration and required-check configuration are optional under D-63.
 
 **VietTrust** is an end-to-end Machine Learning project. It turns the reviews of one product on a Vietnamese e-commerce site into an **evidence-backed product report**:
@@ -164,7 +166,7 @@ Then, refer to [the current status](docs/PROJECT_STATUS.md) and [ROADMAP](docs/R
 
 - Complete Minh's independent A04 pass, then calculate dev agreement and adjudicate disagreements. Huy's SV1 pass is complete; retain the independent originals.
 - Complete the shared B06 report and confirm its submission.
-- Complete Minh's ReviewInsight baselines and first API/UI deployment, then verify G0/G1 before the later stages.
+- Complete Minh's first API/UI deployment, then verify G0/G1 before the later stages. B07/B08 baselines are merged through PR #90.
 - Complete D07 in Week 6 or Week 7, as the schedule permits.
 - Run later experiments and annotation passes only after their specified gates.
 

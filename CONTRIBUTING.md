@@ -19,6 +19,8 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 
 Week 6 có [hướng dẫn bàn giao M1, gán nhãn và chạy Kaggle](docs/WEEK6_HUY_VI.md). EDA dùng extra `.[eda]` với matplotlib đã ghim. D-73 bổ sung xử lý đường dẫn Unicode trên Windows, giữ nguyên pin. D05 đã có [hướng dẫn chạy tiền xử lý/cache](docs/PREPROCESSING_VI.md). Hướng dẫn này bổ sung cách tải tài nguyên Java đúng hash và đọc cache trên Kaggle.
 
+B07/B08 đã merge qua PR #90 ngày 09/11/2026 theo D-70. [Danh mục file Goal 1](reproducibility/insight/README.md) dẫn code, cấu hình và kết quả. Công việc khác và gate của nhóm theo kế hoạch riêng.
+
 Quy trình: **tạo nhánh → làm một việc → chạy kiểm tra → mở PR → merge khi được phép**. Ghi tiến độ và bằng chứng trong ROADMAP; issue và GitHub Project là tùy chọn.
 
 - `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR). Các kiểm tra local ở mục 3 phải qua; ghi kết quả trong PR. Theo D-47, review chéo không bắt buộc.

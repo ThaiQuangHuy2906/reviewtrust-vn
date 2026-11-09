@@ -4,6 +4,8 @@
 
 We archived the early data layer in `archive/pre-rollback-e13f25d` on 2026-10-26. D05 was merged through PR #89 on 2026-11-07. Huy's Week-6 work adds B01 evaluation utilities, Train EDA, classical CV and neural/timing runners. His exported notebooks record a completed M4/PhoBERT smoke fold and five N02 timing jobs on Kaggle CUDA. D-75 records the Target budget and reported quotas. Group acceptance, the serving implementation and deployment remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for local results, shared-delivery limits and gates.
 
+Minh's B07/B08 implementation and UIT Dev results were merged through PR #90 on 2026-11-09, with passing test and documentation checks. D-77 records integration into Huy's branch. Evidence selection, runtime selection, group gates and Test retain their registered conditions.
+
 ## 0. Names
 
 | Name | What it is |

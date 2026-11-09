@@ -2,7 +2,9 @@
 
 This git-ignored folder is reserved for checkpoints and release bundles.
 
-**Status, 2026-11-07:** `baseline_m1_week6/` contains a private M1 refit on the full verified ViSpamReviews Train population, using C=2 selected by Train CV. JSON and pickle-free NumPy arrays have verified hashes and loader parity. This uncalibrated handoff is for G1 integration. Neural checkpoints and evaluated release bundles remain pending. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md).
+**Status, 2026-11-10:** `baseline_m1_week6/` contains a private M1 refit on the full verified ViSpamReviews Train population, using C=2 selected by Train CV. JSON and pickle-free NumPy arrays have verified hashes and loader parity. This uncalibrated handoff is for G1 integration. Neural checkpoints and evaluated release bundles remain pending. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md).
+
+I1 has real UIT Train/Dev results. Its fitted estimators were not persisted. Private Dev probabilities and run records are under `artifacts/insight/`. No evaluated release bundle exists. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md) and the [baseline guide](../reproducibility/insight/README.md).
 
 **D05 update, 2026-11-06:** `vncorenlp/` contains the pinned jar 1.2 and two `wseg` resources. Their source commit and SHA-256 values are in `configs/text/segmenter.yaml`. These are upstream segmentation resources, not trained VietTrust weights. Refer to the [preprocessing guide](../docs/PREPROCESSING_VI.md).
 
