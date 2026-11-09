@@ -6,6 +6,8 @@ VietTrust 4.2.0 · Cập nhật 01/11/2026. Công cụ này chuẩn bị dữ li
 
 **Trạng thái công cụ:** Minh hoàn thành vòng UI local ngày 30/10/2026; bằng chứng ở `reproducibility/week4/annotation_smoke.json`. Huy cũng đã hoàn thành vòng UI năm câu tự viết, nhập lại đủ năm bản ghi; bằng chứng kiểm ngày 01/11 nằm ở `reproducibility/week5/annotation_smoke.json`. Các ca emoji, NFD, nhiều cặp và kết quả rỗng đều qua kiểm kỹ thuật. Không cần Huy gán lại năm câu. A03 hiệu chỉnh 50 bình luận corpus vẫn chưa làm trong lượt này. Xem [PROJECT_STATUS](../PROJECT_STATUS.md) để phân biệt kiểm local và phần bàn giao repo chung.
 
+**Đồng bộ 10/11/2026:** A03 đã có hai bộ nhãn, agreement và xác nhận thảo luận. Lượt A04 SV1 của Huy đã nhập từ Excel và kiểm đủ; không cần làm lại các task đã hoàn tất. [PROJECT_STATUS](../PROJECT_STATUS.md) ghi phần chung còn chờ; [hướng dẫn CMD](CHAY_LABEL_STUDIO_VI.md) chỉ đúng database và project đang dùng. Các ghi nhận 01/11 phía trên là lịch sử kiểm công cụ.
+
 ## 1. Hai môi trường riêng
 
 Môi trường `.venv` dùng Python 3.11 và phụ thuộc của package. `.venv-ls` chỉ dùng cho Label Studio 1.23.2, vì bộ phụ thuộc của ứng dụng này khác môi trường nghiên cứu.

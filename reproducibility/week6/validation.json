@@ -399,11 +399,28 @@
     "date": "2026-11-10",
     "decision": "D-77",
     "delivery": {
-      "CI": "pending push",
-      "committed": "pending merge commit",
+      "CI": "first implementation CI failed; workflow installation repaired locally; next push pending",
+      "CI_history": [
+        {
+          "commit": "9da62b6ccbe9070a87bb3ca52c82db821ccfb10a",
+          "conclusion": "failure",
+          "id": 42668228970,
+          "reason": "mypy: matplotlib and matplotlib.pyplot imports missing; CI omitted the pinned eda extra",
+          "workflow": "ci"
+        },
+        {
+          "commit": "9da62b6ccbe9070a87bb3ca52c82db821ccfb10a",
+          "conclusion": "success",
+          "id": 42668229136,
+          "workflow": "docs"
+        }
+      ],
+      "committed": true,
+      "implementation_commit": "9da62b6ccbe9070a87bb3ca52c82db821ccfb10a",
       "merged_into_main": false,
-      "pushed": false,
-      "snapshot": "Before integration merge commit and push; later delivery evidence is recorded separately."
+      "pushed": true,
+      "remote_commit_verified": true,
+      "snapshot": "After integration push; CI repair prepared for the next commit."
     },
     "historical_snapshot_note": "Other sections retain their dated local state, identifiers and verification results. This section is the current handoff. Minh's published D-67 through D-71 keep their meanings.",
     "integration_fix": {
@@ -417,7 +434,7 @@
       "documentation": {
         "exit_code": 0,
         "failed": 0,
-        "passed": 699
+        "passed": 702
       },
       "git_diff_check": "passed",
       "known_environment_note": "Existing Windows JVM diagnostic printed; test process continued and exited 0. Three optional tokenizer-resource tests skipped.",
