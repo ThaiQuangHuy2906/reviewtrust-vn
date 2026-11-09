@@ -1,6 +1,6 @@
 # Week 6 — Huy và các công cụ dùng chung
 
-Đối chiếu ngày 10/11/2026. Nhánh `feature/week-six-reviewguard` bắt đầu từ `51359d9` (D05, PR #89), nay tích hợp `main` tại `0bd2fc6` (B07/B08 của Minh, PR #90). D-72 đến D-76 ghi việc Huy; D-77 ghi tích hợp, dọn file và ánh xạ mã quyết định trong snapshot cũ. Lịch và chủ sở hữu theo [IMPLEMENTATION_PLAN mục 9.2](../../docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
+Đối chiếu ngày 10/11/2026. Nhánh `feature/week-six-reviewguard` bắt đầu từ `51359d9` (D05, PR #89), nay tích hợp `main` tại `0bd2fc6` (B07/B08 của Minh, PR #90). [PR #91](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/91) ghi việc bàn giao vào `main` theo yêu cầu merge của Huy, commit và CI tương ứng. D-72 đến D-76 ghi việc Huy; D-77 ghi tích hợp, dọn file và ánh xạ mã quyết định trong snapshot cũ. Lịch và chủ sở hữu theo [IMPLEMENTATION_PLAN mục 9.2](../../docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
 
 ## Checklist đã có bằng chứng
 

@@ -117,6 +117,46 @@
       "unresolved_documentation_inconsistencies": []
     }
   },
+  "authorized_merge": {
+    "PR": 91,
+    "PR_url": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/91",
+    "authorization": "Huy explicitly requested push and merge into main.",
+    "date": "2026-11-10",
+    "local_validation": {
+      "documentation": {
+        "failed": 0,
+        "passed": 702
+      },
+      "existing_environment_note": "Known Windows JVM diagnostic printed; pytest continued and exited 0. Three optional tokenizer-resource tests skipped.",
+      "mypy": {
+        "passed": true,
+        "source_files": 63
+      },
+      "pytest": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 341,
+        "seconds": 79.69,
+        "skipped": 3
+      },
+      "ruff": "passed"
+    },
+    "markdown_files_reviewed": 45,
+    "merge_status_source": "GitHub PR #91 timeline and mergeCommit; this record is prepared before execution.",
+    "pre_merge_main": "0bd2fc65eec3e16450138bd40c4b1930aee55a39",
+    "previous_head_CI": {
+      "ci": {
+        "conclusion": "success",
+        "id": 42669351016
+      },
+      "docs": {
+        "conclusion": "success",
+        "id": 42669351920
+      }
+    },
+    "previous_pushed_head": "204ad8917c059b4832e345ebe12b45830491ac60",
+    "source_workflow_config_changes": false
+  },
   "branch": "feature/week-six-reviewguard",
   "code_commit": "51359d94284045f01eb7ec1073c15a3a9486ee66",
   "code_dirty": true,
@@ -152,6 +192,7 @@
       "stdout": "{\n \"passed\": 637,\n \"failed\": 0,\n \"failures\": []\n}"
     }
   },
+  "current_delivery_record": "authorized_merge: GitHub PR #91 controls final merge commit and CI. Other delivery fields are dated snapshots.",
   "d69_repair": {
     "date": "2026-11-07",
     "decision": "D-69",

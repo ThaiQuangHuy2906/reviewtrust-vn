@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-11-10 (authorized Week-6 merge)
+
+- Prepared PR #91 for Huy's explicit request to merge the pushed Week-6 branch into main. Current status and the Week-6 index point to the PR's merge commit and checks. Earlier JSON delivery fields retain their pre-merge snapshot scope.
+- Rechecked the current main and branch, local validation and GitHub CI. This handoff changes no code, dataset, labels, scientific gate or completion claim.
+
 ## Unreleased — 2026-11-10 (Week-6 integration and cleanup)
 
 - Integrated Minh's merged B07/B08 work from PR #90 into Huy's feature branch. Updated current status, specifications, guides and the progress draft with actual IB/I0/I1 Dev results and their delivery evidence. Kept group gates, API/web/deployment and B06 submission pending.
