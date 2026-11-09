@@ -7,6 +7,7 @@
 - Resolved duplicate decision identifiers: Minh keeps published D-67–D-71; Huy's entries use D-72–D-76. D-77 records aliases for unchanged historical JSON/notebook snapshots.
 - Identified obsolete build copies, temporary previews and duplicate check packages. Automatic approval blocked filesystem deletion; retained these files and supplied scoped CMD cleanup commands. Kept datasets, labels, model resources, canonical figures/manifests and original run evidence. Exact inventory and verification records are in `reproducibility/week6/validation.json`.
 - Added the existing pinned EDA extra to the CI installation after the first pushed run reported missing Matplotlib imports in mypy. Kept type checks and tests unchanged. Updated the annotation-data index and historical setup guides to point to completed Week-6 evidence.
+- Pushed the integrated branch. Both GitHub workflows passed on `7ab0d28`; CI reported 332 passed, one skipped and 11 deselected tests. Local verification reported 341 passed and three skipped tests. The delivery record retains the initial failed run and later success. The branch is not merged into main.
 
 ## Unreleased — 2026-11-10 (A04 workbook imported into Label Studio)
 

@@ -118,3 +118,5 @@ if exist ".cache\week6-final-wheel" rmdir /s /q ".cache\week6-final-wheel"
 ```
 
 Ruff, mypy trên 63 source file và 341 test qua; ba test tài nguyên tokenizer bỏ qua. JVM vẫn có diagnostic Windows đã ghi trước đây nhưng pytest kết thúc exit 0. Hồ sơ `synchronization_delivery` trong `validation.json` ghi riêng kiểm local, push và CI; không coi chúng là nghiệm thu nhóm hoặc đã nộp B06.
+
+Đã push phần tích hợp và sửa cài phụ thuộc CI. Tại `7ab0d28`, cả `ci` và `docs` qua; CI có 332 test qua, 1 bỏ qua, 11 loại theo marker. Run đầu mypy thiếu Matplotlib vẫn được lưu làm bằng chứng lỗi. Ghi trạng thái Git/CI mới vào hồ sơ thay vì viết lại snapshot cũ. Rà thêm chỉ mục dữ liệu và hướng dẫn Kaggle/A02: database hiện có cả nhãn calib/A04, không còn chỉ năm câu thử. Các thay đổi sau commit kiểm CI này chỉ là cập nhật hồ sơ/tài liệu, không đổi source hoặc workflow đã kiểm.
