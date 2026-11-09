@@ -2,7 +2,7 @@
 
 **Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** each number marked ✔ comes from the real artifact. [`scripts/data_facts.py`](../scripts/data_facts.py) calculated the ViSpamReviews numbers (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)). [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) calculated the numbers of UIT-ViSD4SA, the VietTrust-Eval sample, the VietTrust-Swap pairing and the VietTrust-Anchor sample (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
 
-**Implementation status, 2026-11-06:** D03 loaders and D04 fold reconstruction passed local checks. Raw data, split assignments and frozen hashes did not change. D05 now implements `project_light_v2` with a private cache for ViSpamReviews Train and UIT-ViSD4SA Train/Dev. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for evidence and remaining work.
+**Implementation status, 2026-11-09:** D03 loaders and D04 fold reconstruction passed local checks. Raw data, split assignments and frozen hashes did not change. D05 implements `project_light_v2` with a private cache for ViSpamReviews Train and UIT-ViSD4SA Train/Dev. The ReviewInsight baseline run reuses that cache and verifies UIT hashes before using Train/Dev. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for evidence and remaining work.
 
 This file controls data facts. If a downloaded artifact does not agree with this file, do these steps before you train a model:
 

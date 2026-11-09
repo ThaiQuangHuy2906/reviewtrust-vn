@@ -6,6 +6,8 @@ This folder is a git-ignored work area for the project data. It contains the two
 
 **D05 update, 2026-11-06:** `interim/segmented_v2.parquet` contains 23,181 rows from ViSpamReviews Train and UIT-ViSD4SA Train/Dev. The [preprocessing guide](../docs/PREPROCESSING_VI.md) defines its keys, metadata and integrity checks. The four private fold files are absent on this machine. Restore the verified private copies before CV. D05 did not regenerate them.
 
+**ReviewInsight update, 2026-11-09:** the [baseline runner](../reproducibility/insight/README.md) reuses this cache for UIT Train/Dev. It keeps candidate terms, clause caches and row predictions in git-ignored `artifacts/insight/`. The D05 cache and corpus files retain their hashes.
+
 ```text
 data/
 ├── raw/vispamdetection/   # author repository clone at the pinned commit (DATA_SPEC §2)

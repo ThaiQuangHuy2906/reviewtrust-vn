@@ -1,6 +1,6 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-06. Runtime behavior remains a design contract. The package foundations, annotation tools, D03 loaders, D04 reconstruction, D05 preprocessing and initial B01 metrics have local evidence. There is no serving implementation, product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-09. Runtime behavior remains a design contract. The package foundations, annotation tools, D03 loaders, D04 reconstruction, D05 preprocessing and initial B01 metrics have local evidence. ReviewInsight baselines now include local IB/I1 Dev results. I0 has Dev results with a completed itemwise lexicon review. Goal 1 (B07/B08) is complete locally under D-70. There is no serving implementation, product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
 
 This file controls runtime, API, UI, testing and deployment behavior.
 
@@ -32,7 +32,7 @@ Only one ReviewGuard probability source answers a request. A failure in M5 retur
 
 ### 1.1 Repository layout
 
-The tree describes the target layout. The `data/` package and `evaluation/metrics.py` contain the Week-5 implementation. D05 adds the shared `text/` modules and `scripts/presegment.py`. Most later packages contain only their initial `__init__.py`. The web application, notebooks and Dockerfile remain planned.
+The tree describes the target layout. The `data/` package and `evaluation/metrics.py` contain the Week-5 implementation. D05 adds the shared `text/` modules and `scripts/presegment.py`. ReviewInsight adds baseline rules, mining, I1 and `features/tfidf.py`, with local UIT Dev evidence from 2026-11-09. Other later packages remain mostly empty. The web application, notebooks and Dockerfile remain planned. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for current task limits.
 
 ```text
 reviewtrust-vn/

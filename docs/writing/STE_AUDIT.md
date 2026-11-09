@@ -503,3 +503,9 @@ Ngày 02/11/2026, Huy yêu cầu bỏ đầu việc T02 và phần cấu hình r
 Phần tiếng Anh mới trong AGENTS, README, PROJECT_SPEC, README bằng chứng, CHANGELOG và D-63 dùng câu ngắn, chủ động và thuật ngữ nhất quán. Phần tiếng Việt áp dụng mục 10 của STE_POLICY_VI. Nhãn áp dụng là `STE-INSPIRED`; không tuyên bố tuân thủ STE đầy đủ.
 
 D-63 thay đổi quy trình cộng tác theo yêu cầu của Huy. Các mục lịch sử về quy trình trước đây không còn là yêu cầu hiện hành. CI và kiểm local tiếp tục chạy; dữ liệu, nhãn, hash, giao thức chọn mô hình và gate khoa học giữ nguyên. Kết quả kiểm sau thay đổi nằm trong D-63.
+
+## 18. Hoàn thiện Goal 1 — ngày 09/11/2026
+
+Theo D-70, B07/B08 hoàn thành local với review ledger, hash nguồn/resource, kiểm thử và kết quả UIT Dev. Theo D-71, tài liệu hiện hành chỉ giữ danh mục file code, cấu hình và kết quả; các hướng dẫn trùng đã bỏ. Không đổi corpus, nhãn, ngưỡng hoặc điểm số để khớp trạng thái. Các snapshot cũ giữ riêng trong archive; hồ sơ hiện hành phản ánh code/config mới.
+
+Phần tiếng Anh mới mang nhãn `STE-INSPIRED`; hướng dẫn tiếng Việt áp dụng mục 10 của STE_POLICY_VI. Không tuyên bố tuân thủ STE đầy đủ. Lượt này không đóng A03, N14, gate nhóm hoặc publication.

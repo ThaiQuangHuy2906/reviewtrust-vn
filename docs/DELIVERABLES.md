@@ -4,6 +4,8 @@
 
 **Trạng thái:** bản đề cương đã có; các yêu cầu nộp cuối kỳ trong tài liệu này vẫn là kế hoạch. Kết quả Week 5 của Huy là code và kiểm local, không phải mô hình đã huấn luyện, bundle đã Test hoặc URL ứng dụng. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để lấy bằng chứng thực hiện; không dùng bảng yêu cầu làm bằng chứng đã nộp.
 
+**Bổ sung 09/11/2026:** Goal 1 đã hoàn thành local; [baseline ReviewInsight](../reproducibility/insight/README.md) có bảng IB/I0/I1 trên UIT Dev cùng lexicon đã rà và đầy đủ bằng chứng. Các sản phẩm cuối kỳ và gate nhóm vẫn theo điều kiện riêng.
+
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
 
 ## 1. Năm sản phẩm bắt buộc
