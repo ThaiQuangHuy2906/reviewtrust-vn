@@ -1,6 +1,6 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 07/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 09/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
 
 **Trạng thái sau Week 5:** phần việc của Huy đã được merge vào `main` qua PR #85; PR #86 bổ sung hồ sơ bàn giao. D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã có bằng chứng. D05, phần còn lại của B01 và các gate của nhóm giữ trạng thái trong [PROJECT_STATUS](PROJECT_STATUS.md). Mục 9.2 là lịch hiện hành theo người; các mục công việc bên dưới mô tả phạm vi và cách thực hiện.
 
@@ -555,13 +555,19 @@ Test bằng FastAPI TestClient và một bundle giả nhỏ tạo trong test. Kh
 
 #### B07 · IB và I0 (từ điển khía cạnh) · SV2 · TT
 
+**Goal 1 hoàn thành local theo D-70.** [Danh mục file](../reproducibility/insight/README.md) dẫn code, cấu hình và kết quả B07/B08. Review ledger cùng Dev validation đủ điều kiện B07; không có vòng xác nhận riêng.
+
+**Kết quả local 09/11/2026:** IB/I0 có code và test; 1.136 ứng viên có đủ quyết định giữ/bỏ (557/579); lexicon_v3 có hash, I0 Dev micro-F1 0,601036. [Hồ sơ Goal 1](../reproducibility/insight/README.md) ghi bằng chứng. A03 và các gate nhóm giữ phạm vi riêng.
+
 1. `insight/lexicon.py::mine_lexicon` theo đúng quy tắc ML_SPEC §16.3 (từ/cụm hai từ xuất hiện trong span của khía cạnh ít nhất 20 lần, độ chính xác trong span ≥ 0,6; từ cảm xúc khai thác tương tự), chạy trên văn bản **đã tách từ** của UIT-ViSD4SA Train.
-2. Rà tay danh sách (bỏ tên riêng, con số, tên cửa hàng, và bỏ các từ phủ định đơn lẻ khỏi danh sách từ cảm xúc, nhưng giữ bigram có chứa phủ định như `không ổn`), lưu `configs/insight/lexicon_v1.yaml` kèm hash; mỗi lần sửa tăng phiên bản. **Chỉ sửa theo UIT-ViSD4SA Train/Dev**, không bao giờ theo VietTrust-Eval.
+2. Rà từng mục và ghi quyết định giữ/bỏ cùng lý do (bỏ tên riêng, con số, tên cửa hàng, và bỏ các từ phủ định đơn lẻ khỏi danh sách từ cảm xúc, nhưng giữ bigram có chứa phủ định như `không ổn`), lưu `configs/insight/lexicon_v1.yaml` kèm hash; mỗi lần sửa tăng phiên bản. **Chỉ sửa theo UIT-ViSD4SA Train/Dev**, không bao giờ theo VietTrust-Eval.
 3. `apply_i0`: quy tắc theo mệnh đề trên văn bản đã tách từ, đúng ML_SPEC §16.3 (D-49). Mỗi cụm cảm xúc (từ hoặc bigram) có giá trị +1/−1/0. Khớp từ trái sang phải; tại mỗi token, bigram được ưu tiên hơn từ đơn, và mỗi token thuộc tối đa một cụm (hai bigram chung token thì bigram bên trái thắng). Cửa sổ phủ định của một cụm là tối đa ba token ngay trước token đầu của cụm, trong cùng mệnh đề: chỉ đếm token có chữ cái hoặc chữ số, và dừng tại token cuối của cụm đã khớp đứng trước gần nhất. Phủ định nằm trong một cụm thuộc về cụm đó, không nằm trong cửa sổ nào. Số phủ định lẻ thì đổi dấu, chẵn thì giữ. Phủ định: `không, chẳng, chả, chưa, ko, hông`, và `k` chỉ khi đứng riêng và không đi sau chữ số; so khớp nguyên token (NFC, chữ thường); token đầu của `không những`, `chẳng những`, `không chỉ` không phải phủ định. Tổng bằng 0 → trung tính. Unit test dùng hai bảng ví dụ của ML_SPEC §16.3.
 4. IB: luôn dự đoán `GENERAL#POSITIVE`, bằng chứng là cả review.
 5. Đo pair micro-F1 trên UIT-ViSD4SA Dev; ghi `reproducibility/metrics/insight_dev.json`.
 
 #### B08 · I1 · SV2 · TT
+
+**Kết quả local 09/11/2026:** đã fit ba C trên UIT Train, chọn cùng lúc C/τ trên Dev; cấu hình thắng C=2, τ=0,3, pair micro-F1 0,711554. Có bảng pair/aspect F1 và support trong `reproducibility/metrics/insight_dev.json`. Chưa có Test, serving bundle, CI hoặc merge. Trường hợp chỉ τ=0,3/0,4 hòa còn thiếu thứ tự trong spec; code dừng nếu gặp trường hợp đó (D-67). Lượt hiện hành không gặp hòa.
 
 `insight/i1.py`: TF-IDF như M1, 30 Logistic Regression one-vs-rest (`liblinear`), `C ∈ {0.5, 1, 2}` dùng chung; `C` và ngưỡng chung `τ ∈ {0.3, 0.4, 0.5}` được chọn **cùng lúc** trên UIT Dev theo pair micro-F1 (hòa → `C` nhỏ hơn, rồi `τ = 0,5`) (ML_SPEC §16.3). Ghi bảng pair/aspect F1 trên Dev.
 

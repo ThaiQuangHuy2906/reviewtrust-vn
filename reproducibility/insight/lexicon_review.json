@@ -1,0 +1,34 @@
+{
+  "acceptance_decision": "D-70",
+  "drop_reasons": {
+    "generic_sentiment_or_fragment_without_clear_target_aspect": 210,
+    "no_self_contained_polarity_or_context_dependent_fragment": 305,
+    "numeric_value_duration_or_capacity_without_evaluation": 25,
+    "proper_store_game_or_platform_name": 31,
+    "surface_polarity_requires_missing_context_or_conflicts_with_target": 8
+  },
+  "dropped_candidates": 579,
+  "kept_by_target": {
+    "BATTERY": 44,
+    "CAMERA": 30,
+    "DESIGN": 19,
+    "FEATURES": 35,
+    "GENERAL": 46,
+    "NEGATIVE": 85,
+    "NEUTRAL": 7,
+    "PERFORMANCE": 84,
+    "POSITIVE": 169,
+    "PRICE": 6,
+    "SCREEN": 7,
+    "SER&ACC": 24,
+    "STORAGE": 1
+  },
+  "kept_candidates": 557,
+  "lexicon_sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+  "no_Dev_errors_used_for_review": true,
+  "review_ledger_sha256": "2c8ef652aaa49c8c41de193bfd0f27fa6415011ec32848314fe0cd55bad7971a",
+  "review_method": "itemwise_editorial_review",
+  "review_status": "complete",
+  "reviewed_candidates": 1136,
+  "version": "lexicon_review_v2"
+}

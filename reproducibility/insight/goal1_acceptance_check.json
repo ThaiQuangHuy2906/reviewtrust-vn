@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "artifacts": {
+      "code_matches_current_checkout": true,
+      "snapshots_and_predictions_verified": true,
+      "status": "passed"
+    },
+    "data": {
+      "dev": 1112,
+      "invalid_spans_dev": 14,
+      "invalid_spans_train": 81,
+      "status": "passed",
+      "test_labels_parsed": false,
+      "train": 7785
+    },
+    "i0": {
+      "pair_micro_f1": 0.6010362694300518,
+      "raw_evidence_bounds_verified": 3103,
+      "status": "passed"
+    },
+    "i1": {
+      "selection": {
+        "C": 2,
+        "micro_f1": 0.71155365892208,
+        "threshold": 0.3
+      },
+      "status": "passed",
+      "trials_verified": 9
+    },
+    "ib": {
+      "pair_micro_f1": 0.24211968935587025,
+      "status": "passed"
+    },
+    "lexicon": {
+      "candidates": 1136,
+      "dropped": 579,
+      "kept": 557,
+      "review_status": "complete",
+      "status": "passed"
+    }
+  },
+  "completion_scope": "Goal 1 local verification",
+  "run_id": "baselines_v4_r1",
+  "task": "all"
+}

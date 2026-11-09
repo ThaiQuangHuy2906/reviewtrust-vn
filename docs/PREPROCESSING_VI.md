@@ -94,7 +94,7 @@ Chuẩn hóa thay xuống dòng bằng khoảng trắng. Bản đồ offset gi�
 
 ## 5. Giới hạn bàn giao
 
-Chưa chạy huấn luyện, đánh giá mô hình hoặc D07. Chưa mở rộng cache sang ViSpamReviews Dev/Test, UIT Test hoặc VietTrust-Live. Bốn fold manifest không có trong `data/manifests/` của máy này. Huy/nhóm cần khôi phục bản riêng tư đúng hash trước khi chạy CV, theo hướng dẫn dữ liệu hiện hành. D05 không tạo lại chúng và không sửa quy tắc nhóm D-23.
+Lượt D05 không chạy huấn luyện, đánh giá mô hình hoặc D07. Sau D05, ngày 09/11, lượt [baseline ReviewInsight](../reproducibility/insight/README.md) dùng lại cache cho IB/I1 trên UIT Train/Dev và thêm cache mệnh đề riêng bằng cùng segmenter cho đường I0. Cache D05 giữ nguyên byte; không mở rộng sang ViSpamReviews Dev/Test, UIT Test hoặc VietTrust-Live. Bốn fold manifest không có trong `data/manifests/` của máy này. Huy/nhóm cần khôi phục bản riêng tư đúng hash trước khi chạy CV, theo hướng dẫn dữ liệu hiện hành. D05 không tạo lại chúng và không sửa quy tắc nhóm D-23.
 
 Trên Windows này, pytest in chẩn đoán `access violation` trong lúc khởi tạo PyJNIus/JVM, nhưng test hoàn tất với mã thoát 0. Lượt tạo cache ngoài pytest không in chẩn đoán đó. Hồ sơ D05 giữ hiện tượng này và kết quả chạy, không đổi pin để che nó.
 

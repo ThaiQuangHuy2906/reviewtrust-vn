@@ -1,6 +1,12 @@
 # Trạng thái triển khai VietTrust
 
-**Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 07/11/2026 · **Nhánh D05 của Minh:** `feature/shared-text-preprocessing`.
+**Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 09/11/2026 · **Nhánh baseline của Minh:** `feature/reviewinsight-baselines`.
+
+**Goal 1 ReviewInsight — hoàn thành local ngày 09/11 (D-70):** B07 có IB, khai thác Train, lexicon đã rà đủ 1.136 mục, luật I0 và bảng Dev; B08 có TF-IDF + 30 LR, chọn C/τ đúng lưới và đủ metric. Pair micro-F1 IB/I0/I1 là 0,242120 / 0,601036 / 0,711554. [Danh mục file](../reproducibility/insight/README.md) giúp đọc hiểu và kiểm lại; [hồ sơ](../reproducibility/insight/README.md) giữ nguồn, quyết định, version/hash và bằng chứng chạy. Không còn bước xác nhận riêng trong Goal 1. A03, N14, G0/G1, CI và publication theo phạm vi riêng.
+
+**Rà lại toàn bộ Goal 1 (D-69/D-70):** đã sửa snapshot, metadata C thắng, schema YAML và kiểm convergence; config v4 ghim hash lexicon, run v4 giữ đủ ledger/dependency/code và hash dự đoán. Các sửa không đổi term, nhãn, quy tắc hoặc điểm Dev. Hướng dẫn hiện hành tập trung vào cách nhận biết và kiểm mỗi task.
+
+**Giới hạn khi thử câu:** I1 dự đoán dư nhãn trên hai câu tự viết; điểm Dev không bảo đảm từng câu đúng. [Danh mục file Goal 1](../reproducibility/insight/README.md) ghi giới hạn này và cách giữ UTF-8 khi thử qua PowerShell. Không đổi cấu hình để khớp các câu minh họa.
 
 **D05 đã triển khai và kiểm local:** Minh hoàn thiện tiền xử lý v2, tài nguyên Java ghim hash và cache riêng tư 23.181 dòng. [Hồ sơ D05](../reproducibility/d05/README.md) ghi từng nhóm kiểm và giới hạn. Lượt này chưa push, chưa có CI hoặc merge. Không tự đóng G0/G1 hoặc công việc khác.
 
@@ -25,6 +31,8 @@ Tài liệu này tổng hợp trạng thái và bằng chứng. Các quy tắc k
 | D03 — Loader và nhóm sản phẩm | Hoàn thành kiểm local | Hash nguồn, schema, số tổng hợp và test dữ liệu thật qua. Giữ văn bản gốc, dòng, nhãn và chia tập |
 | D04 — Bốn fold manifest | Hoàn thành kiểm local | Tái lập hai lần vào thư mục tạm; bốn hash và supports khớp. Manifest gốc và `folds.md` giữ nguyên byte |
 | B01 — Hàm đánh giá | Đạt phần bắt đầu của Week 5 | Đã có metric phân loại, xác suất, cặp và khía cạnh. Calibration, bootstrap, Holm, Wilson và evidence hit còn thuộc phần Week 6 |
+| B07 — IB, khai thác lexicon và luật I0 | Hoàn thành local ngày 09/11 theo D-70 | Có ledger 1.136 quyết định, lexicon_v3/hash, IB/I0 Dev và test; xem hồ sơ Goal 1 |
+| B08 — I1 | Hoàn thành local ngày 09/11 | C=2, τ=0,3; bảng chín cấu hình và metric trong `reproducibility/metrics/insight_dev.json`; kiểm Train-only và convergence qua |
 | D-38 — Hợp đồng tiền xử lý | Nhóm đã chốt `project_light_v2` | D05 đã triển khai quyết định này. Không đổi dữ liệu thô hoặc nhóm D-23 |
 | D05 — Tiền xử lý dùng chung | Đã triển khai và kiểm local ngày 06/11 | Module text, Java thật, cache v2 và ba tokenizer ghim revision đã được kiểm. Cache chỉ gồm ViSpamReviews Train và UIT Train/Dev. Bằng chứng trong `reproducibility/d05/` |
 | Label Studio — Vòng thử của Huy | Hoàn thành kiểm công cụ | Export từ UI nhập lại đủ năm câu tự viết, gồm emoji, NFD, nhiều cặp và kết quả rỗng. Không phải nhãn corpus hoặc kết quả hiệu chỉnh A03 |
@@ -42,9 +50,9 @@ Bằng chứng tổng hợp nằm trong [checklist Week 5](../reproducibility/we
 | Hoàn tất B01; B02, B03; D06; N01, N02 | Huy, Week 6 | Theo điều kiện và thứ tự của kế hoạch; các bước chạy mô hình phải qua gate tương ứng |
 | D07 | Huy, Week 6 nếu kịp hoặc Week 7 | Cần D05 và tokenizer ở revision đã ghim |
 | Bàn giao Git của D05 | Minh, khi có yêu cầu | Code và tài liệu đang ở nhánh local. Chưa push, CI hoặc merge |
-| Các việc ReviewInsight/ứng dụng còn lại của Week 6 | Minh | Theo thứ tự và gate của kế hoạch; chưa thực hiện trong lượt D05 |
+| Các việc ứng dụng còn lại của Week 6 và N14 | Minh | Theo thứ tự và gate của kế hoạch; ngoài phạm vi Goal 1 |
 | Bốn fold manifest riêng tư thiếu trên máy này | Huy/nhóm quản lý dữ liệu | Khôi phục bản đúng hash trước CV. D05 không tái tạo manifest và không thay D-23 |
-| A03; bắt đầu A04; B06 | Hai người, Week 6 | A03 gán 50 bình luận UIT Train và kiểm với nhãn gốc. Năm câu thử công cụ không thay vòng này |
+| A03; bắt đầu A04; B06 | Theo phân công nhóm; Huy tổng hợp A03 | A03 gán 50 bình luận UIT Train và kiểm với nhãn gốc. Năm câu thử công cụ không thay vòng này; baseline không đóng A03 |
 
 ## 3. Các mốc chưa được xác nhận hoàn thành
 
@@ -62,6 +70,7 @@ Bằng chứng tổng hợp nằm trong [checklist Week 5](../reproducibility/we
 - [Quy tắc gán nhãn hiện hành](annotation/HUONG_DAN_GAN_NHAN.md).
 - [Tái kiểm Kaggle GPU/Internet](KAGGLE_SETUP_VI.md).
 - [Dùng tiền xử lý và cache D05 trên máy/Kaggle](PREPROCESSING_VI.md).
+- [Chạy baseline ReviewInsight và rà lexicon](../reproducibility/insight/README.md).
 
 ## 5. Cách đọc tài liệu có ngày cũ
 

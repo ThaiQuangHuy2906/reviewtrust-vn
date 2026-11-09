@@ -1,0 +1,838 @@
+{
+  "alignment": {
+    "dev": {
+      "clause_failures": 346,
+      "comments": 1112,
+      "word_failures": 0
+    },
+    "train": {
+      "clause_failures": 2281,
+      "comments": 7785,
+      "word_failures": 0
+    }
+  },
+  "cache_identity": {
+    "cache_version": "segmented_v2",
+    "resources": {
+      "annotators": [
+        "wseg"
+      ],
+      "bridge_version": "utf8_java_string_v1",
+      "commit": "62bbc58fe5d113c898eae112656be97dcf50b3a0",
+      "files": {
+        "VnCoreNLP-1.2.jar": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793",
+        "models/wordsegmenter/vi-vocab": "0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5",
+        "models/wordsegmenter/wordsegmenter.rdr": "9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06"
+      },
+      "jar_version": "1.2",
+      "package": "py_vncorenlp",
+      "package_version": "0.1.4",
+      "preprocess_version": "project_light_v2",
+      "source": "https://github.com/vncorenlp/VnCoreNLP",
+      "tone": {
+        "path": "configs/text/tone_v1.yaml",
+        "sha256": "a66149f6979b511aa53b5122f8124c5aa2978eb3b2e400c8e0fd50980f4cf03e",
+        "version": "tone_v1"
+      },
+      "transform_order": [
+        "html_unescape_once",
+        "NFC",
+        "unicode_whitespace",
+        "remove_C0_C1",
+        "tone_v1",
+        "RDRSegmenter"
+      ],
+      "version": "segmenter_v2"
+    },
+    "rows": 23181,
+    "source_hashes": {
+      "data/dev.jsonl": "b6c423509120eaa3e00e650c095fb8f05a55910e72cf6fdf3f7e502f1c5c12d0",
+      "data/test.jsonl": "81a4620c9551e6994cda0d55887ee8871e5733c9a62d31f240674050ba7d9e92",
+      "data/train.jsonl": "5c958ea9fea7ce200851d8e358596f98f423c6f80850e348772e820cda76c7a3",
+      "full_meta_data.zip": "c2f6e3285cc9efe38ef8cbb9e3860eb7bdb027e4b64fec18f8974ebaa4554f01",
+      "full_meta_data.zip:full_meta_data/preprocessed/dev.csv": "c2b7fe1f65dcd4c1777f7bda545938734e4fe2324e948f308a92e4d8eb5cea29",
+      "full_meta_data.zip:full_meta_data/preprocessed/test.csv": "38a1bddb246d511098d98db798f79252e0d29e098be6be7b780e0e9ea66c38d1",
+      "full_meta_data.zip:full_meta_data/preprocessed/train.csv": "4513d5228fb24f49cf7153864846f9243224e3cc6f8f0625da617a698f0d32cc",
+      "vispamdetection_dataset.zip": "8a996af1150dacef142587c118abc03d7fa54111bdc8cf60bfef6e38351a1e55",
+      "vispamdetectionv2.zip": "e1d2f7a89000de7d7df005562d8bdc090d581c4c4d51ed58ab59899d3da6eb67",
+      "vispamdetectionv2.zip:dev.csv": "41590b19b7fce166e67847007cd33c049b786d303221373b6c32896b7df9cf8b",
+      "vispamdetectionv2.zip:test.csv": "9ad8343ba356d5140f0445f6502ac476b97fff25bfd36eae0515fe6728612f97",
+      "vispamdetectionv2.zip:train.csv": "a1e4e6345a51056a53db09c4fa904a8485379f4fea68e7eda99a2da66ad98855"
+    }
+  },
+  "cache_sha256": "26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518",
+  "candidate_count": 1136,
+  "candidate_sha256": "aa3b48d5ea2be6518f06e4c01e7c37e9d565a6f8bca050228b6293252b0cf0cd",
+  "checker_sha256": "b381a0abb7034522637c62bbfe82d01d356a93b2283578fd072ca6bbfcb5c003",
+  "clause_cache": {
+    "sha256": "758f849e1f3932e381cd30b4fade5bcada417a78f7caeb9415260c841a9076ea",
+    "unique_clauses": 4854,
+    "version": "insight_clause_cache_v1"
+  },
+  "code_commit": "51359d94284045f01eb7ec1073c15a3a9486ee66",
+  "completion": {
+    "B07": "complete",
+    "B08": "complete",
+    "Goal1": "complete"
+  },
+  "completion_scope": "local implementation, itemwise review and UIT Dev; decision D-70",
+  "config": {
+    "cache": "data/interim/segmented_v2.parquet",
+    "dataset": "UIT-ViSD4SA",
+    "fit_split": "train",
+    "i1": {
+      "C": [
+        0.5,
+        1,
+        2
+      ],
+      "comparison": "greater_or_equal",
+      "selection": "pair_micro_f1_then_smaller_C_then_threshold_0.5",
+      "solver": "liblinear",
+      "thresholds": [
+        0.3,
+        0.4,
+        0.5
+      ],
+      "unresolved_tie": "stop"
+    },
+    "lexicon": "configs/insight/lexicon_v1.yaml",
+    "lexicon_sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+    "mining": {
+      "counting": "occurrence_union_per_target_v1",
+      "min_occurrences": 20,
+      "min_precision": 0.6
+    },
+    "preprocess_version": "project_light_v2",
+    "review_ledger": "artifacts/insight/lexicon_review_v2/decisions.json",
+    "seed": 42,
+    "segmenter_config": "configs/text/segmenter.yaml",
+    "selection_split": "dev",
+    "version": "insight_baselines_v4"
+  },
+  "config_sha256": "81716709a47d2186549b7bd79ddd305aeac4f8bfd7011137ada3f0e30def563e",
+  "dataset_hashes": {
+    "data/dev.jsonl": "b6c423509120eaa3e00e650c095fb8f05a55910e72cf6fdf3f7e502f1c5c12d0",
+    "data/test.jsonl": "81a4620c9551e6994cda0d55887ee8871e5733c9a62d31f240674050ba7d9e92",
+    "data/train.jsonl": "5c958ea9fea7ce200851d8e358596f98f423c6f80850e348772e820cda76c7a3"
+  },
+  "device": "CPU",
+  "fit_seconds": {
+    "0.5": 6.20142349996604,
+    "1": 6.683605500031263,
+    "2": 7.5119268000125885
+  },
+  "grid": [
+    {
+      "C": 0.5,
+      "micro_f1": 0.6710439921208142,
+      "threshold": 0.3
+    },
+    {
+      "C": 0.5,
+      "micro_f1": 0.6333084391336818,
+      "threshold": 0.4
+    },
+    {
+      "C": 0.5,
+      "micro_f1": 0.5516088591725867,
+      "threshold": 0.5
+    },
+    {
+      "C": 1,
+      "micro_f1": 0.6989730423620025,
+      "threshold": 0.3
+    },
+    {
+      "C": 1,
+      "micro_f1": 0.6655873358517719,
+      "threshold": 0.4
+    },
+    {
+      "C": 1,
+      "micro_f1": 0.6111441602220901,
+      "threshold": 0.5
+    },
+    {
+      "C": 2,
+      "micro_f1": 0.71155365892208,
+      "threshold": 0.3
+    },
+    {
+      "C": 2,
+      "micro_f1": 0.6879136189481017,
+      "threshold": 0.4
+    },
+    {
+      "C": 2,
+      "micro_f1": 0.6519107075293228,
+      "threshold": 0.5
+    }
+  ],
+  "grid_seconds": 21.571194700023625,
+  "i1_convergence_by_C": {
+    "0.5": {
+      "converged": true,
+      "iterations_by_pair": {
+        "BATTERY#NEGATIVE": 8,
+        "BATTERY#NEUTRAL": 8,
+        "BATTERY#POSITIVE": 9,
+        "CAMERA#NEGATIVE": 8,
+        "CAMERA#NEUTRAL": 7,
+        "CAMERA#POSITIVE": 8,
+        "DESIGN#NEGATIVE": 7,
+        "DESIGN#NEUTRAL": 8,
+        "DESIGN#POSITIVE": 8,
+        "FEATURES#NEGATIVE": 8,
+        "FEATURES#NEUTRAL": 7,
+        "FEATURES#POSITIVE": 8,
+        "GENERAL#NEGATIVE": 8,
+        "GENERAL#NEUTRAL": 7,
+        "GENERAL#POSITIVE": 4,
+        "PERFORMANCE#NEGATIVE": 8,
+        "PERFORMANCE#NEUTRAL": 7,
+        "PERFORMANCE#POSITIVE": 5,
+        "PRICE#NEGATIVE": 7,
+        "PRICE#NEUTRAL": 7,
+        "PRICE#POSITIVE": 8,
+        "SCREEN#NEGATIVE": 9,
+        "SCREEN#NEUTRAL": 8,
+        "SCREEN#POSITIVE": 8,
+        "SER&ACC#NEGATIVE": 8,
+        "SER&ACC#NEUTRAL": 8,
+        "SER&ACC#POSITIVE": 8,
+        "STORAGE#NEGATIVE": 8,
+        "STORAGE#NEUTRAL": 9,
+        "STORAGE#POSITIVE": 7
+      },
+      "max_iterations_run": 9
+    },
+    "1": {
+      "converged": true,
+      "iterations_by_pair": {
+        "BATTERY#NEGATIVE": 8,
+        "BATTERY#NEUTRAL": 8,
+        "BATTERY#POSITIVE": 9,
+        "CAMERA#NEGATIVE": 9,
+        "CAMERA#NEUTRAL": 9,
+        "CAMERA#POSITIVE": 8,
+        "DESIGN#NEGATIVE": 8,
+        "DESIGN#NEUTRAL": 9,
+        "DESIGN#POSITIVE": 9,
+        "FEATURES#NEGATIVE": 8,
+        "FEATURES#NEUTRAL": 8,
+        "FEATURES#POSITIVE": 8,
+        "GENERAL#NEGATIVE": 8,
+        "GENERAL#NEUTRAL": 8,
+        "GENERAL#POSITIVE": 5,
+        "PERFORMANCE#NEGATIVE": 8,
+        "PERFORMANCE#NEUTRAL": 8,
+        "PERFORMANCE#POSITIVE": 5,
+        "PRICE#NEGATIVE": 8,
+        "PRICE#NEUTRAL": 9,
+        "PRICE#POSITIVE": 9,
+        "SCREEN#NEGATIVE": 8,
+        "SCREEN#NEUTRAL": 9,
+        "SCREEN#POSITIVE": 9,
+        "SER&ACC#NEGATIVE": 9,
+        "SER&ACC#NEUTRAL": 9,
+        "SER&ACC#POSITIVE": 9,
+        "STORAGE#NEGATIVE": 9,
+        "STORAGE#NEUTRAL": 9,
+        "STORAGE#POSITIVE": 8
+      },
+      "max_iterations_run": 9
+    },
+    "2": {
+      "converged": true,
+      "iterations_by_pair": {
+        "BATTERY#NEGATIVE": 9,
+        "BATTERY#NEUTRAL": 10,
+        "BATTERY#POSITIVE": 10,
+        "CAMERA#NEGATIVE": 9,
+        "CAMERA#NEUTRAL": 10,
+        "CAMERA#POSITIVE": 9,
+        "DESIGN#NEGATIVE": 10,
+        "DESIGN#NEUTRAL": 10,
+        "DESIGN#POSITIVE": 10,
+        "FEATURES#NEGATIVE": 9,
+        "FEATURES#NEUTRAL": 10,
+        "FEATURES#POSITIVE": 9,
+        "GENERAL#NEGATIVE": 9,
+        "GENERAL#NEUTRAL": 10,
+        "GENERAL#POSITIVE": 5,
+        "PERFORMANCE#NEGATIVE": 9,
+        "PERFORMANCE#NEUTRAL": 10,
+        "PERFORMANCE#POSITIVE": 6,
+        "PRICE#NEGATIVE": 10,
+        "PRICE#NEUTRAL": 10,
+        "PRICE#POSITIVE": 10,
+        "SCREEN#NEGATIVE": 10,
+        "SCREEN#NEUTRAL": 9,
+        "SCREEN#POSITIVE": 10,
+        "SER&ACC#NEGATIVE": 10,
+        "SER&ACC#NEUTRAL": 9,
+        "SER&ACC#POSITIVE": 9,
+        "STORAGE#NEGATIVE": 9,
+        "STORAGE#NEUTRAL": 9,
+        "STORAGE#POSITIVE": 9
+      },
+      "max_iterations_run": 10
+    }
+  },
+  "i1_estimator_parameters": {
+    "C": 2,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 100,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "liblinear",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "labels": [
+    "SCREEN#POSITIVE",
+    "SCREEN#NEUTRAL",
+    "SCREEN#NEGATIVE",
+    "CAMERA#POSITIVE",
+    "CAMERA#NEUTRAL",
+    "CAMERA#NEGATIVE",
+    "FEATURES#POSITIVE",
+    "FEATURES#NEUTRAL",
+    "FEATURES#NEGATIVE",
+    "BATTERY#POSITIVE",
+    "BATTERY#NEUTRAL",
+    "BATTERY#NEGATIVE",
+    "PERFORMANCE#POSITIVE",
+    "PERFORMANCE#NEUTRAL",
+    "PERFORMANCE#NEGATIVE",
+    "STORAGE#POSITIVE",
+    "STORAGE#NEUTRAL",
+    "STORAGE#NEGATIVE",
+    "DESIGN#POSITIVE",
+    "DESIGN#NEUTRAL",
+    "DESIGN#NEGATIVE",
+    "PRICE#POSITIVE",
+    "PRICE#NEUTRAL",
+    "PRICE#NEGATIVE",
+    "GENERAL#POSITIVE",
+    "GENERAL#NEUTRAL",
+    "GENERAL#NEGATIVE",
+    "SER&ACC#POSITIVE",
+    "SER&ACC#NEUTRAL",
+    "SER&ACC#NEGATIVE"
+  ],
+  "lexicon_file_sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+  "lexicon_review": {
+    "acceptance_policy": "recorded_decisions_and_Dev_validation_D70",
+    "candidate_sha256": "aa3b48d5ea2be6518f06e4c01e7c37e9d565a6f8bca050228b6293252b0cf0cd",
+    "review_date": "2026-11-09",
+    "review_ledger_sha256": "2c8ef652aaa49c8c41de193bfd0f27fa6415011ec32848314fe0cd55bad7971a",
+    "review_method": "itemwise_editorial_review",
+    "review_status": "complete",
+    "reviewed_by": "delegated_project_review",
+    "version": "lexicon_v3"
+  },
+  "lexicon_sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+  "lexicon_status": "reviewed",
+  "metrics": {
+    "I0": {
+      "aspect_f1": {
+        "macro": 0.7171950380239914,
+        "micro": 0.8115696887686062
+      },
+      "bootstrap_intervals": {
+        "reason": "Test-event uncertainty analysis",
+        "status": "outside_goal1"
+      },
+      "comments": 1112,
+      "correctly_detected_aspects": 2399,
+      "evidence_hit": {
+        "reason": "N14 and held-out evidence evaluation",
+        "status": "outside_goal1"
+      },
+      "pair_macro_f1": 0.3781594157036948,
+      "pair_micro_f1": 0.6010362694300518,
+      "pair_micro_f1_without_general": 0.5912636505460218,
+      "pair_support": {
+        "BATTERY#NEGATIVE": 166,
+        "BATTERY#NEUTRAL": 49,
+        "BATTERY#POSITIVE": 330,
+        "CAMERA#NEGATIVE": 89,
+        "CAMERA#NEUTRAL": 36,
+        "CAMERA#POSITIVE": 183,
+        "DESIGN#NEGATIVE": 46,
+        "DESIGN#NEUTRAL": 4,
+        "DESIGN#POSITIVE": 175,
+        "FEATURES#NEGATIVE": 218,
+        "FEATURES#NEUTRAL": 14,
+        "FEATURES#POSITIVE": 119,
+        "GENERAL#NEGATIVE": 106,
+        "GENERAL#NEUTRAL": 35,
+        "GENERAL#POSITIVE": 530,
+        "PERFORMANCE#NEGATIVE": 230,
+        "PERFORMANCE#NEUTRAL": 34,
+        "PERFORMANCE#POSITIVE": 386,
+        "PRICE#NEGATIVE": 19,
+        "PRICE#NEUTRAL": 37,
+        "PRICE#POSITIVE": 75,
+        "SCREEN#NEGATIVE": 58,
+        "SCREEN#NEUTRAL": 7,
+        "SCREEN#POSITIVE": 76,
+        "SER&ACC#NEGATIVE": 48,
+        "SER&ACC#NEUTRAL": 4,
+        "SER&ACC#POSITIVE": 174,
+        "STORAGE#NEGATIVE": 2,
+        "STORAGE#NEUTRAL": 4,
+        "STORAGE#POSITIVE": 12
+      },
+      "per_aspect": {
+        "BATTERY": {
+          "f1": 0.949343339587242,
+          "precision": 0.9422718808193669,
+          "recall": 0.9565217391304348,
+          "support": 529
+        },
+        "CAMERA": {
+          "f1": 0.9242902208201893,
+          "precision": 0.8851963746223565,
+          "recall": 0.966996699669967,
+          "support": 303
+        },
+        "DESIGN": {
+          "f1": 0.6894586894586895,
+          "precision": 0.952755905511811,
+          "recall": 0.5401785714285714,
+          "support": 224
+        },
+        "FEATURES": {
+          "f1": 0.8085758039816233,
+          "precision": 0.8354430379746836,
+          "recall": 0.7833827893175074,
+          "support": 337
+        },
+        "GENERAL": {
+          "f1": 0.7395659432387313,
+          "precision": 0.8295880149812734,
+          "recall": 0.6671686746987951,
+          "support": 664
+        },
+        "PERFORMANCE": {
+          "f1": 0.8876127973748975,
+          "precision": 0.8839869281045751,
+          "recall": 0.8912685337726524,
+          "support": 607
+        },
+        "PRICE": {
+          "f1": 0.40236686390532544,
+          "precision": 0.8717948717948718,
+          "recall": 0.26153846153846155,
+          "support": 130
+        },
+        "SCREEN": {
+          "f1": 0.5048543689320388,
+          "precision": 0.8,
+          "recall": 0.36879432624113473,
+          "support": 141
+        },
+        "SER&ACC": {
+          "f1": 0.7058823529411765,
+          "precision": 0.8263473053892215,
+          "recall": 0.6160714285714286,
+          "support": 224
+        },
+        "STORAGE": {
+          "f1": 0.56,
+          "precision": 1.0,
+          "recall": 0.3888888888888889,
+          "support": 18
+        }
+      },
+      "polarity_set_exact_match": 0.6548561900791997
+    },
+    "I1": {
+      "aspect_f1": {
+        "macro": 0.6465320262842869,
+        "micro": 0.790828109534807
+      },
+      "bootstrap_intervals": {
+        "reason": "Test-event uncertainty analysis",
+        "status": "outside_goal1"
+      },
+      "comments": 1112,
+      "correctly_detected_aspects": 2397,
+      "evidence_hit": {
+        "reason": "N14 and held-out evidence evaluation",
+        "status": "outside_goal1"
+      },
+      "pair_macro_f1": 0.3753222823791479,
+      "pair_micro_f1": 0.71155365892208,
+      "pair_micro_f1_without_general": 0.6900656814449918,
+      "pair_support": {
+        "BATTERY#NEGATIVE": 166,
+        "BATTERY#NEUTRAL": 49,
+        "BATTERY#POSITIVE": 330,
+        "CAMERA#NEGATIVE": 89,
+        "CAMERA#NEUTRAL": 36,
+        "CAMERA#POSITIVE": 183,
+        "DESIGN#NEGATIVE": 46,
+        "DESIGN#NEUTRAL": 4,
+        "DESIGN#POSITIVE": 175,
+        "FEATURES#NEGATIVE": 218,
+        "FEATURES#NEUTRAL": 14,
+        "FEATURES#POSITIVE": 119,
+        "GENERAL#NEGATIVE": 106,
+        "GENERAL#NEUTRAL": 35,
+        "GENERAL#POSITIVE": 530,
+        "PERFORMANCE#NEGATIVE": 230,
+        "PERFORMANCE#NEUTRAL": 34,
+        "PERFORMANCE#POSITIVE": 386,
+        "PRICE#NEGATIVE": 19,
+        "PRICE#NEUTRAL": 37,
+        "PRICE#POSITIVE": 75,
+        "SCREEN#NEGATIVE": 58,
+        "SCREEN#NEUTRAL": 7,
+        "SCREEN#POSITIVE": 76,
+        "SER&ACC#NEGATIVE": 48,
+        "SER&ACC#NEUTRAL": 4,
+        "SER&ACC#POSITIVE": 174,
+        "STORAGE#NEGATIVE": 2,
+        "STORAGE#NEUTRAL": 4,
+        "STORAGE#POSITIVE": 12
+      },
+      "per_aspect": {
+        "BATTERY": {
+          "f1": 0.8980392156862745,
+          "precision": 0.9327902240325866,
+          "recall": 0.8657844990548205,
+          "support": 529
+        },
+        "CAMERA": {
+          "f1": 0.7992766726943942,
+          "precision": 0.884,
+          "recall": 0.7293729372937293,
+          "support": 303
+        },
+        "DESIGN": {
+          "f1": 0.6631578947368421,
+          "precision": 0.8076923076923077,
+          "recall": 0.5625,
+          "support": 224
+        },
+        "FEATURES": {
+          "f1": 0.7746031746031746,
+          "precision": 0.8327645051194539,
+          "recall": 0.7240356083086054,
+          "support": 337
+        },
+        "GENERAL": {
+          "f1": 0.8289290681502086,
+          "precision": 0.7700258397932817,
+          "recall": 0.8975903614457831,
+          "support": 664
+        },
+        "PERFORMANCE": {
+          "f1": 0.824575586095392,
+          "precision": 0.8095238095238095,
+          "recall": 0.8401976935749588,
+          "support": 607
+        },
+        "PRICE": {
+          "f1": 0.367816091954023,
+          "precision": 0.7272727272727273,
+          "recall": 0.24615384615384617,
+          "support": 130
+        },
+        "SCREEN": {
+          "f1": 0.5462962962962963,
+          "precision": 0.7866666666666666,
+          "recall": 0.41843971631205673,
+          "support": 141
+        },
+        "SER&ACC": {
+          "f1": 0.7626262626262627,
+          "precision": 0.877906976744186,
+          "recall": 0.6741071428571429,
+          "support": 224
+        },
+        "STORAGE": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 18
+        }
+      },
+      "polarity_set_exact_match": 0.8602419691280767
+    },
+    "IB": {
+      "aspect_f1": {
+        "macro": 0.07477477477477477,
+        "micro": 0.30962928421543484
+      },
+      "bootstrap_intervals": {
+        "reason": "Test-event uncertainty analysis",
+        "status": "outside_goal1"
+      },
+      "comments": 1112,
+      "correctly_detected_aspects": 664,
+      "evidence_hit": {
+        "reason": "N14 and held-out evidence evaluation",
+        "status": "outside_goal1"
+      },
+      "pair_macro_f1": 0.02151847340641494,
+      "pair_micro_f1": 0.24211968935587025,
+      "pair_micro_f1_without_general": 0.0,
+      "pair_support": {
+        "BATTERY#NEGATIVE": 166,
+        "BATTERY#NEUTRAL": 49,
+        "BATTERY#POSITIVE": 330,
+        "CAMERA#NEGATIVE": 89,
+        "CAMERA#NEUTRAL": 36,
+        "CAMERA#POSITIVE": 183,
+        "DESIGN#NEGATIVE": 46,
+        "DESIGN#NEUTRAL": 4,
+        "DESIGN#POSITIVE": 175,
+        "FEATURES#NEGATIVE": 218,
+        "FEATURES#NEUTRAL": 14,
+        "FEATURES#POSITIVE": 119,
+        "GENERAL#NEGATIVE": 106,
+        "GENERAL#NEUTRAL": 35,
+        "GENERAL#POSITIVE": 530,
+        "PERFORMANCE#NEGATIVE": 230,
+        "PERFORMANCE#NEUTRAL": 34,
+        "PERFORMANCE#POSITIVE": 386,
+        "PRICE#NEGATIVE": 19,
+        "PRICE#NEUTRAL": 37,
+        "PRICE#POSITIVE": 75,
+        "SCREEN#NEGATIVE": 58,
+        "SCREEN#NEUTRAL": 7,
+        "SCREEN#POSITIVE": 76,
+        "SER&ACC#NEGATIVE": 48,
+        "SER&ACC#NEUTRAL": 4,
+        "SER&ACC#POSITIVE": 174,
+        "STORAGE#NEGATIVE": 2,
+        "STORAGE#NEUTRAL": 4,
+        "STORAGE#POSITIVE": 12
+      },
+      "per_aspect": {
+        "BATTERY": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 529
+        },
+        "CAMERA": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 303
+        },
+        "DESIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 224
+        },
+        "FEATURES": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 337
+        },
+        "GENERAL": {
+          "f1": 0.7477477477477478,
+          "precision": 0.5971223021582733,
+          "recall": 1.0,
+          "support": 664
+        },
+        "PERFORMANCE": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 607
+        },
+        "PRICE": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 130
+        },
+        "SCREEN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 141
+        },
+        "SER&ACC": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 224
+        },
+        "STORAGE": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 18
+        }
+      },
+      "polarity_set_exact_match": 0.7876506024096386
+    }
+  },
+  "model_persistence": "not_implemented; deterministic refit from recorded configuration",
+  "parsed_splits": [
+    "train",
+    "dev"
+  ],
+  "prediction_sha256_by_C": {
+    "0.5": "346cd741046a5ebbe99f55c3d1c3ce08ed02d7bfea5c8abfd9a2cf6ad23f5533",
+    "1": "a11918d9f763efd3e0731dc305a6caee3b89b88dd3e7aebf3ead41da22c5d558",
+    "2": "5f1ec381115a4e7db62affe24e5a5bc5bf448cd2c493f087660541a522210329"
+  },
+  "python_version": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+  "requirements_lock_sha256": "d295fd2e4381015dfdd9c39b4b06351e94171e8365f0ad6f19f91b244b7f83d6",
+  "review_ledger_snapshot": "decisions.json",
+  "run_id": "baselines_v4_r1",
+  "runner_sha256": "a99916dc02011c0680a264e43d407f99fbec0599ca2db7bc7d9e071d2da36637",
+  "seed": 42,
+  "selection": {
+    "C": 2,
+    "micro_f1": 0.71155365892208,
+    "threshold": 0.3
+  },
+  "selection_rule": "pair_micro_f1_then_smaller_C_then_threshold_0.5",
+  "snapshot_sha256": {
+    "decisions.json": "2c8ef652aaa49c8c41de193bfd0f27fa6415011ec32848314fe0cd55bad7971a",
+    "lexicon_v1.yaml": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+    "lexicon_v1.yaml.sha256": "3a0ef960417cc3b841c717c1a752dca718b97712fe5a11eeeff5cb9bbe8c4e7d",
+    "pyproject.toml": "4180ef3a4d3da96f33c3375b2ff82facc12f9c5b3c4e4bd5c3e4f79d0ef5e5c4",
+    "requirements.lock": "d295fd2e4381015dfdd9c39b4b06351e94171e8365f0ad6f19f91b244b7f83d6",
+    "segmenter.yaml": "72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba",
+    "tone_v1.yaml": "a66149f6979b511aa53b5122f8124c5aa2978eb3b2e400c8e0fd50980f4cf03e"
+  },
+  "source_code_hashes": {
+    "src\\reviewtrust\\__init__.py": "e75e2057565dd9e9d59a36dab96a48c8f83e06db6295b83b3ee748237ac6c266",
+    "src\\reviewtrust\\aggregation\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\constants.py": "c87559d7d7d45cfd82b9c25a8627c17ac94ae09430c68495576ec22cedf13252",
+    "src\\reviewtrust\\data\\__init__.py": "57427aeeb22a3c4a6d7ffa6e6ad7d1023a961e7f5b96bebde2a2bfb54b877638",
+    "src\\reviewtrust\\data\\annotation_io.py": "ab062b5def3e1d22345b44cc4e9867fd825b7ca2d0ba0298b763dcea860a00dc",
+    "src\\reviewtrust\\data\\annotation_ui.py": "5301b7309ca5e2481fa960c69883ddefab23aa0fe82167bcdad093ea8807a75d",
+    "src\\reviewtrust\\data\\annotations.py": "3f3a61e55e1a46032484ab949ac74cfc4b826cc2d421939def70ac90171af4f3",
+    "src\\reviewtrust\\data\\errors.py": "1ccbcd5cb2b50e86e37088be46e18bf8e407e1bb8e26737ae4123df7e8f1cefc",
+    "src\\reviewtrust\\data\\eval_sets.py": "e8eb03417f23ca79398935ecf938d3ea2f338ebfd4f1400ffb9509f29d87224e",
+    "src\\reviewtrust\\data\\fingerprints.py": "63efe57353a3c4e25fc7bdc49751c74670ed8f23ba62c26abe08130690b1a3a8",
+    "src\\reviewtrust\\data\\groups.py": "b71800fcc52b24fe10703a247e759f41c6d5370cfbf3e6e0ffc6e64840c1d452",
+    "src\\reviewtrust\\data\\manifests.py": "c89a433c998172bcd5284c07c245350a9a122b0a24e43f2f5e437058204632a7",
+    "src\\reviewtrust\\data\\partitions.py": "61c287f046977769c27092525d0c3ac6d349c06338bc7dacace29af42c3a117c",
+    "src\\reviewtrust\\data\\storage.py": "c3d741be2641c54eee0fc208bf18e2465ed3a2c4a75763d09242e5f050a88454",
+    "src\\reviewtrust\\data\\visd4sa.py": "6cd58d30d882d68f2f29de788c757df0f6fa195b7bf0aa8d8ebfe7e4794273f2",
+    "src\\reviewtrust\\data\\vispam.py": "bd43592aa040f9ef91d14c8a346626d2d14ede7b8976959e93406f6f3528dbee",
+    "src\\reviewtrust\\evaluation\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\evaluation\\metrics.py": "db59fd78499d5d945ac7d6e398d21461c6b410f9065b91a6782005fd8ccd1b8d",
+    "src\\reviewtrust\\explain\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\features\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\features\\tfidf.py": "828a3c221c53528997f6d51e2823ee07ce7120e9c2cd3510432eaec433aea608",
+    "src\\reviewtrust\\insight\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\insight\\audit.py": "ec9fcfe4dc2dd4bdbf09422378b9a55f58c42c08292d3130eb787598d171afcc",
+    "src\\reviewtrust\\insight\\evaluation.py": "1c213e666dc33bb7814d6c813d045227ffc809804978bb5eedf209bc231031e7",
+    "src\\reviewtrust\\insight\\i1.py": "8d1f56732ada92e0cedec8bb4606f71d2fe35c70683ad9287b965344ab1c8fd0",
+    "src\\reviewtrust\\insight\\lexicon.py": "01e2795c5fa4380cc491d63eda10c5ce51dfdb8f649113eca37a848440737828",
+    "src\\reviewtrust\\insight\\run.py": "11726e53ef9b561cb2826dd7894e66a108a4d4fd7cc0b7add64e165e749a6ccf",
+    "src\\reviewtrust\\insight\\text.py": "1195acddf4c374838a0c26c9d03e048e3306b25cdb54cf7a677fb0663fc295b6",
+    "src\\reviewtrust\\models\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\paths.py": "8a4e702e3ea91b609aa5c67b198a78d288906a69372749fc6dbd4fc38466673e",
+    "src\\reviewtrust\\product\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\serving\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\text\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+    "src\\reviewtrust\\text\\clauses.py": "8ff6564cffa2cbb19316c1377b911ab4bc76df086782e69358d0b8a5ad5b5dfd",
+    "src\\reviewtrust\\text\\copy_signal.py": "46bd1a98633147e66aaec2a4a4206c2c71b8363da0c6699d687f102d80437ed6",
+    "src\\reviewtrust\\text\\normalize.py": "6783695803a57dae0be21c541e6d5cb419f74b7e066087210513d582fc73c1c7",
+    "src\\reviewtrust\\text\\presegment.py": "f24c9fde024f93209069dd2005a4a8d5af0ed42354d27e167b0e81df0b920f4a",
+    "src\\reviewtrust\\text\\segment.py": "765d5147067ec8caf61ee08ffd8f58cfc667fe0d3cd250cf1fd9825fb207564d",
+    "src\\reviewtrust\\text\\units.py": "9fbeec1a94fca18d85b7291b3395a6c1e929aa27984ecb997e3938787555b381",
+    "src\\reviewtrust\\text\\windows.py": "b04664970b029ab65f5dcf00f5a66c01a62740decb14f20f315cc729e6d44a32",
+    "src\\reviewtrust\\training\\__init__.py": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e"
+  },
+  "test_access": "byte hash only; no record parsing, fitting or prediction",
+  "train_negative_supports": {
+    "BATTERY#NEGATIVE": 6516,
+    "BATTERY#NEUTRAL": 7504,
+    "BATTERY#POSITIVE": 5617,
+    "CAMERA#NEGATIVE": 7148,
+    "CAMERA#NEUTRAL": 7514,
+    "CAMERA#POSITIVE": 6545,
+    "DESIGN#NEGATIVE": 7426,
+    "DESIGN#NEUTRAL": 7738,
+    "DESIGN#POSITIVE": 6763,
+    "FEATURES#NEGATIVE": 6152,
+    "FEATURES#NEUTRAL": 7687,
+    "FEATURES#POSITIVE": 6956,
+    "GENERAL#NEGATIVE": 6935,
+    "GENERAL#NEUTRAL": 7531,
+    "GENERAL#POSITIVE": 4168,
+    "PERFORMANCE#NEGATIVE": 6165,
+    "PERFORMANCE#NEUTRAL": 7517,
+    "PERFORMANCE#POSITIVE": 5395,
+    "PRICE#NEGATIVE": 7574,
+    "PRICE#NEUTRAL": 7555,
+    "PRICE#POSITIVE": 7265,
+    "SCREEN#NEGATIVE": 7392,
+    "SCREEN#NEUTRAL": 7744,
+    "SCREEN#POSITIVE": 7284,
+    "SER&ACC#NEGATIVE": 7390,
+    "SER&ACC#NEUTRAL": 7750,
+    "SER&ACC#POSITIVE": 6430,
+    "STORAGE#NEGATIVE": 7767,
+    "STORAGE#NEUTRAL": 7767,
+    "STORAGE#POSITIVE": 7728
+  },
+  "train_positive_supports": {
+    "BATTERY#NEGATIVE": 1269,
+    "BATTERY#NEUTRAL": 281,
+    "BATTERY#POSITIVE": 2168,
+    "CAMERA#NEGATIVE": 637,
+    "CAMERA#NEUTRAL": 271,
+    "CAMERA#POSITIVE": 1240,
+    "DESIGN#NEGATIVE": 359,
+    "DESIGN#NEUTRAL": 47,
+    "DESIGN#POSITIVE": 1022,
+    "FEATURES#NEGATIVE": 1633,
+    "FEATURES#NEUTRAL": 98,
+    "FEATURES#POSITIVE": 829,
+    "GENERAL#NEGATIVE": 850,
+    "GENERAL#NEUTRAL": 254,
+    "GENERAL#POSITIVE": 3617,
+    "PERFORMANCE#NEGATIVE": 1620,
+    "PERFORMANCE#NEUTRAL": 268,
+    "PERFORMANCE#POSITIVE": 2390,
+    "PRICE#NEGATIVE": 211,
+    "PRICE#NEUTRAL": 230,
+    "PRICE#POSITIVE": 520,
+    "SCREEN#NEGATIVE": 393,
+    "SCREEN#NEUTRAL": 41,
+    "SCREEN#POSITIVE": 501,
+    "SER&ACC#NEGATIVE": 395,
+    "SER&ACC#NEUTRAL": 35,
+    "SER&ACC#POSITIVE": 1355,
+    "STORAGE#NEGATIVE": 18,
+    "STORAGE#NEUTRAL": 18,
+    "STORAGE#POSITIVE": 57
+  },
+  "version": "insight_baselines_v4",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "py_vncorenlp": "0.1.4",
+    "pyarrow": "26.0.1",
+    "pyyaml": "6.0.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "working_tree_dirty": true
+}
