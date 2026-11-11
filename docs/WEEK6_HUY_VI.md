@@ -1,8 +1,14 @@
 # Week 6 — phần của Huy và cách bàn giao
 
+**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+
+**Bổ sung 11/11, D-81:** đã sửa lỗi export phát hiện ở [snapshot D-80](REVIEW_AND_UPGRADE_PLAN_VI.md). [Nghiên cứu case/weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md) có runner, contract experimental và kiểm đối chứng riêng. Dùng hướng dẫn đó cho kết quả và lệnh hiện hành; không chạy lại export đè bundle A. Các việc Week 6, A04 và điều kiện bàn giao bên dưới giữ nguyên.
+
 Đối chiếu ngày 10/11/2026 trên nhánh local `feature/week-six-reviewguard`. Lịch, phân công và điều kiện hoàn thành theo [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) và [ROADMAP](ROADMAP.md). Bằng chứng nằm trong [checklist Week 6](../reproducibility/week6/README.md). Các lệnh dưới dùng Terminal **Command Prompt (CMD)** của VS Code tại thư mục gốc repo. Ngày 10/11 thuộc Week 7 theo lịch; tài liệu này hướng dẫn hoàn tất phần còn lại của Week 6 và A04 theo lịch Week 7.
 
 ## 1. Kết quả đã chuẩn bị
+
+- Bổ sung 11/11 theo D-78/D-79: [thí nghiệm lowercase M1](M1_LOWERCASE_EXPERIMENT_VI.md) có kết quả Train OOF A/B/C và [báo cáo gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md). Giữ M1 C=2 đã bàn giao; C là ứng viên cho thay đổi riêng sau khi Huy/người tích hợp duyệt. Không chạy lại export hoặc thay bundle khi dùng hướng dẫn này. Thí nghiệm không là điều kiện đóng Week 6.
 
 - B01: các hàm đánh giá và kiểm thống kê đã có test bằng dữ liệu giả.
 - D06: tám hình EDA Train trong `docs/figures/`; notebook `notebooks/eda_train.ipynb` không lưu output riêng tư.

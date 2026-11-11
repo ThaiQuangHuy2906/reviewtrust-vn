@@ -1,0 +1,53 @@
+{
+  "decision": "D-83",
+  "date": "2026-11-11",
+  "branch": "experiment/m1-lowercase",
+  "authorization": "User explicitly requested GitHub push; main merge and sending a message to Minh are not part of this action.",
+  "private_package": {
+    "sha256": "ea912680ba86427242419f84c1031e0535acb164823d4799cf9fe7508dc8d47f",
+    "bytes": 28212231,
+    "members": [
+      "bundle/card.json",
+      "bundle/coefficients.npy",
+      "bundle/intercepts.npy",
+      "bundle/manifest.json",
+      "bundle/char/idf.npy",
+      "bundle/char/vocabulary.json",
+      "bundle/word/idf.npy",
+      "bundle/word/vocabulary.json",
+      "resources/VnCoreNLP-1.2.jar",
+      "resources/models/wordsegmenter/vi-vocab",
+      "resources/models/wordsegmenter/wordsegmenter.rdr",
+      "README_VI.txt"
+    ]
+  },
+  "candidate_manifest_sha256": "e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175",
+  "authored_checker": {
+    "status": "passed",
+    "probes": 6,
+    "max_abs_delta": 0.0,
+    "input": "extracted private ZIP, explicit packaged resources",
+    "corpus_accessed": false,
+    "fit_performed": false
+  },
+  "source_publication": {
+    "weights_or_corpus_in_Git": false,
+    "scientific_source_and_metrics_exact_staged_bytes": true,
+    "protected_hashes_unchanged": 68
+  },
+  "checks": {
+    "ruff": "passed",
+    "mypy_source_files": 70,
+    "pytest": {
+      "passed": 417,
+      "skipped": 3,
+      "exit_code": 0,
+      "seconds": 84.44,
+      "diagnostic": "Known PyJNIus Windows access violation diagnostic; suite completed."
+    },
+    "docs_passed": 867,
+    "staged_diff_check": "passed after trimming two extra EOF blank lines"
+  },
+  "CI": "Use GitHub Actions for the published branch commit; this record precedes the push.",
+  "historical_records": "D-78 to D-82 JSON and dated reviews describe their original local state."
+}

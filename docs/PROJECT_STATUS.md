@@ -1,6 +1,24 @@
 # Trạng thái triển khai VietTrust
 
-**Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 10/11/2026 · **Nhánh Week 6 của Huy:** `feature/week-six-reviewguard`.
+**B?n giao GitHub, D-83:** Huy ?? cho ph?p commit/push branch `experiment/m1-lowercase`. [G?i v? h??ng d?n g?i Minh](MINH_C_NONE_HANDOFF_VI.md) c? l?nh ki?m bundle, reference s?u c?u t? vi?t v? m?u k?t qu? c?n tr?. CI c?a branch theo GitHub; k?t qu? local kh?ng thay ki?m API/web c?a Minh.
+
+**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+
+**Phiên bản hợp đồng:** 4.2.0 · **Ngày đối chiếu:** 11/11/2026 · **Nhánh Week 6 của Huy:** `feature/week-six-reviewguard`.
+
+**Kết quả D-81:** đã chạy 64/64 fold fit và 24 khoảng bootstrap trên Train, không
+fit toàn Train thêm. [Báo cáo ngắn](reports/M1_CASE_WEIGHT_REPORT_VI.md) và
+[bảng đầy đủ](reports/M1_CASE_WEIGHT_TABLES_VI.md) ghi kết quả theo bốn regime.
+C_none/C_balanced ổn định case trên các view đã đo; balanced đổi recall lấy nhiều
+false alarm hơn và xác suất kém hơn. Chưa chọn production. 406 test local qua,
+3 skip do thiếu tokenizer; [biên bản](../reproducibility/experiments/m1_case_weight_review.md)
+ghi checks và giới hạn. Nhánh nghiên cứu là `experiment/m1-lowercase`, chưa commit.
+
+**Triển khai D-81, 11/11:** đã tái hiện và sửa lỗi tương thích exporter M1; recipe không hỗ trợ bị từ chối trước khi tạo output. Contract experimental có schema riêng và adapter raw dùng chung. [Hướng dẫn nghiên cứu 2×2](M1_CASE_WEIGHT_EXPERIMENT_VI.md) ghi bốn recipe, đối chứng, giới hạn 64 fold fit và lệnh CMD. [Audit trước sửa](../reproducibility/reviews/baseline_2026_11_11.md) có coverage theo file và hai phát hiện ngoài phạm vi còn chờ: score I0 ở ranh giới runtime (Minh), công cụ tái dựng dữ liệu lịch sử (Huy/Minh). Chưa thay bundle A, chọn production hoặc kiểm API ngoài checkout. G1 và owner giữ nguyên; kết quả local không thay nghiệm thu nhóm hoặc CI.
+
+**Lịch sử D-80, 11/11:** [báo cáo và hướng nâng cấp](REVIEW_AND_UPGRADE_PLAN_VI.md) là snapshot trước D-81. D-80 đã xóa 2.254 file tạm, 53.780.250 byte. D-81 không xóa thêm file và bảo toàn công việc chưa commit, bundle, PDF cùng bằng chứng cũ. Trạng thái sửa lỗi và nghiên cứu hiện hành theo D-81 ở trên.
+
+**Thí nghiệm M1 D-78/D-79, 11/11:** đã chạy local bốn manifest Train, cố định C=2 theo bundle, so A giữ case, B lowercase tại TF-IDF và C lowercase nhánh word trước tone/segmentation. [Báo cáo gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md) giải thích hai ảnh khác cả từ ngữ; [báo cáo kỹ thuật](M1_LOWERCASE_EXPERIMENT_VI.md) giữ từng lớp, confusion matrix, stress OOF và khoảng bất định. C không đổi xác suất trong các phép biến đổi case đã kiểm, nhưng khoảng Macro-F1 C−B còn chứa 0 và F1 SPAM-1 gcv5_product thấp hơn A. Giữ bundle A; ưu tiên C làm ứng viên experimental. Huy và người tích hợp còn quyết định chính sách case trước một thay đổi bundle riêng có metadata phiên bản và kiểm round-trip. Chưa có bundle B/C, CI, commit/push hoặc triển khai của thí nghiệm; không đổi G0/G1 hoặc việc của Minh.
 **Goal 1 ReviewInsight — đã merge ngày 09/11 (D-70):** [PR #90](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/90) vào `main` tại `0bd2fc6`; hai check `test` và `validate` thành công. B07 có IB, khai thác Train, lexicon đã rà đủ 1.136 mục, luật I0 và bảng Dev; B08 có TF-IDF + 30 LR, chọn C/τ đúng lưới và đủ metric. Pair micro-F1 IB/I0/I1 là 0,242120 / 0,601036 / 0,711554. [Hồ sơ Goal 1](../reproducibility/insight/README.md) giữ nguồn, quyết định, version/hash và bằng chứng chạy. N14, G0/G1, lựa chọn runtime và Test theo phạm vi riêng.
 
 **Rà lại toàn bộ Goal 1 (D-69/D-70):** đã sửa snapshot, metadata C thắng, schema YAML và kiểm convergence; config v4 ghim hash lexicon, run v4 giữ đủ ledger/dependency/code và hash dự đoán. Các sửa không đổi term, nhãn, quy tắc hoặc điểm Dev. Hướng dẫn hiện hành tập trung vào cách nhận biết và kiểm mỗi task.
@@ -11,7 +29,7 @@
 
 **Week 6 của Huy có bằng chứng thực hiện (D-72 đến D-76):** môi trường đã cài theo lock; cache D05 tái lập trên máy Huy có 23.181 dòng, đúng hash đã đăng ký. Đã bổ sung B01, code CV cổ điển, code neural/timing và công cụ A03. EDA có tám hình tổng hợp đã kiểm trực quan. [Bằng chứng G0 local](../reproducibility/week6/g0_evidence.json) ghi đủ kiểm nguồn, fold và EDA trước khi chạy baseline; chưa tuyên bố nhóm đã ký nghiệm thu G0/G1. [Checklist Week 6](../reproducibility/week6/README.md) giữ phạm vi; `synchronization_delivery` trong [validation.json](../reproducibility/week6/validation.json) ghi trạng thái bàn giao mới nhất. Snapshot kiểm cũ giữ nguyên theo ngày.
 
-**Bàn giao nhánh Huy ngày 10/11:** `feature/week-six-reviewguard` đã push, tích hợp phần Minh và qua cả `ci`/`docs` tại `7ab0d28` và `204ad89`. CI có 332 test qua, 1 bỏ qua và 11 loại theo marker; kiểm local đầy đủ có 341 qua, 3 bỏ qua. Huy đã yêu cầu merge vào `main`; [PR #91](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/91) ghi trạng thái merge, commit và kiểm CI tương ứng. Snapshot JSON cũ giữ trạng thái tại lúc kiểm, không thay lịch sử PR. Lần CI đầu thiếu Matplotlib đã được sửa bằng extra `eda` có pin; giữ cả run lỗi và run thành công trong hồ sơ. Dọn năm thư mục tạm còn chờ Huy chạy CMD vì lệnh xóa bị duyệt tự động chặn; không báo đã giải phóng dung lượng.
+**Bàn giao nhánh Huy ngày 10/11:** `feature/week-six-reviewguard` đã push, tích hợp phần Minh và qua cả `ci`/`docs` tại `7ab0d28` và `204ad89`. CI có 332 test qua, 1 bỏ qua và 11 loại theo marker; kiểm local đầy đủ có 341 qua, 3 bỏ qua. Huy đã yêu cầu merge vào `main`; [PR #91](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/91) ghi trạng thái merge, commit và kiểm CI tương ứng. Snapshot JSON cũ giữ trạng thái tại lúc kiểm, không thay lịch sử PR. Lần CI đầu thiếu Matplotlib đã được sửa bằng extra `eda` có pin; giữ cả run lỗi và run thành công trong hồ sơ. Lệnh dọn D-77 từng bị chặn; hiện trạng và phần dọn thực sự ngày 11/11 nằm trong hồ sơ D-80. Không tính dung lượng kiểm kê lịch sử là dung lượng xóa của lượt mới.
 
 **Rà soát D05 ngày 07/11:** đã sửa kiểm cấu hình thiếu hash/thứ tự xử lý, cache bảng thanh điệu cũ, đường dùng bảng theo cấu hình đã chọn và đường dẫn khi chuyển cây artifact (D-65). Kết quả mới nằm trong `reproducibility/d05/review_validation.json`; giữ snapshot kiểm ngày 06/11 và cache thật. Việc khác và gate của nhóm không đổi.
 
@@ -77,6 +95,7 @@ Bằng chứng tổng hợp nằm trong [checklist Week 5](../reproducibility/we
 - [Quy tắc gán nhãn hiện hành](annotation/HUONG_DAN_GAN_NHAN.md).
 - [Các bước Huy còn phải làm trong Week 6](WEEK6_HUY_VI.md); [tái kiểm Kaggle GPU/Internet](KAGGLE_SETUP_VI.md).
 - [Dùng tiền xử lý và cache D05 trên máy/Kaggle](PREPROCESSING_VI.md).
+- [Thí nghiệm lowercase M1, kết quả và cách chạy lại bằng CMD](M1_LOWERCASE_EXPERIMENT_VI.md).
 - [Chạy baseline ReviewInsight và rà lexicon](../reproducibility/insight/README.md).
 
 ## 5. Cách đọc tài liệu có ngày cũ

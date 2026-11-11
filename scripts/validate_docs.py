@@ -5,7 +5,8 @@ Usage:
 
 Checks Markdown structure, local links and anchors, JSON examples, version strings, stale
 terms, consistency between docs and reproducibility/{DATA_FACTS,INSIGHT_DATA_FACTS}.json, the decision,
-MatchGate and aggregation fixtures, and the arithmetic used in the specification. It does not test software (none exists yet).
+MatchGate and aggregation fixtures, and the arithmetic used in the specification.
+It does not replace tests of the implemented software.
 """
 
 from __future__ import annotations
@@ -665,7 +666,7 @@ failed = [r for r in results if not r["passed"]]
 report = {
     "artifact": f"VietTrust {VERSION} specification package (reviewtrust-vn)",
     "scope": "Static documentation, link/anchor, JSON, consistency-with-DATA_FACTS and arithmetic checks. "
-    "No application, training, integration or deployment tests (no software exists yet).",
+    "No application, training, integration or deployment tests are executed by this validator.",
     "passed": passed,
     "failed": len(failed),
     "checks": results,

@@ -78,6 +78,7 @@ wandb/
 # ---------- Generated outputs ----------
 predictions/
 outputs/
+/output/pdf/
 
 # ---------- Caches ----------
 .cache/

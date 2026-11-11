@@ -549,3 +549,36 @@ Phân biệt nguồn nhãn do Huy xác nhận, kiểm định dạng và đối 
 ## 26. Tích hợp và đồng bộ Week 6 — 10/11/2026
 
 Đối chiếu cả bằng chứng Huy và PR #90 đã merge của Minh. Thay các dòng B07/B08 còn chờ bằng trạng thái có commit và CI; bổ sung số UIT Dev thật vào bản nháp B06. Giữ pending cho nộp báo cáo, ứng dụng, gate nhóm và A04 chung. D-77 phân biệt mã quyết định hiện hành với snapshot cũ. Rà 45 Markdown; giữ lịch sử có ngày và các hash nguồn. Tiếng Việt theo mục 10; tiếng Anh mới mang nhãn `STE-INSPIRED`, câu ngắn và tách rõ kết quả kiểm local với CI. Ghi việc xóa bị chặn thành phần chưa hoàn tất; không báo dung lượng ứng viên là dung lượng đã giải phóng.
+
+## 27. Thí nghiệm lowercase M1 — 11/11/2026
+
+Phân biệt chất lượng trên review gốc, độ ổn định raw-case và xác suất chưa hiệu chỉnh. Báo cáo ghi đủ trade-off SPAM-1 và giới hạn chưa lượng hóa bất định. Đồng bộ tài liệu bị ảnh hưởng; giữ recipe chính thức, snapshot lịch sử, bundle đã bàn giao, phân công và gate. Tiếng Việt theo mục 10. Tiếng Anh mới trong README, ML_SPEC, models/README, CHANGELOG và D-78 mang nhãn `STE-INSPIRED`.
+
+Lượt tiếp theo cùng ngày bổ sung khoảng tin cậy exploratory từ OOF đã lưu. Ghi rõ tính điều kiện trên mô hình đã fit, chưa điều chỉnh nhiều so sánh và không phải kiểm định ưu thế đã đăng ký. Giữ JSON kiểm và kết quả A/B ban đầu như snapshot lịch sử. Tiếng Việt theo mục 10; tiếng Anh mới mang nhãn `STE-INSPIRED`.
+
+## 28. Vị trí lowercase và báo cáo gửi người kiểm thử — 11/11/2026
+
+Phân biệt hai ảnh đổi cả từ ngữ với stress test case-only. Tách nhãn, trạng thái, raw probability và chất lượng phân loại. Ghi đúng bằng chứng C chỉ ổn định trên tập biến đổi đã kiểm, chưa chứng minh ưu thế ngoài mẫu hoặc bảo đảm cho mọi input. Đồng bộ hướng tiếp theo từ “cần xin phạm vi nghiên cứu” sang D-79 đã được Huy cho phép; bundle mới vẫn cần quyết định riêng. Giữ D-78 và snapshot cũ như lịch sử. Rà 45 Markdown theo dõi cùng báo cáo/hồ sơ mới. Tiếng Việt theo mục 10; tiếng Anh mới trong README, ML_SPEC, model guide, changelog và D-79 mang nhãn `STE-INSPIRED`.
+
+## 29. Rà soát kiến trúc và prompt bàn giao — 11/11/2026
+
+D-80 phân biệt kiểm kê tự động, rà sâu các đường quan trọng và phần chưa audit ngữ nghĩa từng dòng. Đối chiếu 49 Markdown đầu vào theo trạng thái, hợp đồng và liên kết liên quan. Giữ lịch sử D-77 nhưng bỏ lệnh xóa toàn bộ tmp đã lỗi thời; ghi đúng dung lượng thực xóa mới, không dùng số kiểm kê cũ. Báo cáo nêu rõ bug export tái hiện, baseline khoa học M2w, bundle M1 tạm và nghiên cứu tiếp theo chưa chạy. Đồng bộ README, trạng thái, roadmap, kế hoạch, hướng dẫn Week 6 và model guide bằng liên kết. Không thay fixtures, số/hashes lịch sử, phân công hoặc gate. Tiếng Việt theo mục 10; tiếng Anh mới và docstring validator là `STE-INSPIRED`, chưa được chứng nhận tuân thủ đầy đủ.
+
+## 30. Hợp đồng export và nghiên cứu case/weight — 11/11/2026
+
+D-81 phân biệt audit trước sửa, regression, kết quả thí nghiệm và quyết định
+production còn chờ. Rà 45 Markdown theo dõi cùng tài liệu mới theo ảnh hưởng;
+giữ snapshot có ngày, số/hashes, label semantics và owner. Đổi chỉ dẫn onboarding
+để bảo toàn manifest đã đóng băng; đưa lệnh hiện hành về một hướng dẫn CMD.
+Báo cáo tách Macro-F1 OOF gộp khỏi mean/SD fold, class recall khỏi false alarm,
+độ ổn định case khỏi chất lượng xác suất. Khoảng bootstrap và Pareto chỉ exploratory.
+Tiếng Việt theo mục 10; tiếng Anh mới trong code, README, ML_SPEC, model guide,
+CHANGELOG và D-81 mang nhãn `STE-INSPIRED`. Không tuyên bố đã chứng nhận STE đầy đủ.
+
+## 31. S?a facts/I0 v? chu?n b? t?ch h?p ? D-82
+
+R? 45 Markdown theo d?i c?ng h??ng d?n D-81/D-82 theo ?nh h??ng. T?ch snapshot D-81 kh?i tr?ng th?i s?a F2/F3 m?i; gi? s?, hash, owner v? gate. B? sung h??ng d?n bundle experimental, kh?ng coi fit to?n Train l? ??nh gi? ch?t l??ng. Ti?ng Vi?t theo m?c 10; ti?ng Anh m?i l? STE-INSPIRED.
+
+## 32. B?n giao GitHub v? g?i ri?ng ? D-83
+
+R? c?c Markdown hi?n h?nh theo ?nh h??ng b?n giao. H??ng d?n Minh ch? r? file g?i, l?nh th?c t? v? k?t qu? c?n tr?; ph?n bi?t code GitHub, bundle ri?ng v? ki?m API c?n ch?. Gi? snapshot D-78?D-82 theo ng?y, s?/hashes v? owner. Ti?ng Vi?t theo m?c 10, ti?ng Anh m?i STE-INSPIRED.

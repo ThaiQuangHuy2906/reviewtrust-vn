@@ -4,7 +4,11 @@
 
 Minh's B07/B08 implementation and UIT Dev results were merged through PR #90 on 2026-11-09. D-77 preserves both TF-IDF input interfaces when integrating the branches. Registered vectorizers, training boundaries and saved scores remain unchanged. N14, runtime selection and Test remain separate tasks.
 
+Implementation note, 2026-11-11: D-78 and D-79 add separate M1 case studies on the four frozen Train manifests, at C=2. They compare the TF-IDF flag and the position of lowercasing before tone normalization and segmentation. The [study report](M1_LOWERCASE_EXPERIMENT_VI.md) records results and limitations. The registered recipe in §4.1, default behavior, historical results and delivered bundle remain unchanged.
+
 This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). The data facts come from [DATA_SPEC](DATA_SPEC.md). The serving behavior comes from [SYSTEM_SPEC](SYSTEM_SPEC.md). The user-facing semantics of routing and claims come from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
+
+Implementation note, D-81: the separate [four-arm Train study](M1_CASE_WEIGHT_EXPERIMENT_VI.md) fixes C=2 and seed 42 while comparing A/C with None/balanced class weights. It does not change §4.1, the classical winner, neural promotion rules or held-out gates. Experimental array serialization has its own version; the delivered M1 bundle remains unchanged.
 
 Unless a section of 1–15 names a different module, it is about ReviewGuard.
 

@@ -1,10 +1,20 @@
 # VietTrust
 
+**B?n giao GitHub, D-83:** Huy ?? cho ph?p commit/push branch `experiment/m1-lowercase`. [G?i v? h??ng d?n g?i Minh](docs/MINH_C_NONE_HANDOFF_VI.md) c? l?nh ki?m bundle, reference s?u c?u t? vi?t v? m?u k?t qu? c?n tr?. CI c?a branch theo GitHub; k?t qu? local kh?ng thay ki?m API/web c?a Minh.
+
+**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](docs/M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+
 > **Mới vào dự án? Đọc [`docs/PROJECT_GUIDE_VI.md`](docs/PROJECT_GUIDE_VI.md) trước** — hướng dẫn tiếng Việt giải thích toàn bộ dự án từ đầu đến cuối. Việc cần làm theo từng tuần nằm ở [`docs/ROADMAP.md`](docs/ROADMAP.md); quy trình làm việc nhóm ở [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS · **Instructor:** TS. Bùi Tiến Lên · **Repository:** `reviewtrust-vn` (package `reviewtrust`)
 
-**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-10. Huy completed his Week-5 scope. Week-6 local work now includes evaluation utilities, aggregate Train EDA, classical CV and neural runners. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
+**Version:** `4.2.0` · **Contract date:** 2026-10-23 · **Status updated:** 2026-11-11. Huy completed his Week-5 scope. Week-6 local work now includes evaluation utilities, aggregate Train EDA, classical CV and neural runners. The evaluation samples, Live sets, unlabeled Extra pools and frozen fold hashes retain their recorded versions.
+
+**M1 case study, 2026-11-11:** Train-only A/B/C experiments compare case-preserving TF-IDF, lowercased TF-IDF and lowercasing before tone normalization and segmentation. The [shareable Vietnamese report](docs/reports/M1_CASE_REPORT_VI.md) explains the tester's images and next steps. The [technical report](docs/M1_LOWERCASE_EXPERIMENT_VI.md) gives frozen-CV results, class trade-offs and Windows CMD commands. Keep the delivered bundle; C is an experimental candidate. This local study does not establish a release or a group gate.
+
+**Architecture review, D-80:** the [review and upgrade plan](docs/REVIEW_AND_UPGRADE_PLAN_VI.md) separates the M2w benchmark winner from the temporary M1 handoff. It records an export compatibility defect, review limits and completed temporary-file cleanup. The [next-session prompt](docs/CODEX_NEXT_SESSION_PROMPT_VI.md) defines a finite experimental scope. No new model study or production change was run in this audit.
+
+**D-81 implementation:** the [case-by-weight study](docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md) adds strict legacy export validation and a separate experimental schema. All 64 registered Train fold fits are complete. The [short Vietnamese report](docs/reports/M1_CASE_WEIGHT_REPORT_VI.md) explains the measured class and probability trade-offs; [full tables](docs/reports/M1_CASE_WEIGHT_TABLES_VI.md) retain the evidence. The [audit ledger](reproducibility/reviews/baseline_2026_11_11.md) records coverage and findings outside this change. The delivered M1 bundle and group gates remain unchanged; no recipe was promoted.
 
 We archived the early pipeline in `archive/pre-rollback-e13f25d` on 2026-10-26. The team rebuilt D02, the annotation tools, D03 loaders and D04 fold reconstruction. D05 was merged through PR #89 at `51359d9`, with passing merge CI. Huy rebuilt its private cache to the registered hash. Refer to the [Week-6 checklist](reproducibility/week6/README.md) for current local evidence and the [D05 handoff](reproducibility/d05/README.md) for its earlier snapshots.
 
@@ -94,7 +104,7 @@ For Huy's Windows setup, use [the Vietnamese Label Studio quick-start guide (VS 
 | [`AGENTS.md`](AGENTS.md) | Implementation contract for coding agents (Claude Code, Codex and others read it automatically) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Team workflow: branches, commits, pull requests, data rules |
 | [`reproducibility/`](reproducibility/README.md) | Dataset facts with SHA-256 (`DATA_FACTS.json`, `INSIGHT_DATA_FACTS.json`, `LIVE*_FACTS.json`, `*_EXTRA_V1_FACTS.json`), data audit, frozen fold hashes (`folds.md`), `decisions.md` (decision log). Subsequently, the run index and aggregate metrics |
-| [`scripts/`](scripts/data_facts.py) | Current tools include facts checks, backbone checks, temporary fold reconstruction and annotation export/import. `collect_live.py` records the Live-v1 rule. Earlier collectors, audits and EDA scripts remain archived. `validate_docs.py` checks the documents |
+| [`scripts/`](scripts/validate_docs.py) | Current tools include backbone checks, temporary fold reconstruction, Train EDA, experiment runners and annotation export/import. Historical facts scripts require the precautions in data/README.md; do not use them to overwrite frozen manifests. Earlier collectors and audits remain archived. `validate_docs.py` checks the documents |
 
 Reading order for humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTEM → DELIVERABLES → ROADMAP → IMPLEMENTATION_PLAN. Reading order for agents: AGENTS → PROJECT → DATA → ML → SYSTEM.
 
@@ -152,13 +162,8 @@ git clone -c core.autocrlf=false https://github.com/sonlam1102/vispamdetection.g
 git -C data/raw/vispamdetection checkout 01a965c7dc67a1059153d2cfc26b681fc8b9cfb4
 git clone -c core.autocrlf=false https://github.com/kimkim00/UIT-ViSD4SA.git data/raw/UIT-ViSD4SA
 git -C data/raw/UIT-ViSD4SA checkout 0a503883101dd6ead3c55a4c4a3e382d35981c6a
-python -X utf8 -I scripts/data_facts.py data/raw/vispamdetection data/DATA_FACTS.check.json # must equal reproducibility/DATA_FACTS.json
-curl -L -o data/raw/UIT-ViSFD.zip https://raw.githubusercontent.com/LuongPhan/UIT-ViSFD/main/UIT-ViSFD.zip   # only for the overlap check (DATA_SPEC §13.3)
-python -X utf8 -I scripts/insight_data_facts.py data/raw/UIT-ViSD4SA data/INSIGHT_DATA_FACTS.check.json \
-    --visfd data/raw/UIT-ViSFD.zip --vispam data/raw/vispamdetection \
-    --eval-manifest data/manifests/viettrust_eval.json \
-    --swap-manifest data/manifests/viettrust_swap.json \
-    --anchor-manifest data/manifests/viettrust_anchor.json                          # must match reproducibility/INSIGHT_DATA_FACTS.json
+# Verify source hashes and copy frozen private manifests as described in data/README.md.
+# Do not regenerate evaluation manifests or rerun historical facts scripts during onboarding.
 python -I scripts/validate_docs.py .                                                  # documentation checks
 ```
 

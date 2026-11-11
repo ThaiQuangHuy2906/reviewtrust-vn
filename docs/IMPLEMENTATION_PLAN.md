@@ -1,6 +1,14 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 10/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+**B?n giao GitHub, D-83:** Huy ?? cho ph?p commit/push branch `experiment/m1-lowercase`. [G?i v? h??ng d?n g?i Minh](MINH_C_NONE_HANDOFF_VI.md) c? l?nh ki?m bundle, reference s?u c?u t? vi?t v? m?u k?t qu? c?n tr?. CI c?a branch theo GitHub; k?t qu? local kh?ng thay ki?m API/web c?a Minh.
+
+**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+
+**Thí nghiệm bổ sung 11/11/2026 — D-78/D-79:** [báo cáo kỹ thuật lowercase M1](M1_LOWERCASE_EXPERIMENT_VI.md) giữ recipe, bốn manifest Train và lệnh CMD cho A/B/C. [Báo cáo gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md) giải thích ảnh và đề xuất ưu tiên C làm ứng viên sau kiểm vị trí lowercase trước tone/segmentation. Bundle A đã bàn giao và mặc định giữ nguyên. B/C chưa là baseline; D-81 bổ sung contract export riêng, còn tạo bundle corpus và tích hợp cần quyết định sau kết quả. Phần này không thay lịch, phân công, protocol baseline gốc hoặc gate.
+
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 11/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
+
+**D-81:** đã thực hiện phần sửa export trong [prompt được cho phép](CODEX_NEXT_SESSION_PROMPT_VI.md), với recipe validation, schema experimental riêng và raw adapter. [Hướng dẫn case/weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md) giữ thiết kế hữu hạn, lệnh và bằng chứng hiện hành. [Audit trước sửa](../reproducibility/reviews/baseline_2026_11_11.md) tiếp nối [snapshot D-80](REVIEW_AND_UPGRADE_PLAN_VI.md). Đây là nghiên cứu bổ sung, không thay protocol baseline gốc, quy tắc chọn production hoặc điều kiện hoàn thành các việc bên dưới.
 
 **Trạng thái sau Week 5:** phần việc của Huy đã được merge vào `main` qua PR #85; PR #86 bổ sung hồ sơ bàn giao. D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã có bằng chứng. D05 đã merge qua PR #89. B01, D06 và B02/B03 có kết quả local Week 6; N01/N02 và hồ sơ JSON gốc đã kiểm, ngân sách D-75 giữ Target. A03 đã hoàn tất; lượt A04 của Huy đã nhập từ Excel và kiểm đủ 84/168/10 bản ghi. A04 còn bộ nhãn độc lập của Minh, agreement và thống nhất bất đồng. Gate nhóm, B06 và phần Minh còn lại theo [PROJECT_STATUS](PROJECT_STATUS.md); các bước Huy thực hiện tiếp ở [hướng dẫn Week 6](WEEK6_HUY_VI.md). Mục 9.2 là lịch hiện hành theo người; các mục công việc bên dưới mô tả phạm vi và cách thực hiện.
 
@@ -198,7 +206,7 @@ Bảng này giữ giao diện đích cho cả các tuần sau. Trong Week 6, cla
 | Tín hiệu chép | `text/copy_signal.py` | `copy_containment(review, description) -> float` | ML_SPEC §4.3 |
 | Mệnh đề | `text/clauses.py` | `clauses_v1(raw_text) -> list[Clause]`; `Clause(text, start, end, raw_start, raw_end)` | ML_SPEC §16.4 |
 | Đặc trưng | `features/tfidf.py`, `features/handcrafted.py` | `make_tfidf() -> sklearn transformer` (nhánh từ + nhánh ký tự + chuẩn hóa L2); `handcrafted_features(light_text, segmented_text) -> np.ndarray` (12 cột, đúng thứ tự ML_SPEC §4.2; chỉ cột số từ dùng văn bản đã tách) | ML_SPEC §4 |
-| Mô hình cổ điển | `models/classical.py` | `make_classical(model_id, C=None) -> Pipeline` cho `M0, M1, M1w, M2, M2w, M3, M1c` | ML_SPEC §3, §4 |
+| Mô hình cổ điển | `models/classical.py` | `make_classical(model_id, C=None, *, lowercase=False) -> Pipeline` cho `M0, M1, M1w, M2, M2w, M3, M1c`; `lowercase=True` chỉ cho M1 experimental theo D-78 | ML_SPEC §3, §4; [D-78](M1_LOWERCASE_EXPERIMENT_VI.md) |
 | Xương sống | `models/backbones.py` | `BackboneSpec(name, hf_id, revision, segmented, licence)`; `BACKBONES` (ba mục); `load_tokenizer(spec)`, `load_encoder(spec)`; `TokenizerAdapter` (giao thức chung để test dùng tokenizer giả) | ML_SPEC §6.0 |
 | Mô hình neural | `models/neural.py` | `M4Model`, `M5Model`, `InsightModel` (đầu 30 nhãn); `masked_mean(hidden, mask)` | ML_SPEC §6.1, §6.3, §16.3 |
 | Hàm mất mát | `models/losses.py` | `make_loss(loss_id, class_counts) -> Callable` cho `L0–L4`; logit adjustment chỉ cộng prior khi huấn luyện | ML_SPEC §7.2 |

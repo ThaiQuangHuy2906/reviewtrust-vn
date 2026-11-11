@@ -1,0 +1,38 @@
+{
+  "baseline_hashes_verified": true,
+  "baseline_manifest_sha256": "9c7d990c280a8d2a2a64df807da499b2d678ee77cd5253ceaa222f2ade494066",
+  "ci_run_for_this_change": false,
+  "committed": false,
+  "date": "2026-11-11",
+  "deployed": false,
+  "device": "cpu",
+  "focused_pytest": {
+    "passed": 18
+  },
+  "frozen_manifests_verified": 4,
+  "full_pytest": {
+    "exit_code": 0,
+    "passed": 350,
+    "seconds": 121.53,
+    "skipped": 3
+  },
+  "historical_files_byte_identical_to_HEAD": [
+    "reproducibility/runs.json",
+    "reproducibility/metrics/classical_cv.json",
+    "configs/classical_v1.yaml",
+    "configs/text/segmenter.yaml",
+    "configs/text/tone_v1.yaml"
+  ],
+  "mypy": {
+    "passed": true,
+    "source_files": 64
+  },
+  "native_threads": 2,
+  "pooled_original_metrics_recomputed_exactly": true,
+  "private_artifacts_ignored_by_git": true,
+  "private_probability_arrays_verified": 8,
+  "ruff": "passed",
+  "run_id": "m1_lowercase_v1",
+  "source_snapshot_matches_current_code": true,
+  "summary_sha256": "91c75d6c8011506b5afb9d0ec6e3033127d54f8a63d5b4889a585e83f31c946d"
+}

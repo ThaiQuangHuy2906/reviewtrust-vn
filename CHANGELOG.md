@@ -1,5 +1,42 @@
 # Changelog
 
+## Unreleased ? 2026-11-11 (D-83 authorized GitHub handoff)
+
+- Prepared the authorized commit/push of the controlled baseline work to experiment/m1-lowercase. Added a Vietnamese handoff guide and authored-only probability references.
+- Packaged the experimental C_none bundle and pinned segmentation resources for private transfer. Verified the extracted package with the raw inference checker; kept weights and corpus data out of Git.
+
+## Unreleased ? 2026-11-11 (D-82 integration preparation)
+
+- Added facts CLI preflight hash and destination checks, exclusive writes and valid CLI help. Kept historical facts and manifests unchanged.
+- Corrected I0 rule-hit score to 1.0 without changing polarity, pair order, offsets or the lexicon. Added behavioral regressions.
+- Prepared a separate C_none integration candidate under the fixed D-81 recipe. Kept production A and the D-81 study immutable. Recorded parity checks and pending API/web acceptance.
+
+## Unreleased — 2026-11-11 (D-81 M1 export and case-by-weight study)
+
+- Reproduced the legacy M1 export defect before the fix. Added complete configured and fitted recipe checks before output creation. Preserved the delivered bundle and canonical model defaults.
+- Added a separate experimental array schema, a shared raw-text adapter and regressions for serialization, malformed bundles, case placement, fold isolation, OOF coverage, determinism and verified resume.
+- Registered four fixed C=2, seed-42 recipes on four frozen Train manifests, with a 64-fit limit. Added aggregate quality, per-class errors, raw-case stability, feature diagnostics, registered slices and exploratory product-group intervals. Kept probabilities private and production selection pending.
+- Completed all 64 fold fits and 24 intervals with 2,000 valid draws each. Reproduced A/C control probabilities exactly and historical M1w metrics where available. Both C recipes had zero measured case flips; balanced weights increased false spam alarms and worsened probability metrics. Published aggregate tables and a short Vietnamese report without promoting a model.
+- Completed the first-party review ledger and recorded two out-of-scope findings for their owners. Removed unsafe historical manifest-regeneration commands from current onboarding. Corrected the reporting description to use pooled OOF Macro-F1; fold mean/SD remain descriptive under the existing ML contract.
+- Synchronized current documentation and preserved historical records, gates, ownership and uncommitted work. No files were deleted in D-81.
+
+## Unreleased — 2026-11-11 (architecture review and next-session handoff)
+
+- Added an evidence-based architecture review and a Vietnamese Codex prompt for a finite baseline study. Distinguished the M2w benchmark winner, the temporary M1 handoff, case stability and class trade-offs. Reported review coverage and limits; ran no new corpus experiment.
+- Reproduced a legacy export mismatch for a non-default TF-IDF recipe on synthetic inputs. Recorded the defect and regression requirements for the next implementation; kept the existing bundle and behavior unchanged.
+- Removed 2,254 reviewed temporary files, totaling 53,780,250 bytes. Kept the PDF, its renderer and all protected model, fold and historical evidence files. The first batch deletion was blocked; explicit scoped deletion succeeded. Four older cleanup paths were already absent and are not counted as removed.
+- Synchronized current navigation and status. Replaced obsolete whole-tmp cleanup commands with the current record and corrected the validator's stale description. Preserved scientific contracts, historical snapshots, task ownership and gates under D-80.
+
+## Unreleased — 2026-11-11 (controlled M1 lowercase study)
+
+- Added an opt-in M1 experiment with both TF-IDF branches lowercased. Default calls retain case. Other model factories reject the experimental option. The legacy bundle exporter rejects representations its loader cannot reproduce.
+- Ran fresh paired fits on all four frozen Train manifests with C=2 and seed 42. Recorded OOF classification, raw-case stability, preprocessing checks and authored probes in a separate aggregate report. Kept predictions private and preserved the delivered bundle, data, manifests and historical registry.
+- B increased observed macro-F1 and greatly reduced case flips. Product-group SPAM-1 F1 decreased in the five-fold comparison. Retained A pending further uncertainty analysis and a separate baseline decision. No Dev/Test selection, calibration, production replacement or deployment occurred.
+- Added regressions and a Vietnamese report with Windows CMD commands. Synchronized current status, roadmap, implementation interfaces, preprocessing and model guides. Kept scientific rules, task ownership, schedules and gates unchanged.
+- Follow-up: added reproducible exploratory intervals from the existing OOF arrays, resampling product groups 2,000 times at seed 2026. Kept the original study snapshot and probabilities unchanged. Refit no model and made no confirmatory superiority claim.
+- D-79: compared lowercasing before tone normalization and segmentation with refitted A/B controls. Added mixed-case OOF stress, C-minus-B product-group intervals and replay checks that accept new timing/commit metadata while preserving scientific identity. Kept C experimental and the delivered bundle unchanged.
+- Added a shareable Vietnamese explanation of the tester's images, measured results and next steps. Prepared a local PDF, excluded generated PDFs from Git, and synchronized current guides. Kept official data, fold manifests, historical registries and D-78 evidence unchanged.
+
 ## Unreleased — 2026-11-10 (authorized Week-6 merge)
 
 - Prepared PR #91 for Huy's explicit request to merge the pushed Week-6 branch into main. Current status and the Week-6 index point to the PR's merge commit and checks. Earlier JSON delivery fields retain their pre-merge snapshot scope.

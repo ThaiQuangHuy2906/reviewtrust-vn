@@ -1,6 +1,18 @@
 # Lộ trình thực hiện VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 10/11/2026)
+**B?n giao GitHub, D-83:** Huy ?? cho ph?p commit/push branch `experiment/m1-lowercase`. [G?i v? h??ng d?n g?i Minh](MINH_C_NONE_HANDOFF_VI.md) c? l?nh ki?m bundle, reference s?u c?u t? vi?t v? m?u k?t qu? c?n tr?. CI c?a branch theo GitHub; k?t qu? local kh?ng thay ki?m API/web c?a Minh.
+
+**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+
+**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 11/11/2026)
+
+**Bổ sung D-81:** đã sửa hợp đồng export M1 và triển khai [nghiên cứu case × class weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md) theo [prompt được cho phép](CODEX_NEXT_SESSION_PROMPT_VI.md). [Audit](../reproducibility/reviews/baseline_2026_11_11.md) phân biệt lỗi đã sửa, phát hiện bàn giao và phần ngoài checkout. [D-80](REVIEW_AND_UPGRADE_PLAN_VI.md) giữ vai trò snapshot trước sửa. M2w vẫn là classical winner, M1 là bundle xác suất tạm. D-81 không đổi lịch, owner, production hoặc gate.
+
+Đã hoàn tất 64 fold fit và 24 khoảng bootstrap của D-81; [báo cáo kết quả](reports/M1_CASE_WEIGHT_REPORT_VI.md)
+nêu trade-off theo lớp, đề xuất có điều kiện và việc còn chờ. Kiểm local không
+đóng G1 hoặc công việc API/web của Minh.
+
+**Bổ sung D-78/D-79:** [thí nghiệm lowercase M1](M1_LOWERCASE_EXPERIMENT_VI.md) đã chạy local trên bốn manifest Train với C=2. Huy cho phép kiểm thêm lowercase trước tone/segmentation và yêu cầu [báo cáo gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md). C ổn định trên stress case hiện có; các khoảng tăng Macro-F1 C−B vẫn chứa 0. Giữ bundle A, ưu tiên C làm ứng viên experimental. Quyết định chính sách case và thay đổi bundle còn thuộc Huy/người tích hợp trong phạm vi riêng. Đây không là điều kiện đóng mốc hoặc việc mới của Minh. Lịch và gate bên dưới giữ nguyên.
 
 **Lịch sử rollback 26/10/2026:** mã làm sớm của D02–D06 và A02 đã được lưu trữ ở tag `archive/pre-rollback-e13f25d`. Tại thời điểm đó, các việc này tính là chưa làm. Sau đó, D02/A02 và D03/D04 có bằng chứng mới. D05 đã merge ngày 07/11; D06 và B02/B03 có bằng chứng local Week 6. Những kết quả mới không thay bản lưu trữ. Dữ liệu và artifact đã đóng băng giữ nguyên. Xem [trạng thái tổng hợp hiện hành](PROJECT_STATUS.md).
 

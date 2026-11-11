@@ -1,0 +1,17 @@
+version: m1_lowercase_v1
+model_id: M1
+C: 2.0
+seed: 42
+preprocess_version: project_light_v2
+manifests: [cv5_row, gcv5_product, cv3_row, gcv3_product]
+variants:
+  A: false
+  B: true
+perturbations: [original, lower, upper]
+synthetic_reviews:
+  - sản phẩm rất tốt
+  - tôi bị ngu
+  - hàng giao nhanh
+  - máy dùng rất tệ
+  - điện thoại có màn hình đẹp
+  - hòa hợp và ủy quyền

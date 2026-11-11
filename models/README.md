@@ -1,6 +1,12 @@
 # models/
 
+**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](../docs/M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+
+The [D-78/D-79 case studies](../docs/M1_LOWERCASE_EXPERIMENT_VI.md) keep the delivered M1 bundle unchanged. Experimental B/C stay in memory during fitting. C lowers the word input before tone normalization and segmentation. The legacy exporter rejects lowercase-enabled features because its loader fixes `lowercase=False`. A future bundle needs versioned preprocessing and vectorizer metadata, with round-trip checks. These studies create no model or release bundle.
+
 This git-ignored folder is reserved for checkpoints and release bundles.
+
+The [D-80 review](../docs/REVIEW_AND_UPGRADE_PLAN_VI.md) reproduced a legacy export mismatch with non-default `sublinear_tf`. D-81 adds full recipe validation before output creation and a separate `m1_experimental_arrays_v1` schema, including raw adapter parity tests. The [D-81 guide](../docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md) defines the boundary. No full-Train experimental bundle has been created or promoted; keep the delivered bundle.
 
 **Status, 2026-11-10:** `baseline_m1_week6/` contains a private M1 refit on the full verified ViSpamReviews Train population, using C=2 selected by Train CV. JSON and pickle-free NumPy arrays have verified hashes and loader parity. This uncalibrated handoff is for G1 integration. Neural checkpoints and evaluated release bundles remain pending. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md).
 

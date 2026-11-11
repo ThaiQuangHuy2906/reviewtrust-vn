@@ -162,7 +162,7 @@ def apply_i0(
         for aspect in ASPECTS:
             if terms & lexicon.aspects.get(aspect, set()):
                 pair = f"{aspect}#{polarity}"
-                result.setdefault(pair, InsightPair(pair, float(score), clause.raw_start, clause.raw_end))
+                result.setdefault(pair, InsightPair(pair, 1.0, clause.raw_start, clause.raw_end))
     return list(result.values())
 
 

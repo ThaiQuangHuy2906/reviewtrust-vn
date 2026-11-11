@@ -10,8 +10,10 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, Normalizer, OneHotEncoder
 
 
-def make_tfidf(*, named_columns: bool = False) -> Any:
-    """Fit ML_SPEC §4.1 features on [segmented, light] or named DataFrame columns."""
+def make_tfidf(*, named_columns: bool = False, lowercase: bool = False) -> Any:
+    """Fit registered features, or opt in to the D-78 lowercase experiment."""
+    if type(lowercase) is not bool:
+        raise ValueError("lowercase must be a boolean.")
     branches = ColumnTransformer(
         [
             (
@@ -20,7 +22,7 @@ def make_tfidf(*, named_columns: bool = False) -> Any:
                     ngram_range=(1, 2),
                     min_df=2,
                     sublinear_tf=True,
-                    lowercase=False,
+                    lowercase=lowercase,
                     token_pattern=r"(?u)\b\w+\b",
                 ),
                 "segmented_text" if named_columns else 0,
@@ -32,7 +34,7 @@ def make_tfidf(*, named_columns: bool = False) -> Any:
                     ngram_range=(3, 5),
                     min_df=2,
                     sublinear_tf=True,
-                    lowercase=False,
+                    lowercase=lowercase,
                 ),
                 "light_text" if named_columns else 1,
             ),
