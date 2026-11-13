@@ -1,32 +1,24 @@
 # Lộ trình thực hiện VietTrust
 
-**B?n giao GitHub, D-83:** Huy ?? cho ph?p commit/push branch `experiment/m1-lowercase`. [G?i v? h??ng d?n g?i Minh](MINH_C_NONE_HANDOFF_VI.md) c? l?nh ki?m bundle, reference s?u c?u t? vi?t v? m?u k?t qu? c?n tr?. CI c?a branch theo GitHub; k?t qu? local kh?ng thay ki?m API/web c?a Minh.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 13/11/2026.
 
-**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+Tài liệu này giữ mã việc, phân công, mức và điều kiện hoàn thành. Trạng thái kèm
+bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm ở
+[IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md). Huy dùng [hướng dẫn Week 7](WEEK7_HUY_VI.md)
+cho D07 và N03. Xác nhận tích hợp C_none không tự đóng G1.
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 11/11/2026)
+[Data report](reports/data_report/README.md) có bản LaTeX/PDF tiếng Anh riêng theo đề
+`ml-data.pdf`. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
 
-**Bổ sung D-81:** đã sửa hợp đồng export M1 và triển khai [nghiên cứu case × class weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md) theo [prompt được cho phép](CODEX_NEXT_SESSION_PROMPT_VI.md). [Audit](../reproducibility/reviews/baseline_2026_11_11.md) phân biệt lỗi đã sửa, phát hiện bàn giao và phần ngoài checkout. [D-80](REVIEW_AND_UPGRADE_PLAN_VI.md) giữ vai trò snapshot trước sửa. M2w vẫn là classical winner, M1 là bundle xác suất tạm. D-81 không đổi lịch, owner, production hoặc gate.
+**SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard.
+**SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng
+và dữ liệu mới. Hai người cùng gán nhãn độc lập trước khi thống nhất bất đồng.
+Chỉ đánh dấu xong khi đủ điều kiện và bằng chứng; không đổi owner từ một kiểm local.
 
-Đã hoàn tất 64 fold fit và 24 khoảng bootstrap của D-81; [báo cáo kết quả](reports/M1_CASE_WEIGHT_REPORT_VI.md)
-nêu trade-off theo lớp, đề xuất có điều kiện và việc còn chờ. Kiểm local không
-đóng G1 hoặc công việc API/web của Minh.
-
-**Bổ sung D-78/D-79:** [thí nghiệm lowercase M1](M1_LOWERCASE_EXPERIMENT_VI.md) đã chạy local trên bốn manifest Train với C=2. Huy cho phép kiểm thêm lowercase trước tone/segmentation và yêu cầu [báo cáo gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md). C ổn định trên stress case hiện có; các khoảng tăng Macro-F1 C−B vẫn chứa 0. Giữ bundle A, ưu tiên C làm ứng viên experimental. Quyết định chính sách case và thay đổi bundle còn thuộc Huy/người tích hợp trong phạm vi riêng. Đây không là điều kiện đóng mốc hoặc việc mới của Minh. Lịch và gate bên dưới giữ nguyên.
-
-**Lịch sử rollback 26/10/2026:** mã làm sớm của D02–D06 và A02 đã được lưu trữ ở tag `archive/pre-rollback-e13f25d`. Tại thời điểm đó, các việc này tính là chưa làm. Sau đó, D02/A02 và D03/D04 có bằng chứng mới. D05 đã merge ngày 07/11; D06 và B02/B03 có bằng chứng local Week 6. Những kết quả mới không thay bản lưu trữ. Dữ liệu và artifact đã đóng băng giữ nguyên. Xem [trạng thái tổng hợp hiện hành](PROJECT_STATUS.md).
-
-Danh sách việc theo từng mốc, dùng mã việc để theo dõi trực tiếp trong tài liệu này. Theo D-54, không bắt buộc tạo GitHub issue, nhãn issue hoặc quản lý assignee; GitHub Project là tùy chọn. **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard; **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng và dữ liệu mới (xem [PROJECT_GUIDE_VI §10](PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người)). Đổi theo thực tế của nhóm. Chỉ đánh dấu việc hoàn thành khi đạt cột "Xong khi"; ghi bằng chứng và ngày hoàn thành ngay tại dòng tương ứng. Cách làm từng việc (file, hàm, test, lệnh, câu lệnh cho AI) nằm trong [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
-
-Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối thiểu (bắt buộc phải xong), **MT** = Mục tiêu, **MR** = Mở rộng (chỉ làm khi mọi việc MT đã xong). Hết thời gian thì bỏ MR trước, rồi bỏ MT theo thứ tự cắt giảm trong PROJECT_SPEC §5.
-
-**Tuần 4 của Huy — hoàn thành (xác nhận 30/10/2026, D-57).** D01, D13 và phần việc chung A01 đã xong; D14 mức Mở rộng đã chạy.
-
-**Quy trình từ 02/11/2026 (D-63):** làm theo [CONTRIBUTING mục 2–3](../CONTRIBUTING.md#2-nhánh-và-commit). Không còn đầu việc xác minh cấu hình quản trị GitHub trong phân công hoặc điều kiện chuyển tuần. CI vẫn tự chạy để báo kết quả kiểm tra.
-
-**Goal 1 của Minh — đã merge 09/11 (D-70):** B07/B08 vào `main` qua PR #90 tại `0bd2fc6`, hai check `test` và `validate` thành công. Có code, kiểm thử, review ledger và bảng Dev thật. [Danh mục file](../reproducibility/insight/README.md) dẫn bằng chứng. Trạng thái gate nhóm không suy ra từ hoàn thành cá nhân.
-
-**Tuần 5 của Huy — hoàn thành và đã tích hợp (đối chiếu 01/11/2026).** D03, D04 và phần bắt đầu B01 đã kiểm; nhóm chốt D-38 v2; Kaggle qua kiểm GPU/HTTPS; export UI năm câu tự viết đã nhập đúng định dạng. PR #85/#86 đã merge và CI của `main` ở `665e725` đã qua. Huy xác nhận notebook Kaggle giữ Private. Bằng chứng và giới hạn ở [PROJECT_STATUS](PROJECT_STATUS.md) và `reproducibility/week5/`. B01 còn phần Week 6; G0/G1 của nhóm chưa được xác nhận.
+Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối thiểu,
+**MT** = Mục tiêu, **MR** = Mở rộng. Cắt theo thứ tự đã đăng ký khi thiếu ngân sách.
+Quy trình cộng tác theo [CONTRIBUTING](../CONTRIBUTING.md#2-nhánh-và-commit): issue,
+GitHub Project và quản trị required checks đều không phải điều kiện hoàn thành task.
 
 Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầu 28/09/2026; tuần 12 là tuần dự trữ; tuần 13–14 là đợt thi, nộp cuối kỳ dự kiến trong khoảng này — xác nhận với thầy). Ba nhánh chạy song song từ tuần 4: **ReviewGuard** (SV1), **ReviewInsight + quy tắc + gán nhãn** (SV2, cả hai cùng gán), **ứng dụng** (SV2, từ tuần 5).
 
@@ -68,12 +60,12 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | D01 | **Đã hoàn thành (SV1 xác nhận).** Cài đúng phiên bản (Python 3.11, pandas 3.0.5, numpy 2.4.6, scikit-learn 1.9.1, scipy 1.17.1; D-32), clone ViSpamReviews vào `data/raw/` theo commit, chạy `scripts/data_facts.py`, so với `reproducibility/DATA_FACTS.json` | SV1 | TT | Trùng khớp hoàn toàn |
-| D02 | **Hoàn thành 30/10/2026 qua PR #81.** Khung package, phụ thuộc/lock, ba revision và kiểm tokenizer/encoder đã qua; CI `test` và docs `validate` xanh trên `main` ở commit `a306ee61`. Ngoại lệ nguồn duy nhất `py_vncorenlp==0.1.4` đã duyệt ở D-53; chưa chạy Kaggle GPU | SV2 | TT | CI xanh trên `main` |
+| D02 | **Hoàn thành 30/10/2026 qua PR #81.** Khung package, phụ thuộc/lock, ba revision và kiểm tokenizer/encoder đã qua; CI `test` và docs `validate` xanh trên `main` ở commit `a306ee61`. Ngoại lệ nguồn duy nhất `py_vncorenlp==0.1.4` đã duyệt ở D-53; N01/N02 có bằng chứng riêng ở PROJECT_STATUS | SV2 | TT | CI xanh trên `main` |
 | D03 | **Hoàn thành kiểm local 30/10/2026 (D-58).** Loader benchmark/raw từ zip hoặc CSV đã giải nén, ánh xạ schema, kiểm hash, giữ dòng và nhãn, nhóm sản phẩm đúng D-23; loader UIT giữ nhãn của span sai offset. Test dữ liệu thật khớp số Train, nhóm và số dòng các tập; không đọc nhãn held-out. Bằng chứng: `reproducibility/week5/README.md` | SV1 | TT | Test khớp DATA_SPEC §5.1, §6 và §13.2 |
 | D04 | **Hoàn thành kiểm local 30/10/2026 (D-58).** `scripts/make_folds.py` tái lập bốn mapping vào thư mục tạm hai lần: hash và supports đều khớp bản đóng băng. Có inner split và kiểm nhóm không trùng fold. Giữ nguyên byte của bốn manifest gốc và `reproducibility/folds.md`; không sinh lại vào `data/manifests/` | SV1 | TT | Chạy lại ra cùng hash |
 | D05 | **Đã tích hợp 07/11/2026 qua PR #89, `51359d9`; CI merge xanh.** Code `project_light_v2` và cache 23.181 dòng giữ hash D05. Máy Huy đã tái lập cache đúng hash; D-73 xử lý đường dẫn Unicode. [Hồ sơ D05](../reproducibility/d05/README.md) giữ snapshot trước merge | SV2 | TT | Test DATA_SPEC §9.1 và SYSTEM_SPEC §8, Java và cache bắt buộc qua |
 | D06 | **Đã tạo và kiểm local 07/11/2026 (D-72).** `data/eda.py`, notebook sạch output và tám hình tổng hợp Train của hai corpus. N-gram lọc Eval/Anchor; ví dụ chỉ là view riêng tư đã che. Bằng chứng ở `reproducibility/week6/eda_summary.json` và `figure_validation.json` | SV1 | TT | Hình lưu trong `docs/figures/` (không có văn bản thô) |
-| D07 | Kiểm tra tỉ lệ đủ điều kiện ngữ cảnh `E(x)` sau tiền xử lý | SV1 | MT | Ghi số vào `decisions.md`; nếu < 100% thì thêm M4_E |
+| D07 | **Hoàn thành local 13/11/2026:** cả ba backbone có E(x)=14.284/14.284; đã đo token coverage và truncation. [Bằng chứng](../reproducibility/week7/context_audit.json) | SV1 | MT | Ghi số vào `decisions.md`; nếu < 100% thì thêm M4_E |
 | D08 | **Đã xong 23/10/2026 (commit `0a503883`; `decisions.md` mục ROADMAP D08, D09).** Clone UIT-ViSD4SA, kiểm SHA-256 (DATA_SPEC §13.1), chạy `scripts/insight_data_facts.py`, ghi commit hash vào `decisions.md` | SV2 | TT | Khớp `reproducibility/INSIGHT_DATA_FACTS.json` |
 | D09 | **Đã xong 23/10/2026: hai hash khớp (kiểm lại 25/10/2026).** Sinh manifest VietTrust-Eval (`--eval-manifest`) và VietTrust-Swap (`--swap-manifest`), riêng tư, kiểm hash | SV2 | TT | Hash khớp DATA_SPEC §14.2 và §14.6 |
 | D10 | **Đã xong 23/10/2026: Tiki được phép có điều kiện, Shopee không.** Kiểm tra điều khoản sử dụng và `robots.txt` của sàn trước khi gửi bất kỳ yêu cầu nào (DATA_SPEC §15.2); ghi kết quả, ngày, đường dẫn vào `decisions.md` | SV2 | MT | Có quyết định "được phép" hoặc "bỏ VietTrust-Live" |
@@ -124,8 +116,8 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | N01 | **Đạt điều kiện smoke GPU ngày 07/11/2026 theo notebook Huy xuất.** M4/PhoBERT chạy xong cv3_row fold 0, seed 42 trên CUDA/Tesla T4. Code, test CPU và phạm vi kiểm ở [hồ sơ Week 6](../reproducibility/week6/README.md#n01--bằng-chứng-kaggle-do-huy-xuất). Chưa chọn backbone hoặc nghiệm thu G1 | SV1 | TT | Chạy thử 1 fold thành công |
-| N02 | **Hoàn tất theo notebook Huy xuất ngày 07/11/2026 và D-75.** Đủ năm epoch timing CUDA/Tesla T4; dự toán 39,809 giờ so với khoảng 48,533 giờ còn lại do Huy báo. Giữ Target 97 fit, chưa cắt thí nghiệm; chưa chọn backbone hoặc đóng G1. [Bằng chứng](../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75) | SV1 | TT | Ghi vào `decisions.md`, quyết định có cắt thí nghiệm không |
-| N03 | **Vòng chọn xương sống**: M4-P, M4-V, M4-B × 3 learning rate × `cv3_row` (seed 42) → chọn `B*` (ML_SPEC §7.3 bước 2); rồi M4 trên `B*` seed 13 và 2026 với L0 | SV1 | TT | Bảng ba xương sống; `B*` và learning rate ghi vào `decisions.md`; có `SD_L0` |
+| N02 | **Hoàn tất theo notebook Huy xuất ngày 07/11/2026 và D-75.** Đủ năm epoch timing CUDA/Tesla T4; dự toán 39,809 giờ so với khoảng 48,533 giờ còn lại do Huy báo. Giữ Target 97 fit, chưa cắt thí nghiệm; chưa chọn backbone hoặc đóng G1. [Bằng chứng lịch sử](../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75). D-86 đã đo thêm đủ năm job trên laptop; [dự toán N03 local](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86) có, giờ máy khả dụng còn chờ | SV1 | TT | Ghi vào `decisions.md`, quyết định có cắt thí nghiệm không |
+| N03 | **Đã chuẩn bị code/notebook; chưa fit, chờ G1 và xác nhận giờ GPU khả dụng so với dự toán D-86.** Vòng chọn xương sống: M4-P, M4-V, M4-B × 3 learning rate × `cv3_row` (seed 42) → chọn `B*` (ML_SPEC §7.3 bước 2); rồi M4 trên `B*` seed 13 và 2026 với L0 | SV1 | TT | Bảng ba xương sống; `B*` và learning rate ghi vào `decisions.md`; có `SD_L0` |
 | N04 | M4: loss L1, L2 (seed 42), quy tắc thay L0 của ML_SPEC §7.3 | SV1 | MT | Ghi loss được chọn và lý do |
 | N05 | M4 trên `gcv3_product` 3 seed | SV1 | TT | Bảng mean ± SD hai chế độ |
 | N06 | Cache cửa sổ mô tả bằng `B*` đóng băng cho các mô tả của Train (mô tả của Dev/Test được mã hóa ở E02/E03) | SV1 | TT | File cache + hash, test chọn cửa sổ `[0,3,5]` |

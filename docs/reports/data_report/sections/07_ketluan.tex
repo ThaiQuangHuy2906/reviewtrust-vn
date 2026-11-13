@@ -1,0 +1,34 @@
+\section{Discussion and conclusions}
+
+The available data describe the structure and risks of the task.
+ViSpamReviews supplies spam labels and product context. UIT-ViSD4SA supplies
+aspect--polarity pairs and spans. Eval/Swap connect these outputs to product
+relevance, while Live provides a recent observational sample. These datasets
+have different roles and overlap. Their counts cannot simply be added into
+one total of independent reviews.
+
+Three findings directly affect the research design. First, spam classes and
+aspect pairs have highly unequal support. Future results therefore need label
+support counts alongside aggregate metrics. Second, substantial product and
+description overlap limits generalization from row splits to new products.
+Third, Unicode normalization, length units, and window limits can change
+measurements without changing the apparent text. Each result must identify
+its preprocessing version.
+
+The project preserves official membership, splits, and labels. It uses raw
+inputs within the benchmark population and applies versioned light
+normalization. Duplicate rows remain in the benchmark, with leakage checks
+at product-group level. Invalid offsets exclude individual spans from span
+scoring, while comment labels remain intact. Private data remain separate
+from aggregate evidence. This report adds Train statistics for lengths,
+quantiles, variance, metadata, characters, variable relationships, and protected
+n-gram displays. It performs no model training or Test evaluation.
+
+Remaining limitations concern corpus and Live representativeness, unestablished
+redistribution rights, pending dev adjudication, and incomplete Eval/Swap test
+and Live/Anchor annotations. The next permitted step is to complete independent
+dev annotation and resolve disagreements under the existing procedure.
+Test annotation and evaluation remain subject to their respective freeze gates.
+Model quality and the value of context require experiments under the registered
+protocol. Completing this Data report does not close a project gate or confirm
+submission.

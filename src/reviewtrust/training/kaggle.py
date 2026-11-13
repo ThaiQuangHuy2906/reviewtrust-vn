@@ -2,6 +2,7 @@
 
 import hashlib
 import shutil
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 from urllib.request import urlopen
@@ -79,7 +80,10 @@ def prepare_kaggle_data(
     return directory
 
 
-def prepare_kaggle(root: Path, *, directory: Path = Path("artifacts/week6/kaggle")) -> dict[str, Any]:
+def prepare_kaggle(
+    root: Path, *, directory: Path = Path("artifacts/week6/kaggle"),
+    wheel_path: Path | None = None, code_paths: Sequence[Path] | None = None,
+) -> dict[str, Any]:
     """Package code and ignored data locally; never upload or publish datasets."""
     root = root.resolve()
     directory = directory.resolve()
@@ -96,7 +100,7 @@ def prepare_kaggle(root: Path, *, directory: Path = Path("artifacts/week6/kaggle
     )
     if len(cache) != 23181:
         raise ValueError("Kaggle requires the complete registered segmentation cache.")
-    wheel = root / "dist/reviewtrust-4.2.0-py3-none-any.whl"
+    wheel = wheel_path.resolve() if wheel_path is not None else root / "dist/reviewtrust-4.2.0-py3-none-any.whl"
     sources = {
         p.relative_to(root / "src").as_posix(): p.read_bytes()
         for p in (root / "src/reviewtrust").rglob("*.py")
@@ -112,7 +116,10 @@ def prepare_kaggle(root: Path, *, directory: Path = Path("artifacts/week6/kaggle
             for name in zipped.namelist()
         ):
             raise ValueError("Built wheel contains a private data/model artifact.")
-    code_files = [wheel, root / "requirements-kaggle.txt", *(root / "configs").rglob("*.yaml")]
+    extra = list((root / "configs").rglob("*.yaml")) if code_paths is None else [root / p for p in code_paths]
+    if any(not path.resolve().is_relative_to(root) for path in extra):
+        raise ValueError("Code package inputs must stay within the source repository.")
+    code_files = [wheel, root / "requirements-kaggle.txt", *extra]
     data_files = [
         *(data / "raw/vispamdetection/dataset" / name for name in ARCHIVES),
         *(data / "raw/UIT-ViSD4SA/data" / f"{split}.jsonl" for split in ("train", "dev", "test")),
@@ -148,5 +155,29 @@ def prepare_kaggle(root: Path, *, directory: Path = Path("artifacts/week6/kaggle
         "gpu_verified": False,
     }
     write_once(directory / "manifest.json", json_bytes(report))
-    write_once(root / "reproducibility/week6/kaggle_package.json", json_bytes(report))
     return report
+
+
+def restore_screen_output(archive: Path, output: Path) -> None:
+    """Restore a private N03 ZIP into a new directory with checked member paths."""
+    from reviewtrust.training.registry import write_matching
+
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("Resume extraction requires a new output directory.")
+    root = output.resolve()
+    with ZipFile(archive) as zipped:
+        entries = zipped.infolist()
+        names = [item.filename for item in entries]
+        if len(set(names)) != len(names) or "identity.json" not in names:
+            raise ValueError("A resume ZIP requires unique paths and its N03 identity.")
+        for item in entries:
+            parts = Path(item.filename.replace("\\", "/"))
+            if (parts.is_absolute() or ".." in parts.parts or ":" in item.filename or "\\" in item.filename
+                    or not (root / parts).resolve().is_relative_to(root)
+                    or item.external_attr >> 16 & 0o170000 == 0o120000):
+                raise ValueError("Unsafe resume archive member.")
+        if zipped.testzip() is not None:
+            raise ValueError("Resume ZIP failed CRC validation.")
+        for item in entries:
+            if not item.is_dir():
+                write_matching(root / item.filename, zipped.read(item))

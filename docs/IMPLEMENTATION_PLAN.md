@@ -1,18 +1,16 @@
 # Kế hoạch triển khai VietTrust
 
-**B?n giao GitHub, D-83:** Huy ?? cho ph?p commit/push branch `experiment/m1-lowercase`. [G?i v? h??ng d?n g?i Minh](MINH_C_NONE_HANDOFF_VI.md) c? l?nh ki?m bundle, reference s?u c?u t? vi?t v? m?u k?t qu? c?n tr?. CI c?a branch theo GitHub; k?t qu? local kh?ng thay ki?m API/web c?a Minh.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu:** 13/11/2026.
+**Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI của nhóm.
 
-**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+[PROJECT_STATUS](PROJECT_STATUS.md) giữ kết quả, bằng chứng và phần còn chờ.
+[ROADMAP](ROADMAP.md) giữ phân công và điều kiện xong; mục 9.2 giữ lịch theo người.
+[Hướng dẫn Week 7](WEEK7_HUY_VI.md) ghi cách dùng D07/N03 hiện có.
+Các bước bên dưới mô tả phạm vi triển khai, không chứng minh task đã hoàn thành.
 
-**Thí nghiệm bổ sung 11/11/2026 — D-78/D-79:** [báo cáo kỹ thuật lowercase M1](M1_LOWERCASE_EXPERIMENT_VI.md) giữ recipe, bốn manifest Train và lệnh CMD cho A/B/C. [Báo cáo gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md) giải thích ảnh và đề xuất ưu tiên C làm ứng viên sau kiểm vị trí lowercase trước tone/segmentation. Bundle A đã bàn giao và mặc định giữ nguyên. B/C chưa là baseline; D-81 bổ sung contract export riêng, còn tạo bundle corpus và tích hợp cần quyết định sau kết quả. Phần này không thay lịch, phân công, protocol baseline gốc hoặc gate.
-
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 11/11/2026) · **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI viết code của nhóm.
-
-**D-81:** đã thực hiện phần sửa export trong [prompt được cho phép](CODEX_NEXT_SESSION_PROMPT_VI.md), với recipe validation, schema experimental riêng và raw adapter. [Hướng dẫn case/weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md) giữ thiết kế hữu hạn, lệnh và bằng chứng hiện hành. [Audit trước sửa](../reproducibility/reviews/baseline_2026_11_11.md) tiếp nối [snapshot D-80](REVIEW_AND_UPGRADE_PLAN_VI.md). Đây là nghiên cứu bổ sung, không thay protocol baseline gốc, quy tắc chọn production hoặc điều kiện hoàn thành các việc bên dưới.
-
-**Trạng thái sau Week 5:** phần việc của Huy đã được merge vào `main` qua PR #85; PR #86 bổ sung hồ sơ bàn giao. D03, D04, phần bắt đầu B01 và các bước chuẩn bị đã có bằng chứng. D05 đã merge qua PR #89. B01, D06 và B02/B03 có kết quả local Week 6; N01/N02 và hồ sơ JSON gốc đã kiểm, ngân sách D-75 giữ Target. A03 đã hoàn tất; lượt A04 của Huy đã nhập từ Excel và kiểm đủ 84/168/10 bản ghi. A04 còn bộ nhãn độc lập của Minh, agreement và thống nhất bất đồng. Gate nhóm, B06 và phần Minh còn lại theo [PROJECT_STATUS](PROJECT_STATUS.md); các bước Huy thực hiện tiếp ở [hướng dẫn Week 6](WEEK6_HUY_VI.md). Mục 9.2 là lịch hiện hành theo người; các mục công việc bên dưới mô tả phạm vi và cách thực hiện.
-
-B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. Phần API/web/Cloud Run và xác nhận nộp B06 còn chờ. D-77 ghi tích hợp hai nhánh và giữ nguyên giao thức khoa học.
+[README Data report](reports/data_report/README.md) giữ bảng đối chiếu đề
+`ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh
+facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo.
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 
@@ -138,6 +136,11 @@ Quy tắc bắt buộc:
 3. Kiểm tra `java -version` in ra 17. Nếu dùng WSL thì cài Java trong WSL; không trộn Python Windows với Java WSL.
 4. Đặt biến môi trường `VIETTRUST_DATA` trỏ tới thư mục `data/` của repo (mặc định là `data/` nếu không đặt).
 
+Máy có GPU NVIDIA có thể dùng môi trường CUDA riêng theo [LOCAL_GPU_VI](LOCAL_GPU_VI.md).
+Giữ môi trường CPU để kiểm hồi quy. Trước vòng chọn N03, đo N02 trên GPU sẽ chạy
+và ghi thời gian máy khả dụng theo ML_SPEC §7.5. N02 cố định chuẩn bị bằng chứng
+G1; N03 vẫn chờ G1, theo PROJECT_SPEC §10.
+
 ### 3.2 Kaggle (GPU)
 
 1. Mỗi người một tài khoản Kaggle, **xác minh số điện thoại** để bật GPU và Internet trong notebook. Image Kaggle hiện dựng trên Colab runtime với **Python 3.13** (Kaggle/docker-python, `Dockerfile.tmpl`, kiểm ngày 23/10/2026), khác Python 3.11 trên máy: `requirements-kaggle.txt` dùng đúng các bản ghim của D02 (có wheel cho cả hai) và notebook đầu tiên (N01) in `python --version` vào bản ghi run. Việc tách từ VnCoreNLP chạy trên máy (cache của D05), nên Kaggle không cần Java.
@@ -184,7 +187,7 @@ Bố cục thư mục theo [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layo
 
 ### 4.2 Bảng module
 
-Bảng này giữ giao diện đích cho cả các tuần sau. Trong Week 6, classical CV, B01, mô hình neural và runner smoke/timing đã có code; neural CV để chọn mô hình, refit sau freeze, robustness và ứng dụng vẫn là việc sau. Phạm vi chạy thật và các bước còn chờ nằm trong PROJECT_STATUS và hồ sơ Week 6.
+Bảng này giữ giao diện đích cho cả các tuần sau. D07 và N03 có các hàng riêng cho phần mềm đã triển khai. Phạm vi chạy thật và các bước còn chờ theo PROJECT_STATUS; có code không đồng nghĩa đã chạy corpus hoặc nghiệm thu gate.
 
 | Module | File | Hàm/lớp công khai (giao diện thống nhất) | Theo đặc tả |
 |---|---|---|---|
@@ -211,8 +214,10 @@ Bảng này giữ giao diện đích cho cả các tuần sau. Trong Week 6, cla
 | Mô hình neural | `models/neural.py` | `M4Model`, `M5Model`, `InsightModel` (đầu 30 nhãn); `masked_mean(hidden, mask)` | ML_SPEC §6.1, §6.3, §16.3 |
 | Hàm mất mát | `models/losses.py` | `make_loss(loss_id, class_counts) -> Callable` cho `L0–L4`; logit adjustment chỉ cộng prior khi huấn luyện | ML_SPEC §7.2 |
 | Huấn luyện | `training/neural.py` | `train_fold(cfg, fit, stop, score) -> FoldResult` (lưu checkpoint mỗi epoch, chạy tiếp được, early stopping trên NLL của phần `stop`) | ML_SPEC §5.4, §7.1 |
-| CV | `training/cv.py` | `run_cv(cfg, manifest_name, seed) -> CVResult` (neural: OOF logits gộp, metric từng fold); `run_classical_cv(model_id, C, manifest_name, df) -> CVResult` (mô hình cổ điển) | ML_SPEC §5, §7.3 |
-| Quy tắc chọn | `training/selection.py` | `choose_C`, `best_classical`, `choose_learning_rate`, `choose_backbone`, `choose_loss`, `final_epochs` — hàm thuần, chỉ nhận số | ML_SPEC §7.3 |
+| CV cổ điển | `training/cv.py`, `training/classical.py` | `run_classical_cv(model_id, C, manifest_name, df) -> CVResult`; `run_classical_screen` chạy kế hoạch và lưu OOF riêng tư | ML_SPEC §5, §7.3 |
+| Kiểm ngữ cảnh D07 | `data/context_audit.py` | `run_context_audit(data, output, ...)` kiểm nguồn và đo Train không kèm nhãn, ghi tổng hợp một lần | DATA_SPEC §10, ML_SPEC §6.1–§6.2 |
+| Vòng chọn N03 | `training/screen.py` | `screen_plan(config)` không đọc corpus; `run_screen(config, data, output, readiness, max_new_fits=...)` kiểm G1/ngân sách GPU, lưu OOF riêng tư và kết quả tổng hợp | ML_SPEC §5, §7.3 |
+| Quy tắc chọn | `training/selection.py`, `training/screen.py` | Đã có `choose_C`, `best_classical`; N03 có `choose_learning_rate`, `choose_backbone`. `choose_loss` và `final_epochs` thuộc task sau, chưa triển khai | ML_SPEC §7.3 |
 | Bản ghi run | `training/registry.py` | `RunRecord` (các trường ML_SPEC §15); `append_run(record)` vào `reproducibility/runs.json`; `save_predictions(run_id, ...)` vào `artifacts/predictions/` | ML_SPEC §15 |
 | Huấn luyện lại | `training/refit.py` | `refit_full_train(cfg, final_epochs, seed)` | ML_SPEC §10.1 |
 | Đo lường | `evaluation/metrics.py` | `macro_f1`, `per_class_report`, `confusion`, `nll`, `brier`, `ece15_top`, `ece15_q`, `average_precision_any_spam`; `pair_micro_f1`, `pair_macro_f1`, `aspect_f1` | ML_SPEC §1, §16.5 |
@@ -231,7 +236,7 @@ Bảng này giữ giao diện đích cho cả các tuần sau. Trong Week 6, cla
 
 Đường dẫn trong bảng tính từ `src/reviewtrust/`.
 
-**Phạm vi bảng tại 01/11/2026:** các hàng ViSpamReviews, nhóm sản phẩm, hạ tầng dữ liệu, UIT, manifest và công cụ gán nhãn đã có triển khai local. Hàng đo lường mới có `evaluation/metrics.py`; các module calibration/thống kê vẫn là kế hoạch. Các hàng tiền xử lý, mô hình, ứng dụng và thí nghiệm mô tả giao diện phải triển khai, không phải danh sách tính năng đã xong. `data/quality.py`, `data/dedup.py`, `text/informal.py` và các collector Live/Extra vẫn ở tag `archive/pre-rollback-e13f25d`; không có việc nào yêu cầu làm lại collector. `CollectionStopped` chỉ thuộc collector đã lưu trữ, không thuộc `data/errors.py` hiện hành.
+Bảng là giao diện mục tiêu; xem PROJECT_STATUS để biết phần đã triển khai. D07 hiện dùng data/context_audit.py; N03 dùng training/screen.py, được mô tả tại task tương ứng. Các collector và audit lịch sử giữ ở tag archive/pre-rollback-e13f25d; không có việc nào yêu cầu làm lại collector. CollectionStopped thuộc collector đã lưu trữ, không thuộc data/errors.py hiện hành.
 
 ### 4.3 Kiểm thử không cần mạng và GPU
 
@@ -241,7 +246,7 @@ Bảng này giữ giao diện đích cho cả các tuần sau. Trong Week 6, cla
 
 ### 4.4 Quy trình chạy trên Kaggle
 
-Mỗi notebook Kaggle chỉ có bốn khối, không có logic riêng:
+N01/N02 dùng bốn khối dưới đây; logic mô hình nằm trong src/. N03 dùng quy trình trong [hướng dẫn Week 7](WEEK7_HUY_VI.md):
 
 1. **Cài đặt:** notebook tìm đúng một wheel `reviewtrust-*.whl` bên dưới `/kaggle/input` có `requirements-kaggle.txt` và `configs/neural_smoke_v1.yaml` bên cạnh. Gọi `pip install --force-reinstall --no-deps <wheel>` rồi `pip install -r <CODE>/requirements-kaggle.txt`; `CODE` là thư mục chứa wheel thực tế. Xóa các import VietTrust cũ sau khi thay wheel cùng phiên bản. Giữ torch/numpy/pandas có sẵn của Kaggle. Kiểm các phiên bản trong `requirements-kaggle.txt`, CUDA và cả ba tokenizer trước khi fit. Dừng nếu `sklearn.__version__ != "1.9.1"`; phần chia early stopping phụ thuộc phiên bản này (ML_SPEC §5.1, §5.4). Ghi phiên bản thực tế và GPU vào `RunRecord`. Kaggle đọc cache `segmented_v2` của D05, nên không cần Java hoặc `py_vncorenlp` cho N01/N02. Phiên mới cần chạy **Run All** từ đầu.
 2. **Cấu hình:** đọc YAML từ `CODE/configs/`. Tìm đúng một cache dưới `/kaggle/input`, có `raw/` và `manifests/` cùng gốc. `prepare_kaggle_data` khôi phục đúng ZIP nguồn từ commit tác giả nếu Kaggle đã giải nén chúng, rồi kiểm hash. Thiếu hoặc trùng bundle thì dừng. Đặt mode ở một cell. Đầu ra N01/N02 ở `/kaggle/working/viettrust-week6/<BUNDLE_ID>/<MODE>/`; `BUNDLE_ID` là tiền tố SHA-256 wheel. Giữ kết quả bản code cũ riêng biệt và giữ kiểm identity khi chạy tiếp.
@@ -472,6 +477,11 @@ Viết test đủ các ca liệt kê; test Segmenter thật đánh dấu @pytest
 
 #### D07 · Tỉ lệ đủ điều kiện ngữ cảnh · SV1 · MT
 
+**Đã đo local 13/11:** `data/context_audit.py::run_context_audit` và
+`scripts/audit_context.py` cho kết quả tổng hợp ở
+[context_audit.json](../reproducibility/week7/context_audit.json).
+Cả ba backbone đạt E(x)=100%; chưa cần M4_E. Xem [hướng dẫn Week 7](WEEK7_HUY_VI.md).
+
 Tính `E(x)` (DATA_SPEC §10) cho cả ba xương sống trên Train; ghi số vào `decisions.md`. Nếu dưới 100% cho xương sống nào được chọn sau này: thêm `M4_E` (ML_SPEC §6.4). Cùng lúc, tính **phân bố `token_coverage` của mô tả theo từng xương sống** (ML_SPEC §6.2) và ghi tổng hợp vào `reproducibility/`.
 
 #### A03 · Vòng hiệu chỉnh gán nhãn · SV1 + SV2 · TT
@@ -616,7 +626,9 @@ Test: kích thước, masked mean, logit adjustment, resume cho kết quả gi�
 
 **Hoàn tất theo bằng chứng 07/11/2026:** `viettrust-week6-huy.ipynb` ghi đủ năm epoch timing trên CUDA/Tesla T4, không có exception. [D-75](../reproducibility/decisions.md#d-75--n02-measured-cuda-timing-and-target-budget) ghi bảng dự toán, hạn mức do Huy báo và quyết định giữ Target 97 fit. Chưa chọn backbone hoặc đóng G1. Quy trình dưới dùng để tái lập hoặc cập nhật ngân sách.
 
-Trên Kaggle, đo một fold-epoch của M4 với **mỗi** xương sống, một fold-epoch M5 (dùng một cache cửa sổ mô tả **tạm** mã hóa bằng PhoBERT-base chỉ để đo giờ, vì `B*` chưa có) và một epoch I2. Điền bảng sau vào `decisions.md`:
+D-86 đã đo lại đủ năm job trên RTX 3070 Laptop ngày 13/11/2026. [Hồ sơ local](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86) có dự toán N03; chưa xác nhận giờ máy khả dụng hoặc lập lại ngân sách toàn bộ Target trên laptop.
+
+Trên GPU sẽ chạy (Kaggle hoặc local), đo một fold-epoch của M4 với **mỗi** xương sống, một fold-epoch M5 (dùng một cache cửa sổ mô tả **tạm** mã hóa bằng PhoBERT-base chỉ để đo giờ, vì `B*` chưa có) và một epoch I2. Điền bảng sau vào `decisions.md`:
 
 | Khối (ML_SPEC §7.5, §16.7) | Số lần huấn luyện | Epoch trung bình (ước) | Giờ / epoch | Tổng giờ |
 |---|---:|---:|---:|---:|
@@ -632,7 +644,7 @@ Trên Kaggle, đo một fold-epoch của M4 với **mỗi** xương sống, mộ
 | Huấn luyện lại hai xương sống còn lại | 2 | | | |
 | I2 | 11 | | | |
 
-Tổng phải nằm trong hạn mức GPU của **hai tài khoản** trong 6 tuần (tuần 6–11). Nếu thiếu: cắt theo đúng thứ tự ML_SPEC §7.5 và §16.7, ghi lại. Không bao giờ cắt: M5 cùng lưới learning rate của nó, M4 và M5 trên `gcv3_product` với ba seed, seed 13/2026 của M4, đối chứng mô tả xáo (ML_SPEC §7.5).
+Tổng phải nằm trong ngân sách GPU đã xác nhận cho 6 tuần (tuần 6–11): quota của hai tài khoản nếu dùng Kaggle, hoặc thời gian máy local khả dụng. Đo trên phần cứng thực tế theo ML_SPEC §7.5 và §16.7. Nếu thiếu: cắt theo đúng thứ tự đã đăng ký, ghi lại. Không bao giờ cắt: M5 cùng lưới learning rate của nó, M4 và M5 trên `gcv3_product` với ba seed, seed 13/2026 của M4, đối chứng mô tả xáo (ML_SPEC §7.5).
 
 #### A04 · Gán nhãn tập dev VietTrust-Eval · SV1 + SV2 · TT (tuần 6–7)
 
@@ -645,6 +657,12 @@ Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). M�
 ### Tuần 7 (09–14/11) — chọn xương sống, ReviewInsight, các quy tắc
 
 #### N03 · Vòng chọn xương sống · SV1 · TT
+
+**Phần mềm đã chuẩn bị; chưa chạy corpus:** `training/screen.py` cung cấp
+`choose_learning_rate`, `choose_backbone`, `screen_plan` và `run_screen`.
+CLI là `scripts/run_backbone_screen.py`; notebook là `notebooks/kaggle_backbone_screen.ipynb`.
+[Hướng dẫn Week 7](WEEK7_HUY_VI.md) giữ cách đóng gói, ghi readiness và chạy tiếp.
+G1 và ngân sách GPU trên máy sẽ chạy phải đủ trước fit. `SD_L0` dùng SD mẫu (`ddof=1`, D-84).
 
 1. Chạy M4-P, M4-V, M4-B × learning rate `{1e-5, 2e-5, 3e-5}` × 3 fold `cv3_row`, seed 42, loss L0 (27 lần). Áp dụng quy tắc mở rộng biên của ML_SPEC §7.1 nếu rate tốt nhất nằm ở biên.
 2. `choose_learning_rate` và `choose_backbone` (ML_SPEC §7.3 bước 2): PhoBERT-base là mặc định; ứng viên khác chỉ thay khi hơn **trên 0,005** macro-F1 OOF gộp; nếu cả hai đạt, lấy cao hơn, hòa trong 0,005 thì ViSoBERT. Learning rate của mỗi xương sống: cao nhất, hòa thì rate nhỏ hơn.
@@ -1004,6 +1022,6 @@ VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:c
 
 T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng bảng trên có đủ mọi mã việc của ROADMAP trừ T00; không có mã lạ.
 
-**Cập nhật 01/11/2026:** Huy đã hoàn thành phần việc Week 5: D03, D04, bắt đầu B01, chốt D-38 cùng nhóm, kiểm Kaggle GPU/HTTPS và vòng Label Studio năm câu tự viết. PR #85 đã merge phần triển khai; PR #86 đã merge hồ sơ, với CI xanh trên `main` ở `665e725`. Huy cũng xác nhận notebook Kaggle giữ Private. Bằng chứng và giới hạn nằm trong PROJECT_STATUS và `reproducibility/week5/delivery.json`. G0/G1 và toàn bộ B01 vẫn chưa được đánh dấu hoàn thành.
+Trạng thái hoàn thành và bằng chứng theo từng phần việc nằm ở [PROJECT_STATUS](PROJECT_STATUS.md).
 
 Nếu trễ: được lùi D07 và B08 sang tuần 7. Không lùi B02, B03, B07, N02, B11, vì chúng là bằng chứng của G1. Nếu vẫn trễ, cắt theo thứ tự của PROJECT_SPEC §5 và không bao giờ cắt M5.

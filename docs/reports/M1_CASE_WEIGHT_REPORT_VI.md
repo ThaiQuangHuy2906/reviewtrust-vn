@@ -1,5 +1,7 @@
 # VietTrust: lowercase và cân bằng lớp giúp gì cho M1?
 
+> Báo cáo có ngày giữ kết quả tại thời điểm lập. [Trạng thái hiện hành](../PROJECT_STATUS.md) ghi các bước hoàn tất sau đó.
+
 **Báo cáo gửi người kiểm thử — 11/11/2026, D-81.** Đã chạy đủ 64 fold fit trên
 14.284 review Train, 1.637 nhóm sản phẩm, C=2 và seed 42. Không dùng Dev/Test để
 lựa chọn, không fit toàn Train thêm, không thay bundle M1 đang bàn giao.

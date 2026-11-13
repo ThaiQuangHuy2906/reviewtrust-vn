@@ -654,16 +654,228 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Fix F2 to meet PROJECT_SPEC and SYSTEM_SPEC: expose score=1 for an I0 rule hit; retain polarity calculation, pair order and raw evidence offsets. Do not edit the lexicon, rerun Dev selection or rewrite historical metrics.
 - Prepare one C_none full-Train fit for an isolated experimental bundle, using D-81's fixed C=2/seed42 and raw adapter. This is integration preparation, not an extra D-81 quality fit or production promotion. Check prepared/raw export parity with real segmentation and authored Unicode/HTML/case probes. Preserve A, D-81 source snapshots and results. API/web remains outside checkout and G1 pending.
 
-### D-83 ? Authorized GitHub and private integration handoff
+### D-83 — Authorized GitHub and private integration handoff
 
 - Date / owner: 2026-11-11 / Huy explicitly requested pushing the completed local work to GitHub and instructions for Minh. Commit/push the experiment branch; do not merge main or send messages on Huy's behalf.
-- Include the reviewed D-78?D-82 code and aggregate evidence already present in the dirty tree. Preserve frozen artifacts and dated validation snapshots. GitHub branch checks identify the published state; earlier not-pushed/not-CI fields describe their original snapshots.
+- Include the reviewed D-78–D-82 code and aggregate evidence already present in the dirty tree. Preserve frozen artifacts and dated validation snapshots. GitHub branch checks identify the published state; earlier not-pushed/not-CI fields describe their original snapshots.
 - Prepare a private ZIP containing only C_none bundle files and the three pinned segmentation resources. Add an authored-only reference and a no-training CLI check. Verify archive CRC, bundle fingerprints and actual inference after extraction. No corpus, annotation, OOF or row-level keys in this delivery.
+
+### D-84 — Train context audit, N03 preparation and current documentation
+
+- Date / owner: 2026-11-13 / Huy requests D07, N03 preparation, strict review,
+  removal of redundant files and consistent specifications.
+- Authorization and evidence: Huy asks to treat Minh's C_none integration as
+  accepted. Record this as a user confirmation. No application URL or current
+  GPU quota is available. G1 and actual backbone selection remain pending.
+- D07: verify the twelve corpus fingerprints and frozen folds before loading
+  Train. Use all 14,284 rows and the three pinned tokenizers. Report context
+  eligibility, review truncation and L=254/K=4 coverage as aggregates. Memoized
+  descriptions must retain row multiplicities. Fit no model and read no
+  held-out labels. Save resource, source and runtime identities with the audit.
+- N03: implement a separate finite screen on cv3_row, L0, seed 42, the three
+  registered rates/backbones, the single edge expansion of ML_SPEC §7.1, and
+  seeds 13/2026 for the selected recipe. Use pooled OOF scores. The seed SD uses
+  sample SD (`ddof=1`), fixed before any screen result. Require a recorded G1
+  acceptance and a current, sufficient GPU budget before corpus fitting.
+  Reuse the epoch trainer and its inner split. Keep private logits and resume
+  identities; reject conflicting artifacts. Do not run the screen in this
+  preparation while its gate is pending.
+- Verified packaging defect: new Kaggle packages must write their own manifest,
+  not attempt to replace the immutable Week-6 report. Keep all old packages and
+  scientific outputs. This changes packaging bookkeeping, not model behavior.
+- N03 storage: the existing trainer retains weights and optimizer state for
+  every epoch. Add an opt-in latest/best retention policy for N03, after each
+  checkpoint transaction commits. Preserve the default for existing callers.
+  After an N03 fold result and its logits pass integrity checks, remove only
+  that fold's temporary checkpoints and retain their final hash in the record.
+  N03 does not need these weights for Test; ML_SPEC §17.2's seed-42 group-CV
+  models remain mandatory and are outside this cleanup.
+- Specification corrections: M3 uses the fixed recipe in ML_SPEC §4.2, with no
+  C search. Tone normalization and segmentation apply only to PhoBERT in §6.1.
+  These clarifications follow DATA_SPEC §9.1 and existing consumers. Dataset
+  fingerprint mismatches stop work; they do not authorize changing frozen facts.
+  Correct the classical budget to the implemented 112 fold jobs (10 constant
+  M0 jobs and 102 other fits). Define SD_L0 as sample SD, ddof=1, before N03.
+  Remove the verbatim corpus-row illustration from DATA_SPEC §3 while retaining
+  its preprocessing conclusion, as AGENTS prohibits public raw rows.
+- D07 review found that membership in all_special_ids misclassified 42 PhoBERT
+  reviews as unusable. Authored emoji probes and the installed pinned tokenizer
+  show that unknown IDs occupy content positions (mask 0) in the existing adapter.
+  Define usability by the tokenizer's special_tokens_mask, as existing pooling
+  does; keep unknown-only inputs and report their count. This corrects the audit,
+  not the trainer or corpus. Preserve both preliminary audits and their executed
+  source privately, then rerun the corrected label-free audit to a new report.
+- Documentation: PROJECT_STATUS controls current evidence and blockers. Specs
+  keep contracts, not repeated dated progress logs. Remove obsolete operational
+  instructions from current guides; preserve dated decisions, published files
+  and experiment snapshots. Repair encoding damage without changing meaning.
+- Cleanup: inspect references and resolved workspace paths before deletion.
+  Remove only proven disposable copies or generated build/check files; preserve
+  source data, annotations, bundles, resources, experiment evidence and frozen
+  identities. Record actual deleted paths/counts and retained artifacts.
+- Results, 2026-11-13: D07 covers all 14,284 Train rows. E(x)=100% for all three
+  backbones; no M4_E is required by this measurement. Review truncation is
+  5/14,284 for PhoBERT, 29/14,284 for ViSoBERT and 45/14,284 for BamiBERT; none
+  triggers the >1% head+tail condition. Row-weighted mean description coverage
+  is 0.994821500144857 / 0.9310519834713363 / 0.9874694788587716 in that order.
+  All reviews have content positions; 42 PhoBERT reviews contain only unknown
+  IDs, retained without relabeling or deletion. No model fitting or held-out
+  label access occurred. The final aggregate report is
+  `reproducibility/week7/context_audit.json`; B*, rate and SD_L0 remain pending.
+- Delivery: N03 code, clean notebook and private local archives are prepared.
+  No upload, N03 corpus fit, commit/push, deployment or gate acceptance is claimed.
+  `reproducibility/week7/validation.json` records checks and preservation.
+  Cleanup removed 94 verified files (34,340,177 bytes). Directory deletion was
+  blocked by automatic approval review; empty directories remain. The retained
+  D83 ZIP exactly reproduces the removed 12-file extraction copy.
+
+### D-85 — Isolated laptop CUDA environment and authored-input feasibility
+
+- Date / owner: 2026-11-13 / Huy authorizes preparing local GPU execution and
+  checking feasibility after the laptop-versus-Kaggle discussion. Preserve the
+  uncommitted D-84 work, the CPU environment and all scientific artifacts.
+- Hardware preflight: Ryzen 7 6800H, RTX 3070 Laptop GPU with 8,192 MiB VRAM,
+  compute capability 8.6 and NVIDIA driver 621.01. The CPU environment contains
+  torch 2.15.0+cpu. The official cu132 index lists torch 2.15.0+cu132 for this
+  Python/platform. Use a separate `.venv-gpu`; do not change the driver or CPU
+  lock. Derive a private GPU install file from `requirements.lock`, replacing
+  only its CPU index and torch build, and record the resulting file and install.
+- This is an infrastructure check. Use authored or synthetic inputs only,
+  exact pinned pretrained backbones, the existing heads and trainer. Do not
+  read corpus data, fit N03, select B*, tune a rate, or use Dev/Test labels.
+  G1 and subsequent scientific gates remain unchanged.
+- Platform clarification: CUDA training may use Kaggle or a verified local
+  NVIDIA GPU. Measure a fold-epoch on the intended execution hardware before
+  committing to a corpus budget. Compare the resulting estimate with current
+  Kaggle quota or explicitly recorded local availability. Include evaluation,
+  checkpoint overhead and contingency. Keep all fit counts, seeds, selection
+  rules and cut order. The existing readiness account field identifies the
+  GPU provider account or the local owner/machine; do not invent available
+  hours. A short synthetic probe cannot satisfy the full budget requirement.
+- Measurement plan, fixed before timing: seed 42, L0 and learning rate 2e-5;
+  M4 for all three backbones, then M5 and I2 feasibility on each. Use sequence
+  lengths 128 and 256, effective batch 16, physical batch 4 with accumulation
+  4. These are capacity probes, not a change to N03's physical batch 16.
+  Run two warmup updates and five measured updates per condition, using
+  identical synthetic inputs within a condition. Time synchronized updates
+  with perf_counter_ns. Record every sample and peak CUDA allocated/reserved
+  bytes, GPU load/temperature, versions, parameter counts and source hashes.
+  Exclude downloads/model loading from update timing. Stop a failed condition
+  and report it; do not silently shorten sequences or discard slow samples.
+  Also check N03's unchanged physical batch 16 at length 256 for each M4
+  backbone, with the same two warmups and five samples. Do not infer that the
+  two batch layouts produce identical training trajectories.
+- Check the existing trainer's checkpoint/resume path on authored M4 inputs
+  with a real pinned backbone. Compare uninterrupted and interrupted runs
+  with the same schedule and seed; record observed equality or differences.
+  Keep checkpoints private and separate from corpus outputs.
+- Public evidence contains aggregate measurements only. Keep the harness,
+  generated requirements and installation logs under `artifacts/local_gpu_d85/`.
+  No commit, push, upload, deployment or gate acceptance is part of this work.
+- Diagnostic addendum after initial probe evidence: BamiBERT/M4/256 and
+  PhoBERT/M5/256 have finite loss but an AMP-skipped optimizer update, with
+  GradScaler changing 65,536 to 32,768. The original five-update criterion is
+  not met. Preserve those results. Hypothesis: the default scaler needs more
+  observed steps to settle for this synthetic input. For this signature only,
+  run a separate diagnostic with ten warmup attempts and five measured updates,
+  keeping the seed, input, model, initial scaler and optimizer unchanged.
+  Compare the shared initial loss/update/scale sequence with the original and
+  report all skipped steps. Do not replace the initial measurements, change
+  the production trainer, or interpret a passing diagnostic as a corpus result.
+- Results: installed torch 2.15.0+cu132 in the isolated environment; CUDA math
+  and pip dependency checks passed. Of 21 initial conditions, 18 met the five
+  measured-update criterion, including all three M4 batch-16/256-token cases.
+  Their measured median update times are 0.1567871 / 0.1476721 / 0.1491301 s
+  for PhoBERT / ViSoBERT / BamiBERT. Peak allocated memory is about
+  3.27 / 2.85 / 2.90 GiB. These are synthetic updates, not fold-epoch timings.
+- The three separate AMP diagnostics reproduce their common initial sequence
+  exactly. Each then records five complete updates after ten warmup attempts.
+  BamiBERT/M4/256 and BamiBERT/M5/128 skip one warmup update and settle at scale
+  32,768 in the measured window. PhoBERT/M5/256 skips two and uses scale 16,384.
+  No production change was required. Retain the initial non-passing records.
+- Resume: an uninterrupted three-epoch M4/PhoBERT fit and a run interrupted
+  after epoch one have exactly equal loss/update histories and logits (maximum
+  absolute difference 0). Epoch-one, epoch-three and best-weight hashes match.
+  This uses 32 fitting, 8 stopping and 8 scoring synthetic inputs only.
+- Evidence: `reproducibility/week7/local_gpu.json` and
+  `reproducibility/week7/local_gpu_validation.json`. Full local corpus timing,
+  available training hours, G1 and N03 remain pending. D-84 evidence stays
+  unchanged, and no commit/push or external upload occurred.
+
+### D-86 — Registered N02 timing on the local CUDA machine
+
+- Date / owner: 2026-11-13 / Huy asks to continue after D-85. Preserve the dirty
+  checkout, both Python environments, prior bundles and D-84/D-85 evidence.
+- Rechecked origin and recent pull requests. Main remains at 8cdd426 and the
+  experiment branch at 7084b19. No application slice or public URL is present
+  in the checked remote work. Keep G1 acceptance and N03 selection pending.
+- Gate interpretation: PROJECT_SPEC §10 includes first backbone timings in
+  G1 evidence and prohibits neural HPO before G1. The fixed N02 timing run is
+  a G1 preparation task, not HPO. D-85's current guide placed local corpus
+  timing after G1 too broadly. Correct that instruction; do not change the
+  controlling gate or infer G1 from the user's integration confirmation.
+- Execute the existing finite N02 plan in a new private directory on the
+  verified RTX 3070 Laptop: M4 with the three pinned backbones, M5/PhoBERT and
+  I2/PhoBERT, one measured epoch each. Keep seed 42, L0, rate 2e-5, batch 16,
+  accumulation 1, the full max-10-epoch schedule and the registered partitions.
+  M5/I2 use temporary timing backbones, not selected B*. Do not compare model
+  quality, run a grid, calibrate, or read ViSpamReviews Dev/Test or UIT Test labels.
+  I2 uses official UIT Train/Dev as the existing N02 protocol permits.
+- Verify all twelve source hashes, four manifests and the D05 cache before
+  corpus parsing/fitting. Use cached pinned resources and the separate CUDA
+  environment. Do not change data, labels, public recipes or the trainer.
+- Measurements: keep the existing trainer's synchronized epoch timers, which
+  include training and stopping evaluation. Record model/setup/checkpoint,
+  tokenization/cache preparation and total elapsed time separately. Observe
+  peak CUDA allocated/reserved bytes and hardware telemetry for each job.
+  Use four CPU threads and two interop threads, recorded in the local wrapper.
+  A single N02 epoch is one sample per job; no variance or sustained-throughput
+  claim follows from it. Preserve partial artifacts on any failure; stop rather
+  than silently change batch, precision, schedule or input.
+- Budget calculation fixed before results: show N03 with 33 and 42 fits at
+  5 and 10 epochs; for each grid/edge fit use its measured backbone timing,
+  and for the six additional-seed fits use the slowest measured M4 timing
+  until B* is selected. Include observed preparation and checkpoint costs
+  conservatively, then show a separate 25% planning reserve. This reserve is
+  a policy assumption, not a confidence interval. Do not invent local available
+  hours or mark the readiness budget accepted.
+- The current readiness file may receive the measured estimate, local machine
+  identity and estimate timestamp. Keep available_hours unknown and G1 false.
+  Historical validation snapshots continue to describe their earlier bytes.
+- Budget arithmetic: for backbone b and E epochs, use
+  cost_b(E) = preparation_b + E * (epoch_b + setup_and_checkpoint_b).
+  Repeating the full mixed setup/checkpoint overhead each epoch is deliberately
+  conservative because the existing timer does not separate those costs.
+  The 33-fit case is 9 * sum_b(cost_b) + 6 * max_b(cost_b); the 42-fit case uses
+  12 instead of 9. Add the observed common runner overhead once, then apply the
+  25% reserve. Actual N03 may reuse tokenization and load the model once per fit;
+  these estimates neither assume that saving nor establish a guaranteed ceiling.
+- Record aggregate results and updated current instructions. Keep original
+  Kaggle timings and synthetic D-85 probes as dated evidence. No commit/push,
+  deployment, external message or N03 corpus fit is authorized by this timing task.
+
+- Results: all five fixed jobs completed in 1,344.5555 seconds, including
+  preparation and checkpoint work. Train plus stop epoch seconds were
+  56.4317 / 61.8625 / 57.5598 for M4/PhoBERT, ViSoBERT and BamiBERT;
+  56.5071 for M5/PhoBERT and 48.1169 for I2/PhoBERT. The temporary M5 cache
+  encoded 3,402 windows from 1,637 descriptions in 767.9259 seconds.
+  Each job made optimizer updates; AMP skipped 5/1/4/5/0 attempts respectively.
+  No OOM or execution exception occurred. One epoch does not estimate variance.
+- N03 planning hours with 25% reserve: 33 fits at 5/10 epochs need 4.3288/8.1520
+  hours; 42 fits need 5.4858/10.3294 hours. Five epochs is an early-stopping
+  scenario, not a reduced maximum. The full Target budget remains unvalidated
+  on local hardware. Available local hours remain unknown; G1 is false and
+  N03 fits are zero. Neither B* nor the I2 backbone was selected.
+- Evidence: [local timings and arithmetic](week7/local_timing.json),
+  [verification and preservation](week7/local_timing_validation.json), and
+  [operating guide](../docs/LOCAL_GPU_VI.md). Current N02 instructions now use
+  measured hardware and Kaggle quota or local availability under ML_SPEC §7.5.
+  All four controlling specifications, source, tests and training configs are
+  unchanged in D-86. Existing dirty work and dated evidence are preserved.
 
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).
-- ROADMAP D07: context-eligibility count `E(x)` after preprocessing.
 - License fallback for ViSoBERT (DATA_SPEC §11): record it at G2 if `B*` is ViSoBERT and there is no confirmation for public serving.
 - ROADMAP N03 and N13: the selected ReviewGuard backbone `B*` and the I2 backbone, with their learning rates and screen tables.
 - ROADMAP N10: M5 promotion decision with the numbers of ML_SPEC §7.4.

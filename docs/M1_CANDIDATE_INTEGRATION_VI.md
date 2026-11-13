@@ -1,6 +1,6 @@
 # D-82 — sửa lỗi và chuẩn bị kiểm tích hợp C_none
 
-**B?n giao GitHub, D-83:** Huy ?? cho ph?p commit/push branch `experiment/m1-lowercase`. [G?i v? h??ng d?n g?i Minh](MINH_C_NONE_HANDOFF_VI.md) c? l?nh ki?m bundle, reference s?u c?u t? vi?t v? m?u k?t qu? c?n tr?. CI c?a branch theo GitHub; k?t qu? local kh?ng thay ki?m API/web c?a Minh.
+**Hồ sơ D-82 ngày 11/11/2026.** D-83 đã bàn giao code qua GitHub; [hướng dẫn gửi và kiểm local](MINH_C_NONE_HANDOFF_VI.md) giữ gói chuyển riêng. [PROJECT_STATUS](PROJECT_STATUS.md) phân biệt kiểm local, CI và xác nhận tích hợp mới hơn.
 
 Ngày 11/11/2026. Huy cho phép sửa tiếp sau D-81 và chuẩn bị C_none làm bản thử
 riêng. Đã sửa F2/F3; đã tạo một bundle experimental. Đây không là lựa chọn
@@ -68,7 +68,7 @@ vào đường canonical; onboarding vẫn sao chép manifest frozen theo data/R
 
 ## 4. Checklist Minh/Huy còn phải kiểm trên ứng dụng
 
-Mã API/web nằm ngoài checkout; các mục này chưa được nghiệm thu:
+Checklist tại thời điểm D-82; mã API/web nằm ngoài checkout. Xác nhận mới hơn theo PROJECT_STATUS:
 
 - Dùng `load_experimental`, gọi `predict_raw` trên raw text; không lowercase
   chung trước adapter và không đưa văn bản đã tách từ vào API raw.
@@ -93,7 +93,7 @@ Minh phụ trách API/web/URL; nhóm xác nhận G1, A04 chung và B06 theo stat
 Ruff qua. PyJNIus vẫn in diagnostic Windows access violation khi khởi tạo JVM;
 full pytest chạy hết, exit 0. Lượt focused qua 59 test nhưng redirect stderr của
 PowerShell báo native error; lấy full pytest trực tiếp làm bằng chứng exit code.
-Không tuyên bố không còn lỗi; API/web ngoài checkout chưa kiểm và chưa có CI mới.
+Đây là snapshot kiểm D-82. CI D-83 và trạng thái D-84 theo PROJECT_STATUS; API/web ngoài checkout chưa được kiểm độc lập.
 
 Đã rà lại 45 Markdown theo dõi và tài liệu D-81 theo ảnh hưởng; đồng bộ đầu mối
 status/roadmap/plan, README, data/model/preprocessing/Week 6 guides và CHANGELOG.

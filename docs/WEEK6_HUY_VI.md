@@ -1,14 +1,14 @@
 # Week 6 — phần của Huy và cách bàn giao
 
-**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
-
-**Bổ sung 11/11, D-81:** đã sửa lỗi export phát hiện ở [snapshot D-80](REVIEW_AND_UPGRADE_PLAN_VI.md). [Nghiên cứu case/weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md) có runner, contract experimental và kiểm đối chứng riêng. Dùng hướng dẫn đó cho kết quả và lệnh hiện hành; không chạy lại export đè bundle A. Các việc Week 6, A04 và điều kiện bàn giao bên dưới giữ nguyên.
-
-Đối chiếu ngày 10/11/2026 trên nhánh local `feature/week-six-reviewguard`. Lịch, phân công và điều kiện hoàn thành theo [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) và [ROADMAP](ROADMAP.md). Bằng chứng nằm trong [checklist Week 6](../reproducibility/week6/README.md). Các lệnh dưới dùng Terminal **Command Prompt (CMD)** của VS Code tại thư mục gốc repo. Ngày 10/11 thuộc Week 7 theo lịch; tài liệu này hướng dẫn hoàn tất phần còn lại của Week 6 và A04 theo lịch Week 7.
+Hướng dẫn này giữ quy trình Week 6 và bằng chứng đã có ngày.
+Dùng [PROJECT_STATUS](PROJECT_STATUS.md) cho trạng thái hiện hành và
+[Week 7](WEEK7_HUY_VI.md) cho bước tiếp theo của Huy.
+Các lệnh dùng Terminal **Command Prompt (CMD)** tại thư mục gốc repo.
+Phân công và điều kiện hoàn thành theo [ROADMAP](ROADMAP.md).
 
 ## 1. Kết quả đã chuẩn bị
 
-- Bổ sung 11/11 theo D-78/D-79: [thí nghiệm lowercase M1](M1_LOWERCASE_EXPERIMENT_VI.md) có kết quả Train OOF A/B/C và [báo cáo gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md). Giữ M1 C=2 đã bàn giao; C là ứng viên cho thay đổi riêng sau khi Huy/người tích hợp duyệt. Không chạy lại export hoặc thay bundle khi dùng hướng dẫn này. Thí nghiệm không là điều kiện đóng Week 6.
+- Các nghiên cứu case/weight là phần bổ sung sau Week 6. Bundle C_none riêng và cách kiểm hiện hành ở [hướng dẫn bàn giao](MINH_C_NONE_HANDOFF_VI.md); không xuất đè bundle A.
 
 - B01: các hàm đánh giá và kiểm thống kê đã có test bằng dữ liệu giả.
 - D06: tám hình EDA Train trong `docs/figures/`; notebook `notebooks/eda_train.ipynb` không lưu output riêng tư.
@@ -79,7 +79,7 @@ Lệnh import mặc định ghi `data/annotations/calib.SV1.jsonl` và từ ch�
 
 **Lượt hiện tại đã hoàn tất và giữ hồ sơ:** `viettrust-week6-huy.ipynb` chứa đủ năm số đo N02 trên CUDA/Tesla T4, không có exception. D-75 đã ghi ngân sách. Gói JSON gốc đã tải vào `artifacts/week6/kaggle/` và kiểm đủ 12 file. Không cần chạy lại hoặc tải ZIP checkpoint/cache timing. Các bước sau dùng khi tái lập.
 
-Hai archive riêng tư được chuẩn bị local bằng `scripts/prepare_kaggle.py` sau khi build wheel. Đầu ra ở `artifacts/week6/kaggle/`; báo cáo hash ở `reproducibility/week6/kaggle_package.json`. Công cụ không upload.
+Gói Week 6 gốc nằm ở `artifacts/week6/kaggle/`; `reproducibility/week6/kaggle_package.json` là snapshot bất biến của gói đó. Khi tạo gói mới, `scripts/prepare_kaggle.py` ghi `manifest.json` vào thư mục output mới và không sửa snapshot Week 6. Cách đóng gói N03 theo hướng dẫn Week 7. Công cụ không upload.
 
 1. Cập nhật Dataset **Private** `viettrust-code` bằng `artifacts/week6/kaggle/viettrust-code.zip` bản D-74. Giữ Dataset `viettrust-data` hiện có. Lần đầu mới cần tạo cả hai Dataset từ hai archive cùng tên.
 2. Nhập `notebooks/kaggle_reviewguard_cv.ipynb` vào notebook Kaggle. Bản mẫu mặc định `smoke` để tái lập N01; đặt `MODE = "timing"` tại cell cấu hình khi cần tái lập N02. Giữ bản xuất có kết quả `viettrust-week6-huy.ipynb` làm bằng chứng.
@@ -97,7 +97,7 @@ Archive data chứa các byte nguồn đã kiểm hash, gồm cả tập held-ou
 
 ## 5. Phần còn thiếu để đóng Week 6
 
-Phần kỹ thuật riêng của Huy (B01, B02/B03, D06, N01/N02) đã có bằng chứng hoàn tất; JSON gốc N02 đã lưu và kiểm. A03 và lượt dev A04 của Huy cũng đã hoàn tất. A04 chung cần bộ SV2, agreement trước thống nhất và bộ adjudicated theo lịch tuần 7. B06 là việc chung, chưa có xác nhận đã nộp. D07 có thể sang tuần 7 theo lịch. B07/B08 của Minh đã merge qua PR #90; còn B04/B05 (API/web) và B11 (URL Cloud Run). Gói M1 ở mục 1 là đầu vào bàn giao cho các việc ứng dụng.
+Phần kỹ thuật riêng của Huy (B01, B02/B03, D06, N01/N02) đã có bằng chứng hoàn tất; JSON gốc N02 đã lưu và kiểm. A03 và lượt dev A04 của Huy cũng đã hoàn tất. A04 chung cần bộ SV2, agreement trước thống nhất và bộ adjudicated theo lịch tuần 7. B06 là việc chung, chưa có xác nhận đã nộp. D07 đã đo ngày 13/11; kết quả ở hướng dẫn Week 7. B07/B08 của Minh đã merge qua PR #90; còn B04/B05 (API/web) và B11 (URL Cloud Run). Gói M1 ở mục 1 là đầu vào bàn giao cho các việc ứng dụng.
 
 Bản nháp [báo cáo tiến độ 1](progress/PROGRESS_WEEK6_VI.md) có kết quả Train thật và các ô đang chờ. Hai người bổ sung phần còn thiếu, xác nhận G0/G1 theo hợp đồng và nộp B06. Các kiểm local và bản nháp không tự xác nhận gate, CI, merge, triển khai hoặc đã nộp báo cáo.
 

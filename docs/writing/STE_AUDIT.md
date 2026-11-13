@@ -575,10 +575,64 @@ Báo cáo tách Macro-F1 OOF gộp khỏi mean/SD fold, class recall khỏi fals
 Tiếng Việt theo mục 10; tiếng Anh mới trong code, README, ML_SPEC, model guide,
 CHANGELOG và D-81 mang nhãn `STE-INSPIRED`. Không tuyên bố đã chứng nhận STE đầy đủ.
 
-## 31. S?a facts/I0 v? chu?n b? t?ch h?p ? D-82
+## 31. Sửa facts/I0 và chuẩn bị tích hợp — D-82
 
-R? 45 Markdown theo d?i c?ng h??ng d?n D-81/D-82 theo ?nh h??ng. T?ch snapshot D-81 kh?i tr?ng th?i s?a F2/F3 m?i; gi? s?, hash, owner v? gate. B? sung h??ng d?n bundle experimental, kh?ng coi fit to?n Train l? ??nh gi? ch?t l??ng. Ti?ng Vi?t theo m?c 10; ti?ng Anh m?i l? STE-INSPIRED.
+Rà 45 Markdown theo dõi cùng hướng dẫn D-81/D-82 theo ảnh hưởng. Tách snapshot
+D-81 khỏi trạng thái sửa F2/F3 mới; giữ số, hash, owner và gate. Bổ sung hướng dẫn
+bundle experimental, không coi fit toàn Train là đánh giá chất lượng. Tiếng Việt
+theo mục 10; tiếng Anh mới là `STE-INSPIRED`.
 
-## 32. B?n giao GitHub v? g?i ri?ng ? D-83
+## 32. Bàn giao GitHub và gói riêng — D-83
 
-R? c?c Markdown hi?n h?nh theo ?nh h??ng b?n giao. H??ng d?n Minh ch? r? file g?i, l?nh th?c t? v? k?t qu? c?n tr?; ph?n bi?t code GitHub, bundle ri?ng v? ki?m API c?n ch?. Gi? snapshot D-78?D-82 theo ng?y, s?/hashes v? owner. Ti?ng Vi?t theo m?c 10, ti?ng Anh m?i STE-INSPIRED.
+Rà các Markdown hiện hành theo ảnh hưởng bàn giao. Hướng dẫn Minh chỉ rõ file
+gửi, lệnh thực tế và kết quả cần trả; phân biệt code GitHub, bundle riêng và kiểm
+API còn chờ. Giữ snapshot D-78–D-82 theo ngày, số/hash và owner. Tiếng Việt theo
+mục 10, tiếng Anh mới `STE-INSPIRED`.
+
+## 33. D07, chuẩn bị N03 và giảm trạng thái trùng — D-84
+
+Ngày 13/11/2026. Gom trạng thái vào PROJECT_STATUS; hướng dẫn thao tác Week 7
+dẫn tới bằng chứng D07 và readiness N03. Specs giữ hợp đồng, bỏ nhật ký triển khai
+trùng lặp. Sửa hai câu về M3/tone theo consumer và hợp đồng dữ liệu; ghi rõ số job
+classical, SD mẫu và định nghĩa token nội dung trong D-84. Không thay hash dữ liệu,
+fold, fixture quyết định, seed, nhãn, phân công hoặc thứ tự gate.
+
+Chuyển prompt D-81 và kế hoạch D-80 vào lịch sử, sửa liên kết; giữ số kiểm và kết
+quả cũ. Khôi phục dấu tiếng Việt ở mục 31–32 và bảng coverage D-81; không đổi
+kết quả hoặc trạng thái lịch sử của các snapshot đó.
+Danh mục Markdown và kiểm cuối ở [validation.json](../../reproducibility/week7/validation.json).
+Rà theo ảnh hưởng và nội dung liên quan, không tuyên bố audit mọi dependency.
+Tiếng Việt theo mục 10; tiếng Anh mới là `STE-INSPIRED`, chưa chứng nhận STE đầy đủ.
+
+## 34. Môi trường GPU laptop và giới hạn số đo — D-85
+
+Ngày 13/11/2026. Phân biệt môi trường CPU và CUDA, phép kiểm tổng hợp với fit
+corpus, quota Kaggle với thời gian máy local khả dụng. ML_SPEC §7.5/§16.7 giữ
+số fit và quy tắc cắt; yêu cầu số đo trên GPU sẽ chạy. Không chuyển timing Tesla
+T4 thành bằng chứng RTX 3070. Giữ snapshot D-84 và các hồ sơ có ngày.
+Tài liệu hiện hành dẫn đến LOCAL_GPU_VI và bằng chứng riêng của D-85. Tiếng Việt
+theo mục 10; tiếng Anh mới là `STE-INSPIRED`. Các spec dữ liệu, hành vi sản phẩm
+và runtime phục vụ không đổi trong D-85.
+
+## 35. N02 trên laptop, dự toán và điều kiện G1 — D-86
+
+Ngày 13/11/2026. Rà các Markdown theo ảnh hưởng của số đo mới. Sửa hướng dẫn
+đặt mọi timing corpus sau G1: PROJECT_SPEC §10 cho N02 chuẩn bị bằng chứng G1,
+còn N03 HPO vẫn chờ G1. Đồng bộ hướng dẫn ngân sách Kaggle/local với ML_SPEC
+§7.5; giữ nguyên bốn đặc tả trong đợt D-86.
+
+Phân biệt năm job N02 một epoch với N03 chưa chạy; số đo với dự toán; dự toán
+với giờ máy khả dụng. Ghi rõ kịch bản năm epoch không đổi tối đa mười epoch,
+25% là dự phòng kế hoạch, ngân sách Target toàn bộ còn chờ đo trên laptop.
+Giữ hồ sơ D-84/D-85 và Kaggle theo ngày. Bằng chứng và hash Markdown ở
+[kiểm D-86](../../reproducibility/week7/local_timing_validation.json).
+Tiếng Việt theo mục 10; tiếng Anh mới là `STE-INSPIRED`.
+
+## 36. Tích hợp main và dọn file tạm — 14/11/2026
+
+Rà Markdown theo ảnh hưởng bàn giao toàn bộ công việc. PROJECT_STATUS phân biệt
+lần tích hợp hiện tại với snapshot D-84–D-86; hướng dẫn C_none dùng `main`.
+Giữ nguyên nội dung báo cáo đã kiểm, số liệu, phân công, gate và hồ sơ lịch sử.
+Ghi đúng số file tạm đã xóa; không coi thư mục dữ liệu hoặc thí nghiệm là file rác.
+Tiếng Việt theo mục 10; tiếng Anh mới trong CHANGELOG và chỉ mục bằng chứng là
+`STE-INSPIRED`, chưa được chứng nhận tuân thủ STE đầy đủ.

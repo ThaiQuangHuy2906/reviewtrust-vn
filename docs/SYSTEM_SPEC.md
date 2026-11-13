@@ -1,8 +1,9 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. Runtime behavior remains a design contract. D05 is merged. B01, Train EDA and classical CV have local evidence. A private uncalibrated M1 array handoff is available for G1 integration. Neural code has synthetic CPU tests. Huy's exported notebooks record a completed Kaggle smoke fold and five N02 timings; D-75 records the budget. There is no serving implementation, product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23.
 
-Minh's B07/B08 code and UIT Dev results were merged through PR #90 on 2026-11-09. This baseline completion does not establish a serving model, an API or a deployment.
+This is the runtime design contract. [PROJECT_STATUS](PROJECT_STATUS.md) distinguishes
+implemented components, local checks, user confirmations and deployment evidence.
 
 This file controls runtime, API, UI, testing and deployment behavior.
 
@@ -34,7 +35,7 @@ Only one ReviewGuard probability source answers a request. A failure in M5 retur
 
 ### 1.1 Repository layout
 
-The tree describes the target layout. Week-6 local work adds evaluation utilities, classical models/CV, neural models and training/timing runners, EDA and two clean notebooks. The web application, serving implementation and Dockerfile remain planned. Use PROJECT_STATUS to distinguish local tests, corpus runs, GPU runs and merged work.
+The tree describes the target layout, not a file inventory. Refer to PROJECT_STATUS for implemented components and verified behavior.
 
 ```text
 reviewtrust-vn/
@@ -56,9 +57,9 @@ reviewtrust-vn/
 ├── web/                     # index.html (product report), review.html, batch.html, model.html, about.html, css/, js/, vendor/, templates/
 ├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml; annotation.yaml; present: live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
 ├── notebooks/               # Kaggle notebooks that only call src/
-├── scripts/                 # present: facts, check_backbones, collect_live, make_folds, annotation_export/import, agreement, presegment, validate_docs; planned: build_bundle, smoke_test; earlier collectors, audits and EDA remain archived
+├── scripts/                 # data verification, EDA, annotation I/O, experiment runners, packaging and validation
 ├── tests/                   # unit, api, e2e
-├── reproducibility/         # present: facts, DATA_AUDIT.json, CANDIDATE_POOLS.json, folds.md, decisions.md, week4/, week5/, week6/, agreement, runs, metrics; later freeze, release
+├── reproducibility/         # aggregate facts, decisions, fold hashes, dated validation, metrics, freeze and release records
 ├── docs/annotation/         # VietTrust-Eval annotation guideline (present)
 ├── Dockerfile  pyproject.toml  requirements.lock
 └── data/ models/            # git-ignored

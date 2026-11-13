@@ -1,5 +1,7 @@
 # Báo cáo tiến độ 1 — bản nháp Week 6
 
+> Báo cáo có ngày giữ kết quả tại thời điểm lập. [Trạng thái hiện hành](../PROJECT_STATUS.md) ghi các bước hoàn tất sau đó.
+
 Ngày lập: 07/11/2026; đồng bộ 10/11/2026. VietTrust 4.2.0. Thành viên: Thái Quang Huy và Nguyễn Văn Minh.
 
 **Trạng thái: bản nháp, chưa ghi nhận đã nộp.** Mẫu nội dung theo [DELIVERABLES §3](../DELIVERABLES.md#3-báo-cáo-tiến-độ). Đã có bằng chứng N01/N02 Kaggle, ngân sách D-75, kết quả ReviewInsight của Minh và lượt A04 SV1 của Huy. URL ứng dụng và nghiệm thu nhóm còn chờ.

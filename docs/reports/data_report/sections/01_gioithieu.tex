@@ -1,0 +1,61 @@
+\section{Problem overview}
+\label{sec:intro}
+VietTrust aims to summarize opinions about a product from Vietnamese reviews.
+A product page can contain opinions about quality, delivery praise, advertising,
+or strings with little information. Combining all praise and criticism can
+therefore distort a summary about the product. We develop ReviewGuard to
+classify spam under the ViSpamReviews label scheme. ReviewInsight then
+identifies aspects and sentiment in reviews.
+Product descriptions and categories provide context for the ReviewGuard study.
+They do not independently verify whether a reviewer purchased the product.
+M4 uses only review text. M5 also uses the product description and category
+to test the value of context.
+
+Three concepts have distinct meanings. \textbf{Spam} follows the corpus
+annotation guidelines. \textbf{Sentiment} expresses an attitude toward an aspect.
+\textbf{Product relevance} indicates whether a review concerns the specified
+product. Delivery praise can be useful without describing product quality.
+A fluent review can also concern a different product. ReviewGuard does not
+verify review authenticity with certainty. Its \nos{} probability is not a
+probability of product relevance.
+
+ReviewGuard assigns one of the four classes in Table~\ref{tab:labels}.
+ReviewInsight predicts a set of \code{ASPECT#POLARITY} pairs. Ten aspects and
+three polarities define 30 binary labels. A comment can mention several aspects,
+including multiple polarities for one aspect. Spam data and aspect data thus
+serve different purposes. Additional annotations within the product domain
+support evaluation of aspects, relevance, and aggregation. Recently collected
+reviews support evaluation of change over time.
+
+\begin{table}[htbp]
+\centering
+\caption{The four ViSpamReviews labels under the authors' guidelines. These labels do not verify purchase transactions.}
+\label{tab:labels}
+\begin{tabularx}{\linewidth}{P{2.2cm}Y}
+\toprule
+Label & Meaning in the corpus\\
+\midrule
+NO-SPAM & A normal opinion about the product.\\
+SPAM-1 & Content identified as fake or misleading under the guidelines, including praise, criticism, or promotion that does not reflect the product.\\
+SPAM-2 & Opinions only about the brand, manufacturer, seller, or delivery.\\
+SPAM-3 & Content that is not a product opinion, such as meaningless strings or material unrelated to reviewing.\\
+\bottomrule
+\end{tabularx}
+\nguon{The original ViSpamReviews annotation guidelines~\cite{vispam2022}.}
+\end{table}
+
+In the system design, ReviewGuard sends its output to a router.
+ReviewInsight analyzes retained reviews, and MatchGate checks product relevance.
+The aggregator produces claims through fixed templates and counts.
+The system separates service opinions from product opinions. It produces
+neither a product quality score nor a generated free-text summary.
+This report examines the data foundation of that design, rather than model
+accuracy.
+
+\textbf{Evidence scope.} The report reflects project evidence available on
+13 November 2026. New exploratory data analysis (EDA) uses only Train from
+the two corpora. Structural Dev/Test statistics, Live statistics, and overlap
+results come from existing aggregate records. No new held-out labels were
+opened for analysis. The report distinguishes author statistics, project
+measurements, and pending annotations. The source package includes a requirement
+map, evidence references, and reproduction commands.

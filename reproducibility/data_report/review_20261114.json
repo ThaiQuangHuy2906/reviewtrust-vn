@@ -1,0 +1,679 @@
+{
+  "reviewed_on": "2026-11-14",
+  "evidence_cutoff": "2026-11-13",
+  "scope": "Detailed review, correction and authorized GitHub publication of the English Data report. No scientific gate closure or course submission.",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P2",
+      "confidence": "high",
+      "location": "docs/reports/data_report/references.bib:uit2021",
+      "failure_path": "ACL exported metadata reorders author names differently from the paper PDF; the report reproduces those incorrect names.",
+      "evidence": "https://aclanthology.org/2021.paclic-1.34.pdf, page 1; compared with ACL HTML BibTeX.",
+      "validation": "Inspected primary PDF text and official HTML metadata.",
+      "remedy": "Use author names in the primary paper PDF.",
+      "status": "fixed and verified"
+    },
+    {
+      "id": "R2",
+      "severity": "P2",
+      "confidence": "high",
+      "location": "docs/reports/data_report/sections/05_chatluong.tex:tab:quality",
+      "failure_path": "Quality table mixes Train and frozen full-corpus statistics; Unicode-description row does not identify all-split P_raw, so its 1669 denominator can be mistaken for Train.",
+      "evidence": "DATA_SPEC section 6 and DATA_AUDIT.integrity.vispam_unique_descriptions; DATA_FACTS.n_unique_descriptions.",
+      "validation": "Inspected frozen aggregates and source specification, no new held-out EDA.",
+      "remedy": "Explicitly label VSP P_raw, all splits, distinct descriptions.",
+      "status": "fixed and verified"
+    }
+  ],
+  "remaining_in_scope_findings": [],
+  "primary_reference_checks": [
+    "https://aclanthology.org/2021.paclic-1.34.pdf",
+    "https://aclanthology.org/2021.paclic-1.34/",
+    "https://aclanthology.org/2024.eacl-long.85/",
+    "https://raw.githubusercontent.com/sonlam1102/vispamdetection/01a965c7dc67a1059153d2cfc26b681fc8b9cfb4/README.md",
+    "https://arxiv.org/abs/2405.13292",
+    "https://arxiv.org/abs/2207.14636"
+  ],
+  "reviewed_boundaries": [
+    "Assignment rubric and standalone English content",
+    "Corpus membership, official splits, raw/derived fields and label meanings",
+    "Loader, normalization, segmentation, grouping and protected n-gram methods",
+    "Aggregate denominators, descriptive conventions and numerical tables",
+    "Public bibliography, template resources, font embedding and PDF pagination",
+    "Source ZIP, Git publication scope and private-data boundary"
+  ],
+  "artifacts_sha256": {
+    "docs/reports/data_report/evidence_provenance.json": "76b3a3a1e61ff7c75de0e08a0a7b7b890c97d92c2061eacf137011e327f970df",
+    "docs/reports/data_report/figures/aspect_polarity.pdf": "bfa874bab4999e1a8ae0166c6186c156191e202412609e4586ec17e46db13362",
+    "docs/reports/data_report/figures/categories.pdf": "501982032d58bb3b13554c94b7741a5b2dccbf5485c2fc63a7ebd646561ca1d6",
+    "docs/reports/data_report/figures/figure_provenance.json": "04a3bf3638f9680ecde76e38a88604e65d8633adeb4efd5c97ddc138b09d8007",
+    "docs/reports/data_report/figures/hcmus_logo.png": "90f1c2eaf5e8734b74a9e798ebb484bf2a157f83440e4eef8acb1abe0d8dbc8d",
+    "docs/reports/data_report/figures/lengths.pdf": "88a01ea782739062a43db3fff082fffaecc522e6bf187dfd838cd7380c97a2ca",
+    "docs/reports/data_report/figures/ngrams.pdf": "0af914d461e4d0dda3eabba38dce36fa01af2e781f6b03e720e8d07f8e2e3de9",
+    "docs/reports/data_report/fit_hcmus.sty": "8e1e76c736b351b7ff735c1c2d51fe2245da26abf976545b638f6d1dede00b98",
+    "docs/reports/data_report/main.tex": "1bd3b0ba929155e90ed99eaafd96d28cee5db1a7f2a16d78579689356b0b65a2",
+    "docs/reports/data_report/README.md": "110c9e8ce39bee0f890ea1400489aff333d16de85c4251c61d0bc97902df67be",
+    "docs/reports/data_report/references.bib": "8358121b4789b4761e895db10565b5c7dda954ac38ea3bb861d172e8d5e36f90",
+    "docs/reports/data_report/sections/01_gioithieu.tex": "55fd5425d8084dbf051e38b7e22bfa6a672adde73c806dc2a770ac8e0690ff7d",
+    "docs/reports/data_report/sections/02_nguon.tex": "86d5757bcac841b7c21b1dffa599f6b717a123b7d216b75202d01b7c97c74d6c",
+    "docs/reports/data_report/sections/03_quanly.tex": "61d46609cb14c45cb10d6b8a639f7c7edcc6aa3f84ca58b4d06c0400469b7d12",
+    "docs/reports/data_report/sections/04_tienxuly.tex": "c655829d5b614fd16ea2aab0f4a073fcd28387a675fef6761e1cd88faabdc962",
+    "docs/reports/data_report/sections/05_chatluong.tex": "cdadda6f7d3025f167ba5988e30a454a93caf5bbaea24475cb4da706505015ee",
+    "docs/reports/data_report/sections/06_eda.tex": "98cf8648ee9a96ceec79749c0ed6da5baad25355bf4e90911f7673c2cfd1925c",
+    "docs/reports/data_report/sections/07_ketluan.tex": "e46ccfed7db1dc7fc84c69d0990a60c31e96818a83825cf7aaae59a37024f08d",
+    "docs/reports/data_report/template_provenance.json": "2dd0484517555ba13dfdbf172698c7a47be71e9b309bd8c1d5b1dc3866c6faf6",
+    "output/pdf/VietTrust_Data_Report.pdf": "4cf90570b26b521b4944951a3f6093acbca6ac1088bfed944810ba4cba26c161",
+    "output/VietTrust_Data_Report_LaTeX.zip": "cb423ecd388ccf8b8ac318cc77ee9af5c8b36625d92865877719b1866460a6b4",
+    "reproducibility/data_report/train_statistics.json": "cd578b6899c290aadba84407829d62b3a14d48479504631b6c4c31fb74b7cb5d"
+  },
+  "numerical_and_resource_checks": {
+    "date": "2026-11-14",
+    "checks": {
+      "independent_statistics_reproduction": true,
+      "train_only_no_model_fit": true,
+      "bench_split_counts": true,
+      "raw_split_counts": true,
+      "population_totals_and_difference": true,
+      "class_counts": true,
+      "class_denominator": true,
+      "uit_official_split_counts": true,
+      "uit_pairs_match_frozen_facts": true,
+      "uit_pair_and_span_denominators": true,
+      "ngram_protected_denominator": true,
+      "ngram_class_counts": true,
+      "platform_sum": true,
+      "platform_class_sums": true,
+      "product_category_sum": true,
+      "product_category_class_sums": true,
+      "rating_denominator": true,
+      "product_vs_group": true,
+      "histogram_description_raw_chars_class_counts": true,
+      "histogram_review_raw_chars_class_counts": true,
+      "table_chars_mean": true,
+      "table_chars_median": true,
+      "table_chars_variance": true,
+      "table_chars_q1": true,
+      "table_chars_q3": true,
+      "table_chars_iqr": true,
+      "table_chars_outside_tukey_fences": true,
+      "table_chars_range": true,
+      "table_whitespace_mean": true,
+      "table_whitespace_median": true,
+      "table_whitespace_variance": true,
+      "table_whitespace_q1": true,
+      "table_whitespace_q3": true,
+      "table_whitespace_iqr": true,
+      "table_whitespace_outside_tukey_fences": true,
+      "table_whitespace_range": true,
+      "table_class_NO-SPAM": true,
+      "table_copy_NO-SPAM": true,
+      "table_class_SPAM-1": true,
+      "table_copy_SPAM-1": true,
+      "table_class_SPAM-2": true,
+      "table_copy_SPAM-2": true,
+      "table_class_SPAM-3": true,
+      "table_copy_SPAM-3": true,
+      "metadata_numeric_validity": true,
+      "required_text_completeness": true,
+      "source_hashes": true,
+      "official_style_byte_identical": true,
+      "official_logo_byte_identical": true,
+      "figures_match_aggregate_source": true,
+      "figures_generator_hash": true,
+      "figure_hashes": true,
+      "all_bibliography_entries_cited": true,
+      "all_cross_references_defined_once": true,
+      "no_placeholder_in_authored_tex": true,
+      "build_inputs_match_current_source": true,
+      "latex_clean_final_pass": true,
+      "table_metadata_mean": true,
+      "table_metadata_median": true,
+      "table_metadata_q1": true,
+      "table_metadata_q3": true,
+      "table_metadata_iqr": true,
+      "table_metadata_outside_tukey_fences": true,
+      "table_metadata_range": true,
+      "table_metadata_variance": true,
+      "table_tokens_row_1": true,
+      "table_tokens_row_2": true,
+      "table_tokens_row_3": true,
+      "table_tokens_row_4": true,
+      "table_tokens_row_5": true,
+      "table_tokens_row_6": true,
+      "table_tokens_row_7": true,
+      "association_review_raw_chars_review_raw_whitespace_units": true,
+      "association_description_raw_chars_description_raw_whitespace_units": true,
+      "association_review_raw_chars_description_raw_chars": true,
+      "association_description_raw_chars_copy_containment_v2": true,
+      "association_review_raw_chars_copy_containment_v2": true,
+      "association_cramers_platform": true,
+      "association_cramers_product_category": true,
+      "english_revision_preserves_aggregate_bytes": true,
+      "public_bibliography_only": true,
+      "english_figure_labels_and_original_terms": true,
+      "current_evidence_hashes": true,
+      "author_names_match_primary_paper": true,
+      "unicode_population_explicit": true
+    },
+    "passed": 85,
+    "failed": 0,
+    "new_held_out_eda": false
+  },
+  "figure_reproduction": {
+    "workspace_and_publication_tree": true,
+    "all_four_pdf_hashes_match": true,
+    "provenance_json_matches": true,
+    "new_corpus_access": false
+  },
+  "pdf_and_zip": {
+    "date": "2026-11-14",
+    "build_commands_completed": 4,
+    "return_code": 0,
+    "page_count": 30,
+    "page_size_points": [
+      595.28,
+      841.89
+    ],
+    "all_fonts_embedded": true,
+    "fonts": [
+      "CMEX10",
+      "CMMI10",
+      "CMMI12",
+      "CMMI9",
+      "CMR12",
+      "CMR9",
+      "CMSY10",
+      "Consolas",
+      "MSBM10",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+    ],
+    "final_log_layout_font_reference_warnings": 0,
+    "bibliography_warnings": 0,
+    "text_identical_to_reviewed_pdf": true,
+    "rendered_pages_identical_to_reviewed_pdf": 30,
+    "page_png_sha256": {
+      "page-01.png": "1385c76d59c80a667294aa252a341e9d63d65bb9a697b91c854435a19b721872",
+      "page-02.png": "3ae08257b834daff6c1de169d7051e4dda4e30ed9b5f8c86382c341b88d6ca79",
+      "page-03.png": "b0e52b903ef7035a1671c5cfb89145210cab4a1e404379635679a289d2536d8f",
+      "page-04.png": "bb389bc3bad5807f92a247629f76fa8ebe1995a0874c944ae748900a1709b2f0",
+      "page-05.png": "26273a33b7af837f419f12d2008419e6855c2165db420ebd6b6ea33022945221",
+      "page-06.png": "24de632d158b6cb2234a48b7ea8bef1b0310739ec555e83a4926859c5fa2963d",
+      "page-07.png": "ec3a35bd129bbbff931ecde34e442a4d5e179db562b1a73c984b6121f988043d",
+      "page-08.png": "4213cc6597d76fa20042bc752faf0f2ce7bec836f293071b4fe290ea6cf5158b",
+      "page-09.png": "958d0b1c3279f3d335943649c74a7dd6435baf3cc76b87b737c7d174bcca5710",
+      "page-10.png": "5178bcaaf0e5311ee51dbe0fdaf9a10afcc8a2d06afeedb993426c351f9c68b8",
+      "page-11.png": "70532aa034fb4278e4bebe2d5888ea003c9dd4bcafdd4dd1ef91b201296a913f",
+      "page-12.png": "3b23f784da4d5c5cc14e07ccdbd2f94d7c3c3fc7257ccb2313c42ad33c2d3e86",
+      "page-13.png": "aaadf6aafe8fb2dc5332a6f882bc50d76308eda511415b63963c804470eb1072",
+      "page-14.png": "eb4f4afa70fb1a8094db54a4636ae5b83a8d74d48dd4f92b819cad30be8db2c9",
+      "page-15.png": "bea15a4cf627a8726a7cffa07c0af021443763a670962ebc629a53b99cc4342e",
+      "page-16.png": "ace7b81fc9f6206e65bd7a52cbeeb960fa686be0c72a5c788f92813c3f65c21c",
+      "page-17.png": "9dc4bf9236e006f8cb54e0ae2af95537768bfdeec72e6d2cfd7678ae46aa6e31",
+      "page-18.png": "8e82853a31224b3bd998dbab2995ebeb8e5b9707d9d5396e9f5d6d4d54cb1012",
+      "page-19.png": "8c24263114134ab84712657b9eac122434b19d5c08e1b9d50ab973624e2802de",
+      "page-20.png": "ef0f47382d2382a319a709431befb4cddf6534e4f6b4fc754acef4ebe0d0cfed",
+      "page-21.png": "5b4ae1a4fbbb5d4419b4d1cf968dfd4d954decabeef712f94cc1ac41e4dae636",
+      "page-22.png": "17aa403545517300121717699bf113698c44f55f80496ede167e6beac8322bc5",
+      "page-23.png": "68ef24e0eb01ffbfc034dfc59675564326e0bb5c9f8e52ee6587f06aca25e7e3",
+      "page-24.png": "0b8f206b4acd312b62127a010986b1c695ff8840e2be6e25109a21449d3fb340",
+      "page-25.png": "ead69acdb816eaec1094d905b4425c56c123aecc9c6ed8e6cbe713d27ffc2966",
+      "page-26.png": "fef6b1a8835dd146afa3547ef88e2988d3a4670d937cccfee7a80b613bfe021f",
+      "page-27.png": "086f6fa4967e1e82f59c616291de30a38f0eecc987f2377be020b8d495bfdaaa",
+      "page-28.png": "8c064af0b8b39d7e19337bca5374ed0fdc3890a3457e9e74471c83401997fd2c",
+      "page-29.png": "b79a3473f812726be9a3e99ecd483aba0033530f3a7338f4a45cde3df527f916",
+      "page-30.png": "c9b1a567d064f47a07da1df2ab4dc90b586da8c322e7711612f4eafe5e50b23b"
+    },
+    "rebuilt_pdf_sha256": "9acf92bb7fe9f25e010656cd2b13ebe5453c1f02226fbd151fa68e39c2d1d360",
+    "reviewed_pdf_sha256": "4cf90570b26b521b4944951a3f6093acbca6ac1088bfed944810ba4cba26c161",
+    "overleaf_tested": false
+  },
+  "visual_review": {
+    "page_count": 30,
+    "changed_pages": [
+      15,
+      30
+    ],
+    "changed_pages_rendered_and_inspected": true,
+    "other_28_page_images_identical_to_previously_individually_reviewed_pages": true,
+    "layout_font_reference_warnings": 0
+  },
+  "local_checks": {
+    "original_workspace": {
+      "ruff": {
+        "exit_code": 0
+      },
+      "mypy": {
+        "exit_code": 0,
+        "source_files": 74
+      },
+      "pytest": {
+        "exit_code": 0,
+        "passed": 457,
+        "skipped": 3,
+        "seconds": 160.95,
+        "diagnostic": "Previously recorded PyJNIus JVM startup access-violation diagnostic; suite continued and passed."
+      },
+      "docs": {
+        "passed": 970,
+        "failed": 0
+      }
+    },
+    "publication_tree": {
+      "ruff": {
+        "exit_code": 0
+      },
+      "mypy": {
+        "exit_code": 0,
+        "source_files": 72
+      },
+      "pytest": {
+        "exit_code": 0,
+        "passed": 412,
+        "skipped": 12,
+        "seconds": 91.37,
+        "skip_reason": "Private annotation/corpus data, Java resources and tokenizer cache are absent in the isolated worktree."
+      },
+      "docs": {
+        "passed": 878,
+        "failed": 0
+      }
+    },
+    "ci_status": "Not claimed by this pre-push record; consult GitHub Actions for the pushed commit."
+  },
+  "publication": {
+    "authorized_by": "User explicitly requested another careful review and GitHub push.",
+    "branch": "docs/english-data-report",
+    "base_commit": "7084b1960b2d8de7564181b868fb7afb0374bd46",
+    "repository": "ThaiQuangHuy2906/reviewtrust-vn",
+    "isolated_worktree": true,
+    "direct_main_push": false,
+    "merge_or_deploy_or_submit": false,
+    "report_archive_file_count": 19,
+    "private_rows_annotations_predictions_product_keys_fonts_checkpoints_or_tokens_in_package": false,
+    "privacy_review": "All 40 protected aggregate terms reviewed; no identifying name/contact term found. New text artifacts checked for private-key/token/personal-path patterns."
+  },
+  "consulted_source_snapshot_differences": {
+    "docs/DATA_SPEC.md": {
+      "consulted_sha256": "168390787accf0be56768b2c19d16a39efc3d6f2faef0d37c04ae7e3b67bdb07",
+      "publication_sha256": "8a243e617baa0af16d519a851fb3b65abc7a68b0e3ee4cda4373f836e87a48ff",
+      "only_line_endings": false
+    },
+    "docs/DELIVERABLES.md": {
+      "consulted_sha256": "12633dfba0f298c5b3987eeb35a40b1365a9c59352d93db7fbd0358ebb861bee",
+      "publication_sha256": "5ceda48bd74b46fb70d18c69c310d6486a2016e21b7b3590b80c6398f562881c",
+      "only_line_endings": false
+    },
+    "docs/ML_SPEC.md": {
+      "consulted_sha256": "81a53f18c1342802893f6aae560587a163dc2175c411c14de89413e659637781",
+      "publication_sha256": "e9381796bc73ef74573a36cd490e30788ceca42cc0e357cf18b09207e34ffb00",
+      "only_line_endings": false
+    },
+    "docs/PREPROCESSING_VI.md": {
+      "consulted_sha256": "e647cd7633e060e25c4eb60f2c501ef837257424a520cd90db5bf0ead4d4d29e",
+      "publication_sha256": "a79e658a399478b6a186e9be371c99a7218a8f0bc733a0dc04e25ca8c59700c6",
+      "only_line_endings": false
+    },
+    "docs/PROJECT_SPEC.md": {
+      "consulted_sha256": "dc2d1a23d2b58b0585eada3c6500dce2d23ebd65c29e8ee62a51a35b51d2b19d",
+      "publication_sha256": "fcac34d5c2bfb07c0fc9a3b5e08dc0f6f8784fcdea2c5c622b0949d6e6e12841",
+      "only_line_endings": false
+    },
+    "docs/PROJECT_STATUS.md": {
+      "consulted_sha256": "a033763965d997b8c72a469e2037aee736e0984e0a291384d44848df7e36d3c0",
+      "publication_sha256": "937ed830a11b8e3531f68082b025a465024298b8faeb047c37b45fdacd88f324",
+      "only_line_endings": false
+    },
+    "docs/REFERENCES.md": {
+      "consulted_sha256": "a0ba61f07ee3f498a3038e6c94226ea4eae37285eda92d27c0df69d3d8f6eee3",
+      "publication_sha256": "4646857b271248a2ad2dd5fe894a3f43fdd35f1647d593e0f468d0cdb56d8f25",
+      "only_line_endings": false
+    },
+    "docs/SYSTEM_SPEC.md": {
+      "consulted_sha256": "182de19833ad52ac11336ba3c616e5b921e3e96ec4aa70c78a42088fb25d8085",
+      "publication_sha256": "53a82f2846de90ee246d655f6f3c1dd8f4aa5caa577164075b89d3b5fbedafa9",
+      "only_line_endings": false
+    },
+    "docs/data/DATASET_CARDS.md": {
+      "consulted_sha256": "80339224b754f39387bbdd912e4e9ab10c642ad7ad3649a14fed54dfb42b79f1",
+      "publication_sha256": "ee7a9520b4cd69f3d9174326d51e3c6c121b8a45d261c4f73e6428db9d87e8db",
+      "only_line_endings": false
+    },
+    "docs/proposal/main.tex": {
+      "consulted_sha256": "742a090aa236063be35292affe5a0dfd17d4f6294228384d2bf0814dcd4eaa6f",
+      "publication_sha256": "bca7bd9ce929310b1dfdaede5095bcfd24d47a4bf3af578461c734f810f35cc0",
+      "only_line_endings": true
+    },
+    "reproducibility/INSIGHT_DATA_FACTS.json": {
+      "consulted_sha256": "fe45dbd2d05b25d3a5da41f035816ad02547f0a72d6d2031cdd1cf968d2b2d3c",
+      "publication_sha256": "c2f6b8d0519abfd439f57752a255d754ea40b63617e50a6d0810dfaf2ba8939d",
+      "only_line_endings": true
+    },
+    "reproducibility/LIVE_FACTS.json": {
+      "consulted_sha256": "e647d4df6d0640426ac895806f19f4287a1f0fec13978fc58718e4be296d3da1",
+      "publication_sha256": "ff5b5ef5a448b4ef187c0d4716dd1ad1781e46d903c7efa81f56f3b516de0956",
+      "only_line_endings": true
+    },
+    "reproducibility/decisions.md": {
+      "consulted_sha256": "ed9c859c53d3a7caf098416c2e84c3c4cc21e89547bf91fac5b5695c0ee90458",
+      "publication_sha256": "f0c74cbfd934efa954f78f55f44f0fd44f9ef6642dcbabf58b5cee6425edb224",
+      "only_line_endings": false
+    }
+  },
+  "workspace_preservation": {
+    "initial_paths": 356,
+    "unchanged_paths": 350,
+    "changed_paths": [
+      "CHANGELOG.md",
+      "docs/reports/data_report/README.md",
+      "docs/reports/data_report/references.bib",
+      "docs/reports/data_report/sections/05_chatluong.tex",
+      "output/VietTrust_Data_Report_LaTeX.zip",
+      "output/pdf/VietTrust_Data_Report.pdf"
+    ],
+    "unrelated_initial_paths_preserved": true,
+    "original_branch": "experiment/m1-lowercase",
+    "original_head": "7084b1960b2d8de7564181b868fb7afb0374bd46",
+    "original_index_untouched": true,
+    "historical_validation_unchanged": true
+  },
+  "markdown_impact_review": {
+    ".github/pull_request_template.md": {
+      "workspace_sha256": "24cdf17403534e99832836641fda924253a329424ab98eec82da38f2fba83ed4",
+      "publication_sha256": "24cdf17403534e99832836641fda924253a329424ab98eec82da38f2fba83ed4",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "AGENTS.md": {
+      "workspace_sha256": "3cfbdb78c76e2a384a4fa95d6ef06d061058ee691d9b62c32e3b871be6a2c2d0",
+      "publication_sha256": "3cfbdb78c76e2a384a4fa95d6ef06d061058ee691d9b62c32e3b871be6a2c2d0",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "CHANGELOG.md": {
+      "workspace_sha256": "7df9bb1732f3d2be254e51a650da5d126e16fcc98e583c4fa4127fa8d3f7c646",
+      "publication_sha256": "181b2a13a9c23c97bd1603f1165c3f765f237e6eb5ecef08af35149ff24b7e66",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "CONTRIBUTING.md": {
+      "workspace_sha256": "0c698bf149bb2bc8e36433367829025e5372a940c3faba3903482d75999a5a31",
+      "publication_sha256": "8854d3e38ce6288cad62db11f0ad7056f5d33c8e922cda2da8bab98b0bee834b",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "README.md": {
+      "workspace_sha256": "f914f2a50e829517857a27fd39fb018895cbd15091228350c55d55926478c4e7",
+      "publication_sha256": "5094a24bacaf292220aeb6b9f0cdb1b20296f8ce5b9e9743b4230317e3242b42",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "data/README.md": {
+      "workspace_sha256": "72383b9dd61359973d0488716f702461ac27546b1c6f7413ee3b53c0158ca894",
+      "publication_sha256": "5d0f67ab445fc88acd965a6355a4972c6b358676853a89e024caa30129ef3f08",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/CODEX_NEXT_SESSION_PROMPT_VI.md": {
+      "workspace_sha256": null,
+      "publication_sha256": "24a96af0ca05e979d07209eb78019f183624e9ccc974470b6d8647ee74c7535e",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/DATA_SPEC.md": {
+      "workspace_sha256": "168390787accf0be56768b2c19d16a39efc3d6f2faef0d37c04ae7e3b67bdb07",
+      "publication_sha256": "8a243e617baa0af16d519a851fb3b65abc7a68b0e3ee4cda4373f836e87a48ff",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/DELIVERABLES.md": {
+      "workspace_sha256": "12633dfba0f298c5b3987eeb35a40b1365a9c59352d93db7fbd0358ebb861bee",
+      "publication_sha256": "5ceda48bd74b46fb70d18c69c310d6486a2016e21b7b3590b80c6398f562881c",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/IMPLEMENTATION_PLAN.md": {
+      "workspace_sha256": "299b4aa108338e0a21f07e090b5f73cffd3b9d86832ae7ddc957f421e16a1df6",
+      "publication_sha256": "a5888f89871e753e29a9e56dc50e56b34d79f8f3dab83671bd72596367db81cd",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/KAGGLE_SETUP_VI.md": {
+      "workspace_sha256": "fb85a872a2c03dfeae6ec72ad6f73befe0f75d76dd9b6dcea8f118a0b1f9c053",
+      "publication_sha256": "183bc6b2585350f1132aeb5d89812fb7e08e6cb40bd3c59dbe16324156343334",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/M1_CANDIDATE_INTEGRATION_VI.md": {
+      "workspace_sha256": "f1c3ce21fc945dfa027500279134209306d0446639edd5d43fb0279dd450f505",
+      "publication_sha256": "d74cb2845726c3352619d47c1429ee0567148eab8601d6412ab66b661ee71722",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md": {
+      "workspace_sha256": "443d1b8484cc95d91104e7dafb39a5447ba799a821aedfb888eb57672973253f",
+      "publication_sha256": "701fbbaa9e0dfb69174847e1d64b798bdd67ae6977770793c9423f295ed00a10",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/M1_LOWERCASE_EXPERIMENT_VI.md": {
+      "workspace_sha256": "756b718bf5eaabe473359fac70f73030206473126f0d3754d7ce1e1b0e3c35c4",
+      "publication_sha256": "d87a867d67de8e167898a50d778e1a9515abd0edcd1442727ca8dfc1d720ed46",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/MINH_C_NONE_HANDOFF_VI.md": {
+      "workspace_sha256": "98027629c06695045beda25f114eea18f2e60a19c1ceeee025b454ff50db611f",
+      "publication_sha256": "e15d31862b89721e0aa1ba724aa1aafaf22ef6bc55b367b5cd57deafcc2646aa",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/ML_SPEC.md": {
+      "workspace_sha256": "81a53f18c1342802893f6aae560587a163dc2175c411c14de89413e659637781",
+      "publication_sha256": "e9381796bc73ef74573a36cd490e30788ceca42cc0e357cf18b09207e34ffb00",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/PREPROCESSING_VI.md": {
+      "workspace_sha256": "e647cd7633e060e25c4eb60f2c501ef837257424a520cd90db5bf0ead4d4d29e",
+      "publication_sha256": "a79e658a399478b6a186e9be371c99a7218a8f0bc733a0dc04e25ca8c59700c6",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/PROJECT_GUIDE_VI.md": {
+      "workspace_sha256": "703424f9340ee07c01f512f378ade1fa750bc41ff33b6f639baffe5203c4c020",
+      "publication_sha256": "addf1ae0439e1435884f913a6a211b475753bc9ab39530b9dfe7231331ac207f",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/PROJECT_SPEC.md": {
+      "workspace_sha256": "dc2d1a23d2b58b0585eada3c6500dce2d23ebd65c29e8ee62a51a35b51d2b19d",
+      "publication_sha256": "fcac34d5c2bfb07c0fc9a3b5e08dc0f6f8784fcdea2c5c622b0949d6e6e12841",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/PROJECT_STATUS.md": {
+      "workspace_sha256": "a033763965d997b8c72a469e2037aee736e0984e0a291384d44848df7e36d3c0",
+      "publication_sha256": "937ed830a11b8e3531f68082b025a465024298b8faeb047c37b45fdacd88f324",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/REFERENCES.md": {
+      "workspace_sha256": "a0ba61f07ee3f498a3038e6c94226ea4eae37285eda92d27c0df69d3d8f6eee3",
+      "publication_sha256": "4646857b271248a2ad2dd5fe894a3f43fdd35f1647d593e0f468d0cdb56d8f25",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/REVIEW_AND_UPGRADE_PLAN_VI.md": {
+      "workspace_sha256": null,
+      "publication_sha256": "e64e7a82a19551a133fe2ff0e0869b784748edd7bf92f5a847fa6b38872adc8d",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/ROADMAP.md": {
+      "workspace_sha256": "6fbb90cc491cb18d2089b4c9a6dd992b9d4c50a4c408aa050b962167e5f71fba",
+      "publication_sha256": "03bf8b9d04ccfde83c035359e4a38ca0c0b381275dab219037c58314474ae307",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/SYSTEM_SPEC.md": {
+      "workspace_sha256": "182de19833ad52ac11336ba3c616e5b921e3e96ec4aa70c78a42088fb25d8085",
+      "publication_sha256": "53a82f2846de90ee246d655f6f3c1dd8f4aa5caa577164075b89d3b5fbedafa9",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/WEEK6_HUY_VI.md": {
+      "workspace_sha256": "89bf3de593448ee10f5d3841ce832206e947a51758397ceb9d91dcafe18b60a5",
+      "publication_sha256": "ce1de80cde7b7958346b2abd53ea461a81f9fa1213f9b12a5787a0c3083f413c",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/annotation/CHAY_LABEL_STUDIO_VI.md": {
+      "workspace_sha256": "604aa2f73b0a189d4378994758873af21f9873ce7d24e95d575fb57d077dbe92",
+      "publication_sha256": "604aa2f73b0a189d4378994758873af21f9873ce7d24e95d575fb57d077dbe92",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/annotation/CONG_CU_GAN_NHAN.md": {
+      "workspace_sha256": "8762419d4aec7be1a00e45613b1016b300808c945e0afae16c63f592f7616800",
+      "publication_sha256": "8762419d4aec7be1a00e45613b1016b300808c945e0afae16c63f592f7616800",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/annotation/HUONG_DAN_GAN_NHAN.md": {
+      "workspace_sha256": "e3e3a8b574ae842c075f8c5737b11816b0ed5e42af25df6eb6b7f1a5e9e24658",
+      "publication_sha256": "e3e3a8b574ae842c075f8c5737b11816b0ed5e42af25df6eb6b7f1a5e9e24658",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/data/DATASET_CARDS.md": {
+      "workspace_sha256": "80339224b754f39387bbdd912e4e9ab10c642ad7ad3649a14fed54dfb42b79f1",
+      "publication_sha256": "ee7a9520b4cd69f3d9174326d51e3c6c121b8a45d261c4f73e6428db9d87e8db",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/data/DATA_UPGRADE_VI.md": {
+      "workspace_sha256": "840ae8c23cc1f693021471ad88919ac8c321ae393203d32531d44e1764e46123",
+      "publication_sha256": "840ae8c23cc1f693021471ad88919ac8c321ae393203d32531d44e1764e46123",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/history/ADDENDUM_v3.1.0_VI.md": {
+      "workspace_sha256": "2c9dbb1d6006b00a82c877144aaa2d0bbfa1a1eaa03fee09a79aff02dc0ec275",
+      "publication_sha256": "ff343baf94be90abf795ddb8b1d1b20fe6c8f5cf1acd26b14142982b3a20732b",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/history/MERGE_v3.0.0_VI.md": {
+      "workspace_sha256": "f1924c9ecc81ff262652db3025e992ddbbd092a192a3edfa45d059749f11f811",
+      "publication_sha256": "15685d3243d88be4a7a1f1970f7e9ecb2c19ee6aa45d647f3ea69771ff4e91e6",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/history/REVIEW_v2.0.0_VI.md": {
+      "workspace_sha256": "c90c0aee6458e0cf258e4e23ac80f8e261d1aeadc69a36a170193c128ced02f9",
+      "publication_sha256": "24bf49a1132497c1ac188b8c2145e6726b19a00b443d3e4de8b9a60f83ecb01a",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/progress/PROGRESS_WEEK6_VI.md": {
+      "workspace_sha256": "f327bf689f97420df762e72cecc9aa1ca2b7b8b6fed03dda5272e0cdb0e4da26",
+      "publication_sha256": "f6722bcb62b2549860a1d4963c60dbc2ec5de444f9d7312d207907bb4e96db9f",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/proposal/README.md": {
+      "workspace_sha256": "b890063dcfe25ef0e518bc395d16f68a5df858801d57f4349e3d44bc43443b9a",
+      "publication_sha256": "4914cf6d1e3c1a5cba1348f9101ee89ab7f167b8b84cd68bf89dcbfda98cc4a0",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/reports/M1_CASE_REPORT_VI.md": {
+      "workspace_sha256": "9179af96ce2320efd563076184b4392813e8b1ee8945badc5fe682dae92d7622",
+      "publication_sha256": "0b27246f79c1a20f278c5ffb40784b9d9ed191be245dd478969ef2a4c6f27a19",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/reports/M1_CASE_WEIGHT_REPORT_VI.md": {
+      "workspace_sha256": "7469dc93cd512cfcdd669cf61c08792d13e06d374d2e55781ef09363aa0e6228",
+      "publication_sha256": "51d5244e824a4ca7c4525ff31c30570171ad6c9ce1e79938cf6494bc41a05823",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/reports/M1_CASE_WEIGHT_TABLES_VI.md": {
+      "workspace_sha256": "5088a4d0d28c2c061490279f96e17a106556fce1b49e147d5c8bd2792e4395b6",
+      "publication_sha256": "ec3498f8164fe461f968c280166c64d6234108a0b355d322594eacfd1be100b1",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/writing/IT_TERMINOLOGY.md": {
+      "workspace_sha256": "e54566e67d4c931153651e81e660a375cde7d06d10b555a751d4c9f5dcea18cb",
+      "publication_sha256": "e54566e67d4c931153651e81e660a375cde7d06d10b555a751d4c9f5dcea18cb",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/writing/STE_AUDIT.md": {
+      "workspace_sha256": "05e3ab91e5a7fe2eef02ce04118bb7185d37af7e42f4dca2c36af3ab81e8a788",
+      "publication_sha256": "04b071ead91b1ee7b9cb02042238737080b62b0ae0ca5fbf23add513fd0c9a59",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "docs/writing/STE_POLICY_VI.md": {
+      "workspace_sha256": "25076d71e23f39230030a512dec0ab2045936d3c6b89e9897c3286ecf74cba46",
+      "publication_sha256": "25076d71e23f39230030a512dec0ab2045936d3c6b89e9897c3286ecf74cba46",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "models/README.md": {
+      "workspace_sha256": "c77d62823631e3da9b6f3941d56befb3bc7920530849f4e8d4c1cd754ccfc610",
+      "publication_sha256": "17b336e15c037195b058497a6e259a61eb4c5f997389a791802ecfbefeb6bf6b",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/README.md": {
+      "workspace_sha256": "2a6b66d93319fac23c12c6ab512b4601a483110523f6cf70ed94dbd9e9bbc294",
+      "publication_sha256": "d5e4b0568ce4a708c4e5752654d8abe95bf90b233cc1b3221519420edc5381c1",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/agreement.md": {
+      "workspace_sha256": "714a932a9231f00174e28b7dad27d50e35191d6f852f141dc844d1b6c9d22ca9",
+      "publication_sha256": "714a932a9231f00174e28b7dad27d50e35191d6f852f141dc844d1b6c9d22ca9",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/d05/DOC_REVIEW.md": {
+      "workspace_sha256": "1760e3a5f56edb1d25867aad3789c35b86103d04130333844a61f8723ddc60c8",
+      "publication_sha256": "1760e3a5f56edb1d25867aad3789c35b86103d04130333844a61f8723ddc60c8",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/d05/README.md": {
+      "workspace_sha256": "31c80ceeda11660782f3452e63a6675bbf4e5fd221fe142808dd8086919d14a5",
+      "publication_sha256": "31c80ceeda11660782f3452e63a6675bbf4e5fd221fe142808dd8086919d14a5",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/decisions.md": {
+      "workspace_sha256": "ed9c859c53d3a7caf098416c2e84c3c4cc21e89547bf91fac5b5695c0ee90458",
+      "publication_sha256": "f0c74cbfd934efa954f78f55f44f0fd44f9ef6642dcbabf58b5cee6425edb224",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/experiments/m1_case_position_review.md": {
+      "workspace_sha256": "9661c5a6e0980b6d3671818d589ca46ca62da768791e11d1d920df90d072f976",
+      "publication_sha256": "4d64aec314c0ff147e68597852c97106bb50d1766a32007c8637b0776fce0895",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/experiments/m1_case_weight_review.md": {
+      "workspace_sha256": "b167f44a615a9317a2e54f2354890817fce603e2d001d2b545de87d302f26db9",
+      "publication_sha256": "2e69cd481e60cb26c438831fcb1cdb3801b620499969593ddcfdfd730bf6c4ba",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/experiments/m1_lowercase_review.md": {
+      "workspace_sha256": "961db837f06a0a631830c009e367c6502bcc47aeb1e7522a7780c670115d4dc7",
+      "publication_sha256": "15ea112ba96c7154a0735a91efe3c99a998a63622e79276dfa88599ee99bf04f",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/folds.md": {
+      "workspace_sha256": "ed39d7b77483962c151b00ea3ff03246f148e2d9ebf8d8ad060599fe9e5ad21a",
+      "publication_sha256": "ed39d7b77483962c151b00ea3ff03246f148e2d9ebf8d8ad060599fe9e5ad21a",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/insight/README.md": {
+      "workspace_sha256": "cce191838693a81dc494bad97ded3349661c863329161af06a408ce44da50073",
+      "publication_sha256": "314c4deb9bb20a17576bef1187c1daf6e84b05346b03c0022aff302073f8ad65",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/reviews/baseline_2026_11_11.md": {
+      "workspace_sha256": "67111d72b496c55fb9328cfe812415d50afe12e04b3264594cd4ecec6a8541bf",
+      "publication_sha256": "12cc404318759f6f45410c92c9c0a7945e2e46dc237fa4e997ff462ebdec560e",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/week4/GITHUB_HANDOFF.md": {
+      "workspace_sha256": "ef8111557b4851ad1892e275d5dac14bd475555a4c826c7d547dabacf1fc6eab",
+      "publication_sha256": "ef8111557b4851ad1892e275d5dac14bd475555a4c826c7d547dabacf1fc6eab",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/week5/DOC_SYNC.md": {
+      "workspace_sha256": "17a769cec3d223fcbf182dbe95c6b4fd1d65e7c4635abbbe80044e7078a88490",
+      "publication_sha256": "17a769cec3d223fcbf182dbe95c6b4fd1d65e7c4635abbbe80044e7078a88490",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/week5/README.md": {
+      "workspace_sha256": "b93f316db9317d6d3b0f1d7d949f388db615fb1c4ddb62f2be9706f840f0e249",
+      "publication_sha256": "6d0aa6cc8b41e82b09353c7000f8bb162353c3aa3a7c8900b191d7f7dabdda3a",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/week6/DOC_REVIEW.md": {
+      "workspace_sha256": "bded867566cefbfe1d3fbbbe6ef56fc724aa01bb93871b55a21c247b5c3ce909",
+      "publication_sha256": "a556eff174e137228a0d89aa3b949eaed5340aeb646527d1a6407487132be63f",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    },
+    "reproducibility/week6/README.md": {
+      "workspace_sha256": "35712599c299bcc522b108d67f6d7f3441461ffcac595fc6e59f81b028e34f49",
+      "publication_sha256": "35712599c299bcc522b108d67f6d7f3441461ffcac595fc6e59f81b028e34f49",
+      "review": "Report-specific changes and references checked; unrelated ongoing work excluded from the publication."
+    }
+  },
+  "limitations": [
+    "Overleaf has not been tested; legally installed Times New Roman and Consolas are required.",
+    "Local checks do not replace CI. The new report commit does not publish unrelated pending project changes.",
+    "A04 still needs the second annotation pass, agreement and adjudication; test annotation remains subject to the recorded gates."
+  ]
+}

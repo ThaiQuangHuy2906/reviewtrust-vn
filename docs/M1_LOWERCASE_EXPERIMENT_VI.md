@@ -2,7 +2,7 @@
 
 Ngày thực hiện: 11/11/2026. Người phụ trách thí nghiệm: Huy. Trạng thái hiện tại của dự án nằm ở [PROJECT_STATUS](PROJECT_STATUS.md). Quy trình ML gốc nằm ở [ML_SPEC §4–§5](ML_SPEC.md#4-classical-models). [D-78](../reproducibility/decisions.md#d-78--controlled-m1-lowercase-experiment) đăng ký phạm vi khác biệt trước khi chạy.
 
-Mục 1–6 giữ báo cáo A/B của D-78. Mục 7 ghi nghiên cứu C được cho phép sau đó theo D-79 và hướng tiếp theo hiện hành. [Bản gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md) tổng hợp hai lượt nghiên cứu, hai ảnh và lệnh CMD mới. Số test ở mục 5 là snapshot D-78; kiểm cuối D-79 nằm trong hồ sơ riêng.
+Mục 1–6 giữ báo cáo A/B của D-78. Mục 7 ghi nghiên cứu C và hướng tiếp theo tại thời điểm D-79. [Bản gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md) tổng hợp hai lượt nghiên cứu, hai ảnh và lệnh CMD mới. Số test ở mục 5 là snapshot D-78; kiểm cuối D-79 nằm trong hồ sơ riêng.
 
 **Bước tiếp theo đã thực hiện:** [D-81 — case × class weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md)
 tiếp nối hướng đề xuất của D-79, với hợp đồng export và nghiên cứu bốn recipe.

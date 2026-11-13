@@ -1,8 +1,15 @@
 # Bàn giao C_none cho Minh kiểm tích hợp
 
-Ngày 11/11/2026. Code nằm ở branch `experiment/m1-lowercase` trên GitHub.
+Gói riêng được chuẩn bị ngày 11/11/2026. Code hiện hành dùng nhánh `main`;
+[PROJECT_STATUS](PROJECT_STATUS.md#2-xác-nhận-của-người-dùng-git-và-kiểm-local)
+ghi lần tích hợp và bằng chứng GitHub.
 Bundle và tài nguyên được gửi qua kênh riêng vì mô hình chỉ được chia sẻ phục vụ
 nghiên cứu. Không gửi corpus, nhãn, OOF hoặc product keys. Không cần train lại.
+
+**Đối chiếu 13/11 (D-84):** Huy cho phép coi tích hợp C_none của Minh đã chốt.
+Chưa nhận URL công khai hoặc kiểm độc lập API/web; G1 theo [PROJECT_STATUS](PROJECT_STATUS.md).
+Checker ở mục 2 chạy được trên máy Huy hoặc Minh với Python/Java, không cần GPU
+hay URL. Checkout này chưa có ứng dụng web để mở trang một review tại localhost.
 
 ## 1. Huy gửi những gì?
 
@@ -18,7 +25,7 @@ Manifest bundle phải có SHA-256
 
 ## 2. Minh kiểm local trước
 
-Lấy branch, dùng Python 3.11, môi trường theo lock và Java 17 như
+Lấy code `main`, dùng Python 3.11, môi trường theo lock và Java 17 như
 [hướng dẫn tiền xử lý](PREPROCESSING_VI.md). Có thể dùng `.venv` hiện có nếu đúng
 dependencies. Giải nén ZIP vào thư mục riêng `artifacts/handoff/c_none_d82/` từ
 gốc repo; trong đó có `bundle/` và `resources/`.
@@ -27,7 +34,8 @@ Trong Windows CMD, chạy:
 
 ```bat
 git fetch origin
-git switch experiment/m1-lowercase
+git switch main
+git pull --ff-only
 ".venv\Scripts\python.exe" -X utf8 scripts\check_m1_candidate.py --bundle "artifacts\handoff\c_none_d82\bundle" --resources "artifacts\handoff\c_none_d82\resources"
 ```
 

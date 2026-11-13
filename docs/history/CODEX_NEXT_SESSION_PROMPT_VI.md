@@ -1,5 +1,8 @@
 # Prompt cho phiên Codex tiếp theo — nâng cấp baseline có kiểm soát
 
+> **Lưu trữ D-84 (13/11/2026):** tài liệu có ngày giữ nguyên phạm vi lịch sử.
+> Xem [trạng thái hiện hành](../PROJECT_STATUS.md) và [hướng dẫn Week 7](../WEEK7_HUY_VI.md).
+
 Mở phiên Codex mới tại repository `reviewtrust-vn`. Chọn **GPT-6 Astra**, mức effort **Extra High** trong giao diện nếu tài khoản có lựa chọn đó. Sao chép nội dung từ “Bắt đầu prompt” đến hết file. Việc chọn model không thay thế kiểm bằng chứng và kiểm thử.
 
 ---

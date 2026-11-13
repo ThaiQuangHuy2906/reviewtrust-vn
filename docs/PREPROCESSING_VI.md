@@ -1,16 +1,14 @@
 # Tiền xử lý D05 và cache riêng tư
 
-**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+**Phụ trách:** Minh (SV2). D05 triển khai `project_light_v2` theo [DATA_SPEC §9.1](DATA_SPEC.md).
+Quy tắc cửa sổ và mệnh đề nằm trong [ML_SPEC](ML_SPEC.md).
+[Hồ sơ D05](../reproducibility/d05/README.md) giữ các lần kiểm có ngày;
+[PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái merge và bằng chứng hiện hành.
 
-**D-81:** `models/m1_experimental.py::RawM1Adapter` dùng chung cho nghiên cứu và inference experimental. A/B giữ đầu vào word trước tone; C lowercase riêng nhánh word trước tone và segmentation. Char và display text giữ đúng hợp đồng. [Hướng dẫn D-81](M1_CASE_WEIGHT_EXPERIMENT_VI.md) ghi schema và kiểm parity; cache D05 cùng consumer ReviewInsight giữ nguyên.
-
-**Kiểm chữ HOA/thường ngày 11/11/2026:** [thí nghiệm M1 D-78/D-79](M1_LOWERCASE_EXPERIMENT_VI.md) kiểm end-to-end bằng RDRSegmenter thật và khớp toàn bộ Train gốc với cache. Bật lowercase tại TF-IDF vẫn để lại khác biệt do thanh điệu và segmentation trước đó. C thử lowercase riêng nhánh word trước hai bước này và ổn định trong stress test đã chạy. Thí nghiệm không sửa `project_light_v2`, bảng thanh điệu, cache hoặc recipe mặc định. [Báo cáo gửi người kiểm thử](reports/M1_CASE_REPORT_VI.md) giải thích nguyên nhân, giới hạn và lệnh CMD.
-
-**Ngày kiểm:** 07/11/2026 · **Người phụ trách:** Minh (SV2).
-
-D05 triển khai `project_light_v2` theo [DATA_SPEC §9.1](DATA_SPEC.md). Quy tắc cửa sổ và mệnh đề nằm trong [ML_SPEC](ML_SPEC.md). Kết quả local nằm trong [hồ sơ D05](../reproducibility/d05/README.md). Hồ sơ này không xác nhận CI, merge hoặc G0/G1.
-
-**Đồng bộ 10/11/2026:** D05 đã merge qua PR #89. B07/B08 của Minh đã merge qua PR #90, có đường xử lý mệnh đề trong `insight/text.py`. Đường xử lý này giữ nguyên cache D05 và offset trên văn bản gốc; xem [hồ sơ Goal 1](../reproducibility/insight/README.md). Máy Huy có đủ bốn fold đúng hash; ghi nhận thiếu fold trên máy Minh trong snapshot cũ không mô tả máy Huy hiện tại.
+Riêng M1 experimental, `models/m1_experimental.py::RawM1Adapter` dùng chung cho
+nghiên cứu và inference. C lowercase nhánh word trước tone/segmentation; char và
+display text giữ hợp đồng. [Hướng dẫn case/weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md)
+ghi schema và kiểm parity. Ngoại lệ này không sửa cache D05 hoặc consumer ReviewInsight.
 
 ## 1. Chuẩn bị và tạo cache
 

@@ -109,7 +109,7 @@ Minh giữ mã đã công bố D-67–D-71; Huy dùng D-72–D-76. JSON và note
 
 Đã đối chiếu năm thư mục tạm ngày 10/11: 3.204 file, 95.224.572 byte. Lệnh xóa bị duyệt tự động từ chối với thông báo `blocked by policy`; không file nào bị xóa trong lượt D-77. Đây là snapshot lịch sử, không phải dung lượng đã giải phóng.
 
-**Cập nhật 11/11, D-80:** các lệnh xóa toàn bộ tmp cũ không còn áp dụng vì nội dung thư mục đã đổi. Bốn đường tạm khác đã vắng mặt khi kiểm lại; D-80 chỉ xóa những mục tmp được kiểm kê mới, giữ PDF renderer. [Báo cáo hiện hành](../../docs/REVIEW_AND_UPGRADE_PLAN_VI.md) và [inventory trước/sau](../reviews/architecture_2026_11_11.json) ghi phạm vi và kết quả thật. Không chạy lại lệnh dọn theo inventory cũ.
+**Cập nhật 11/11, D-80:** các lệnh xóa toàn bộ tmp cũ không còn áp dụng vì nội dung thư mục đã đổi. Bốn đường tạm khác đã vắng mặt khi kiểm lại; D-80 chỉ xóa những mục tmp được kiểm kê mới, giữ PDF renderer. [Báo cáo hiện hành](../../docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md) và [inventory trước/sau](../reviews/architecture_2026_11_11.json) ghi phạm vi và kết quả thật. Không chạy lại lệnh dọn theo inventory cũ.
 
 Ruff, mypy trên 63 source file và 341 test qua; ba test tài nguyên tokenizer bỏ qua. JVM vẫn có diagnostic Windows đã ghi trước đây nhưng pytest kết thúc exit 0. Hồ sơ `synchronization_delivery` trong `validation.json` ghi riêng kiểm local, push và CI; không coi chúng là nghiệm thu nhóm hoặc đã nộp B06.
 

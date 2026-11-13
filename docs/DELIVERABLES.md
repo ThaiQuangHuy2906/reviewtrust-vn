@@ -1,10 +1,9 @@
 # VietTrust — Sản phẩm nộp, báo cáo, slide và demo
 
-**Phiên bản hợp đồng:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 10/11/2026)
+**Phiên bản hợp đồng:** 4.2.0 · **Ngày:** 23/10/2026.
 
-**Trạng thái:** bản đề cương đã có; các yêu cầu nộp cuối kỳ trong tài liệu này vẫn là kế hoạch. [Bản nháp báo cáo tiến độ 1](progress/PROGRESS_WEEK6_VI.md) đã có kết quả Train CV Week 6 và các mục còn chờ. Chưa có xác nhận đã nộp, bundle đã Test hoặc URL ứng dụng. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để lấy bằng chứng thực hiện; không dùng bảng yêu cầu làm bằng chứng đã nộp.
-
-**Đồng bộ 10/11/2026:** Goal 1 đã merge qua PR #90; [baseline ReviewInsight](../reproducibility/insight/README.md) có bảng IB/I0/I1 trên UIT Dev cùng lexicon đã rà và bằng chứng. Báo cáo tiến độ đã bổ sung các kết quả này; chưa có xác nhận đã nộp. Các sản phẩm cuối kỳ và gate nhóm vẫn theo điều kiện riêng.
+Bảng yêu cầu dưới đây không phải bằng chứng đã nộp. [Bản nháp tiến độ 1](progress/PROGRESS_WEEK6_VI.md)
+giữ kết quả Week 6; trạng thái nộp, URL, Test và các gate theo [PROJECT_STATUS](PROJECT_STATUS.md).
 
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
 
@@ -31,6 +30,12 @@ Bản LaTeX theo mẫu FIT-HCMUS và PDF (tiếng Việt và tiếng Anh) đã c
 7. **Rủi ro chính**: SPAM-1 rất hiếm; context có thể chỉ "học thuộc" sản phẩm; mô hình khía cạnh lệch miền; thời gian gán nhãn; quota GPU.
 
 ## 3. Báo cáo tiến độ
+
+**Báo cáo về dữ liệu theo đề riêng `ml-data.pdf`:** bản chính ở
+[reports/data_report/](reports/data_report/README.md), gồm source LaTeX tiếng Anh theo
+template giảng viên, PDF đã kiểm local và ZIP source. README giữ đối chiếu từng
+yêu cầu, bằng chứng và các giới hạn. Đề này không đặt số trang; không áp giới
+hạn đề cương hoặc gợi ý độ dài báo cáo cuối kỳ. Có artifact không xác nhận đã nộp.
 
 **Tuần 6 (G0 + G1):** bảng kiểm dữ liệu cả hai corpus (hash, số dòng, so với paper/README), các hình EDA trên Train (DATA_SPEC §8, §13.2), phát hiện chồng lấn sản phẩm và chồng lấn UIT-ViSFD, kết quả M0–M3 trên `cv5_row` và `gcv5_product` (Macro-F1 của OOF gộp và F1 từng lớp; mean ± SD qua fold chỉ mô tả theo ML_SPEC §7.3), M1c, IB/I0/I1 trên UIT-ViSD4SA Dev, kết quả vòng hiệu chỉnh gán nhãn và tiến độ gán nhãn tập dev VietTrust-Eval (κ nếu đã xong), thời gian đo được của ba xương sống, ảnh chụp API + trang Kiểm tra một review chạy M1 đã triển khai thử trên Cloud Run, kết quả kiểm tra điều khoản của sàn.
 

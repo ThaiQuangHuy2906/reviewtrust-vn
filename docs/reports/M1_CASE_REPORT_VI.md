@@ -1,5 +1,7 @@
 # VietTrust: M1 có nhạy với chữ HOA không?
 
+> Báo cáo có ngày giữ kết quả tại thời điểm lập. [Trạng thái hiện hành](../PROJECT_STATUS.md) ghi các bước hoàn tất sau đó.
+
 **Báo cáo gửi người kiểm thử - 11/11/2026.** Phạm vi: baseline M1 của ReviewGuard, ViSpamReviews Train. Kết quả là kiểm local, chưa phải kết quả Test hoặc bản phát hành.
 
 > **Đề xuất:** giữ bundle M1 đã bàn giao. Bật lowercase có bằng chứng rõ về giảm nhạy case. Phương án lowercase trước chuẩn hóa dấu và tách từ là ứng viên nên ưu tiên cho bước tích hợp tiếp theo, sau khi nhóm duyệt thay đổi. Chưa có đủ bằng chứng để tuyên bố chất lượng phân loại tốt hơn một cách chắc chắn.

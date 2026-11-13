@@ -1,15 +1,14 @@
 # VietTrust — Machine Learning Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. This file specifies the ML protocol. B01 now includes calibration, statistical inference and evidence-hit utilities tested on synthetic inputs. The Week-6 classical runner uses frozen Train CV only. Huy supplied a completed GPU smoke fold and five N02 timings; D-75 records the budget. Neural selection and calibration on real ViSpamReviews Dev remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for actual results and implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23.
 
-Minh's B07/B08 implementation and UIT Dev results were merged through PR #90 on 2026-11-09. D-77 preserves both TF-IDF input interfaces when integrating the branches. Registered vectorizers, training boundaries and saved scores remain unchanged. N14, runtime selection and Test remain separate tasks.
+This file controls ReviewGuard (§1–§15), ReviewInsight (§16) and end-to-end evaluation (§17).
+[DATA_SPEC](DATA_SPEC.md) controls data facts; [SYSTEM_SPEC](SYSTEM_SPEC.md) controls serving behavior.
+[PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users) controls routing and claim semantics.
+[PROJECT_STATUS](PROJECT_STATUS.md) records results and gates.
 
-Implementation note, 2026-11-11: D-78 and D-79 add separate M1 case studies on the four frozen Train manifests, at C=2. They compare the TF-IDF flag and the position of lowercasing before tone normalization and segmentation. The [study report](M1_LOWERCASE_EXPERIMENT_VI.md) records results and limitations. The registered recipe in §4.1, default behavior, historical results and delivered bundle remain unchanged.
-
-This file controls the ML protocol: ReviewGuard (§1–§15), ReviewInsight (§16) and the routing, MatchGate, aggregation and end-to-end evaluation (§17). The data facts come from [DATA_SPEC](DATA_SPEC.md). The serving behavior comes from [SYSTEM_SPEC](SYSTEM_SPEC.md). The user-facing semantics of routing and claims come from [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users).
-
-Implementation note, D-81: the separate [four-arm Train study](M1_CASE_WEIGHT_EXPERIMENT_VI.md) fixes C=2 and seed 42 while comparing A/C with None/balanced class weights. It does not change §4.1, the classical winner, neural promotion rules or held-out gates. Experimental array serialization has its own version; the delivered M1 bundle remains unchanged.
-
+The separate [M1 case/weight study](M1_CASE_WEIGHT_EXPERIMENT_VI.md) has an experimental bundle contract.
+It does not change the registered recipe in §4.1 or the selection and held-out rules below.
 Unless a section of 1–15 names a different module, it is about ReviewGuard.
 
 ## 1. Metrics
@@ -209,7 +208,7 @@ The three backbones have hidden size 768, and the project uses them with a maxim
 
 ### 6.1 M4 — review-only encoder
 
-`raw review → project_light_v2 → tone normalization → [RDRSegmenter, PhoBERT only] → backbone tokenizer → ≤ 256 tokens → backbone (pinned revision) → masked mean pooling over non-special tokens → Linear(768,256) → LayerNorm → GELU → Dropout(0.2) → Linear(256,4)`.
+`raw review → project_light_v2 → [tone normalization → RDRSegmenter, PhoBERT only] → backbone tokenizer → ≤ 256 tokens → backbone (pinned revision) → masked mean pooling over non-special tokens → Linear(768,256) → LayerNorm → GELU → Dropout(0.2) → Linear(256,4)`.
 
 **Length policy.** Content capacity: `L = 256 − 2`. If the review is longer, keep the longest prefix of whole word units with a joint tokenization that fits in `L`. If one word is longer than `L`, truncate it and flag it `PATHOLOGICAL_WORD_TRUNCATED`. Record the truncation rate (expected ≈ 0%, DATA_SPEC §8). If more than 1% of Train reviews are truncated, run a registered head+tail ablation before the freeze.
 
@@ -281,9 +280,9 @@ The weighted `CrossEntropyLoss(reduction="mean")` of PyTorch divides by the sum 
 
 Selection statistic: macro-F1 of pooled out-of-fold predictions (one value for each seed), averaged across seeds when there is more than one seed. Show fold-level scores, but do not include them in the average that selects.
 
-1. **Classical**: for each model (M1, M2, M1w, M2w, M3), select `C` on `cv5_row`. If two values of `C` have the same score, select the smaller `C`. The best classical model is the highest of these (ties: the order M1, M1w, M2, M2w, M3). Run it again, and M1c, on `cv3_row` and `gcv3_product`. Thus, C1 and RQ1 use the same folds as the neural models.
+1. **Classical**: for M1, M2, M1w and M2w, select `C` on `cv5_row`. Evaluate M3 with its fixed §4.2 recipe; it has no `C`. If two values of `C` have the same score, select the smaller `C`. The best classical model is the highest of these (ties: the order M1, M1w, M2, M2w, M3). Run it again, and M1c, on `cv3_row` and `gcv3_product`. Thus, C1 and RQ1 use the same folds as the neural models.
 2. **Backbone screen and learning rate**: with L0, seed 42, on `cv3_row`, run M4-P, M4-V and M4-B on the learning-rate grid. PhoBERT-base is the default. A challenger (ViSoBERT, BamiBERT) replaces it only if its score at its best rate is higher than the score of PhoBERT-base by more than 0.005. This is the same minimum margin that the loss study uses. If the two challengers qualify, the higher one is `B*`. If the difference between their scores is 0.005 or less, ViSoBERT wins, because of its published evidence. This rule prefers the comparable, well-documented default, and it prevents a backbone change that only noise in a one-seed screen causes. From this step, M4 means M4 on `B*`. M5 is built on `B*` and searches its own rate. The non-selected candidates keep their screen results. Each gets one seed-42 Train refit for an exploratory Test comparison (§10.1). For each rate choice, select the highest score, and the smaller rate if there is a tie.
-3. **Seed variation first**: run M4 with L0 at seeds 13 and 2026 on `cv3_row`. `SD_L0` is the standard deviation of the three seed-level pooled macro-F1 values.
+3. **Seed variation first**: run M4 with L0 at seeds 13 and 2026 on `cv3_row`. `SD_L0` is the sample standard deviation (`ddof=1`) of the three seed-level pooled macro-F1 values.
 4. **Loss**: run each Target candidate (L1, L2) with seed 42. Compare each candidate with L0 (seed 42) on the same rows. A candidate is eligible if its SPAM-1 F1 and its SPAM-2 F1 are each not more than 0.05 below those of L0. The best eligible candidate replaces L0 only if its macro-F1 is higher than that of L0 (seed 42) by more than `max(0.005, SD_L0)`. If not, L0 stays. If a loss replaces L0, run M4 seeds 13 and 2026 again with it (6 contingent fits). M5 uses the selected loss. Keep the results of each candidate, also of the failed candidates.
 5. **Final epochs**: calculate the value for M4 and for M5 independently. Each value is the median of the best epochs of the frozen recipe across the three seeds × three `cv3_row` folds. Round the median half-up. Then, keep the value in the range [1, 10]. A value less than 1 becomes 1. A value more than 10 becomes 10. For each non-selected backbone (exploratory refit, §10.1), use the median of the best epochs of its three seed-42 `cv3_row` folds at its selected learning rate. Use the same rounding and limits. The full-Train refit trains on all of Train, not on 60%. Thus, each epoch of the refit makes approximately 1.7× as many optimizer steps as a fold epoch. The report gives this standard carry-over as a limitation.
 6. **Seed**: production seed 42, fixed in advance. Do not pick the best seed. Do not use ensembles. An average of three seeds makes CPU latency three times larger, for a gain that the protocol cannot separate from seed variation. Also, it makes it harder to keep the evaluated model and the served model identical.
@@ -326,11 +325,11 @@ Contingent fits:
 
 Extension: R1 (3 seeds), L3/L4 (6), the M5 controls category-only, description-only and no-copy-signal (9), `M5-ft`.
 
-Classical: approximately 100 CPU fits in total (5 models × 3 values of `C` × 5 folds on `cv5_row`, the selected `C` on `gcv5_product`, the best classical model and M1c on the two 3-fold manifests). Each fit takes minutes.
+Classical: 112 fold jobs in total, including 10 constant M0 jobs and 102 other fits. The `cv5_row` screen has 70 jobs: four models × three `C` values × five folds, plus M0 and fixed M3. The selected recipes of M0/M1/M1w/M2/M2w/M3 add 30 `gcv5_product` jobs. The best classical model and M1c add 12 jobs on the two 3-fold manifests. Record actual fit times.
 
 ReviewInsight adds 11 small neural fits (I2, §16.7). Thus, the Target project total is **97** neural fits.
 
-Before you commit to this budget, measure the time of one fold-epoch of each backbone and of M5 on the Kaggle GPU. Then, compare `Σ fits × mean epochs × epoch time` with the weekly quota (users report approximately 30 GPU hours/week, and Kaggle publishes no fixed number). Reviews are short. Thus, we expect a base-size fold fit to take minutes, not hours. Measure this before you use it. If the time is not sufficient, cut in this sequence:
+Before you commit to this budget, measure the time of one fold-epoch of each backbone and of M5 on the GPU that will execute the runs. Kaggle and a verified local CUDA GPU are permitted (D-85). Compare `Σ fits × mean epochs × epoch time`, with evaluation, checkpoint overhead and contingency, against the current Kaggle quota or recorded local machine availability. Record the hardware and runtime with the estimate. Do not use a short synthetic probe or timing from a different GPU as measured fold-epoch evidence. Keep the existing data and stage gates for each timing run. If the time is not sufficient, cut in this sequence:
 
 1. L2
 2. L1 (this cuts the full loss study, as in PROJECT_SPEC §5)
@@ -400,7 +399,8 @@ There are two freezes. The team records each freeze with a commit hash.
 The registry has these models:
 
 - M0
-- M1, M1w, M2, M2w and M3 at their selected `C`
+- M1, M1w, M2 and M2w at their selected `C`
+- M3 with its fixed §4.2 recipe
 - M1c
 - M4 on `B*` (seeds 13/42/2026, runtime seed 42)
 - The two non-selected backbone candidates (seed 42, exploratory)
@@ -647,7 +647,7 @@ With 10 products, there is much random noise in the difference. Report its produ
 
 ### 16.7 Budget
 
-I2: 3 backbones × 3 learning rates × seed 42 + 2 extra seeds = **11** neural fits (approximately 7,800 short comments each). We expect each fit to take much less than an hour on a Kaggle GPU. Measure this first. I1: 3 CPU fits. I0: none. If the time is not sufficient, cut in this sequence:
+I2: 3 backbones × 3 learning rates × seed 42 + 2 extra seeds = **11** neural fits (approximately 7,800 short comments each). Measure the cost on the intended CUDA GPU and compare it with available time, as in §7.5. I1: 3 CPU fits. I0: none. If the time is not sufficient, cut in this sequence:
 
 1. The I2 extra seeds
 2. The screen, to one backbone (PhoBERT-base, or `B*` if the team selected it before)

@@ -1,7 +1,7 @@
 # Nghiên cứu M1: vị trí lowercase và cân bằng lớp — D-81
 
 Ngày đăng ký: 11/11/2026. Người phụ trách: Huy. Phạm vi được phép nằm trong
-[prompt triển khai](CODEX_NEXT_SESSION_PROMPT_VI.md); [D-81](../reproducibility/decisions.md#d-81--strict-m1-export-and-finite-case-by-weight-study)
+[prompt triển khai](history/CODEX_NEXT_SESSION_PROMPT_VI.md); [D-81](../reproducibility/decisions.md#d-81--strict-m1-export-and-finite-case-by-weight-study)
 ghi recipe trước khi fit. Đã hoàn tất 64/64 fold fit trên ViSpamReviews Train;
 không có full-Train fit thêm. [Báo cáo ngắn](reports/M1_CASE_WEIGHT_REPORT_VI.md),
 [bảng đầy đủ](reports/M1_CASE_WEIGHT_TABLES_VI.md) và
@@ -86,7 +86,7 @@ và vị trí áp dụng, recipe, L2, resources, labels, C, seed, class_weight v
 calibration.applied=false. Loader kiểm manifest, schema/version, shape, finite;
 NumPy luôn allow_pickle=False. Loader legacy từ chối bundle experimental.
 `RawM1Adapter` dùng chung cho CV, kiểm export/load parity và inference experimental.
-Chỉ tạo bundle synthetic trong test; chưa tạo bundle corpus toàn Train.
+D-81 chỉ tạo bundle synthetic trong test. D-82 sau đó tạo bundle C_none toàn Train riêng; [hướng dẫn tích hợp](M1_CANDIDATE_INTEGRATION_VI.md) giữ hash và bằng chứng.
 
 Chọn ứng viên cần quyết định mức false spam alarm và mức bỏ sót từng lớp chấp nhận
 được. Chưa có promotion rule cho baseline mới. Trước tích hợp cần fit/export ứng
@@ -140,11 +140,10 @@ trust/product/star score hoặc tóm tắt sinh tự do. p_NO không là xác su
 phẩm. Missing/unusable description dùng M4 kèm cảnh báo theo SYSTEM_SPEC §3.3;
 lỗi M5 vẫn là lỗi, không silent fallback.
 
-G1 còn phần API/web/URL công khai của Minh và nghiệm thu chung Huy/Minh; A04 còn
-lượt độc lập của Minh, agreement và adjudication; B06 còn xác nhận nộp. Audit mới
-phát hiện score I0 cần được đối chiếu khi Minh làm runtime; không sửa lexicon hay
-điểm Dev đã lưu. [Biên bản audit](../reproducibility/reviews/baseline_2026_11_11.md)
-ghi rõ phát hiện ngoài phạm vi và giới hạn coverage.
+Trạng thái gate, API/web, A04 và B06 theo [PROJECT_STATUS](PROJECT_STATUS.md).
+D-82 đã sửa F2 (score I0) và F3 (facts CLI), với regression riêng; lexicon và điểm
+Dev cũ giữ nguyên. [Audit D-81](../reproducibility/reviews/baseline_2026_11_11.md)
+giữ phát hiện tại thời điểm trước sửa.
 
 Sau G1, Huy thực hiện screen ba backbone theo ML_SPEC §7.3, loss study/seed đã
 đăng ký, group CV, M5 và shuffled-description control; quyết định promotion theo
@@ -155,4 +154,8 @@ G2a, G2, G3, G4 và G5 giữ nguyên thứ tự. D-81 không chạy neural, Dev/
 
 ## 6. Sau D-81
 
-D-82 s?a source I0 v? th?m safety helper, n?n identity to?n source hi?n h?nh kh?c run D-81. Kh?ng ch?y resume D-81 b?ng source m?i ho?c s?a hash c?. Khi c?n replay, d?ng snapshot source D-81 trong checkout ri?ng v? gi? b?ng ch?ng g?c. [H??ng d?n D-82](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle th? t?ch h?p ri?ng; ph?n k?t qu?, s? ki?m v? pending trong h? s? D-81 v?n m? t? th?i ?i?m D-81.
+D-82 sửa source I0 và thêm kiểm output, nên identity toàn source hiện hành khác
+run D-81. Không resume D-81 bằng source mới hoặc sửa hash cũ. Khi cần replay,
+dùng snapshot source D-81 trong checkout riêng và giữ bằng chứng gốc.
+[Hướng dẫn D-82](M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle tích hợp riêng;
+kết quả, số kiểm và trạng thái còn chờ trong hồ sơ D-81 mô tả thời điểm D-81.

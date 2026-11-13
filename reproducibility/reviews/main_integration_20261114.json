@@ -1,0 +1,100 @@
+{
+  "version": "main_integration_review_v1",
+  "date": "2026-11-14",
+  "authorization": "Huy requested all pending work on GitHub main and removal of files verified as disposable.",
+  "scope": [
+    "D-78 to D-83 controlled M1 work already committed on the experiment branch",
+    "D-84 to D-86 pending code, guides and aggregate evidence",
+    "Reviewed English Data report, source ZIP and reproducibility tools"
+  ],
+  "base": {
+    "workspace_head": "7084b1960b2d8de7564181b868fb7afb0374bd46",
+    "origin_main": "8cdd426d4d96b111947b6310d7d91e6b923fa99a",
+    "report_commit": "2f94cfe77790a1e431d785ad9c6c5028f8ec1ae0",
+    "integration_branch": "integration/workspace-main"
+  },
+  "delivery": "Use the pull request and GitHub Actions for authoritative remote merge and CI status; this record describes local integration checks.",
+  "checks": {
+    "ruff": {
+      "command": "ruff check .",
+      "exit_code": 0
+    },
+    "mypy": {
+      "command": "mypy src",
+      "exit_code": 0,
+      "source_files": 74
+    },
+    "pytest": {
+      "command": "pytest -q",
+      "exit_code": 0,
+      "passed": 457,
+      "skipped": 3,
+      "pytest_seconds": 158.75,
+      "skips": "Tokenizer cache unavailable for three existing local-only tests.",
+      "environment_note": "The known PyJNIus Windows startup diagnostic appeared; the complete suite continued and exited successfully."
+    },
+    "documentation": {
+      "command": "python -I scripts/validate_docs.py .",
+      "exit_code": 0,
+      "passed": 972,
+      "failed": 0
+    }
+  },
+  "privacy": {
+    "changed_files_scanned": 93,
+    "credential_pattern_findings": 0,
+    "personal_home_path_findings": 0,
+    "new_notebook_output_cells": 0,
+    "review_text_key_candidate": "Only an integer empty-field count in the aggregate; no review text."
+  },
+  "cleanup": {
+    "files_removed": 350,
+    "bytes_removed": 67437123,
+    "duplicate_renders_removed": 302,
+    "latex_build_intermediates_removed": 48,
+    "duplicate_copies_rehashed_before_removal": true,
+    "scope": [
+      "tmp/data_report_20261113",
+      "tmp/data_report_english_20261113",
+      "tmp/data_report_release_20261114"
+    ],
+    "path_manifest_sha256": "e1d14c5e8fa30f9746935c0b73a4e35fcf2dd9687058f527cafbccc7a18fda64",
+    "baseline_files_modified_by_cleanup": 0
+  },
+  "preservation": {
+    "baseline_paths": 355,
+    "intentional_followup_edits": [
+      ".gitattributes",
+      "CHANGELOG.md",
+      "docs/MINH_C_NONE_HANDOFF_VI.md",
+      "docs/PROJECT_STATUS.md",
+      "docs/writing/STE_AUDIT.md",
+      "reproducibility/README.md"
+    ],
+    "report_source_and_deliverables": {
+      "files": 21,
+      "byte_identical_to_report_commit": true
+    },
+    "private_data_environments_models_caches_and_frozen_records": "Retained; not staged or deleted.",
+    "line_endings": "Scoped Git attributes preserve the exact report files and recorded Week 7 JSON bytes. Existing files were not normalized or rewritten."
+  },
+  "documentation_review": {
+    "tracked_markdown_inventory_count": 58,
+    "method": "Review current instructions and affected diffs; search stale branch/publication claims; validate links and registered facts. Dated snapshots keep historical claims.",
+    "changed_current_delivery_documents": [
+      "docs/PROJECT_STATUS.md",
+      "docs/MINH_C_NONE_HANDOFF_VI.md",
+      "reproducibility/README.md",
+      "CHANGELOG.md",
+      "docs/writing/STE_AUDIT.md"
+    ],
+    "unchanged_report_package": true
+  },
+  "remaining": [
+    "G0/G1 group acceptance is unchanged",
+    "N03 corpus selection has not run; GPU availability is unconfirmed",
+    "A04 still requires SV2, agreement and adjudication",
+    "No calibration, Test event, deployment or course submission occurs in this delivery",
+    "Report compilation verified locally; Overleaf untested"
+  ]
+}

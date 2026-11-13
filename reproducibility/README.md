@@ -1,29 +1,28 @@
 # reproducibility/
 
-**D-82, 11/11:** ?? s?a ki?m hash/ghi output c?a facts CLI v? score rule hit I0. [H??ng d?n ki?m t?ch h?p C_none](../docs/M1_CANDIDATE_INTEGRATION_VI.md) ghi bundle experimental ri?ng, b?ng ch?ng v? checklist API/web c?n ch?. D-81 gi? nguy?n snapshot; G1 v? model production ch?a ??i.
+This folder contains public aggregate evidence for reproducibility.
+Keep raw rows, review text, annotations, row IDs, product keys, predictions,
+logits and secrets in private ignored directories (DATA_SPEC §12).
 
-This folder contains public, aggregate-only evidence that lets a person with data access reproduce the study. Do not put raw rows, review text, annotations, row IDs, row-level product keys, row-level predictions, logits, secrets or tokens here (DATA_SPEC §12).
-
-**D-81:** [pre-change findings and coverage](reviews/baseline_2026_11_11.md) distinguish verified defects from future roadmap work. The [case/weight guide](../docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md) defines the finite study and separate artifact contract. Preserve all D-78/D-79/D-80 snapshots; new evidence has new paths.
-
-D-81 completed 64 fold fits and 24 exploratory intervals. The
-[aggregate JSON](metrics/m1_case_weight_v1.json) and [final review](experiments/m1_case_weight_review.md)
-record results, checks, preservation and pending decisions. Private OOF arrays
-remain under `artifacts/experiments/m1_case_weight_v1/`; no production bundle was replaced.
-
-**Audit update, 2026-11-11:** [architecture inventory and validation](reviews/architecture_2026_11_11.json) records D-80 coverage, the synthetic export probe and completed scoped cleanup. The [review](../docs/REVIEW_AND_UPGRADE_PLAN_VI.md) and [next-session prompt](../docs/CODEX_NEXT_SESSION_PROMPT_VI.md) distinguish recommendations from completed experiments. Historical JSON snapshots remain unchanged.
-
-**Status, 2026-11-07:** Huy's Week-5 checks and Git delivery evidence are in `week5/`. The work was merged into `main` through PR #85. D-63 removes GitHub administration from active work; its older handoff is a historical record. Week-6 local Train-only results are in `week6/`, `metrics/classical_cv.json` and `runs.json`. Calibration agreement, Kaggle smoke and N02 timing now have evidence in the Week-6 record; D-75 records the budget. Group acceptance, freeze records and release artifacts remain pending. Refer to [PROJECT_STATUS](../docs/PROJECT_STATUS.md) for current evidence.
+[PROJECT_STATUS](../docs/PROJECT_STATUS.md) records current completion, delivery and gates.
+Dated snapshots keep the state observed at their original checks.
+New checks use new evidence paths; they do not replace frozen reports.
 
 | File | Content | Created by |
 |---|---|---|
 | `DATA_FACTS.json` | ViSpamReviews fingerprints and aggregate facts | `scripts/data_facts.py` (present) |
+| `data_report/` | Train aggregates and local Data-report validation; no corpus rows. `validation_en.json` records the current English report; the earlier Vietnamese validation remains historical | `scripts/data_report_stats.py`; [report sources and checks](../docs/reports/data_report/README.md). Historical facts stay unchanged |
 | `INSIGHT_DATA_FACTS.json` | UIT-ViSD4SA fingerprints and facts, UIT-ViSFD overlap, VietTrust-Eval sample design and manifest hash, VietTrust-Swap pairing design, counts and manifest hash | `scripts/insight_data_facts.py` (present) |
 | `decisions.md` | Decision log: each deviation from or addition to the specification | Team (present) |
 | `folds.md` | SHA-256 of each fold manifest, scikit-learn version (frozen 2026-10-24) | Original script archived. The rebuilt D04 CLI checks temporary reconstructions and never changes this file |
 | `week4/` | Minh's local annotation-tool evidence and historical GitHub observations | A02 evidence. The GitHub record contains no pending administration task under D-63 |
 | `week5/` | Huy's checklist, local validation, synthetic UI round trip and documentation synchronization audit | D03, D04, start of B01, D-38, D-59–D-61. No model results or corpus annotations |
 | `week6/` | Local G0 evidence, eight EDA figures, classical CV, private M1 handoff hashes, Kaggle evidence and A04 import validation | D-72–D-77. Current Git/CI status is in `validation.json`, section `synchronization_delivery`. Group acceptance remains unconfirmed |
+| `week7/` | D07 aggregates, pending N03 readiness and D-84 package/validation; D-85 synthetic GPU checks; D-86 `local_timing.json` and `local_timing_validation.json` for five N02 corpus jobs and the local N03 estimate | [Week-7 guide](../docs/WEEK7_HUY_VI.md), [local GPU guide](../docs/LOCAL_GPU_VI.md); no N03 corpus fits |
+| `reviews/week7_2026_11_13.md` | Pre-change D-84 findings and review scope | Local review, 2026-11-13 |
+| `reviews/main_integration_20261114.json` | Authorized main integration, local checks and verified temporary-file cleanup | Publication evidence; scientific gates remain unchanged |
+| `metrics/m1_case_weight_v1.json`, `experiments/m1_case_weight_review.md` | D-81: 64 fold fits, 24 exploratory intervals and preservation checks | Completed Train-only study |
+| `experiments/d82_validation.json` | D-82 fixes and separate C_none bundle | [Integration guide](../docs/M1_CANDIDATE_INTEGRATION_VI.md) |
 | `d05/` | Minh's preprocessing handoff, cache counts/hashes, tokenizer checks and documentation review | D05 local evidence, 2026-11-06. No corpus text, labels or model scores |
 | `insight/`, `metrics/insight_dev.json` | Goal 1: IB/I0/I1 Dev results, review counts/hashes, audit and task guide | B07/B08 merged through PR #90 under D-70. Row-level data and predictions stay private |
 | `LIVE_FACTS.json`, `LIVE_V2_FACTS.json`, `LIVE_V3_FACTS.json` | VietTrust-Live v1/v2/v3: rule hash, requests, counts, dataset SHA-256 | `scripts/collect_live.py` (present), `scripts/collect_live_v2.py` (archived) |
@@ -36,8 +35,8 @@ remain under `artifacts/experiments/m1_case_weight_v1/`; no production bundle wa
 | `metrics/m1_lowercase_v1.json`, `experiments/m1_lowercase_review.md` | D-78: paired Train OOF aggregates, authored case probes and verification. No corpus examples or row-level predictions | `scripts/run_m1_lowercase.py`; [report and CMD commands](../docs/M1_LOWERCASE_EXPERIMENT_VI.md) |
 | `metrics/m1_lowercase_bootstrap_v1.json` | Exploratory B-minus-A percentile intervals from existing OOF, paired by product group. No model refit | `scripts/analyze_m1_lowercase.py`; D-78 |
 | `metrics/m1_case_position_v1.json`, `experiments/m1_case_position_review.md`, `experiments/m1_case_position_validation.json` | D-79: A/B/C Train OOF aggregates, mixed-case stress, C-minus-B cluster intervals and local verification. Private arrays stay ignored | `scripts/run_m1_case_position.py`; [shareable report](../docs/reports/M1_CASE_REPORT_VI.md) |
-| `freeze.md` | Design-freeze record (ML_SPEC §9) and its commit/tag | ROADMAP N11 |
-| `release.md` | Deployed image digest, bundle ID, load-test results | ROADMAP R05 |
+| `freeze.md` (planned) | Design-freeze record (ML_SPEC §9) and its commit/tag | ROADMAP N11 |
+| `release.md` (planned) | Deployed image digest, bundle ID, load-test results | ROADMAP R05 |
 
 Archived: the file is in the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26 in `decisions.md`). It is not in the active tree.
 

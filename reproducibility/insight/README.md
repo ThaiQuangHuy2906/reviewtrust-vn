@@ -24,10 +24,8 @@ Giới hạn đã quan sát trên hai câu tự viết: I0 trả đúng `Pin t�
 
 Hoàn thành Goal 1 nghĩa là hoàn thành baseline B07/B08 và bảng Dev. N14 (chọn evidence cho I1), lưu mô hình phục vụ, I2, chọn runtime, Test và gate nhóm thuộc các task sau trong [kế hoạch](../../docs/IMPLEMENTATION_PLAN.md).
 
-Rà soát D-81 phát hiện `apply_i0` đang trả tổng polarity trong `InsightPair.score`,
-khác score=1 cho rule hit của hợp đồng runtime. Bảng pair-F1 đã lưu không dùng
-trường này. Minh xử lý ranh giới score khi làm runtime; chưa sửa trong nghiên cứu
-baseline D-81. [Phát hiện F2](../reviews/baseline_2026_11_11.md) ghi phép tái hiện
-bằng câu tự viết và phạm vi ảnh hưởng.
-
-**D-82:** ?? s?a `InsightPair.score=1.0` cho m?i I0 rule hit theo h?p ??ng. Polarity sum v?n ch? quy?t ??nh c?c t?nh; pair, th? t? v? evidence offsets gi? nguy?n. Kh?ng s?a lexicon ho?c t?nh l?i b?ng Dev. Huy cho ph?p s?a local; Minh c?n ki?m t?ch h?p runtime/API.
+**Sửa F2 tại D-82:** `InsightPair.score=1.0` cho mỗi I0 rule hit theo hợp đồng.
+Polarity sum chỉ quyết định cực tính; pair, thứ tự và evidence offsets giữ nguyên.
+Lexicon và bảng Dev cũ không đổi. [Phát hiện trước sửa](../reviews/baseline_2026_11_11.md)
+và [kiểm D-82](../experiments/d82_validation.json) giữ bằng chứng riêng.
+Trạng thái tích hợp runtime/API theo [PROJECT_STATUS](../../docs/PROJECT_STATUS.md).

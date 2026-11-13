@@ -1,11 +1,56 @@
 # Changelog
 
-## Unreleased ? 2026-11-11 (D-83 authorized GitHub handoff)
+## Unreleased — 2026-11-14 (main integration and cleanup)
+
+- Prepared the user-authorized integration of all pending code, documentation, aggregate evidence and the reviewed English Data report into `main` through a pull request.
+- Removed 350 verified temporary files: 302 duplicate render files and 48 LaTeX build intermediates (67,437,123 bytes). Retained each duplicate's identical copy.
+- Preserved private data, environments, model artifacts, frozen evidence and published documents. Updated current delivery guidance without closing scientific gates.
+
+## Unreleased — 2026-11-14 (Data report publication review)
+
+- Reviewed the assignment, corpus evidence, statistical methods, bibliography and source-package boundaries. Corrected UIT-ViSD4SA author names against the primary paper PDF and labeled the Unicode-quality population as all-split `P_raw`; statistical values are unchanged.
+- Prepared the authorized GitHub publication on an isolated `docs/english-data-report` branch. Preserved unrelated dirty work and historical validation; no merge, deployment, submission or scientific gate closure is implied.
+
+## Unreleased — 2026-11-14 (English Data report)
+
+- Converted the Data report, cover, tables and figure labels to English. Used the published English proposal as a presentation reference while retaining the official template, contents page and Data-report scope.
+- Moved internal evidence paths and JSON keys to the source README and provenance records. The PDF retains public scholarly references, explicit populations and methods for the team's measurements. No statistical values or corpus populations changed.
+- Rechecked layout, numerical consistency and the extracted source build locally. The English validation is recorded separately from the earlier Vietnamese snapshot. No submission or project gate was completed.
+
+## Unreleased — 2026-11-13 (course Data report)
+
+- Added a Vietnamese Data report for `ml-data.pdf` with the instructor template at commit `d1705c3`. Kept the original style and logo. Included a requirement map, citations, source hashes and local build instructions.
+- Added reproducible Train statistics and four aggregate figures. Checked corpus hashes before access, reused loaders and the verified cache, and excluded Eval/Anchor from term displays. Preserved historical evidence, private data and the existing workspace changes.
+- Compiled and inspected the PDF, checked embedded fonts and rebuilt the extracted source package locally. Recorded verification in the report README and `reproducibility/data_report/`; linked the report from current project documents. Submission, annotation and group gates remain pending.
+
+## Unreleased — 2026-11-13 (D-86 local N02 timing)
+
+- Completed the five fixed N02 one-epoch jobs on the RTX 3070 Laptop after source, fold and cache verification. Recorded epoch, preparation, checkpoint and memory measurements; kept models and row-level artifacts private.
+- Calculated four N03 planning scenarios with a separate 25% reserve. Recorded the local estimate in readiness; available hours and G1 acceptance remain pending. No N03 selection fits ran.
+- Corrected the operating guide: fixed N02 timing prepares G1 evidence; N03 HPO requires G1. Aligned current local/Kaggle budget instructions with the existing specification. Preserved dated evidence, both environments, scientific contracts and uncommitted work.
+
+## Unreleased — 2026-11-13 (D-85 local CUDA feasibility)
+
+- Prepared a separate Python 3.11.9 / torch 2.15.0+cu132 environment for Huy's RTX 3070 Laptop GPU. Preserved the CPU lock/environment, D-84 code/configs and protected artifacts.
+- Measured 21 synthetic neural conditions with pinned pretrained resources. All three M4 backbones passed batch 16 at 256 tokens. Preserved three initial AMP-skipped conditions and separate diagnostics with matching initial sequences and five subsequent measured updates each.
+- Verified actual GPU checkpoint/resume on a three-epoch synthetic PhoBERT fit. Loss/update history, logits and final/best weight hashes matched the uninterrupted run exactly.
+- Clarified that GPU budgets use the intended Kaggle or local hardware and its available time. Kept selection, fit counts, batch configuration and stage gates. Added a local guide and separate aggregate evidence; no corpus training, model promotion or Git delivery.
+
+## Unreleased — 2026-11-13 (D-84 D07 and N03 preparation)
+
+- Added a label-free D07 audit on all 14,284 Train rows with pinned tokenizers. Recorded context eligibility, row-weighted coverage and review truncation without model fitting.
+- Added the finite N03 screen, strict readiness checks, pooled OOF selection, seed variation and verified resume. Prepared a clean Kaggle notebook; corpus execution and B* remain pending.
+- Added opt-in latest/best checkpoint retention and safe retirement of completed N03 fold checkpoints. Existing trainer defaults and required group-CV models remain unchanged.
+- Corrected Kaggle package bookkeeping: each new package writes its own manifest and preserves the immutable Week-6 report. Added a focused N03 package profile and checked private resume extraction.
+- Consolidated current status, repaired damaged Vietnamese text and aligned specifications with the fixed M3 recipe, backbone preprocessing and token content masks. Recorded sample SD and the classical fit count in D-84.
+- Archived two completed instruction documents, repaired references and removed verified disposable copies. Preserved scientific artifacts, user work and historical evidence; cleanup and checks are recorded in `reproducibility/week7/validation.json`.
+
+## Unreleased — 2026-11-11 (D-83 authorized GitHub handoff)
 
 - Prepared the authorized commit/push of the controlled baseline work to experiment/m1-lowercase. Added a Vietnamese handoff guide and authored-only probability references.
 - Packaged the experimental C_none bundle and pinned segmentation resources for private transfer. Verified the extracted package with the raw inference checker; kept weights and corpus data out of Git.
 
-## Unreleased ? 2026-11-11 (D-82 integration preparation)
+## Unreleased — 2026-11-11 (D-82 integration preparation)
 
 - Added facts CLI preflight hash and destination checks, exclusive writes and valid CLI help. Kept historical facts and manifests unchanged.
 - Corrected I0 rule-hit score to 1.0 without changing polarity, pair order, offsets or the lexicon. Added behavioral regressions.

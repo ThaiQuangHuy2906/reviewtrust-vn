@@ -174,3 +174,21 @@ def test_i2_trainer_uses_30_binary_targets(tmp_path):
     assert result.score_logits.shape == (4, 30)
     assert np.isfinite(result.score_logits).all()
     assert result.best_stop_nll > 0
+
+
+def test_bounded_checkpoints_preserve_exact_resume(tmp_path):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    from reviewtrust.training.neural import train_fold
+
+    torch.set_num_threads(1)
+    fit, stop, score = examples("fit", 20), examples("stop", 4), examples("score", 5, labels=False)
+    complete = train_fold(config(tmp_path / "all"), fit, stop, score)
+    cfg = replace(config(tmp_path / "bounded"), checkpoint_retention="latest_best", stop_after_epoch=2)
+    train_fold(cfg, fit, stop, score)
+    resumed = train_fold(replace(cfg, stop_after_epoch=None), fit, stop, score)
+    assert resumed.best_epoch == complete.best_epoch
+    assert np.array_equal(resumed.score_logits, complete.score_logits)
+    assert len(list((tmp_path / "bounded").glob("trainer-*.pt"))) == 1
+    assert 1 <= len(list((tmp_path / "bounded").glob("epoch-*.safetensors"))) <= 2
+    assert len(list((tmp_path / "all").glob("trainer-*.pt"))) == complete.epochs_run

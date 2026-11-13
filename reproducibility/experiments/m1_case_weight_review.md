@@ -1,6 +1,6 @@
 # Kiểm cuối D-81 — 11/11/2026
 
-Phạm vi: C1–C4 của [prompt được cho phép](../../docs/CODEX_NEXT_SESSION_PROMPT_VI.md).
+Phạm vi: C1–C4 của [prompt được cho phép](../../docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md).
 Nhánh local `experiment/m1-lowercase`, HEAD
 `8cdd426d4d96b111947b6310d7d91e6b923fa99a`. Đây là working tree chưa commit;
 hash source trong run xác định code thực thi. Không có CI mới, push, merge,
@@ -128,52 +128,52 @@ các Markdown chưa commit có liên quan. Bảng dưới là coverage về tín
 với D-81; không tuyên bố đã xác minh lại mọi trích dẫn lịch sử hoặc ứng dụng ngoài
 checkout. Validator chỉ hỗ trợ kiểm liên kết/cấu trúc, không thay rà nội dung.
 
-| Markdown theo d?i | K?t qu? r? theo ?nh h??ng |
+| Markdown theo dõi | Kết quả rà theo ảnh hưởng |
 |---|---|
-| `.github/pull_request_template.md` | Gi? quy tr?nh PR v? checks; ch?a m? PR. |
-| `AGENTS.md` | Gi? data/protocol/gate v? y?u c?u b?o to?n; kh?ng s?a. |
-| `CHANGELOG.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `CONTRIBUTING.md` | Gi? nh?nh, quy?n commit/merge, local kh?c CI. |
-| `README.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `data/README.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `docs/DATA_SPEC.md` | Gi? hash, population, blind annotation v? held-out. |
-| `docs/DELIVERABLES.md` | L?m r? pooled OOF ch?nh, mean/SD fold m? t? theo ML_SPEC. |
-| `docs/IMPLEMENTATION_PLAN.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `docs/KAGGLE_SETUP_VI.md` | Gi? h??ng d?n m?i tr??ng; quota l?ch s? kh?ng l? ng?n s?ch m?i. |
-| `docs/ML_SPEC.md` | Th?m implementation note; gi? recipe ch?nh th?c, selection, calibration v? Test. |
-| `docs/PREPROCESSING_VI.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `docs/PROJECT_GUIDE_VI.md` | D?n status/plan; kh?ng suy t? smoke th?nh screen ho?n ch?nh. |
-| `docs/PROJECT_SPEC.md` | Gi? semantics spam/state/claims, kh?ng th?m trust/toxicity. |
-| `docs/PROJECT_STATUS.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `docs/REFERENCES.md` | Ngu?n tham kh?o gi? nguy?n; kh?ng x?c minh l?i n?i dung b?n ngo?i. |
-| `docs/ROADMAP.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `docs/SYSTEM_SPEC.md` | Gi? API/runtime, fallback, MatchGate v? export gi?i h?n. |
-| `docs/WEEK6_HUY_VI.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `docs/annotation/CHAY_LABEL_STUDIO_VI.md` | Gi? lu?ng g?n nh?n ??c l?p, privacy, offset v? gate; kh?ng ??i nh?n. |
-| `docs/annotation/CONG_CU_GAN_NHAN.md` | Gi? lu?ng g?n nh?n ??c l?p, privacy, offset v? gate; kh?ng ??i nh?n. |
-| `docs/annotation/HUONG_DAN_GAN_NHAN.md` | Gi? lu?ng g?n nh?n ??c l?p, privacy, offset v? gate; kh?ng ??i nh?n. |
-| `docs/data/DATASET_CARDS.md` | Vai tr? corpus, Train/Dev/Test v? s? m?u gi? nguy?n. |
-| `docs/data/DATA_UPGRADE_VI.md` | Gi? h? s? d? li?u theo ng?y v? l?nh tr?n tag archive; kh?ng ch?y l?i. |
-| `docs/history/ADDENDUM_v3.1.0_VI.md` | Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i. |
-| `docs/history/MERGE_v3.0.0_VI.md` | Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i. |
-| `docs/history/REVIEW_v2.0.0_VI.md` | Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i. |
-| `docs/progress/PROGRESS_WEEK6_VI.md` | Gi? b?n nh?p B06 theo b?ng ch?ng c?; ch?a x?c nh?n n?p. |
-| `docs/proposal/README.md` | Gi? s?n ph?m ?? c??ng/PDF ?? c?ng b?; kh?ng d?ng l?i. |
-| `docs/writing/IT_TERMINOLOGY.md` | Thu?t ng? nh?t qu?n; kh?ng ??i ??nh ngh?a. |
-| `docs/writing/STE_AUDIT.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `docs/writing/STE_POLICY_VI.md` | ?p d?ng m?c ti?ng Vi?t, ti?ng Anh STE-INSPIRED; kh?ng s?a policy. |
-| `models/README.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `reproducibility/README.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `reproducibility/agreement.md` | Gi? snapshot A03, A04 ch?a ?? gold hai ng??i. |
-| `reproducibility/d05/DOC_REVIEW.md` | Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i. |
-| `reproducibility/d05/README.md` | Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i. |
-| `reproducibility/decisions.md` | ??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t. |
-| `reproducibility/folds.md` | Gi? hash frozen, ki?m ??i ch?ng b?n manifest. |
-| `reproducibility/insight/README.md` | Th?m F2 runtime score; pair-F1 v? lexicon gi? nguy?n. |
-| `reproducibility/week4/GITHUB_HANDOFF.md` | Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i. |
-| `reproducibility/week5/DOC_SYNC.md` | Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i. |
-| `reproducibility/week5/README.md` | Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i. |
-| `reproducibility/week6/DOC_REVIEW.md` | Gi? c?p nh?t D-80 c? tr??c phi?n; D-81 kh?ng x?a file th?m. |
-| `reproducibility/week6/README.md` | Gi? snapshot Week 6, owner, smoke/timing v? pending G1. |
+| `.github/pull_request_template.md` | Giữ quy trình PR và checks; chưa mở PR. |
+| `AGENTS.md` | Giữ data/protocol/gate và yêu cầu bảo toàn; không sửa. |
+| `CHANGELOG.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `CONTRIBUTING.md` | Giữ nhánh, quyền commit/merge, local khác CI. |
+| `README.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `data/README.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `docs/DATA_SPEC.md` | Giữ hash, population, blind annotation và held-out. |
+| `docs/DELIVERABLES.md` | Làm rõ pooled OOF chính, mean/SD fold mô tả theo ML_SPEC. |
+| `docs/IMPLEMENTATION_PLAN.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `docs/KAGGLE_SETUP_VI.md` | Giữ hướng dẫn môi trường; quota lịch sử không là ngân sách mới. |
+| `docs/ML_SPEC.md` | Thêm implementation note; giữ recipe chính thức, selection, calibration và Test. |
+| `docs/PREPROCESSING_VI.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `docs/PROJECT_GUIDE_VI.md` | Dẫn status/plan; không suy từ smoke thành screen hoàn chỉnh. |
+| `docs/PROJECT_SPEC.md` | Giữ semantics spam/state/claims, không thêm trust/toxicity. |
+| `docs/PROJECT_STATUS.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `docs/REFERENCES.md` | Nguồn tham khảo giữ nguyên; không xác minh lại nội dung bên ngoài. |
+| `docs/ROADMAP.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `docs/SYSTEM_SPEC.md` | Giữ API/runtime, fallback, MatchGate và export giới hạn. |
+| `docs/WEEK6_HUY_VI.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `docs/annotation/CHAY_LABEL_STUDIO_VI.md` | Giữ luồng gán nhãn độc lập, privacy, offset và gate; không đổi nhãn. |
+| `docs/annotation/CONG_CU_GAN_NHAN.md` | Giữ luồng gán nhãn độc lập, privacy, offset và gate; không đổi nhãn. |
+| `docs/annotation/HUONG_DAN_GAN_NHAN.md` | Giữ luồng gán nhãn độc lập, privacy, offset và gate; không đổi nhãn. |
+| `docs/data/DATASET_CARDS.md` | Vai trò corpus, Train/Dev/Test và số mẫu giữ nguyên. |
+| `docs/data/DATA_UPGRADE_VI.md` | Giữ hồ sơ dữ liệu theo ngày và lệnh trên tag archive; không chạy lại. |
+| `docs/history/ADDENDUM_v3.1.0_VI.md` | Giữ snapshot có ngày; không chuyển trạng thái lịch sử thành kết quả mới. |
+| `docs/history/MERGE_v3.0.0_VI.md` | Giữ snapshot có ngày; không chuyển trạng thái lịch sử thành kết quả mới. |
+| `docs/history/REVIEW_v2.0.0_VI.md` | Giữ snapshot có ngày; không chuyển trạng thái lịch sử thành kết quả mới. |
+| `docs/progress/PROGRESS_WEEK6_VI.md` | Giữ bản nháp B06 theo bằng chứng cũ; chưa xác nhận nộp. |
+| `docs/proposal/README.md` | Giữ sản phẩm đề cương/PDF đã công bố; không dựng lại. |
+| `docs/writing/IT_TERMINOLOGY.md` | Thuật ngữ nhất quán; không đổi định nghĩa. |
+| `docs/writing/STE_AUDIT.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `docs/writing/STE_POLICY_VI.md` | Áp dụng mục tiếng Việt, tiếng Anh STE-INSPIRED; không sửa policy. |
+| `models/README.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `reproducibility/README.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `reproducibility/agreement.md` | Giữ snapshot A03, A04 chưa đủ gold hai người. |
+| `reproducibility/d05/DOC_REVIEW.md` | Giữ snapshot có ngày; không chuyển trạng thái lịch sử thành kết quả mới. |
+| `reproducibility/d05/README.md` | Giữ snapshot có ngày; không chuyển trạng thái lịch sử thành kết quả mới. |
+| `reproducibility/decisions.md` | Đồng bộ D-81, liên kết bằng chứng hiện hành; giữ owner và hợp đồng kiểm soát. |
+| `reproducibility/folds.md` | Giữ hash frozen, kiểm đối chứng bốn manifest. |
+| `reproducibility/insight/README.md` | Thêm F2 runtime score; pair-F1 và lexicon giữ nguyên. |
+| `reproducibility/week4/GITHUB_HANDOFF.md` | Giữ snapshot có ngày; không chuyển trạng thái lịch sử thành kết quả mới. |
+| `reproducibility/week5/DOC_SYNC.md` | Giữ snapshot có ngày; không chuyển trạng thái lịch sử thành kết quả mới. |
+| `reproducibility/week5/README.md` | Giữ snapshot có ngày; không chuyển trạng thái lịch sử thành kết quả mới. |
+| `reproducibility/week6/DOC_REVIEW.md` | Giữ cập nhật D-80 có trước phiên; D-81 không xóa file thêm. |
+| `reproducibility/week6/README.md` | Giữ snapshot Week 6, owner, smoke/timing và pending G1. |
 
-Markdown ch?a commit: gi? prompt g?c; th?m li?n k?t hi?n h?nh ? t?i li?u D-78/D-79 v? D-80; ??c l?i b?o c?o ng?n, b?ng sinh t? JSON v? bi?n b?n D-81. H? s? th? nghi?m c? gi? nguy?n s? v? hash.
+Markdown chưa commit: giữ prompt gốc; thêm liên kết hiện hành ở tài liệu D-78/D-79 và D-80; đọc lại báo cáo ngắn, bảng sinh từ JSON và biên bản D-81. Hồ sơ thí nghiệm cũ giữ nguyên số và hash.

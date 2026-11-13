@@ -1,8 +1,11 @@
 # Rà soát kiến trúc và hướng nâng cấp baseline VietTrust
 
+> **Lưu trữ D-84 (13/11/2026):** tài liệu có ngày giữ nguyên phạm vi lịch sử.
+> Xem [trạng thái hiện hành](../PROJECT_STATUS.md) và [hướng dẫn Week 7](../WEEK7_HUY_VI.md).
+
 **Ngày:** 11/11/2026 · **Phạm vi:** checkout local `experiment/m1-lowercase`, gồm công việc D-78/D-79 chưa commit · **Quyết định:** D-80.
 
-**Cập nhật sau snapshot:** [D-81](M1_CASE_WEIGHT_EXPERIMENT_VI.md) thực hiện phạm vi
+**Cập nhật sau snapshot:** [D-81](../M1_CASE_WEIGHT_EXPERIMENT_VI.md) thực hiện phạm vi
 được cho phép trong prompt. Kết quả sửa export và nghiên cứu case/weight theo
 liên kết đó. Nội dung bên dưới giữ đánh giá và đề xuất tại thời điểm D-80.
 
@@ -25,7 +28,7 @@ Các số dưới đây là **Macro-F1 pooled OOF × 100**, dùng 14.284 dòng T
 | M2w, LinearSVC balanced | 0,5 | **72,3293** | **72,1788** | Baseline cổ điển thắng theo ML_SPEC §7.3 |
 | M1 / C, lowercase trước tone/segmentation nhánh word | 2 | 68,3035 | 67,8018 | Experimental D-79; chưa có serving bundle |
 
-Nguồn: [classical_cv.json](../reproducibility/metrics/classical_cv.json), [m1_case_position_v1.json](../reproducibility/metrics/m1_case_position_v1.json). C là tên biến thể của thí nghiệm; **không phải M1c**, vốn là baseline có context trong đặc tả. Các số không chứng minh ưu thế thống kê của mọi cặp.
+Nguồn: [classical_cv.json](../../reproducibility/metrics/classical_cv.json), [m1_case_position_v1.json](../../reproducibility/metrics/m1_case_position_v1.json). C là tên biến thể của thí nghiệm; **không phải M1c**, vốn là baseline có context trong đặc tả. Các số không chứng minh ưu thế thống kê của mọi cặp.
 
 Để thấy trade-off, xem recall từng lớp trên **cùng gcv5_product**. Support toàn Train theo thứ tự bảng là 10.507 / 211 / 1.103 / 2.463:
 
@@ -37,9 +40,9 @@ Nguồn: [classical_cv.json](../reproducibility/metrics/classical_cv.json), [m1_
 
 M1w bắt được nhiều SPAM-1/2 hơn M1, đồng thời giảm recall NO-SPAM khoảng 11,76 điểm phần trăm. Không thể gọi đây là “ít trade-off” chỉ vì Macro-F1 tăng. M2w có cân bằng khác; case stability của M2w chưa được đo trong D-78/D-79. Điểm tốt hơn không chứng minh nó giải quyết lỗi case.
 
-M2w dùng `LinearSVC`; đầu ra margin không phải phân phối bốn lớp đã hiệu chỉnh. API hiện được thiết kế dùng một phân phối bốn lớp để tính `spam_probability` và decision state. Không tự thêm softmax lên margin rồi gọi đó là xác suất đã calibration. Xem [mã estimator](../src/reviewtrust/models/classical.py), [tài liệu LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html) và [calibration của scikit-learn](https://scikit-learn.org/stable/modules/calibration.html). Calibration riêng cho SVC sẽ là thay đổi protocol cần quyết định riêng; ML_SPEC hiện quy định calibration Dev cho M4/M5 sau freeze.
+M2w dùng `LinearSVC`; đầu ra margin không phải phân phối bốn lớp đã hiệu chỉnh. API hiện được thiết kế dùng một phân phối bốn lớp để tính `spam_probability` và decision state. Không tự thêm softmax lên margin rồi gọi đó là xác suất đã calibration. Xem [mã estimator](../../src/reviewtrust/models/classical.py), [tài liệu LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html) và [calibration của scikit-learn](https://scikit-learn.org/stable/modules/calibration.html). Calibration riêng cho SVC sẽ là thay đổi protocol cần quyết định riêng; ML_SPEC hiện quy định calibration Dev cho M4/M5 sau freeze.
 
-D-79 cho thấy C ổn định hơn B trên stress case đã đo. C không đổi nhãn hoặc xác suất giữa bốn cặp view trong cả bốn manifest. Tuy nhiên, mọi khoảng bất định Macro-F1 C−B đều chứa 0. F1 SPAM-1 trên gcv5_product của A/B/C là 0,532051 / 0,514469 / 0,519231. Vì vậy, C là ứng viên về độ ổn định; chưa đủ căn cứ tuyên bố C tốt hơn toàn diện. Chi tiết ở [báo cáo kỹ thuật](M1_LOWERCASE_EXPERIMENT_VI.md).
+D-79 cho thấy C ổn định hơn B trên stress case đã đo. C không đổi nhãn hoặc xác suất giữa bốn cặp view trong cả bốn manifest. Tuy nhiên, mọi khoảng bất định Macro-F1 C−B đều chứa 0. F1 SPAM-1 trên gcv5_product của A/B/C là 0,532051 / 0,514469 / 0,519231. Vì vậy, C là ứng viên về độ ổn định; chưa đủ căn cứ tuyên bố C tốt hơn toàn diện. Chi tiết ở [báo cáo kỹ thuật](../M1_LOWERCASE_EXPERIMENT_VI.md).
 
 ## 3. Kiến trúc thực tế và các ranh giới cần giữ
 
@@ -70,13 +73,13 @@ Các phần đã có nhiều giá trị cần giữ: hash nguồn và manifest, 
 
 **F1 — P2, độ chắc chắn cao: exporter chưa kiểm đầy đủ recipe mà loader tái dựng.**
 
-Vị trí: [`export_m1` và `load_m1`](../src/reviewtrust/models/classical_bundle.py). Exporter chặn `lowercase=True`, nhưng vẫn nhận pipeline có `sublinear_tf=False`. Loader hardcode `sublinear_tf=True`. Với 16 dòng tự viết, bốn lớp và C=2, export/load thành công nhưng chênh lệch xác suất lớn nhất là **0,00345191435668879**. Đây là sai khác serialization, không phải điểm chất lượng trên dữ liệu thật.
+Vị trí: [`export_m1` và `load_m1`](../../src/reviewtrust/models/classical_bundle.py). Exporter chặn `lowercase=True`, nhưng vẫn nhận pipeline có `sublinear_tf=False`. Loader hardcode `sublinear_tf=True`. Với 16 dòng tự viết, bốn lớp và C=2, export/load thành công nhưng chênh lệch xác suất lớn nhất là **0,00345191435668879**. Đây là sai khác serialization, không phải điểm chất lượng trên dữ liệu thật.
 
 Đường lỗi: người phát triển đổi một tham số feature để thử nâng cấp → exporter chấp nhận → loader dùng recipe khác → suy luận không còn khớp mô hình đã fit. Bundle chuẩn hiện tại dùng recipe đúng và có bằng chứng parity; không suy diễn rằng bundle đó đã hỏng.
 
 Cách sửa nhỏ nhất ở phiên triển khai: exporter legacy từ chối mọi recipe không biểu diễn được; kiểm các tham số ảnh hưởng transform, thứ tự nhánh, L2 và classifier. Với ứng viên mới, dùng định dạng có phiên bản và metadata preprocessing đầy đủ. Loader phải từ chối phiên bản hoặc cấu hình không hỗ trợ. Thêm regression có biến thể không hợp lệ và kiểm cả raw-text round-trip, prepared-text parity, hash, class order, shape và giá trị hữu hạn. Không sửa artifact legacy để làm test qua.
 
-Lượt audit này lưu phát hiện và phép tái hiện; chưa sửa hành vi exporter. [Hồ sơ kiểm kê](../reproducibility/reviews/architecture_2026_11_11.json) giữ số đo và hash trước thay đổi.
+Lượt audit này lưu phát hiện và phép tái hiện; chưa sửa hành vi exporter. [Hồ sơ kiểm kê](../../reproducibility/reviews/architecture_2026_11_11.json) giữ số đo và hash trước thay đổi.
 
 ## 5. Thứ tự làm tiếp theo
 
@@ -109,7 +112,7 @@ Rà sâu tập trung vào đường dữ liệu/fold → chuẩn hóa/tách từ
 
 ## 7. Dọn file và đồng bộ tài liệu
 
-Chỉ mục chi tiết trước/sau nằm trong [hồ sơ audit](../reproducibility/reviews/architecture_2026_11_11.json). Phạm vi dọn gồm môi trường `tmp/pdf-env`, hai script một lần đã hoàn tất và ba log pytest của D-79. Giữ `tmp/pdfs/build_case_report.py`, bản Markdown và PDF đã giao. Các kết quả kiểm cũ vẫn nằm trong hồ sơ D-79.
+Chỉ mục chi tiết trước/sau nằm trong [hồ sơ audit](../../reproducibility/reviews/architecture_2026_11_11.json). Phạm vi dọn gồm môi trường `tmp/pdf-env`, hai script một lần đã hoàn tất và ba log pytest của D-79. Giữ `tmp/pdfs/build_case_report.py`, bản Markdown và PDF đã giao. Các kết quả kiểm cũ vẫn nằm trong hồ sơ D-79.
 
 Đã xóa **2.254 file, 53.780.250 byte**. Lệnh batch đầu bị duyệt tự động chặn với `blocked by policy`; các lệnh dùng đường dẫn literal cụ thể, không dùng Force và không xóa toàn bộ tmp đã thành công. Kiểm lại 68 hash được bảo vệ đều không đổi. Không còn yêu cầu người dùng dọn thủ công các mục này.
 

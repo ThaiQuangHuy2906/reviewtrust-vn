@@ -1,5 +1,5 @@
 # D02 pins: all three backbones passed the Python 3.11 CPU smoke check (D-53).
-# Binary availability checked for CPython 3.13 Linux; Kaggle GPU execution remains pending.
+# N01/N02 have Kaggle GPU evidence (D-75); N03 execution remains gated (D-84).
 # Keep Kaggle's torch/numpy/pandas; print their actual versions in each future run.
 transformers[sentencepiece]==5.5.0
 tokenizers==0.22.2
