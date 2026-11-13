@@ -9,3 +9,9 @@
 *.pdf   binary
 *.png   binary
 *.zip   binary
+
+# Preserve reviewed report artifacts byte-for-byte, including historical JSON snapshots.
+docs/reports/data_report/** -text whitespace=cr-at-eol
+reproducibility/data_report/*.json -text whitespace=cr-at-eol
+# These whitespace-only lines are in the pinned official style; its SHA-256 is verified.
+docs/reports/data_report/fit_hcmus.sty whitespace=cr-at-eol,-blank-at-eol

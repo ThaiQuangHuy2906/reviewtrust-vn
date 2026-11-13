@@ -176,3 +176,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | W02 | Slide theo DELIVERABLES §5 | SV1+SV2 | TT | PDF + PPTX |
 | W03 | Tập demo, tập trả lời câu hỏi phản biện (DELIVERABLES §9) | SV1+SV2 | TT | Tập ít nhất 2 lần |
 | W04 | Đóng gói nộp: báo cáo, mã nguồn ZIP (không dữ liệu), mô hình (kênh riêng), slide, URL | SV1+SV2 | TT | Checklist DELIVERABLES §7 tick hết |
+
+## Separate course Data report
+
+The [English Data report](reports/data_report/README.md) addresses `ml-data.pdf`. Its publication does not replace the acceptance criteria for B06, A04 or project gates.

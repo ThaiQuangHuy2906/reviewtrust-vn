@@ -1,0 +1,192 @@
+\section{Data sources and collection methods}
+\label{sec:sources}
+\subsection{The two existing corpora}
+
+\textbf{ViSpamReviews (VSP) v2.} The authors created a Vietnamese spam-review
+corpus and added product metadata in v2~\cite{vispam2022,vispam2024}.
+We downloaded their corpus from the author repository. We did not crawl its
+reviews ourselves. The source revision is pinned and cited with the author
+repository~\cite{vispamrepo}.
+The three archives remain private. The CSV files in \code{full_meta_data.zip}
+define the benchmark population, denoted \bench{}. The raw v2 CSV files define
+\raw{}. Membership of \bench{} follows \code{full_meta_data/preprocessed/}.
+However, project inputs come from the raw \code{comment}, \code{description},
+and \code{category} columns within those files. The authors' six \code{clean_*}
+columns are not inputs to this report or the project models.
+
+\begin{table}[htbp]
+\centering
+\caption{Official file counts, in reviews or comments. Dev/Test counts are previously recorded structural statistics.}
+\label{tab:populations}
+\begin{tabularx}{\linewidth}{Yrrrr}
+\toprule
+Population & Train & Dev & Test & Total\\
+\midrule
+\vsp{} v2, \bench{} & 14,284 & 1,589 & 3,963 & 19,836\\
+\vsp{} v2, \raw{} & 14,306 & 1,590 & 3,974 & 19,870\\
+\uit{}, JSONL files & 7,785 & 1,112 & 2,225 & 11,122\\
+\bottomrule
+\end{tabularx}
+\nguon{Our verification of the official corpus files~\cite{vispamrepo,uit2021}.}
+\end{table}
+
+The authors' artifacts contain 34 fewer rows in \bench{} than \raw{}:
+22 Train, 1 Dev, and 11 Test. The audit records that these rows become empty
+under the authors' stopword removal. Our pipeline did not remove those 34 rows.
+Using \bench{} preserves benchmark membership, order, and official labels.
+Table 2 of the v2 paper gives 10,490 Train \nos{} reviews and 2,480 SPAM-3 reviews.
+The corresponding file contains 10,507 and 2,463, with the same total.
+This report uses the file counts. The v2 paper describes metadata collection
+from Shopee, while the artifact contains both Shopee and Tiki. We report this
+source-description difference without changing the data~\cite{vispam2024}.
+
+\textbf{UIT-ViSD4SA (UIT).} This corpus contains phone comments with annotated
+text spans for aspect-based sentiment analysis~\cite{uit2021}.
+The authors added span annotations to comments from UIT-ViSFD.
+We downloaded the pinned author repository cited with the corpus paper.
+SHA-256 hashes also pin the three \code{data/*.jsonl} files.
+The verification on 23 October 2026 recorded the source revision.
+The README and paper list 7,784/1,113
+Train/Dev comments. The files contain 7,785/1,112, a one-comment difference in
+each split, with the same total of 11,122. We retain the file splits without
+moving a comment to match the README.
+
+\textbf{Acquisition procedure.} We first obtain each repository at its pinned
+commit. We then verify SHA-256 hashes for archives and member files.
+CSV loading uses \code{keep_default_na=False}, while JSONL loading reads
+individual JSON records. The loaders check schemas, labels, and order, then
+create standardized fields. Facts and manifests are checked before new derived
+artifacts are written to fresh paths. Git pins source versions.
+Python, pandas, \code{zipfile}, and \code{hashlib} support loading and verification.
+Before the report's supplementary computation, all 3 archives, 6 CSV members,
+and 3 JSONL files matched their registered hashes. Byte verification of
+Dev/Test does not analyze their labels.
+
+The ViSpamReviews README and UIT-ViSD4SA paper specify research use.
+Neither repository contains a LICENSE file. We use the sources for the course
+project, cite them, and keep corpus rows, derived annotations, and predictions
+private. Public download access does not establish permission to redistribute
+the corpora~\cite{vispamrepo,uit2021}.
+
+\subsection{Additional sampling and annotation}
+\label{sec:annotation}
+
+The annotators are Thái Quang Huy and Nguyễn Văn Minh.
+Test annotation for aspects and relevance begins after freezing ReviewInsight
+and the deterministic rules. Annotation of Live and Anchor begins after the
+overall design freeze, before probability calibration.
+
+VietTrust-Eval is sampled from the Phones--Computers category of \bench{} Train.
+The source category is \textit{Điện Thoai - Máy Tính}.
+Its initial pool has 1,642 reviews across 219 products. Requiring at least five
+Train reviews leaves 160 products and 1,500 reviews. The sampler selects
+40 products without replacement from sorted product keys, using seed 2026.
+The first 10 products form dev, and the remaining 30 form test.
+VietTrust-Swap pairs each review with another product in its subset, using
+seed 2027. Swapping creates evaluation pairs, not additional independent
+reviews. Human annotation must still determine MISMATCH.
+
+\begin{table}[htbp]
+\centering
+\caption{Derived sets and team annotation status on 13 November 2026. A test subset is part of the evaluation design, not evidence of completed evaluation.}
+\label{tab:annotation}
+\begin{tabularx}{\linewidth}{P{3.0cm}P{4.2cm}Y}
+\toprule
+Set & Size and unit & Recorded status\\
+\midrule
+Eval dev & 84 reviews, 10 products & Huy completed independent annotation. Minh's pass, agreement measurement, and adjudication remain pending.\\
+Eval test & 302 reviews, 30 products & Sampling complete. Annotation follows the aspect/rule freeze.\\
+Swap dev/test & 84/302 swapped pairs & For dev, Huy completed a mixed pass of 168 natural/swapped pairs. Minh's pass remains pending. Test awaits the aspect/rule freeze.\\
+Anchor & 167 Train reviews, 97 products & Sampling complete. Annotation joins the Live pass after the overall design freeze.\\
+\bottomrule
+\end{tabularx}
+\nguon{Our sampling and annotation records, checked on 13 November 2026.}
+\end{table}
+
+Anchor excludes all reviews of the 40 Eval products before sampling.
+It stratifies by corpus label: 80 \nos{}, 7 SPAM-1, 40 SPAM-2, and 40 SPAM-3,
+using seed 2028. Team labels for Anchor measure annotator shift only.
+They neither replace corpus labels nor support training or tuning.
+The 40 Eval products belong to 39 description groups. Seven additional Train
+products share those groups. Leakage control must therefore use product groups,
+not only the list of 40 product keys.
+
+The two annotators work independently, without spam labels, predictions, or
+each other's annotations. Calibration on 50 UIT Train comments is complete
+(Section~\ref{sec:quality}). Aspect annotations include pairs and evidence spans.
+The relevance pass assigns MATCH/MISMATCH/NONE to a review--product pair.
+Final annotations require adjudication after agreement measurement.
+JSON manifests and annotation JSONL files remain private.
+This report uses only their aggregate records.
+
+\subsection{Team-collected data and reference resources}
+
+\textbf{VietTrust-Live.} The team recorded a Tiki terms and robots check on
+23 October 2026 and checked again on 24 October. The team internally approved
+a small research collection under conditions. This was not a separate license
+issued by Tiki. Collection used public product/review interfaces without login
+or cookies. The team did not conduct surveys or use Google Forms.
+
+The team froze and committed the rules before the first collection request.
+Collection traversed Tiki categories in bestseller order and excluded promoted
+entries and duplicate products. Eligible products had at least five textual
+reviews within the specified time window. The collector retained at most the
+15 most recent reviews and removed author identity during ingestion.
+It stored private JSON and published aggregate facts and hashes.
+The Python v1 collector used HTTP GET through Python's
+standard library. Live ingestion converted HTML descriptions to plain text.
+This differs from decoding HTML entities during corpus preprocessing.
+
+The recorded minimum interval between requests was 1.1 seconds.
+HTTP 403/429 responses stopped collection. Stored reviews excluded author
+names, IDs, avatars, order data, and seller replies. Phone numbers, emails,
+and URLs within text were replaced with placeholders. Stored responses had
+personal information removed, without retaining original identity-bearing
+copies. Public facts contain counts, dates, and hashes only.
+
+\begin{table}[htbp]
+\centering
+\caption{Completed Live collection runs. Review counts refer to records retained in each run. Team spam annotation is not yet complete.}
+\label{tab:live}
+\begin{tabularx}{\linewidth}{P{1.0cm}P{2.5cm}rrrY}
+\toprule
+Run & Date & Requests & Products & Reviews & Outcome\\
+\midrule
+v1 & 23 Oct 2026 & 87 & 16 & 178 & Four phones/tablets short of the quota.\\
+v2 & 24 Oct 2026 & 13 & 0 & 0 & A separate rule extended the time window to 2024. No eligible records.\\
+v3 & 24 Oct 2026 & 34 & 4 & 37 & Added one computer and three accessories under v1 conditions.\\
+\bottomrule
+\end{tabularx}
+\nguon{Our collection records from 23--24 October 2026.}
+\end{table}
+
+Live v1 is the primary set. The union of v1 and v3 is a secondary set with
+20 products and 215 reviews. Product IDs do not overlap between those runs.
+Adding v1 again to that union would double-count reviews.
+Retained reviews date from February 2025 to October 2026.
+Of the 215 reviews, 184 have five stars (85.58\%).
+The sample favors popular products on one platform and does not represent
+the market. It has not supported training, tuning, or design selection.
+The planned joint annotation pass contains 215 Live and 167 Anchor items,
+for 382 items in total. These are annotation items, not 382 newly collected reviews.
+
+\textbf{VietTrust-Extra and reference-only sources.} The recorded development snapshot contains
+unlabeled development data from Tiki (3,792 records), Thế Giới Di Động (5,768),
+and Hoàng Hà (11,166). The source counts total 20,726 records.
+After overlap checks, the respective candidate pools contain 3,063/5,121/11,086
+records. Their sum is not a total of independent reviews across the project.
+Tiki collection used listing/review APIs. Thế Giới Di Động used category pages,
+a sitemap, and a review API. Hoàng Hà used a sitemap and \code{/ajax/review}.
+Responses were normalized, contact details masked, and private JSONL retained.
+The default Thế Giới Di Động order is not chronological.
+Hoàng Hà lacks review dates and most ratings. Shopee collection stopped at
+login/CAPTCHA and retained zero records. These runs have no separate platform
+permission. Private research records do not establish redistribution rights
+or create a new test set. VietTrust-InDomain remains a proposal awaiting a
+decision, without training samples drawn.
+
+The pinned ViLexNorm Train revision supplies only a lexicon of 265 informal
+forms under CC BY-NC-SA 4.0~\cite{vilexnorm}.
+It is not a ReviewGuard input. UIT-ViSFD and ViOCD are reference or overlap-check
+resources, not additional training or evaluation data. UIT-ViSFD uses different
+splits despite sharing most comments with UIT-ViSD4SA.

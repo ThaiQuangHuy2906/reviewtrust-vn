@@ -315,3 +315,7 @@ Ai làm phần nào thì người kia nên review pull request của phần đó
 **Có cần làm UI đẹp trước không?** Không. Làm cho chạy đúng trước (tuần 6), làm đẹp sau khi có mô hình cuối.
 
 **Repo nên để public hay private?** Nên để **private** trong lúc làm: thư mục `docs/course/` chứa đề bài của giảng viên và dữ liệu chỉ dùng cho nghiên cứu. Khi công khai, bỏ đề bài nếu giảng viên không đồng ý và kiểm tra lại không có dữ liệu.
+
+## English Data report
+
+The [canonical Data report](reports/data_report/README.md) contains the English LaTeX source, evidence map, build instructions and local checks for `ml-data.pdf`. PDF and ZIP paths are listed there.

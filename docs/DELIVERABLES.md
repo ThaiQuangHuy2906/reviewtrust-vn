@@ -159,3 +159,7 @@ Dự phòng: bật min-instances = 1 trước buổi bảo vệ ít nhất 30 ph
 | Sao MatchGate là luật mà không phải mô hình học? | Không có đủ cặp sản phẩm–review gán nhãn để huấn luyện; luật giải thích được, sửa trên dev, đóng băng trước Test. Mô hình cặp học được để ở hướng phát triển |
 | Vì sao không deploy lên Hugging Face? | Từ 2026 tạo Docker Space cần gói trả phí; Cloud Run có hạn mức miễn phí và scale về 0 |
 | Dữ liệu có được phép dùng? | Dùng cho nghiên cứu theo README/paper của tác giả; không tái phân phối; mô hình chia sẻ riêng |
+
+## Separate Data report assignment
+
+The [English Data report](reports/data_report/README.md) addresses `ml-data.pdf` with the pinned instructor template, a reviewed PDF and a rebuildable source ZIP. Its README maps the assignment to evidence. This assignment has no page limit; proposal and final-report length guidance does not apply. Publication does not establish submission.

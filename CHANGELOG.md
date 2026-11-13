@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased - 2026-11-14 (English Data report)
+
+- Added the complete English course Data report, using the official template at commit `d1705c3`. Included the reviewed PDF, minimal source ZIP, assignment map and evidence index.
+- Added reproducible Train-only aggregate statistics and four figures. Existing loaders, cache and protected Eval/Anchor filters are reused. The cited frozen D07 aggregate is included without rerunning model or held-out analysis.
+- Corrected UIT-ViSD4SA author names against the paper PDF and made the all-split `P_raw` Unicode denominator explicit during publication review. Preserved historical evidence and unrelated pending workspace work.
+- Prepared the user-authorized publication on `docs/english-data-report`. No merge, deployment, submission or project gate closure is implied. Local checks and limitations are recorded with the report.
+
 ## Unreleased ? 2026-11-11 (D-83 authorized GitHub handoff)
 
 - Prepared the authorized commit/push of the controlled baseline work to experiment/m1-lowercase. Added a Vietnamese handoff guide and authored-only probability references.

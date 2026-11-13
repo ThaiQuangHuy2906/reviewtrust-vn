@@ -1007,3 +1007,7 @@ T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng bảng 
 **Cập nhật 01/11/2026:** Huy đã hoàn thành phần việc Week 5: D03, D04, bắt đầu B01, chốt D-38 cùng nhóm, kiểm Kaggle GPU/HTTPS và vòng Label Studio năm câu tự viết. PR #85 đã merge phần triển khai; PR #86 đã merge hồ sơ, với CI xanh trên `main` ở `665e725`. Huy cũng xác nhận notebook Kaggle giữ Private. Bằng chứng và giới hạn nằm trong PROJECT_STATUS và `reproducibility/week5/delivery.json`. G0/G1 và toàn bộ B01 vẫn chưa được đánh dấu hoàn thành.
 
 Nếu trễ: được lùi D07 và B08 sang tuần 7. Không lùi B02, B03, B07, N02, B11, vì chúng là bằng chứng của G1. Nếu vẫn trễ, cắt theo thứ tự của PROJECT_SPEC §5 và không bao giờ cắt M5.
+
+## Data report reproduction
+
+Use the [Data report README](reports/data_report/README.md) for the requirement map, evidence index and build/statistics commands. Supplementary analysis is Train-only and writes fresh aggregate paths. Do not overwrite historical facts or EDA artifacts to update the report.

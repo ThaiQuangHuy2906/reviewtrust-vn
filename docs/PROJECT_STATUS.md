@@ -115,3 +115,7 @@ Các mục cũ trong CHANGELOG, sổ quyết định, audit STE và `docs/histor
 - Khi bắt đầu Week 6, đối chiếu phụ thuộc D05 theo hợp đồng v2 và các gate của từng việc. Quy trình cộng tác hiện hành theo D-63 không có đầu việc xác minh cấu hình GitHub.
 
 Đợt rà soát tài liệu trước khi chuyển tuần được ghi tại [DOC_SYNC mục 6](../reproducibility/week5/DOC_SYNC.md#6-rà-soát-trước-week-6-d-62). Theo AGENTS, trước khi đóng việc hoặc chuyển task/tuần/mốc tiếp theo, phải rà soát toàn bộ Markdown và đồng bộ các tài liệu bị ảnh hưởng.
+
+## Data report publication, 14 November 2026
+
+The [English Data report](reports/data_report/README.md) reflects evidence available on 13 November. The user authorized GitHub publication on a separate branch. Its PDF and source ZIP were checked locally. A04, G0/G1 and later gates retain their existing status; this entry does not confirm submission, deployment or another member's work. Review evidence is in `reproducibility/data_report/review_20261114.json`.

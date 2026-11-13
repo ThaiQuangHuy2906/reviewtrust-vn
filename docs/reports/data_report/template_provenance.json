@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/lenbui/report-template",
+  "commit": "d1705c3da2405fa530c34c5e6355623c9bddf763",
+  "sha256": {
+    "README.md": "181bd3104ccc685c2a1fe14ba38134764908afed193f6566e1e353a9645500aa",
+    "latex/fit_hcmus.sty": "8e1e76c736b351b7ff735c1c2d51fe2245da26abf976545b638f6d1dede00b98",
+    "latex/main.pdf": "93a352f27fdef8c969e36bba68cc3eb1acb0c0dead04ca306911aaed6b8d86ef",
+    "latex/main.tex": "74d0cac5dba167f0fa6cb4b806e01eaec0e14ee2bfedb8bea3932a0a980ecbe3",
+    "latex/references.bib": "c964f3f427936ebd8cc3b845dffc5b3273ff1bff0be9b0a53c81fa2ea900de53",
+    "latex/figures/hcmus_logo.png": "90f1c2eaf5e8734b74a9e798ebb484bf2a157f83440e4eef8acb1abe0d8dbc8d",
+    "latex/sections/01_gioithieu.tex": "d75b05efd9150886f7a251d65a84d3de55b6f3aa7641689a2191774d11c2712b",
+    "latex/sections/02_kientruc_thietke.tex": "a6b4b174eaf11ff08b7505261b32441ecc8bc2c52bafd4a99efe98e33e1a82d3",
+    "latex/sections/03_thuat_toan_ma_nguon.tex": "bf4f5631763220e30acca00b9d309e033cc2943b4597377e1fb88a3a831d4fb0",
+    "latex/sections/04_danhgia_phancong.tex": "dc582337cb11afd1132132feaff1faa63ce65c8692b56b2651a8a5a2f1e09dfe"
+  }
+}

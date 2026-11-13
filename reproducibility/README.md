@@ -42,3 +42,7 @@ remain under `artifacts/experiments/m1_case_weight_v1/`; no production bundle wa
 Archived: the file is in the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26 in `decisions.md`). It is not in the active tree.
 
 The repository `.gitignore` ignores `*.csv`. Thus, keep tables here as Markdown or JSON.
+
+## Course Data report
+
+`data_report/train_statistics.json` contains aggregate-only Train statistics. [Report sources and checks](../docs/reports/data_report/README.md) explain reproduction and artifact scope. `data_report/review_20261114.json` records the publication review; earlier validation snapshots remain historical. The already-computed `week7/context_audit.json` is included as the frozen source for the report's token/coverage table. No new D07, calibration or Test run is implied.

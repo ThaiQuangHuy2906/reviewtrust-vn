@@ -190,3 +190,7 @@ Before you close a task or start another task or week, follow the [documentation
 - The datasets are for research use. We do not commit raw rows or annotations. We do not redistribute them or put them in the public image.
 
 For the changes, refer to [CHANGELOG.md](CHANGELOG.md).
+
+## Course Data report
+
+The [English Data report](docs/reports/data_report/README.md) includes the LaTeX source, assignment map, evidence index, aggregate statistics and local verification. The reviewed [PDF](output/pdf/VietTrust_Data_Report.pdf) and [source ZIP](output/VietTrust_Data_Report_LaTeX.zip) are included. This publication does not confirm course submission or close a project gate.

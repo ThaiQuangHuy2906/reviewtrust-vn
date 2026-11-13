@@ -1,0 +1,9 @@
+version: data_report_v1
+evidence_date: '2026-11-13'
+population: Train only
+variance_ddof: 0
+quantile_method: linear
+outlier_iqr_multiplier: 1.5
+ngram_min_df: 5
+ngram_top_k: 10
+protected_subsets: [eval_dev, eval_test, anchor]

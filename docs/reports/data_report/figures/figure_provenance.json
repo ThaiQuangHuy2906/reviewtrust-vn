@@ -1,0 +1,41 @@
+{
+  "category_display_labels": {
+    "Giày Dép": "Footwear",
+    "Khác": "Other",
+    "Máy Ảnh": "Cameras",
+    "Nhà Cửa - Đời Sống": "Home - Living",
+    "Phương Tiện": "Vehicles",
+    "Sách": "Books",
+    "Sắc Đẹp": "Beauty",
+    "Thể Thao": "Sports",
+    "Thời Trang": "Fashion",
+    "Điện Thoai - Máy Tính": "Phones - Computers",
+    "Điện Tử": "Electronics",
+    "Đồ Chơi": "Toys"
+  },
+  "figures": {
+    "aspect_polarity.pdf": {
+      "population": "UIT-ViSD4SA Train: 7,785 comments; unique pair per comment",
+      "sha256": "bfa874bab4999e1a8ae0166c6186c156191e202412609e4586ec17e46db13362"
+    },
+    "categories.pdf": {
+      "population": "ViSpamReviews P_bench Train: 14,284 rows; per-category denominator",
+      "sha256": "501982032d58bb3b13554c94b7741a5b2dccbf5485c2fc63a7ebd646561ca1d6"
+    },
+    "lengths.pdf": {
+      "population": "ViSpamReviews P_bench Train: 14,284 rows; per-class denominator",
+      "sha256": "88a01ea782739062a43db3fff082fffaecc522e6bf187dfd838cd7380c97a2ca"
+    },
+    "ngrams.pdf": {
+      "population": "ViSpamReviews Train display subset: 13,731 rows; excludes Eval and Anchor",
+      "sha256": "0af914d461e4d0dda3eabba38dce36fa01af2e781f6b03e720e8d07f8e2e3de9"
+    }
+  },
+  "font_family": "Times New Roman",
+  "font_file_sha256": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804",
+  "generator_sha256": "bdb87e885a178a506d064252bd655a41910d8fee5a978bae0dada5ec8a635ae9",
+  "language": "en",
+  "matplotlib_version": "3.11.2",
+  "source_sha256": "cd578b6899c290aadba84407829d62b3a14d48479504631b6c4c31fb74b7cb5d",
+  "term_language": "vi"
+}
