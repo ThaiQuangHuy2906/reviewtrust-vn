@@ -14,10 +14,12 @@ from reviewtrust.features.tfidf import make_context, make_tfidf
 CLASSICAL_MODELS = ("M0", "M1", "M1w", "M2", "M2w", "M3", "M1c")
 
 
-def make_classical(model_id: str, C: float | None = None) -> Any:
+def make_classical(model_id: str, C: float | None = None, *, lowercase: bool = False) -> Any:
     """Build a fresh sklearn pipeline with the registered hyperparameters."""
     if model_id not in CLASSICAL_MODELS:
         raise ValueError("Unknown classical model.")
+    if type(lowercase) is not bool or (lowercase and model_id != "M1"):
+        raise ValueError("The lowercase experiment is available only for M1.")
     if model_id in ("M0", "M3") and C is not None:
         raise ValueError("This model has no C hyperparameter.")
     if model_id == "M0":
@@ -50,7 +52,7 @@ def make_classical(model_id: str, C: float | None = None) -> Any:
     features = (
         FeatureUnion([("text", make_tfidf(named_columns=True)), ("context", make_context())])
         if model_id == "M1c"
-        else make_tfidf(named_columns=True)
+        else make_tfidf(named_columns=True, lowercase=lowercase)
     )
     balanced = "balanced" if model_id.endswith("w") else None
     classifier = (

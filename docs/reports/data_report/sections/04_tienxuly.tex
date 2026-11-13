@@ -1,0 +1,101 @@
+\section{Cleaning and preprocessing}
+\label{sec:preprocess}
+\subsection{Standard pipeline and information retention}
+
+The standard profile, \code{project_light_v2}, applies the same transformation
+during training and serving. It first decodes HTML entities once through
+\code{html.unescape}, then applies Unicode NFC normalization.
+Next, it converts Unicode whitespace to spaces, collapses consecutive spaces,
+and trims both ends. Finally, it removes remaining C0/C1 control characters.
+It does not collapse whitespace again after the final step.
+This deliberate ordering keeps text and offset mapping consistent.
+
+NFC combines canonically equivalent Unicode representations without removing
+Vietnamese diacritics. The standard profile retains case, stopwords, emoji,
+punctuation, repeated characters, URLs, numbers, and informal spellings.
+These features can express negation, sentiment intensity, advertising, or spam
+style. Removing them indiscriminately would lose information and could empty
+short reviews. Keeping them in private data does not authorize public display.
+Display and figure-export routines still mask identifying content.
+
+The corpus profile does not perform spelling correction, teencode expansion,
+or general HTML-tag removal. Conversion of Live product-description HTML to
+plain text is a separate ingestion step. The informal lexicon supports coverage
+measurement and robustness candidates, without automatically replacing words
+in \code{project_light_v2}. A review containing only emoji or numbers can remain
+valid if the tokenizer produces usable content tokens.
+Such a record is not automatically corrupt.
+
+\subsection{Word segmentation, tokens, and evidence mapping}
+
+After light normalization, PhoBERT and the M1/M2 word n-gram branches apply the
+registered tone-placement table, then RDRSegmenter. The pinned resources use
+\code{py_vncorenlp==0.1.4}, JAR 1.2, and hashed lexicon/model files.
+The accompanying reproduction records preserve the exact resource revision.
+VnCoreNLP supplies the Vietnamese segmentation tool~\cite{vncorenlp}.
+Its output is automatic segmentation, not manual VietTrust word annotation.
+ViSoBERT and BamiBERT receive lightly normalized text without tone normalization
+or word segmentation.
+
+Here, a character is a Unicode code point. A whitespace unit is one element
+of \code{text.split()}. An RDR unit is an element of segmenter output and can
+include punctuation. A token belongs to the backbone tokenizer's vocabulary.
+Whitespace units are neither Vietnamese words nor tokenizer tokens.
+For PhoBERT, underscores join syllables of a segmented word.
+
+Encoder inputs contain at most 256 tokens, including up to 254 content tokens.
+Review truncation retains the longest prefix that fits the budget in whole-word
+units. A single oversized word receives a separate flag.
+Descriptions are divided at word boundaries, with at most four windows retained.
+For $J>4$ windows, the selected indices are
+$q_t=\lfloor t(J-1)/3+0.5\rfloor$, $t=0,1,2,3$.
+Coverage measures content tokens. Input eligibility does not imply complete
+description coverage (Section~\ref{sec:tokens}).
+
+ReviewInsight evidence retains a mapping from normalized text to raw text.
+Characters decoded from an entity map back to the entire original entity.
+NFC merges the relevant source intervals. Newline positions remain available
+for clause splitting. Original labels and offsets are unchanged.
+ReviewGuard word-importance explanations are a separate output from sentiment
+evidence spans. They do not establish causality.
+
+\begin{table}[htbp]
+\centering
+\caption{Team-written preprocessing examples, not corpus excerpts. The Vietnamese strings illustrate light normalization before segmentation.}
+\label{tab:synthetic}
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+Illustrative input & Normalized output\\
+\midrule
+\texttt{Pin \&amp; sạc!!!} & Pin \& sạc!!!\\
+\texttt{Pin \&amp;amp; sạc} & \texttt{Pin \&amp; sạc} (one decoding pass)\\
+``MÁY\quad tốt\quad quá!!!'' & ``MÁY tốt quá!!!'' (case, accents, and repeated punctuation retained)\\
+\code{a}, space, NUL, space, \code{b} & \texttt{a\ \ b} (two spaces remain after NUL removal)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Experimental M1 variants use separate lowercase policies. Variant C lowercases
+the word branch before tone normalization and segmentation.
+The character branch and display text retain their registered behavior.
+This experiment does not change the standard profile for M1/M2, the segmentation
+cache, ReviewInsight, or the backbone pipelines. Report statistics use the
+standard profile. A case/weight experiment is not a general cleaning rule.
+
+\subsection{Missing values, type conversion, and unusual records}
+
+CSV loading uses \code{keep_default_na=False}. Thus, strings such as ``NA'' do
+not silently become missing values. The loader checks required strings and
+parses category paths through \code{ast.literal_eval}.
+It converts valid labels to integers and checks binary/four-class consistency.
+Supplementary Train checks require ratings from 1 to 5 and nonnegative integer
+sales/review counts. No invalid values were found in those fields.
+These checks do not modify or interpolate metadata.
+
+A review that becomes empty causes an error rather than silent removal from
+the benchmark. Neither corpus has such Train cases in the report checks.
+At runtime, a missing or unusable description selects the review-only branch
+with a warning. An M5 execution failure remains an error, not a silent fallback.
+Duplicate rows are detected and counted, but official rows, labels, and splits
+remain intact. Product-group checks and overlap reporting control leakage
+without rewriting the benchmark.

@@ -4,7 +4,7 @@ Kế hoạch thực thi: `docs/IMPLEMENTATION_PLAN.md` mục D03, D04, B01 và l
 
 **Trạng thái 01/11/2026:** Huy đã xong phạm vi Week 5. [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85) đã merge kết quả vào `main` tại commit `b2e53a4`. Xem [delivery.json](delivery.json) và [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) để biết bằng chứng CI và việc tiếp theo. Các lượt kiểm local bên dưới giữ kết quả của lần chạy trước bàn giao; D-61 có hồ sơ riêng trong [DOC_SYNC.md](DOC_SYNC.md).
 
-**Rà soát trước Week 6 (D-62):** Huy xác nhận notebook Kaggle đang Private. Không còn việc bắt buộc của Huy thuộc Week 5 chưa làm theo lịch đã thống nhất. Chi tiết và giới hạn ở [PROJECT_STATUS mục 6](../../docs/PROJECT_STATUS.md#6-đối-chiếu-trước-week-6--chỉ-phần-của-huy); kết quả rà soát Markdown mới nằm trong DOC_SYNC mục 6. Các ghi chép kiểm dưới đây vẫn là lịch sử, không phải các lượt chạy mới.
+**Rà soát trước Week 6 (D-62):** Huy xác nhận notebook Kaggle đang Private. Không còn việc bắt buộc của Huy thuộc Week 5 chưa làm theo lịch đã thống nhất. Chi tiết và giới hạn ở [DOC_SYNC mục 6](DOC_SYNC.md#6-rà-soát-trước-week-6-d-62); kết quả rà soát Markdown mới nằm trong DOC_SYNC mục 6. Các ghi chép kiểm dưới đây vẫn là lịch sử, không phải các lượt chạy mới.
 
 ## Ràng buộc
 

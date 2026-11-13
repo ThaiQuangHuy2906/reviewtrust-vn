@@ -1,0 +1,433 @@
+{
+  "backbones": {
+    "bamibert": {
+      "description_rows": {
+        "content_tokens": {
+          "count": 14284,
+          "max": 3382.0,
+          "mean": 491.86502380285634,
+          "min": 7.0,
+          "p50": 436.0,
+          "p90": 885.0,
+          "p95": 989.0,
+          "p99": 1452.0
+        },
+        "coverage_below_one": 555,
+        "more_than_four_windows": 555,
+        "pathological_word_descriptions": 0,
+        "token_coverage": {
+          "count": 14284,
+          "max": 1.0,
+          "mean": 0.9874694788587716,
+          "min": 0.2495564754583087,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "windows_total": {
+          "count": 14284,
+          "max": 14.0,
+          "mean": 2.431321758611033,
+          "min": 1.0,
+          "p50": 2.0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 6.0
+        },
+        "windows_used": {
+          "count": 14284,
+          "max": 4.0,
+          "mean": 2.355292635116214,
+          "min": 1.0,
+          "p50": 2.0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 4.0
+        }
+      },
+      "elapsed_seconds": 141.33618190000016,
+      "eligibility_rate": 1.0,
+      "eligible_rows": 14284,
+      "head_tail_ablation_required": false,
+      "hf_id": "Qualcomm-AI-Research/BamiBERT",
+      "ineligible_rows": 0,
+      "m4_e_required_if_selected": false,
+      "pathological_word_reviews": 17,
+      "review_content_tokens": {
+        "count": 14284,
+        "max": 882.0,
+        "mean": 40.412629515541866,
+        "min": 1.0,
+        "p50": 29.0,
+        "p90": 81.0,
+        "p95": 104.0,
+        "p99": 178.0
+      },
+      "review_truncation_rate": 0.0031503780453654437,
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "rows": 14284,
+      "tokenizer_class": "TokenizersBackend",
+      "tokenizer_files_sha256": {
+        "config.json": "353049455318fb3fcdc42f4e275211834809143eeb67b5728d4eff556be05d5f",
+        "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+        "tokenizer.json": "183448efae14b63980e4000b292eee87a60459e2fd8190d5969691512cdb5fe6",
+        "tokenizer_config.json": "bfbeb28d815cf0debebd2131d2f75f3507e7f0b6df627b069721b31468779f69"
+      },
+      "truncated_reviews": 45,
+      "unique_prepared_descriptions": {
+        "content_tokens": {
+          "count": 1637,
+          "max": 3382.0,
+          "mean": 491.57849725106905,
+          "min": 7.0,
+          "p50": 429.0,
+          "p90": 880.8000000000002,
+          "p95": 1000.0,
+          "p99": 1462.239999999998
+        },
+        "coverage_below_one": 70,
+        "more_than_four_windows": 70,
+        "pathological_word_descriptions": 0,
+        "token_coverage": {
+          "count": 1637,
+          "max": 1.0,
+          "mean": 0.9858656700506331,
+          "min": 0.2495564754583087,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "windows_total": {
+          "count": 1637,
+          "max": 14.0,
+          "mean": 2.4294441050702504,
+          "min": 1.0,
+          "p50": 2.0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 6.0
+        },
+        "windows_used": {
+          "count": 1637,
+          "max": 4.0,
+          "mean": 2.342700061087355,
+          "min": 1.0,
+          "p50": 2.0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 4.0
+        }
+      },
+      "unknown_only_review_rows": 0,
+      "usable_review_rows": 14284
+    },
+    "phobert": {
+      "description_rows": {
+        "content_tokens": {
+          "count": 14284,
+          "max": 2619.0,
+          "mean": 410.4722066647998,
+          "min": 10.0,
+          "p50": 362.0,
+          "p90": 751.0,
+          "p95": 854.0,
+          "p99": 1148.0200000000004
+        },
+        "coverage_below_one": 236,
+        "more_than_four_windows": 236,
+        "pathological_word_descriptions": 0,
+        "token_coverage": {
+          "count": 14284,
+          "max": 1.0,
+          "mean": 0.994821500144857,
+          "min": 0.32111492936235203,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "windows_total": {
+          "count": 14284,
+          "max": 11.0,
+          "mean": 2.1270652478297394,
+          "min": 1.0,
+          "p50": 2.0,
+          "p90": 3.0,
+          "p95": 4.0,
+          "p99": 5.0
+        },
+        "windows_used": {
+          "count": 14284,
+          "max": 4.0,
+          "mean": 2.0980817698123775,
+          "min": 1.0,
+          "p50": 2.0,
+          "p90": 3.0,
+          "p95": 4.0,
+          "p99": 4.0
+        }
+      },
+      "elapsed_seconds": 295.0166081999996,
+      "eligibility_rate": 1.0,
+      "eligible_rows": 14284,
+      "head_tail_ablation_required": false,
+      "hf_id": "vinai/phobert-base",
+      "ineligible_rows": 0,
+      "m4_e_required_if_selected": false,
+      "pathological_word_reviews": 2,
+      "review_content_tokens": {
+        "count": 14284,
+        "max": 340.0,
+        "mean": 33.060557266872024,
+        "min": 1.0,
+        "p50": 25.0,
+        "p90": 68.0,
+        "p95": 85.0,
+        "p99": 141.0
+      },
+      "review_truncation_rate": 0.0003500420050406049,
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "rows": 14284,
+      "tokenizer_class": "PhobertTokenizer",
+      "tokenizer_files_sha256": {
+        "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+        "config.json": "71df79a67a65b1ee472938d0dff77297c0d77e20fef1af41e0013b1d384efb0d",
+        "tokenizer.json": "70ca5afd1c45f0481a73372cc1c2b6dae7acf2f15931ba3c81e2ac044ffe63ef",
+        "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+      },
+      "truncated_reviews": 5,
+      "unique_prepared_descriptions": {
+        "content_tokens": {
+          "count": 1637,
+          "max": 2619.0,
+          "mean": 408.76664630421504,
+          "min": 10.0,
+          "p50": 354.0,
+          "p90": 742.4000000000001,
+          "p95": 854.3999999999996,
+          "p99": 1183.079999999994
+        },
+        "coverage_below_one": 30,
+        "more_than_four_windows": 30,
+        "pathological_word_descriptions": 0,
+        "token_coverage": {
+          "count": 1637,
+          "max": 1.0,
+          "mean": 0.994143935140545,
+          "min": 0.32111492936235203,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "windows_total": {
+          "count": 1637,
+          "max": 11.0,
+          "mean": 2.111789859499084,
+          "min": 1.0,
+          "p50": 2.0,
+          "p90": 3.0,
+          "p95": 4.0,
+          "p99": 5.0
+        },
+        "windows_used": {
+          "count": 1637,
+          "max": 4.0,
+          "mean": 2.078191814294441,
+          "min": 1.0,
+          "p50": 2.0,
+          "p90": 3.0,
+          "p95": 4.0,
+          "p99": 4.0
+        }
+      },
+      "unknown_only_review_rows": 42,
+      "usable_review_rows": 14284
+    },
+    "visobert": {
+      "description_rows": {
+        "content_tokens": {
+          "count": 14284,
+          "max": 5548.0,
+          "mean": 710.1434472136657,
+          "min": 7.0,
+          "p50": 622.0,
+          "p90": 1239.0,
+          "p95": 1428.0,
+          "p99": 2048.0
+        },
+        "coverage_below_one": 3184,
+        "more_than_four_windows": 3184,
+        "pathological_word_descriptions": 0,
+        "token_coverage": {
+          "count": 14284,
+          "max": 1.0,
+          "mean": 0.9310519834713363,
+          "min": 0.17143440948099714,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "windows_total": {
+          "count": 14284,
+          "max": 22.0,
+          "mean": 3.2960655278633437,
+          "min": 1.0,
+          "p50": 3.0,
+          "p90": 5.0,
+          "p95": 6.0,
+          "p99": 9.0
+        },
+        "windows_used": {
+          "count": 14284,
+          "max": 4.0,
+          "mean": 2.8863763651638195,
+          "min": 1.0,
+          "p50": 3.0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 4.0
+        }
+      },
+      "elapsed_seconds": 138.87233910000032,
+      "eligibility_rate": 1.0,
+      "eligible_rows": 14284,
+      "head_tail_ablation_required": false,
+      "hf_id": "uitnlp/visobert",
+      "ineligible_rows": 0,
+      "m4_e_required_if_selected": false,
+      "pathological_word_reviews": 0,
+      "review_content_tokens": {
+        "count": 14284,
+        "max": 490.0,
+        "mean": 50.9516942033044,
+        "min": 1.0,
+        "p50": 39.0,
+        "p90": 106.0,
+        "p95": 125.0,
+        "p99": 202.0
+      },
+      "review_truncation_rate": 0.0020302436292355085,
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "rows": 14284,
+      "tokenizer_class": "XLMRobertaTokenizer",
+      "tokenizer_files_sha256": {
+        "config.json": "99f4bc7d491384004a7b9798a7c37a3f8c8c33e566cbb70dd7241acd1211a4fe",
+        "sentencepiece.bpe.model": "02aaf05cda4db99e86b7c76eba6258867ce4d043da0fed19c87a7d46c8b53a65"
+      },
+      "truncated_reviews": 29,
+      "unique_prepared_descriptions": {
+        "content_tokens": {
+          "count": 1637,
+          "max": 5548.0,
+          "mean": 717.2516799022602,
+          "min": 7.0,
+          "p50": 621.0,
+          "p90": 1248.8000000000002,
+          "p95": 1474.3999999999996,
+          "p99": 2127.119999999999
+        },
+        "coverage_below_one": 365,
+        "more_than_four_windows": 365,
+        "pathological_word_descriptions": 0,
+        "token_coverage": {
+          "count": 1637,
+          "max": 1.0,
+          "mean": 0.9293118735522982,
+          "min": 0.17143440948099714,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "windows_total": {
+          "count": 1637,
+          "max": 22.0,
+          "mean": 3.327428222357972,
+          "min": 1.0,
+          "p50": 3.0,
+          "p90": 5.0,
+          "p95": 6.0,
+          "p99": 9.0
+        },
+        "windows_used": {
+          "count": 1637,
+          "max": 4.0,
+          "mean": 2.8961514966401953,
+          "min": 1.0,
+          "p50": 3.0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 4.0
+        }
+      },
+      "unknown_only_review_rows": 0,
+      "usable_review_rows": 14284
+    }
+  },
+  "code_commit": "7084b1960b2d8de7564181b868fb7afb0374bd46",
+  "code_dirty": true,
+  "config_hashes": {
+    "backbones": "f09bffe68cd4c66f7fd27c7e753cc3b0e175050b8573958de2ef81b4364c4a5a",
+    "segmenter": "72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba"
+  },
+  "coverage_denominator": "all packed content tokens before pathological-word clipping",
+  "fold_hashes": {
+    "cv3_row": "75ab7e969cb397602b09856f456e8ca2da57da5375954c046080cc310597d430",
+    "cv5_row": "4b03b9d003fcaaba8b8ec0f67f9dd6ef1293a3226e01b8839a24a6f293f03213",
+    "gcv3_product": "5e29e0e5424097aa6fca4700f98d55310d26bd0e858f9778fb572c89a5a269d5",
+    "gcv5_product": "107ca5ddfc84e7d24e99249572aeff860c50b3f440e411c36c3ca1e20267e75e"
+  },
+  "held_out_loaded": false,
+  "labels_loaded": false,
+  "model_fits": 0,
+  "population": "P_bench Train",
+  "preprocess_version": "project_light_v2",
+  "primary_weighting": "one observation per Train row; unique descriptions are secondary",
+  "rows": 14284,
+  "segmentation_cache_sha256": "26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518",
+  "source_files_sha256": {
+    "data/context_audit.py": "3bcaf337029a5950178ffaf63ed66c73907b76fc722b0d84d7788281005936c0",
+    "data/fingerprints.py": "63efe57353a3c4e25fc7bdc49751c74670ed8f23ba62c26abe08130690b1a3a8",
+    "data/manifests.py": "c89a433c998172bcd5284c07c245350a9a122b0a24e43f2f5e437058204632a7",
+    "data/vispam.py": "bd43592aa040f9ef91d14c8a346626d2d14ede7b8976959e93406f6f3528dbee",
+    "models/backbones.py": "fcd37669c0acdfd206c707cf47597f3e83dd988f4f7fc75f2cae3cf04f72b326",
+    "text/normalize.py": "6783695803a57dae0be21c541e6d5cb419f74b7e066087210513d582fc73c1c7",
+    "text/segment.py": "f1885af08cbd0040b4a0a5d54f2aa92b558a175eb486a90d0d3443a88ba98325",
+    "text/units.py": "9fbeec1a94fca18d85b7291b3395a6c1e929aa27984ecb997e3938787555b381",
+    "text/windows.py": "b04664970b029ab65f5dcf00f5a66c01a62740decb14f20f315cc729e6d44a32"
+  },
+  "source_hashes": {
+    "full_meta_data.zip": "c2f6e3285cc9efe38ef8cbb9e3860eb7bdb027e4b64fec18f8974ebaa4554f01",
+    "full_meta_data.zip:full_meta_data/preprocessed/dev.csv": "c2b7fe1f65dcd4c1777f7bda545938734e4fe2324e948f308a92e4d8eb5cea29",
+    "full_meta_data.zip:full_meta_data/preprocessed/test.csv": "38a1bddb246d511098d98db798f79252e0d29e098be6be7b780e0e9ea66c38d1",
+    "full_meta_data.zip:full_meta_data/preprocessed/train.csv": "4513d5228fb24f49cf7153864846f9243224e3cc6f8f0625da617a698f0d32cc",
+    "uit:data/dev.jsonl": "b6c423509120eaa3e00e650c095fb8f05a55910e72cf6fdf3f7e502f1c5c12d0",
+    "uit:data/test.jsonl": "81a4620c9551e6994cda0d55887ee8871e5733c9a62d31f240674050ba7d9e92",
+    "uit:data/train.jsonl": "5c958ea9fea7ce200851d8e358596f98f423c6f80850e348772e820cda76c7a3",
+    "vispamdetection_dataset.zip": "8a996af1150dacef142587c118abc03d7fa54111bdc8cf60bfef6e38351a1e55",
+    "vispamdetectionv2.zip": "e1d2f7a89000de7d7df005562d8bdc090d581c4c4d51ed58ab59899d3da6eb67",
+    "vispamdetectionv2.zip:dev.csv": "41590b19b7fce166e67847007cd33c049b786d303221373b6c32896b7df9cf8b",
+    "vispamdetectionv2.zip:test.csv": "9ad8343ba356d5140f0445f6502ac476b97fff25bfd36eae0515fe6728612f97",
+    "vispamdetectionv2.zip:train.csv": "a1e4e6345a51056a53db09c4fa904a8485379f4fea68e7eda99a2da66ad98855"
+  },
+  "token_usability": "content positions (special_tokens_mask=0); unknown IDs remain content",
+  "version": "context_audit_v1",
+  "versions": {
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "pyarrow": "26.0.1",
+    "sentencepiece": "0.2.2",
+    "tokenizers": "0.22.2",
+    "transformers": "5.5.0"
+  },
+  "window_policy": {
+    "K": 4,
+    "L": 254,
+    "index_rounding": "half_up"
+  }
+}

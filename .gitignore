@@ -8,6 +8,7 @@ __pycache__/
 *.py[cod]
 *.so
 .venv/
+.venv-gpu/
 .venv-ls/
 venv/
 build/
@@ -78,6 +79,7 @@ wandb/
 # ---------- Generated outputs ----------
 predictions/
 outputs/
+/output/pdf/
 
 # ---------- Caches ----------
 .cache/

@@ -1,0 +1,489 @@
+{
+  "date": "2026-11-11",
+  "decision": "D-81",
+  "branch": "experiment/m1-lowercase",
+  "head": "8cdd426d4d96b111947b6310d7d91e6b923fa99a",
+  "working_tree_dirty": true,
+  "code_identity_in_summary": true,
+  "results": {
+    "study": "m1_case_weight_v1",
+    "summary_sha256": "bde2af8ce2f8b7291dfc10ad7ac530adab34a8a20d4a4622e2ef3e903689ff99",
+    "private_jobs_verified": 64,
+    "recomputed_OOF_reports": 16,
+    "reliability_bins_cover_all_rows": true,
+    "bootstrap_intervals": 24,
+    "bootstrap_valid_draws_each": 2000,
+    "all_converged_without_warnings": true,
+    "source_snapshots_match_current_files": 74,
+    "protected_files_unchanged": 68,
+    "initial_files_still_present": 276,
+    "full_train_fits": 0,
+    "extra_fits": 0,
+    "row_data_printed": false
+  },
+  "resume": {
+    "factory_disabled": true,
+    "extra_fits": 0,
+    "private_files_unchanged_bytes_and_mtime": 497,
+    "invocation_seconds": 59.816166699998575
+  },
+  "study_invocation_seconds_after_source_loading": 1078.5512025000025,
+  "verification": {
+    "ruff": {
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m ruff check ."
+    },
+    "mypy": {
+      "exit_code": 0,
+      "source_files": 69,
+      "command": ".venv\\Scripts\\python.exe -m mypy src"
+    },
+    "pytest": {
+      "exit_code": 0,
+      "passed": 406,
+      "skipped": 3,
+      "seconds": 106.02,
+      "skip_reason": "Pinned tokenizer resources absent in local D05 cache",
+      "diagnostic": "PyJNIus Windows access violation diagnostic during JVM initialization; suite continued to exit 0",
+      "command": ".venv\\Scripts\\python.exe -m pytest -q -ra"
+    },
+    "cmd_help": {
+      "exit_code": 0,
+      "command": "cmd.exe /d /c \"\".venv\\Scripts\\python.exe\" -X utf8 scripts\\run_m1_case_weight.py --help\""
+    },
+    "docs": {
+      "command": ".venv\\Scripts\\python.exe -I scripts\\validate_docs.py .",
+      "exit_code": 0,
+      "passed": 844,
+      "failed": 0
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  },
+  "preservation": {
+    "protected_hashes_unchanged": 68,
+    "initial_files_present": 276,
+    "deleted_files": [],
+    "git_index_changed": false,
+    "source_D78_D79_unchanged": true,
+    "shared_preprocessing_unchanged": true
+  },
+  "file_changes_relative_to_initial_inventory": {
+    "added": [
+      "configs/experiments/m1_case_weight_v1.yaml",
+      "docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+      "docs/reports/M1_CASE_WEIGHT_REPORT_VI.md",
+      "docs/reports/M1_CASE_WEIGHT_TABLES_VI.md",
+      "reproducibility/experiments/m1_case_weight_review.md",
+      "reproducibility/metrics/m1_case_weight_v1.json",
+      "reproducibility/reviews/baseline_2026_11_11.md",
+      "reproducibility/reviews/baseline_D81_validation.json",
+      "reproducibility/reviews/baseline_coverage_2026_11_11.json",
+      "scripts/run_m1_case_weight.py",
+      "src/reviewtrust/evaluation/case_weight.py",
+      "src/reviewtrust/models/m1_experimental.py",
+      "src/reviewtrust/models/m1_recipe.py",
+      "src/reviewtrust/training/case_weight.py",
+      "tests/test_case_weight.py",
+      "tests/test_m1_contract.py",
+      "tests/test_m1_experimental.py"
+    ],
+    "modified": [
+      "CHANGELOG.md",
+      "README.md",
+      "data/README.md",
+      "docs/DELIVERABLES.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+      "docs/ML_SPEC.md",
+      "docs/PREPROCESSING_VI.md",
+      "docs/PROJECT_STATUS.md",
+      "docs/REVIEW_AND_UPGRADE_PLAN_VI.md",
+      "docs/ROADMAP.md",
+      "docs/WEEK6_HUY_VI.md",
+      "docs/writing/STE_AUDIT.md",
+      "models/README.md",
+      "reproducibility/README.md",
+      "reproducibility/decisions.md",
+      "reproducibility/insight/README.md",
+      "scripts/validate_docs.py",
+      "src/reviewtrust/models/classical_bundle.py"
+    ],
+    "deleted": []
+  },
+  "markdown_review": [
+    {
+      "path": ".github/pull_request_template.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? quy tr?nh PR v? checks; ch?a m? PR."
+    },
+    {
+      "path": "AGENTS.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? data/protocol/gate v? y?u c?u b?o to?n; kh?ng s?a."
+    },
+    {
+      "path": "CHANGELOG.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? nh?nh, quy?n commit/merge, local kh?c CI."
+    },
+    {
+      "path": "README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "data/README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "docs/DATA_SPEC.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? hash, population, blind annotation v? held-out."
+    },
+    {
+      "path": "docs/DELIVERABLES.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "L?m r? pooled OOF ch?nh, mean/SD fold m? t? theo ML_SPEC."
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PLAN.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "docs/KAGGLE_SETUP_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? h??ng d?n m?i tr??ng; quota l?ch s? kh?ng l? ng?n s?ch m?i."
+    },
+    {
+      "path": "docs/ML_SPEC.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "Th?m implementation note; gi? recipe ch?nh th?c, selection, calibration v? Test."
+    },
+    {
+      "path": "docs/PREPROCESSING_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "docs/PROJECT_GUIDE_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "D?n status/plan; kh?ng suy t? smoke th?nh screen ho?n ch?nh."
+    },
+    {
+      "path": "docs/PROJECT_SPEC.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? semantics spam/state/claims, kh?ng th?m trust/toxicity."
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "docs/REFERENCES.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Ngu?n tham kh?o gi? nguy?n; kh?ng x?c minh l?i n?i dung b?n ngo?i."
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "docs/SYSTEM_SPEC.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? API/runtime, fallback, MatchGate v? export gi?i h?n."
+    },
+    {
+      "path": "docs/WEEK6_HUY_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? lu?ng g?n nh?n ??c l?p, privacy, offset v? gate; kh?ng ??i nh?n."
+    },
+    {
+      "path": "docs/annotation/CONG_CU_GAN_NHAN.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? lu?ng g?n nh?n ??c l?p, privacy, offset v? gate; kh?ng ??i nh?n."
+    },
+    {
+      "path": "docs/annotation/HUONG_DAN_GAN_NHAN.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? lu?ng g?n nh?n ??c l?p, privacy, offset v? gate; kh?ng ??i nh?n."
+    },
+    {
+      "path": "docs/data/DATASET_CARDS.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Vai tr? corpus, Train/Dev/Test v? s? m?u gi? nguy?n."
+    },
+    {
+      "path": "docs/data/DATA_UPGRADE_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? h? s? d? li?u theo ng?y v? l?nh tr?n tag archive; kh?ng ch?y l?i."
+    },
+    {
+      "path": "docs/history/ADDENDUM_v3.1.0_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i."
+    },
+    {
+      "path": "docs/history/MERGE_v3.0.0_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i."
+    },
+    {
+      "path": "docs/history/REVIEW_v2.0.0_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i."
+    },
+    {
+      "path": "docs/progress/PROGRESS_WEEK6_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? b?n nh?p B06 theo b?ng ch?ng c?; ch?a x?c nh?n n?p."
+    },
+    {
+      "path": "docs/proposal/README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? s?n ph?m ?? c??ng/PDF ?? c?ng b?; kh?ng d?ng l?i."
+    },
+    {
+      "path": "docs/writing/IT_TERMINOLOGY.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Thu?t ng? nh?t qu?n; kh?ng ??i ??nh ngh?a."
+    },
+    {
+      "path": "docs/writing/STE_AUDIT.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "docs/writing/STE_POLICY_VI.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "?p d?ng m?c ti?ng Vi?t, ti?ng Anh STE-INSPIRED; kh?ng s?a policy."
+    },
+    {
+      "path": "models/README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "reproducibility/README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "reproducibility/agreement.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot A03, A04 ch?a ?? gold hai ng??i."
+    },
+    {
+      "path": "reproducibility/d05/DOC_REVIEW.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i."
+    },
+    {
+      "path": "reproducibility/d05/README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i."
+    },
+    {
+      "path": "reproducibility/decisions.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "??ng b? D-81, li?n k?t b?ng ch?ng hi?n h?nh; gi? owner v? h?p ??ng ki?m so?t."
+    },
+    {
+      "path": "reproducibility/folds.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? hash frozen, ki?m ??i ch?ng b?n manifest."
+    },
+    {
+      "path": "reproducibility/insight/README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": true,
+      "scope": "Th?m F2 runtime score; pair-F1 v? lexicon gi? nguy?n."
+    },
+    {
+      "path": "reproducibility/week4/GITHUB_HANDOFF.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i."
+    },
+    {
+      "path": "reproducibility/week5/DOC_SYNC.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i."
+    },
+    {
+      "path": "reproducibility/week5/README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot c? ng?y; kh?ng chuy?n tr?ng th?i l?ch s? th?nh k?t qu? m?i."
+    },
+    {
+      "path": "reproducibility/week6/DOC_REVIEW.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? c?p nh?t D-80 c? tr??c phi?n; D-81 kh?ng x?a file th?m."
+    },
+    {
+      "path": "reproducibility/week6/README.md",
+      "review": "content_for_D81_impact",
+      "changed_in_D81": false,
+      "scope": "Gi? snapshot Week 6, owner, smoke/timing v? pending G1."
+    }
+  ],
+  "ci_for_this_dirty_tree": "not_run",
+  "production_promoted": false,
+  "external_actions": [],
+  "pending": [
+    {
+      "finding": "F2",
+      "owner": "Minh",
+      "scope": "I0 runtime score contract"
+    },
+    {
+      "finding": "F3",
+      "owner": "Huy/Minh",
+      "scope": "historical facts CLI hash and overwrite guards"
+    },
+    {
+      "item": "API/web/URL",
+      "owner": "Minh"
+    },
+    {
+      "item": "G1 acceptance, A04 independent/agreement/adjudication, B06 submission",
+      "owner": "Huy/Minh"
+    },
+    {
+      "item": "accept error trade-offs before any corpus bundle/integration",
+      "owner": "Huy/integrator"
+    }
+  ],
+  "coverage_limit": "Manual impact review is not proof of all branches. Historical informal lexicon entries are structure/consumer reviewed only. API/web is outside checkout.",
+  "post_change_file_review": [
+    {
+      "path": "src/reviewtrust/models/m1_recipe.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Closed constructor/fitted recipe validation; legacy and experimental exporters; test_m1_contract.",
+      "sha256": "f2c046006b22f13e31f68da35cd1640e663b5729ecf73db0d05204cd7c3a33a8"
+    },
+    {
+      "path": "src/reviewtrust/models/classical_bundle.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Validation before output, array hash/shape checks, legacy compatibility and experimental rejection; both bundle test modules.",
+      "sha256": "06f5e9c8b9b198d365a92ced9b23400c1cd366fc02d5453029b32cbcec5bedac"
+    },
+    {
+      "path": "src/reviewtrust/models/m1_experimental.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Raw adapter, case placement, resources and separate schema; runner consumers and Unicode/HTML/corruption parity tests.",
+      "sha256": "ea3806af9bcd70385096a4d03859bea5df2ca23a049a9e10e99d2f65ce523f8c"
+    },
+    {
+      "path": "src/reviewtrust/evaluation/case_weight.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Fixed slice masks, both case denominators, branch OOV and feature deltas, probability/error reports; generated aggregate consumers.",
+      "sha256": "25d9a6d9ac6d1eea1c2a98ad15ab11d9d2876b42d66aeddf628b847369db8dba"
+    },
+    {
+      "path": "src/reviewtrust/training/case_weight.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Pre-fit hashes/alignment/group checks, fold-only fitting, fixed controls/bootstrap, immutable completed-job resume; test_case_weight and real replay.",
+      "sha256": "d4fad4e8a77e8f2ea97667421df0d23b8063dad9b1d7b1e0d69d2d8646fe8028"
+    },
+    {
+      "path": "scripts/run_m1_case_weight.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "CLI arguments, private-error boundary, existing CMD help and run path.",
+      "sha256": "76983dd925fac17bd18c9b4a69f4237d45987d2d27ae8a564b38ebe951478cc4"
+    },
+    {
+      "path": "configs/experiments/m1_case_weight_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Closed pre-fit configuration, slices and contrasts; canonical hash guard.",
+      "sha256": "79cb6eb30dcc8df3566f22c8f880d749ba9272fd9a97301bd5219a78b758494f"
+    },
+    {
+      "path": "tests/test_m1_contract.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Regression red before fix, parameter/structure/fitted state rejection and canonical parity.",
+      "sha256": "3149f31d2cf7c6ed823010d7f09b1e26cdf04bc926c6790058d663eb7aa9911f"
+    },
+    {
+      "path": "tests/test_m1_experimental.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Raw/prepared path and Unicode/HTML/emoji fixtures, separate schema, corrupted bundle rejection and delivered A.",
+      "sha256": "358d32398ffd5ea0b1c38a6724bd72a6d8c3e9a7b03cbe7512b9b7290f9e9792"
+    },
+    {
+      "path": "tests/test_case_weight.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Held-out token sentinel, no extra fit on resume, corrupted transaction, class order, row/group isolation and independent-run determinism.",
+      "sha256": "87e1bbf888462dc2476eca294e3138aeb7c4b2fe32816bee317a64c15406a46e"
+    },
+    {
+      "path": "scripts/validate_docs.py",
+      "coverage": "read_with_callers_or_tests",
+      "scope": "Scope text only; checks unchanged; full docs validator rerun.",
+      "sha256": "da9c8439cd64ddc9d819029b9519aebb5ba054073f838628fcf9ea0e9ab876c9"
+    }
+  ],
+  "report_checks": {
+    "macro_table_rounding_verified": true,
+    "markdown_table_column_counts_verified": true,
+    "public_and_private_summary_same_bytes": true
+  }
+}

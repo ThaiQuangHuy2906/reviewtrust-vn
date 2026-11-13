@@ -1,0 +1,163 @@
+{
+  "version": "local_gpu_validation_d85_v1",
+  "checked_on": "2026-11-13",
+  "git": {
+    "head": "7084b1960b2d8de7564181b868fb7afb0374bd46",
+    "branch": "experiment/m1-lowercase",
+    "committed": false,
+    "pushed": false,
+    "new_ci_run_claimed": false
+  },
+  "checks": {
+    "ruff": "passed",
+    "mypy": {
+      "status": "passed",
+      "source_files": 72
+    },
+    "pytest_cpu": {
+      "exit_code": 0,
+      "passed": 453,
+      "skipped": 3,
+      "seconds": 154.02,
+      "skip_reason": "Legacy D05 tokenizer cache paths absent; unchanged from D84",
+      "existing_windows_jvm_diagnostic": true
+    },
+    "pip_check_gpu": "No broken requirements found",
+    "gpu_tensor_math": true,
+    "initial_gpu_conditions": {
+      "passed": 18,
+      "total": 21,
+      "amp_skip_conditions": 3
+    },
+    "amp_diagnostics": {
+      "passed": 3,
+      "total": 3,
+      "shared_initial_sequences_exact": true
+    },
+    "resume": {
+      "logits_max_abs_delta": 0.0,
+      "loss_update_history_exact": true,
+      "last_epoch_and_best_weights_exact": true
+    },
+    "readiness_gate": {
+      "exit_code": 2,
+      "fits_started": 0,
+      "output_created": false,
+      "reason": "G1 acceptance and public review URL remain pending"
+    },
+    "documentation": {
+      "passed": 948,
+      "failed": 0,
+      "failures": []
+    },
+    "git_diff_check": "passed"
+  },
+  "preservation": {
+    "protected_private_files_unchanged": 74,
+    "cpu_packages_unchanged": true,
+    "cpu_lock_unchanged": true,
+    "verified_gpu_pins": 73,
+    "installed_package_source_files_matching": 72,
+    "all_existing_source_tests_configs_unchanged": true,
+    "project_data_system_specs_unchanged_in_d85": true,
+    "d84_public_snapshots_unchanged": true,
+    "initial_repository_files": 316,
+    "existing_files_changed_only_for_d85_documentation_or_ignore": [
+      ".gitignore",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/KAGGLE_SETUP_VI.md",
+      "docs/ML_SPEC.md",
+      "docs/PROJECT_GUIDE_VI.md",
+      "docs/PROJECT_STATUS.md",
+      "docs/ROADMAP.md",
+      "docs/WEEK7_HUY_VI.md",
+      "docs/writing/STE_AUDIT.md",
+      "reproducibility/README.md",
+      "reproducibility/decisions.md"
+    ],
+    "deleted_files": [],
+    "before_record_sha256": "c0dfb1991e5f5163873d65abe6d6652132b052ccb73b0b9bef8e736a43d41bb1"
+  },
+  "documentation_review": {
+    "scope": "All tracked and new Markdown by runtime/platform impact; updated current procedures and preserved dated evidence",
+    "count": 61,
+    "files_sha256": {
+      ".github/pull_request_template.md": "24cdf17403534e99832836641fda924253a329424ab98eec82da38f2fba83ed4",
+      "AGENTS.md": "3cfbdb78c76e2a384a4fa95d6ef06d061058ee691d9b62c32e3b871be6a2c2d0",
+      "CHANGELOG.md": "492a99f5b54089db111961a1207c5c15586862c736f62018f0a5f87bd876ad45",
+      "CONTRIBUTING.md": "0c698bf149bb2bc8e36433367829025e5372a940c3faba3903482d75999a5a31",
+      "README.md": "f6b3ccf810c03e8a60ece7b4a8048220f37f5c9c358f32ad6edf828842de2407",
+      "data/README.md": "72383b9dd61359973d0488716f702461ac27546b1c6f7413ee3b53c0158ca894",
+      "docs/DATA_SPEC.md": "168390787accf0be56768b2c19d16a39efc3d6f2faef0d37c04ae7e3b67bdb07",
+      "docs/DELIVERABLES.md": "922b56bb46b6288f623ec358e4b2cba790af7ff9fd2f88602ffa6f0a7606fde7",
+      "docs/IMPLEMENTATION_PLAN.md": "c45c51c0370b362975c0ead352f24bf2811260255bc4bf4ac4bdc5d053726567",
+      "docs/KAGGLE_SETUP_VI.md": "fb85a872a2c03dfeae6ec72ad6f73befe0f75d76dd9b6dcea8f118a0b1f9c053",
+      "docs/LOCAL_GPU_VI.md": "5c4334a871b0f7ef433e0f41d6ae57a165531a6bff3c6199113363bba26b3444",
+      "docs/M1_CANDIDATE_INTEGRATION_VI.md": "f1c3ce21fc945dfa027500279134209306d0446639edd5d43fb0279dd450f505",
+      "docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md": "443d1b8484cc95d91104e7dafb39a5447ba799a821aedfb888eb57672973253f",
+      "docs/M1_LOWERCASE_EXPERIMENT_VI.md": "756b718bf5eaabe473359fac70f73030206473126f0d3754d7ce1e1b0e3c35c4",
+      "docs/MINH_C_NONE_HANDOFF_VI.md": "98027629c06695045beda25f114eea18f2e60a19c1ceeee025b454ff50db611f",
+      "docs/ML_SPEC.md": "81a53f18c1342802893f6aae560587a163dc2175c411c14de89413e659637781",
+      "docs/PREPROCESSING_VI.md": "e647cd7633e060e25c4eb60f2c501ef837257424a520cd90db5bf0ead4d4d29e",
+      "docs/PROJECT_GUIDE_VI.md": "36ee9e9e552ac063bcea52ba28ed15c3e578aab3f2a79e53d37aa99654274b81",
+      "docs/PROJECT_SPEC.md": "dc2d1a23d2b58b0585eada3c6500dce2d23ebd65c29e8ee62a51a35b51d2b19d",
+      "docs/PROJECT_STATUS.md": "a05fe7146202cb6d92995a36ae15168ce34b2ca9c0d50291a2068ba8da1e2f74",
+      "docs/REFERENCES.md": "a0ba61f07ee3f498a3038e6c94226ea4eae37285eda92d27c0df69d3d8f6eee3",
+      "docs/ROADMAP.md": "13ec3e194481a31e0387b5bf87a7456393842a73bbb8cef279b35a966c81b68a",
+      "docs/SYSTEM_SPEC.md": "182de19833ad52ac11336ba3c616e5b921e3e96ec4aa70c78a42088fb25d8085",
+      "docs/WEEK6_HUY_VI.md": "89bf3de593448ee10f5d3841ce832206e947a51758397ceb9d91dcafe18b60a5",
+      "docs/WEEK7_HUY_VI.md": "9872152df3c24a31a4ec5a078bdc9fd4067db4d24b03b88b92a917b1f475c89e",
+      "docs/annotation/CHAY_LABEL_STUDIO_VI.md": "604aa2f73b0a189d4378994758873af21f9873ce7d24e95d575fb57d077dbe92",
+      "docs/annotation/CONG_CU_GAN_NHAN.md": "8762419d4aec7be1a00e45613b1016b300808c945e0afae16c63f592f7616800",
+      "docs/annotation/HUONG_DAN_GAN_NHAN.md": "e3e3a8b574ae842c075f8c5737b11816b0ed5e42af25df6eb6b7f1a5e9e24658",
+      "docs/data/DATASET_CARDS.md": "80339224b754f39387bbdd912e4e9ab10c642ad7ad3649a14fed54dfb42b79f1",
+      "docs/data/DATA_UPGRADE_VI.md": "840ae8c23cc1f693021471ad88919ac8c321ae393203d32531d44e1764e46123",
+      "docs/history/ADDENDUM_v3.1.0_VI.md": "2c9dbb1d6006b00a82c877144aaa2d0bbfa1a1eaa03fee09a79aff02dc0ec275",
+      "docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md": "6069b6475bd1366a7ab7cfe599d34214deb266e5a7474d0ff68c08927306b214",
+      "docs/history/MERGE_v3.0.0_VI.md": "f1924c9ecc81ff262652db3025e992ddbbd092a192a3edfa45d059749f11f811",
+      "docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md": "a5271e2484d53c371edc82bade0dd0c037775433172333a08b7ce1984c49e9ba",
+      "docs/history/REVIEW_v2.0.0_VI.md": "c90c0aee6458e0cf258e4e23ac80f8e261d1aeadc69a36a170193c128ced02f9",
+      "docs/progress/PROGRESS_WEEK6_VI.md": "f327bf689f97420df762e72cecc9aa1ca2b7b8b6fed03dda5272e0cdb0e4da26",
+      "docs/proposal/README.md": "b890063dcfe25ef0e518bc395d16f68a5df858801d57f4349e3d44bc43443b9a",
+      "docs/reports/M1_CASE_REPORT_VI.md": "9179af96ce2320efd563076184b4392813e8b1ee8945badc5fe682dae92d7622",
+      "docs/reports/M1_CASE_WEIGHT_REPORT_VI.md": "7469dc93cd512cfcdd669cf61c08792d13e06d374d2e55781ef09363aa0e6228",
+      "docs/reports/M1_CASE_WEIGHT_TABLES_VI.md": "5088a4d0d28c2c061490279f96e17a106556fce1b49e147d5c8bd2792e4395b6",
+      "docs/writing/IT_TERMINOLOGY.md": "e54566e67d4c931153651e81e660a375cde7d06d10b555a751d4c9f5dcea18cb",
+      "docs/writing/STE_AUDIT.md": "551e768643ee2f453c6a226f5bbbe6466b86d27845c0b1abe972c50e67214b12",
+      "docs/writing/STE_POLICY_VI.md": "25076d71e23f39230030a512dec0ab2045936d3c6b89e9897c3286ecf74cba46",
+      "models/README.md": "c77d62823631e3da9b6f3941d56befb3bc7920530849f4e8d4c1cd754ccfc610",
+      "reproducibility/README.md": "bfb0dca32707e67c7863d23fb2d28172a91b7bd7a0fddba576fdc90972316e92",
+      "reproducibility/agreement.md": "714a932a9231f00174e28b7dad27d50e35191d6f852f141dc844d1b6c9d22ca9",
+      "reproducibility/d05/DOC_REVIEW.md": "1760e3a5f56edb1d25867aad3789c35b86103d04130333844a61f8723ddc60c8",
+      "reproducibility/d05/README.md": "31c80ceeda11660782f3452e63a6675bbf4e5fd221fe142808dd8086919d14a5",
+      "reproducibility/decisions.md": "de2ec8c2db11be2316aa78215eee50d25c7fff81d04e35ab10b97d5ce5879241",
+      "reproducibility/experiments/m1_case_position_review.md": "9661c5a6e0980b6d3671818d589ca46ca62da768791e11d1d920df90d072f976",
+      "reproducibility/experiments/m1_case_weight_review.md": "b167f44a615a9317a2e54f2354890817fce603e2d001d2b545de87d302f26db9",
+      "reproducibility/experiments/m1_lowercase_review.md": "961db837f06a0a631830c009e367c6502bcc47aeb1e7522a7780c670115d4dc7",
+      "reproducibility/folds.md": "ed39d7b77483962c151b00ea3ff03246f148e2d9ebf8d8ad060599fe9e5ad21a",
+      "reproducibility/insight/README.md": "cce191838693a81dc494bad97ded3349661c863329161af06a408ce44da50073",
+      "reproducibility/reviews/baseline_2026_11_11.md": "67111d72b496c55fb9328cfe812415d50afe12e04b3264594cd4ecec6a8541bf",
+      "reproducibility/reviews/week7_2026_11_13.md": "67fa4639564e24c5ad65c1a83b147bb98c568502183a44c278b2c51464b52c1e",
+      "reproducibility/week4/GITHUB_HANDOFF.md": "ef8111557b4851ad1892e275d5dac14bd475555a4c826c7d547dabacf1fc6eab",
+      "reproducibility/week5/DOC_SYNC.md": "17a769cec3d223fcbf182dbe95c6b4fd1d65e7c4635abbbe80044e7078a88490",
+      "reproducibility/week5/README.md": "b93f316db9317d6d3b0f1d7d949f388db615fb1c4ddb62f2be9706f840f0e249",
+      "reproducibility/week6/DOC_REVIEW.md": "bded867566cefbfe1d3fbbbe6ef56fc724aa01bb93871b55a21c247b5c3ce909",
+      "reproducibility/week6/README.md": "35712599c299bcc522b108d67f6d7f3441461ffcac595fc6e59f81b028e34f49"
+    },
+    "unresolved_inconsistencies": [],
+    "limits": "No claim of a full third-party dependency audit or a completed corpus budget"
+  },
+  "evidence_sha256": {
+    "local_gpu.json": "568d77bade23ecbe428490c41b5576bca36e1c5992b37ce3b3506e6561bd80a7",
+    "d84_validation.json": "f9af4f9d1c7946bcee178565d88fcdf1094b4582d99b0ec1ae2860a17c282dd3",
+    "pytest_cpu.log": "a2df69fe14b984f2dd49f4565f1715de55f2582096d45f25b1c199604e99c0ae"
+  },
+  "pending": [
+    "G1 web acceptance",
+    "Full corpus fold-epoch timing and local availability budget",
+    "N03 fits/B*/rate/SD_L0"
+  ]
+}

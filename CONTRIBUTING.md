@@ -15,6 +15,9 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 
 **Lưu ý Windows (D-35):** môi trường từng báo `UnicodeEncodeError` khi cài editable trong đường dẫn có chữ tiếng Việt. Checkout hiện hành có `pythonpath = ["src"]` cho pytest; các script thêm `src/` vào `sys.path`. Các kiểm local Week 5 dùng cách này. Không coi kết quả đó là bằng chứng cài editable thành công trên mọi môi trường. `.gitattributes` giữ LF cho JSON/YAML/Python để kiểm hash trên Windows. Terminal CMD và PowerShell có cú pháp khác nhau; dùng [hướng dẫn CMD riêng](docs/annotation/CHAY_LABEL_STUDIO_VI.md) để mở Label Studio trên máy Huy.
 
+Máy Huy có [môi trường GPU riêng](docs/LOCAL_GPU_VI.md) theo D-85. Lock mặc định
+ở trên tiếp tục dùng CPU; gọi đúng Python của môi trường cần kiểm hoặc chạy.
+
 ## 2. Nhánh và commit
 
 Week 6 có [hướng dẫn bàn giao M1, gán nhãn và chạy Kaggle](docs/WEEK6_HUY_VI.md). EDA dùng extra `.[eda]` với matplotlib đã ghim. D-73 bổ sung xử lý đường dẫn Unicode trên Windows, giữ nguyên pin. D05 đã có [hướng dẫn chạy tiền xử lý/cache](docs/PREPROCESSING_VI.md). Hướng dẫn này bổ sung cách tải tài nguyên Java đúng hash và đọc cache trên Kaggle.

@@ -2,14 +2,14 @@
 
 **Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Evidence status:** each number marked ✔ comes from the real artifact. [`scripts/data_facts.py`](../scripts/data_facts.py) calculated the ViSpamReviews numbers (output [`reproducibility/DATA_FACTS.json`](../reproducibility/DATA_FACTS.json)). [`scripts/insight_data_facts.py`](../scripts/insight_data_facts.py) calculated the numbers of UIT-ViSD4SA, the VietTrust-Eval sample, the VietTrust-Swap pairing and the VietTrust-Anchor sample (output [`reproducibility/INSIGHT_DATA_FACTS.json`](../reproducibility/INSIGHT_DATA_FACTS.json)).
 
-**Implementation status, 2026-11-09:** D03 loaders and D04 fold reconstruction passed local checks. Raw data, split assignments and frozen hashes did not change. D05 implements `project_light_v2` with a private cache for ViSpamReviews Train and UIT-ViSD4SA Train/Dev. The ReviewInsight baseline run reuses that cache and verifies UIT hashes before using Train/Dev. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for evidence and remaining work.
+[PROJECT_STATUS](PROJECT_STATUS.md) records implementation evidence. Frozen data facts and hashes retain their recorded versions.
 
 This file controls data facts. If a downloaded artifact does not agree with this file, do these steps before you train a model:
 
 1. Stop.
 2. Record the difference.
-3. Regenerate the facts file.
-4. Update this file.
+3. Verify the pinned source and commit. Do not replace frozen facts to accept different bytes.
+4. Change a registered source only through an explicit, recorded decision. Then regenerate and review its facts separately.
 
 VietTrust uses two public datasets and builds three of its own, each for one job:
 
@@ -65,7 +65,7 @@ Read CSVs with `pandas.read_csv(path, keep_default_na=False)`. Thus, strings suc
 
 ✔ Raw v2 columns (11): `link, rating, comment, categories, category, product_name, description, num_sold, num_review, label, spam_label`.
 
-✔ Preprocessed columns (17) add `clean_comment, clean_tokenized_comment, clean_product_name, clean_tokenized_product_name, clean_description, clean_tokenized_description`. An unpublished script made them (stopword removal, lowercasing, VnCoreNLP segmentation). ✔ The stopword list removes words that have meaning. For example, the first Train review "sản phẩm đúng quảng cáo. giao hàng hơi chậm nhg vẫn cho 5 sao" becomes "sản_phẩm quảng_cáo . giao hàng hơi chậm nhg 5" ("đúng", "vẫn cho" and "sao" are removed). This is one reason why project models keep stopwords (§9.1).
+✔ Preprocessed columns (17) add `clean_comment, clean_tokenized_comment, clean_product_name, clean_tokenized_product_name, clean_description, clean_tokenized_description`. An unpublished script made them (stopword removal, lowercasing, VnCoreNLP segmentation). ✔ The stopword list removes words that have meaning. This is one reason why project models keep stopwords (§9.1). Raw corpus examples remain private.
 
 These are the canonical project fields (project-defined names). Keep the private raw→canonical map in `data/manifests/schema_map.json`.
 
@@ -244,7 +244,7 @@ Before step 1, apply Python's `html.unescape` exactly once to each review and de
 
 Clause maps back to raw text include entity decoding. A decoded character maps to the complete original entity range. D05 tests must cover entity decoding together with NFC, whitespace and raw evidence offsets. Decoding does not change the annotation text or its gold offsets.
 
-Rejected input: after step 3, the review is empty, or the tokenization of the backbone gives no token other than special tokens. At serving time, such inputs return HTTP 422. We expect no such input in `P_bench` (no review is empty). The loader asserts this.
+Rejected input: after step 3, the review is empty, or tokenization gives no content position (`special_tokens_mask=0`). Unknown tokens at content positions remain valid input. Membership in `all_special_ids` alone does not determine usability. At serving time, empty inputs return HTTP 422. The loader and tokenizer adapter assert these conditions without dropping official rows.
 
 ### 9.2 `paper_reproduction` (R1 only)
 
@@ -256,7 +256,7 @@ Keep `preprocess_version`, the segmenter version and model-file hashes, the tone
 
 ## 10. Context eligibility
 
-`E(x)` means: the description is present and, after `project_light_v2` (+ segmentation for PhoBERT), it contains a minimum of one non-special token of the backbone in use. `E(x)` does not depend on labels.
+`E(x)` means: the description is present and, after `project_light_v2` (+ segmentation for PhoBERT), it contains a minimum of one non-special token of the backbone in use. Non-special means a content position, as defined in §9.1. `E(x)` does not depend on labels.
 
 ✔ Each `P_bench` row has a non-empty description. Thus, we expect `E` to hold for 100% of rows. After preprocessing, make sure that this is correct, and record the count. If the count is 100%, M4 trained on all rows is the matched review-only control for M5, and an extra `M4_E` model is not necessary. If the count is less than 100%, train `M4_E` on all the eligible rows and on no other rows (ML_SPEC §6.4).
 

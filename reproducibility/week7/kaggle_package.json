@@ -1,0 +1,15 @@
+{
+  "archives": {
+    "viettrust-code.zip": "ee1b590968038562ac9940894c53cd1bf08e1273360b72cda893e43159299bc7",
+    "viettrust-data.zip": "46ceed769569a50bbc763f36d93450dceab21a182c2d909c9d6407162733505f"
+  },
+  "cache_rows": 23181,
+  "code_files": 9,
+  "data_files": 12,
+  "dataset_visibility_required": "Private",
+  "gpu_verified": false,
+  "held_out_storage": "Private bytes only; loading labels remains gated",
+  "uploaded": false,
+  "version": "kaggle_package_v1",
+  "wheel_sha256": "0ca26f92ffdb9ef7ebf1bee72caf3d2e805498eb17e5190752d12793b2e431b4"
+}

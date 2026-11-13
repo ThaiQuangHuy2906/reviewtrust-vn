@@ -1,0 +1,64 @@
+{
+  "D78_controls_max_abs": 0,
+  "all_original_and_perturbed_metrics_recomputed_exactly": true,
+  "all_other_function_ASTs_match_executed_source": true,
+  "all_other_source_hashes_match_snapshot": true,
+  "all_stability_metrics_recomputed_exactly": true,
+  "array_shape": [
+    14284,
+    4,
+    4
+  ],
+  "baseline_hashes_verified": true,
+  "baseline_manifest_sha256": "9c7d990c280a8d2a2a64df807da499b2d678ee77cd5253ceaa222f2ade494066",
+  "calibration_applied": false,
+  "ci_run_for_this_change": false,
+  "committed": false,
+  "current_module_sha256": "07e68517e8760f2ea54a9434c0bba075cc8350b7590ba3a32c0bd3b859d9fb13",
+  "date": "2026-11-11",
+  "deployed": false,
+  "executed_source_archive_sha256": "7c9f01920a3e8573f38db4100ab6825fe858e3d190292c686280886ddb9bd40f",
+  "first_run_replay_max_abs": 0.0,
+  "focused_pytest": {
+    "passed": 23
+  },
+  "full_pytest": {
+    "exit_code": 0,
+    "passed": 355,
+    "skipped": 3,
+    "seconds": 78.06
+  },
+  "documentation_checks": {
+    "passed": 759,
+    "failed": 0
+  },
+  "pdf": {
+    "pages": 6,
+    "bytes": 105733,
+    "sha256": "2ba19af41215b0795bc8f009e7dc5c679ab36b58613974f66804d3268b5aa52f",
+    "all_pages_visually_checked": true,
+    "text_extraction_checked": true,
+    "generated_file_ignored_by_git": true
+  },
+  "held_out_evaluated": false,
+  "historical_artifacts_unchanged": true,
+  "historical_files_byte_identical_to_HEAD": [
+    "reproducibility/runs.json",
+    "reproducibility/metrics/classical_cv.json",
+    "configs/classical_v1.yaml",
+    "configs/text/segmenter.yaml",
+    "configs/text/tone_v1.yaml"
+  ],
+  "mypy": {
+    "passed": true,
+    "source_files": 65
+  },
+  "original_cache_matches": true,
+  "post_snapshot_changes": "Equivalent Ruff C401 set-comprehension edit in validate_control only.",
+  "private_artifacts_ignored_by_git": true,
+  "private_probability_arrays_verified": 12,
+  "ruff": "passed",
+  "run_id": "m1_case_position_verified_v1",
+  "shareable_table_values_verified": true,
+  "summary_sha256": "dbd6482ef7156ab1b4714c2d2f717965c36a223dbedfe0593e96bbb532754792"
+}

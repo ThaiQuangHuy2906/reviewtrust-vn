@@ -59,6 +59,7 @@ class NeuralTrainConfig:
     grouped: bool = False
     resume: bool = True
     stop_after_epoch: int | None = None
+    checkpoint_retention: Literal["all", "latest_best"] = "all"
 
 
 @dataclass(frozen=True)
@@ -205,6 +206,8 @@ def _seed(seed: int) -> None:
 
 
 def _validate_config(cfg: NeuralTrainConfig) -> torch.device:
+    if cfg.checkpoint_retention not in ("all", "latest_best"):
+        raise ValueError("Unknown checkpoint retention policy.")
     if not isinstance(cfg.model_identity, str) or not cfg.model_identity.strip():
         raise ValueError("A nonempty registered model identity is required for checkpoint binding.")
     if type(cfg.max_epochs) is not int or not 1 <= cfg.max_epochs <= 10:
@@ -438,6 +441,14 @@ def _save_checkpoint(
     pointer.replace(directory / "latest.json")
 
 
+def _prune_checkpoints(directory: Path, epoch: int, best_epoch: int) -> None:
+    """Remove only superseded trainer files after the latest pointer commits."""
+    for previous in range(1, epoch):
+        (directory / f"trainer-{previous:02d}.pt").unlink(missing_ok=True)
+        if previous != best_epoch:
+            (directory / f"epoch-{previous:02d}.safetensors").unlink(missing_ok=True)
+
+
 def train_fold(
     cfg: NeuralTrainConfig, fit: Sequence[NeuralExample], stop: Sequence[NeuralExample],
     score: Sequence[NeuralExample],
@@ -521,6 +532,8 @@ def train_fold(
             model, optimizer, scheduler, scaler, generator, directory, epoch, identity,
             best_epoch, best_nll, stale_epochs, history,
         )
+        if cfg.checkpoint_retention == "latest_best":
+            _prune_checkpoints(directory, epoch, best_epoch)
     # Select from the epoch referenced by the completed trainer transaction.
     # A crash before latest.json was replaced cannot promote a newer best file.
     model.load_state_dict(load_file(str(directory / f"epoch-{best_epoch:02d}.safetensors"), device=str(device)))

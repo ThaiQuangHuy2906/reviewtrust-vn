@@ -1,0 +1,2675 @@
+{
+  "version": "local_gpu_feasibility_d85_v1",
+  "checked_on": "2026-11-13",
+  "decision": "D-85",
+  "scope": "Synthetic capacity and checkpoint smoke only; zero corpus fits or held-out label access",
+  "cpu_environment_unchanged": true,
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "available": true,
+    "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "vram_bytes": 8589410304,
+    "capability": [
+      8,
+      6
+    ],
+    "compiled_arches": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "packages": {
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anyio": "4.15.1",
+      "ast_serialize": "0.13.1",
+      "build": "1.6.1",
+      "certifi": "2026.10.23",
+      "click": "8.5.0",
+      "cloudpickle": "3.1.2",
+      "colorama": "0.4.6",
+      "fastapi": "0.162.0",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.7.1",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "huggingface_hub": "1.33.0",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "Jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "librt": "0.16.0",
+      "lightgbm": "4.7.0",
+      "markdown-it-py": "4.2.0",
+      "MarkupSafe": "3.0.4",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "mypy": "2.4.1",
+      "mypy_extensions": "1.1.0",
+      "narwhals": "2.28.0",
+      "networkx": "3.6.1",
+      "numpy": "2.4.6",
+      "opentelemetry-api": "1.45.2",
+      "packaging": "26.3",
+      "pandas": "3.0.5",
+      "pathspec": "1.1.1",
+      "pip": "26.2.2",
+      "pluggy": "1.7.0",
+      "protobuf": "7.36.2",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.2",
+      "pydantic_core": "2.50.2",
+      "Pygments": "2.21.0",
+      "pyjnius": "1.9.0",
+      "pyproject_hooks": "1.3.3",
+      "pytest": "9.2.0",
+      "python-dateutil": "3.0.0",
+      "python-multipart": "0.0.32",
+      "PyYAML": "6.0.3",
+      "py_vncorenlp": "0.1.4",
+      "regex": "2026.9.29",
+      "reviewtrust": "4.2.0",
+      "rich": "15.0.0",
+      "ruff": "0.17.3",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "sentencepiece": "0.2.2",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "starlette": "1.10.0",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.7.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.15.0+cu132",
+      "tqdm": "4.70.1",
+      "transformers": "5.5.0",
+      "typer": "0.27.3",
+      "typing_extensions": "4.16.0",
+      "typing-inspection": "0.4.4",
+      "tzdata": "2026.6",
+      "uvicorn": "0.54.0",
+      "wheel": "0.48.0"
+    },
+    "tensor_check": true
+  },
+  "measurement_environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.15.0+cu132",
+      "numpy": "2.4.6",
+      "transformers": "5.5.0",
+      "tokenizers": "0.22.2",
+      "huggingface_hub": "1.33.0",
+      "safetensors": "0.8.0"
+    },
+    "cuda_build": "13.2",
+    "cudnn": 92600,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "capability": [
+      8,
+      6
+    ],
+    "arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "total_vram_bytes": 8589410304,
+    "cpu_threads": 4,
+    "telemetry_columns": [
+      "name",
+      "total_mib",
+      "used_mib",
+      "free_mib",
+      "driver",
+      "temperature_c",
+      "utilization_percent",
+      "power_w"
+    ]
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 7 6800H",
+    "physical_memory_bytes": 16371527680,
+    "driver": "621.01"
+  },
+  "installation": {
+    "torch_download": {
+      "url": "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp311-cp311-win_amd64.whl",
+      "archive_info": {
+        "hash": "sha256=6a8508e286b91dfd4cd47a1063f62d8d303e7178426ffbff79f074ca822fd926",
+        "hashes": {
+          "sha256": "6a8508e286b91dfd4cd47a1063f62d8d303e7178426ffbff79f074ca822fd926"
+        }
+      }
+    },
+    "cpu_lock_sha256": "d295fd2e4381015dfdd9c39b4b06351e94171e8365f0ad6f19f91b244b7f83d6",
+    "derived_gpu_lock_sha256": "3054af3393ad3e234d2b8e2939878b78be4f7e363fb741bd9d12447bf75a54cf",
+    "install_report_sha256": "d0fc1114129d9fcf3eb687a8358f4b699da40629cd018803654b6c8c2fbe1efa",
+    "installed_package_wheel_sha256": "0ca26f92ffdb9ef7ebf1bee72caf3d2e805498eb17e5190752d12793b2e431b4",
+    "derivation": "Only the CPU index URL and torch local build are replaced; all other pins unchanged"
+  },
+  "protocol": {
+    "input": "Authored single-token units repeated to 128/256 tokens including two specials; no padding",
+    "labels": "Synthetic cyclic four-class or 30 binary targets, never corpus labels",
+    "seed": 42,
+    "warmup_updates": 2,
+    "measured_updates": 5,
+    "timing": "perf_counter_ns with CUDA synchronization; same input at every update; evolving training state",
+    "precision": "CUDA autocast float16 with GradScaler; existing _train_epoch",
+    "learning_rate": 2e-05,
+    "probe_scheduler": "constant rate for capacity only",
+    "resume_scheduler": "Existing trainer: 10% warmup and linear decay over the same full schedule",
+    "setup_excluded": [
+      "model download and load",
+      "tokenizer",
+      "resource hashing",
+      "description cache",
+      "checkpoints"
+    ],
+    "timeout_seconds_per_process": 1800,
+    "sources": [
+      "https://download.pytorch.org/whl/cu132/torch/",
+      "https://docs.pytorch.org/docs/2.15/notes/cuda.html",
+      "https://docs.pytorch.org/docs/2.15/amp.html"
+    ]
+  },
+  "resources": {
+    "phobert": {
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "files": {
+        "config.json": "71df79a67a65b1ee472938d0dff77297c0d77e20fef1af41e0013b1d384efb0d",
+        "pytorch_model.bin": "a0b0f0912c710147fbaac015b0a4011216a0061a56c03b840b639e40d3bb49cc",
+        "tokenizer.json": "70ca5afd1c45f0481a73372cc1c2b6dae7acf2f15931ba3c81e2ac044ffe63ef",
+        "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777",
+        "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8"
+      }
+    },
+    "visobert": {
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "files": {
+        "config.json": "99f4bc7d491384004a7b9798a7c37a3f8c8c33e566cbb70dd7241acd1211a4fe",
+        "pytorch_model.bin": "8ef3c6d188b41f4d39c2eb443e4019927ed861cfa2307557479ccee674dddd6d",
+        "sentencepiece.bpe.model": "02aaf05cda4db99e86b7c76eba6258867ce4d043da0fed19c87a7d46c8b53a65"
+      }
+    },
+    "bamibert": {
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "files": {
+        "config.json": "353049455318fb3fcdc42f4e275211834809143eeb67b5728d4eff556be05d5f",
+        "model.safetensors": "c8c8abe5914f2543bd6a65019b685dacf25ad39da5f01b680b082876e1947627",
+        "tokenizer.json": "183448efae14b63980e4000b292eee87a60459e2fd8190d5969691512cdb5fe6",
+        "tokenizer_config.json": "bfbeb28d815cf0debebd2131d2f75f3507e7f0b6df627b069721b31468779f69",
+        "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+      }
+    }
+  },
+  "sample_columns": [
+    "seconds",
+    "loss",
+    "updates",
+    "scale",
+    "peak_allocated_bytes",
+    "peak_reserved_bytes"
+  ],
+  "measurements": [
+    {
+      "backbone": "phobert",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "model": "M4",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 731, 7288, 621.01, 57.38, 12, 16.92",
+      "load_seconds": 41.669026,
+      "trainable_parameters": 135196676,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.179403,
+        "min_seconds": 0.1739006,
+        "max_seconds": 0.1830475,
+        "range_seconds": 0.009146900000000013,
+        "peak_allocated_bytes": 2701594112,
+        "peak_reserved_bytes": 3007315968
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3619, 4400, 621.01, 65.59, 70, 100.98",
+      "warmup_samples": [
+        [
+          0.6316404,
+          1.469757080078125,
+          1,
+          65536.0,
+          2700354048,
+          3003121664
+        ],
+        [
+          0.1781307,
+          1.454925537109375,
+          1,
+          65536.0,
+          2701594112,
+          3007315968
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.179403,
+          1.42919921875,
+          1,
+          65536.0,
+          2701594112,
+          3007315968
+        ],
+        [
+          0.1829068,
+          1.427978515625,
+          1,
+          65536.0,
+          2701594112,
+          3007315968
+        ],
+        [
+          0.1830475,
+          1.46551513671875,
+          1,
+          65536.0,
+          2701594112,
+          3007315968
+        ],
+        [
+          0.177386,
+          1.43634033203125,
+          1,
+          65536.0,
+          2701594112,
+          3007315968
+        ],
+        [
+          0.1739006,
+          1.41217041015625,
+          1,
+          65536.0,
+          2701594112,
+          3007315968
+        ]
+      ]
+    },
+    {
+      "backbone": "phobert",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "model": "M4",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 728, 7291, 621.01, 58.91, 5, 16.80",
+      "load_seconds": 19.5368788,
+      "trainable_parameters": 135196676,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.2098337,
+        "min_seconds": 0.2028085,
+        "max_seconds": 0.2235827,
+        "range_seconds": 0.020774199999999993,
+        "peak_allocated_bytes": 2827316224,
+        "peak_reserved_bytes": 2959081472
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3571, 4448, 621.01, 66.56, 78, 118.11",
+      "warmup_samples": [
+        [
+          0.6468841,
+          1.441802978515625,
+          1,
+          65536.0,
+          2726699520,
+          2933915648
+        ],
+        [
+          0.2061972,
+          1.37725830078125,
+          1,
+          65536.0,
+          2827185152,
+          2959081472
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2028085,
+          1.407958984375,
+          1,
+          65536.0,
+          2827316224,
+          2959081472
+        ],
+        [
+          0.2029656,
+          1.35302734375,
+          1,
+          65536.0,
+          2827316224,
+          2959081472
+        ],
+        [
+          0.2105422,
+          1.388885498046875,
+          1,
+          65536.0,
+          2827316224,
+          2959081472
+        ],
+        [
+          0.2098337,
+          1.45770263671875,
+          1,
+          65536.0,
+          2827316224,
+          2959081472
+        ],
+        [
+          0.2235827,
+          1.300079345703125,
+          1,
+          65536.0,
+          2827316224,
+          2959081472
+        ]
+      ]
+    },
+    {
+      "backbone": "visobert",
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "model": "M4",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 729, 7290, 621.01, 61.12, 4, 24.96",
+      "load_seconds": 39.410412,
+      "trainable_parameters": 97764356,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1674804,
+        "min_seconds": 0.1616727,
+        "max_seconds": 0.1753736,
+        "range_seconds": 0.013700899999999988,
+        "peak_allocated_bytes": 2005605376,
+        "peak_reserved_bytes": 2248146944
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 2895, 5124, 621.01, 66.50, 54, 96.82",
+      "warmup_samples": [
+        [
+          0.9117238,
+          1.34234619140625,
+          1,
+          65536.0,
+          1953887744,
+          2246049792
+        ],
+        [
+          0.1781268,
+          1.4180908203125,
+          1,
+          65536.0,
+          2005605376,
+          2248146944
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1674804,
+          1.4189453125,
+          1,
+          65536.0,
+          2005605376,
+          2248146944
+        ],
+        [
+          0.1683182,
+          1.44427490234375,
+          1,
+          65536.0,
+          2005605376,
+          2248146944
+        ],
+        [
+          0.1634846,
+          1.38446044921875,
+          1,
+          65536.0,
+          2005605376,
+          2248146944
+        ],
+        [
+          0.1616727,
+          1.4578857421875,
+          1,
+          65536.0,
+          2005605376,
+          2248146944
+        ],
+        [
+          0.1753736,
+          1.3873291015625,
+          1,
+          65536.0,
+          2005605376,
+          2248146944
+        ]
+      ]
+    },
+    {
+      "backbone": "visobert",
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "model": "M4",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 730, 7289, 621.01, 60.50, 1, 16.34",
+      "load_seconds": 6.0662904,
+      "trainable_parameters": 97764356,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1962333,
+        "min_seconds": 0.1892126,
+        "max_seconds": 0.1988936,
+        "range_seconds": 0.009680999999999995,
+        "peak_allocated_bytes": 2229226496,
+        "peak_reserved_bytes": 2290089984
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 2929, 5090, 621.01, 69.03, 86, 119.16",
+      "warmup_samples": [
+        [
+          0.8184021,
+          1.464874267578125,
+          1,
+          65536.0,
+          1973155328,
+          2178940928
+        ],
+        [
+          0.1947008,
+          1.399444580078125,
+          1,
+          65536.0,
+          2229226496,
+          2290089984
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1988936,
+          1.459014892578125,
+          1,
+          65536.0,
+          2229226496,
+          2290089984
+        ],
+        [
+          0.1975524,
+          1.41534423828125,
+          1,
+          65536.0,
+          2229226496,
+          2290089984
+        ],
+        [
+          0.191824,
+          1.39874267578125,
+          1,
+          65536.0,
+          2229226496,
+          2290089984
+        ],
+        [
+          0.1892126,
+          1.4449462890625,
+          1,
+          65536.0,
+          2229226496,
+          2290089984
+        ],
+        [
+          0.1962333,
+          1.4200439453125,
+          1,
+          65536.0,
+          2229226496,
+          2290089984
+        ]
+      ]
+    },
+    {
+      "backbone": "bamibert",
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "model": "M4",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 729, 7290, 621.01, 63.09, 1, 25.35",
+      "load_seconds": 41.0134387,
+      "trainable_parameters": 103149572,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1869574,
+        "min_seconds": 0.1687339,
+        "max_seconds": 0.1939437,
+        "range_seconds": 0.025209800000000004,
+        "peak_allocated_bytes": 2092390400,
+        "peak_reserved_bytes": 2363490304
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3005, 5014, 621.01, 67.56, 55, 97.99",
+      "warmup_samples": [
+        [
+          0.8686749,
+          1.46636962890625,
+          1,
+          65536.0,
+          2059955712,
+          2361393152
+        ],
+        [
+          0.1590198,
+          1.493499755859375,
+          1,
+          65536.0,
+          2092390400,
+          2363490304
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1687339,
+          1.395233154296875,
+          1,
+          65536.0,
+          2092390400,
+          2363490304
+        ],
+        [
+          0.1883545,
+          1.454803466796875,
+          1,
+          65536.0,
+          2092390400,
+          2363490304
+        ],
+        [
+          0.1939437,
+          1.391326904296875,
+          1,
+          65536.0,
+          2092390400,
+          2363490304
+        ],
+        [
+          0.1869574,
+          1.407470703125,
+          1,
+          65536.0,
+          2092390400,
+          2363490304
+        ],
+        [
+          0.1739336,
+          1.417236328125,
+          1,
+          65536.0,
+          2092390400,
+          2363490304
+        ]
+      ]
+    },
+    {
+      "backbone": "bamibert",
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "model": "M4",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "failed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 729, 7290, 621.01, 63.00, 12, 25.63",
+      "load_seconds": 6.2028977,
+      "trainable_parameters": 103149572,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "error_type": "ValueError",
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3023, 4996, 621.01, 71.03, 80, 118.93",
+      "warmup_samples": [
+        [
+          0.6583531,
+          1.46649169921875,
+          1,
+          65536.0,
+          2073193984,
+          2294284288
+        ],
+        [
+          0.2191248,
+          1.497802734375,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2010954,
+          1.45880126953125,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.2036631,
+          1.3839111328125,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.2087004,
+          1.48028564453125,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.2007011,
+          1.370025634765625,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.1858908,
+          1.4189453125,
+          0,
+          32768.0,
+          2309329920,
+          2363490304
+        ]
+      ],
+      "failure_reason": "Measured iteration skipped its optimizer update."
+    },
+    {
+      "backbone": "phobert",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "model": "M5",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 727, 7292, 621.01, 64.88, 3, 25.54",
+      "load_seconds": 6.4468116,
+      "description_cache_seconds": 0.2558779,
+      "trainable_parameters": 135665444,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1919323,
+        "min_seconds": 0.1854626,
+        "max_seconds": 0.1999507,
+        "range_seconds": 0.014488100000000004,
+        "peak_allocated_bytes": 2711189504,
+        "peak_reserved_bytes": 3011510272
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3618, 4401, 621.01, 70.53, 61, 103.21",
+      "warmup_samples": [
+        [
+          0.6932945,
+          1.40771484375,
+          1,
+          65536.0,
+          2714131456,
+          3005218816
+        ],
+        [
+          0.1996053,
+          1.6639404296875,
+          1,
+          65536.0,
+          2711189504,
+          3011510272
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1861566,
+          1.47314453125,
+          1,
+          65536.0,
+          2711189504,
+          3011510272
+        ],
+        [
+          0.1854626,
+          1.359161376953125,
+          1,
+          65536.0,
+          2711189504,
+          3011510272
+        ],
+        [
+          0.1999507,
+          1.369140625,
+          1,
+          65536.0,
+          2711189504,
+          3011510272
+        ],
+        [
+          0.1919323,
+          1.476593017578125,
+          1,
+          65536.0,
+          2711189504,
+          3011510272
+        ],
+        [
+          0.1932061,
+          1.307586669921875,
+          1,
+          65536.0,
+          2711189504,
+          3011510272
+        ]
+      ]
+    },
+    {
+      "backbone": "phobert",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "model": "M5",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "failed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 729, 7290, 621.01, 65.53, 3, 25.76",
+      "load_seconds": 6.5322913,
+      "description_cache_seconds": 0.3583183,
+      "trainable_parameters": 135665444,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "error_type": "ValueError",
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3579, 4440, 621.01, 70.84, 73, 74.72",
+      "warmup_samples": [
+        [
+          0.7281402,
+          1.5802001953125,
+          1,
+          65536.0,
+          2740870144,
+          2933915648
+        ],
+        [
+          0.2288326,
+          1.42340087890625,
+          1,
+          65536.0,
+          2838746112,
+          2961178624
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.191076,
+          1.5035400390625,
+          0,
+          32768.0,
+          2839663616,
+          2961178624
+        ]
+      ],
+      "failure_reason": "Measured iteration skipped its optimizer update."
+    },
+    {
+      "backbone": "visobert",
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "model": "M5",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 729, 7290, 621.01, 65.72, 3, 25.81",
+      "load_seconds": 6.0736466,
+      "description_cache_seconds": 0.2306837,
+      "trainable_parameters": 98233124,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1747002,
+        "min_seconds": 0.1703038,
+        "max_seconds": 0.194972,
+        "range_seconds": 0.0246682,
+        "peak_allocated_bytes": 2013234176,
+        "peak_reserved_bytes": 2252341248
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 2900, 5119, 621.01, 71.59, 63, 91.28",
+      "warmup_samples": [
+        [
+          0.5183359,
+          1.4168701171875,
+          1,
+          65536.0,
+          1965568000,
+          2248146944
+        ],
+        [
+          0.177519,
+          1.4693603515625,
+          1,
+          65536.0,
+          2013234176,
+          2252341248
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1703038,
+          1.45526123046875,
+          1,
+          65536.0,
+          2013234176,
+          2252341248
+        ],
+        [
+          0.1731577,
+          1.31878662109375,
+          1,
+          65536.0,
+          2013234176,
+          2252341248
+        ],
+        [
+          0.194972,
+          1.376007080078125,
+          1,
+          65536.0,
+          2013234176,
+          2252341248
+        ],
+        [
+          0.1757269,
+          1.53253173828125,
+          1,
+          65536.0,
+          2013234176,
+          2252341248
+        ],
+        [
+          0.1747002,
+          1.355010986328125,
+          1,
+          65536.0,
+          2013234176,
+          2252341248
+        ]
+      ]
+    },
+    {
+      "backbone": "visobert",
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "model": "M5",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 727, 7292, 621.01, 66.34, 6, 25.75",
+      "load_seconds": 6.4418525,
+      "description_cache_seconds": 0.4641888,
+      "trainable_parameters": 98233124,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.2060125,
+        "min_seconds": 0.2022711,
+        "max_seconds": 0.2097434,
+        "range_seconds": 0.007472299999999987,
+        "peak_allocated_bytes": 2242753536,
+        "peak_reserved_bytes": 2290089984
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 2947, 5072, 621.01, 73.47, 75, 119.11",
+      "warmup_samples": [
+        [
+          0.5333033,
+          1.4522705078125,
+          1,
+          65536.0,
+          1995190272,
+          2197815296
+        ],
+        [
+          0.2082507,
+          1.41033935546875,
+          1,
+          65536.0,
+          2242753536,
+          2290089984
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2070911,
+          1.5186767578125,
+          1,
+          65536.0,
+          2242753536,
+          2290089984
+        ],
+        [
+          0.2035174,
+          1.424560546875,
+          1,
+          65536.0,
+          2242753536,
+          2290089984
+        ],
+        [
+          0.2097434,
+          1.446746826171875,
+          1,
+          65536.0,
+          2242753536,
+          2290089984
+        ],
+        [
+          0.2022711,
+          1.44085693359375,
+          1,
+          65536.0,
+          2242753536,
+          2290089984
+        ],
+        [
+          0.2060125,
+          1.3740234375,
+          1,
+          65536.0,
+          2242753536,
+          2290089984
+        ]
+      ]
+    },
+    {
+      "backbone": "bamibert",
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "model": "M5",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "failed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 729, 7290, 621.01, 67.16, 7, 25.84",
+      "load_seconds": 5.7309292,
+      "description_cache_seconds": 0.2515971,
+      "trainable_parameters": 103618340,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "error_type": "ValueError",
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3009, 5010, 621.01, 72.44, 66, 82.05",
+      "warmup_samples": [
+        [
+          0.5887295,
+          1.52783203125,
+          1,
+          65536.0,
+          2070453248,
+          2363490304
+        ],
+        [
+          0.1751195,
+          1.4036865234375,
+          1,
+          65536.0,
+          2101064704,
+          2367684608
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2127022,
+          1.38922119140625,
+          1,
+          65536.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.1898396,
+          1.44915771484375,
+          1,
+          65536.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.172701,
+          1.5665283203125,
+          1,
+          65536.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.1638821,
+          1.381988525390625,
+          0,
+          32768.0,
+          2101064704,
+          2367684608
+        ]
+      ],
+      "failure_reason": "Measured iteration skipped its optimizer update."
+    },
+    {
+      "backbone": "bamibert",
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "model": "M5",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 727, 7292, 621.01, 67.28, 5, 25.96",
+      "load_seconds": 5.7056177,
+      "description_cache_seconds": 0.349516,
+      "trainable_parameters": 103618340,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.2226433,
+        "min_seconds": 0.2135671,
+        "max_seconds": 0.2415913,
+        "range_seconds": 0.0280242,
+        "peak_allocated_bytes": 2328224768,
+        "peak_reserved_bytes": 2380267520
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3021, 4998, 621.01, 74.22, 81, 120.14",
+      "warmup_samples": [
+        [
+          0.7175773,
+          1.4852294921875,
+          1,
+          65536.0,
+          2097185792,
+          2329935872
+        ],
+        [
+          0.2135565,
+          1.42108154296875,
+          1,
+          65536.0,
+          2328224768,
+          2380267520
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2135671,
+          1.413177490234375,
+          1,
+          65536.0,
+          2328224768,
+          2380267520
+        ],
+        [
+          0.2147528,
+          1.450042724609375,
+          1,
+          65536.0,
+          2328224768,
+          2380267520
+        ],
+        [
+          0.2314043,
+          1.454345703125,
+          1,
+          65536.0,
+          2328224768,
+          2380267520
+        ],
+        [
+          0.2415913,
+          1.5413818359375,
+          1,
+          65536.0,
+          2328224768,
+          2380267520
+        ],
+        [
+          0.2226433,
+          1.4197998046875,
+          1,
+          65536.0,
+          2328224768,
+          2380267520
+        ]
+      ]
+    },
+    {
+      "backbone": "phobert",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "model": "I2",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 736, 7283, 621.01, 68.16, 2, 26.04",
+      "load_seconds": 6.6433481,
+      "trainable_parameters": 135021342,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1733674,
+        "min_seconds": 0.1674939,
+        "max_seconds": 0.1820132,
+        "range_seconds": 0.014519300000000013,
+        "peak_allocated_bytes": 2698088960,
+        "peak_reserved_bytes": 3003121664
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3629, 4390, 621.01, 73.81, 73, 97.15",
+      "warmup_samples": [
+        [
+          0.8047588,
+          0.7186387330293655,
+          1,
+          65536.0,
+          2696855040,
+          3001024512
+        ],
+        [
+          0.1721686,
+          0.6484154611825943,
+          1,
+          65536.0,
+          2698088960,
+          3003121664
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1674939,
+          0.5970041155815125,
+          1,
+          65536.0,
+          2698088960,
+          3003121664
+        ],
+        [
+          0.170711,
+          0.5596728920936584,
+          1,
+          65536.0,
+          2698088960,
+          3003121664
+        ],
+        [
+          0.1733674,
+          0.5317112058401108,
+          1,
+          65536.0,
+          2698088960,
+          3003121664
+        ],
+        [
+          0.1820132,
+          0.5104014873504639,
+          1,
+          65536.0,
+          2698088960,
+          3003121664
+        ],
+        [
+          0.1809258,
+          0.4871448948979378,
+          1,
+          65536.0,
+          2698088960,
+          3003121664
+        ]
+      ]
+    },
+    {
+      "backbone": "phobert",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "model": "I2",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 740, 7279, 621.01, 68.25, 3, 26.06",
+      "load_seconds": 6.8611102,
+      "trainable_parameters": 135021342,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.2059905,
+        "min_seconds": 0.2042205,
+        "max_seconds": 0.2175497,
+        "range_seconds": 0.013329200000000013,
+        "peak_allocated_bytes": 2824509440,
+        "peak_reserved_bytes": 2956984320
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3583, 4436, 621.01, 75.19, 89, 119.15",
+      "warmup_samples": [
+        [
+          0.6676852,
+          0.7261828780174255,
+          1,
+          65536.0,
+          2723200512,
+          2933915648
+        ],
+        [
+          0.2143214,
+          0.657219186425209,
+          1,
+          65536.0,
+          2824378368,
+          2956984320
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2048935,
+          0.6015279740095139,
+          1,
+          65536.0,
+          2824509440,
+          2956984320
+        ],
+        [
+          0.2059905,
+          0.5604662746191025,
+          1,
+          65536.0,
+          2824509440,
+          2956984320
+        ],
+        [
+          0.2175497,
+          0.5306026935577393,
+          1,
+          65536.0,
+          2824509440,
+          2956984320
+        ],
+        [
+          0.2103127,
+          0.5065929591655731,
+          1,
+          65536.0,
+          2824509440,
+          2956984320
+        ],
+        [
+          0.2042205,
+          0.48709602653980255,
+          1,
+          65536.0,
+          2824509440,
+          2956984320
+        ]
+      ]
+    },
+    {
+      "backbone": "visobert",
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "model": "I2",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 743, 7276, 621.01, 68.81, 1, 26.14",
+      "load_seconds": 6.4208832,
+      "trainable_parameters": 97589022,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1666228,
+        "min_seconds": 0.1524758,
+        "max_seconds": 0.1860359,
+        "range_seconds": 0.03356010000000001,
+        "peak_allocated_bytes": 2002798592,
+        "peak_reserved_bytes": 2246049792
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 2911, 5108, 621.01, 74.31, 54, 100.24",
+      "warmup_samples": [
+        [
+          0.8570222,
+          0.7719405442476273,
+          1,
+          65536.0,
+          1950388736,
+          2243952640
+        ],
+        [
+          0.1567738,
+          0.568822368979454,
+          1,
+          65536.0,
+          2002798592,
+          2246049792
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1658263,
+          0.44638849794864655,
+          1,
+          65536.0,
+          2002798592,
+          2246049792
+        ],
+        [
+          0.1676418,
+          0.3663020208477974,
+          1,
+          65536.0,
+          2002798592,
+          2246049792
+        ],
+        [
+          0.1666228,
+          0.3017822876572609,
+          1,
+          65536.0,
+          2002798592,
+          2246049792
+        ],
+        [
+          0.1524758,
+          0.2640199810266495,
+          1,
+          65536.0,
+          2002798592,
+          2246049792
+        ],
+        [
+          0.1860359,
+          0.24077985435724258,
+          1,
+          65536.0,
+          2002798592,
+          2246049792
+        ]
+      ]
+    },
+    {
+      "backbone": "visobert",
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "model": "I2",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 742, 7277, 621.01, 68.88, 2, 26.19",
+      "load_seconds": 6.3732392,
+      "trainable_parameters": 97589022,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1946251,
+        "min_seconds": 0.1914921,
+        "max_seconds": 0.202475,
+        "range_seconds": 0.01098289999999999,
+        "peak_allocated_bytes": 2226419712,
+        "peak_reserved_bytes": 2285895680
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 2941, 5078, 621.01, 75.50, 84, 112.58",
+      "warmup_samples": [
+        [
+          0.9783882,
+          0.7724644094705582,
+          1,
+          65536.0,
+          1969656320,
+          2176843776
+        ],
+        [
+          0.1965458,
+          0.5670548677444458,
+          1,
+          65536.0,
+          2226419712,
+          2285895680
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1914921,
+          0.4383600130677223,
+          1,
+          65536.0,
+          2226419712,
+          2285895680
+        ],
+        [
+          0.1946251,
+          0.3587573692202568,
+          1,
+          65536.0,
+          2226419712,
+          2285895680
+        ],
+        [
+          0.202475,
+          0.3015279769897461,
+          1,
+          65536.0,
+          2226419712,
+          2285895680
+        ],
+        [
+          0.2023535,
+          0.2711935490369797,
+          1,
+          65536.0,
+          2226419712,
+          2285895680
+        ],
+        [
+          0.1937778,
+          0.23501351475715637,
+          1,
+          65536.0,
+          2226419712,
+          2285895680
+        ]
+      ]
+    },
+    {
+      "backbone": "bamibert",
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "model": "I2",
+      "length": 128,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 737, 7282, 621.01, 69.09, 3, 25.92",
+      "load_seconds": 5.7620772,
+      "trainable_parameters": 102974238,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1682793,
+        "min_seconds": 0.1574718,
+        "max_seconds": 0.1791224,
+        "range_seconds": 0.021650599999999992,
+        "peak_allocated_bytes": 2089583616,
+        "peak_reserved_bytes": 2361393152
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3017, 5002, 621.01, 75.25, 74, 100.44",
+      "warmup_samples": [
+        [
+          0.8841162,
+          0.6842810362577438,
+          1,
+          65536.0,
+          2056456704,
+          2359296000
+        ],
+        [
+          0.1772391,
+          0.582263633608818,
+          1,
+          65536.0,
+          2089583616,
+          2361393152
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1704245,
+          0.5266317278146744,
+          1,
+          65536.0,
+          2089583616,
+          2361393152
+        ],
+        [
+          0.1682793,
+          0.49760647118091583,
+          1,
+          65536.0,
+          2089583616,
+          2361393152
+        ],
+        [
+          0.1791224,
+          0.47153542935848236,
+          1,
+          65536.0,
+          2089583616,
+          2361393152
+        ],
+        [
+          0.1574718,
+          0.44920460879802704,
+          1,
+          65536.0,
+          2089583616,
+          2361393152
+        ],
+        [
+          0.1618112,
+          0.4378736615180969,
+          1,
+          65536.0,
+          2089583616,
+          2361393152
+        ]
+      ]
+    },
+    {
+      "backbone": "bamibert",
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "model": "I2",
+      "length": 256,
+      "physical_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 741, 7278, 621.01, 69.19, 8, 26.24",
+      "load_seconds": 5.8412786,
+      "trainable_parameters": 102974238,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.2037233,
+        "min_seconds": 0.2000277,
+        "max_seconds": 0.2177677,
+        "range_seconds": 0.017740000000000006,
+        "peak_allocated_bytes": 2306523136,
+        "peak_reserved_bytes": 2359296000
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3015, 5004, 621.01, 76.12, 75, 117.36",
+      "warmup_samples": [
+        [
+          0.724075,
+          0.6865827143192291,
+          1,
+          65536.0,
+          2069694976,
+          2292187136
+        ],
+        [
+          0.2046102,
+          0.5845243781805038,
+          1,
+          65536.0,
+          2306523136,
+          2359296000
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2177677,
+          0.5247698277235031,
+          1,
+          65536.0,
+          2306523136,
+          2359296000
+        ],
+        [
+          0.2000277,
+          0.49879731982946396,
+          1,
+          65536.0,
+          2306523136,
+          2359296000
+        ],
+        [
+          0.2037233,
+          0.47285445779561996,
+          1,
+          65536.0,
+          2306523136,
+          2359296000
+        ],
+        [
+          0.2146295,
+          0.45435336232185364,
+          1,
+          65536.0,
+          2306523136,
+          2359296000
+        ],
+        [
+          0.2006622,
+          0.4404715299606323,
+          1,
+          65536.0,
+          2306523136,
+          2359296000
+        ]
+      ]
+    },
+    {
+      "backbone": "phobert",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "model": "M4",
+      "length": 256,
+      "physical_batch": 16,
+      "accumulation": 1,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 745, 7274, 621.01, 69.78, 12, 26.61",
+      "load_seconds": 6.7524004,
+      "trainable_parameters": 135196676,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1567871,
+        "min_seconds": 0.1544293,
+        "max_seconds": 0.1577863,
+        "range_seconds": 0.003356999999999999,
+        "peak_allocated_bytes": 3508871168,
+        "peak_reserved_bytes": 4028628992
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 4603, 3416, 621.01, 75.91, 91, 105.57",
+      "warmup_samples": [
+        [
+          0.7906225,
+          1.516326904296875,
+          1,
+          65536.0,
+          2732859904,
+          3305111552
+        ],
+        [
+          0.1603679,
+          1.36944580078125,
+          1,
+          65536.0,
+          3513065472,
+          4028628992
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1544293,
+          1.417236328125,
+          1,
+          65536.0,
+          3508871168,
+          4028628992
+        ],
+        [
+          0.1567871,
+          1.431854248046875,
+          1,
+          65536.0,
+          3508871168,
+          4028628992
+        ],
+        [
+          0.1564435,
+          1.455322265625,
+          1,
+          65536.0,
+          3508871168,
+          4028628992
+        ],
+        [
+          0.1577863,
+          1.41876220703125,
+          1,
+          65536.0,
+          3508871168,
+          4028628992
+        ],
+        [
+          0.157719,
+          1.353851318359375,
+          1,
+          65536.0,
+          3508871168,
+          4028628992
+        ]
+      ]
+    },
+    {
+      "backbone": "visobert",
+      "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "model": "M4",
+      "length": 256,
+      "physical_batch": 16,
+      "accumulation": 1,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 736, 7283, 621.01, 69.78, 1, 26.39",
+      "load_seconds": 6.3154941,
+      "trainable_parameters": 97764356,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1476721,
+        "min_seconds": 0.1472896,
+        "max_seconds": 0.1503123,
+        "range_seconds": 0.003022700000000017,
+        "peak_allocated_bytes": 3062696960,
+        "peak_reserved_bytes": 3223322624
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3839, 4180, 621.01, 75.88, 89, 103.82",
+      "warmup_samples": [
+        [
+          0.8181899,
+          1.391357421875,
+          1,
+          65536.0,
+          2262421504,
+          2545942528
+        ],
+        [
+          0.1494781,
+          1.47039794921875,
+          1,
+          65536.0,
+          3065842688,
+          3223322624
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1476059,
+          1.414398193359375,
+          1,
+          65536.0,
+          3062696960,
+          3223322624
+        ],
+        [
+          0.1483817,
+          1.4085693359375,
+          1,
+          65536.0,
+          3062696960,
+          3223322624
+        ],
+        [
+          0.1476721,
+          1.3792724609375,
+          1,
+          65536.0,
+          3062696960,
+          3223322624
+        ],
+        [
+          0.1472896,
+          1.4593505859375,
+          1,
+          65536.0,
+          3062696960,
+          3223322624
+        ],
+        [
+          0.1503123,
+          1.40863037109375,
+          1,
+          65536.0,
+          3062696960,
+          3223322624
+        ]
+      ]
+    },
+    {
+      "backbone": "bamibert",
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "model": "M4",
+      "length": 256,
+      "physical_batch": 16,
+      "accumulation": 1,
+      "effective_batch": 16,
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "status": "passed",
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 743, 7276, 621.01, 69.66, 4, 26.28",
+      "load_seconds": 5.7929243,
+      "trainable_parameters": 103149572,
+      "attention_implementation": "sdpa",
+      "method": "existing _train_epoch; one 16-example update; constant LR for capacity only; AMP FP16",
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1491301,
+        "min_seconds": 0.1474894,
+        "max_seconds": 0.1495419,
+        "range_seconds": 0.0020525000000000126,
+        "peak_allocated_bytes": 3116189696,
+        "peak_reserved_bytes": 3380609024
+      },
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3989, 4030, 621.01, 75.88, 98, 98.42",
+      "warmup_samples": [
+        [
+          0.8170662,
+          1.460906982421875,
+          1,
+          65536.0,
+          2284463104,
+          2644508672
+        ],
+        [
+          0.1542444,
+          1.43792724609375,
+          1,
+          65536.0,
+          3119335424,
+          3380609024
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1491301,
+          1.37738037109375,
+          1,
+          65536.0,
+          3116189696,
+          3380609024
+        ],
+        [
+          0.1474894,
+          1.3817138671875,
+          1,
+          65536.0,
+          3116189696,
+          3380609024
+        ],
+        [
+          0.1494504,
+          1.319183349609375,
+          1,
+          65536.0,
+          3116189696,
+          3380609024
+        ],
+        [
+          0.1495419,
+          1.380584716796875,
+          1,
+          65536.0,
+          3116189696,
+          3380609024
+        ],
+        [
+          0.148291,
+          1.40472412109375,
+          1,
+          65536.0,
+          3116189696,
+          3380609024
+        ]
+      ]
+    }
+  ],
+  "resume_check": {
+    "status": "passed",
+    "logits_exact": true,
+    "max_abs_logit_delta": 0.0,
+    "history_exact_excluding_times": true,
+    "continuous": [
+      {
+        "epoch": 1,
+        "train_loss": 1.5537872314453125,
+        "stop_nll": 1.386386752128601,
+        "optimizer_steps": 2,
+        "train_seconds": 1.0109635000007984,
+        "stop_seconds": 0.07874530000117375
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.455902099609375,
+        "stop_nll": 1.4126665592193604,
+        "optimizer_steps": 2,
+        "train_seconds": 0.6186916999995447,
+        "stop_seconds": 0.030343200000061188
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.4395599365234375,
+        "stop_nll": 1.4211523532867432,
+        "optimizer_steps": 2,
+        "train_seconds": 0.6683891999982734,
+        "stop_seconds": 0.04278570000133186
+      }
+    ],
+    "interrupted_epochs": 1,
+    "resumed": [
+      {
+        "epoch": 1,
+        "train_loss": 1.5537872314453125,
+        "stop_nll": 1.386386752128601,
+        "optimizer_steps": 2,
+        "train_seconds": 0.4878874000005453,
+        "stop_seconds": 0.03036210000027495
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.455902099609375,
+        "stop_nll": 1.4126665592193604,
+        "optimizer_steps": 2,
+        "train_seconds": 0.4530334999999468,
+        "stop_seconds": 0.031563299999106675
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.4395599365234375,
+        "stop_nll": 1.4211523532867432,
+        "optimizer_steps": 2,
+        "train_seconds": 0.5773879000007582,
+        "stop_seconds": 0.03157930000088527
+      }
+    ],
+    "best_epochs": [
+      1,
+      1
+    ],
+    "runtime_seconds": [
+      83.30752199999915,
+      65.90108399999917,
+      58.61485790000006
+    ],
+    "peak_allocated_bytes_last_call": 2703525888,
+    "weight_hashes_equal": {
+      "epoch-01.safetensors": true,
+      "epoch-03.safetensors": true,
+      "best.safetensors": true
+    }
+  },
+  "processes": [
+    {
+      "name": "phobert_M4_128_b4",
+      "exit_code": 0,
+      "seconds": 95.89545859999998,
+      "report_exists": true
+    },
+    {
+      "name": "phobert_M4_256_b4",
+      "exit_code": 0,
+      "seconds": 31.090889200000674,
+      "report_exists": true
+    },
+    {
+      "name": "visobert_M4_128_b4",
+      "exit_code": 0,
+      "seconds": 75.05532239999957,
+      "report_exists": true
+    },
+    {
+      "name": "visobert_M4_256_b4",
+      "exit_code": 0,
+      "seconds": 12.762462900000173,
+      "report_exists": true
+    },
+    {
+      "name": "bamibert_M4_128_b4",
+      "exit_code": 0,
+      "seconds": 47.92437079999945,
+      "report_exists": true
+    },
+    {
+      "name": "bamibert_M4_256_b4",
+      "exit_code": 1,
+      "seconds": 12.986312299999554,
+      "report_exists": true
+    },
+    {
+      "name": "phobert_M5_128_b4",
+      "exit_code": 0,
+      "seconds": 13.810178300000189,
+      "report_exists": true
+    },
+    {
+      "name": "phobert_M5_256_b4",
+      "exit_code": 1,
+      "seconds": 13.521293100000548,
+      "report_exists": true
+    },
+    {
+      "name": "visobert_M5_128_b4",
+      "exit_code": 0,
+      "seconds": 12.633505800000421,
+      "report_exists": true
+    },
+    {
+      "name": "visobert_M5_256_b4",
+      "exit_code": 0,
+      "seconds": 13.69255130000056,
+      "report_exists": true
+    },
+    {
+      "name": "bamibert_M5_128_b4",
+      "exit_code": 1,
+      "seconds": 12.27052680000088,
+      "report_exists": true
+    },
+    {
+      "name": "bamibert_M5_256_b4",
+      "exit_code": 0,
+      "seconds": 13.224284500000067,
+      "report_exists": true
+    },
+    {
+      "name": "phobert_I2_128_b4",
+      "exit_code": 0,
+      "seconds": 14.016982299999654,
+      "report_exists": true
+    },
+    {
+      "name": "phobert_I2_256_b4",
+      "exit_code": 0,
+      "seconds": 14.050159299998995,
+      "report_exists": true
+    },
+    {
+      "name": "visobert_I2_128_b4",
+      "exit_code": 0,
+      "seconds": 13.170473099999072,
+      "report_exists": true
+    },
+    {
+      "name": "visobert_I2_256_b4",
+      "exit_code": 0,
+      "seconds": 13.422424899999896,
+      "report_exists": true
+    },
+    {
+      "name": "bamibert_I2_128_b4",
+      "exit_code": 0,
+      "seconds": 12.552415599999222,
+      "report_exists": true
+    },
+    {
+      "name": "bamibert_I2_256_b4",
+      "exit_code": 0,
+      "seconds": 12.560249100000874,
+      "report_exists": true
+    },
+    {
+      "name": "phobert_M4_256_b16",
+      "exit_code": 0,
+      "seconds": 13.78408649999983,
+      "report_exists": true
+    },
+    {
+      "name": "visobert_M4_256_b16",
+      "exit_code": 0,
+      "seconds": 12.975041200001215,
+      "report_exists": true
+    },
+    {
+      "name": "bamibert_M4_256_b16",
+      "exit_code": 0,
+      "seconds": 12.578179000000091,
+      "report_exists": true
+    },
+    {
+      "name": "resume",
+      "exit_code": 0,
+      "seconds": 223.8451769000003,
+      "report_exists": true
+    }
+  ],
+  "amp_diagnostics": [
+    {
+      "name": "bamibert_M4_256_b4",
+      "exit_code": 0,
+      "seconds": 16.380411499998445,
+      "shared_prefix_exact": true,
+      "shared_prefix_steps": 7,
+      "skipped_warmup_updates": 1,
+      "status": "passed",
+      "warmup_attempts": 10,
+      "measurement_attempts": 5,
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1897164,
+        "min_seconds": 0.1893215,
+        "max_seconds": 0.2093426,
+        "range_seconds": 0.020021099999999986,
+        "peak_allocated_bytes": 2309329920,
+        "peak_reserved_bytes": 2363490304
+      },
+      "error": null,
+      "warmup_samples": [
+        [
+          0.9618164,
+          1.46649169921875,
+          1,
+          65536.0,
+          2073193984,
+          2294284288
+        ],
+        [
+          0.2097629,
+          1.497802734375,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.1904571,
+          1.45880126953125,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.2060597,
+          1.3839111328125,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.195489,
+          1.48028564453125,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.2225359,
+          1.370025634765625,
+          1,
+          65536.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.1965101,
+          1.4189453125,
+          0,
+          32768.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.218681,
+          1.440216064453125,
+          1,
+          32768.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.2201152,
+          1.295318603515625,
+          1,
+          32768.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.217255,
+          1.41033935546875,
+          1,
+          32768.0,
+          2309329920,
+          2363490304
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2093426,
+          1.4124755859375,
+          1,
+          32768.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.1897164,
+          1.37420654296875,
+          1,
+          32768.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.1896914,
+          1.34027099609375,
+          1,
+          32768.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.1893215,
+          1.474853515625,
+          1,
+          32768.0,
+          2309329920,
+          2363490304
+        ],
+        [
+          0.1983695,
+          1.373046875,
+          1,
+          32768.0,
+          2309329920,
+          2363490304
+        ]
+      ],
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 737, 7282, 621.01, 59.16, 2, 16.48",
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3018, 5001, 621.01, 69.97, 83, 118.14",
+      "harness_sha256": "3e482dede76a923954198beb5384a91db0ffe49fa2485a4b57bff4c4162dfd47"
+    },
+    {
+      "name": "phobert_M5_256_b4",
+      "exit_code": 0,
+      "seconds": 16.33548339999834,
+      "shared_prefix_exact": true,
+      "shared_prefix_steps": 3,
+      "skipped_warmup_updates": 2,
+      "status": "passed",
+      "warmup_attempts": 10,
+      "measurement_attempts": 5,
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.2274628,
+        "min_seconds": 0.219067,
+        "max_seconds": 0.2383351,
+        "range_seconds": 0.019268099999999982,
+        "peak_allocated_bytes": 2839663616,
+        "peak_reserved_bytes": 2961178624
+      },
+      "error": null,
+      "warmup_samples": [
+        [
+          0.6233,
+          1.5802001953125,
+          1,
+          65536.0,
+          2740870144,
+          2933915648
+        ],
+        [
+          0.2280864,
+          1.42340087890625,
+          1,
+          65536.0,
+          2838746112,
+          2961178624
+        ],
+        [
+          0.2113114,
+          1.5035400390625,
+          0,
+          32768.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2267944,
+          1.36810302734375,
+          1,
+          32768.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.1915742,
+          1.3480224609375,
+          0,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2239525,
+          1.332977294921875,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2255602,
+          1.42742919921875,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2216039,
+          1.36248779296875,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2274493,
+          1.48431396484375,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2226481,
+          1.34771728515625,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.2274628,
+          1.45465087890625,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2363566,
+          1.430694580078125,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2192984,
+          1.44439697265625,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.219067,
+          1.344482421875,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ],
+        [
+          0.2383351,
+          1.414794921875,
+          1,
+          16384.0,
+          2839663616,
+          2961178624
+        ]
+      ],
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 742, 7277, 621.01, 63.66, 1, 25.34",
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3593, 4426, 621.01, 72.50, 76, 114.82",
+      "harness_sha256": "3e482dede76a923954198beb5384a91db0ffe49fa2485a4b57bff4c4162dfd47"
+    },
+    {
+      "name": "bamibert_M5_128_b4",
+      "exit_code": 0,
+      "seconds": 14.083876900000178,
+      "shared_prefix_exact": true,
+      "shared_prefix_steps": 6,
+      "skipped_warmup_updates": 1,
+      "status": "passed",
+      "warmup_attempts": 10,
+      "measurement_attempts": 5,
+      "summary": {
+        "count": 5,
+        "median_seconds": 0.1970939,
+        "min_seconds": 0.1854039,
+        "max_seconds": 0.2140187,
+        "range_seconds": 0.028614799999999996,
+        "peak_allocated_bytes": 2101064704,
+        "peak_reserved_bytes": 2367684608
+      },
+      "error": null,
+      "warmup_samples": [
+        [
+          0.5193875,
+          1.52783203125,
+          1,
+          65536.0,
+          2070453248,
+          2363490304
+        ],
+        [
+          0.1847327,
+          1.4036865234375,
+          1,
+          65536.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.1986706,
+          1.38922119140625,
+          1,
+          65536.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.1923111,
+          1.44915771484375,
+          1,
+          65536.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.2199984,
+          1.5665283203125,
+          1,
+          65536.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.2110291,
+          1.381988525390625,
+          0,
+          32768.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.2036639,
+          1.4219970703125,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.2014225,
+          1.329437255859375,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.2001581,
+          1.500732421875,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.2033877,
+          1.443450927734375,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ]
+      ],
+      "measured_samples": [
+        [
+          0.1981975,
+          1.521453857421875,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.2140187,
+          1.40380859375,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.1970939,
+          1.37554931640625,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.1930478,
+          1.5340576171875,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ],
+        [
+          0.1854039,
+          1.321807861328125,
+          1,
+          32768.0,
+          2101064704,
+          2367684608
+        ]
+      ],
+      "telemetry_before": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 738, 7281, 621.01, 66.09, 5, 25.64",
+      "telemetry_after": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192, 3023, 4996, 621.01, 73.34, 56, 100.39",
+      "harness_sha256": "3e482dede76a923954198beb5384a91db0ffe49fa2485a4b57bff4c4162dfd47"
+    }
+  ],
+  "model_load_notes": "LM pretraining heads are unused; newly initialized XLM-R pooler is unused by the project's last_hidden_state masked mean",
+  "harness_sha256": "60525f0fd7ff1771b7d672ace9aa0d368a7ae4243e57318bde82fb401b9c60d9",
+  "orchestrator_sha256": "d9aea7e28f6a7b01a33aa12342fe4ab69ca978b661ffeb5d8cd9be09cf741576",
+  "executed_source_sha256": {
+    "src/reviewtrust/models/backbones.py": "fcd37669c0acdfd206c707cf47597f3e83dd988f4f7fc75f2cae3cf04f72b326",
+    "src/reviewtrust/models/neural.py": "6413c8ccdf0c560e72475540af1e9524812ba541027c0d42441d8dccc1b4a69f",
+    "src/reviewtrust/models/losses.py": "83f77244541440304a40047816da40fb0e65a9ebf08080b534d174b3b6c8f43a",
+    "src/reviewtrust/training/neural.py": "7cacc8f5b0703718837cf58f3493682c7358a57a1c42d389ca083e70b8fa6b62",
+    "src/reviewtrust/text/units.py": "9fbeec1a94fca18d85b7291b3395a6c1e929aa27984ecb997e3938787555b381",
+    "src/reviewtrust/text/windows.py": "b04664970b029ab65f5dcf00f5a66c01a62740decb14f20f315cc729e6d44a32",
+    "configs/backbones.yaml": "f09bffe68cd4c66f7fd27c7e753cc3b0e175050b8573958de2ef81b4364c4a5a"
+  },
+  "limits": [
+    "Short probes do not measure a full corpus epoch or sustained thermal behavior",
+    "No GPU hardware speed comparison was performed",
+    "M1 bundle and N03 batch config were not changed",
+    "G1 acceptance and the full local corpus budget remain pending",
+    "No N03 backbone or learning rate selection"
+  ]
+}

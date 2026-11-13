@@ -15,6 +15,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
 from reviewtrust.data.storage import json_bytes, write_once
+from reviewtrust.models.m1_recipe import validate_m1_recipe
 
 
 def _array(path: Path, values: Any) -> None:
@@ -27,10 +28,19 @@ def export_m1(model: Any, directory: Path, metadata: dict[str, Any]) -> dict[str
     """Export a fitted M1 pipeline as JSON/.npy; refuse an existing destination."""
     if directory.exists():
         raise FileExistsError("M1 handoff already exists.")
+    try:
+        validate_m1_recipe(model)
+    except ValueError as exc:
+        raise ValueError("The legacy M1 bundle requires its complete registered recipe.") from exc
     classifier = model.named_steps["classifier"]
     if classifier.classes_.tolist() != [0, 1, 2, 3]:
         raise ValueError("M1 requires four fixed classes.")
     branches = model.named_steps["features"].named_steps["branches"].named_transformers_
+    if any(branches[name].lowercase is not False for name in ("word", "char")):
+        raise ValueError("The legacy M1 bundle cannot export experimental lowercase features.")
+    if any(key in metadata and metadata[key] != value
+           for key, value in {"C": classifier.C, "seed": 42}.items()):
+        raise ValueError("M1 metadata does not match the fitted recipe.")
     directory.mkdir(parents=True)
     for name in ("word", "char"):
         vectorizer = branches[name]
@@ -91,6 +101,15 @@ class M1Arrays:
 
 def load_m1(directory: Path) -> M1Arrays:
     """Verify every expected hash before loading JSON and pickle-free arrays."""
+    result = _load_m1_arrays(directory)
+    card = json.loads((directory / "card.json").read_text(encoding="utf-8"))
+    if not isinstance(card, dict) or "schema_version" in card:
+        raise ValueError("Unsupported legacy M1 card; use the explicit experimental loader.")
+    return result
+
+
+def _load_m1_arrays(directory: Path) -> M1Arrays:
+    """Read the shared array layout after verifying its closed manifest."""
     hashes = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     expected = {
         "word/vocabulary.json",
@@ -113,7 +132,9 @@ def load_m1(directory: Path) -> M1Arrays:
     vectors = []
     for name in ("word", "char"):
         vocab = json.loads((directory / name / "vocabulary.json").read_text(encoding="utf-8"))
-        if not isinstance(vocab, dict) or sorted(vocab.values()) != list(range(len(vocab))):
+        if (not isinstance(vocab, dict) or not vocab
+            or any(type(k) is not str or type(v) is not int for k, v in vocab.items())
+            or sorted(vocab.values()) != list(range(len(vocab)))):
             raise ValueError("M1 vocabulary indices are invalid.")
         vectorizer = TfidfVectorizer(
             vocabulary=vocab,
@@ -125,7 +146,7 @@ def load_m1(directory: Path) -> M1Arrays:
             token_pattern=r"(?u)\b\w+\b",
         )
         idf = np.load(directory / name / "idf.npy", allow_pickle=False)
-        if idf.shape != (len(vocab),) or not np.isfinite(idf).all():
+        if idf.shape != (len(vocab),) or not np.isfinite(idf).all() or np.any(idf < 1):
             raise ValueError("M1 IDF array is invalid.")
         vectorizer.idf_ = idf
         vectors.append(vectorizer)

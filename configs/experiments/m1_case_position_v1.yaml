@@ -1,0 +1,20 @@
+version: m1_case_position_v1
+model_id: M1
+C: 2.0
+seed: 42
+manifests: [cv5_row, gcv5_product, cv3_row, gcv3_product]
+views: [original, lower, upper, mixed]
+mixed_policy: even_whitespace_words_upper_odd_lower_v1
+variants:
+  A: {tfidf_lowercase: false, lower_before_segment: false}
+  B: {tfidf_lowercase: true, lower_before_segment: false}
+  C: {tfidf_lowercase: true, lower_before_segment: true}
+bootstrap: {replicates: 2000, seed: 2026, contrast: C_minus_B}
+synthetic_reviews:
+  - sản phẩm rất tốt
+  - tôi bị ngu
+  - tôi rất ngu
+  - hàng giao nhanh
+  - máy dùng rất tệ
+  - điện thoại có màn hình đẹp
+  - hòa hợp và ủy quyền

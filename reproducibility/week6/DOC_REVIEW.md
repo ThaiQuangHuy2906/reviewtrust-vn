@@ -107,15 +107,9 @@ Rà 45 Markdown được Git theo dõi sau khi tích hợp `main` tại `0bd2fc6
 
 Minh giữ mã đã công bố D-67–D-71; Huy dùng D-72–D-76. JSON và notebook lịch sử không đổi byte vì đổi số quyết định; ánh xạ nằm trong D-77 và hồ sơ kiểm mới. Giữ nguyên notebook Huy xuất và gói N02 đã chạy; chúng không đại diện bản build mới của toàn bộ nhánh đã tích hợp. Các snapshot mô tả cache hoặc thư mục tạm cũ giữ giá trị tại ngày kiểm.
 
-Đã đối chiếu năm thư mục tạm: 3.204 file, 95.224.572 byte. Lệnh xóa bị duyệt tự động từ chối với thông báo `blocked by policy`; không file nào bị xóa. Các lệnh CMD dưới đây dành cho Huy, chạy tại thư mục gốc repo sau khi đóng tiến trình kiểm tra. Chúng chỉ xóa các bản tạm đã rà; không đụng `data/`, `models/`, `artifacts/`, `dist/`, workbook hoặc notebook gốc.
+Đã đối chiếu năm thư mục tạm ngày 10/11: 3.204 file, 95.224.572 byte. Lệnh xóa bị duyệt tự động từ chối với thông báo `blocked by policy`; không file nào bị xóa trong lượt D-77. Đây là snapshot lịch sử, không phải dung lượng đã giải phóng.
 
-```bat
-if exist "tmp" rmdir /s /q "tmp"
-if exist "build" rmdir /s /q "build"
-if exist ".playwright-cli" rmdir /s /q ".playwright-cli"
-if exist ".cache\week5-checks" rmdir /s /q ".cache\week5-checks"
-if exist ".cache\week6-final-wheel" rmdir /s /q ".cache\week6-final-wheel"
-```
+**Cập nhật 11/11, D-80:** các lệnh xóa toàn bộ tmp cũ không còn áp dụng vì nội dung thư mục đã đổi. Bốn đường tạm khác đã vắng mặt khi kiểm lại; D-80 chỉ xóa những mục tmp được kiểm kê mới, giữ PDF renderer. [Báo cáo hiện hành](../../docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md) và [inventory trước/sau](../reviews/architecture_2026_11_11.json) ghi phạm vi và kết quả thật. Không chạy lại lệnh dọn theo inventory cũ.
 
 Ruff, mypy trên 63 source file và 341 test qua; ba test tài nguyên tokenizer bỏ qua. JVM vẫn có diagnostic Windows đã ghi trước đây nhưng pytest kết thúc exit 0. Hồ sơ `synchronization_delivery` trong `validation.json` ghi riêng kiểm local, push và CI; không coi chúng là nghiệm thu nhóm hoặc đã nộp B06.
 

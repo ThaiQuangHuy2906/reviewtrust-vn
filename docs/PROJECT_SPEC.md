@@ -1,10 +1,9 @@
 # VietTrust — Project Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. The dataset checks, samples, Live collection and frozen fold manifests retain their recorded evidence. Both annotators met the calibration threshold. Huy confirmed that both annotators discussed their differences, completing A03. His A04 workbook was imported and validated; Minh's independent pass, dev agreement and adjudication remain pending. The Extra pools remain unlabeled development data.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23.
 
-We archived the early data layer in `archive/pre-rollback-e13f25d` on 2026-10-26. D05 was merged through PR #89 on 2026-11-07. Huy's Week-6 work adds B01 evaluation utilities, Train EDA, classical CV and neural/timing runners. His exported notebooks record a completed M4/PhoBERT smoke fold and five N02 timing jobs on Kaggle CUDA. D-75 records the Target budget and reported quotas. Group acceptance, the serving implementation and deployment remain pending. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for local results, shared-delivery limits and gates.
-
-Minh's B07/B08 implementation and UIT Dev results were merged through PR #90 on 2026-11-09, with passing test and documentation checks. D-77 records integration into Huy's branch. Evidence selection, runtime selection, group gates and Test retain their registered conditions.
+This file defines project scope, user-facing semantics and stage gates.
+[PROJECT_STATUS](PROJECT_STATUS.md) records implementation evidence and pending work.
 
 ## 0. Names
 

@@ -1,0 +1,23 @@
+{
+  "version": "screen_readiness_v1",
+  "g1": {
+    "accepted": false,
+    "accepted_by": null,
+    "accepted_at": null,
+    "public_review_url": null,
+    "evidence": null
+  },
+  "gpu_budget": {
+    "checked_at": "2026-11-13T15:10:19.305805+00:00",
+    "account": "Huy / local RTX 3070 Laptop 8 GB",
+    "available_hours": null,
+    "required_hours": 10.329394553854176,
+    "estimate_evidence": "reproducibility/week7/local_timing.json (D-86; 42 fits x 10 epochs; 25% reserve)"
+  },
+  "integration_confirmation": {
+    "source": "Huy, conversation 2026-11-13",
+    "scope": "Treat Minh's C_none experimental integration as accepted",
+    "independent_api_web_verification": false,
+    "public_url_supplied": false
+  }
+}

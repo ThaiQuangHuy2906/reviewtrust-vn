@@ -1,0 +1,1373 @@
+{
+  "phase": "before_D81_edits",
+  "files": [
+    {
+      "path": "src/reviewtrust/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "e75e2057565dd9e9d59a36dab96a48c8f83e06db6295b83b3ee748237ac6c266",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/aggregation/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/constants.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "c87559d7d7d45cfd82b9c25a8627c17ac94ae09430c68495576ec22cedf13252",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "57427aeeb22a3c4a6d7ffa6e6ad7d1023a961e7f5b96bebde2a2bfb54b877638",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/annotation_io.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.annotation_ui",
+        "reviewtrust.data.annotations",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.eval_sets",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage"
+      ],
+      "initial_sha256": "ab062b5def3e1d22345b44cc4e9867fd825b7ca2d0ba0298b763dcea860a00dc",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/annotation_ui.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants"
+      ],
+      "initial_sha256": "5301b7309ca5e2481fa960c69883ddefab23aa0fe82167bcdad093ea8807a75d",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/annotations.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.errors"
+      ],
+      "initial_sha256": "3f3a61e55e1a46032484ab949ac74cfc4b826cc2d421939def70ac90171af4f3",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/eda.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.eval_sets",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.training.classical"
+      ],
+      "initial_sha256": "ac82b4684fb2c232d6b21a20706041dcdc652a3ed202df258c56f9b5b0ea415f",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/errors.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "1ccbcd5cb2b50e86e37088be46e18bf8e407e1bb8e26737ae4123df7e8f1cefc",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/eval_sets.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "e8eb03417f23ca79398935ecf938d3ea2f338ebfd4f1400ffb9509f29d87224e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/fingerprints.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors"
+      ],
+      "initial_sha256": "63efe57353a3c4e25fc7bdc49751c74670ed8f23ba62c26abe08130690b1a3a8",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/groups.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors"
+      ],
+      "initial_sha256": "b71800fcc52b24fe10703a247e759f41c6d5370cfbf3e6e0ffc6e64840c1d452",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/manifests.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.storage",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "c89a433c998172bcd5284c07c245350a9a122b0a24e43f2f5e437058204632a7",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/partitions.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors"
+      ],
+      "initial_sha256": "61c287f046977769c27092525d0c3ac6d349c06338bc7dacace29af42c3a117c",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/readiness.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.training.classical"
+      ],
+      "initial_sha256": "7c3279012010a267670cc3ff800e3c12d2d67c0653fdc5bf4a03b9e97a736802",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/storage.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors"
+      ],
+      "initial_sha256": "c3d741be2641c54eee0fc208bf18e2465ed3a2c4a75763d09242e5f050a88454",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/visd4sa.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.partitions"
+      ],
+      "initial_sha256": "6cd58d30d882d68f2f29de788c757df0f6fa195b7bf0aa8d8ebfe7e4794273f2",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/data/vispam.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.partitions"
+      ],
+      "initial_sha256": "bd43592aa040f9ef91d14c8a346626d2d14ede7b8976959e93406f6f3528dbee",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/evaluation/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/evaluation/agreement.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.annotations",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.evaluation.metrics"
+      ],
+      "initial_sha256": "4da99af82e2f412c19e33a55586e3227270de1d67d68b9a74791c97db2e47685",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/evaluation/bootstrap.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.evaluation.metrics"
+      ],
+      "initial_sha256": "c1f250968fdb5ffaf4b7afb9401ef384e5615aaf0ee59fd115231793c2855804",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/evaluation/calibration.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.evaluation.metrics"
+      ],
+      "initial_sha256": "1cc6cbfb870cc0e78ecea4cbea1d5feeda5797ef4058f0c3bcf1fe9dc363124e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/evaluation/metrics.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants"
+      ],
+      "initial_sha256": "d5773ba4b55ec2f10aa0bba96f5416393d9c553de1e382886c994be1fe0e8fbb",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/evaluation/stats.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "1288dcc555ccf0e557cecffca8fda801f03a2e8a4fcdc406353b5b71d7c72341",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/explain/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/features/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/features/handcrafted.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "f1179b8e176727188f5f467c7c3484eb7fc62f73233f79c52da618b760719ae3",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/features/tfidf.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "ea033cdc8d18fb1807d9ab498cd0a932d41925240dd919b1ca3b7577758837c3",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/insight/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/insight/audit.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.insight.evaluation",
+        "reviewtrust.insight.i1",
+        "reviewtrust.insight.lexicon",
+        "reviewtrust.insight.run",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment"
+      ],
+      "initial_sha256": "ec9fcfe4dc2dd4bdbf09422378b9a55f58c42c08292d3130eb787598d171afcc",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/insight/evaluation.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.insight.i1"
+      ],
+      "initial_sha256": "1c213e666dc33bb7814d6c813d045227ffc809804978bb5eedf209bc231031e7",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/insight/i1.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.features.tfidf"
+      ],
+      "initial_sha256": "8d1f56732ada92e0cedec8bb4606f71d2fe35c70683ad9287b965344ab1c8fd0",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/insight/lexicon.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.insight.text",
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.normalize"
+      ],
+      "initial_sha256": "01e2795c5fa4380cc491d63eda10c5ce51dfdb8f649113eca37a848440737828",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/insight/run.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.insight.evaluation",
+        "reviewtrust.insight.i1",
+        "reviewtrust.insight.lexicon",
+        "reviewtrust.insight.text",
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment"
+      ],
+      "initial_sha256": "11726e53ef9b561cb2826dd7894e66a108a4d4fd7cc0b7add64e165e749a6ccf",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/insight/text.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.normalize"
+      ],
+      "initial_sha256": "1195acddf4c374838a0c26c9d03e048e3306b25cdb54cf7a677fb0663fc295b6",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/models/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/models/backbones.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.text.units",
+        "reviewtrust.text.windows"
+      ],
+      "initial_sha256": "fcd37669c0acdfd206c707cf47597f3e83dd988f4f7fc75f2cae3cf04f72b326",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/models/classical.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.features.handcrafted",
+        "reviewtrust.features.tfidf"
+      ],
+      "initial_sha256": "392a6aeb08aaef35ca30400d70979e9feaf704c0cb75a38d07e2fe9742af27e5",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/models/classical_bundle.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.storage"
+      ],
+      "initial_sha256": "e44dced098de1658971c93d9466c60c39b88ef402c332650f3d9932366f0dc42",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/models/losses.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "83f77244541440304a40047816da40fb0e65a9ebf08080b534d174b3b6c8f43a",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/models/neural.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "6413c8ccdf0c560e72475540af1e9524812ba541027c0d42441d8dccc1b4a69f",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/paths.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "8a4e702e3ea91b609aa5c67b198a78d288906a69372749fc6dbd4fc38466673e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/product/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/serving/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/text/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/text/clauses.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.text.normalize"
+      ],
+      "initial_sha256": "8ff6564cffa2cbb19316c1377b911ab4bc76df086782e69358d0b8a5ad5b5dfd",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/text/copy_signal.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "46bd1a98633147e66aaec2a4a4206c2c71b8363da0c6699d687f102d80437ed6",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/text/normalize.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.fingerprints"
+      ],
+      "initial_sha256": "6783695803a57dae0be21c541e6d5cb419f74b7e066087210513d582fc73c1c7",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/text/presegment.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data",
+        "reviewtrust.data.vispam",
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment"
+      ],
+      "initial_sha256": "f24c9fde024f93209069dd2005a4a8d5af0ed42354d27e167b0e81df0b920f4a",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/text/segment.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.storage",
+        "reviewtrust.text.normalize"
+      ],
+      "initial_sha256": "f1885af08cbd0040b4a0a5d54f2aa92b558a175eb486a90d0d3443a88ba98325",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/text/units.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.text.normalize"
+      ],
+      "initial_sha256": "9fbeec1a94fca18d85b7291b3395a6c1e929aa27984ecb997e3938787555b381",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/text/windows.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b04664970b029ab65f5dcf00f5a66c01a62740decb14f20f315cc729e6d44a32",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/__init__.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/case_position.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.evaluation.bootstrap",
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.models.classical",
+        "reviewtrust.models.classical_bundle",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.cv",
+        "reviewtrust.training.lowercase",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.threading"
+      ],
+      "initial_sha256": "07e68517e8760f2ea54a9434c0bba075cc8350b7590ba3a32c0bd3b859d9fb13",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/classical.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.groups",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.vispam",
+        "reviewtrust.models.classical",
+        "reviewtrust.text.copy_signal",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.training.cv",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.selection"
+      ],
+      "initial_sha256": "e51f805d0f48e593ff9fab50329d3aadd746e5061b96efeb2e98ed6c8b2c9576",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/cv.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.manifests",
+        "reviewtrust.evaluation",
+        "reviewtrust.models.classical",
+        "reviewtrust.training.threading"
+      ],
+      "initial_sha256": "c881c85e077f911315b21057a6f037dde0a1364e3ccdfe69b3fe43bcb9a01650",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/handoff.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.storage",
+        "reviewtrust.models.classical",
+        "reviewtrust.models.classical_bundle",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.threading"
+      ],
+      "initial_sha256": "e36cfb31c2102349856f461d523abd8e095f071a86ccbee98590ce0e50cef33c",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/kaggle.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.text.segment"
+      ],
+      "initial_sha256": "dc4143ea3175e5a4b620d8ed31ce4da3b57473d25c30d3be1dd9ffdbab09806b",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/lowercase.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.models.classical",
+        "reviewtrust.models.classical_bundle",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.cv",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.threading"
+      ],
+      "initial_sha256": "777ae451ccf4f28a34f66964aa7cb2c9e606db35daa4ddf83801e4d56b17f0dc",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/neural.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.models.losses"
+      ],
+      "initial_sha256": "6c946aff4742594c49b663c6d048c5a3d07861c189d5c8dd52547ebbe3fd8e06",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/neural_runner.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.models.backbones",
+        "reviewtrust.models.neural",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.neural",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.timing"
+      ],
+      "initial_sha256": "583f0adbe3835c3ba6fa61a450d3b446655b2ddb8f124f477738aafa8387fa3e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/registry.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.storage"
+      ],
+      "initial_sha256": "bb3558a3e4a6db004d3935803395a2842d998fe4afecb485ae4b8d54854832b5",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/selection.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "a22ee35e7b6b9418a336cf90696988d1a44c51da9b16996aea51b9c81ab895d6",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/threading.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "a9ece430ee0293d2655c200939159439345c736c966a896e63b3b0da86f24c6e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "src/reviewtrust/training/timing.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training.neural"
+      ],
+      "initial_sha256": "da766b19fa41a50f5b53871a21d0cb114e8b8670482af9ec32144f8c831d3bbc",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_agreement.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.evaluation"
+      ],
+      "initial_sha256": "4b89e81a19ae931f739b46c68970882ce9625d09f006a4efa9f5635bc2ea9b6e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_annotation_cli.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.eval_sets"
+      ],
+      "initial_sha256": "35fe46890b742b599853f1c1c33efcce5cc9ca6b675bdaa7551979a856df84de",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_annotation_data.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.eval_sets",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "1009138bd6f65c58213922d3f2d988a7135166093326c4cb4f496782407ad9f5",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_annotation_guided.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors"
+      ],
+      "initial_sha256": "1a25d8075f846b4ebc729e77b9207a718fd9a89ca8c1ebe685059a58ed519d0d",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_annotation_io.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.annotations",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.storage"
+      ],
+      "initial_sha256": "b9a861dd6cf6253e5b2b8f49f2009a8b0f0f21609203c4ee994b4c5f38a30b12",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_bootstrap.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.evaluation",
+        "reviewtrust.evaluation.metrics"
+      ],
+      "initial_sha256": "f8e979bbdf2753691eaa317585ef4538492540b830706499c76c487e8c58bd6a",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.evaluation"
+      ],
+      "initial_sha256": "3bebf1e199199a8fe5a9a87d36ac393e8c11de2dbb7381b844da16658743825e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_case_position.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.text.normalize",
+        "reviewtrust.training.case_position"
+      ],
+      "initial_sha256": "90009e71a7fd8e5c2a773a8e5853e40b2033272fb51a45b9d552c7cdbc02cabe",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_classical.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "81c0f570182508007704b9364fffa67f0b5c91990d990fe62711714283b37d65",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_classical_bundle.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.models.classical"
+      ],
+      "initial_sha256": "198572f01f8600eb94d8e4476be3bc4d92bd3e7d67d2ca2daf054d416787d54f",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_classical_resume.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training",
+        "reviewtrust.training.cv"
+      ],
+      "initial_sha256": "df32dd0b799f0de2b012bb5c86029c973d5154682e8274dfa424e0b178e12a78",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_constants.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "5a6d4f643fab7035a9ee46b6733cb3fec7579ea6c8eb12ac5f38c6e85ddd835a",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_data_loaders.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data",
+        "reviewtrust.data.errors"
+      ],
+      "initial_sha256": "85b3c89bf13f92ed5e4f9619747365d89f7897dd7303f73ac0f8ff315baafb69",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_data_real.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.groups",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.data.vispam",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "e9139ac02f54a030548a758da7432b8d31fdc233a0dd67886b86672d08c3e24f",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_evaluation_stats.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.evaluation"
+      ],
+      "initial_sha256": "d2827ffb28dafff772496bf9d8fbc40b0710ae874552af97a644fa46e4b919b7",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_evidence_metrics.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.text.clauses"
+      ],
+      "initial_sha256": "f0c992d2e62cf3b8ff0653def919057a2fb1f6d781960f5819f4b5b9fa2e164b",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_fold_manifests.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors"
+      ],
+      "initial_sha256": "dde698826ded55c571955c7013c3a79d653fd82055593a6bf1b11bf325fdb264",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_insight_audit.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.insight"
+      ],
+      "initial_sha256": "704a015687395b80e508dd4ea7170ab7127302454f5bb6c9404dc2218c8768bb",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_insight_baselines.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.constants",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.features.tfidf",
+        "reviewtrust.insight",
+        "reviewtrust.insight.evaluation",
+        "reviewtrust.insight.i1",
+        "reviewtrust.insight.lexicon",
+        "reviewtrust.insight.run",
+        "reviewtrust.insight.text",
+        "reviewtrust.text.segment"
+      ],
+      "initial_sha256": "14571abb4e1580e955e864bcccf35febec0e41277338608b1267c3c2ffc3a824",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_m1_lowercase.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.features.tfidf",
+        "reviewtrust.models.classical",
+        "reviewtrust.models.classical_bundle",
+        "reviewtrust.text.normalize",
+        "reviewtrust.training.lowercase"
+      ],
+      "initial_sha256": "701b7e1c9b9785cf7ae355e8240039c22eae89e4ac1915120790041cd60ca448",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "9a7bee88a7683ca90756bfb59c8c94839560da14056c0935ed06032b0714f874",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_neural.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.models.backbones",
+        "reviewtrust.models.losses",
+        "reviewtrust.models.neural"
+      ],
+      "initial_sha256": "cbee7d3d4628fbed3fbba6480a9cf1906478d480a627edefbe25721b1939c46d",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_neural_runner.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.training",
+        "reviewtrust.training.neural_runner",
+        "test_neural"
+      ],
+      "initial_sha256": "1e52ed47e86bd44369f7c06375a34db9e2f8e32a0c5141c0aa9cd2fe8d860b0f",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_neural_training.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.models.neural",
+        "reviewtrust.training.neural",
+        "reviewtrust.training.timing",
+        "test_neural"
+      ],
+      "initial_sha256": "d05761c0d916f78d57d247112eb553f2065d002894483533e8e3dd3de0f5f3de",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_protected_rows.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.eval_sets"
+      ],
+      "initial_sha256": "297d572ed5464c93914f3ca615a8972d8bda88bc1dd3f54471feba2a161eae00",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_run_registry.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training.registry"
+      ],
+      "initial_sha256": "dfb9f4ded57a6d3aecc9ae2befa1e553b3c30abb352cc9b0afb231c67cae3cc2",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_segment.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.text",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.text.units"
+      ],
+      "initial_sha256": "21feb3aa70dda6de09fc08e05b91a5af1391c86f7016a7d378eca50becb82325",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_segment_runtime.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.text"
+      ],
+      "initial_sha256": "5ecd79aca9dd716c5fd7a03df85886bbe4f90e8f17f982271b446afef7b9237c",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_text.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.copy_signal",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.units",
+        "reviewtrust.text.windows"
+      ],
+      "initial_sha256": "3b7fc0f7c3aff50c037f67711a63fce59c8bfaaa032b80603faa4485d3dce82f",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_text_tokenizers.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.text.units",
+        "reviewtrust.text.windows"
+      ],
+      "initial_sha256": "f1728a050fc046afaa18f7cd06e1f8ee4d41a7e8b4b48bb5902fa7c5e8f67200",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "tests/test_threading_runtime.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training"
+      ],
+      "initial_sha256": "61767b7321128ade3d281410a3f3e3635124aee71169dd1ca067add000c7a0d4",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/agreement.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.evaluation.agreement",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "3017a3feb399df23d0ecfea2e5f995eed4b41cfd110e45636ae9979a313c50fd",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/analyze_m1_lowercase.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.evaluation.bootstrap",
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.cv",
+        "reviewtrust.training.registry"
+      ],
+      "initial_sha256": "85b386631b00dbd94e5d6f9fb1ab1632878e061e056b9f8d9a5e599675baece3",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/annotation_export.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "536cba3ecda49ddf5798d356eb4bed9b14dfb10276bcb5984f9b9bb66a266bc0",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/annotation_import.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.storage",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "daa292a088e26e54480ddbf7bdc2015e4bc90012715bb25d891a93e923106437",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/check_backbones.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "27cd4ecc299fc6ee9e856f342c053ac560dba2863a0ad9bf80ebafa23958a23c",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/check_insight_goal1.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.storage",
+        "reviewtrust.insight.audit",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "b381a0abb7034522637c62bbfe82d01d356a93b2283578fd072ca6bbfcb5c003",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/collect_live.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "72b17dc193df1d79de08370a7a238ec1e63e01fecfd75fc1655e642093e45d5e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/data_facts.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "3f09ae1efe7ef515002e0defe1d577117c073b4abc3e548c87fea675eb89185e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/demo_preprocessing.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.copy_signal",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.text.units",
+        "reviewtrust.text.windows"
+      ],
+      "initial_sha256": "0ead3ff4d81017b4344b8a44becb7d0378a247e8ba3e9c54432e8c6b3a7dd29e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/eda_train.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.eda"
+      ],
+      "initial_sha256": "a748a77843719f2148e3b7366134004722d0cb10ed0c45ce47604fe4e9775441",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/export_m1.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training.handoff"
+      ],
+      "initial_sha256": "8286a12e4dd578a59220a4d25c2c40ea4331ebcce189b9ae22578d7fbc9a6cef",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/insight_data_facts.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "7f96d54a7a907eb213632e3acc893ab01612d8fc22de6664ef044128434b380e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/make_folds.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.groups",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.vispam",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "9710f098c7eef1f49679ab99e5957dbafd748f02a4df0891c7a184c8b634d623",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/prepare_kaggle.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training.kaggle"
+      ],
+      "initial_sha256": "12bbf62884300d1edf0eef3e952a2125a46cb36c52a0293ad5ba060483b9edd6",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/presegment.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.storage",
+        "reviewtrust.paths",
+        "reviewtrust.text.presegment",
+        "reviewtrust.text.segment"
+      ],
+      "initial_sha256": "4d88fb956ce41b7f94ebbd2a97cce370fef13b6a731789afe3e634c36834a250",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/run_classical.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training.classical"
+      ],
+      "initial_sha256": "4f5d55c3fd60ae08c913775c5ce552c6af526604a31afe50608736f92f50b08c",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/run_insight_baselines.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.data.errors",
+        "reviewtrust.insight.i1",
+        "reviewtrust.insight.run",
+        "reviewtrust.paths"
+      ],
+      "initial_sha256": "a99916dc02011c0680a264e43d407f99fbec0599ca2db7bc7d9e071d2da36637",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/run_m1_case_position.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training.case_position"
+      ],
+      "initial_sha256": "10b47cfca26611415fea363bd1d5549d4bbc7b11c36a7873347ca59989fee3e8",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/run_m1_lowercase.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training.lowercase"
+      ],
+      "initial_sha256": "508e7a90a311bccc16993d78ef266b66fcd6f41518776c0a38600dd16263f1dd",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/run_neural.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [
+        "reviewtrust.training.neural_runner"
+      ],
+      "initial_sha256": "1965653434bb77c45c72886c48c4c1f4720b2b080ef04240ced89f49521d6e46",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "scripts/validate_docs.py",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "83e2cd433201199505b544fa2df1faf3fb6d8140d7d51cf8c205f5eba63cff77",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/annotation.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "702c3b4f3137d956b0f55a81a9e8c9d98fd3a8a797ec448e9554d3f71abe9231",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/backbones.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "f09bffe68cd4c66f7fd27c7e753cc3b0e175050b8573958de2ef81b4364c4a5a",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/classical_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "4998e948dc649bdf0163bb39bc8125ba044caedbb0ec6d30ba2bd76a72e76fdc",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/data/hoangha_extra_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "2885eda6845f74094908f4157b0d6c16633619cde7e8e6ba0048390a265f35a6",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/data/shopee_extra_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "a366e1a5daf053a67bd580f5adec8fd7f1008cd75c668edb44a1c68947ef6478",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/data/tgdd_extra_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "db9e3191e09c3d192c1ee2c40b0d5869b3d7b50d2fb13fa03ae292cb82b7853f",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/data/tiki_extra_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "89f31f8acb226e4d5a859751a740768ed8cf0ebd3941f6063894f6f5d776c7b1",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/experiments/m1_case_position_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "f058503d3f5f604fb668c90e1dfd477f80f15b948edc4b1a10ce8a852c09a432",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/experiments/m1_lowercase_bootstrap_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "3a120eb56d7cc70e90a763d9ae06c64d0d41e0a29391f8ab85235daf85fce04b",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/experiments/m1_lowercase_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "c883b7606965f896762a8e454dbc1309caf7fc5c65a01f24a3977612a554c911",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/insight/baselines_v4.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "81716709a47d2186549b7bd79ddd305aeac4f8bfd7011137ada3f0e30def563e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/insight/lexicon_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/live/live_v2.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "4093f43b81f2bbc1130211395bb63795c0c5fe30c8bd6f71de2ee447468ff8b5",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/live/live_v3.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "c7bf7481abaa53bbc46cf714c4f391339760f112b907d1d646d15f90235597c0",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/neural_smoke_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "6f2e23851810a7d7bdecc6c2ae0164e92b77ac58d9969fda54c80d949cb7fb38",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/text/informal_lexicon_v0.yaml",
+      "coverage": "structure_and_consumer_only",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "3682ce150fd2bc86a6f1df6f021d81e5e82d654d36004f22325a010a68818e71",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/text/segmenter.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "configs/text/tone_v1.yaml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "a66149f6979b511aa53b5122f8124c5aa2978eb3b2e400c8e0fd50980f4cf03e",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "notebooks/eda_train.ipynb",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "050a33a7e70f6931a02c42eff070d1c894f16bf99bb1eedcacccff6922ddddfe",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "notebooks/kaggle_reviewguard_cv.ipynb",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b93083112aa7f7970f1d352b32cef1a56306296bca0c1ffb10da3d44a150a3ff",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "3eb75548818987b2a40a6e9af406425e139c3c1baaa35aeef5d333043a55f02c",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": ".github/workflows/docs.yml",
+      "coverage": "read_with_callers_or_tests",
+      "imports_for_navigation_only": [],
+      "initial_sha256": "b79746c743cd00d000b3ecdbdb43d8fd33e363fa719150cee4eb02910aa94d58",
+      "limits": "Manual contract review; no claim of exhaustive branch correctness."
+    },
+    {
+      "path": "external tester API/web",
+      "coverage": "outside_checkout",
+      "limits": "No source or integration execution available."
+    }
+  ]
+}
