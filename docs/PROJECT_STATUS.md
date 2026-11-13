@@ -36,7 +36,8 @@ Ngày 14/11, Huy cho phép đưa toàn bộ công việc còn lại và Data rep
 Lần tích hợp này gồm D-78–D-86, công cụ tái lập và báo cáo tiếng Anh đã rà soát.
 [Hồ sơ bàn giao](../reproducibility/reviews/main_integration_20261114.json) ghi
 phạm vi, kiểm local và việc dọn file tạm. Trạng thái merge và CI được đối chiếu
-trên pull request của lần bàn giao, độc lập với các kiểm local.
+trên [PR #92](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/92),
+độc lập với các kiểm local.
 
 Commit `7084b19` và [validation.json](../reproducibility/week7/validation.json)
 giữ trạng thái lịch sử trước khi D-84–D-86 được tích hợp. Các trường chưa push

@@ -96,5 +96,6 @@
     "A04 still requires SV2, agreement and adjudication",
     "No calibration, Test event, deployment or course submission occurs in this delivery",
     "Report compilation verified locally; Overleaf untested"
-  ]
+  ],
+  "pull_request": "https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/92"
 }
