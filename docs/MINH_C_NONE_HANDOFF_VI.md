@@ -9,7 +9,7 @@ nghiên cứu. Không gửi corpus, nhãn, OOF hoặc product keys. Không cần
 **Đối chiếu 13/11 (D-84):** Huy cho phép coi tích hợp C_none của Minh đã chốt.
 Chưa nhận URL công khai hoặc kiểm độc lập API/web; G1 theo [PROJECT_STATUS](PROJECT_STATUS.md).
 Checker ở mục 2 chạy được trên máy Huy hoặc Minh với Python/Java, không cần GPU
-hay URL. Checkout này chưa có ứng dụng web để mở trang một review tại localhost.
+hay URL. Nhận định chưa có web thuộc snapshot 13/11. Từ lượt Goal 4 ngày 14/11, Minh đã xác nhận QA web local và container đã qua smoke thật. Mở theo [hướng dẫn web](WEB_DEPLOYMENT_VI.md); Azure đã có URL công khai và qua smoke model thật theo D-93; xem hồ sơ thử cho bằng chứng và giới hạn.
 
 ## 1. Huy gửi những gì?
 

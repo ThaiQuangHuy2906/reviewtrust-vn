@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-14",
+  "context": "build/b11-context-final",
+  "runtime_files": 109,
+  "staged_context_verified": true,
+  "bundle_id": "e5ca048cedfb",
+  "ready_status": 200,
+  "analyze_status": 200,
+  "web_status": 200,
+  "prediction_values_saved": false,
+  "runtime": "host Python 3.11 and Java; not a Linux container",
+  "docker_build_verified": false
+}

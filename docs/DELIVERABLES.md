@@ -25,7 +25,7 @@ Bản LaTeX theo mẫu FIT-HCMUS và PDF (tiếng Việt và tiếng Anh) đã c
 2. **Dữ liệu**: ViSpamReviews v2 (19.836 review, 4 nhãn, Shopee + Tiki, có mô tả sản phẩm) cho ReviewGuard; UIT-ViSD4SA (11.122 bình luận, 10 khía cạnh × 3 cực) cho ReviewInsight; VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn, kèm 386 cặp ghép chéo VietTrust-Swap) cho đánh giá trong miền, MatchGate và end-to-end; VietTrust-Live (review mới qua giao diện công khai của Tiki) cho kiểm tra theo thời gian.
 3. **Câu hỏi nghiên cứu**: RQ1–RQ5 (mỗi câu một dòng), kèm bảng nối mỗi câu với thí nghiệm và độ đo.
 4. **Phương pháp**: pipeline 6 khâu (có MatchGate); thang mô hình M0–M5 và I0–I2, mỗi mô hình kèm lý do chọn; CV trên Train, product-group CV; Dev chỉ để hiệu chỉnh; Test dùng một lần; đánh giá ba tầng.
-5. **Sản phẩm**: dashboard báo cáo sản phẩm + kiểm tra một review + REST API, triển khai Cloud Run.
+5. **Sản phẩm**: dashboard báo cáo sản phẩm + kiểm tra một review + REST API, triển khai Azure Container Apps theo D-93.
 6. **Kế hoạch và phân công**: các mốc tuần 6, 10, cuối kỳ; vai trò của từng người.
 7. **Rủi ro chính**: SPAM-1 rất hiếm; context có thể chỉ "học thuộc" sản phẩm; mô hình khía cạnh lệch miền; thời gian gán nhãn; quota GPU.
 
@@ -37,7 +37,7 @@ template giảng viên, PDF đã kiểm local và ZIP source. README giữ đố
 yêu cầu, bằng chứng và các giới hạn. Đề này không đặt số trang; không áp giới
 hạn đề cương hoặc gợi ý độ dài báo cáo cuối kỳ. Có artifact không xác nhận đã nộp.
 
-**Tuần 6 (G0 + G1):** bảng kiểm dữ liệu cả hai corpus (hash, số dòng, so với paper/README), các hình EDA trên Train (DATA_SPEC §8, §13.2), phát hiện chồng lấn sản phẩm và chồng lấn UIT-ViSFD, kết quả M0–M3 trên `cv5_row` và `gcv5_product` (Macro-F1 của OOF gộp và F1 từng lớp; mean ± SD qua fold chỉ mô tả theo ML_SPEC §7.3), M1c, IB/I0/I1 trên UIT-ViSD4SA Dev, kết quả vòng hiệu chỉnh gán nhãn và tiến độ gán nhãn tập dev VietTrust-Eval (κ nếu đã xong), thời gian đo được của ba xương sống, ảnh chụp API + trang Kiểm tra một review chạy M1 đã triển khai thử trên Cloud Run, kết quả kiểm tra điều khoản của sàn.
+**Tuần 6 (G0 + G1):** bảng kiểm dữ liệu cả hai corpus (hash, số dòng, so với paper/README), các hình EDA trên Train (DATA_SPEC §8, §13.2), phát hiện chồng lấn sản phẩm và chồng lấn UIT-ViSFD, kết quả M0–M3 trên `cv5_row` và `gcv5_product` (Macro-F1 của OOF gộp và F1 từng lớp; mean ± SD qua fold chỉ mô tả theo ML_SPEC §7.3), M1c, IB/I0/I1 trên UIT-ViSD4SA Dev, kết quả vòng hiệu chỉnh gán nhãn và tiến độ gán nhãn tập dev VietTrust-Eval (κ nếu đã xong), thời gian đo được của ba xương sống, ảnh chụp API + trang Kiểm tra một review chạy M1 đã triển khai thử trên Azure Container Apps, kết quả kiểm tra điều khoản của sàn.
 
 **Tuần 10 (G2):** bảng vòng chọn xương sống (ba xương sống × learning rate) và `B*`, bảng loss study, M4/M5 trên `cv3_row` và `gcv3_product` với 3 seed, đối chứng mô tả xáo, quyết định có promote M5 hay không (theo ML_SPEC §7.4), I2 trên UIT Dev, lựa chọn ReviewInsight runtime và chế độ MatchGate (đã chốt ở G2a), trang Phân tích sản phẩm chạy M1 + I0, bản ghi hai lần chốt (commit hash). Chưa có số Test ở mốc này; tập test VietTrust-Eval được gán nhãn sau G2a (tuần 8–10) nhưng chưa được chấm điểm.
 
@@ -162,5 +162,5 @@ Dự phòng: bật min-instances = 1 trước buổi bảo vệ ít nhất 30 ph
 | Guard có thật sự làm báo cáo tốt hơn? | So sánh P0 (không guard), P1 (guard), P* (oracle) trên VietTrust-Eval test, có khoảng tin cậy; với 30 sản phẩm, khoảng sẽ rộng và nhóm nói rõ |
 | Review nói về sản phẩm khác thì sao? Sao không gọi nó là SPAM-3? | Nó không phải một nhãn của ViSpamReviews (một phần đã rơi vào SPAM-1), và `p_NO` không đo độ khớp; MatchGate là bước riêng, chỉ để riêng khi mâu thuẫn rõ, không đổi nhãn spam. Đo trên nhãn khớp sản phẩm và VietTrust-Swap (stress test, không phải tần suất thật) |
 | Sao MatchGate là luật mà không phải mô hình học? | Không có đủ cặp sản phẩm–review gán nhãn để huấn luyện; luật giải thích được, sửa trên dev, đóng băng trước Test. Mô hình cặp học được để ở hướng phát triển |
-| Vì sao không deploy lên Hugging Face? | Từ 2026 tạo Docker Space cần gói trả phí; Cloud Run có hạn mức miễn phí và scale về 0 |
+| Vì sao không deploy lên Hugging Face? | Từ 2026 tạo Docker Space cần gói trả phí; nhóm chọn Azure for Students theo D-93 và dùng Container Apps với min replica 0 |
 | Dữ liệu có được phép dùng? | Dùng cho nghiên cứu theo README/paper của tác giả; không tái phân phối; mô hình chia sẻ riêng |

@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-14",
+  "source_commit": "92c13fe",
+  "branch": "feature/review-web-cloud-run",
+  "local_only": true,
+  "pytest": {
+    "passed": 542,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "duration_seconds": 126.09,
+    "exit_code": 0,
+    "known_diagnostic": "Windows PyJNIus access violation diagnostic appeared; suite still completed with exit code 0"
+  },
+  "ruff": {
+    "passed": true
+  },
+  "mypy": {
+    "passed": true,
+    "source_files": 85
+  },
+  "dependency_closure_test": "passed",
+  "documentation": {
+    "passed": 958,
+    "failed": 0,
+    "review": "DOC_REVIEW.md"
+  },
+  "user_acceptance": "user_acceptance.json",
+  "docker_smoke": "docker_smoke.json",
+  "docker_http_smoke": "docker_http_smoke.json",
+  "docker_runtime_checks": "docker_runtime_checks.json",
+  "cloud_login": "deferred by Minh",
+  "ci": "not run for local changes",
+  "pushed": false,
+  "group_gates_closed": [],
+  "frontend": {
+    "passed": 10,
+    "failed": 0
+  },
+  "final_diff_check": "passed",
+  "handoff_scan": {
+    "new_files": 30,
+    "new_data_model_or_image_files": [],
+    "private_key_token_pattern_hits": [],
+    "scope": "changed/new text and file names; not full gitleaks"
+  }
+}

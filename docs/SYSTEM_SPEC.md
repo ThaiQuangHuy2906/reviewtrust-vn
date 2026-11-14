@@ -650,9 +650,11 @@ CI (GitHub Actions) runs these checks on each push and each pull request:
 
 ### 9.2 Hosting options
 
+Current selection: Azure Container Apps under D-93. Refer to §11 for the platform differences.
+
 | Option | Cost | Notes |
 |---|---|---|
-| **Google Cloud Run (default)** | Free monthly allowance (180,000 vCPU-s, 360,000 GiB-s, 2 M requests per billing account), then pay-as-you-go | A billing account is necessary. Settings: 2 vCPU, 4 GiB, concurrency 2, request timeout 180 s (above the 120 s batch deadline), min-instances 0 (1 during the defense window), max-instances 2. Image in a private Artifact Registry |
+| **Google Cloud Run (original default, alternative after D-93)** | Free monthly allowance (180,000 vCPU-s, 360,000 GiB-s, 2 M requests per billing account), then pay-as-you-go | A billing account is necessary. Settings: 2 vCPU, 4 GiB, concurrency 2, request timeout 180 s (above the 120 s batch deadline), min-instances 0 (1 during the defense window), max-instances 2. Image in a private Artifact Registry |
 | Hugging Face Spaces (Docker) | Since 2026, a paid plan is necessary to create Docker/Gradio Spaces (official docs) | 2 vCPU / 16 GB CPU Basic after creation. Sleeps when idle |
 | Azure for Students / other credits | Credit-based | Container Apps or App Service with the same image |
 | Local `docker run` + recorded video | Free | Mandatory backup for the defense |
@@ -679,3 +681,12 @@ In the Cloud Run allowance, 2 vCPU × 4 GiB instances can be active for approxim
 - [ ] Wording review: no certainty or accusation language, no product score. Each claim shows its evidence.
 - [ ] Product-page import disabled, or its terms check recorded. No imported review kept or written to logs.
 - [ ] Backup video and local run rehearsed.
+
+## 11. Selected demo host (D-93)
+
+Minh selected Azure Container Apps on 2026-11-14 under the Azure option in §9.2.
+The Cloud Run defaults above remain an alternative. They do not describe the selected Azure deployment.
+Refer to [D-93](../reproducibility/decisions.md#d-93--select-azure-for-the-project-demo) and the [deployment guide](WEB_DEPLOYMENT_VI.md).
+The selected target keeps 2 vCPU, 4 GiB, a private image and zero to two replicas.
+Azure's HTTP scaling threshold is not a hard concurrency limit. Its documented ingress timeout is 240 seconds.
+Application deadlines and queue limits remain unchanged. The public Azure deployment passed real-model HTTP checks. Cloud measurements and limits are recorded in the release evidence.

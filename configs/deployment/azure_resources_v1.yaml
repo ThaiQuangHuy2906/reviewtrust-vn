@@ -1,0 +1,115 @@
+version: b11_azure_resources_v1
+api_versions:
+  environment: '2025-01-01'
+  app: '2025-01-01'
+  budget: '2024-08-01'
+environment:
+  location: malaysiawest
+  tags:
+    product: VietTrust
+    purpose: student-demo
+    owner: Minh
+  properties:
+    appLogsConfiguration:
+      destination: null
+    zoneRedundant: false
+    workloadProfiles:
+    - name: Consumption
+      workloadProfileType: Consumption
+app:
+  location: malaysiawest
+  tags:
+    product: VietTrust
+    purpose: student-demo
+    owner: Minh
+  identity:
+    type: UserAssigned
+    userAssignedIdentities:
+      ? /subscriptions/cf34d9af-681d-49aa-97a2-022b0720bd89/resourceGroups/rg-viettrust-demo/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-viettrust-pull
+      : {}
+  properties:
+    managedEnvironmentId: /subscriptions/cf34d9af-681d-49aa-97a2-022b0720bd89/resourceGroups/rg-viettrust-demo/providers/Microsoft.App/managedEnvironments/env-viettrust-demo
+    workloadProfileName: Consumption
+    configuration:
+      activeRevisionsMode: Single
+      ingress:
+        external: true
+        targetPort: 8080
+        transport: auto
+        allowInsecure: false
+      registries:
+      - server: viettrustminhcf34d9af.azurecr.io
+        identity: /subscriptions/cf34d9af-681d-49aa-97a2-022b0720bd89/resourceGroups/rg-viettrust-demo/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-viettrust-pull
+    template:
+      containers:
+      - name: viettrust
+        image: viettrustminhcf34d9af.azurecr.io/viettrust@sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec
+        resources:
+          cpu: 2
+          memory: 4Gi
+        env:
+        - name: PORT
+          value: '8080'
+        probes:
+        - type: Startup
+          httpGet:
+            path: /readyz
+            port: 8080
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 12
+        - type: Readiness
+          httpGet:
+            path: /readyz
+            port: 8080
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        - type: Liveness
+          httpGet:
+            path: /healthz
+            port: 8080
+            scheme: HTTP
+          periodSeconds: 30
+          timeoutSeconds: 3
+          failureThreshold: 3
+      scale:
+        minReplicas: 0
+        maxReplicas: 2
+        rules:
+        - name: http
+          http:
+            metadata:
+              concurrentRequests: '2'
+budget:
+  properties:
+    category: Cost
+    amount: 10
+    timeGrain: Monthly
+    timePeriod:
+      startDate: '2026-11-01T00:00:00Z'
+      endDate: '2027-11-01T00:00:00Z'
+    notifications:
+      Actual80:
+        enabled: true
+        operator: GreaterThanOrEqualTo
+        threshold: 80
+        thresholdType: Actual
+        contactRoles:
+        - Owner
+      Actual100:
+        enabled: true
+        operator: GreaterThanOrEqualTo
+        threshold: 100
+        thresholdType: Actual
+        contactRoles:
+        - Owner
+      Forecast100:
+        enabled: true
+        operator: GreaterThanOrEqualTo
+        threshold: 100
+        thresholdType: Forecasted
+        contactRoles:
+        - Owner

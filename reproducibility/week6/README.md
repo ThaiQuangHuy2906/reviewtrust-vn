@@ -21,7 +21,7 @@
 ## Việc còn chờ
 
 - [ ] A04 chung còn SV2 độc lập, agreement trước thống nhất và bộ adjudicated. Lượt SV1 đã hoàn tất; không tính nhãn một người là gold chung.
-- [ ] Minh hoàn tất B04/B05 (API/web) và B11 (Cloud Run). Các việc này giữ nguyên chủ sở hữu; B07/B08 đã có bằng chứng merge.
+- [x] B11 đã có URL công khai trên Azure theo D-93, smoke HTTP/model thật qua; startup và giới hạn theo hồ sơ thử. B04 đã merge PR #94; B05 có xác nhận QA local, Goal 4 chưa commit/push. B07/B08 đã có bằng chứng merge. [Hồ sơ thử](../release.md) giữ giới hạn nghiệm thu.
 - [ ] Nhóm nghiệm thu G0/G1 theo hợp đồng và hoàn tất việc nộp B06. Bằng chứng kỹ thuật G0 local không tự thay xác nhận nhóm.
 
 Các bước Huy cần làm nằm trong [hướng dẫn Week 6](../../docs/WEEK6_HUY_VI.md). [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) là đầu mối trạng thái; [báo cáo tiến độ](../../docs/progress/PROGRESS_WEEK6_VI.md) là bản nháp.

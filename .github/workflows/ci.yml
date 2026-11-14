@@ -24,3 +24,8 @@ jobs:
         run: mypy src
       - name: Unit tests
         run: pytest -q -m "not data and not java and not slow and not network"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Frontend behavior tests (no build)
+        run: node --test tests/web/contract.test.mjs tests/web/controller.test.mjs

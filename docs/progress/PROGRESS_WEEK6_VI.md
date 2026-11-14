@@ -105,7 +105,7 @@ Ngày 10/11/2026, lượt A04 của Huy đã nhập từ Excel vào Label Studio
 |---|---|---|
 | Hoàn tất A04 chung | Huy và Minh | Lượt SV1 đã nhập và kiểm đủ; cần SV2 độc lập, agreement trước thống nhất và bộ adjudicated theo lịch Week 7 |
 | B04 | Minh | Đã qua kiểm local bằng test tổng hợp và smoke M1/Java thật; chưa có CI/merge |
-| B05/B11 | Minh | Test web và URL Cloud Run chạy M1 |
+| B05/B11 | Minh | B05 đã có xác nhận QA local; URL Azure chạy M1 qua smoke HTTP/model thật theo D-93; xem PROJECT_STATUS cho bằng chứng |
 | G0/G1 | Nhóm | Xác nhận nghiệm thu theo PROJECT_SPEC §10; không suy ra từ kiểm local |
 | B06 | Nhóm | Bổ sung phần còn thiếu và xác nhận đã nộp |
 

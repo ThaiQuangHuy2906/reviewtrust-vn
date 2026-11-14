@@ -1,0 +1,22 @@
+{
+  "version": "b11_http_smoke_v1",
+  "bundle_id": "e5ca048cedfb",
+  "model_id": "M1_experimental",
+  "calibrated": false,
+  "endpoints": {
+    "/healthz": 200,
+    "/readyz": 200,
+    "/api/v1/model": 200,
+    "/": 200,
+    "/review.html": 200,
+    "/about.html": 200,
+    "/css/app.css": 200,
+    "/js/review.js": 200,
+    "/js/contract.js": 200
+  },
+  "analyze_status": 200,
+  "context_warning": true,
+  "probability_invariants": true,
+  "prediction_values_saved": false,
+  "browser_layout_verified": false
+}

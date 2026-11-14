@@ -1,0 +1,31 @@
+version: b11_azure_container_apps_v1
+status: deployed_http_verified
+decision: D-93
+provider: azure
+service: container_apps
+# Verified with Azure CLI 2.92.0; details in reproducibility/b11/azure_deployment.json.
+subscription_id: cf34d9af-681d-49aa-97a2-022b0720bd89
+resource_group: rg-viettrust-demo
+region: malaysiawest
+environment_name: env-viettrust-demo
+app_name: viettrust-demo
+registry_name: viettrustminhcf34d9af
+image_digest: sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec
+budget_amount: 10
+budget_currency: USD
+plan: Consumption
+cpu: 2
+memory: 4Gi
+min_replicas: 0
+max_replicas: 2
+# Autoscaling target, not an admission/concurrency limit.
+http_scaling_threshold: 2
+port: 8080
+public: true
+readiness_path: /readyz
+liveness_path: /healthz
+proxy_headers: false
+spending_limit_required: true
+url: https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io
+revision: viettrust-demo--latest
+log_destination: null

@@ -646,3 +646,22 @@ Ghi rõ quyền chọn model của Minh theo D-90. Phân biệt model API với 
 ## 38. Gi?i quy?t xung ??t nh?nh API v?i main ? 14/11/2026
 
 Gi? ki?m exporter v? c?ng c? nghi?n c?u c?a main c?ng API ?? ki?m. C?p nh?t tr?ng th?i Git, gi?i th?ch ?nh x? ID theo D-91 v? gi? s? li?u/snapshot c?. Ti?ng Anh m?i l? STE-INSPIRED. Ki?m to?n repo sau t?ch h?p ???c ghi ri?ng, kh?ng thay b?ng ch?ng CI.
+## 39. Goal 4 — web và chuẩn bị container, 14/11/2026
+
+Rà Markdown được Git theo dõi theo phạm vi B05/B11, model và trạng thái bàn giao.
+Đồng bộ tài liệu hiện hành, dẫn runbook thay vì lặp toàn bộ thao tác. Giữ snapshot có ngày,
+hash, protocol, owner và gate. Ghi rõ browser/mobile, Docker và cloud còn chờ.
+Tiếng Việt áp dụng mục 10; tiếng Anh mới trong changelog và D-92 là STE-INSPIRED.
+Không suy ra tuân thủ STE đầy đủ từ lint hoặc validator.
+
+Lượt tiếp ghi xác nhận QA thủ công của Minh, kiểm Docker Linux đã qua và cloud login được Minh để sau.
+Phân biệt startup local với cold start cloud, snapshot RAM với peak RSS, app-file scan với full gitleaks.
+Giữ hồ sơ thất bại JAVA_HOME và snapshot kiểm cũ. Tiếng Anh mới tiếp tục là STE-INSPIRED.
+
+## D-93 — Azure demo selection, 14/11/2026
+
+Đồng bộ nơi triển khai hiện hành sang Azure Container Apps theo lựa chọn của Minh. Giữ lịch sử D-09/D-92 và snapshot kiểm local. Phân biệt đăng ký do người dùng xác nhận với subscription và deployment chưa kiểm. Tiếng Anh mới là STE-INSPIRED; không đổi mô hình, dữ liệu hoặc gate khoa học.
+
+## D-93 — Azure đã deploy, 14/11/2026
+
+Đồng bộ trạng thái theo HTTP/model thật và metadata Azure. Giữ snapshot chuẩn bị riêng, không viết đè bằng chứng local. Dẫn runbook thay vì lặp lệnh cloud; phân biệt budget alert, spending limit và số dư chưa kiểm. Không đổi nghĩa mô hình hoặc gate; tiếng Anh mới là STE-INSPIRED.

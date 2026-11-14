@@ -36,7 +36,7 @@ New checks use new evidence paths; they do not replace frozen reports.
 | `metrics/m1_lowercase_bootstrap_v1.json` | Exploratory B-minus-A percentile intervals from existing OOF, paired by product group. No model refit | `scripts/analyze_m1_lowercase.py`; D-78 |
 | `metrics/m1_case_position_v1.json`, `experiments/m1_case_position_review.md`, `experiments/m1_case_position_validation.json` | D-79: A/B/C Train OOF aggregates, mixed-case stress, C-minus-B cluster intervals and local verification. Private arrays stay ignored | `scripts/run_m1_case_position.py`; [shareable report](../docs/reports/M1_CASE_REPORT_VI.md) |
 | `freeze.md` (planned) | Design-freeze record (ML_SPEC §9) and its commit/tag | ROADMAP N11 |
-| `release.md` (planned) | Deployed image digest, bundle ID, load-test results | ROADMAP R05 |
+| [`release.md`](release.md), `b11/` | B05 manual local acceptance, passing B11 Linux container checks and public Azure deployment under D-93 and passing real-model HTTP checks. Final G5 release measurements remain pending | ROADMAP B05/B11; R05 later |
 
 Archived: the file is in the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26 in `decisions.md`). It is not in the active tree.
 
