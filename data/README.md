@@ -15,6 +15,7 @@ data/
 ├── raw/UIT-ViSD4SA/       # aspect-sentiment corpus, files pinned by SHA-256 (DATA_SPEC §13)
 ├── raw/UIT-ViSFD.zip      # only for the overlap check, never for training (DATA_SPEC §13.3)
 ├── annotations/           # labels of both annotators and the adjudicated sets (private)
+│   ├── imports/           # unchanged received exports, including calibration SV2
 │   └── labelstudio/       # private application database, immutable task bundles, configs and item keys
 ├── external/ViLexNorm/    # ViLexNorm clone (lexicon source only, CC BY-NC-SA 4.0; DATA_SPEC §17)
 ├── external/ViOCD/        # ViOCD files (audited, not used; DATA_SPEC §17)
@@ -82,3 +83,9 @@ Each row is one dataset or one data resource. Paths are relative to `data/`, exc
 The private copies go from one team member to the other through a private channel, for example the private Kaggle dataset of IMPLEMENTATION_PLAN §3.2. Do not commit data to Git, and do not publish it (AGENTS rule 8, DATA_SPEC §11). After you copy a private dataset, compare its SHA-256 with the facts file.
 
 The authors of the two corpora supply them for research use, and the annotations are derived from ViSpamReviews rows. Do not redistribute rows or annotations. Redact phone numbers, URLs, shop names and order codes in all screenshots, figures and slides (DATA_SPEC §11).
+
+Dev adjudication completed on 14 November 2026 (D-93). The private final files are
+`annotations/dev.adjudicated.jsonl`, `annotations/match_dev.adjudicated.jsonl`, and
+`annotations/products_dev.adjudicated.jsonl`. They adopt SV1 by the joint decision
+reported by Huy. Both independent passes remain unchanged. See the
+[adjudication receipt](../reproducibility/agreement/dev_adjudication_20261114.json).

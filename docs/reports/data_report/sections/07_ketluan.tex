@@ -1,34 +1,36 @@
 \section{Discussion and conclusions}
 
-The available data describe the structure and risks of the task.
-ViSpamReviews supplies spam labels and product context. UIT-ViSD4SA supplies
-aspect--polarity pairs and spans. Eval/Swap connect these outputs to product
-relevance, while Live provides a recent observational sample. These datasets
-have different roles and overlap. Their counts cannot simply be added into
-one total of independent reviews.
+The data support distinct parts of the VietTrust study. ViSpamReviews supplies
+spam labels and product context. UIT-ViSD4SA supplies aspect--polarity pairs
+and spans. Eval and Swap support in-domain evaluation, while Live provides
+a recent observational sample. These sets overlap and serve different roles.
+Their counts cannot be added into one total of independent reviews.
 
-Three findings directly affect the research design. First, spam classes and
-aspect pairs have highly unequal support. Future results therefore need label
-support counts alongside aggregate metrics. Second, substantial product and
-description overlap limits generalization from row splits to new products.
-Third, Unicode normalization, length units, and window limits can change
-measurements without changing the apparent text. Each result must identify
-its preprocessing version.
+The analysis identifies three main risks. First, the 211 SPAM-1 examples
+account for only 1.48\% of ViSpamReviews Train. Some UIT aspect--polarity pairs
+have only 18 comments. Aggregate metrics therefore need label support counts.
+Second, about 99.3\% of official Dev/Test reviews share products with Train,
+which limits conclusions about new products. Third, Unicode normalization
+and tokenizer windows affect text measurements and description coverage.
+Each comparison must use consistent preprocessing and length definitions.
 
-The project preserves official membership, splits, and labels. It uses raw
-inputs within the benchmark population and applies versioned light
-normalization. Duplicate rows remain in the benchmark, with leakage checks
-at product-group level. Invalid offsets exclude individual spans from span
-scoring, while comment labels remain intact. Private data remain separate
-from aggregate evidence. This report adds Train statistics for lengths,
-quantiles, variance, metadata, characters, variable relationships, and protected
-n-gram displays. It performs no model training or Test evaluation.
+The study retains official rows, splits, and labels. It controls leakage
+through product groups and fits learned components within each fitting
+partition. Invalid span offsets exclude those spans from evidence scoring,
+while their comment-level labels remain intact. Aggregate figures exclude
+private review text, and term displays protect Eval and Anchor items.
+These controls preserve the benchmark while making its limitations explicit.
 
-Remaining limitations concern corpus and Live representativeness, unestablished
-redistribution rights, pending dev adjudication, and incomplete Eval/Swap test
-and Live/Anchor annotations. The next permitted step is to complete independent
-dev annotation and resolve disagreements under the existing procedure.
-Test annotation and evaluation remain subject to their respective freeze gates.
-Model quality and the value of context require experiments under the registered
-protocol. Completing this Data report does not close a project gate or confirm
-submission.
+Representativeness remains limited. UIT-ViSD4SA covers phone comments, and
+Live is a small sample from one platform. Dev adjudication is complete, but
+annotation of Eval/Swap test and Live/Anchor remains incomplete.
+Public source access also does not establish redistribution rights.
+
+Future work will complete the remaining test and Live/Anchor annotations, then assess
+generalization to products absent from the fitting data. Comparisons between
+review-only and context-aware classifiers will use row splits, product-group
+splits, and shuffled descriptions. These experiments will test whether
+description content helps beyond product or category priors. Evaluation on
+in-domain and recent-review sets will assess transfer across domains and time.
+The present EDA establishes the risks and controls for those tests. It does
+not establish model superiority or a benefit from context.

@@ -13,6 +13,7 @@
 - [x] A03/A04: công cụ agreement và bundle SV1 đã chuẩn bị (calib 50; dev aspect 84, match 168, type 10).
 - [x] A03 hoàn tất: đủ 50 câu SV1 và điểm hai người; Huy xác nhận đã thảo luận khác biệt. SV1 0,883721; SV2 0,827815 với nhãn UIT, đều đạt 0,7. [Báo cáo agreement](../agreement.md) chỉ chứa số tổng hợp.
 - [x] Hồ sơ N02: đã nhận ZIP metadata 17.419 byte, đủ 12 JSON và kiểm registry/config/hash/runtime source. ZIP checkpoint/cache timing là tùy chọn.
+- [x] A04 chung hoàn tất ngày 14/11: Huy xác nhận hai người thống nhất dùng SV1; [bộ adjudicated](../agreement/dev_adjudication_20261114.json) đã kiểm đủ 84/168/10 mục. Giữ hai bộ độc lập và agreement trước thống nhất.
 - [x] A04 SV1 của Huy: nhập Excel vào ba project hiện có, xuất lại và kiểm đủ 84/168/10 JSONL. Giữ nguyên 310 span khớp văn bản gốc. D-76 và `validation.json` mục `a04_excel_import` ghi nguồn, hash và giới hạn.
 - [x] B07/B08 của Minh: đã merge qua PR #90, có IB/I0/I1 trên UIT Dev và kiểm CI.
 - [x] B06: bản nháp báo cáo có số CV và ReviewInsight thật; chưa có xác nhận đã nộp.
@@ -20,13 +21,12 @@
 
 ## Việc còn chờ
 
-- [ ] A04 chung còn SV2 độc lập, agreement trước thống nhất và bộ adjudicated. Lượt SV1 đã hoàn tất; không tính nhãn một người là gold chung.
-- [ ] Minh hoàn tất B04/B05 (API/web) và B11 (Cloud Run). Các việc này giữ nguyên chủ sở hữu; B07/B08 đã có bằng chứng merge.
+- [ ] Minh hoàn tất B05 (web) và B11 (Cloud Run). B04 đã merge qua PR #94 ngày 14/11, các kiểm PR xanh; B07/B08 đã có bằng chứng merge.
 - [ ] Nhóm nghiệm thu G0/G1 theo hợp đồng và hoàn tất việc nộp B06. Bằng chứng kỹ thuật G0 local không tự thay xác nhận nhóm.
 
 Các bước Huy cần làm nằm trong [hướng dẫn Week 6](../../docs/WEEK6_HUY_VI.md). [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) là đầu mối trạng thái; [báo cáo tiến độ](../../docs/progress/PROGRESS_WEEK6_VI.md) là bản nháp.
 
-Phần kỹ thuật riêng của Huy trong Week 6 đã đủ bằng chứng; A03 và lượt A04 của Huy cũng hoàn tất. A04 chung còn agreement và thống nhất sau khi có SV2; B06 chưa có xác nhận đã nộp. D07 được phép sang Week 7; G0/G1 và phần Minh giữ chủ sở hữu, không suy ra hoàn tất từ kết quả của Huy. `synchronization_delivery` trong [validation.json](validation.json) ghi trạng thái commit/push/CI mới nhất; các trường kiểm cũ mô tả snapshot theo ngày.
+Phần kỹ thuật riêng của Huy trong Week 6 đã đủ bằng chứng; A03 và lượt A04 của Huy cũng hoàn tất. Cập nhật 14/11: A04 chung đã đủ SV2, agreement và bộ adjudicated theo xác nhận của nhóm; B06 chưa có xác nhận đã nộp. D07 được phép sang Week 7; G0/G1 và phần Minh giữ chủ sở hữu, không suy ra hoàn tất từ kết quả của Huy. `synchronization_delivery` trong [validation.json](validation.json) ghi trạng thái commit/push/CI của lần bàn giao Week 6; PROJECT_STATUS giữ trạng thái hiện hành.
 
 ## N01 — bằng chứng Kaggle do Huy xuất
 

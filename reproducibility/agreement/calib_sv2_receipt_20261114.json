@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-14",
+  "subset": "calib",
+  "task": "aspect",
+  "annotator": "SV2",
+  "records": 50,
+  "source_path": "data/annotations/imports/calib-ui-export.SV2.json",
+  "source_sha256": "ab6c4784aa5db5ba53a00cf22874d954deeb5542fd98b34d22a527bea17262fd",
+  "normalized_path": "data/annotations/calib.SV2.jsonl",
+  "normalized_sha256": "e3bc17bc5f172c3da32daf4114d2ba7d7352f5fffcca1dfad7dfa4f16e735bf1",
+  "validation_bundle": "data/annotations/labelstudio/calib_validation_20261114.SV2",
+  "bundle_provenance": "Reconstructed from frozen seed-2026 sample, not the original UI bundle.",
+  "offset_unit": "codepoint",
+  "corpus_hash_verification": "passed before import",
+  "agreement_comparison": {
+    "annotation_sha256": true,
+    "annotators": true,
+    "inter_annotator": true,
+    "gold_support": true,
+    "sample_size": true,
+    "additional_round_required": true,
+    "config_sha256": true,
+    "uit_train_sha256": true
+  },
+  "pair_micro_f1": 0.8278145695364238,
+  "pair_assignments": 159,
+  "a04_dev_completion": false,
+  "labels_changed": false
+}

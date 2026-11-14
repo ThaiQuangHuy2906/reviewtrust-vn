@@ -22,10 +22,10 @@ Description lengths and metadata are weighted by review rows. Products with
 more reviews therefore contribute more observations.
 These statistics do not give each product equal weight.
 
-\textbf{Origin of the statistics.} The team computed the supplementary Train
-statistics from the verified corpus files and existing preprocessing cache.
+\textbf{Origin of the statistics.} On 13 November 2026, the team computed supplementary Train
+statistics from the verified corpus files and preprocessing cache.
 Tables and figures identify their populations, units, and transformations.
-Previously recorded audits are explicitly identified when cited.
+The 23--24 October structural audits supply the cross-split comparisons.
 The accompanying source package maps every result to reproducible evidence.
 No new EDA on held-out labels was performed for this report.
 
@@ -116,7 +116,7 @@ Every class has a long tail in Figure~\ref{fig:lengths}.
 Differences in concentration do not make length a labeling rule.
 Repeated descriptions also make the peaks depend on product composition.
 This analysis motivates window-coverage reporting. It does not establish that
-M5 outperforms M4.
+a context-aware classifier outperforms a review-only classifier.
 
 After v2 normalization, tone normalization, and RDR segmentation, VSP reviews
 have mean/median lengths of 26.06/20 RDR units, with a range of 1--214.
@@ -128,7 +128,7 @@ These measurements use the verified project cache, not the authors'
 \code{clean_tokenized_comment} column.
 
 \label{sec:tokens}
-\textbf{Tokens and coverage.} A previously recorded input audit measured all
+\textbf{Tokens and coverage.} The input audit of 13 November 2026 measured all
 14,284 Train rows with each pinned tokenizer, without fitting a model.
 Table~\ref{tab:tokens} reproduces those measurements.
 This report did not rerun backbone experiments.
@@ -157,7 +157,9 @@ Each review has content tokens, a usable description, and a valid category.
 This condition does not assess semantic relevance or predictive value.
 Nor does it ensure complete coverage. ViSoBERT leaves descriptions partially
 uncovered in 3,184/14,284 rows (22.29\%). A smaller token count alone does not
-select a backbone. Model selection remains part of the registered ML protocol.
+select a backbone. The backbone comparison uses out-of-fold macro-F1 on Train, with all learned
+components fitted inside each fold. Token counts alone cannot establish
+classification quality.
 
 \subsection{Platforms, categories, products, and metadata}
 
@@ -186,7 +188,7 @@ At product level, the 14,284 reviews belong to 1,684 product keys.
 Reviews per product have mean 8.48, median 9, variance 11.88, and range 1--17.
 The quartiles are $Q_1=7$ and $Q_3=11$, giving $IQR=4$.
 No product exceeds the Tukey fences under this measure.
-The earlier count of 1,716 products refers to the full raw population,
+The acquisition audit counted 1,716 products across the full raw population,
 not Train. The count of 1,637 refers to description-linked product groups,
 not distinct products.
 
@@ -224,7 +226,7 @@ UIT Train has 24,771 spans but only 22,627 distinct comment-level pair
 assignments. Repeated spans with the same tag in one comment contribute only
 one pair assignment. Pairs per comment have mean 2.91, median 3, variance 2.26,
 and range 0--10. The quartiles are $Q_1=2$ and $Q_3=4$, giving $IQR=2$.
-The earlier audit identified 515 comments with multiple polarities for one
+The 23 October corpus audit identified 515 Train comments with multiple polarities for one
 aspect. The task therefore cannot impose one polarity per aspect.
 
 \begin{figure}[H]
@@ -289,7 +291,7 @@ VIF is the diagonal of the inverse Pearson correlation matrix of these
 \emph{four log-transformed variables}. This equals regressing each variable
 on the other three with an intercept. It diagnoses redundancy between length
 measures, not a spam prediction model. We do not apply VIF to the entire TF-IDF
-space or change registered features from this diagnostic.
+space or use this diagnostic alone to select model features.
 
 Longer descriptions offer more opportunities to contain review 5-grams.
 The coefficient of 0.473 warns that copy containment depends partly on length.
@@ -315,7 +317,7 @@ The v2 transformation changes 3,119 strings (21.84\%) without creating an
 empty row. Another 56 rows contain no letters after v2, but remain valid
 candidates for emoji or numeric content. Raw C0/C1 controls occur in 2,423
 reviews when whitespace is included. Excluding whitespace from the control
-definition gives zero, consistent with the earlier audit.
+definition gives zero, consistent with the 24 October structural audit.
 
 Copy containment is the share of distinct review character 5-grams that
 also occur in the description, after lowercasing and whitespace collapse:
@@ -356,7 +358,8 @@ cross-validation, and a shuffled-description control.
 \subsection{Frequent words and n-grams in the display subset}
 
 The display analysis uses 13,731 Train rows after excluding all 386 Eval
-and 167 Anchor rows through the current protection manifests.
+and 167 Anchor rows. These exclusions keep the displayed terms from revealing
+items reserved for independent annotation.
 Class counts are 10,142/200/1,027/2,362.
 The full Train population is not the denominator for this figure.
 The display pipeline uses the segmentation cache, masks product names and

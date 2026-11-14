@@ -13,7 +13,7 @@ in either corpus.
 \subsection{Automated checks and known issues}
 
 \begin{longtable}{@{}P{3.1cm}P{5.2cm}P{6.8cm}@{}}
-\caption{Quality issues from our recorded corpus audits and supplementary Train analysis. Held-out counts reuse earlier structural audits, without new label EDA.}\label{tab:quality}\\
+\caption{Quality issues from the 23--24 October 2026 corpus audits and the 13 November Train analysis. Held-out counts describe structure and overlap, without new label EDA.}\label{tab:quality}\\
 \toprule
 Issue/criterion & Evidence and population & Impact and treatment\\
 \midrule
@@ -41,7 +41,7 @@ Duplicate definitions affect counts. Lowercasing before comparison gives
 119 VSP Train rows in 54 groups. The supplementary case-preserving key gives
 38 rows in 17 groups. These are different measurements.
 For exact Train--Dev/Test overlap in \bench{}, case-preserving counts are 5/6,
-while lowercase counts are 13/36. The earlier count of 7 Test matches belongs
+while lowercase counts are 13/36. The 23 October audit count of 7 Test matches belongs
 to \raw{}, not the 6 matches in \bench{}.
 Keeping definitions explicit prevents such differences from suggesting that
 the data changed.
@@ -57,18 +57,42 @@ This is a leakage safeguard, not EDA evidence that context improves prediction.
 
 \subsection{Manual checks, annotation, and remaining coverage gaps}
 
-The two annotators completed calibration on 50 UIT Train comments.
+The two annotators completed calibration on 50 UIT Train comments,
+sampled with seed 2026 under annotation guideline version 3.3.0.
+This exercise checks consistency in aspect annotation, separately from
+probability calibration of a model.
 Against corpus gold, pair micro-F1 was 0.8837 for Huy and 0.8278 for Minh.
 Between annotators, polarity sets matched in 129/142 cases where both
 identified the aspect (90.85\%). Nine label pairs have undefined kappa because
 of insufficient variation. They are not assigned a kappa of 1.
+The 14 November check of Minh's supplied export reproduced all 50 normalized
+annotation records and the previously recorded agreement results.
 These results describe annotator calibration on one sample. They measure
 neither model accuracy nor an upper bound on performance.
 
-The dev annotation record currently supports completion of Huy's work:
-84 aspect items, 168 mixed natural/swapped relevance pairs, and 10 product types.
-Minh's independent pass, agreement measurement, and adjudication remain pending.
-One annotator's completion does not establish a final gold set.
+Both dev annotation passes were available for comparison on 14 November:
+84 aspect items, 168 natural/swapped relevance pairs, and 10 product types
+for each annotator. The supplied aspect JSON and JSONL records agree exactly.
+All items match the fixed sample, schemas, and valid raw-text offsets.
+These checks establish file consistency, not independent proof of blind annotation.
+
+Before adjudication, the annotators assigned identical pair sets to 59/84 reviews (70.24\%).
+Including evidence-span boundaries reduces exact matches to 30/84 reviews.
+Polarity sets match in 179/190 shared aspect instances (94.21\%).
+Aspect-presence kappa ranges from 0.6557 to 1.0000. Nine of the 30 pair-level
+kappa values are unavailable because an annotator lacks positive or negative examples.
+For relevance, labels match in 122/168 pairs (72.62\%), with Cohen's
+$\kappa=0.5554$. Separate kappa values are 0.2133 for the 84 natural pairs
+and 0.5560 for the 84 swapped pairs. These subsets have different label mixes.
+Product types agree for all 10 products.
+
+On 14 November, Huy confirmed that both annotators had agreed to adopt his
+dev annotations. The final set retains his labels and spans for all 84 reviews,
+168 relevance pairs, and 10 product types. Separate final files passed schema,
+sample, and offset checks. Both independent passes remain unchanged. The
+25 pair-set differences, 54 differences including spans, and 46 relevance
+disagreements describe agreement before adjudication, not unresolved items.
+These counts use different units and must not be added together.
 The full Eval sample contains only four SPAM-1 reviews among its 386 reviews.
 This limited support restricts separate analysis of the rare class.
 

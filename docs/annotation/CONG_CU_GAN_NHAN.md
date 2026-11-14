@@ -115,7 +115,9 @@ Nếu xuất một lượt mới sau khi áp dụng bản gọn, dùng chính bu
 
 ## 3. Chuẩn bị calib và dev
 
-**Cập nhật Week 6, 10/11/2026:** calib SV1 đã nhập đủ 50 câu; [agreement](../../reproducibility/agreement.md) ghi cả hai người đạt ngưỡng F1 với nhãn UIT. Huy xác nhận đã thảo luận khác biệt, A03 hoàn tất. Lượt dev A04 của Huy đã nhập từ Excel vào Label Studio và kiểm đủ 84/168/10 bản ghi; A04 chung còn SV2, agreement và thống nhất. [Hướng dẫn Week 6 mục 2–3](../WEEK6_HUY_VI.md#2-huy-tự-hoàn-thành-a03) ghi đường dẫn và lệnh. Công cụ vẫn dừng pending nếu thiếu một trong hai bộ nhãn.
+**Đối chiếu 14/11/2026:** file Minh gửi đã lưu ở `data/annotations/imports/calib-ui-export.SV2.json`. Import đủ 50 nhãn vào `data/annotations/calib.SV2.jsonl`; SHA-256 và toàn bộ agreement khớp hồ sơ A03. Bundle kiểm tra được tái tạo từ mẫu cố định, không phải bundle UI gốc. [Biên nhận](../../reproducibility/agreement/calib_sv2_receipt_20261114.json) ghi giới hạn và hash. File calib không chứa lượt dev A04. Sau đó Huy gửi thêm bốn file dev của Minh; đã kiểm đủ 84/168/10, aspect JSON và JSONL khớp nhau. [Agreement dev](../../reproducibility/agreement/dev_20261114.json) đã tính trước thống nhất. Sau đó Huy xác nhận hai người chọn bộ SV1; đã lưu riêng và kiểm bộ adjudicated, A04 hoàn tất theo [D-93](../../reproducibility/agreement/dev_adjudication_20261114.json). Các file nguồn nằm nguyên byte trong `data/annotations/imports/`, JSONL dùng làm việc nằm ở `data/annotations/`.
+
+**Cập nhật Week 6, 10/11/2026:** calib SV1 đã nhập đủ 50 câu; [agreement](../../reproducibility/agreement.md) ghi cả hai người đạt ngưỡng F1 với nhãn UIT. Huy xác nhận đã thảo luận khác biệt, A03 hoàn tất. Lượt dev A04 của Huy đã nhập từ Excel vào Label Studio và kiểm đủ 84/168/10 bản ghi. Tại mốc 10/11, A04 chung còn SV2, agreement và thống nhất; bản cập nhật 14/11 phía trên thay trạng thái này. [Hướng dẫn Week 6 mục 2–3](../WEEK6_HUY_VI.md#2-huy-tự-hoàn-thành-a03) ghi đường dẫn và lệnh. Công cụ vẫn dừng pending nếu thiếu một trong hai bộ nhãn.
 
 Các lệnh dưới chỉ chuẩn bị mục gán nhãn; không tính là đã thực hiện A03/A04:
 

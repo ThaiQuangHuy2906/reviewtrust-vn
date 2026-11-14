@@ -9,6 +9,6 @@ match:
 live:
   shuffle_seed: 2030
 completed:
-  eval_dev: false
+  eval_dev: true
   eval_test: false
   live_anchor: false

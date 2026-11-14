@@ -23,19 +23,19 @@ Source $\rightarrow$ standard field & Type and unit & Meaning, validity, and rol
 \bottomrule
 \endfoot
 \code{comment} $\rightarrow$ \code{review_text} & Unicode string. Length in code points. & Required, nonempty raw review. Input to ReviewGuard and ReviewInsight.\\
-\code{description} $\rightarrow$ \code{product_description} & Unicode string & Raw description for M5 context. Train has zero empty cells. Runtime input can be missing.\\
+\code{description} $\rightarrow$ \code{product_description} & Unicode string & Raw description for the context-aware classifier. Train has zero empty cells. Runtime input can be missing.\\
 \code{category} $\rightarrow$ \code{product_category} & Category string & Context input with 12 corpus values. Models map an unseen category to an unknown value.\\
 \code{spam_label} $\rightarrow$ \code{label} & Integer 0--3 & Four-class target. The loader checks its range and preserves the source label.\\
 \code{label} $\rightarrow$ \code{label_binary} & Integer 0--1 & Audit field: 1 if \code{spam_label} exceeds 0, otherwise 0. No separate binary model is trained.\\
 \code{link} $\rightarrow$ \code{product_key} & Private string & Removes the query and surrounding whitespace. Identifies products for audits/grouping, not model input.\\
 \code{link} $\rightarrow$ \code{platform} & Shopee/Tiki enum & Derived from the domain. Audit only, not a ReviewGuard input.\\
-\code{categories} $\rightarrow$ \code{product_category_path} & List of strings & Parsed with \code{ast.literal_eval}, then checked for list/string types. Used only in registered ablations.\\
+\code{categories} $\rightarrow$ \code{product_category_path} & List of strings & Parsed with \code{ast.literal_eval}, then checked for list/string types. Excluded from the primary model inputs.\\
 \code{product_name} & Unicode string & Supports audits, MatchGate, and annotation tools. Not a primary ReviewGuard input.\\
 \code{rating} & Integer, 1--5 stars & Ordinal descriptive metadata. It is neither sentiment nor a spam label.\\
 \code{num_sold} & Integer $\geq0$, source-reported sales & Descriptive metadata. Scale and meaning can differ by platform. Not a ReviewGuard input.\\
 \code{num_review} & Integer $\geq0$, source-reported reviews & Platform total, not the number sampled into this corpus. Descriptive/audit use only.\\
 File/position $\rightarrow$ \code{split}, \code{row_id} & Enum and private string & Fixed split and a row ID based on split plus zero-based file position. Content hashes do not serve as row IDs.\\
-\code{clean_*} (6 columns) & Author-processed strings & Excluded from project inputs. The registered author-reproduction exception is outside this report.\\
+\code{clean_*} (6 columns) & Author-processed strings & Excluded from project inputs. Reproduction of the authors' model recipe is outside this report.\\
 \end{longtable}
 
 UIT JSONL has two top-level fields: \code{text}, a comment string, and
@@ -52,7 +52,8 @@ and copy containment are project derivatives rather than raw columns.
 A \code{product_group} is a connected component of product keys linked by
 shared descriptions after NFC normalization and whitespace collapse.
 A product key identifies one product, while a group can contain several products.
-This frozen grouping rule is distinct from \code{project_light_v2}.
+This grouping rule differs from the text-normalization pipeline
+\code{project_light_v2} (Section~\ref{sec:preprocess}).
 Replacing its normalization would change the fixed fold assignments.
 
 \subsection{File organization and public/private boundaries}
@@ -73,8 +74,9 @@ data/                         # private
 configs/                      # versioned YAML rules and resources
 reproducibility/              # aggregate facts and evidence
   data_report/                # supplementary report statistics
-docs/reports/data_report/     # LaTeX, bibliography, figures
-output/                       # final PDF and source ZIP
+docs/reports/data_report/     # final PDF, LaTeX, figures, source ZIP
+docs/course/                  # assignment and course requirements
+tmp/                          # disposable build and render files
 \end{lstlisting}
 
 Hashes identify file bytes. Commits identify source revisions, while manifests

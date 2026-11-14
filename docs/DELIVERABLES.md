@@ -31,7 +31,7 @@ Bản LaTeX theo mẫu FIT-HCMUS và PDF (tiếng Việt và tiếng Anh) đã c
 
 ## 3. Báo cáo tiến độ
 
-**Báo cáo về dữ liệu theo đề riêng `ml-data.pdf`:** bản chính ở
+**Báo cáo về dữ liệu theo đề riêng `docs/course/ml-data.pdf`:** bản chính ở
 [reports/data_report/](reports/data_report/README.md), gồm source LaTeX tiếng Anh theo
 template giảng viên, PDF đã kiểm local và ZIP source. README giữ đối chiếu từng
 yêu cầu, bằng chứng và các giới hạn. Đề này không đặt số trang; không áp giới

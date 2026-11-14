@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — 2026-11-14 (joint dev adjudication)
+
+- Recorded Huy's confirmation that both annotators agreed to adopt SV1 for dev. Created and validated separate private adjudicated files for 84 aspect records, 168 match records and 10 product types. Preserved independent annotations and pre-adjudication agreement.
+- Marked A04 complete and `completed.eval_dev=true`, with evidence in D-93. Updated current guides, project status and the Data report. Test and Live/Anchor completion flags remain false.
+
+## Unreleased — 2026-11-14 (Data report revision and organization)
+
+- Revised the English Data report from Minh's feedback: clarified research terms, dates and populations; removed internal task instructions and the unrelated lowercase experiment. Preserved numerical aggregates and scientific constraints.
+- Moved the final PDF and source ZIP beside the LaTeX source under `docs/reports/data_report/`, and the assignment into `docs/course/`. Removed superseded report build intermediates after verification.
+- Stored the supplied calibration export privately, recovered all 50 SV2 annotations and reproduced the earlier annotation hash and agreement. Validated the four additional dev files, matched aspect UI/JSONL records and calculated agreement before adjudication. A04 now awaits human adjudication.
+- Verified PR #94 merge and successful PR checks; synchronized current status without claiming web deployment, submission or gate completion.
+
 ## Unreleased — 2026-11-14 (review API branch integration)
 
 - Resolved conflicts with main while retaining strict model export checks, shared experimental loading, API safeguards and both verified model paths.

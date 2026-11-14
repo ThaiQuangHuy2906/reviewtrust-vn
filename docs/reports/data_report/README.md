@@ -1,8 +1,9 @@
 # VietTrust Data Report (English)
 
 The canonical source is `main.tex`. From the repository root, the deliverables are
-`output/pdf/VietTrust_Data_Report.pdf` and `output/VietTrust_Data_Report_LaTeX.zip`.
-The report reflects evidence available on 13 November 2026. It addresses `ml-data.pdf`,
+[VietTrust_Data_Report.pdf](VietTrust_Data_Report.pdf) and
+[VietTrust_Data_Report_LaTeX.zip](VietTrust_Data_Report_LaTeX.zip), beside the source in `docs/reports/data_report/`.
+The report reflects evidence checked on 14 November 2026. It addresses `docs/course/ml-data.pdf`,
 not the proposal or the final project report. Writing classification: **STE-INSPIRED**.
 
 The PDF is written for a reader without repository access. It cites public papers and
@@ -17,7 +18,7 @@ smaller bibliography and historical scientific statements were not imported.
 
 ## 1. Assignment coverage
 
-Both text and all three rendered pages of `ml-data.pdf` were reviewed. It sets no page
+Both text and all three rendered pages of `docs/course/ml-data.pdf` were reviewed. It sets no page
 limit. API, scraping, survey, image and audio examples apply only when relevant.
 The assignment controls content; the pinned instructor template controls presentation;
 project specifications and verified evidence control scientific statements.
@@ -30,7 +31,7 @@ project specifications and verified evidence control scientific statements.
 | Surveys and Google Forms | 2.3 | Not applicable: none were conducted; no invented acquisition method |
 | Steps, tools and formats | 2.1, 2.3, 3 | Loaders, fingerprint and collector code; Git/ZIP/CSV/JSONL/JSON/Parquet |
 | Noise, duplicates and missing data | 4, 5 | DATA_AUDIT and supplementary Train measurements; benchmark rows retained |
-| Normalization, conversion and consistency | 3.1, 4 | PREPROCESSING_VI and loader/normalization/segmentation code; experimental M1 profiles separated |
+| Normalization, conversion and consistency | 3.1, 4 | PREPROCESSING_VI and loader/normalization/segmentation code; standard normalization distinguished from display-only lowercasing |
 | Quality criteria, automatic and manual checks | 5 | Hash/schema/offset checks; agreement/calib.json; annotation status in PROJECT_STATUS |
 | Directory structure, storage and management | 3.2 | Actual local structure and data/README; immutable/derived and public/private boundaries |
 | Sample count, attribute count, missing rates | 2, 3, 6.1 | DATA_FACTS, INSIGHT_DATA_FACTS and train_statistics.json |
@@ -95,7 +96,7 @@ Configuration is `configs/data_report_v1.yaml`; reusable logic is in
 all source hashes and the D05 cache. It opens only Train labels. Byte checks of Dev/Test
 are not label analysis. The D05 cache includes UIT Dev, but the report looks up Train keys only.
 
-The English revision reuses the exact aggregate JSON from the earlier report; it does
+The current revision reuses the exact aggregate JSON computed on 13 November; it does
 not rerun corpus analysis. Its SHA-256 remains
 `cd578b6899c290aadba84407829d62b3a14d48479504631b6c4c31fb74b7cb5d`.
 The figure generator `src/reviewtrust/data/report_figures.py` reads aggregates only.
@@ -119,7 +120,7 @@ an additional row below identifies it.
 | Extra source counts and candidate pools | `TIKI_EXTRA_V1_FACTS.json`, `TGDD_EXTRA_V1_FACTS.json`, `HOANGHA_EXTRA_V1_FACTS.json`, `SHOPEE_EXTRA_V1_FACTS.json`; `docs/data/DATASET_CARDS.md` section for VietTrust-Extra |
 | Table 5, schemas; Table 6 and Section 4, preprocessing illustrations/transformations | `src/reviewtrust/data/vispam.py`, `visd4sa.py`; `src/reviewtrust/text/normalize.py`, `segment.py`; DATA_SPEC and PREPROCESSING_VI; `data_report/train_statistics.json`: `vispam.source_columns`, `raw_columns`, `uit.source_fields`, `required_empty`, `metadata` |
 | Table 7, quality and overlap | `DATA_AUDIT.json`: `integrity`, `duplicates`, `visd4sa_spans`, `products`; `DATA_FACTS.json`: `product_groups`, `paper_population_product_overlap_with_train`; `INSIGHT_DATA_FACTS.json`: `visd4sa_invalid_span_offsets`, `visd4sa_visfd_overlap`, `visd4sa_vispam_exact_text_overlap`; `data_report/train_statistics.json`: `vispam.quality`, `uit.quality` |
-| Annotation calibration and remaining work | `agreement/calib.json`: `sample_size`, `annotators`, `inter_annotator.polarity_set_exact_match`; `agreement.md`; `docs/PROJECT_STATUS.md`; no row-level annotations displayed |
+| Annotation calibration and remaining work | `agreement/calib.json`: `sample_size`, `annotators`, `inter_annotator.polarity_set_exact_match`; `agreement.md`; `agreement/calib_sv2_receipt_20261114.json`; `agreement/dev_20261114.json`; `docs/PROJECT_STATUS.md`; no row-level annotations displayed |
 | Table 8, class counts and shares | `data_report/train_statistics.json`: `vispam.class_counts`, `rows`; checked against `DATA_FACTS.json.counts_paper_population.train` |
 | Tables 9-10, raw lengths; segmented and normalized lengths | `data_report/train_statistics.json`: `vispam.lengths`, `uit.lengths`; definitions in `method`; character, whitespace and RDR units remain distinct |
 | Figure 1, raw length histograms | Same aggregate: `vispam.length_histograms`; 30 fixed-width bins per text field, class-specific denominators |
@@ -145,84 +146,49 @@ rows. Product names and contact patterns are masked before counting. Only aggreg
 that passed a manual privacy review are displayed. No review rows, row IDs, product keys,
 annotations or predictions are exported. Preprocessing examples are authored illustrations.
 
-## 4. Verification and limitations
+## 4. Current revision and verification
 
-The course name, instructor, class, members and emails were checked against the proposal
-source and English PDF. The course is MACHINE LEARNING; no course code is recorded.
-No submission deadline or acceptance date is invented.
+The 14 November revision addresses Minh's two screenshots. The report explains model
+roles in plain language, removes the unrelated case/weight experiment, and replaces
+internal workflow terms with explicit research methods. Its conclusion states data
+limitations and future experiments. Schemas, storage, hashes, preprocessing versions,
+privacy controls and numerical tables remain part of the report.
 
-Verification completed on 14 November 2026; evidence cutoff remains 13 November.
-Local environment: Windows, Python 3.11.9, MiKTeX 26.5 (XeTeX 4.18; BibTeX 4.2),
-Poppler 25.07.0. Useful PDF inspection commands:
+The supplied SV2 export contains the 50-comment calibration pass. Import with code-point
+offsets reproduces the exact annotation hash in `reproducibility/agreement/calib.json`.
+All checked agreement fields also match. The reconstructed validation bundle verifies
+the frozen sample and spans, but does not establish the original UI configuration.
+The receipt is `reproducibility/agreement/calib_sv2_receipt_20261114.json`.
+Raw exports and normalized labels remain private under `data/annotations/`.
+The four subsequently supplied dev files were also validated: 84 aspect records,
+168 relevance pairs and 10 product types. The aspect UI export and supplied JSONL
+match exactly. `reproducibility/agreement/dev_20261114.json` records agreement before
+adjudication, complete supports and input hashes. It also distinguishes label-set
+differences from evidence-span differences. Both independent passes remain unchanged.
+Huy then confirmed that he and Minh agreed to use SV1 for the final dev labels.
+`reproducibility/agreement/dev_adjudication_20261114.json` records this decision
+and validation of the three private final files. Only their annotator field changes.
+The report distinguishes agreement before adjudication from the final team decision.
 
-```text
-pdfinfo main.pdf
-pdffonts main.pdf
-pdftoppm -png -scale-to 1500 main.pdf page
-```
+The current build, numerical review, page inspection, source-package check and repository
+checks are recorded in `reproducibility/data_report/adjudication_20261114.json`.
+Build and page-render intermediates belong in `tmp/`. Final PDF and source ZIP belong
+here. The assignment is in `docs/course/ml-data.pdf`.
 
-| Check | Result |
-|---|---|
-| Corpus integrity before the original supplementary computation | All 3 archives, 6 CSV members and 3 JSONL files matched registered hashes; existing loader checked cache/folds |
-| Independent aggregate reproduction | Earlier fresh-output reproduction exactly matched; English revision preserves that aggregate byte-for-byte |
-| Numerical, source and resource audit | See `reproducibility/data_report/validation_en.json`; aggregate-only checks, no new corpus reads |
-| XeLaTeX / BibTeX / XeLaTeX / XeLaTeX | Successful; six public references, all cited; no final warning, missing glyph, unresolved reference, overfull or underfull box |
-| PDF geometry and fonts | 30 A4 pages, 595.28 x 841.89 pt; Times New Roman and Consolas embedded; no silent body-font substitution |
-| Visual inspection | Each of the 30 final rendered pages inspected individually, including 14 tables, four figures, cover, contents and references |
-| `ruff check .` | Passed |
-| `mypy src` | Passed, 74 source files |
-| `pytest` | 457 passed, 3 skipped in 130.65 seconds; exit code 0 |
-| `python -I scripts/validate_docs.py .` | 970 passed, 0 failed; record in `reproducibility/data_report/docs_validation_en.json` |
-| Extracted source ZIP | 19 source/resource files; fresh-directory rebuild and page-image/text comparison recorded in `validation_en.json` |
+Earlier records retain their original scope, paths and hashes:
 
-Three tokenizer tests skip because `.cache/d05-tokenizers/` is unavailable. PyJNIus prints
-a Windows access-violation diagnostic during JVM initialization, after which tests continue
-and pass. This pre-existing behavior is recorded in `reproducibility/d05/README.md` and
-Week 7 records; this report revision does not fix or conceal it. All checks are local,
-not CI or Overleaf. Overleaf has not been tested.
+- `validation.json` and `docs_validation.json`: original Vietnamese report.
+- `validation_en.json` and `docs_validation_en.json`: initial English report.
+- `review_20261114.json`: earlier publication review, before this revision.
+- `evidence_20261113.json`: consulted-source ledger from that delivery.
+- `revision_20261114.json`: revision before the team confirmed dev adjudication.
+- `evidence_20261114_pre_adjudication.json`: source ledger for that revision.
 
-`review_20261114.json` records the reviewed publication candidate and its scoped checks.
-`validation_en.json` and `docs_validation_en.json` describe the initial English delivery.
-The earlier `validation.json` and `docs_validation.json` remain historical Vietnamese
-snapshots, with their original artifact hashes. The ZIP contains no fonts, corpus,
-row-level labels, checkpoints, virtual environment, secrets, logs or build outputs.
+The current `evidence_provenance.json` identifies the sources consulted for this revision.
+Historical output paths in the earlier records describe their original delivery.
+They are not instructions to recreate competing copies in `output/`.
 
-The Markdown consistency review preserves earlier work and dated records. The report
-changes no scientific contract or runtime behavior. No deviation decision is needed.
-The existing dirty workspace, original assignment, published proposals and historical
-evidence remain intact. The initial English handoff used branch `experiment/m1-lowercase`
-at HEAD `7084b1960b2d8de7564181b868fb7afb0374bd46`, before any report commit or push.
-On 14 November, the user authorized review and GitHub publication. The publication branch
-is `docs/english-data-report`, prepared in an isolated worktree from that HEAD. Its scope
-is this report, its aggregate/statistics code, the cited frozen D07 aggregate, the unchanged
-assignment, and report links in current documents. Unrelated pending workspace edits are
-excluded. Publication is not course submission, a merge into `main`, or a project gate.
-
-The publication review corrected two issues: author names for UIT-ViSD4SA now follow
-the paper PDF, whose author line differs from ACL's exported metadata; the Unicode-quality
-row now explicitly identifies all-split VSP `P_raw`. Counts and statistical values did not
-change. Only PDF pages 15 and 30 changed; the other 28 page images match the initial
-English delivery. The corrected pages were rendered and inspected again.
-
-The provenance ledger identifies the consulted working-tree snapshot. Some consulted
-project documents include unrelated pending edits and therefore differ from the publication
-branch. The publication record lists those differences explicitly; it does not claim that
-all consulted-document hashes identify the base branch. Report code, statistics, template,
-figures and deliverable hashes are checked separately. All earlier validation snapshots
-retain their original dates, scope and hashes.
-
-Some consulted-file hash differences come only from checkout line endings. The publication
-record distinguishes those from content differences; it does not rewrite historical facts.
-Fresh publication checks passed: 85 report checks; exact regeneration of all four figures;
-30/30 page images and text identical after extracting and rebuilding the ZIP. Workspace
-checks passed with 457 tests and 3 skips. The isolated branch passed 412 tests with 12
-skips because it excludes unrelated new tests and has no private data, Java resources or
-tokenizer cache. Ruff and mypy passed in both trees (74/72 source files); documentation
-validation passed 970/878 checks respectively. These are local results; GitHub Actions
-must be read separately for the pushed commit.
-
-A04 still needs Minh's pass, agreement measurement and adjudication. Eval/Swap test
-annotation awaits G2a; Live/Anchor annotation awaits G2. G0/G1 and later gates retain
-their recorded status. The group should confirm cover details and classroom submission
-conditions before sending the report. These pending project activities do not prevent
-completion of the Data report itself.
+All new report checks are local. They do not establish Overleaf compatibility or course
+submission. A04 is complete from the reported joint decision and validated final files.
+Eval/Swap test annotation awaits G2a; Live/Anchor annotation awaits G2. Current project
+status and owners are maintained in `docs/PROJECT_STATUS.md`.

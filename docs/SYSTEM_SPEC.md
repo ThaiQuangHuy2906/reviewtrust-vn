@@ -41,7 +41,7 @@ The tree describes the target layout, not a file inventory. Refer to PROJECT_STA
 reviewtrust-vn/
 ├── README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md
 ├── .github/                 # CI workflows, pull-request template
-├── docs/                    # specification, PROJECT_GUIDE_VI, ROADMAP, IMPLEMENTATION_PLAN; data/ (dataset cards, data report), figures/ (EDA), annotation/, proposal/, course/, history/, writing/ (English writing policy)
+├── docs/                    # specification, PROJECT_GUIDE_VI, ROADMAP, IMPLEMENTATION_PLAN; data/ (dataset cards), reports/ (reports, PDF and source packages), figures/ (EDA), annotation/, proposal/, course/, history/, writing/ (English writing policy)
 ├── src/reviewtrust/
 │   ├── data/                # loading and hash checks, schema map, product groups, manifests and folds, quality and duplicate audits, Live and Extra collectors (access guard, robots rules), annotation I/O
 │   ├── text/                # normalization, informal lexicon, copy signal, segmentation, windows

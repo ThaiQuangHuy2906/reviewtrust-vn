@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-14",
+  "subset": "dev",
+  "decision": "D-93",
+  "human_confirmation": {
+    "reported_by": "Huy",
+    "participants": [
+      "Huy",
+      "Minh"
+    ],
+    "statement": "Huy confirms that he and Minh agreed to use Huy's version.",
+    "source": "User message in this conversation on 2026-11-14",
+    "item_level_discussion_transcript_supplied": false
+  },
+  "label_origin": "Existing independent SV1 annotations adopted by the team.",
+  "transformation": "Change only annotator from SV1 to adjudicated. Preserve all other field values and record order.",
+  "guideline_version": "3.3.0",
+  "outputs": {
+    "aspect": {
+      "records": 84,
+      "source": "data/annotations/dev.SV1.jsonl",
+      "source_sha256": "40edc73936a51d9055625a3f0ba67f3ae728ffcf21a86a648059cd3b1a848d41",
+      "output": "data/annotations/dev.adjudicated.jsonl",
+      "output_sha256": "d03093b5c8d80821d75d27675b7da8faecc826e6345856b4bb63679e04a1a972",
+      "pair_assignments": 224,
+      "evidence_spans": 310
+    },
+    "match": {
+      "records": 168,
+      "source": "data/annotations/match_dev.SV1.jsonl",
+      "source_sha256": "6e9ecd2d38cceba53d3ea1980000c15986973b4ce8be5c069e64bac0b77e2c7d",
+      "output": "data/annotations/match_dev.adjudicated.jsonl",
+      "output_sha256": "63a514fb04b9bacf84fac749c22d205a838b457939c5c05ad42af72a5c9aa004",
+      "natural_pairs": 84,
+      "swapped_pairs": 84
+    },
+    "type": {
+      "records": 10,
+      "source": "data/annotations/products_dev.SV1.jsonl",
+      "source_sha256": "a6cc8b107af266e7bd52199d2ea982292f99fb6ac032c6c173c18c30c1df236f",
+      "output": "data/annotations/products_dev.adjudicated.jsonl",
+      "output_sha256": "c7f906242d4670d903a78b7508c9ee910d8c58323aa74a1e58403e929bcb985d"
+    }
+  },
+  "independent_source_sha256": {
+    "dev.SV1.jsonl": "40edc73936a51d9055625a3f0ba67f3ae728ffcf21a86a648059cd3b1a848d41",
+    "dev.SV2.jsonl": "11e989a48103ca87c867e9b8af043dffaf90384f427e41487edd6de6c7ca32e7",
+    "match_dev.SV1.jsonl": "6e9ecd2d38cceba53d3ea1980000c15986973b4ce8be5c069e64bac0b77e2c7d",
+    "match_dev.SV2.jsonl": "61843847c831c47b9d241b74adf476e6acfd00aaeeca7051b93571357e71f485",
+    "products_dev.SV1.jsonl": "a6cc8b107af266e7bd52199d2ea982292f99fb6ac032c6c173c18c30c1df236f",
+    "products_dev.SV2.jsonl": "c6adaa6ab3de6b28466b03c86cc8fe6791e994b11c93b70a852590d85f355464"
+  },
+  "pre_adjudication_agreement": {
+    "path": "reproducibility/agreement/dev_20261114.json",
+    "sha256": "390c5a3c0d4f4ccd84df867834ec6be263f19c75ef569a8de3b3a010a409287d",
+    "preserved": true
+  },
+  "checks": {
+    "corpus_and_frozen_manifests_verified": true,
+    "complete_unique_coverage": true,
+    "schemas_labels_and_raw_offsets_valid": true,
+    "record_order_and_values_preserved_except_annotator": true,
+    "written_records_roundtrip": true,
+    "independent_sources_unchanged": true,
+    "private_outputs_ignored_by_git": true
+  },
+  "annotation_config": {
+    "path": "configs/annotation.yaml",
+    "sha256_before": "702c3b4f3137d956b0f55a81a9e8c9d98fd3a8a797ec448e9554d3f71abe9231",
+    "sha256_after": "f59f5bf93cbed10d8cee484f079ab9bd0611be4f86378eb6792b3a5297259bc0",
+    "completed": {
+      "eval_dev": true,
+      "eval_test": false,
+      "live_anchor": false
+    }
+  },
+  "a04_complete": true,
+  "completion_basis": "Reported joint human adjudication and validated separate final files.",
+  "test_annotation_opened": false,
+  "model_predictions_used": false,
+  "model_scoring_performed": false,
+  "limits": [
+    "No new agreement score is inferred from adopting one pass.",
+    "Technical checks do not independently establish semantic correctness or the original blind annotation conditions."
+  ]
+}

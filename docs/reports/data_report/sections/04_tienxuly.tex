@@ -2,8 +2,9 @@
 \label{sec:preprocess}
 \subsection{Standard pipeline and information retention}
 
-The standard profile, \code{project_light_v2}, applies the same transformation
-during training and serving. It first decodes HTML entities once through
+The versioned text-normalization pipeline, \code{project_light_v2}, applies
+the same transformation during training and serving.
+We refer to it below as the normalization pipeline. It first decodes HTML entities once through
 \code{html.unescape}, then applies Unicode NFC normalization.
 Next, it converts Unicode whitespace to spaces, collapses consecutive spaces,
 and trims both ends. Finally, it removes remaining C0/C1 control characters.
@@ -28,8 +29,11 @@ Such a record is not automatically corrupt.
 
 \subsection{Word segmentation, tokens, and evidence mapping}
 
-After light normalization, PhoBERT and the M1/M2 word n-gram branches apply the
-registered tone-placement table, then RDRSegmenter. The pinned resources use
+After light normalization, PhoBERT and the word n-gram branches of the linear
+classifiers apply a fixed Vietnamese tone-placement table, then RDRSegmenter.
+The linear classifiers use TF-IDF features with logistic regression or a
+linear support-vector machine. Tone placement follows the same fixed mapping
+in training and serving. The pinned resources use
 \code{py_vncorenlp==0.1.4}, JAR 1.2, and hashed lexicon/model files.
 The accompanying reproduction records preserve the exact resource revision.
 VnCoreNLP supplies the Vietnamese segmentation tool~\cite{vncorenlp}.
@@ -75,13 +79,6 @@ Illustrative input & Normalized output\\
 \end{tabularx}
 \end{table}
 
-Experimental M1 variants use separate lowercase policies. Variant C lowercases
-the word branch before tone normalization and segmentation.
-The character branch and display text retain their registered behavior.
-This experiment does not change the standard profile for M1/M2, the segmentation
-cache, ReviewInsight, or the backbone pipelines. Report statistics use the
-standard profile. A case/weight experiment is not a general cleaning rule.
-
 \subsection{Missing values, type conversion, and unusual records}
 
 CSV loading uses \code{keep_default_na=False}. Thus, strings such as ``NA'' do
@@ -95,7 +92,7 @@ These checks do not modify or interpolate metadata.
 A review that becomes empty causes an error rather than silent removal from
 the benchmark. Neither corpus has such Train cases in the report checks.
 At runtime, a missing or unusable description selects the review-only branch
-with a warning. An M5 execution failure remains an error, not a silent fallback.
+with a warning. A failure of the context-aware classifier remains an error.
 Duplicate rows are detected and counted, but official rows, labels, and splits
 remain intact. Product-group checks and overlap reporting control leakage
 without rewriting the benchmark.
