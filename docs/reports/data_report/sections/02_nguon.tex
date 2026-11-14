@@ -91,13 +91,14 @@ reviews. Human annotation must still determine MISMATCH.
 \centering
 \caption{Derived sets and team annotation status on 14 November 2026. A test subset is part of the evaluation design, not evidence of completed evaluation.}
 \label{tab:annotation}
+\small\setstretch{1.1}
 \begin{tabularx}{\linewidth}{P{3.0cm}P{4.2cm}Y}
 \toprule
 Set & Size and unit & Recorded status\\
 \midrule
-Eval dev & 84 reviews, 10 products & Both passes validated. Agreement measured before joint adjudication. Final dev labels validated.\\
-Eval test & 302 reviews, 30 products & Sampling complete. Annotation follows fixing the aspect models and relevance rules.\\
-Swap dev/test & 84/302 swapped pairs & Dev: 168 natural/swapped pairs adjudicated and validated. Test awaits fixing the aspect models and relevance rules.\\
+Eval dev & 84 reviews, 10 products & Both passes validated. Agreement measured before joint adjudication. Final dev labels validated.\\\addlinespace[4pt]
+Eval test & 302 reviews, 30 products & Sampling complete. Annotation follows fixing the aspect models and relevance rules.\\\addlinespace[4pt]
+Swap dev/test & 84/302 swapped pairs & Dev: 168 natural/swapped pairs adjudicated and validated. Test awaits fixing the aspect models and relevance rules.\\\addlinespace[4pt]
 Anchor & 167 Train reviews, 97 products & Sampling complete. Annotation joins the Live pass after fixing the spam models and preprocessing.\\
 \bottomrule
 \end{tabularx}
@@ -149,12 +150,13 @@ copies. Public facts contain counts, dates, and hashes only.
 \centering
 \caption{Completed Live collection runs. Review counts refer to records retained in each run. Team spam annotation is not yet complete.}
 \label{tab:live}
+\small\setstretch{1.1}
 \begin{tabularx}{\linewidth}{P{1.0cm}P{2.5cm}rrrY}
 \toprule
 Run & Date & Requests & Products & Reviews & Outcome\\
 \midrule
-v1 & 23 Oct 2026 & 87 & 16 & 178 & Four phones/tablets short of the quota.\\
-v2 & 24 Oct 2026 & 13 & 0 & 0 & A separate rule extended the time window to 2024. No eligible records.\\
+v1 & 23 Oct 2026 & 87 & 16 & 178 & Four phones/tablets short of the quota.\\\addlinespace[4pt]
+v2 & 24 Oct 2026 & 13 & 0 & 0 & A separate rule extended the time window to 2024. No eligible records.\\\addlinespace[4pt]
 v3 & 24 Oct 2026 & 34 & 4 & 37 & Added one computer and three accessories under v1 conditions.\\
 \bottomrule
 \end{tabularx}

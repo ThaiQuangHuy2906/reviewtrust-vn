@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-11-14 (Data report layout)
+
+- Removed decorative section rules through a report-local override. Added separation between prose-table rows and kept numeric-table typography unchanged.
+- Improved long-table pagination, kept the directory tree on one page, and adjusted figure placement. Separated figure titles from method notes and shortened the display-method and interpretation paragraphs without changing scientific meaning.
+- Rebuilt the PDF and source ZIP. Recorded layout verification separately from the PR #96 evidence and preserved the original template, figure data, statistics and private annotations.
+
 ## Unreleased — 2026-11-14 (joint dev adjudication)
 
 - Recorded Huy's confirmation that both annotators agreed to adopt SV1 for dev. Created and validated separate private adjudicated files for 84 aspect records, 168 match records and 10 product types. Preserved independent annotations and pre-adjudication agreement.

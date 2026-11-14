@@ -20,7 +20,7 @@ smaller bibliography and historical scientific statements were not imported.
 
 Both text and all three rendered pages of `docs/course/ml-data.pdf` were reviewed. It sets no page
 limit. API, scraping, survey, image and audio examples apply only when relevant.
-The assignment controls content; the pinned instructor template controls presentation;
+The assignment controls content; the pinned instructor template supplies the base presentation, with local adaptations authorized in D-97;
 project specifications and verified evidence control scientific statements.
 
 | Assignment requirement | Report section | Evidence and treatment |
@@ -75,7 +75,9 @@ All presentation adaptations are local to `main.tex` or the report sections:
 - English cover, contents, captions, references, header and footer labels preserve the original layout and colors.
 - The unrecorded course code is omitted with a local patch; no example code is substituted. Member emails occupy separate lines.
 - `fix-cm` resolves the reproducible 13 pt math-font size warning. Mathematics retains the template's Computer Modern family; body text and figures use Times New Roman.
-- `longtable` repeats headings for the schema and quality tables. Needspace and widow/orphan penalties protect headings and paragraph ends. EDA tables/figures use fixed placement to avoid a nearly empty float-continuation page.
+- Section headings have no decorative rule. Their font, color and numbering remain unchanged.
+- Prose tables use the template small font, 4 pt between rows, single spacing in long tables and 1.1 spacing in short tables. Numeric tables retain their previous typography. `longtable` repeats column headings. Needspace protects headings and the beginning of the quality table; the directory tree stays on one page.
+- Figures can move near their discussion. Float limits prevent isolated small figures, and the n-gram figure uses 74% of the text width. Short figure titles and separate method notes preserve all denominators and caveats. The conclusion starts on a new page.
 - Contents show top-level sections. Identifiers and URLs can break at separators; emergency line stretch is 2 em. No body-font, margin or line-spacing reduction, or negative spacing, was added to compress pages.
 
 ## 3. Evidence and reproduction
@@ -170,9 +172,12 @@ Huy then confirmed that he and Minh agreed to use SV1 for the final dev labels.
 and validation of the three private final files. Only their annotator field changes.
 The report distinguishes agreement before adjudication from the final team decision.
 
-The current build, numerical review, page inspection, source-package check and repository
-checks are recorded in `reproducibility/data_report/publication_20261114.json`.
-The publication integrates main PR #95. Current identifiers are D-94 for report
+The current layout build, content review, page inspection, source-package check and repository
+checks are recorded in `reproducibility/data_report/layout_20261114.json`.
+The preceding numerical and adjudication verification is recorded in
+`reproducibility/data_report/publication_20261114.json`; that delivery was merged in PR #96.
+The D-97 layout revision has 29 pages, including the cover and contents. It preserves the scientific results and private annotations.
+The preceding publication integrated main PR #95. Current identifiers are D-94 for report
 organization and D-95 for dev adjudication. Earlier report/adjudication snapshots
 retain D-92/D-93; D-96 records this mapping. The current provenance ledger uses
 Git blob bytes so hashes can be checked on Windows and Linux.
@@ -188,6 +193,7 @@ Earlier records retain their original scope, paths and hashes:
 - `revision_20261114.json`: revision before the team confirmed dev adjudication.
 - `adjudication_20261114.json`: local verification before GitHub publication.
 - `evidence_20261114_pre_adjudication.json`: source ledger for that revision.
+- `evidence_20261114_pre_layout.json`: source ledger from PR #96, before the layout changes.
 
 The current `evidence_provenance.json` identifies the sources consulted for this revision.
 Historical output paths in the earlier records describe their original delivery.

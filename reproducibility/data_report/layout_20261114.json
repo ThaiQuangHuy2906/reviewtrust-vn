@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-14",
+  "decision": "D-97",
+  "base_commit": "e70c821e7e37339a84936dc2048024272a48cf66",
+  "scope": "Report layout only, with concise wording of two display paragraphs preserving scientific meaning.",
+  "authorization": "Huy requested all discussed layout fixes and publication to main; use a PR under CONTRIBUTING.",
+  "branch": "docs/data-report-layout",
+  "previous_evidence": "reproducibility/data_report/publication_20261114.json",
+  "previous_source_ledger": "reproducibility/data_report/evidence_20261114_pre_layout.json",
+  "page_count": 29,
+  "previous_page_count": 31,
+  "table_count": 14,
+  "figure_count": 4,
+  "artifact_sha256": {
+    "docs/reports/data_report/VietTrust_Data_Report.pdf": "90f8f7e1b52a4f91c9b7cc5f88cdd945a1b829fb724e91d8cecfc0036fd25cd0",
+    "docs/reports/data_report/VietTrust_Data_Report_LaTeX.zip": "0ac48707bf076ada473dd8c065d29858d007664cd362ff1ca1d40c3c12b74753",
+    "docs/reports/data_report/evidence_provenance.json": "ee1fe4d8b9d6197a679a072c47d70818a91d7d6222c3c8c7a40e019bfbfdc9ce",
+    "reproducibility/data_report/train_statistics.json": "cd578b6899c290aadba84407829d62b3a14d48479504631b6c4c31fb74b7cb5d"
+  },
+  "source_package": {
+    "files": [
+      "main.tex",
+      "fit_hcmus.sty",
+      "references.bib",
+      "README.md",
+      "template_provenance.json",
+      "evidence_provenance.json",
+      "sections/01_gioithieu.tex",
+      "sections/02_nguon.tex",
+      "sections/03_quanly.tex",
+      "sections/04_tienxuly.tex",
+      "sections/05_chatluong.tex",
+      "sections/06_eda.tex",
+      "sections/07_ketluan.tex",
+      "figures/aspect_polarity.pdf",
+      "figures/categories.pdf",
+      "figures/figure_provenance.json",
+      "figures/hcmus_logo.png",
+      "figures/lengths.pdf",
+      "figures/ngrams.pdf"
+    ],
+    "file_count": 19,
+    "fresh_build": "passed",
+    "text_match": true,
+    "page_images_match": 29,
+    "sha256": "0ac48707bf076ada473dd8c065d29858d007664cd362ff1ca1d40c3c12b74753"
+  },
+  "integrity_checks": {
+    "01_gioithieu_content_identical_after_layout_normalization": true,
+    "02_nguon_content_identical_after_layout_normalization": true,
+    "03_quanly_content_identical_after_layout_normalization": true,
+    "04_tienxuly_content_identical_after_layout_normalization": true,
+    "05_chatluong_content_identical_after_layout_normalization": true,
+    "eda_before_display_text_and_numbers_identical": true,
+    "display_all_numeric_literals_preserved": true,
+    "display_figure_caption_and_notes_preserved": true,
+    "07_ketluan_content_identical_after_layout_normalization": true,
+    "unchanged_fit_hcmus.sty": true,
+    "unchanged_references.bib": true,
+    "unchanged_template_provenance.json": true,
+    "unchanged_figures/aspect_polarity.pdf": true,
+    "unchanged_figures/categories.pdf": true,
+    "unchanged_figures/figure_provenance.json": true,
+    "unchanged_figures/hcmus_logo.png": true,
+    "unchanged_figures/lengths.pdf": true,
+    "unchanged_figures/ngrams.pdf": true,
+    "train_statistics_unchanged": true,
+    "private_independent_annotation_hashes_preserved": true,
+    "private_adjudicated_annotation_hashes_preserved": true,
+    "latex_no_layout_font_or_reference_warnings": true,
+    "pdf_29_pages": true,
+    "canonical_pdf_matches_build": true,
+    "all_14_tables_present": true,
+    "all_4_figures_present": true,
+    "source_ledger_matches_staged_git_bytes": true
+  },
+  "visual_review": {
+    "pages_inspected": 29,
+    "prose_tables": "Rows separated by 4 pt; short tables use 1.1 spacing, long tables single spacing, with the template small font. Numeric tables unchanged.",
+    "quality_table_printed_pages": [
+      12,
+      13
+    ],
+    "directory_tree_printed_page": 9,
+    "ngram_display_printed_page": 25,
+    "conclusion_printed_page": 26,
+    "observations": "No section decoration rules, clipped text, overlapping elements, isolated table header/footer or pages with only trailing lines. Figure data and labels remain legible.",
+    "scope": "Local PDF rendering; not an Overleaf or course acceptance check."
+  },
+  "editorial_review": {
+    "sections_1_to_5_and_7": "Text identical after removing presentation-only commands.",
+    "section_6_before_display": "Text, captions, method notes and numbers identical after layout normalization.",
+    "display_paragraphs": "Shorter wording retains population and four class counts, exclusions, segmentation and masking, occurrence threshold, manual privacy review, display-only lowercasing, occurrence examples, and limits on generalization and lexicon editing."
+  },
+  "local_checks": {
+    "ruff": {
+      "exit_code": 0,
+      "seconds": 0.18
+    },
+    "mypy": {
+      "exit_code": 0,
+      "seconds": 3.95
+    },
+    "pytest": {
+      "exit_code": 0,
+      "seconds": 128.73
+    }
+  },
+  "pytest_summary": {
+    "passed": 539,
+    "skipped": 3,
+    "warnings": 1,
+    "seconds": 126.58,
+    "limits": "Existing optional-resource skips and Starlette httpx deprecation warning."
+  },
+  "markdown_review": {
+    "tracked_files": 67,
+    "updated": [
+      "CHANGELOG.md",
+      "README.md",
+      "docs/PROJECT_STATUS.md",
+      "docs/ROADMAP.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/reports/data_report/README.md",
+      "reproducibility/decisions.md",
+      "reproducibility/README.md"
+    ],
+    "historical_records_preserved": true
+  },
+  "documentation_check": {
+    "command": "python -I scripts/validate_docs.py .",
+    "passed": 1082,
+    "failed": 0
+  },
+  "publication_boundary": "This receipt records local preparation. PR and Actions record subsequent CI and merge.",
+  "private_labels_published": false,
+  "scientific_gates_changed": false
+}
