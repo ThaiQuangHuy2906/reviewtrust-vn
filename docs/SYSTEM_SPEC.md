@@ -140,6 +140,10 @@ Response (illustrative values, not model results):
 
 The API returns probabilities at full float precision. The UI rounds them for display.
 
+**B04 M1 smoke exception (D-88).** M1 has no backbone tokenizer, Transformer truncation or description windows. For this API slice, a review is usable when `project_light_v2` leaves at least one code point. The response returns null for unavailable token/window diagnostics and false for `review_truncated`. It returns `M1_UNCALIBRATED_SMOKE`, and it adds `CONTEXT_NOT_USED_M1` when the request supplies context. This exception does not change the final M4/M5 contract.
+
+**B04 C_none selection (D-90, 2026-11-14).** The local API defaults to the pinned D-82 C_none bundle. Its word path lowercases light text before tone normalization and segmentation. Both TF-IDF branches lowercase. Responses identify `M1_experimental`. The model endpoint retains the card stage and adds `case_policy` and `tfidf_lowercase`. The original M1 remains available through startup configuration. Failed startup does not select a fallback. Calibration, Test, benchmark selection and release status remain unchanged. Refer to the [B04 record](../reproducibility/b04/README.md) for artifact identity and checks.
+
 ### 3.2 `POST /api/v1/explain`
 
 This endpoint uses the same request schema. It returns each field of the `analyze` response, plus an `explanation` object:

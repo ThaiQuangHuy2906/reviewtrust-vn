@@ -1,0 +1,22 @@
+{
+  "bundle_id": "9c7d990c280a",
+  "calibration_applied": false,
+  "direct_api_max_absolute_error": 0.0,
+  "endpoints": {
+    "analyze": 200,
+    "docs": 200,
+    "healthz": 200,
+    "model": 200,
+    "readyz": 200
+  },
+  "input": "team-written synthetic sentence; no corpus row",
+  "manifest_sha256": "9c7d990c280a8d2a2a64df807da499b2d678ee77cd5253ceaa222f2ade494066",
+  "model_id": "M1",
+  "prediction_values_saved": false,
+  "preprocessing": "project_light_v2",
+  "probability_invariants": true,
+  "production_release": false,
+  "segmenter": "segmenter_v2",
+  "test_evaluated": false,
+  "version": "b04_smoke_v1"
+}

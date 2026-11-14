@@ -8,6 +8,8 @@
 [Hướng dẫn Week 7](WEEK7_HUY_VI.md) ghi cách dùng D07/N03 hiện có.
 Các bước bên dưới mô tả phạm vi triển khai, không chứng minh task đã hoàn thành.
 
+B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 đã qua kiểm local ngày 10/11. Phần web/Cloud Run và xác nhận nộp B06 còn chờ. D-77 ghi tích hợp hai nhánh và giữ nguyên giao thức khoa học.
+
 [README Data report](reports/data_report/README.md) giữ bảng đối chiếu đề
 `ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh
 facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo.
@@ -232,7 +234,7 @@ Bảng này giữ giao diện đích cho cả các tuần sau. D07 và N03 có c
 | MatchGate | `aggregation/relevance.py` | `load_product_types(path)`; `target_type(name, description, types)`; `match_review(review_light, aspects, target, types) -> MatchResult(status, reason, evidence)` | PROJECT_SPEC §6.2, ML_SPEC §17.7 |
 | Tổng hợp | `aggregation/aggregate.py` | `aggregate_v1(reviews, m_min=2) -> Report` (nhận định, cảnh báo, bằng chứng); `check_report_invariants(report)` | PROJECT_SPEC §6.3, SYSTEM_SPEC §4 |
 | Báo cáo sản phẩm | `product/report.py` | `ProductReportService.build(product, reviews) -> dict` (gọi ReviewGuard → định tuyến → ReviewInsight → MatchGate → tổng hợp) | SYSTEM_SPEC §1, §3.8 |
-| Phục vụ | `serving/app.py`, `serving/schemas.py`, `serving/errors.py`, `serving/bundle.py`, `serving/inference.py`, `serving/ratelimit.py`, `serving/importer.py` | `create_app(bundle_dir=None) -> FastAPI` (mặc định đọc thư mục bundle từ biến môi trường `VIETTRUST_BUNDLE`); mô hình Pydantic `extra="forbid"`; `load_bundle(path)` kiểm SHA-256; `InferenceService.predict(...)`; `import_product(url)` (sau cờ tính năng) | SYSTEM_SPEC §2–§7 |
+| Phục vụ | `serving/app.py`, `serving/schemas.py`, `serving/errors.py`, `serving/bundle.py`, `serving/inference.py`, `serving/ratelimit.py`, `serving/importer.py` | `create_app(bundle_dir=None) -> FastAPI` (ưu tiên argument, rồi `VIETTRUST_BUNDLE`, rồi `configs/serving/model_v1.yaml` theo D-90); mô hình Pydantic `extra="forbid"`; `load_bundle(path)` kiểm SHA-256; `InferenceService.predict(...)`; `import_product(url)` (sau cờ tính năng) | SYSTEM_SPEC §2–§7 |
 
 Đường dẫn trong bảng tính từ `src/reviewtrust/`.
 
@@ -544,8 +546,16 @@ Chạy mô hình cổ điển tốt nhất và M1c (với `C` đã chọn cho M1
 
 #### B04 · API đầu tiên với M1 · SV2 · TT
 
+**Cập nhật 14/11/2026 (D-90):** API local mặc định dùng C_none đã bàn giao, `model_id=M1_experimental`. Giữ M1 gốc để đối chiếu. Cấu hình, thứ tự tiền xử lý, hash, kiểm parity và lệnh khởi động nằm trong [hồ sơ B04](../reproducibility/b04/README.md). Không thay giao thức chọn baseline hoặc gate khoa học.
+
+**Rà bàn giao Goal 3 ngày 14/11:** sửa log gán nhầm lỗi đầu vào 422 thành lỗi suy luận 500; 420 test qua, smoke C_none/Java và uvicorn thật qua. B04 hoàn thành phạm vi backend local, cho phép chuyển B05. Hồ sơ B04 ghi giới hạn, người phụ trách và các việc CI/merge/gate còn chờ.
+
+**Hoàn thành kiểm local 10/11/2026 (D-88):** code và test API đã triển khai. Smoke với bundle M1 thật và Java thật đạt readiness, năm endpoint trả 200 và parity trực tiếp/API có sai số tuyệt đối lớn nhất 0. [Hồ sơ B04](../reproducibility/b04/README.md) ghi hash và giới hạn. Chưa có CI/merge, frontend hoặc Cloud Run.
+
+**Rà lại theo D-89:** đã bổ sung quản lý worker khi hủy request hoặc timeout, thu hồi lỗi nền, dọn sau warm-up lỗi và test server uvicorn thật. Lệnh local dùng YAML logging, tắt access log và proxy headers; xem [hướng dẫn chạy duy nhất trong README](../README.md#run-the-local-b04-m1-api-on-powershell). Graceful shutdown chờ worker native kết thúc; host hoặc người vận hành phải dừng tiến trình nếu JVM treo vĩnh viễn.
+
 1. `serving/schemas.py`: mô hình Pydantic v2 `extra="forbid"`, kiểu chặt, giới hạn độ dài theo **code point** (SYSTEM_SPEC §3.1).
-2. `serving/app.py`: `create_app(bundle_dir=None)` (đọc `VIETTRUST_BUNDLE` khi không truyền); kiểm kích thước thân yêu cầu **trước khi** parse; từ chối khóa JSON trùng (dùng `object_pairs_hook`), thân không phải UTF-8; định dạng lỗi SYSTEM_SPEC §3.7 (thông điệp tiếng Việt, không lặp lại văn bản người dùng).
+2. `serving/app.py`: `create_app(bundle_dir=None)` (ưu tiên argument, rồi `VIETTRUST_BUNDLE`, rồi cấu hình mặc định D-90); kiểm kích thước thân yêu cầu **trước khi** parse; từ chối khóa JSON trùng (dùng `object_pairs_hook`), thân không phải UTF-8; định dạng lỗi SYSTEM_SPEC §3.7 (thông điệp tiếng Việt, không lặp lại văn bản người dùng).
 3. `aggregation/decision.py`: `decision_state` và `check_probability_invariants` theo PROJECT_SPEC §6.1 và SYSTEM_SPEC §4; test đủ sáu fixture của bảng SYSTEM_SPEC §4.
 4. `serving/bundle.py` bản tạm: nạp M1 từ `.npy` + `vocabulary.json` (`allow_pickle=False`), kiểm SHA-256 theo `manifest.json`.
 5. Endpoint `/api/v1/analyze`, `/api/v1/model`, `/healthz`, `/readyz` (`readyz` = 200 chỉ sau khi kiểm hash và chạy thử một câu tổng hợp). Giới hạn tốc độ và header bảo mật SYSTEM_SPEC §6. Log không chứa văn bản.
@@ -561,7 +571,7 @@ PROJECT_SPEC §6.1.
 Viết serving/{schemas,app,errors,bundle,inference,ratelimit}.py và aggregation/decision.py theo bảng 4.2.
 Mô hình tạm là M1 (xác suất 4 lớp) nạp từ bundle thư mục, kiểm SHA-256 từng tệp với manifest.json.
 Kiểm kích thước body trước khi parse; json.loads với object_pairs_hook từ chối khóa trùng; độ dài theo code point.
-Phản hồi /analyze đúng các trường của ví dụ SYSTEM_SPEC §3.1 (model_id="M1", inference_mode="review_only").
+Phản hồi /analyze theo SYSTEM_SPEC §3.1 và ngoại lệ D-90: model_id lấy từ card đã kiểm (M1 hoặc M1_experimental), inference_mode="review_only".
 Test bằng FastAPI TestClient và một bundle giả nhỏ tạo trong test. Không log văn bản yêu cầu.
 ```
 
@@ -999,9 +1009,9 @@ python -X utf8 -I scripts/validate_docs.py .     # kiểm tài liệu
 python -X utf8 -I scripts/make_folds.py data/raw/vispamdetection <thư-mục-tạm> <thư-mục-tạm>/folds.md   # D04 (nhóm tự viết lại): chỉ ghi ra thư mục tạm, so hash với reproducibility/folds.md; không ghi vào data/manifests/
 python -X utf8 -I scripts/data_audit.py ...      # đã lưu trữ ở tag archive/pre-rollback-e13f25d (audit, EDA, kho Extra); lệnh đầy đủ ở docs/data/DATA_UPGRADE_VI.md §15, §17
 python -m build                             # tạo wheel cho Kaggle
-VIETTRUST_BUNDLE=models/bundles/<id> uvicorn --factory reviewtrust.serving.app:create_app --reload   # chạy API local (bash)
-# PowerShell: $env:VIETTRUST_BUNDLE="models/bundles/<id>"; uvicorn --factory reviewtrust.serving.app:create_app --reload
 ```
+
+Chạy API B04 bằng [lệnh PowerShell đã kiểm trong README](../README.md#run-the-local-b04-m1-api-on-powershell). Lệnh này chọn bundle M1 hiện hành và áp dụng cấu hình log/proxy của D-89.
 
 ### 9.2 Chỉ mục việc theo tuần
 

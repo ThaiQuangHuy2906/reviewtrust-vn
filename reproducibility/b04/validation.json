@@ -1,0 +1,117 @@
+{
+  "branch": "feature/m1-review-api",
+  "bundle": {
+    "bundle_id": "9c7d990c280a",
+    "manifest_sha256": "9c7d990c280a8d2a2a64df807da499b2d678ee77cd5253ceaa222f2ade494066",
+    "model_id": "M1",
+    "production_release": false,
+    "test_evaluated": false
+  },
+  "checks": {
+    "docs": {
+      "command": ".venv\\Scripts\\python.exe -I scripts/validate_docs.py .",
+      "failed": 0,
+      "passed": 717,
+      "status": "passed"
+    },
+    "focused_pytest": {
+      "command": ".venv\\Scripts\\python.exe -m pytest -q tests/test_serving_api.py tests/test_serving_bundle.py tests/test_serving_ratelimit.py tests/test_serving_server.py tests/test_classical_bundle.py tests/test_decision.py",
+      "passed": 70,
+      "status": "passed"
+    },
+    "mypy": {
+      "command": ".venv\\Scripts\\python.exe -m mypy src",
+      "files": 71,
+      "status": "passed"
+    },
+    "pytest": {
+      "command": ".venv\\Scripts\\python.exe -m pytest -q",
+      "passed": 412,
+      "skipped": 0,
+      "status": "passed",
+      "warning": "FastAPI TestClient reports the upstream Starlette httpx deprecation warning."
+    },
+    "ruff": {
+      "command": ".venv\\Scripts\\python.exe -m ruff check .",
+      "status": "passed"
+    },
+    "uvicorn": {
+      "access_log_absent": true,
+      "analyze": 200,
+      "docs": 200,
+      "docs_same_origin": true,
+      "docs_script": 200,
+      "healthz": 200,
+      "logging_config": "configs/serving/logging_v1.yaml",
+      "metadata_log_present": true,
+      "model": 200,
+      "proxy_headers": false,
+      "real_m1_and_java_rechecked": true,
+      "readyz": 200,
+      "server_stopped": true,
+      "status": "passed"
+    }
+  },
+  "date": "2026-11-10",
+  "documentation_review": {
+    "content_review_complete": true,
+    "tracked_markdown_files": 45,
+    "updated_current_files": [
+      "CHANGELOG.md",
+      "README.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/PROJECT_GUIDE_VI.md",
+      "docs/PROJECT_SPEC.md",
+      "docs/PROJECT_STATUS.md",
+      "docs/ROADMAP.md",
+      "docs/SYSTEM_SPEC.md",
+      "docs/WEEK6_HUY_VI.md",
+      "docs/progress/PROGRESS_WEEK6_VI.md",
+      "reproducibility/decisions.md"
+    ]
+  },
+  "environment": {
+    "fastapi": "0.162.0",
+    "numpy": "2.4.6",
+    "pydantic": "2.14.2",
+    "python": "3.11.18",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.17.1",
+    "uvicorn": "0.54.0"
+  },
+  "git_head_before_changes": "8cdd426d4d96b111947b6310d7d91e6b923fa99a",
+  "integration": {
+    "direct_api_max_absolute_error": 0.0,
+    "endpoints_passed": 5,
+    "prediction_values_saved": false,
+    "real_java": true,
+    "real_m1_bundle": true,
+    "synthetic_input_only": true
+  },
+  "known_diagnostics": [
+    "The existing pinned PyJNIus runtime prints a Windows access-violation diagnostic during pytest initialization and still exits successfully; D-66 and D-73 record this behavior."
+  ],
+  "review_fixes": {
+    "decision": "D-79",
+    "cancellation_keeps_capacity_until_worker_finishes": true,
+    "late_exceptions_retrieved_without_private_details": true,
+    "warmup_failure_and_timeout_cleanup_tested": true,
+    "shutdown_waits_for_native_workers": true,
+    "deep_json_returns_malformed_json": true,
+    "unmatched_path_and_query_not_logged": true,
+    "uvicorn_forwarded_headers_cannot_split_local_peer_bucket": true,
+    "native_hang_requires_operator_or_host_process_termination": true
+  },
+  "scope": {
+    "b04_local_complete": true,
+    "ci_verified": false,
+    "cloud_run_complete": false,
+    "committed": false,
+    "frontend_complete": false,
+    "g1_accepted": false,
+    "merged": false,
+    "pr_opened": false,
+    "pushed": false
+  },
+  "version": "b04_validation_v3"
+}

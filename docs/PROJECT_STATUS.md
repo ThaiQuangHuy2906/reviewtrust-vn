@@ -10,6 +10,8 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 
 ## 1. Kết quả và bằng chứng
 
+**API của Minh:** nhánh `feature/m1-review-api` có commit `9702c8a` đã khớp remote khi kiểm local. API C_none, bundle `e5ca048cedfb`, đã qua kiểm tích hợp Java và parity. Lượt này tích hợp `origin/main` tại `99e2fed` vào nhánh feature, chưa tạo merge commit hoặc push kết quả. [Hồ sơ API](../reproducibility/b04/README.md) giữ kiểm và giới hạn. Không suy ra G1 hoặc deployment.
+
 | Phần việc | Kết quả đã có | Bằng chứng và giới hạn |
 |---|---|---|
 | Data report — 13/11/2026 | Báo cáo tiếng Anh bằng LaTeX theo đề `ml-data.pdf`, PDF và ZIP source tái biên dịch local | [Bản chính và kiểm tra](reports/data_report/README.md). README giữ truy vết bằng chứng nội bộ; EDA bổ sung chỉ dùng Train. Không xác nhận đã nộp, không đóng A04 hoặc G0/G1 |
@@ -29,8 +31,8 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 ## 2. Xác nhận của người dùng, Git và kiểm local
 
 Huy cho phép coi phần tích hợp C_none của Minh đã chốt trong phiên 13/11. Đây là
-xác nhận phạm vi tích hợp experimental. Checkout chưa có mã API/web để kiểm độc
-lập và chưa nhận URL công khai. Không suy ra G1 hoặc một lần deploy từ xác nhận này.
+xác nhận phạm vi tích hợp experimental. Nhận định chưa có mã API trong snapshot
+của Huy đã được bổ sung bằng commit API của Minh phía trên; frontend và URL công khai vẫn chưa có bằng chứng. Không suy ra G1 hoặc deployment.
 
 Ngày 14/11, Huy cho phép đưa toàn bộ công việc còn lại và Data report vào `main`.
 Lần tích hợp này gồm D-78–D-86, công cụ tái lập và báo cáo tiếng Anh đã rà soát.

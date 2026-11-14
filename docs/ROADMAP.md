@@ -1,5 +1,7 @@
 # Lộ trình thực hiện VietTrust
 
+**Cập nhật B04 ngày 14/11/2026:** C_none là model mặc định của API local theo D-90. M1 gốc vẫn được giữ để đối chiếu. [Hồ sơ B04](../reproducibility/b04/README.md) ghi kiểm tích hợp thật và giới hạn; CI, merge và gate nhóm còn chờ.
+
 **Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 13/11/2026.
 
 Tài liệu này giữ mã việc, phân công, mức và điều kiện hoàn thành. Trạng thái kèm
@@ -90,7 +92,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | B01 | **Đã triển khai và kiểm local Week 6 (D-72).** Có metric, calibration, bootstrap, Holm, Wilson và evidence hit; test công thức, biên và tái lập dùng dữ liệu giả. Không dùng Dev thật để fit nhiệt độ trong lượt này | SV1 | TT | Test ML xanh |
 | B02 | **Đã chạy local 07/11/2026.** M0–M3 có pooled OOF và từng fold trên hai manifest năm fold; M2w tốt nhất với `C=0.5`. [Kết quả](../reproducibility/metrics/classical_cv.json); M1 `C=2` đã fit toàn Train cho tích hợp G1 | SV1 | TT | Bảng pooled-OOF + per-fold |
 | B03 | **Đã chạy local 07/11/2026.** M2w và M1c có OOF trên `cv3_row` và `gcv3_product`; M1c dùng `C=2` của M1. Dự đoán giữ riêng tư, bảng tổng hợp ở hồ sơ B02 | SV1 | TT | Có dự đoán OOF để so cặp với M4/M5 |
-| B04 | `src/reviewtrust/serving/`: FastAPI `/analyze`, `/model`, `/healthz`, `/readyz` với M1; schema strict; lỗi chuẩn | SV2 | TT | Test API xanh |
+| B04 | **Hoàn thành backend local, rà bàn giao 14/11/2026 (D-88, D-89, D-90).** C_none mặc định; 420 test và smoke Java/uvicorn thật qua. Đã sửa log sai cho lỗi đầu vào 422. [Hồ sơ B04](../reproducibility/b04/README.md) ghi giao diện B05, giới hạn shutdown, việc CI/merge và xung đột ID cần xử lý riêng | SV2 | TT | Test API xanh |
 | B05 | `web/`: trang Kiểm tra một review + Giới thiệu, gọi API, trạng thái tải/lỗi | SV2 | TT | Chạy local, dùng được trên điện thoại |
 | B11 | **Triển khai thử sớm** lát cắt M1 (trang Kiểm tra một review) lên Cloud Run bằng Dockerfile tạm, để phát hiện sớm lỗi Java/VnCoreNLP, bộ nhớ, thanh toán | SV2 | TT | URL công khai chạy trước báo cáo tiến độ 1 |
 | B07 | **Đã merge qua PR #90 ngày 09/11/2026, D-70.** IB/I0, khai thác Train và review ledger đầy đủ; lexicon_v3 có hash; I0 Dev micro-F1 0,601036. [Bằng chứng](../reproducibility/insight/README.md) | SV2 | TT | Code/test, lexicon đã rà và điểm IB/I0 Dev đã có |

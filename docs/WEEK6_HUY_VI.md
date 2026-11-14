@@ -1,5 +1,7 @@
 # Week 6 — phần của Huy và cách bàn giao
 
+**Bổ sung bàn giao 14/11/2026:** Minh đã tích hợp bundle C_none từ `VietTrust_C_none_D82_Minh.zip` làm mặc định API local theo D-90. [Hồ sơ B04](../reproducibility/b04/README.md) giữ nhận dạng và kiểm parity. Phần M1 gốc bên dưới là bàn giao Week 6 trước đó, vẫn giữ để đối chiếu. Không cần train lại hoặc thay bundle gốc.
+
 Hướng dẫn này giữ quy trình Week 6 và bằng chứng đã có ngày.
 Dùng [PROJECT_STATUS](PROJECT_STATUS.md) cho trạng thái hiện hành và
 [Week 7](WEEK7_HUY_VI.md) cho bước tiếp theo của Huy.

@@ -1,5 +1,7 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
+**API local từ 14/11/2026:** Minh chọn M1 C_none theo D-90. [Hồ sơ B04](../reproducibility/b04/README.md) ghi bundle, kiểm parity và cách khởi động. M1 gốc và kết quả nghiên cứu giữ nguyên; chưa đổi gate hoặc trạng thái phát hành.
+
 **Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Dành cho:** mọi thành viên.
 
 [PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái có bằng chứng;

@@ -873,6 +873,41 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
   All four controlling specifications, source, tests and training configs are
   unchanged in D-86. Existing dirty work and dated evidence are preserved.
 
+### D-88 — Define the M1-only boundary for the B04 API slice
+- Date / owner: 2026-11-10 / Minh (SV2), requested the complete B04 implementation with the Train-fitted M1 handoff.
+- Contract gap: SYSTEM_SPEC section 3.1 defines review usability and diagnostics for a Transformer backbone. B04 uses M1, which has no backbone tokenizer, no 256-token limit and no description windows. Do not invent backbone-token or window values for this temporary API.
+- Runtime rule: a review is usable when `project_light_v2` leaves at least one code point. Emoji-only, number-only and symbol-only reviews remain valid. Whitespace-only text, including whitespace produced by one HTML-entity decode, is `EMPTY_REVIEW`. The 3,000-code-point limit applies to the step-3 review text. The API does not apply Transformer truncation to M1.
+- Response rule: keep the diagnostics object from SYSTEM_SPEC section 3.1, but return null for the unavailable M1 token/window values and false for `review_truncated`. Return `M1_UNCALIBRATED_SMOKE` for every prediction. If context is supplied, also return `CONTEXT_NOT_USED_M1`. Do not return M4/M5 warnings that imply model selection occurred.
+- Bundle rule: the B04 process selects one startup directory. It verifies the complete M1 manifest before it reads the verified card or loads arrays. `bundle_id` is the first 12 hexadecimal characters of the SHA-256 of the manifest bytes. The card must identify M1, the fixed labels, `project_light_v2`, no calibration and no Test evaluation. This handoff is not a G5 release bundle.
+- Operational rule: load the M1 arrays and the pinned D05 Segmenter once in the application lifespan. Warm them with a team-written sentence before readiness. A load or warm-up failure keeps readiness false and never selects another artifact. The direct peer address keys the instance-local rate limit; B04 does not trust client-supplied forwarding headers.
+- Scope: this decision resolves only the M1 smoke exception that IMPLEMENTATION_PLAN B04 already authorizes. It changes no training data, model weights, probability, calibration, label, scientific gate or final runtime contract.
+- Alternatives rejected: require a Unicode letter, apply a Transformer token limit, fabricate token diagnostics, treat description or category as M1 input, trust arbitrary `X-Forwarded-For`, normalize invalid probabilities, or use a fallback model.
+
+### D-89 — Close B04 cancellation and local-server logging gaps
+- Date / owner: 2026-11-10 / Minh (SV2), requested fixes for the repeated Goal-3 review findings.
+- Findings: cancelling analyze released capacity while its shielded worker still ran. A late worker exception was not retrieved. The documented uvicorn defaults enabled access logs and trusted localhost forwarding headers, while the safe application logger stayed at WARNING. Deep JSON nesting escaped as a server error.
+- Runtime repair: retain inference capacity after cancellation until the worker finishes. Keep strong references to background workers and retrieve their exceptions without exposing their messages. Track warm-up in the same registry. During shutdown, stop readiness and allow existing workers to finish before resource cleanup. Python cannot terminate a native Java thread safely; a permanently stuck worker requires process termination by the operator or host. Graceful shutdown can therefore wait for that worker.
+- Local-server repair: use a versioned YAML logging configuration to emit only the registered application metadata and suppress uvicorn access logs. Disable proxy-header handling for the B04 direct-peer command. Log registered route paths or a fixed unmatched-route marker instead of arbitrary URL paths. B11 must supply its own explicit trusted-proxy configuration.
+- Input repair: reject excessive JSON nesting as MALFORMED_JSON. These repairs change no model arrays, preprocessing, probability, calibration, scientific gate or task ownership.
+
+### D-90 — Select the D-82 C-none bundle for the local B04 API
+- Date / owner: 2026-11-14 / Minh explicitly requested adding Huy's new model and using it as the primary API model.
+- Scope: select the existing C_none artifact for local B04 inference. Preserve the original M1 bundle and its benchmark results. This is not a new fit, calibration, Test event, classical benchmark selection or release approval.
+- Artifact: `models/m1_c_none_d82`, with manifest SHA-256 `e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175`. Verify the complete manifest, arrays and pinned resources before readiness. Reject any other experimental manifest. Preserve all source bundle bytes.
+- Runtime deviation: normalize raw text once with project_light_v2. Lowercase the word view before tone normalization and segmentation. Both TF-IDF branches lowercase. The char view remains the light text. Keep original request/display text unchanged. The legacy M1 path preserves case.
+- Selection: a versioned local serving config selects C_none by default. An explicit factory argument or VIETTRUST_BUNDLE overrides that path. An invalid selected bundle fails readiness without fallback.
+- API identity: return the verified card's model_id and stage. Expose case_policy and tfidf_lowercase on the model endpoint. Keep the four labels, decision rules, limits and uncalibrated warnings. Do not present M1_experimental as the canonical M1 benchmark or a production release.
+- Evidence boundary: Huy's D-81 report shows improved case stability and a small pooled macro-F1 increase, with a SPAM-1 group-CV trade-off. M2w remains the historical selected classical comparator. Local API parity and regression results belong in the B04 record.
+- Original branch conflict: research D-78/D-79 and API D-78/D-79 had different meanings. Integration D-91 assigns API D-88/D-89 and this selection D-90; research identifiers and dated JSON snapshots retain their original meanings.
+
+### D-91 — Resolve main integration on the review API branch
+- Date / owner: 2026-11-14 / Minh reported the pushed feature branch conflicts with main and requested help resolving them.
+- Integration: main `99e2fed` into feature `9702c8a`, without changing main or pushing the result. Preserve research results, frozen artifacts, strict export validation and both API bundle paths.
+- Identifier aliases: API D-78 becomes D-88; API D-79 becomes D-89; API D-84 becomes D-90. Research D-78/D-79/D-84 on main keep their meanings. Dated JSON snapshots retain their old IDs and must be interpreted using this branch-specific mapping.
+- Loader: keep main's complete exporter validation and `_load_m1_arrays` interface for experimental consumers. Retain duplicate-key rejection, the legacy card checks and the pinned C_none path from the API branch. Shared arrays use the stricter vocabulary, finite-value and IDF checks.
+- Documentation: keep the simplified current-state navigation and the new Data report, GPU and research evidence from main. Retain API startup instructions and current local completion evidence. Add the feature API to current status. Local checks do not establish CI, deployment or scientific gates.
+- Verification: full pytest initially exposed four experimental-loader error-contract regressions. After restoring the explicit legacy-schema rejection, 55 focused tests and the final full suite passed (536 tests, one Starlette warning, 144.63 seconds). Ruff and mypy passed for 83 source files; documentation checks passed 915/915. Both private bundles kept their hashes and passed actual-Java/API smoke with zero probability difference. The existing Windows PyJNIus diagnostic still appeared during the otherwise passing suite. No unresolved Git paths remain; merge commit and push are left to Minh.
+
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).

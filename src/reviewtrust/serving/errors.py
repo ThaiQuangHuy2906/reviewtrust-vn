@@ -1,0 +1,72 @@
+"""Safe API errors that never include submitted text or third-party messages."""
+
+from dataclasses import dataclass
+from uuid import uuid4
+
+from fastapi.responses import JSONResponse
+
+MESSAGES = {
+    "MALFORMED_JSON": "Nội dung JSON không hợp lệ.",
+    "UNKNOWN_FIELD": "Yêu cầu có trường không được hỗ trợ.",
+    "INVALID_TYPE": "Kiểu dữ liệu của trường không hợp lệ.",
+    "EMPTY_REVIEW": "Review không được để trống sau khi tiền xử lý.",
+    "TEXT_TOO_LONG": "Văn bản vượt quá giới hạn cho phép.",
+    "PAYLOAD_TOO_LARGE": "Nội dung yêu cầu vượt quá giới hạn cho phép.",
+    "UNSUPPORTED_MEDIA_TYPE": "Chỉ hỗ trợ JSON mã hóa UTF-8.",
+    "NOT_READY": "Dịch vụ chưa sẵn sàng.",
+    "RATE_LIMITED": "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.",
+    "TIMEOUT": "Yêu cầu đã hết thời gian xử lý.",
+    "INFERENCE_FAILED": "Không thể hoàn tất suy luận.",
+}
+
+STATUS_BY_CODE = {
+    "MALFORMED_JSON": 400,
+    "UNKNOWN_FIELD": 422,
+    "INVALID_TYPE": 422,
+    "EMPTY_REVIEW": 422,
+    "TEXT_TOO_LONG": 422,
+    "PAYLOAD_TOO_LARGE": 413,
+    "UNSUPPORTED_MEDIA_TYPE": 415,
+    "NOT_READY": 503,
+    "RATE_LIMITED": 429,
+    "TIMEOUT": 504,
+    "INFERENCE_FAILED": 500,
+}
+
+
+class ReviewInputError(ValueError):
+    """An expected client error found after review normalization."""
+
+    def __init__(self, code: str) -> None:
+        super().__init__(code)
+        self.code = code
+
+
+@dataclass
+class ApiError(Exception):
+    """An error with a stable public code and no private details."""
+
+    code: str
+    retryable: bool = False
+    retry_after: int | None = None
+
+    @property
+    def status_code(self) -> int:
+        """Return the registered HTTP status."""
+        return STATUS_BY_CODE[self.code]
+
+
+def error_response(error: ApiError, request_id: str | None = None) -> JSONResponse:
+    """Build one safe JSON error response."""
+    identifier = request_id or str(uuid4())
+    headers = {"Retry-After": str(error.retry_after)} if error.retry_after is not None else None
+    return JSONResponse(
+        status_code=error.status_code,
+        content={
+            "request_id": identifier,
+            "code": error.code,
+            "message": MESSAGES[error.code],
+            "retryable": error.retryable,
+        },
+        headers=headers,
+    )

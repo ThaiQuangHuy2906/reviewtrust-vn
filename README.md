@@ -141,7 +141,7 @@ reviewtrust-vn/
 ├── src/reviewtrust/         # data, text, evaluation, classical/neural models and training utilities
 ├── tests/                  # synthetic tests and private-data checks for implemented modules
 ├── pyproject.toml  requirements.lock  requirements-kaggle.txt
-└── (to be created)          # web/, production bundles, serving — see SYSTEM_SPEC §1.1
+└── (to be created)          # web/, production bundles — see SYSTEM_SPEC §1.1
 ```
 
 ## Quick start
@@ -166,6 +166,34 @@ Huy's current operating guide is [Week 7](docs/WEEK7_HUY_VI.md).
 For the course milestones, refer to PROJECT_SPEC §10.
 
 Before you close a task or start another task or week, follow the [documentation review and synchronization rules](AGENTS.md#before-finishing-any-task).
+
+## Run the local B04 M1 API on PowerShell
+
+Install the `serve` dependencies and keep the private M1 handoff outside Git. From the repository root, start one uvicorn process:
+
+```powershell
+$env:VIETTRUST_BUNDLE = (Resolve-Path "models/m1_c_none_d82").Path
+.venv\Scripts\python.exe -m uvicorn --factory reviewtrust.serving.app:create_app --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers --log-config configs/serving/logging_v1.yaml
+```
+
+Use another PowerShell terminal to check the four routes. The example review is team-written:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/healthz
+Invoke-RestMethod http://127.0.0.1:8000/readyz
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/model
+Invoke-WebRequest http://127.0.0.1:8000/docs | Select-Object StatusCode
+$body = @{review_text = "Pin dùng ổn, giao hàng nhanh."} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/analyze -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($body))
+```
+
+Press `Ctrl+C` in the server terminal to stop uvicorn. Restart the server after changing its bundle. The current local model is C_none (`model_id=M1_experimental`, `bundle_id=e5ca048cedfb`). It remains uncalibrated and has no Test result.
+
+Without `VIETTRUST_BUNDLE`, [model_v1.yaml](configs/serving/model_v1.yaml) selects C_none. An existing environment value overrides that default. To compare the original M1, set the variable to `models/baseline_m1_week6` and restart. A failed selection does not load another model. The [model directory guide](models/README.md) describes the private artifacts.
+
+This is not the final M4/M5 runtime or a G5 release bundle. The [B04 handoff](reproducibility/b04/README.md) gives the verified smoke command and current limits.
+
+The command disables access logs and proxy headers. The YAML configuration enables safe request metadata logs. Graceful shutdown waits for active native workers. A permanently stuck Java worker requires process termination by the operator or host. Refer to [D-89](reproducibility/decisions.md#d-89--close-b04-cancellation-and-local-server-logging-gaps).
 
 ## Warnings that must survive into the report
 

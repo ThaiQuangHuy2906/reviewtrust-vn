@@ -636,3 +636,13 @@ Giữ nguyên nội dung báo cáo đã kiểm, số liệu, phân công, gate v
 Ghi đúng số file tạm đã xóa; không coi thư mục dữ liệu hoặc thí nghiệm là file rác.
 Tiếng Việt theo mục 10; tiếng Anh mới trong CHANGELOG và chỉ mục bằng chứng là
 `STE-INSPIRED`, chưa được chứng nhận tuân thủ STE đầy đủ.
+
+## 37. C_none cho API local — 14/11/2026
+
+Rà bàn giao bổ sung biên bản Goal 3, lỗi log đã sửa, 420 test và kết quả server thật. Đồng bộ trạng thái B04 để cho phép chuyển B05 local, giữ CI/merge và gate nhóm riêng. Không coi cảnh báo môi trường đã biết là đã được sửa.
+
+Ghi rõ quyền chọn model của Minh theo D-90. Phân biệt model API với baseline nghiên cứu, bằng chứng local với CI và release. Đồng bộ README, hướng dẫn model/tiền xử lý, trạng thái, kế hoạch, roadmap, ngoại lệ runtime và hồ sơ B04. Giữ các bảng metric và snapshot M1 cũ. Tiếng Việt theo mục 10; tiếng Anh mới là `STE-INSPIRED`. Xung đột ID D-88/D-89 giữa hai nhánh còn chờ xử lý trước tích hợp Git, không sửa lịch sử trong lượt này.
+
+## 38. Gi?i quy?t xung ??t nh?nh API v?i main ? 14/11/2026
+
+Gi? ki?m exporter v? c?ng c? nghi?n c?u c?a main c?ng API ?? ki?m. C?p nh?t tr?ng th?i Git, gi?i th?ch ?nh x? ID theo D-91 v? gi? s? li?u/snapshot c?. Ti?ng Anh m?i l? STE-INSPIRED. Ki?m to?n repo sau t?ch h?p ???c ghi ri?ng, kh?ng thay b?ng ch?ng CI.

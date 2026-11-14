@@ -7,6 +7,8 @@ This file defines project scope, user-facing semantics and stage gates.
 
 ## 0. Names
 
+Local B04 update, 2026-11-14: Minh selected the C_none artifact for API trials under D-90. The [B04 record](../reproducibility/b04/README.md) identifies this uncalibrated model. This choice changes no benchmark result, final runtime rule or group gate.
+
 | Name | What it is |
 |---|---|
 | **VietTrust** | The product: a Vietnamese product-review analysis system. After it filters spam and off-topic reviews, it summarizes the reviews of a product into evidence-backed strengths and weaknesses |
