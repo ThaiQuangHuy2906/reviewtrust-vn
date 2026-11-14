@@ -9,6 +9,7 @@ fields to their standardized counterparts. New completeness and type checks
 cover the 14,284 Train rows. Earlier audits of the full raw population are
 identified separately in Section~\ref{sec:quality}.
 
+\begin{reportlongtable}
 \begin{longtable}{@{}P{3.5cm}P{3.9cm}P{7.7cm}@{}}
 \caption{ViSpamReviews data dictionary. Each source row is a review. Product metadata can repeat across reviews.}\label{tab:dictionary}\\
 \toprule
@@ -22,21 +23,22 @@ Source $\rightarrow$ standard field & Type and unit & Meaning, validity, and rol
 \endhead
 \bottomrule
 \endfoot
-\code{comment} $\rightarrow$ \code{review_text} & Unicode string. Length in code points. & Required, nonempty raw review. Input to ReviewGuard and ReviewInsight.\\
-\code{description} $\rightarrow$ \code{product_description} & Unicode string & Raw description for the context-aware classifier. Train has zero empty cells. Runtime input can be missing.\\
-\code{category} $\rightarrow$ \code{product_category} & Category string & Context input with 12 corpus values. Models map an unseen category to an unknown value.\\
-\code{spam_label} $\rightarrow$ \code{label} & Integer 0--3 & Four-class target. The loader checks its range and preserves the source label.\\
-\code{label} $\rightarrow$ \code{label_binary} & Integer 0--1 & Audit field: 1 if \code{spam_label} exceeds 0, otherwise 0. No separate binary model is trained.\\
-\code{link} $\rightarrow$ \code{product_key} & Private string & Removes the query and surrounding whitespace. Identifies products for audits/grouping, not model input.\\
-\code{link} $\rightarrow$ \code{platform} & Shopee/Tiki enum & Derived from the domain. Audit only, not a ReviewGuard input.\\
-\code{categories} $\rightarrow$ \code{product_category_path} & List of strings & Parsed with \code{ast.literal_eval}, then checked for list/string types. Excluded from the primary model inputs.\\
-\code{product_name} & Unicode string & Supports audits, MatchGate, and annotation tools. Not a primary ReviewGuard input.\\
-\code{rating} & Integer, 1--5 stars & Ordinal descriptive metadata. It is neither sentiment nor a spam label.\\
-\code{num_sold} & Integer $\geq0$, source-reported sales & Descriptive metadata. Scale and meaning can differ by platform. Not a ReviewGuard input.\\
-\code{num_review} & Integer $\geq0$, source-reported reviews & Platform total, not the number sampled into this corpus. Descriptive/audit use only.\\
-File/position $\rightarrow$ \code{split}, \code{row_id} & Enum and private string & Fixed split and a row ID based on split plus zero-based file position. Content hashes do not serve as row IDs.\\
+\code{comment} $\rightarrow$ \code{review_text} & Unicode string. Length in code points. & Required, nonempty raw review. Input to ReviewGuard and ReviewInsight.\\\addlinespace[4pt]
+\code{description} $\rightarrow$ \code{product_description} & Unicode string & Raw description for the context-aware classifier. Train has zero empty cells. Runtime input can be missing.\\\addlinespace[4pt]
+\code{category} $\rightarrow$ \code{product_category} & Category string & Context input with 12 corpus values. Models map an unseen category to an unknown value.\\\addlinespace[4pt]
+\code{spam_label} $\rightarrow$ \code{label} & Integer 0--3 & Four-class target. The loader checks its range and preserves the source label.\\\addlinespace[4pt]
+\code{label} $\rightarrow$ \code{label_binary} & Integer 0--1 & Audit field: 1 if \code{spam_label} exceeds 0, otherwise 0. No separate binary model is trained.\\\addlinespace[4pt]
+\code{link} $\rightarrow$ \code{product_key} & Private string & Removes the query and surrounding whitespace. Identifies products for audits/grouping, not model input.\\\addlinespace[4pt]
+\code{link} $\rightarrow$ \code{platform} & Shopee/Tiki enum & Derived from the domain. Audit only, not a ReviewGuard input.\\\addlinespace[4pt]
+\code{categories} $\rightarrow$ \code{product_category_path} & List of strings & Parsed with \code{ast.literal_eval}, then checked for list/string types. Excluded from the primary model inputs.\\\addlinespace[4pt]
+\code{product_name} & Unicode string & Supports audits, MatchGate, and annotation tools. Not a primary ReviewGuard input.\\\addlinespace[4pt]
+\code{rating} & Integer, 1--5 stars & Ordinal descriptive metadata. It is neither sentiment nor a spam label.\\\addlinespace[4pt]
+\code{num_sold} & Integer $\geq0$, source-reported sales & Descriptive metadata. Scale and meaning can differ by platform. Not a ReviewGuard input.\\\addlinespace[4pt]
+\code{num_review} & Integer $\geq0$, source-reported reviews & Platform total, not the number sampled into this corpus. Descriptive/audit use only.\\\addlinespace[4pt]
+File/position $\rightarrow$ \code{split}, \code{row_id} & Enum and private string & Fixed split and a row ID based on split plus zero-based file position. Content hashes do not serve as row IDs.\\\addlinespace[4pt]
 \code{clean_*} (6 columns) & Author-processed strings & Excluded from project inputs. Reproduction of the authors' model recipe is outside this report.\\
 \end{longtable}
+\end{reportlongtable}
 
 UIT JSONL has two top-level fields: \code{text}, a comment string, and
 \code{labels}, a list of \code{[start, end, tag]} triples.
@@ -56,12 +58,14 @@ This grouping rule differs from the text-normalization pipeline
 \code{project_light_v2} (Section~\ref{sec:preprocess}).
 Replacing its normalization would change the fixed fold assignments.
 
+\Needspace{19\baselineskip}
 \subsection{File organization and public/private boundaries}
 
 The following directory overview reflects the current project structure.
 It omits personal paths and individual review filenames.
 Corpus copies and row-level manifests remain private.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 data/                         # private
   raw/vispamdetection/         # pinned author archives
@@ -78,6 +82,7 @@ docs/reports/data_report/     # final PDF, LaTeX, figures, source ZIP
 docs/course/                  # assignment and course requirements
 tmp/                          # disposable build and render files
 \end{lstlisting}
+\end{minipage}
 
 Hashes identify file bytes. Commits identify source revisions, while manifests
 fix membership, splits, and folds. Normalization does not modify original data.

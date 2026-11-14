@@ -6,6 +6,17 @@
 \changefontsizes{13pt}
 \usepackage{fit_hcmus}
 \usepackage{array,longtable,needspace,etoolbox,xurl,placeins}
+% Report-local layout overrides; the pinned instructor style stays unchanged.
+\titleformat{\section}
+  {\fontsize{15pt}{18pt}\bfseries\color{HCMUSBlue}}
+  {\thesection.}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\newcommand{\reporttablenote}[1]{\par\vspace{4pt}{\small\setstretch{1.15}\raggedright\noindent #1\par}}
+\newenvironment{reportlongtable}{\begingroup\small\setstretch{1.0}}{\endgroup}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
 \urlstyle{same}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -15,8 +26,8 @@
 \widowpenalty=10000
 \displaywidowpenalty=10000
 \pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
-\pretocmd{\subsection}{\FloatBarrier\Needspace{4\baselineskip}}{}{}
-\newcommand{\nguon}[1]{\par\noindent\textit{Source:} #1\par}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\newcommand{\nguon}[1]{\reporttablenote{\textit{Source:} #1}}
 \DeclareRobustCommand{\code}[1]{{\urlstyle{tt}\def\UrlBreaks{\do\_\do\/\do\.\do\-\do\=}\expandafter\nolinkurl\expandafter{\detokenize{#1}}}}
 \newcommand{\bench}{\(P_{\mathrm{bench}}\)}
 \newcommand{\raw}{\(P_{\mathrm{raw}}\)}
@@ -89,8 +100,7 @@
 \input{sections/04_tienxuly}
 \input{sections/05_chatluong}
 \input{sections/06_eda}
-\FloatBarrier
-\Needspace{10\baselineskip}
+\clearpage
 \input{sections/07_ketluan}
 \clearpage
 \phantomsection

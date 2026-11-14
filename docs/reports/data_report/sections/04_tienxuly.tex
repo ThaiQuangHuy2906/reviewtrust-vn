@@ -67,13 +67,14 @@ evidence spans. They do not establish causality.
 \centering
 \caption{Team-written preprocessing examples, not corpus excerpts. The Vietnamese strings illustrate light normalization before segmentation.}
 \label{tab:synthetic}
+\small\setstretch{1.1}
 \begin{tabularx}{\linewidth}{YY}
 \toprule
 Illustrative input & Normalized output\\
 \midrule
-\texttt{Pin \&amp; sạc!!!} & Pin \& sạc!!!\\
-\texttt{Pin \&amp;amp; sạc} & \texttt{Pin \&amp; sạc} (one decoding pass)\\
-``MÁY\quad tốt\quad quá!!!'' & ``MÁY tốt quá!!!'' (case, accents, and repeated punctuation retained)\\
+\texttt{Pin \&amp; sạc!!!} & Pin \& sạc!!!\\\addlinespace[4pt]
+\texttt{Pin \&amp;amp; sạc} & \texttt{Pin \&amp; sạc} (one decoding pass)\\\addlinespace[4pt]
+``MÁY\quad tốt\quad quá!!!'' & ``MÁY tốt quá!!!'' (case, accents, and repeated punctuation retained)\\\addlinespace[4pt]
 \code{a}, space, NUL, space, \code{b} & \texttt{a\ \ b} (two spaces remain after NUL removal)\\
 \bottomrule
 \end{tabularx}

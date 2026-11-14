@@ -12,7 +12,7 @@ B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã b
 
 [README Data report](reports/data_report/README.md) giữ bảng đối chiếu đề
 `docs/course/ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh
-facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo. PDF và ZIP source đặt cùng nguồn trong `docs/reports/data_report/`; build tạm ở `tmp/`. Export calib SV2 nhận ngày 14/11 khớp A03. Bốn tệp dev nhận bổ sung đã kiểm đủ 84/168/10; A04 đã hoàn tất sau xác nhận thống nhất dùng SV1 và kiểm bộ adjudicated (D-95).
+facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo. PDF và ZIP source đặt cùng nguồn trong `docs/reports/data_report/`; build tạm ở `tmp/`. D-97 cập nhật bố cục báo cáo; README báo cáo dẫn hồ sơ kiểm tra mới. Export calib SV2 nhận ngày 14/11 khớp A03. Bốn tệp dev nhận bổ sung đã kiểm đủ 84/168/10; A04 đã hoàn tất sau xác nhận thống nhất dùng SV1 và kiểm bộ adjudicated (D-95).
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 

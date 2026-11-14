@@ -10,8 +10,10 @@ reproducible measurements support interpretation. These criteria assess data,
 not model accuracy. We have no evidence of a manual review of every record
 in either corpus.
 
+\Needspace{14\baselineskip}
 \subsection{Automated checks and known issues}
 
+\begin{reportlongtable}
 \begin{longtable}{@{}P{3.1cm}P{5.2cm}P{6.8cm}@{}}
 \caption{Quality issues from the 23--24 October 2026 corpus audits and the 13 November Train analysis. Held-out counts describe structure and overlap, without new label EDA.}\label{tab:quality}\\
 \toprule
@@ -25,17 +27,18 @@ Issue/criterion & Evidence and population & Impact and treatment\\
 \endhead
 \bottomrule
 \endfoot
-Source integrity & All 12 hash objects match: 3 archives, 6 CSV files, and 3 JSONL files. Binary labels are consistent. & A hash mismatch stops processing. File names alone do not establish source identity.\\
-Completeness and validity & Train: zero empty reviews, descriptions, categories, or product names. Zero invalid numeric metadata values. UIT: zero empty texts or unknown tags. & No imputation is needed for the checked fields. These checks do not establish semantic correctness.\\
-Unicode in descriptions & VSP \raw{}, all splits: among 1,669 distinct descriptions, 988 are not NFC, 145 contain HTML-entity traces, 5 contain controls, 7 zero-width characters, and 1 a replacement character. & Apply v2 normalization and retain audit flags. Do not guess lost characters. The denominator is distinct descriptions, not reviews.\\
-Invalid UIT offsets & Train: 81/24,771 spans. Dev: 14/3,582. Test: 27/7,043. All end offsets exceed text length. & The 122 spans belong to 122 comments. Exclude only these spans from span scoring. Retain comments and comment-level pairs. Do not guess corrected offsets.\\
-Duplicate Train text & NFC plus whitespace, case retained: VSP has 38 rows in 17 groups, with 21 excess rows. UIT has 8 rows in 4 groups. & Retain the benchmark. Two VSP groups contain conflicting labels. Identical text can still have different product contexts.\\
-Near-duplicate VSP Train text & Lowercase audit: 447 pairs involving 216 rows, including 18 pairs with different labels. Character 5-gram Jaccard $\geq0.8$, at least 10 distinct grams. & Pair counts are not review counts. Report repeated-text risk without deleting rows through a threshold.\\
-Product overlap & Dev: 1,578/1,589 rows have products present in Train. Test: 3,935/3,963. & About 99.3\% of rows overlap. Row-split evaluation does not fully represent new products. Use product-group cross-validation.\\
-Cross-corpus overlap & UIT-ViSD4SA shares 10,093 texts with UIT-ViSFD, but only 5,398 in the same split. Of UIT Train texts, 1,423 occur in ViSFD Test. & Do not merge UIT-ViSFD or use it for evaluation. Exact matching finds zero shared texts between UIT-ViSD4SA and VSP, which does not establish complete independence.\\
-Labels/coverage & VSP Train has only 211 SPAM-1 reviews. Some UIT pairs have only 18 comments. & Report class/pair support. The primary metrics remain four-class macro-F1 for ReviewGuard and pair micro-F1 for ReviewInsight.\\
+Source integrity & All 12 hash objects match: 3 archives, 6 CSV files, and 3 JSONL files. Binary labels are consistent. & A hash mismatch stops processing. File names alone do not establish source identity.\\\addlinespace[4pt]
+Completeness and validity & Train: zero empty reviews, descriptions, categories, or product names. Zero invalid numeric metadata values. UIT: zero empty texts or unknown tags. & No imputation is needed for the checked fields. These checks do not establish semantic correctness.\\\addlinespace[4pt]
+Unicode in descriptions & VSP \raw{}, all splits: among 1,669 distinct descriptions, 988 are not NFC, 145 contain HTML-entity traces, 5 contain controls, 7 zero-width characters, and 1 a replacement character. & Apply v2 normalization and retain audit flags. Do not guess lost characters. The denominator is distinct descriptions, not reviews.\\\addlinespace[4pt]
+Invalid UIT offsets & Train: 81/24,771 spans. Dev: 14/3,582. Test: 27/7,043. All end offsets exceed text length. & The 122 spans belong to 122 comments. Exclude only these spans from span scoring. Retain comments and comment-level pairs. Do not guess corrected offsets.\\\addlinespace[4pt]
+Duplicate Train text & NFC plus whitespace, case retained: VSP has 38 rows in 17 groups, with 21 excess rows. UIT has 8 rows in 4 groups. & Retain the benchmark. Two VSP groups contain conflicting labels. Identical text can still have different product contexts.\\\addlinespace[4pt]
+Near-duplicate VSP Train text & Lowercase audit: 447 pairs involving 216 rows, including 18 pairs with different labels. Character 5-gram Jaccard $\geq0.8$, at least 10 distinct grams. & Pair counts are not review counts. Report repeated-text risk without deleting rows through a threshold.\\\addlinespace[4pt]
+Product overlap & Dev: 1,578/1,589 rows have products present in Train. Test: 3,935/3,963. & About 99.3\% of rows overlap. Row-split evaluation does not fully represent new products. Use product-group cross-validation.\\\addlinespace[4pt]
+Cross-corpus overlap & UIT-ViSD4SA shares 10,093 texts with UIT-ViSFD, but only 5,398 in the same split. Of UIT Train texts, 1,423 occur in ViSFD Test. & Do not merge UIT-ViSFD or use it for evaluation. Exact matching finds zero shared texts between UIT-ViSD4SA and VSP, which does not establish complete independence.\\\addlinespace[4pt]
+Labels/coverage & VSP Train has only 211 SPAM-1 reviews. Some UIT pairs have only 18 comments. & Report class/pair support. The primary metrics remain four-class macro-F1 for ReviewGuard and pair micro-F1 for ReviewInsight.\\\addlinespace[4pt]
 Reproducibility & Fixed fold manifests, a hashed segmentation cache, and versioned scripts/configurations. Supplementary output contains aggregates only. & EDA does not change fold assignments. Earlier audits remain unchanged, and held-out labels are not opened to explain model behavior.\\
 \end{longtable}
+\end{reportlongtable}
 
 Duplicate definitions affect counts. Lowercasing before comparison gives
 119 VSP Train rows in 54 groups. The supplementary case-preserving key gives

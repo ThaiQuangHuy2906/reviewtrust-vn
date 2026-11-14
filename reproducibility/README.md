@@ -11,7 +11,7 @@ New checks use new evidence paths; they do not replace frozen reports.
 | File | Content | Created by |
 |---|---|---|
 | `DATA_FACTS.json` | ViSpamReviews fingerprints and aggregate facts | `scripts/data_facts.py` (present) |
-| `data_report/` | Train aggregates and local Data-report validation; no corpus rows. `adjudication_20261114.json` records the current report after dev adjudication; earlier revision, English and Vietnamese validation remains historical | `scripts/data_report_stats.py`; [report sources and checks](../docs/reports/data_report/README.md). Historical facts stay unchanged |
+| `data_report/` | Train aggregates and local Data-report validation; no corpus rows. `layout_20261114.json` records the current layout. `publication_20261114.json` and `adjudication_20261114.json` preserve the preceding publication and dev-adjudication checks; earlier English and Vietnamese validation remains historical | `scripts/data_report_stats.py`; [report sources and checks](../docs/reports/data_report/README.md). Historical facts stay unchanged |
 | `INSIGHT_DATA_FACTS.json` | UIT-ViSD4SA fingerprints and facts, UIT-ViSFD overlap, VietTrust-Eval sample design and manifest hash, VietTrust-Swap pairing design, counts and manifest hash | `scripts/insight_data_facts.py` (present) |
 | `decisions.md` | Decision log: each deviation from or addition to the specification | Team (present) |
 | `folds.md` | SHA-256 of each fold manifest, scikit-learn version (frozen 2026-10-24) | Original script archived. The rebuilt D04 CLI checks temporary reconstructions and never changes this file |
