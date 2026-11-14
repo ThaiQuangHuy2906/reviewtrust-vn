@@ -1,12 +1,13 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**API local từ 14/11/2026:** Minh chọn M1 C_none theo D-84. [Hồ sơ B04](../reproducibility/b04/README.md) ghi bundle, kiểm parity và cách khởi động. M1 gốc và kết quả nghiên cứu giữ nguyên; chưa đổi gate hoặc trạng thái phát hành.
+**API local từ 14/11/2026:** Minh chọn M1 C_none theo D-90. [Hồ sơ B04](../reproducibility/b04/README.md) ghi bundle, kiểm parity và cách khởi động. M1 gốc và kết quả nghiên cứu giữ nguyên; chưa đổi gate hoặc trạng thái phát hành.
 
-**Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 10/11/2026) · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Dành cho:** mọi thành viên.
 
-**Tiến độ hiện hành, 07/11/2026:** Week 5 của Huy đã tích hợp. D05 của Minh đã merge qua PR #89, CI merge xanh. Week 6 có thêm bộ đánh giá, EDA, CV cổ điển và neural. N01 và năm số đo N02 đã qua theo notebook Huy xuất trên Kaggle CUDA; D-75 giữ ngân sách Target. Các việc ứng dụng của Minh và nghiệm thu nhóm còn chờ. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để phân biệt code, kiểm local, chạy corpus và gate. Lịch theo người ở [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) giữ nguyên. Các sơ đồ dưới đây mô tả thiết kế.
-
-**Đồng bộ 10/11/2026:** B07/B08 của Minh đã merge qua PR #90; IB/I0/I1 có số UIT Dev thật. B04 API M1 đã qua kiểm local bằng test tổng hợp và smoke bundle/Java thật. A03 và lượt A04 SV1 của Huy đã hoàn tất. A04 chung còn SV2, agreement và thống nhất bất đồng; B06 chưa có xác nhận nộp. Web/Cloud Run và gate nhóm vẫn còn chờ theo PROJECT_STATUS.
+[PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái có bằng chứng;
+[IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) giữ lịch theo người.
+Các sơ đồ dưới đây mô tả thiết kế. Huy dùng [hướng dẫn Week 7](WEEK7_HUY_VI.md)
+cho D07/N03; không suy ra task đã xong từ mô tả kiến trúc.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -46,6 +47,7 @@ VietTrust là công cụ **hỗ trợ đọc review**, không phải máy phát 
 | Cách gán nhãn VietTrust-Eval | [annotation/HUONG_DAN_GAN_NHAN.md](annotation/HUONG_DAN_GAN_NHAN.md) |
 | Mỗi bộ dữ liệu nằm ở đâu, vai trò gì, lấy về máy thế nào | [data/README.md](../data/README.md#dataset-catalog) (danh mục dataset) và [data/DATASET_CARDS.md](data/DATASET_CARDS.md) |
 | Báo cáo đợt nâng cấp dữ liệu 24–25/10/2026 | [data/DATA_UPGRADE_VI.md](data/DATA_UPGRADE_VI.md) |
+| Báo cáo về dữ liệu tiếng Anh theo đề `ml-data.pdf`, source và PDF | [reports/data_report/README.md](reports/data_report/README.md) |
 | Quy tắc viết tiếng Anh theo ASD-STE100 và thuật ngữ | [writing/STE_POLICY_VI.md](writing/STE_POLICY_VI.md), [writing/IT_TERMINOLOGY.md](writing/IT_TERMINOLOGY.md) |
 | Ý tưởng VietTrust được gộp vào thế nào | [history/MERGE_v3.0.0_VI.md](history/MERGE_v3.0.0_VI.md) |
 | Vì sao thiết kế hiện tại khác bản cũ | [history/REVIEW_v2.0.0_VI.md](history/REVIEW_v2.0.0_VI.md) và [CHANGELOG](../CHANGELOG.md) |
@@ -109,7 +111,7 @@ Phía nghiên cứu chạy song song ba nhánh:
 ```mermaid
 flowchart LR
     A[ViSpamReviews<br/>kiểm hash] --> C[Fold manifests] --> E[M0–M3, M1c CPU]
-    C --> F[M4, M5, R1<br/>Kaggle GPU]
+    C --> F[M4, M5, R1<br/>CUDA: Kaggle hoặc local]
     B[UIT-ViSD4SA<br/>kiểm hash] --> H[I0 lexicon, I1 CPU, I2 GPU]
     V[VietTrust-Eval<br/>gán nhãn 2 người] --> H
     E --> Z[Chốt thiết kế G2]
@@ -164,7 +166,7 @@ Bốn manifest đã đóng băng. Khi kiểm lại hoặc dùng máy mới, theo
 ### Giai đoạn 3 — Mô hình neural ReviewGuard (tuần 6–10, báo cáo tiến độ 2 tuần 30/11–05/12)
 
 - **Mục tiêu:** trả lời RQ2 và RQ1 bằng bằng chứng CV.
-- **Việc làm (Kaggle):** đo thời gian một epoch trước; **vòng chọn xương sống**: PhoBERT-base, ViSoBERT, BamiBERT × 3 learning rate trên `cv3_row` → chọn `B*`; M4 trên `B*` chạy seed 13 và 2026 → thử loss L1, L2; M4 trên `gcv3_product`; M5 trên `B*` chọn learning rate riêng, chạy cả hai cách chia và đối chứng mô tả xáo (bắt buộc, không bao giờ cắt); I2 làm ở giai đoạn 2b. Theo đúng ngân sách 86 + 11 = 97 lần huấn luyện (mức Mục tiêu; mức Tối thiểu 80, chưa tính I2) và thứ tự cắt giảm ([ML_SPEC §7.5](ML_SPEC.md#75-run-budget), [§16.7](ML_SPEC.md#167-budget)).
+- **Việc làm (CUDA trên Kaggle hoặc local):** đo thời gian một epoch trên GPU sẽ chạy; **vòng chọn xương sống**: PhoBERT-base, ViSoBERT, BamiBERT × 3 learning rate trên `cv3_row` → chọn `B*`; M4 trên `B*` chạy seed 13 và 2026 → thử loss L1, L2; M4 trên `gcv3_product`; M5 trên `B*` chọn learning rate riêng, chạy cả hai cách chia và đối chứng mô tả xáo (bắt buộc, không bao giờ cắt); I2 làm ở giai đoạn 2b. Theo đúng ngân sách 86 + 11 = 97 lần huấn luyện (mức Mục tiêu; mức Tối thiểu 80, chưa tính I2) và thứ tự cắt giảm ([ML_SPEC §7.5](ML_SPEC.md#75-run-budget), [§16.7](ML_SPEC.md#167-budget)).
 - **Quyết định:** có đưa M5 vào ứng dụng không (ML_SPEC §7.4).
 - **Đầu ra:** bảng CV hai chế độ kèm khoảng tin cậy bootstrap, kết quả loss study, **báo cáo tiến độ 2**, bản ghi **chốt thiết kế (G2)** kèm commit hash.
 - **Xong khi:** mọi thứ trong danh sách freeze của ML_SPEC §9 đã ghi lại.
@@ -257,7 +259,7 @@ reviewtrust-vn/
 |---|---|
 | Code, baseline, API, I0/I1 | Python 3.11, máy cá nhân (CPU đủ) |
 | Tách từ | Java 17 + `py_vncorenlp` (tải jar/model một lần, kiểm hash) |
-| Ba xương sống, ContextTrust, I2 | Kaggle Notebook GPU (phiên tối đa 12 giờ; hạn mức tuần hiển thị trong tài khoản, thường khoảng 30 giờ) — lưu checkpoint mỗi epoch |
+| Ba xương sống, ContextTrust, I2 | CUDA trên Kaggle hoặc [GPU local đã kiểm](LOCAL_GPU_VI.md); ghi quota hoặc thời gian máy khả dụng, lưu checkpoint mỗi epoch |
 | Gán nhãn VietTrust-Eval | Label Studio chạy trên máy, mỗi người một bản, che nhãn spam và dự đoán (A02) |
 | Lưu trọng số, nhãn | Kaggle Dataset **riêng tư** hoặc Google Drive giới hạn quyền |
 | Triển khai | Docker → Google Cloud Run (cần tài khoản thanh toán, đặt cảnh báo ngân sách) |

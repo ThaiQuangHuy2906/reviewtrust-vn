@@ -1,0 +1,383 @@
+\section{Exploratory data analysis}
+\label{sec:eda}
+\subsection{Populations, methods, and class distribution}
+
+Unless stated otherwise, EDA covers 14,284 VSP \bench{} Train reviews and
+7,785 UIT Train comments. Their source files have 17 CSV columns and two
+top-level JSONL fields, respectively (Section~\ref{sec:schema}).
+The checked required text fields have a missing-value rate of 0\%.
+UIT has 160/7,785 comments with empty label sets (2.06\%).
+These are valid label sets, not missing text.
+The project uses text and metadata, not images or audio. Image brightness
+and audio-spectrum analysis therefore do not apply.
+
+The tables use population variance,
+$\frac{1}{n}\sum_i(x_i-\bar{x})^2$ (\code{ddof=0}), and NumPy's linearly
+interpolated quantiles. The interquartile range is $IQR=Q_3-Q_1$.
+Values outside $[Q_1-1.5IQR,\ Q_3+1.5IQR]$ receive a Tukey outlier flag,
+not an automatic error label. Decimal values use two places, except association
+and copy-containment coefficients, which use three or four. Large variances
+use scientific notation. Counts remain integers.
+Description lengths and metadata are weighted by review rows. Products with
+more reviews therefore contribute more observations.
+These statistics do not give each product equal weight.
+
+\textbf{Origin of the statistics.} The team computed the supplementary Train
+statistics from the verified corpus files and existing preprocessing cache.
+Tables and figures identify their populations, units, and transformations.
+Previously recorded audits are explicitly identified when cited.
+The accompanying source package maps every result to reproducible evidence.
+No new EDA on held-out labels was performed for this report.
+
+\begin{table}[H]
+\centering
+\caption{Spam labels in ViSpamReviews \bench{} Train. All percentages use 14,284 reviews as the denominator. Each review has exactly one label.}
+\label{tab:classes}
+\begin{tabularx}{\linewidth}{Yrr}
+\toprule
+Class & Reviews & Share (\%)\\
+\midrule
+NO-SPAM & 10,507 & 73.56\\
+SPAM-1 & 211 & 1.48\\
+SPAM-2 & 1,103 & 7.72\\
+SPAM-3 & 2,463 & 17.24\\
+\midrule
+Total & 14,284 & 100.00\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+NO-SPAM has about 49.8 times as many reviews as SPAM-1.
+An aggregate result can therefore conceal errors on the rare class.
+This imbalance supports the project's use of four-class macro-F1 and
+class-specific support counts. It does not itself select oversampling,
+class weights, or a model. ReviewGuard predicts spam labels, without deriving
+them directly from star ratings or ReviewInsight polarity.
+
+\subsection{Lengths, distribution tails, and token limits}
+
+\begin{table}[H]
+\centering
+\caption{Raw length in Unicode code points. Each VSP column covers 14,284 Train rows. UIT covers 7,785 Train comments. Variance is in squared code points.}
+\label{tab:chars}
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Statistic & VSP review & VSP description & UIT comment\\
+\midrule
+Mean & 122.84 & 1,913.64 & 158.06\\
+Median & 93 & 1,684 & 129\\
+Variance & 9,108.55 & 1,827,075.72 & 7,455.58\\
+Min--max & 1--1,089 & 14--17,084 & 10--842\\
+$Q_1$ & 64 & 1,008 & 98\\
+$Q_3$ & 157 & 2,545 & 187\\
+IQR & 93 & 1,537 & 89\\
+Outside Tukey fences (rows) & 989 & 430 & 487\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Raw length in whitespace units, using the same populations as Table~\ref{tab:chars}. Variance is in squared whitespace units. These are not segmented-word counts.}
+\label{tab:whitespace}
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Statistic & VSP review & VSP description & UIT comment\\
+\midrule
+Mean & 26.22 & 359.41 & 35.98\\
+Median & 20 & 315 & 29\\
+Variance & 474.33 & 56,735.54 & 389.91\\
+Min--max & 1--182 & 4--2,925 & 2--193\\
+$Q_1$ & 12 & 193 & 22\\
+$Q_3$ & 34 & 491 & 42\\
+IQR & 22 & 298 & 20\\
+Outside Tukey fences (rows) & 719 & 309 & 496\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Mean exceeds median in all three distributions. Long texts extend the right
+tail, especially for descriptions. Maximum length alone is not a reason to
+remove a row. For VSP reviews, 989/14,284 rows (6.92\%) lie outside the
+character-length Tukey fences. Whitespace length flags only 719 rows.
+Thus, the length definition affects which observations appear unusual.
+After v2 normalization, VSP review mean/median length becomes 121.76/92
+characters. These values do not replace the raw measurements in
+Table~\ref{tab:chars}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/lengths.pdf}
+\caption{Raw lengths by class in VSP Train, from our supplementary analysis. Each plot uses 30 equal-width bins from zero to its maximum. Class denominators are 10,507/211/1,103/2,463 reviews. The vertical scale is linear up to 0.1\%, then logarithmic.}
+\label{fig:lengths}
+\end{figure}
+
+Every class has a long tail in Figure~\ref{fig:lengths}.
+Differences in concentration do not make length a labeling rule.
+Repeated descriptions also make the peaks depend on product composition.
+This analysis motivates window-coverage reporting. It does not establish that
+M5 outperforms M4.
+
+After v2 normalization, tone normalization, and RDR segmentation, VSP reviews
+have mean/median lengths of 26.06/20 RDR units, with a range of 1--214.
+Descriptions have 342.43/302 units, ranging from 2 to 2,434.
+UIT comments have 35.51/29 units, ranging from 2 to 178.
+The segmenter can separate punctuation into individual units.
+Its unit count therefore need not be smaller than the whitespace count.
+These measurements use the verified project cache, not the authors'
+\code{clean_tokenized_comment} column.
+
+\label{sec:tokens}
+\textbf{Tokens and coverage.} A previously recorded input audit measured all
+14,284 Train rows with each pinned tokenizer, without fitting a model.
+Table~\ref{tab:tokens} reproduces those measurements.
+This report did not rerun backbone experiments.
+
+\begin{table}[H]
+\centering
+\caption{Recorded content-token counts and coverage under a 254-token window budget, with at most four description windows. Each backbone uses 14,284 Train reviews. Mean coverage weights review rows equally.}
+\label{tab:tokens}
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Measure & PhoBERT & ViSoBERT & BamiBERT\\
+\midrule
+Mean tokens/review & 33.06 & 50.95 & 40.41\\
+Median tokens/review & 25 & 39 & 29\\
+Maximum tokens/review & 340 & 490 & 882\\
+Truncated reviews & 5 & 29 & 45\\
+Truncated share (\%) & 0.04 & 0.20 & 0.32\\
+Mean description coverage (\%) & 99.48 & 93.11 & 98.75\\
+Descriptions not fully covered (rows) & 236 & 3,184 & 555\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Input eligibility, $E(x)$, is 100\% for all three backbones.
+Each review has content tokens, a usable description, and a valid category.
+This condition does not assess semantic relevance or predictive value.
+Nor does it ensure complete coverage. ViSoBERT leaves descriptions partially
+uncovered in 3,184/14,284 rows (22.29\%). A smaller token count alone does not
+select a backbone. Model selection remains part of the registered ML protocol.
+
+\subsection{Platforms, categories, products, and metadata}
+
+VSP Train contains 7,765 Shopee reviews (54.36\%) and 6,519 Tiki reviews (45.64\%).
+Within each platform, NO-SPAM accounts for 62.82\% and 86.35\%, respectively.
+SPAM-3 accounts for 27.31\% and 5.25\%.
+Collection sources, products, and annotation criteria can jointly explain
+these differences. The observations do not establish a causal platform effect.
+Platform remains an audit field, not a primary ReviewGuard input.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/categories.pdf}
+\caption{Label composition across the 12 VSP Train categories, from our analysis. Parentheses give review counts, totaling 14,284. Each bar sums to 100\% within its category. English display labels do not merge or change source categories.}
+\label{fig:categories}
+\end{figure}
+
+Fashion is the largest category, with 2,112 reviews.
+Its SPAM-3 share is 28.79\%, compared with 7.55\% for Electronics (2,092 reviews).
+Only 11 of the 1,642 Phones--Computers reviews belong to SPAM-1.
+Eval sampling from that category consequently has limited coverage of the
+rare class. Category distributions describe coverage, without demonstrating
+the value of a category embedding.
+
+At product level, the 14,284 reviews belong to 1,684 product keys.
+Reviews per product have mean 8.48, median 9, variance 11.88, and range 1--17.
+The quartiles are $Q_1=7$ and $Q_3=11$, giving $IQR=4$.
+No product exceeds the Tukey fences under this measure.
+The earlier count of 1,716 products refers to the full raw population,
+not Train. The count of 1,637 refers to description-linked product groups,
+not distinct products.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive metadata across 14,284 VSP Train rows, with equal row weights. Units are stars, source-reported sales, and source-reported review counts. Variance uses squared units.}
+\label{tab:metadata}
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Statistic & Rating & Sales count & Review count\\
+\midrule
+Mean & 4.85 & 36,499.58 & 6,159.75\\
+Median & 5 & 4,776 & 927\\
+Variance & 0.42 & $1.79366\times10^{10}$ & $3.60805\times10^8$\\
+Min--max & 1--5 & 0--2,600,000 & 0--377,500\\
+$Q_1$ & 5 & 192 & 112.75\\
+$Q_3$ & 5 & 26,386 & 5,000\\
+IQR & 0 & 26,194 & 4,887.25\\
+Outside Tukey fences (rows) & 962 & 1,730 & 1,756\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Five-star ratings occur in 13,322/14,284 rows (93.27\%).
+Counts for one, two, three, and four stars are 251, 110, 217, and 384, respectively.
+Because $IQR=0$, the Tukey rule flags all 962 ratings below five stars,
+despite their validity. Sales and review counts have very long tails.
+They describe platform metadata at collection time, not corpus sample sizes.
+These descriptive results do not promote metadata to primary ReviewGuard inputs.
+Ratings also do not replace sentiment labels.
+
+\subsection{Aspect--polarity pairs in UIT-ViSD4SA}
+
+UIT Train has 24,771 spans but only 22,627 distinct comment-level pair
+assignments. Repeated spans with the same tag in one comment contribute only
+one pair assignment. Pairs per comment have mean 2.91, median 3, variance 2.26,
+and range 0--10. The quartiles are $Q_1=2$ and $Q_3=4$, giving $IQR=2$.
+The earlier audit identified 515 comments with multiple polarities for one
+aspect. The task therefore cannot impose one polarity per aspect.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/aspect_polarity.pdf}
+\caption{UIT Train comments containing each aspect--polarity pair, from our analysis. Each percentage uses 7,785 comments. A comment can contribute to multiple cells, so percentages need not sum to 100\%. Color represents the count.}
+\label{fig:aspects}
+\end{figure}
+
+GENERAL positive occurs in 3,617 comments (46.46\%).
+STORAGE negative and neutral each occur in only 18 comments (0.23\%).
+Aggregate metrics therefore need pair-specific support information.
+Thirty possible labels do not imply balanced evidence across those labels.
+Phone aspects also do not cover all product domains in VSP.
+SER\&ACC denotes service/accessories in the source taxonomy.
+It is neither a spam class nor a relevance label.
+
+Excluding only the 81 invalid-offset spans leaves 24,690 valid Train spans.
+Their character lengths have mean 31.43, median 22, variance 790.53, and
+range 2--406. The quartiles are $Q_1=13$ and $Q_3=39$, giving $IQR=26$.
+Comment-level pairs still use every source tag.
+Valid-span length statistics thus have a different denominator from
+Figure~\ref{fig:aspects}.
+
+\subsection{Variable relationships and multicollinearity}
+
+Spearman correlation describes monotonic relationships between skewed length
+variables without assuming linear relationships on raw values.
+Cramér's V measures association between two nominal variables in a contingency
+table. We do not apply Pearson correlation to numeric class or category codes.
+The following coefficients describe 14,284 Train rows.
+No independent-observation significance tests are claimed because many rows
+share products and descriptions.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive associations in VSP Train, from our analysis. Lengths use raw text, while copy containment uses v2 text. Coefficients are dimensionless.}
+\label{tab:association}
+\begin{tabularx}{\linewidth}{YP{2.7cm}r}
+\toprule
+Variable pair & Measure & Coefficient\\
+\midrule
+Review characters -- review whitespace units & Spearman & 0.921\\
+Description characters -- description whitespace units & Spearman & 0.982\\
+Review characters -- description characters & Spearman & 0.070\\
+Description characters -- copy containment & Spearman & 0.473\\
+Review characters -- copy containment & Spearman & $-0.034$\\
+Platform -- spam class & Cramér's V & 0.312\\
+Category -- spam class & Cramér's V & 0.126\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cramér's V is descriptive and has no bias correction here.
+The two length measures for the same text contain substantial redundant
+information. A limited multicollinearity check uses only the four raw length
+variables after $\log(1+x)$ transformation.
+The variance inflation factors (VIFs) for review characters/whitespace units
+are 3.95/3.87. Description VIFs are 44.17/44.07.
+
+VIF is the diagonal of the inverse Pearson correlation matrix of these
+\emph{four log-transformed variables}. This equals regressing each variable
+on the other three with an intercept. It diagnoses redundancy between length
+measures, not a spam prediction model. We do not apply VIF to the entire TF-IDF
+space or change registered features from this diagnostic.
+
+Longer descriptions offer more opportunities to contain review 5-grams.
+The coefficient of 0.473 warns that copy containment depends partly on length.
+Metadata associations can suggest confounding variables.
+They do not establish platform or category as a cause of spam.
+
+\subsection{Character signals and overlap with descriptions}
+
+A special character is defined as a code point whose Unicode category starts
+with P (punctuation) or S (symbol). In raw VSP Train text, 72,053/1,754,677
+code points meet this definition (4.11\%). UIT has 36,948/1,230,475 (3.00\%).
+These pooled character shares differ from mean review-level shares:
+4.54\% for VSP and 3.10\% for UIT.
+Valid punctuation also belongs to P/S, so this measure is not a direct
+estimate of corrupt data.
+
+On VSP Train after v2 normalization, the existing style counters detect emoji
+in 1,555 rows (10.89\%), URL patterns in 105 (0.74\%), and phone-like patterns
+in 33 (0.23\%). Exclamation marks occur in 835 rows (5.85\%), and question
+marks in 202 (1.41\%). Regular expressions detect patterns, not identity or
+spam intent. Of the 14,284 raw reviews, 215 are not NFC.
+The v2 transformation changes 3,119 strings (21.84\%) without creating an
+empty row. Another 56 rows contain no letters after v2, but remain valid
+candidates for emoji or numeric content. Raw C0/C1 controls occur in 2,423
+reviews when whitespace is included. Excluding whitespace from the control
+definition gives zero, consistent with the earlier audit.
+
+Copy containment is the share of distinct review character 5-grams that
+also occur in the description, after lowercasing and whitespace collapse:
+\[
+ C(r,d)=\frac{|G_5(r)\cap G_5(d)|}{|G_5(r)|},
+ \qquad C(r,d)=0\ \text{when }G_5(r)=\varnothing.
+\]
+This directed set overlap is not a product-relevance probability.
+It also does not establish deliberate copying.
+
+\begin{table}[H]
+\centering
+\caption{Mean copy containment by VSP Train class. Our recomputation of the earlier raw definition excludes NFC normalization. The v2 column uses standard project inputs. Each mean uses the class review count.}
+\label{tab:copy}
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Class & Reviews & Raw, without NFC & After v2\\
+\midrule
+NO-SPAM & 10,507 & 0.0916 & 0.1751\\
+SPAM-1 & 211 & 0.2479 & 0.2733\\
+SPAM-2 & 1,103 & 0.1024 & 0.1660\\
+SPAM-3 & 2,463 & 0.0583 & 0.0709\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Adding only NFC to the raw definition increases mean NO-SPAM containment
+to 0.1751 and SPAM-2 to 0.1659. Description Unicode encoding explains most
+of the difference for these classes. Mixing raw and v2 measurements would
+not show that the signal improved.
+Under the earlier raw definition, 10.43\% of SPAM-1 has $C>0.8$.
+The v2 interquartile intervals still overlap:
+[0.0941, 0.2343] for NO-SPAM and [0.1085, 0.2977] for SPAM-1.
+Neither means nor thresholds automatically establish a label or predictive
+value. A context claim still requires row cross-validation, product-group
+cross-validation, and a shuffled-description control.
+
+\subsection{Frequent words and n-grams in the display subset}
+
+The display analysis uses 13,731 Train rows after excluding all 386 Eval
+and 167 Anchor rows through the current protection manifests.
+Class counts are 10,142/200/1,027/2,362.
+The full Train population is not the denominator for this figure.
+The display pipeline uses the segmentation cache, masks product names and
+contact patterns, and removes masking placeholders.
+CountVectorizer counts unigrams and bigrams with lowercasing, requiring
+occurrence in at least five reviews within each class.
+Terms containing digits, URL/email patterns, or masking markers are excluded.
+Displayed terms were manually checked for privacy.
+This display-specific lowercasing does not alter model preprocessing.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ngrams.pdf}
+\caption{Five terms with the highest occurrence counts in each class of the protected Train display subset. Bars show the percentage of reviews containing a term, using each panel's denominator. Ranking by occurrences means bar lengths need not decrease. Vietnamese terms are retained as the objects of analysis.}
+\label{fig:ngrams}
+\end{figure}
+
+For example, ``cảm\_ơn'' (thank you) occurs 147 times but in only 53/200
+SPAM-1 reviews (26.50\%). ``ok'' occurs 509 times in 170/2,362 SPAM-3 reviews
+(7.20\%). Occurrence counts and review counts expose different aspects of
+repetition. The term ``hàng'' (goods) appears across classes, so common terms
+alone cannot determine a label. Protection filters reduce each class by a
+different amount. This term display cannot be generalized exactly to the full
+corpus or used to revise a lexicon from Eval data.

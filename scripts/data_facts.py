@@ -1,7 +1,7 @@
 """Regenerate reproducibility/DATA_FACTS.json from the ViSpamReviews author repository.
 
 Usage:
-    python -I scripts/data_facts.py <path/to/vispamdetection clone> reproducibility/DATA_FACTS.json
+    python -I scripts/data_facts.py <path/to/vispamdetection clone> tmp/facts-check-new/DATA_FACTS.json
 
 The clone must be at commit 01a965c7dc67a1059153d2cfc26b681fc8b9cfb4. The script reads the CSVs
 directly from dataset/*.zip (no extraction needed). All label-dependent statistics use the
@@ -9,6 +9,7 @@ benchmark (paper-population) Train split only; Dev/Test are used only for counts
 label-free structural checks (product overlap, duplicates).
 """
 
+import argparse
 import hashlib
 import io
 import json
@@ -16,11 +17,21 @@ import re
 import sys
 import unicodedata
 import zipfile
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-repo, out = sys.argv[1], sys.argv[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from reviewtrust.data.facts_safety import preflight_facts
+from reviewtrust.data.storage import write_once
+
+parser = argparse.ArgumentParser(description="Verify sources and create a new historical facts snapshot.")
+parser.add_argument("repo")
+parser.add_argument("out", type=Path)
+args = parser.parse_args()
+repo, out = args.repo, args.out
+preflight_facts([out], vispam=Path(repo))
 LABELS = ["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3"]
 DS = f"{repo}/dataset"
 Z_V2, Z_FULL, Z_V1 = (
@@ -275,8 +286,5 @@ F["train_only_copy_containment"] = {
     }
     for k, g in trn.groupby("spam_label")
 }
-with open(
-    out, "w", encoding="utf-8", newline="\n"
-) as _fh:  # UTF-8 and LF on every OS, so the file is byte-identical
-    json.dump(F, _fh, ensure_ascii=False, indent=1)
+write_once(out, json.dumps(F, ensure_ascii=False, indent=1).encode("utf-8"))
 print(json.dumps(F, ensure_ascii=False, indent=1))

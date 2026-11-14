@@ -16,6 +16,7 @@ from sklearn.preprocessing import normalize
 
 from reviewtrust.constants import LABELS
 from reviewtrust.data.storage import json_bytes, write_once
+from reviewtrust.models.m1_recipe import validate_m1_recipe
 from reviewtrust.text.normalize import PREPROCESS_VERSION
 
 
@@ -37,7 +38,6 @@ def _json_object(path: Path) -> dict[str, Any]:
         raise TypeError("M1 JSON metadata must be an object.")
     return value
 
-
 def _array(path: Path, values: Any) -> None:
     buffer = io.BytesIO()
     np.save(buffer, np.asarray(values), allow_pickle=False)
@@ -48,10 +48,19 @@ def export_m1(model: Any, directory: Path, metadata: dict[str, Any]) -> dict[str
     """Export a fitted M1 pipeline as JSON/.npy; refuse an existing destination."""
     if directory.exists():
         raise FileExistsError("M1 handoff already exists.")
+    try:
+        validate_m1_recipe(model)
+    except ValueError as exc:
+        raise ValueError("The legacy M1 bundle requires its complete registered recipe.") from exc
     classifier = model.named_steps["classifier"]
     if classifier.classes_.tolist() != [0, 1, 2, 3]:
         raise ValueError("M1 requires four fixed classes.")
     branches = model.named_steps["features"].named_steps["branches"].named_transformers_
+    if any(branches[name].lowercase is not False for name in ("word", "char")):
+        raise ValueError("The legacy M1 bundle cannot export experimental lowercase features.")
+    if any(key in metadata and metadata[key] != value
+           for key, value in {"C": classifier.C, "seed": 42}.items()):
+        raise ValueError("M1 metadata does not match the fitted recipe.")
     directory.mkdir(parents=True)
     for name in ("word", "char"):
         vectorizer = branches[name]
@@ -112,6 +121,29 @@ class M1Arrays:
 
 def load_m1(directory: Path) -> M1Arrays:
     """Verify every expected hash before loading JSON and pickle-free arrays."""
+    _verify_m1_manifest(directory)
+    card = _json_object(directory / "card.json")
+    if "schema_version" in card:
+        raise ValueError("Unsupported legacy M1 card; use the explicit experimental loader.")
+    calibration = card.get("calibration")
+    if (
+        card.get("model_id") != "M1"
+        or card.get("stage") != "G1 smoke only"
+        or card.get("labels") != list(LABELS)
+        or card.get("preprocess_version") != PREPROCESS_VERSION
+        or card.get("test_evaluated") is not False
+        or not isinstance(calibration, dict)
+        or set(calibration) != {"T", "applied"}
+        or type(calibration.get("T")) not in {int, float}
+        or float(calibration["T"]) != 1.0
+        or calibration.get("applied") is not False
+    ):
+        raise ValueError("M1 handoff card is incompatible.")
+    return _load_arrays(directory, lowercase=False)
+
+
+def _verify_m1_manifest(directory: Path) -> None:
+    """Verify the closed array manifest before any loader reads metadata."""
     hashes = _json_object(directory / "manifest.json")
     expected = {
         "word/vocabulary.json",
@@ -131,21 +163,11 @@ def load_m1(directory: Path) -> M1Arrays:
             or hashlib.sha256((directory / name).read_bytes()).hexdigest() != digest
         ):
             raise ValueError("M1 handoff fingerprint mismatch.")
-    card = _json_object(directory / "card.json")
-    calibration = card.get("calibration")
-    if (
-        card.get("model_id") != "M1"
-        or card.get("stage") != "G1 smoke only"
-        or card.get("labels") != list(LABELS)
-        or card.get("preprocess_version") != PREPROCESS_VERSION
-        or card.get("test_evaluated") is not False
-        or not isinstance(calibration, dict)
-        or set(calibration) != {"T", "applied"}
-        or type(calibration.get("T")) not in {int, float}
-        or float(calibration["T"]) != 1.0
-        or calibration.get("applied") is not False
-    ):
-        raise ValueError("M1 handoff card is incompatible.")
+
+
+def _load_m1_arrays(directory: Path) -> M1Arrays:
+    """Retain the shared experimental loader interface with strict hash checks."""
+    _verify_m1_manifest(directory)
     return _load_arrays(directory, lowercase=False)
 
 
@@ -171,7 +193,7 @@ def _load_arrays(directory: Path, *, lowercase: bool) -> M1Arrays:
             token_pattern=r"(?u)\b\w+\b",
         )
         idf = np.load(directory / name / "idf.npy", allow_pickle=False)
-        if idf.shape != (len(vocab),) or not np.isfinite(idf).all():
+        if idf.shape != (len(vocab),) or not np.isfinite(idf).all() or np.any(idf < 1):
             raise ValueError("M1 IDF array is invalid.")
         vectorizer.idf_ = idf
         vectors.append(vectorizer)

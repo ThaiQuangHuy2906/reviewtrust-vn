@@ -1,22 +1,110 @@
 # Changelog
 
+## Unreleased — 2026-11-14 (review API branch integration)
+
+- Resolved conflicts with main while retaining strict model export checks, shared experimental loading, API safeguards and both verified model paths.
+- Assigned API decision IDs D-88/D-89/D-90 under D-91. Preserved the research IDs, numerical evidence and dated JSON snapshots.
+- Kept main's Data report and GPU documentation and added the existing API delivery to current status. The integration remains local until the merge commit is created and pushed.
+
 ## Unreleased — 2026-11-14 (B04 C_none default)
 
 - Reviewed Goal 3 against the original B04 request before handoff. Fixed background logging that reported expected EMPTY_REVIEW/TEXT_TOO_LONG errors as inference failures. Kept HTTP 422 responses and safe logging unchanged; added regression coverage and a final handoff review.
 
-- Selected Huy's unchanged D-82 C_none artifact for the local API under Minh's authorization and D-84. Kept the original M1 artifact and benchmark selection.
+- Selected Huy's unchanged D-82 C_none artifact for the local API under Minh's authorization and D-90. Kept the original M1 artifact and benchmark selection.
 - Added a loader for the pinned candidate manifest, versioned default selection, the C word preprocessing path and truthful experimental API metadata.
 - Added synthetic selection, parity and failure tests. Checked real Java/API parity and case stability. Updated startup instructions, model guidance, specifications, status and the B04 evidence record.
-- Kept calibration, Test, release and group gates pending. Recorded the D-78/D-79 identifier conflict between the unmerged branches for later integration.
+- Kept calibration, Test, release and group gates pending. Recorded the original API D-78/D-79 identifier conflict; D-91 later maps these to D-88/D-89.
 
 ## Unreleased — 2026-11-10 (B04 local M1 API)
 
-- Fixed the repeated B04 review findings under D-79. Cancellation retains inference capacity until the worker finishes. Background failures are retrieved safely. Shutdown waits for tracked workers, including failed or timed-out warm-up. Excessive JSON nesting returns a client error. The documented uvicorn command disables access logs and proxy headers and enables the versioned safe metadata logger. Added real-server privacy/rate-limit tests and worker lifecycle regressions. Recorded the native-worker shutdown limit and removed obsolete local-server commands.
+- Fixed the repeated B04 review findings under D-89. Cancellation retains inference capacity until the worker finishes. Background failures are retrieved safely. Shutdown waits for tracked workers, including failed or timed-out warm-up. Excessive JSON nesting returns a client error. The documented uvicorn command disables access logs and proxy headers and enables the versioned safe metadata logger. Added real-server privacy/rate-limit tests and worker lifecycle regressions. Recorded the native-worker shutdown limit and removed obsolete local-server commands.
 
 - Added the strict FastAPI B04 slice for one-review M1 inference, with verified startup-only bundle loading, D05 segmentation, full probability checks, bounded concurrency, rate limits, safe errors and security headers.
 - Added synthetic API/bundle/decision tests and a real M1 plus Java smoke check. The real smoke records bundle `9c7d990c280a`, five successful endpoints and zero direct/API probability difference without saving prediction values.
-- Hardened the B04 review after code review: expired peer keys no longer accumulate in the rate limiter; startup verifies the M1 Train identity and exact D05 preprocessing source hashes; probability responses require the fixed four-label distribution; unexpected failures keep the safe error shape and security headers. Kept direct-peer rate limiting for B04 under D-78; trusted-proxy handling remains part of B11.
-- Recorded D-78 for the M1-only diagnostics and usability boundary. Updated current status and PowerShell instructions. Frontend, Docker, Cloud Run, final runtime selection, Test evaluation and G1 acceptance remain pending.
+- Hardened the B04 review after code review: expired peer keys no longer accumulate in the rate limiter; startup verifies the M1 Train identity and exact D05 preprocessing source hashes; probability responses require the fixed four-label distribution; unexpected failures keep the safe error shape and security headers. Kept direct-peer rate limiting for B04 under D-88; trusted-proxy handling remains part of B11.
+- Recorded D-88 for the M1-only diagnostics and usability boundary. Updated current status and PowerShell instructions. Frontend, Docker, Cloud Run, final runtime selection, Test evaluation and G1 acceptance remain pending.
+
+## Unreleased — 2026-11-14 (main integration and cleanup)
+
+- Prepared the user-authorized integration of all pending code, documentation, aggregate evidence and the reviewed English Data report into `main` through a pull request.
+- Removed 350 verified temporary files: 302 duplicate render files and 48 LaTeX build intermediates (67,437,123 bytes). Retained each duplicate's identical copy.
+- Preserved private data, environments, model artifacts, frozen evidence and published documents. Updated current delivery guidance without closing scientific gates.
+
+## Unreleased — 2026-11-14 (Data report publication review)
+
+- Reviewed the assignment, corpus evidence, statistical methods, bibliography and source-package boundaries. Corrected UIT-ViSD4SA author names against the primary paper PDF and labeled the Unicode-quality population as all-split `P_raw`; statistical values are unchanged.
+- Prepared the authorized GitHub publication on an isolated `docs/english-data-report` branch. Preserved unrelated dirty work and historical validation; no merge, deployment, submission or scientific gate closure is implied.
+
+## Unreleased — 2026-11-14 (English Data report)
+
+- Converted the Data report, cover, tables and figure labels to English. Used the published English proposal as a presentation reference while retaining the official template, contents page and Data-report scope.
+- Moved internal evidence paths and JSON keys to the source README and provenance records. The PDF retains public scholarly references, explicit populations and methods for the team's measurements. No statistical values or corpus populations changed.
+- Rechecked layout, numerical consistency and the extracted source build locally. The English validation is recorded separately from the earlier Vietnamese snapshot. No submission or project gate was completed.
+
+## Unreleased — 2026-11-13 (course Data report)
+
+- Added a Vietnamese Data report for `ml-data.pdf` with the instructor template at commit `d1705c3`. Kept the original style and logo. Included a requirement map, citations, source hashes and local build instructions.
+- Added reproducible Train statistics and four aggregate figures. Checked corpus hashes before access, reused loaders and the verified cache, and excluded Eval/Anchor from term displays. Preserved historical evidence, private data and the existing workspace changes.
+- Compiled and inspected the PDF, checked embedded fonts and rebuilt the extracted source package locally. Recorded verification in the report README and `reproducibility/data_report/`; linked the report from current project documents. Submission, annotation and group gates remain pending.
+
+## Unreleased — 2026-11-13 (D-86 local N02 timing)
+
+- Completed the five fixed N02 one-epoch jobs on the RTX 3070 Laptop after source, fold and cache verification. Recorded epoch, preparation, checkpoint and memory measurements; kept models and row-level artifacts private.
+- Calculated four N03 planning scenarios with a separate 25% reserve. Recorded the local estimate in readiness; available hours and G1 acceptance remain pending. No N03 selection fits ran.
+- Corrected the operating guide: fixed N02 timing prepares G1 evidence; N03 HPO requires G1. Aligned current local/Kaggle budget instructions with the existing specification. Preserved dated evidence, both environments, scientific contracts and uncommitted work.
+
+## Unreleased — 2026-11-13 (D-85 local CUDA feasibility)
+
+- Prepared a separate Python 3.11.9 / torch 2.15.0+cu132 environment for Huy's RTX 3070 Laptop GPU. Preserved the CPU lock/environment, D-84 code/configs and protected artifacts.
+- Measured 21 synthetic neural conditions with pinned pretrained resources. All three M4 backbones passed batch 16 at 256 tokens. Preserved three initial AMP-skipped conditions and separate diagnostics with matching initial sequences and five subsequent measured updates each.
+- Verified actual GPU checkpoint/resume on a three-epoch synthetic PhoBERT fit. Loss/update history, logits and final/best weight hashes matched the uninterrupted run exactly.
+- Clarified that GPU budgets use the intended Kaggle or local hardware and its available time. Kept selection, fit counts, batch configuration and stage gates. Added a local guide and separate aggregate evidence; no corpus training, model promotion or Git delivery.
+
+## Unreleased — 2026-11-13 (D-84 D07 and N03 preparation)
+
+- Added a label-free D07 audit on all 14,284 Train rows with pinned tokenizers. Recorded context eligibility, row-weighted coverage and review truncation without model fitting.
+- Added the finite N03 screen, strict readiness checks, pooled OOF selection, seed variation and verified resume. Prepared a clean Kaggle notebook; corpus execution and B* remain pending.
+- Added opt-in latest/best checkpoint retention and safe retirement of completed N03 fold checkpoints. Existing trainer defaults and required group-CV models remain unchanged.
+- Corrected Kaggle package bookkeeping: each new package writes its own manifest and preserves the immutable Week-6 report. Added a focused N03 package profile and checked private resume extraction.
+- Consolidated current status, repaired damaged Vietnamese text and aligned specifications with the fixed M3 recipe, backbone preprocessing and token content masks. Recorded sample SD and the classical fit count in D-84.
+- Archived two completed instruction documents, repaired references and removed verified disposable copies. Preserved scientific artifacts, user work and historical evidence; cleanup and checks are recorded in `reproducibility/week7/validation.json`.
+
+## Unreleased — 2026-11-11 (D-83 authorized GitHub handoff)
+
+- Prepared the authorized commit/push of the controlled baseline work to experiment/m1-lowercase. Added a Vietnamese handoff guide and authored-only probability references.
+- Packaged the experimental C_none bundle and pinned segmentation resources for private transfer. Verified the extracted package with the raw inference checker; kept weights and corpus data out of Git.
+
+## Unreleased — 2026-11-11 (D-82 integration preparation)
+
+- Added facts CLI preflight hash and destination checks, exclusive writes and valid CLI help. Kept historical facts and manifests unchanged.
+- Corrected I0 rule-hit score to 1.0 without changing polarity, pair order, offsets or the lexicon. Added behavioral regressions.
+- Prepared a separate C_none integration candidate under the fixed D-81 recipe. Kept production A and the D-81 study immutable. Recorded parity checks and pending API/web acceptance.
+
+## Unreleased — 2026-11-11 (D-81 M1 export and case-by-weight study)
+
+- Reproduced the legacy M1 export defect before the fix. Added complete configured and fitted recipe checks before output creation. Preserved the delivered bundle and canonical model defaults.
+- Added a separate experimental array schema, a shared raw-text adapter and regressions for serialization, malformed bundles, case placement, fold isolation, OOF coverage, determinism and verified resume.
+- Registered four fixed C=2, seed-42 recipes on four frozen Train manifests, with a 64-fit limit. Added aggregate quality, per-class errors, raw-case stability, feature diagnostics, registered slices and exploratory product-group intervals. Kept probabilities private and production selection pending.
+- Completed all 64 fold fits and 24 intervals with 2,000 valid draws each. Reproduced A/C control probabilities exactly and historical M1w metrics where available. Both C recipes had zero measured case flips; balanced weights increased false spam alarms and worsened probability metrics. Published aggregate tables and a short Vietnamese report without promoting a model.
+- Completed the first-party review ledger and recorded two out-of-scope findings for their owners. Removed unsafe historical manifest-regeneration commands from current onboarding. Corrected the reporting description to use pooled OOF Macro-F1; fold mean/SD remain descriptive under the existing ML contract.
+- Synchronized current documentation and preserved historical records, gates, ownership and uncommitted work. No files were deleted in D-81.
+
+## Unreleased — 2026-11-11 (architecture review and next-session handoff)
+
+- Added an evidence-based architecture review and a Vietnamese Codex prompt for a finite baseline study. Distinguished the M2w benchmark winner, the temporary M1 handoff, case stability and class trade-offs. Reported review coverage and limits; ran no new corpus experiment.
+- Reproduced a legacy export mismatch for a non-default TF-IDF recipe on synthetic inputs. Recorded the defect and regression requirements for the next implementation; kept the existing bundle and behavior unchanged.
+- Removed 2,254 reviewed temporary files, totaling 53,780,250 bytes. Kept the PDF, its renderer and all protected model, fold and historical evidence files. The first batch deletion was blocked; explicit scoped deletion succeeded. Four older cleanup paths were already absent and are not counted as removed.
+- Synchronized current navigation and status. Replaced obsolete whole-tmp cleanup commands with the current record and corrected the validator's stale description. Preserved scientific contracts, historical snapshots, task ownership and gates under D-80.
+
+## Unreleased — 2026-11-11 (controlled M1 lowercase study)
+
+- Added an opt-in M1 experiment with both TF-IDF branches lowercased. Default calls retain case. Other model factories reject the experimental option. The legacy bundle exporter rejects representations its loader cannot reproduce.
+- Ran fresh paired fits on all four frozen Train manifests with C=2 and seed 42. Recorded OOF classification, raw-case stability, preprocessing checks and authored probes in a separate aggregate report. Kept predictions private and preserved the delivered bundle, data, manifests and historical registry.
+- B increased observed macro-F1 and greatly reduced case flips. Product-group SPAM-1 F1 decreased in the five-fold comparison. Retained A pending further uncertainty analysis and a separate baseline decision. No Dev/Test selection, calibration, production replacement or deployment occurred.
+- Added regressions and a Vietnamese report with Windows CMD commands. Synchronized current status, roadmap, implementation interfaces, preprocessing and model guides. Kept scientific rules, task ownership, schedules and gates unchanged.
+- Follow-up: added reproducible exploratory intervals from the existing OOF arrays, resampling product groups 2,000 times at seed 2026. Kept the original study snapshot and probabilities unchanged. Refit no model and made no confirmatory superiority claim.
+- D-79: compared lowercasing before tone normalization and segmentation with refitted A/B controls. Added mixed-case OOF stress, C-minus-B product-group intervals and replay checks that accept new timing/commit metadata while preserving scientific identity. Kept C experimental and the delivered bundle unchanged.
+- Added a shareable Vietnamese explanation of the tester's images, measured results and next steps. Prepared a local PDF, excluded generated PDFs from Git, and synchronized current guides. Kept official data, fold manifests, historical registries and D-78 evidence unchanged.
 
 ## Unreleased — 2026-11-10 (authorized Week-6 merge)
 

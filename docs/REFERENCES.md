@@ -4,7 +4,7 @@
 
 Each literature number has its dataset version, population, metric definition and protocol. Do not show an experiment that the project did not run as a result.
 
-**Implementation record, 2026-11-01:** local Week-5 checks are recorded in [PROJECT_STATUS](PROJECT_STATUS.md). That update does not change the literature verification dates below. Published results remain external evidence, not new VietTrust measurements.
+[PROJECT_STATUS](PROJECT_STATUS.md) records project measurements. Literature verification dates below remain unchanged; published results are external evidence.
 
 ## 1. Dataset and baselines
 

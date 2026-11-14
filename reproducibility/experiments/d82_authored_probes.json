@@ -1,0 +1,91 @@
+{
+  "source": "authored_not_corpus_not_gold",
+  "labels": [
+    "NO-SPAM",
+    "SPAM-1",
+    "SPAM-2",
+    "SPAM-3"
+  ],
+  "manifest_sha256": "e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175",
+  "calibration_applied": false,
+  "probes": [
+    {
+      "text": "Pin t?t ??",
+      "probabilities": [
+        0.14044875511307464,
+        0.007932160299818799,
+        0.02812121196799259,
+        0.823497872619114
+      ],
+      "predicted_label": "SPAM-3",
+      "spam_probability": 0.8595512448869254,
+      "decision_state": "SPAM_TOP",
+      "gold": null
+    },
+    {
+      "text": "PIN T?T ??",
+      "probabilities": [
+        0.14044875511307464,
+        0.007932160299818799,
+        0.02812121196799259,
+        0.823497872619114
+      ],
+      "predicted_label": "SPAM-3",
+      "spam_probability": 0.8595512448869254,
+      "decision_state": "SPAM_TOP",
+      "gold": null
+    },
+    {
+      "text": "h?a h?p &amp; s?c",
+      "probabilities": [
+        0.028697565684938985,
+        0.0030017063009981594,
+        0.013506195473675348,
+        0.9547945325403875
+      ],
+      "predicted_label": "SPAM-3",
+      "spam_probability": 0.971302434315061,
+      "decision_state": "SPAM_TOP",
+      "gold": null
+    },
+    {
+      "text": "sạc t?t",
+      "probabilities": [
+        0.18471128985331958,
+        0.009937289415590366,
+        0.03372626329384216,
+        0.7716251574372479
+      ],
+      "predicted_label": "SPAM-3",
+      "spam_probability": 0.8152887101466804,
+      "decision_state": "SPAM_TOP",
+      "gold": null
+    },
+    {
+      "text": "pin &eacute;",
+      "probabilities": [
+        0.443065571273583,
+        0.007316484041798273,
+        0.015991267746765105,
+        0.5336266769378536
+      ],
+      "predicted_label": "SPAM-3",
+      "spam_probability": 0.5569344287264171,
+      "decision_state": "SPAM_TOP",
+      "gold": null
+    },
+    {
+      "text": "PIN &EACUTE;",
+      "probabilities": [
+        0.471060126044817,
+        0.006071520999890341,
+        0.01290641772430591,
+        0.5099619352309868
+      ],
+      "predicted_label": "SPAM-3",
+      "spam_probability": 0.5289398739551829,
+      "decision_state": "SPAM_TOP",
+      "gold": null
+    }
+  ]
+}

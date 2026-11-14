@@ -1,6 +1,6 @@
 # Hồ sơ B04 — API M1 local
 
-**Ngày kiểm:** 10/11/2026 · **Người phụ trách:** Minh (SV2) · **Quyết định:** [D-78](../decisions.md#d-78--define-the-m1-only-boundary-for-the-b04-api-slice).
+**Ngày kiểm:** 10/11/2026 · **Người phụ trách:** Minh (SV2) · **Quyết định:** [D-88](../decisions.md#d-88--define-the-m1-only-boundary-for-the-b04-api-slice).
 
 B04 triển khai API kiểm tra một review bằng M1 theo ngoại lệ G1 trong IMPLEMENTATION_PLAN. M1 chỉ đọc review, chưa hiệu chỉnh và chưa được đánh giá Test. Bundle này không phải bundle phát hành G5.
 
@@ -8,7 +8,7 @@ B04 triển khai API kiểm tra một review bằng M1 theo ngoại lệ G1 tron
 
 ## C_none hiện hành — 14/11/2026
 
-Theo yêu cầu của Minh và [D-84](../decisions.md#d-84--select-the-d-82-c-none-bundle-for-the-local-b04-api), API mặc định chọn `models/m1_c_none_d82`. [Cấu hình](../../configs/serving/model_v1.yaml) chọn đường dẫn; factory argument có ưu tiên cao hơn biến `VIETTRUST_BUNDLE`, rồi mới đến cấu hình mặc định. Không fallback khi lựa chọn lỗi.
+Theo yêu cầu của Minh và [D-90](../decisions.md#d-90--select-the-d-82-c-none-bundle-for-the-local-b04-api), API mặc định chọn `models/m1_c_none_d82`. [Cấu hình](../../configs/serving/model_v1.yaml) chọn đường dẫn; factory argument có ưu tiên cao hơn biến `VIETTRUST_BUNDLE`, rồi mới đến cấu hình mặc định. Không fallback khi lựa chọn lỗi.
 
 - Bundle ID: `e5ca048cedfb`; SHA-256 manifest: `e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175`.
 - Model trả `M1_experimental`, stage giữ đúng `experiment_only_not_promoted` của card. `/api/v1/model` công bố `case_policy=C`, `tfidf_lowercase=true`, chưa calibration/Test/release.
@@ -23,7 +23,7 @@ Theo yêu cầu của Minh và [D-84](../decisions.md#d-84--select-the-d-82-c-no
 
 Mã API cũ chỉ nhận `model_id=M1` cần chấp nhận thêm `M1_experimental`. Endpoint và cấu trúc prediction giữ nguyên. Khởi động lại server với lệnh README để bỏ lựa chọn model cũ trong môi trường. Không ghi đè snapshot `real_smoke.json` và `validation.json` ngày 10/11. Kết quả kiểm hiện hành ở [c_none_validation.json](c_none_validation.json).
 
-Hai nhánh đang dùng D-78/D-79 cho nội dung khác nhau. D-84 ghi xung đột để Minh/Huy xử lý trước khi tích hợp nhánh; lượt này không merge code thí nghiệm hoặc đổi lịch sử.
+Khi tích hợp main, ba quyết định API đổi từ D-78/D-79/D-84 sang D-88/D-89/D-90. D-91 ghi bảng đối chiếu; JSON kiểm có ngày giữ ID tại thời điểm tạo. Các quyết định nghiên cứu trên main giữ ID gốc.
 
 ## Phạm vi đã kiểm — snapshot M1 gốc ngày 10/11
 
@@ -32,8 +32,8 @@ Hai nhánh đang dùng D-78/D-79 cho nội dung khác nhau. D-84 ghi xung đột
 - Pipeline dùng `project_light_v2`, bảng thanh điệu và `segmenter_v2`. Nhánh word nhận văn bản đã tách từ. Nhánh char nhận văn bản bước 3.
 - API có `/api/v1/analyze`, `/api/v1/model`, `/healthz`, `/readyz` và `/docs`.
 - Test tổng hợp dùng bundle nhỏ và segmenter giả. Test không cần mạng, corpus hoặc model thật.
-- Rate limiter dọn khóa peer đã hết cửa sổ. Lỗi ngoài dự kiến vẫn trả lỗi an toàn và đủ security header. B04 tiếp tục dùng direct peer theo D-78; cấu hình trusted proxy thuộc B11.
-- D-79 sửa worker sau cancellation/timeout và warm-up lỗi. Registry giữ worker đến khi kết thúc, thu hồi exception và đợi trước khi dọn tài nguyên. JSON lồng quá sâu trả 400 `MALFORMED_JSON`.
+- Rate limiter dọn khóa peer đã hết cửa sổ. Lỗi ngoài dự kiến vẫn trả lỗi an toàn và đủ security header. B04 tiếp tục dùng direct peer theo D-88; cấu hình trusted proxy thuộc B11.
+- D-89 sửa worker sau cancellation/timeout và warm-up lỗi. Registry giữ worker đến khi kết thúc, thu hồi exception và đợi trước khi dọn tài nguyên. JSON lồng quá sâu trả 400 `MALFORMED_JSON`.
 - Test uvicorn thật dùng `configs/serving/logging_v1.yaml`, tắt access log và proxy headers. Test xác nhận log metadata xuất hiện, body/query/URL lạ không vào log và header chuyển tiếp không đổi bucket rate-limit.
 - Smoke thật dùng `models/baseline_m1_week6` và Java/VnCoreNLP hiện hành trên một câu tự viết. [Kết quả máy đọc](real_smoke.json) không lưu giá trị dự đoán.
 
@@ -66,9 +66,13 @@ Làm theo [README mục Run the local B04 M1 API on PowerShell](../../README.md#
 
 ## Giới hạn và bước tiếp theo
 
-- B04 chưa có bằng chứng CI, commit, push, PR hoặc merge.
-- Graceful shutdown chờ worker native kết thúc. Python không thể dừng an toàn thread Java; nếu JVM treo vĩnh viễn, host hoặc người vận hành phải dừng tiến trình. D-79 ghi đánh đổi này. Không đóng segmenter trong lúc worker còn dùng nó.
+- Commit API `9702c8a` đã khớp remote khi kiểm; kết quả tích hợp main local chưa commit/push. Chưa kết luận CI/PR/merge từ kiểm local.
+- Graceful shutdown chờ worker native kết thúc. Python không thể dừng an toàn thread Java; nếu JVM treo vĩnh viễn, host hoặc người vận hành phải dừng tiến trình. D-89 ghi đánh đổi này. Không đóng segmenter trong lúc worker còn dùng nó.
 - B05 frontend và B11 Docker/Cloud Run chưa triển khai. Chưa có URL công khai.
 - M1 không dùng description/category. API cảnh báo rõ khi request gửi context.
 - Không có giải thích từ, batch hoặc product report trong phạm vi này.
 - G0/G1 chưa được nhóm xác nhận. Bước tiếp theo được phép trong nhánh ứng dụng là B05 hoặc B11; các gate khoa học giữ nguyên.
+
+## T?ch h?p main v?o nh?nh API ? 14/11/2026
+
+Theo D-91, ?? gi?i quy?t xung ??t v?i main `99e2fed`. Gi? ki?m recipe/export c?a main, interface `_load_m1_arrays` cho c?ng c? nghi?n c?u v? ki?m card/hash c?a API. C?c ID API hi?n h?nh l? D-88/D-89/D-90. Snapshot JSON c? gi? ID g?c. Hai bundle v?n ??ng hash v? qua smoke Java/API v?i sai s? 0. Ki?m to?n repo sau t?ch h?p v? tr?ng th?i Git ???c ghi trong s? D-91; k?t qu? local kh?ng thay CI.

@@ -1,6 +1,6 @@
 # Rà soát bàn giao Goal 3 — B04
 
-Ngày 14/11/2026. Người phụ trách: Minh (SV2). Phạm vi là backend kiểm tra một review, theo yêu cầu Goal 3 ban đầu và lựa chọn C_none được Minh cho phép ở D-84.
+Ngày 14/11/2026. Người phụ trách: Minh (SV2). Phạm vi là backend kiểm tra một review, theo yêu cầu Goal 3 ban đầu và lựa chọn C_none được Minh cho phép ở D-90.
 
 ## Kết luận và bằng chứng
 
@@ -10,7 +10,7 @@ Kiểm cuối: `ruff check .` qua; `mypy src` qua với 72 file; `pytest -q` có
 
 | Yêu cầu | Phần đã rà và bằng chứng |
 |---|---|
-| Module và factory | Đủ schemas, app, errors, bundle, inference, ratelimit và decision; `create_app(bundle_dir=None)` theo cấu hình D-84 |
+| Module và factory | Đủ schemas, app, errors, bundle, inference, ratelimit và decision; `create_app(bundle_dir=None)` theo cấu hình D-90 |
 | Toàn vẹn model | C_none ghim manifest đã bàn giao; kiểm file, resources, shape và giá trị hữu hạn; `.npy` không dùng pickle; M1 gốc vẫn có đường nạp riêng |
 | Pipeline | Light normalization một lần; C lowercase trước tone/segment; hai TF-IDF lowercase; legacy A giữ case; không dùng context hoặc corpus cache cho review mới |
 | Nhãn và xác suất | Bốn lớp, argmax theo thứ tự cố định, q=1−p_NO, state dùng số chưa làm tròn; dữ liệu sai không được clip hoặc sửa tổng |
@@ -32,8 +32,8 @@ Các test C_none dùng bundle tổng hợp và segmenter giả; smoke Java/serve
 
 | Việc hoặc giới hạn | Người phụ trách / thời điểm | Có chặn chuyển sang B05 không? |
 |---|---|---|
-| Code còn ở working tree, chưa commit/push/PR/CI/merge | Minh, theo quyền bàn giao Git riêng | Không chặn phát triển local; chưa được gọi là đã bàn giao qua Git |
-| D-78/D-79 có nghĩa khác nhau trên hai nhánh | Minh và Huy, trước tích hợp nhánh | Không; D-84 ghi xung đột, không được ghi đè lịch sử khi merge |
+| API có commit `9702c8a` khớp remote; tích hợp main local chưa commit/push | Minh, hoàn tất merge commit sau kiểm | Không chặn phát triển local; chưa kết luận CI/merge vào main |
+| ID quyết định đã đối chiếu theo D-91 | API dùng D-88/D-89/D-90; snapshot giữ ID cũ | Không; giữ ID nghiên cứu trên main |
 | C_none chưa calibration/Test; có đánh đổi SPAM-1 | Huy và nhóm, theo các gate nghiên cứu | Không; B05 phải hiện đúng cảnh báo và không khẳng định chắc chắn |
 | JVM có thể giữ worker vô hạn nếu native code treo | Minh, quy trình dừng/restart host ở B11 | Không đối với backend local; chưa có bảo đảm phục hồi tự động |
 | Chẩn đoán PyJNIus trên Windows và cảnh báo Starlette đã biết | Nhóm, khi bảo trì môi trường có pin | Theo kết quả kiểm thực tế; không tuyên bố đã sửa các phụ thuộc |

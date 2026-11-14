@@ -1,8 +1,9 @@
 # VietTrust — System Specification
 
-**Contract version:** 4.2.0 · **Date:** 2026-10-23 · **Status updated:** 2026-11-10. Runtime behavior remains a design contract. D05 is merged. B01, Train EDA and classical CV have local evidence. B04 now implements and tests the local M1-only API slice. Neural code has synthetic CPU tests. Huy's exported notebooks record a completed Kaggle smoke fold and five N02 timings; D-75 records the budget. There is no product web application or deployment. The rebuilt tools do not restore the complete archived pipeline. Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for implementation evidence.
+**Contract version:** 4.2.0 · **Date:** 2026-10-23.
 
-Minh's B07/B08 code and UIT Dev results were merged through PR #90 on 2026-11-09. The local B04 API uses the separate uncalibrated M1 smoke handoff. It does not establish the final serving model or a deployment.
+This is the runtime design contract. [PROJECT_STATUS](PROJECT_STATUS.md) distinguishes
+implemented components, local checks, user confirmations and deployment evidence.
 
 This file controls runtime, API, UI, testing and deployment behavior.
 
@@ -34,7 +35,7 @@ Only one ReviewGuard probability source answers a request. A failure in M5 retur
 
 ### 1.1 Repository layout
 
-The tree describes the target layout. Week-6 local work adds evaluation utilities, classical models/CV, neural models and training/timing runners, EDA, two clean notebooks and the B04 M1 API slice. The web application, final serving bundle and Dockerfile remain planned. Use PROJECT_STATUS to distinguish local tests, corpus runs, GPU runs and merged work.
+The tree describes the target layout, not a file inventory. Refer to PROJECT_STATUS for implemented components and verified behavior.
 
 ```text
 reviewtrust-vn/
@@ -56,9 +57,9 @@ reviewtrust-vn/
 ├── web/                     # index.html (product report), review.html, batch.html, model.html, about.html, css/, js/, vendor/, templates/
 ├── configs/                 # YAML per experiment, frozen; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml; annotation.yaml; present: live/ (Live rules), data/ (Extra pool rules), text/ (informal lexicon)
 ├── notebooks/               # Kaggle notebooks that only call src/
-├── scripts/                 # present: facts, check_backbones, collect_live, make_folds, annotation_export/import, agreement, presegment, validate_docs; planned: build_bundle, smoke_test; earlier collectors, audits and EDA remain archived
+├── scripts/                 # data verification, EDA, annotation I/O, experiment runners, packaging and validation
 ├── tests/                   # unit, api, e2e
-├── reproducibility/         # present: facts, DATA_AUDIT.json, CANDIDATE_POOLS.json, folds.md, decisions.md, week4/, week5/, week6/, agreement, runs, metrics; later freeze, release
+├── reproducibility/         # aggregate facts, decisions, fold hashes, dated validation, metrics, freeze and release records
 ├── docs/annotation/         # VietTrust-Eval annotation guideline (present)
 ├── Dockerfile  pyproject.toml  requirements.lock
 └── data/ models/            # git-ignored
@@ -139,9 +140,9 @@ Response (illustrative values, not model results):
 
 The API returns probabilities at full float precision. The UI rounds them for display.
 
-**B04 M1 smoke exception (D-78).** M1 has no backbone tokenizer, Transformer truncation or description windows. For this API slice, a review is usable when `project_light_v2` leaves at least one code point. The response returns null for unavailable token/window diagnostics and false for `review_truncated`. It returns `M1_UNCALIBRATED_SMOKE`, and it adds `CONTEXT_NOT_USED_M1` when the request supplies context. This exception does not change the final M4/M5 contract.
+**B04 M1 smoke exception (D-88).** M1 has no backbone tokenizer, Transformer truncation or description windows. For this API slice, a review is usable when `project_light_v2` leaves at least one code point. The response returns null for unavailable token/window diagnostics and false for `review_truncated`. It returns `M1_UNCALIBRATED_SMOKE`, and it adds `CONTEXT_NOT_USED_M1` when the request supplies context. This exception does not change the final M4/M5 contract.
 
-**B04 C_none selection (D-84, 2026-11-14).** The local API defaults to the pinned D-82 C_none bundle. Its word path lowercases light text before tone normalization and segmentation. Both TF-IDF branches lowercase. Responses identify `M1_experimental`. The model endpoint retains the card stage and adds `case_policy` and `tfidf_lowercase`. The original M1 remains available through startup configuration. Failed startup does not select a fallback. Calibration, Test, benchmark selection and release status remain unchanged. Refer to the [B04 record](../reproducibility/b04/README.md) for artifact identity and checks.
+**B04 C_none selection (D-90, 2026-11-14).** The local API defaults to the pinned D-82 C_none bundle. Its word path lowercases light text before tone normalization and segmentation. Both TF-IDF branches lowercase. Responses identify `M1_experimental`. The model endpoint retains the card stage and adds `case_policy` and `tfidf_lowercase`. The original M1 remains available through startup configuration. Failed startup does not select a fallback. Calibration, Test, benchmark selection and release status remain unchanged. Refer to the [B04 record](../reproducibility/b04/README.md) for artifact identity and checks.
 
 ### 3.2 `POST /api/v1/explain`
 

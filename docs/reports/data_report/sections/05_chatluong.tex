@@ -1,0 +1,82 @@
+\section{Data quality assurance}
+\label{sec:quality}
+
+The quality assessment covers eight criteria: completeness, validity,
+consistency, integrity, annotation quality, coverage, duplication, and
+reproducibility. Required fields need values, types need valid ranges, and
+labels and offsets need consistent interpretations. File bytes and sample
+membership must remain intact. Label rules, product/aspect coverage, and
+reproducible measurements support interpretation. These criteria assess data,
+not model accuracy. We have no evidence of a manual review of every record
+in either corpus.
+
+\subsection{Automated checks and known issues}
+
+\begin{longtable}{@{}P{3.1cm}P{5.2cm}P{6.8cm}@{}}
+\caption{Quality issues from our recorded corpus audits and supplementary Train analysis. Held-out counts reuse earlier structural audits, without new label EDA.}\label{tab:quality}\\
+\toprule
+Issue/criterion & Evidence and population & Impact and treatment\\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\textit{Table \thetable{} (continued)}}\\
+\toprule
+Issue/criterion & Evidence and population & Impact and treatment\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Source integrity & All 12 hash objects match: 3 archives, 6 CSV files, and 3 JSONL files. Binary labels are consistent. & A hash mismatch stops processing. File names alone do not establish source identity.\\
+Completeness and validity & Train: zero empty reviews, descriptions, categories, or product names. Zero invalid numeric metadata values. UIT: zero empty texts or unknown tags. & No imputation is needed for the checked fields. These checks do not establish semantic correctness.\\
+Unicode in descriptions & VSP \raw{}, all splits: among 1,669 distinct descriptions, 988 are not NFC, 145 contain HTML-entity traces, 5 contain controls, 7 zero-width characters, and 1 a replacement character. & Apply v2 normalization and retain audit flags. Do not guess lost characters. The denominator is distinct descriptions, not reviews.\\
+Invalid UIT offsets & Train: 81/24,771 spans. Dev: 14/3,582. Test: 27/7,043. All end offsets exceed text length. & The 122 spans belong to 122 comments. Exclude only these spans from span scoring. Retain comments and comment-level pairs. Do not guess corrected offsets.\\
+Duplicate Train text & NFC plus whitespace, case retained: VSP has 38 rows in 17 groups, with 21 excess rows. UIT has 8 rows in 4 groups. & Retain the benchmark. Two VSP groups contain conflicting labels. Identical text can still have different product contexts.\\
+Near-duplicate VSP Train text & Lowercase audit: 447 pairs involving 216 rows, including 18 pairs with different labels. Character 5-gram Jaccard $\geq0.8$, at least 10 distinct grams. & Pair counts are not review counts. Report repeated-text risk without deleting rows through a threshold.\\
+Product overlap & Dev: 1,578/1,589 rows have products present in Train. Test: 3,935/3,963. & About 99.3\% of rows overlap. Row-split evaluation does not fully represent new products. Use product-group cross-validation.\\
+Cross-corpus overlap & UIT-ViSD4SA shares 10,093 texts with UIT-ViSFD, but only 5,398 in the same split. Of UIT Train texts, 1,423 occur in ViSFD Test. & Do not merge UIT-ViSFD or use it for evaluation. Exact matching finds zero shared texts between UIT-ViSD4SA and VSP, which does not establish complete independence.\\
+Labels/coverage & VSP Train has only 211 SPAM-1 reviews. Some UIT pairs have only 18 comments. & Report class/pair support. The primary metrics remain four-class macro-F1 for ReviewGuard and pair micro-F1 for ReviewInsight.\\
+Reproducibility & Fixed fold manifests, a hashed segmentation cache, and versioned scripts/configurations. Supplementary output contains aggregates only. & EDA does not change fold assignments. Earlier audits remain unchanged, and held-out labels are not opened to explain model behavior.\\
+\end{longtable}
+
+Duplicate definitions affect counts. Lowercasing before comparison gives
+119 VSP Train rows in 54 groups. The supplementary case-preserving key gives
+38 rows in 17 groups. These are different measurements.
+For exact Train--Dev/Test overlap in \bench{}, case-preserving counts are 5/6,
+while lowercase counts are 13/36. The earlier count of 7 Test matches belongs
+to \raw{}, not the 6 matches in \bench{}.
+Keeping definitions explicit prevents such differences from suggesting that
+the data changed.
+
+Development folds include both row splits and product-group splits.
+The 1,684 Train product keys form 1,637 groups. Of these, 25 groups contain
+multiple products, covering 72 products and 530 reviews.
+The largest group contains 19 products and 133 reviews.
+Every learned object must fit only within its fold's training partition.
+Guard predictions for Eval must be out-of-fold by product group.
+A model trained on the same product cannot supply those predictions.
+This is a leakage safeguard, not EDA evidence that context improves prediction.
+
+\subsection{Manual checks, annotation, and remaining coverage gaps}
+
+The two annotators completed calibration on 50 UIT Train comments.
+Against corpus gold, pair micro-F1 was 0.8837 for Huy and 0.8278 for Minh.
+Between annotators, polarity sets matched in 129/142 cases where both
+identified the aspect (90.85\%). Nine label pairs have undefined kappa because
+of insufficient variation. They are not assigned a kappa of 1.
+These results describe annotator calibration on one sample. They measure
+neither model accuracy nor an upper bound on performance.
+
+The dev annotation record currently supports completion of Huy's work:
+84 aspect items, 168 mixed natural/swapped relevance pairs, and 10 product types.
+Minh's independent pass, agreement measurement, and adjudication remain pending.
+One annotator's completion does not establish a final gold set.
+The full Eval sample contains only four SPAM-1 reviews among its 386 reviews.
+This limited support restricts separate analysis of the rare class.
+
+Live has additional limitations. Its product IDs do not overlap VSP in the
+audit, but two normalized product names match. Moreover, 31/215 Live reviews
+have text identical to corpus text, mostly very short strings.
+Different IDs do not prove that the underlying products differ.
+The recorded raw v1 median is 38 characters, compared with 93 for VSP Train.
+Length and collection-time differences support reporting Live separately.
+Without completed Live annotations, we cannot conclude that its spam
+label distribution has shifted.

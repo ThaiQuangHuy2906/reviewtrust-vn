@@ -1,0 +1,1978 @@
+{
+  "version": "architecture_audit_v1",
+  "date": "2026-11-11",
+  "branch": "experiment/m1-lowercase",
+  "commit": "8cdd426d4d96b111947b6310d7d91e6b923fa99a",
+  "dirty": true,
+  "scope": "Local inventory and risk-focused manual review; not a full line-by-line semantic audit or production audit. No corpus rows or predictions included.",
+  "inventory_stage": "After recording D-80, before cleanup and new report documents",
+  "counts": {
+    "src": {
+      "files": 65,
+      "lines": 7783
+    },
+    "tests": {
+      "files": 31,
+      "lines": 4466
+    },
+    "scripts": {
+      "files": 21,
+      "lines": 2615
+    }
+  },
+  "markdown_files": 49,
+  "files": [
+    {
+      "path": ".github/pull_request_template.md",
+      "lines": 18,
+      "sha256": "24cdf17403534e99832836641fda924253a329424ab98eec82da38f2fba83ed4",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "AGENTS.md",
+      "lines": 83,
+      "sha256": "3cfbdb78c76e2a384a4fa95d6ef06d061058ee691d9b62c32e3b871be6a2c2d0",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "lines": 633,
+      "sha256": "bdb45875bc45833c192f00e72c455b0bd3d52f2f32210bfae0add16826983a8c",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "lines": 65,
+      "sha256": "8854d3e38ce6288cad62db11f0ad7056f5d33c8e922cda2da8bab98b0bee834b",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "README.md",
+      "lines": 189,
+      "sha256": "743d306cf63ba14fdd9992fdad8d8c8cf9f353c2e4bacde578e4385a9b75becc",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/annotation.yaml",
+      "lines": 14,
+      "sha256": "702c3b4f3137d956b0f55a81a9e8c9d98fd3a8a797ec448e9554d3f71abe9231",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/backbones.yaml",
+      "lines": 21,
+      "sha256": "f09bffe68cd4c66f7fd27c7e753cc3b0e175050b8573958de2ef81b4364c4a5a",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/classical_v1.yaml",
+      "lines": 6,
+      "sha256": "4998e948dc649bdf0163bb39bc8125ba044caedbb0ec6d30ba2bd76a72e76fdc",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/data/hoangha_extra_v1.yaml",
+      "lines": 92,
+      "sha256": "2885eda6845f74094908f4157b0d6c16633619cde7e8e6ba0048390a265f35a6",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/data/shopee_extra_v1.yaml",
+      "lines": 44,
+      "sha256": "a366e1a5daf053a67bd580f5adec8fd7f1008cd75c668edb44a1c68947ef6478",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/data/tgdd_extra_v1.yaml",
+      "lines": 93,
+      "sha256": "db9e3191e09c3d192c1ee2c40b0d5869b3d7b50d2fb13fa03ae292cb82b7853f",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/data/tiki_extra_v1.yaml",
+      "lines": 70,
+      "sha256": "89f31f8acb226e4d5a859751a740768ed8cf0ebd3941f6063894f6f5d776c7b1",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/experiments/m1_case_position_v1.yaml",
+      "lines": 20,
+      "sha256": "f058503d3f5f604fb668c90e1dfd477f80f15b948edc4b1a10ce8a852c09a432",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/experiments/m1_lowercase_bootstrap_v1.yaml",
+      "lines": 6,
+      "sha256": "3a120eb56d7cc70e90a763d9ae06c64d0d41e0a29391f8ab85235daf85fce04b",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/experiments/m1_lowercase_v1.yaml",
+      "lines": 17,
+      "sha256": "c883b7606965f896762a8e454dbc1309caf7fc5c65a01f24a3977612a554c911",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/insight/baselines_v4.yaml",
+      "lines": 28,
+      "sha256": "81716709a47d2186549b7bd79ddd305aeac4f8bfd7011137ada3f0e30def563e",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/insight/lexicon_v1.yaml",
+      "lines": 582,
+      "sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/live/live_v2.yaml",
+      "lines": 43,
+      "sha256": "4093f43b81f2bbc1130211395bb63795c0c5fe30c8bd6f71de2ee447468ff8b5",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/live/live_v3.yaml",
+      "lines": 47,
+      "sha256": "c7bf7481abaa53bbc46cf714c4f391339760f112b907d1d646d15f90235597c0",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/neural_smoke_v1.yaml",
+      "lines": 14,
+      "sha256": "6f2e23851810a7d7bdecc6c2ae0164e92b77ac58d9969fda54c80d949cb7fb38",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/text/informal_lexicon_v0.yaml",
+      "lines": 1081,
+      "sha256": "3682ce150fd2bc86a6f1df6f021d81e5e82d654d36004f22325a010a68818e71",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/text/segmenter.yaml",
+      "lines": 35,
+      "sha256": "72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "configs/text/tone_v1.yaml",
+      "lines": 20,
+      "sha256": "a66149f6979b511aa53b5122f8124c5aa2978eb3b2e400c8e0fd50980f4cf03e",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "data/README.md",
+      "lines": 86,
+      "sha256": "7601bf39e0f6f6a5bf6c5edf3e3b6188863937758bfd2b858fad488829fb8d4c",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/DATA_SPEC.md",
+      "lines": 594,
+      "sha256": "8a243e617baa0af16d519a851fb3b65abc7a68b0e3ee4cda4373f836e87a48ff",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/DELIVERABLES.md",
+      "lines": 161,
+      "sha256": "1551ddc4f9bb59cdda7ff137c4ab26084326ac42368a7984cf764e563585b9d9",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PLAN.md",
+      "lines": 1003,
+      "sha256": "3e14d45f6eaf675383f0427a25930c06146903e61a407dfd404ac6b2442e31b3",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/KAGGLE_SETUP_VI.md",
+      "lines": 83,
+      "sha256": "183bc6b2585350f1132aeb5d89812fb7e08e6cb40bd3c59dbe16324156343334",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+      "lines": 387,
+      "sha256": "cfb35b8371f623123a3862df769a8d8e61886ed30b78d2b131122974486abdcf",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/ML_SPEC.md",
+      "lines": 776,
+      "sha256": "c70fbb22bd7dacceccd946a659208273af24a8c88ae61807b7d4a44b9765e3c7",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/PREPROCESSING_VI.md",
+      "lines": 142,
+      "sha256": "f87bf8eca18e554db49368e697ae881e5ca026c26e32cc947b7d2d48bc34f593",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/PROJECT_GUIDE_VI.md",
+      "lines": 317,
+      "sha256": "fe3ca1bfadf062f4e1b7f76cb4c9bea1c1bc79b8a0ac2fc6e9e60f8ab9e0c954",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/PROJECT_SPEC.md",
+      "lines": 425,
+      "sha256": "fcac34d5c2bfb07c0fc9a3b5e08dc0f6f8784fcdea2c5c622b0949d6e6e12841",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "lines": 101,
+      "sha256": "6e16cfa9b5b3d17c5f4b04135e553f599aa77f645d18a90296ee3db68f25d9d6",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/REFERENCES.md",
+      "lines": 93,
+      "sha256": "4646857b271248a2ad2dd5fe894a3f43fdd35f1647d593e0f468d0cdb56d8f25",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "lines": 168,
+      "sha256": "7c0efe26a6c67e85e03df447fe6ac4a93ad1be32beb77fc3f67a17ce7a234580",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/SYSTEM_SPEC.md",
+      "lines": 676,
+      "sha256": "53a82f2846de90ee246d655f6f3c1dd8f4aa5caa577164075b89d3b5fbedafa9",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/WEEK6_HUY_VI.md",
+      "lines": 106,
+      "sha256": "8065630b4e5f57e5fc6d1737335193cb002f29d843a904b18b3a24c09ec6cb13",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+      "lines": 175,
+      "sha256": "604aa2f73b0a189d4378994758873af21f9873ce7d24e95d575fb57d077dbe92",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/annotation/CONG_CU_GAN_NHAN.md",
+      "lines": 150,
+      "sha256": "8762419d4aec7be1a00e45613b1016b300808c945e0afae16c63f592f7616800",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/annotation/HUONG_DAN_GAN_NHAN.md",
+      "lines": 153,
+      "sha256": "e3e3a8b574ae842c075f8c5737b11816b0ed5e42af25df6eb6b7f1a5e9e24658",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/data/DATASET_CARDS.md",
+      "lines": 130,
+      "sha256": "ee7a9520b4cd69f3d9174326d51e3c6c121b8a45d261c4f73e6428db9d87e8db",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/data/DATA_UPGRADE_VI.md",
+      "lines": 323,
+      "sha256": "840ae8c23cc1f693021471ad88919ac8c321ae393203d32531d44e1764e46123",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/history/ADDENDUM_v3.1.0_VI.md",
+      "lines": 49,
+      "sha256": "2c9dbb1d6006b00a82c877144aaa2d0bbfa1a1eaa03fee09a79aff02dc0ec275",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/history/MERGE_v3.0.0_VI.md",
+      "lines": 46,
+      "sha256": "f1924c9ecc81ff262652db3025e992ddbbd092a192a3edfa45d059749f11f811",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/history/REVIEW_v2.0.0_VI.md",
+      "lines": 88,
+      "sha256": "c90c0aee6458e0cf258e4e23ac80f8e261d1aeadc69a36a170193c128ced02f9",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/progress/PROGRESS_WEEK6_VI.md",
+      "lines": 111,
+      "sha256": "f6722bcb62b2549860a1d4963c60dbc2ec5de444f9d7312d207907bb4e96db9f",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/proposal/README.md",
+      "lines": 47,
+      "sha256": "b890063dcfe25ef0e518bc395d16f68a5df858801d57f4349e3d44bc43443b9a",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/reports/M1_CASE_REPORT_VI.md",
+      "lines": 193,
+      "sha256": "4bbb98c575f7be3185831fdda52e02a6dd86484967f9d39d611511d391a7032f",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/writing/IT_TERMINOLOGY.md",
+      "lines": 199,
+      "sha256": "e54566e67d4c931153651e81e660a375cde7d06d10b555a751d4c9f5dcea18cb",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/writing/STE_AUDIT.md",
+      "lines": 561,
+      "sha256": "3274d3133190ae001127038dfdd56c4029d7adfdaa046c7b619a0a82cbf17955",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "docs/writing/STE_POLICY_VI.md",
+      "lines": 134,
+      "sha256": "25076d71e23f39230030a512dec0ab2045936d3c6b89e9897c3286ecf74cba46",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "models/README.md",
+      "lines": 37,
+      "sha256": "6b0de186d90b681559674ef8654175f435f8267563834756a97be59371b75bf0",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "notebooks/eda_train.ipynb",
+      "lines": 126,
+      "sha256": "050a33a7e70f6931a02c42eff070d1c894f16bf99bb1eedcacccff6922ddddfe",
+      "code_cells": 4,
+      "saved_outputs": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "notebooks/kaggle_reviewguard_cv.ipynb",
+      "lines": 255,
+      "sha256": "b93083112aa7f7970f1d352b32cef1a56306296bca0c1ffb10da3d44a150a3ff",
+      "code_cells": 5,
+      "saved_outputs": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "pyproject.toml",
+      "lines": 58,
+      "sha256": "16972088249a17a3dee7262090cb46391dde39f8d2fc98f47ba17d3e47feaa7e",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/README.md",
+      "lines": 33,
+      "sha256": "203873431d2f684a900a24c2b1f503c3519967a4e4ed268380b4ccd332e242d7",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/agreement.md",
+      "lines": 20,
+      "sha256": "714a932a9231f00174e28b7dad27d50e35191d6f852f141dc844d1b6c9d22ca9",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/d05/DOC_REVIEW.md",
+      "lines": 68,
+      "sha256": "1760e3a5f56edb1d25867aad3789c35b86103d04130333844a61f8723ddc60c8",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/d05/README.md",
+      "lines": 96,
+      "sha256": "31c80ceeda11660782f3452e63a6675bbf4e5fd221fe142808dd8086919d14a5",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/decisions.md",
+      "lines": 642,
+      "sha256": "40f1b1a375a9367e80851229cc5ab760e7d8fa329a5574ff2102b9f36ae39797",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/experiments/m1_case_position_review.md",
+      "lines": 47,
+      "sha256": "9661c5a6e0980b6d3671818d589ca46ca62da768791e11d1d920df90d072f976",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/experiments/m1_lowercase_review.md",
+      "lines": 74,
+      "sha256": "961db837f06a0a631830c009e367c6502bcc47aeb1e7522a7780c670115d4dc7",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/folds.md",
+      "lines": 16,
+      "sha256": "ed39d7b77483962c151b00ea3ff03246f148e2d9ebf8d8ad060599fe9e5ad21a",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/insight/README.md",
+      "lines": 25,
+      "sha256": "76e626e8d00d30c1b6fe58a2807200d4deb8fe75b45ad793482d4db3be2bb11c",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/week4/GITHUB_HANDOFF.md",
+      "lines": 17,
+      "sha256": "ef8111557b4851ad1892e275d5dac14bd475555a4c826c7d547dabacf1fc6eab",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/week5/DOC_SYNC.md",
+      "lines": 132,
+      "sha256": "17a769cec3d223fcbf182dbe95c6b4fd1d65e7c4635abbbe80044e7078a88490",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/week5/README.md",
+      "lines": 96,
+      "sha256": "6d0aa6cc8b41e82b09353c7000f8bb162353c3aa3a7c8900b191d7f7dabdda3a",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/week6/DOC_REVIEW.md",
+      "lines": 126,
+      "sha256": "2c88bd2d6effcbcdee6037babcc9752040421705e6ff1bb57acb7ec273d3a856",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "reproducibility/week6/README.md",
+      "lines": 101,
+      "sha256": "35712599c299bcc522b108d67f6d7f3441461ffcac595fc6e59f81b028e34f49",
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/agreement.py",
+      "lines": 45,
+      "sha256": "3017a3feb399df23d0ecfea2e5f995eed4b41cfd110e45636ae9979a313c50fd",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.evaluation.agreement",
+        "reviewtrust.paths"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/analyze_m1_lowercase.py",
+      "lines": 120,
+      "sha256": "85b386631b00dbd94e5d6f9fb1ab1632878e061e056b9f8d9a5e599675baece3",
+      "local_imports": [
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.evaluation.bootstrap",
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.cv",
+        "reviewtrust.training.registry"
+      ],
+      "functions": 4,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/annotation_export.py",
+      "lines": 67,
+      "sha256": "536cba3ecda49ddf5798d356eb4bed9b14dfb10276bcb5984f9b9bb66a266bc0",
+      "local_imports": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors",
+        "reviewtrust.paths"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/annotation_import.py",
+      "lines": 87,
+      "sha256": "daa292a088e26e54480ddbf7bdc2015e4bc90012715bb25d891a93e923106437",
+      "local_imports": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.storage",
+        "reviewtrust.paths"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/check_backbones.py",
+      "lines": 78,
+      "sha256": "27cd4ecc299fc6ee9e856f342c053ac560dba2863a0ad9bf80ebafa23958a23c",
+      "local_imports": [],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/check_insight_goal1.py",
+      "lines": 33,
+      "sha256": "b381a0abb7034522637c62bbfe82d01d356a93b2283578fd072ca6bbfcb5c003",
+      "local_imports": [
+        "reviewtrust.data.storage",
+        "reviewtrust.insight.audit",
+        "reviewtrust.paths"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/collect_live.py",
+      "lines": 361,
+      "sha256": "72b17dc193df1d79de08370a7a238ec1e63e01fecfd75fc1655e642093e45d5e",
+      "local_imports": [],
+      "functions": 13,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/data_facts.py",
+      "lines": 282,
+      "sha256": "3f09ae1efe7ef515002e0defe1d577117c073b4abc3e548c87fea675eb89185e",
+      "local_imports": [],
+      "functions": 8,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/demo_preprocessing.py",
+      "lines": 154,
+      "sha256": "0ead3ff4d81017b4344b8a44becb7d0378a247e8ba3e9c54432e8c6b3a7dd29e",
+      "local_imports": [
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.copy_signal",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.text.units",
+        "reviewtrust.text.windows"
+      ],
+      "functions": 7,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/eda_train.py",
+      "lines": 36,
+      "sha256": "a748a77843719f2148e3b7366134004722d0cb10ed0c45ce47604fe4e9775441",
+      "local_imports": [
+        "reviewtrust.data.eda"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/export_m1.py",
+      "lines": 23,
+      "sha256": "8286a12e4dd578a59220a4d25c2c40ea4331ebcce189b9ae22578d7fbc9a6cef",
+      "local_imports": [
+        "reviewtrust.training.handoff"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/insight_data_facts.py",
+      "lines": 306,
+      "sha256": "7f96d54a7a907eb213632e3acc893ab01612d8fc22de6664ef044128434b380e",
+      "local_imports": [],
+      "functions": 5,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/make_folds.py",
+      "lines": 96,
+      "sha256": "9710f098c7eef1f49679ab99e5957dbafd748f02a4df0891c7a184c8b634d623",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.groups",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.vispam",
+        "reviewtrust.paths"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/prepare_kaggle.py",
+      "lines": 30,
+      "sha256": "12bbf62884300d1edf0eef3e952a2125a46cb36c52a0293ad5ba060483b9edd6",
+      "local_imports": [
+        "reviewtrust.training.kaggle"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/presegment.py",
+      "lines": 47,
+      "sha256": "4d88fb956ce41b7f94ebbd2a97cce370fef13b6a731789afe3e634c36834a250",
+      "local_imports": [
+        "reviewtrust.data.storage",
+        "reviewtrust.paths",
+        "reviewtrust.text.presegment",
+        "reviewtrust.text.segment"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/run_classical.py",
+      "lines": 30,
+      "sha256": "4f5d55c3fd60ae08c913775c5ce552c6af526604a31afe50608736f92f50b08c",
+      "local_imports": [
+        "reviewtrust.training.classical"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/run_insight_baselines.py",
+      "lines": 51,
+      "sha256": "a99916dc02011c0680a264e43d407f99fbec0599ca2db7bc7d9e071d2da36637",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.insight.i1",
+        "reviewtrust.insight.run",
+        "reviewtrust.paths"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/run_m1_case_position.py",
+      "lines": 28,
+      "sha256": "10b47cfca26611415fea363bd1d5549d4bbc7b11c36a7873347ca59989fee3e8",
+      "local_imports": [
+        "reviewtrust.training.case_position"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/run_m1_lowercase.py",
+      "lines": 30,
+      "sha256": "508e7a90a311bccc16993d78ef266b66fcd6f41518776c0a38600dd16263f1dd",
+      "local_imports": [
+        "reviewtrust.training.lowercase"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/run_neural.py",
+      "lines": 34,
+      "sha256": "1965653434bb77c45c72886c48c4c1f4720b2b080ef04240ced89f49521d6e46",
+      "local_imports": [
+        "reviewtrust.training.neural_runner"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "scripts/validate_docs.py",
+      "lines": 677,
+      "sha256": "83e2cd433201199505b544fa2df1faf3fb6d8140d7d51cf8c205f5eba63cff77",
+      "local_imports": [],
+      "functions": 13,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/__init__.py",
+      "lines": 3,
+      "sha256": "e75e2057565dd9e9d59a36dab96a48c8f83e06db6295b83b3ee748237ac6c266",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/aggregation/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/constants.py",
+      "lines": 52,
+      "sha256": "c87559d7d7d45cfd82b9c25a8627c17ac94ae09430c68495576ec22cedf13252",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/__init__.py",
+      "lines": 1,
+      "sha256": "57427aeeb22a3c4a6d7ffa6e6ad7d1023a961e7f5b96bebde2a2bfb54b877638",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/annotation_io.py",
+      "lines": 482,
+      "sha256": "ab062b5def3e1d22345b44cc4e9867fd825b7ca2d0ba0298b763dcea860a00dc",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.annotation_ui",
+        "reviewtrust.data.annotations",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.eval_sets",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage"
+      ],
+      "functions": 13,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/annotation_ui.py",
+      "lines": 131,
+      "sha256": "5301b7309ca5e2481fa960c69883ddefab23aa0fe82167bcdad093ea8807a75d",
+      "local_imports": [
+        "reviewtrust.constants"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/annotations.py",
+      "lines": 91,
+      "sha256": "3f3a61e55e1a46032484ab949ac74cfc4b826cc2d421939def70ac90171af4f3",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.errors"
+      ],
+      "functions": 3,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/eda.py",
+      "lines": 166,
+      "sha256": "ac82b4684fb2c232d6b21a20706041dcdc652a3ed202df258c56f9b5b0ea415f",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.eval_sets",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.training.classical"
+      ],
+      "functions": 4,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/errors.py",
+      "lines": 17,
+      "sha256": "1ccbcd5cb2b50e86e37088be46e18bf8e407e1bb8e26737ae4123df7e8f1cefc",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/eval_sets.py",
+      "lines": 134,
+      "sha256": "e8eb03417f23ca79398935ecf938d3ea2f338ebfd4f1400ffb9509f29d87224e",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.paths"
+      ],
+      "functions": 8,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/fingerprints.py",
+      "lines": 57,
+      "sha256": "63efe57353a3c4e25fc7bdc49751c74670ed8f23ba62c26abe08130690b1a3a8",
+      "local_imports": [
+        "reviewtrust.data.errors"
+      ],
+      "functions": 2,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/groups.py",
+      "lines": 35,
+      "sha256": "b71800fcc52b24fe10703a247e759f41c6d5370cfbf3e6e0ffc6e64840c1d452",
+      "local_imports": [
+        "reviewtrust.data.errors"
+      ],
+      "functions": 2,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/data/manifests.py",
+      "lines": 145,
+      "sha256": "c89a433c998172bcd5284c07c245350a9a122b0a24e43f2f5e437058204632a7",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.storage",
+        "reviewtrust.paths"
+      ],
+      "functions": 7,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/partitions.py",
+      "lines": 42,
+      "sha256": "61c287f046977769c27092525d0c3ac6d349c06338bc7dacace29af42c3a117c",
+      "local_imports": [
+        "reviewtrust.data.errors"
+      ],
+      "functions": 1,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/data/readiness.py",
+      "lines": 72,
+      "sha256": "7c3279012010a267670cc3ff800e3c12d2d67c0653fdc5bf4a03b9e97a736802",
+      "local_imports": [
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.training.classical"
+      ],
+      "functions": 1,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/data/storage.py",
+      "lines": 24,
+      "sha256": "c3d741be2641c54eee0fc208bf18e2465ed3a2c4a75763d09242e5f050a88454",
+      "local_imports": [
+        "reviewtrust.data.errors"
+      ],
+      "functions": 2,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/data/visd4sa.py",
+      "lines": 88,
+      "sha256": "6cd58d30d882d68f2f29de788c757df0f6fa195b7bf0aa8d8ebfe7e4794273f2",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.partitions"
+      ],
+      "functions": 3,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/data/vispam.py",
+      "lines": 176,
+      "sha256": "bd43592aa040f9ef91d14c8a346626d2d14ede7b8976959e93406f6f3528dbee",
+      "local_imports": [
+        "reviewtrust.data",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.partitions"
+      ],
+      "functions": 8,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/evaluation/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/evaluation/agreement.py",
+      "lines": 297,
+      "sha256": "4da99af82e2f412c19e33a55586e3227270de1d67d68b9a74791c97db2e47685",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.annotations",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.evaluation.metrics"
+      ],
+      "functions": 10,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/evaluation/bootstrap.py",
+      "lines": 122,
+      "sha256": "c1f250968fdb5ffaf4b7afb9401ef384e5615aaf0ee59fd115231793c2855804",
+      "local_imports": [
+        "reviewtrust.evaluation.metrics"
+      ],
+      "functions": 3,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/evaluation/calibration.py",
+      "lines": 54,
+      "sha256": "1cc6cbfb870cc0e78ecea4cbea1d5feeda5797ef4058f0c3bcf1fe9dc363124e",
+      "local_imports": [
+        "reviewtrust.evaluation.metrics"
+      ],
+      "functions": 2,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/evaluation/metrics.py",
+      "lines": 232,
+      "sha256": "d5773ba4b55ec2f10aa0bba96f5416393d9c553de1e382886c994be1fe0e8fbb",
+      "local_imports": [
+        "reviewtrust.constants"
+      ],
+      "functions": 22,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/evaluation/stats.py",
+      "lines": 49,
+      "sha256": "1288dcc555ccf0e557cecffca8fda801f03a2e8a4fcdc406353b5b71d7c72341",
+      "local_imports": [],
+      "functions": 2,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/explain/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/features/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/features/handcrafted.py",
+      "lines": 68,
+      "sha256": "f1179b8e176727188f5f467c7c3484eb7fc62f73233f79c52da618b760719ae3",
+      "local_imports": [],
+      "functions": 2,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/features/tfidf.py",
+      "lines": 63,
+      "sha256": "ea033cdc8d18fb1807d9ab498cd0a932d41925240dd919b1ca3b7577758837c3",
+      "local_imports": [],
+      "functions": 2,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/insight/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/insight/audit.py",
+      "lines": 210,
+      "sha256": "ec9fcfe4dc2dd4bdbf09422378b9a55f58c42c08292d3130eb787598d171afcc",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.insight.evaluation",
+        "reviewtrust.insight.i1",
+        "reviewtrust.insight.lexicon",
+        "reviewtrust.insight.run",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment"
+      ],
+      "functions": 2,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/insight/evaluation.py",
+      "lines": 52,
+      "sha256": "1c213e666dc33bb7814d6c813d045227ffc809804978bb5eedf209bc231031e7",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.insight.i1"
+      ],
+      "functions": 2,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/insight/i1.py",
+      "lines": 124,
+      "sha256": "8d1f56732ada92e0cedec8bb4606f71d2fe35c70683ad9287b965344ab1c8fd0",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.features.tfidf"
+      ],
+      "functions": 7,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/insight/lexicon.py",
+      "lines": 182,
+      "sha256": "01e2795c5fa4380cc491d63eda10c5ce51dfdb8f649113eca37a848440737828",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.insight.text",
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.normalize"
+      ],
+      "functions": 8,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/insight/run.py",
+      "lines": 350,
+      "sha256": "11726e53ef9b561cb2826dd7894e66a108a4d4fd7cc0b7add64e165e749a6ccf",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.insight.evaluation",
+        "reviewtrust.insight.i1",
+        "reviewtrust.insight.lexicon",
+        "reviewtrust.insight.text",
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment"
+      ],
+      "functions": 4,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/insight/text.py",
+      "lines": 77,
+      "sha256": "1195acddf4c374838a0c26c9d03e048e3306b25cdb54cf7a677fb0663fc295b6",
+      "local_imports": [
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.normalize"
+      ],
+      "functions": 2,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/models/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/models/backbones.py",
+      "lines": 221,
+      "sha256": "fcd37669c0acdfd206c707cf47597f3e83dd988f4f7fc75f2cae3cf04f72b326",
+      "local_imports": [
+        "reviewtrust.text.units",
+        "reviewtrust.text.windows"
+      ],
+      "functions": 13,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/models/classical.py",
+      "lines": 65,
+      "sha256": "392a6aeb08aaef35ca30400d70979e9feaf704c0cb75a38d07e2fe9742af27e5",
+      "local_imports": [
+        "reviewtrust.features.handcrafted",
+        "reviewtrust.features.tfidf"
+      ],
+      "functions": 1,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/models/classical_bundle.py",
+      "lines": 143,
+      "sha256": "e44dced098de1658971c93d9466c60c39b88ef402c332650f3d9932366f0dc42",
+      "local_imports": [
+        "reviewtrust.data.storage"
+      ],
+      "functions": 4,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/models/losses.py",
+      "lines": 52,
+      "sha256": "83f77244541440304a40047816da40fb0e65a9ebf08080b534d174b3b6c8f43a",
+      "local_imports": [],
+      "functions": 3,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/models/neural.py",
+      "lines": 152,
+      "sha256": "6413c8ccdf0c560e72475540af1e9524812ba541027c0d42441d8dccc1b4a69f",
+      "local_imports": [],
+      "functions": 12,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/paths.py",
+      "lines": 9,
+      "sha256": "8a4e702e3ea91b609aa5c67b198a78d288906a69372749fc6dbd4fc38466673e",
+      "local_imports": [],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/product/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/serving/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/text/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/text/clauses.py",
+      "lines": 42,
+      "sha256": "8ff6564cffa2cbb19316c1377b911ab4bc76df086782e69358d0b8a5ad5b5dfd",
+      "local_imports": [
+        "reviewtrust.text.normalize"
+      ],
+      "functions": 1,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/text/copy_signal.py",
+      "lines": 15,
+      "sha256": "46bd1a98633147e66aaec2a4a4206c2c71b8363da0c6699d687f102d80437ed6",
+      "local_imports": [],
+      "functions": 1,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/text/normalize.py",
+      "lines": 149,
+      "sha256": "6783695803a57dae0be21c541e6d5cb419f74b7e066087210513d582fc73c1c7",
+      "local_imports": [
+        "reviewtrust.data.fingerprints"
+      ],
+      "functions": 7,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/text/presegment.py",
+      "lines": 114,
+      "sha256": "f24c9fde024f93209069dd2005a4a8d5af0ed42354d27e167b0e81df0b920f4a",
+      "local_imports": [
+        "reviewtrust.data",
+        "reviewtrust.data.vispam",
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment"
+      ],
+      "functions": 2,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/text/segment.py",
+      "lines": 341,
+      "sha256": "f1885af08cbd0040b4a0a5d54f2aa92b558a175eb486a90d0d3443a88ba98325",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.storage",
+        "reviewtrust.text.normalize"
+      ],
+      "functions": 17,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/text/units.py",
+      "lines": 51,
+      "sha256": "9fbeec1a94fca18d85b7291b3395a6c1e929aa27984ecb997e3938787555b381",
+      "local_imports": [
+        "reviewtrust.text.normalize"
+      ],
+      "functions": 4,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/text/windows.py",
+      "lines": 134,
+      "sha256": "b04664970b029ab65f5dcf00f5a66c01a62740decb14f20f315cc729e6d44a32",
+      "local_imports": [],
+      "functions": 7,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/__init__.py",
+      "lines": 1,
+      "sha256": "b29f5833001dd7a2717e96e6500ce5dda52116fed7818d08d58c283de18be10e",
+      "local_imports": [],
+      "functions": 0,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/training/case_position.py",
+      "lines": 291,
+      "sha256": "07e68517e8760f2ea54a9434c0bba075cc8350b7590ba3a32c0bd3b859d9fb13",
+      "local_imports": [
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.evaluation.bootstrap",
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.models.classical",
+        "reviewtrust.models.classical_bundle",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.cv",
+        "reviewtrust.training.lowercase",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.threading"
+      ],
+      "functions": 9,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/classical.py",
+      "lines": 291,
+      "sha256": "e51f805d0f48e593ff9fab50329d3aadd746e5061b96efeb2e98ed6c8b2c9576",
+      "local_imports": [
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.groups",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.vispam",
+        "reviewtrust.models.classical",
+        "reviewtrust.text.copy_signal",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.training.cv",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.selection"
+      ],
+      "functions": 9,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/cv.py",
+      "lines": 136,
+      "sha256": "c881c85e077f911315b21057a6f037dde0a1364e3ccdfe69b3fe43bcb9a01650",
+      "local_imports": [
+        "reviewtrust.data.manifests",
+        "reviewtrust.evaluation",
+        "reviewtrust.models.classical",
+        "reviewtrust.training.threading"
+      ],
+      "functions": 3,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/handoff.py",
+      "lines": 75,
+      "sha256": "e36cfb31c2102349856f461d523abd8e095f071a86ccbee98590ce0e50cef33c",
+      "local_imports": [
+        "reviewtrust.data.storage",
+        "reviewtrust.models.classical",
+        "reviewtrust.models.classical_bundle",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.threading"
+      ],
+      "functions": 1,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/kaggle.py",
+      "lines": 152,
+      "sha256": "dc4143ea3175e5a4b620d8ed31ce4da3b57473d25c30d3be1dd9ffdbab09806b",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.text.segment"
+      ],
+      "functions": 3,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/training/lowercase.py",
+      "lines": 337,
+      "sha256": "777ae451ccf4f28a34f66964aa7cb2c9e606db35daa4ddf83801e4d56b17f0dc",
+      "local_imports": [
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.models.classical",
+        "reviewtrust.models.classical_bundle",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.cv",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.threading"
+      ],
+      "functions": 8,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/neural.py",
+      "lines": 542,
+      "sha256": "6c946aff4742594c49b663c6d048c5a3d07861c189d5c8dd52547ebbe3fd8e06",
+      "local_imports": [
+        "reviewtrust.models.losses"
+      ],
+      "functions": 24,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/neural_runner.py",
+      "lines": 576,
+      "sha256": "583f0adbe3835c3ba6fa61a450d3b446655b2ddb8f124f477738aafa8387fa3e",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.manifests",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.models.backbones",
+        "reviewtrust.models.neural",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.training.classical",
+        "reviewtrust.training.neural",
+        "reviewtrust.training.registry",
+        "reviewtrust.training.timing"
+      ],
+      "functions": 12,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/registry.py",
+      "lines": 182,
+      "sha256": "bb3558a3e4a6db004d3935803395a2842d998fe4afecb485ae4b8d54854832b5",
+      "local_imports": [
+        "reviewtrust.data.storage"
+      ],
+      "functions": 6,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/selection.py",
+      "lines": 20,
+      "sha256": "a22ee35e7b6b9418a336cf90696988d1a44c51da9b16996aea51b9c81ab895d6",
+      "local_imports": [],
+      "functions": 2,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "src/reviewtrust/training/threading.py",
+      "lines": 35,
+      "sha256": "a9ece430ee0293d2655c200939159439345c736c966a896e63b3b0da86f24c6e",
+      "local_imports": [],
+      "functions": 2,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "src/reviewtrust/training/timing.py",
+      "lines": 52,
+      "sha256": "da766b19fa41a50f5b53871a21d0cb114e8b8670482af9ec32144f8c831d3bbc",
+      "local_imports": [
+        "reviewtrust.training.neural"
+      ],
+      "functions": 2,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_agreement.py",
+      "lines": 364,
+      "sha256": "4b89e81a19ae931f739b46c68970882ce9625d09f006a4efa9f5635bc2ea9b6e",
+      "local_imports": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.evaluation"
+      ],
+      "functions": 28,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_annotation_cli.py",
+      "lines": 122,
+      "sha256": "35fe46890b742b599853f1c1c33efcce5cc9ca6b675bdaa7551979a856df84de",
+      "local_imports": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.eval_sets"
+      ],
+      "functions": 3,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_annotation_data.py",
+      "lines": 57,
+      "sha256": "1009138bd6f65c58213922d3f2d988a7135166093326c4cb4f496782407ad9f5",
+      "local_imports": [
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.eval_sets",
+        "reviewtrust.paths"
+      ],
+      "functions": 4,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_annotation_guided.py",
+      "lines": 222,
+      "sha256": "1a25d8075f846b4ebc729e77b9207a718fd9a89ca8c1ebe685059a58ed519d0d",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.errors"
+      ],
+      "functions": 7,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_annotation_io.py",
+      "lines": 262,
+      "sha256": "b9a861dd6cf6253e5b2b8f49f2009a8b0f0f21609203c4ee994b4c5f38a30b12",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.annotation_io",
+        "reviewtrust.data.annotations",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.storage"
+      ],
+      "functions": 15,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_bootstrap.py",
+      "lines": 111,
+      "sha256": "f8e979bbdf2753691eaa317585ef4538492540b830706499c76c487e8c58bd6a",
+      "local_imports": [
+        "reviewtrust.evaluation",
+        "reviewtrust.evaluation.metrics"
+      ],
+      "functions": 9,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "lines": 71,
+      "sha256": "3bebf1e199199a8fe5a9a87d36ac393e8c11de2dbb7381b844da16658743825e",
+      "local_imports": [
+        "reviewtrust.evaluation"
+      ],
+      "functions": 5,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_case_position.py",
+      "lines": 110,
+      "sha256": "90009e71a7fd8e5c2a773a8e5853e40b2033272fb51a45b9d552c7cdbc02cabe",
+      "local_imports": [
+        "reviewtrust.text.normalize",
+        "reviewtrust.training.case_position"
+      ],
+      "functions": 10,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "tests/test_classical.py",
+      "lines": 111,
+      "sha256": "81c0f570182508007704b9364fffa67f0b5c91990d990fe62711714283b37d65",
+      "local_imports": [],
+      "functions": 7,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_classical_bundle.py",
+      "lines": 31,
+      "sha256": "198572f01f8600eb94d8e4476be3bc4d92bd3e7d67d2ca2daf054d416787d54f",
+      "local_imports": [
+        "reviewtrust.models.classical"
+      ],
+      "functions": 2,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "tests/test_classical_resume.py",
+      "lines": 114,
+      "sha256": "df32dd0b799f0de2b012bb5c86029c973d5154682e8274dfa424e0b178e12a78",
+      "local_imports": [
+        "reviewtrust.training",
+        "reviewtrust.training.cv"
+      ],
+      "functions": 8,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "tests/test_constants.py",
+      "lines": 21,
+      "sha256": "5a6d4f643fab7035a9ee46b6733cb3fec7579ea6c8eb12ac5f38c6e85ddd835a",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.paths"
+      ],
+      "functions": 2,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_data_loaders.py",
+      "lines": 189,
+      "sha256": "85b3c89bf13f92ed5e4f9619747365d89f7897dd7303f73ac0f8ff315baafb69",
+      "local_imports": [
+        "reviewtrust.data",
+        "reviewtrust.data.errors"
+      ],
+      "functions": 13,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_data_real.py",
+      "lines": 46,
+      "sha256": "e9139ac02f54a030548a758da7432b8d31fdc233a0dd67886b86672d08c3e24f",
+      "local_imports": [
+        "reviewtrust.data.groups",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.data.vispam",
+        "reviewtrust.paths"
+      ],
+      "functions": 3,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_evaluation_stats.py",
+      "lines": 31,
+      "sha256": "d2827ffb28dafff772496bf9d8fbc40b0710ae874552af97a644fa46e4b919b7",
+      "local_imports": [
+        "reviewtrust.evaluation"
+      ],
+      "functions": 4,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_evidence_metrics.py",
+      "lines": 49,
+      "sha256": "f0c992d2e62cf3b8ff0653def919057a2fb1f6d781960f5819f4b5b9fa2e164b",
+      "local_imports": [
+        "reviewtrust.evaluation.metrics",
+        "reviewtrust.text.clauses"
+      ],
+      "functions": 6,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_fold_manifests.py",
+      "lines": 78,
+      "sha256": "dde698826ded55c571955c7013c3a79d653fd82055593a6bf1b11bf325fdb264",
+      "local_imports": [
+        "reviewtrust.data.errors"
+      ],
+      "functions": 5,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_insight_audit.py",
+      "lines": 76,
+      "sha256": "704a015687395b80e508dd4ea7170ab7127302454f5bb6c9404dc2218c8768bb",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.insight"
+      ],
+      "functions": 4,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_insight_baselines.py",
+      "lines": 491,
+      "sha256": "14571abb4e1580e955e864bcccf35febec0e41277338608b1267c3c2ffc3a824",
+      "local_imports": [
+        "reviewtrust.constants",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.storage",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.features.tfidf",
+        "reviewtrust.insight",
+        "reviewtrust.insight.evaluation",
+        "reviewtrust.insight.i1",
+        "reviewtrust.insight.lexicon",
+        "reviewtrust.insight.run",
+        "reviewtrust.insight.text",
+        "reviewtrust.text.segment"
+      ],
+      "functions": 28,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_m1_lowercase.py",
+      "lines": 151,
+      "sha256": "701b7e1c9b9785cf7ae355e8240039c22eae89e4ac1915120790041cd60ca448",
+      "local_imports": [
+        "reviewtrust.features.tfidf",
+        "reviewtrust.models.classical",
+        "reviewtrust.models.classical_bundle",
+        "reviewtrust.text.normalize",
+        "reviewtrust.training.lowercase"
+      ],
+      "functions": 13,
+      "review_depth": "focused_manual_review_not_exhaustive_branch_proof"
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "lines": 86,
+      "sha256": "9a7bee88a7683ca90756bfb59c8c94839560da14056c0935ed06032b0714f874",
+      "local_imports": [],
+      "functions": 7,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_neural.py",
+      "lines": 197,
+      "sha256": "cbee7d3d4628fbed3fbba6480a9cf1906478d480a627edefbe25721b1939c46d",
+      "local_imports": [
+        "reviewtrust.models.backbones",
+        "reviewtrust.models.losses",
+        "reviewtrust.models.neural"
+      ],
+      "functions": 13,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_neural_runner.py",
+      "lines": 401,
+      "sha256": "1e52ed47e86bd44369f7c06375a34db9e2f8e32a0c5141c0aa9cd2fe8d860b0f",
+      "local_imports": [
+        "reviewtrust.data",
+        "reviewtrust.data.errors",
+        "reviewtrust.data.fingerprints",
+        "reviewtrust.data.visd4sa",
+        "reviewtrust.training",
+        "reviewtrust.training.neural_runner"
+      ],
+      "functions": 27,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_neural_training.py",
+      "lines": 176,
+      "sha256": "d05761c0d916f78d57d247112eb553f2065d002894483533e8e3dd3de0f5f3de",
+      "local_imports": [
+        "reviewtrust.models.neural",
+        "reviewtrust.training.neural",
+        "reviewtrust.training.timing"
+      ],
+      "functions": 13,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_protected_rows.py",
+      "lines": 54,
+      "sha256": "297d572ed5464c93914f3ca615a8972d8bda88bc1dd3f54471feba2a161eae00",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.data.eval_sets"
+      ],
+      "functions": 4,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_run_registry.py",
+      "lines": 42,
+      "sha256": "dfb9f4ded57a6d3aecc9ae2befa1e553b3c30abb352cc9b0afb231c67cae3cc2",
+      "local_imports": [
+        "reviewtrust.training.registry"
+      ],
+      "functions": 3,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_segment.py",
+      "lines": 373,
+      "sha256": "21feb3aa70dda6de09fc08e05b91a5af1391c86f7016a7d378eca50becb82325",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.text",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.segment",
+        "reviewtrust.text.units"
+      ],
+      "functions": 27,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_segment_runtime.py",
+      "lines": 94,
+      "sha256": "5ecd79aca9dd716c5fd7a03df85886bbe4f90e8f17f982271b446afef7b9237c",
+      "local_imports": [
+        "reviewtrust.data.errors",
+        "reviewtrust.text"
+      ],
+      "functions": 7,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_text.py",
+      "lines": 219,
+      "sha256": "3b7fc0f7c3aff50c037f67711a63fce59c8bfaaa032b80603faa4485d3dce82f",
+      "local_imports": [
+        "reviewtrust.text.clauses",
+        "reviewtrust.text.copy_signal",
+        "reviewtrust.text.normalize",
+        "reviewtrust.text.units",
+        "reviewtrust.text.windows"
+      ],
+      "functions": 15,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_text_tokenizers.py",
+      "lines": 47,
+      "sha256": "f1728a050fc046afaa18f7cd06e1f8ee4d41a7e8b4b48bb5902fa7c5e8f67200",
+      "local_imports": [
+        "reviewtrust.text.units",
+        "reviewtrust.text.windows"
+      ],
+      "functions": 1,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "tests/test_threading_runtime.py",
+      "lines": 70,
+      "sha256": "61767b7321128ade3d281410a3f3e3635124aee71169dd1ca067add000c7a0d4",
+      "local_imports": [
+        "reviewtrust.training"
+      ],
+      "functions": 5,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    },
+    {
+      "path": "viettrust-week6-huy.ipynb",
+      "lines": 1,
+      "sha256": "6249318b456660b1d563cec7fd4dc73fd623816e6a4bc8f97cbdfe0a606d9d09",
+      "code_cells": 8,
+      "saved_outputs": 44,
+      "review_depth": "structural_inventory_or_targeted_reference_check_only"
+    }
+  ],
+  "protected_sha256_before": {
+    "models/baseline_m1_week6/card.json": "6179487bc2c8675f4940957b80a56d5aa7558a1b42cdbeeea73013e767efdcb8",
+    "models/baseline_m1_week6/char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+    "models/baseline_m1_week6/char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+    "models/baseline_m1_week6/coefficients.npy": "77c8dacbcad9fd5e04d0c3ab88986547c4c4ecca019392296030aa1b8db175e3",
+    "models/baseline_m1_week6/config.yaml": "4998e948dc649bdf0163bb39bc8125ba044caedbb0ec6d30ba2bd76a72e76fdc",
+    "models/baseline_m1_week6/intercepts.npy": "42a5efb179ae9cb71b4a2b8b0049a87cf28ba4e5272b5a07e94551801753628c",
+    "models/baseline_m1_week6/manifest.json": "9c7d990c280a8d2a2a64df807da499b2d678ee77cd5253ceaa222f2ade494066",
+    "models/baseline_m1_week6/run.json": "204fa81e3266184699c7b6965195a7a017b42b400830a10ff5299d089eeaf0c3",
+    "models/baseline_m1_week6/word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+    "models/baseline_m1_week6/word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5",
+    "data/manifests/cv3_row.json": "e2fb538e849790545ca677be3a57fc605182e9095d3d9d6a83442b85d1a173a1",
+    "data/manifests/cv5_row.json": "b8b06c320bcbdddc2385e26c5f920f3784e6fbea04043662032e8f6f3c945354",
+    "data/manifests/gcv3_product.json": "a09b875494ad574be0765d2f5781f03a7c9f25126da38c5bb5f1e6a877fdaaba",
+    "data/manifests/gcv5_product.json": "097255a9726a330111d29ef15ebb68c3199f49d0ef2f0ac6ace43200d88827dc",
+    "data/manifests/schema_map.json": "2a6e137a78704bc04eeba4e42be67b328b136372fb2cae780cbc9a2d7b1af560",
+    "data/manifests/viettrust_anchor.json": "4a509cbc2147c6d81075ca5e8c1f6f0f9aa5ddfa944c91b24776796dfb9e78b3",
+    "data/manifests/viettrust_eval.json": "bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d",
+    "data/manifests/viettrust_swap.json": "48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f",
+    "reproducibility/agreement/calib.json": "8086dc6f4ee45701c31f449036293fa58578adc82d9cdc58dd58be59a9278d4c",
+    "reproducibility/CANDIDATE_POOLS.json": "939e93ea1092b7892f5a5cc8ac1e9804689ec84490f5b3313560e61d0b8402c9",
+    "reproducibility/d05/cache_validation.json": "86d5930d5c642b375412d01893b412ee5c38435e63d37e6d565339a64905f8d3",
+    "reproducibility/d05/demo_validation.json": "9b5cbfc768dcd5538229aed003d6e2b72b86e0e49415c63e323ec3a4f2dbc618",
+    "reproducibility/d05/final_artifact_audit.json": "965fd6298eaf73b19db929657854174ea8a0d027275aface369ad44c917736a7",
+    "reproducibility/d05/final_validation.json": "362486934df3c5f564b2fd7bc2c67a852e12daea7b3e2282905457848bfcf489",
+    "reproducibility/d05/review_cache_check.json": "e7d3fe020e60ded4622e626ac70bc978ee993db3e86fdb228deafd9d7bb99111",
+    "reproducibility/d05/review_validation.json": "a7db45e4df19446056e37c45d6fa8469914337d42b6b5a73bfd314ecbe5ad01f",
+    "reproducibility/d05/tokenizer_smoke.json": "ed49cbc5d432a2d5ad9dd374b5a2587dac5a53416e7920db64f76ecc893758b8",
+    "reproducibility/d05/unicode_cache_validation.json": "812eeb7207c01a19a68e4f0515c97e30d723ddee5fcab93a4baa59aac3a4a0c5",
+    "reproducibility/d05/unicode_integrity_check.json": "5d9362978f70e978beafc6282c92820a870d4775492a3545c9f25c312d8c3b88",
+    "reproducibility/d05/validation.json": "6a22fdc89348b45119902a5c7a3c9ae00324850669c94a06b5e08f936e0a3353",
+    "reproducibility/DATA_AUDIT.json": "829367697243d31b24d54e8dc19b7d7570506fa527d5a39a466616a55aae0e2e",
+    "reproducibility/DATA_FACTS.json": "95c158c8772c9793f4c64f779b38fa53585f7ccfa74ff1fbb9e42d745a07adc2",
+    "reproducibility/experiments/m1_case_position_validation.json": "bebeada3a5d6bbd406ea5c4c3c712e14838beeb96fd02deb6a7b268979051905",
+    "reproducibility/experiments/m1_lowercase_validation.json": "baedf8b80379fdfcd668f407b49f80390f7aad6c6bc248e3cbffd7d1c6d43dea",
+    "reproducibility/HOANGHA_EXTRA_V1_FACTS.json": "35ad8ba906c9d54f024840f92b224a785cb3ca6d00e91048d4bd4ef3e8bd65cb",
+    "reproducibility/insight/goal1_acceptance_check.json": "1202fec6d9b3c6a08c7a681effd3a8279965150d6666b1aa705c13a89de4defb",
+    "reproducibility/insight/lexicon_review.json": "bfd783e591c6725582c8c039ac68b52b2602d5989e0057f27149f99fe1e0a8ff",
+    "reproducibility/insight/validation.json": "97af2cbd941fe8cf47ba60001840ca16134e11a6237a583bdb072ab9670de670",
+    "reproducibility/INSIGHT_DATA_FACTS.json": "fe45dbd2d05b25d3a5da41f035816ad02547f0a72d6d2031cdd1cf968d2b2d3c",
+    "reproducibility/LIVE_FACTS.json": "e647d4df6d0640426ac895806f19f4287a1f0fec13978fc58718e4be296d3da1",
+    "reproducibility/LIVE_V2_FACTS.json": "06e9d370148b95408d67ce2594a5d3940e8c9d4290bb1c108592e72d3f178386",
+    "reproducibility/LIVE_V3_FACTS.json": "fcfff4b2594819242d80004184ac3264e7ffd3754ac7a146d4736fe6fe53b6aa",
+    "reproducibility/metrics/classical_cv.json": "e418b708c4826b797ad38d905e60f17381c9ef00e97bfb93a7759d9f6ae236d7",
+    "reproducibility/metrics/insight_dev.json": "ec84e706dbfa354b183f9ac12702d45bbd0b8fb6e36c59a6504cea4c3daab498",
+    "reproducibility/metrics/m1_case_position_v1.json": "dbd6482ef7156ab1b4714c2d2f717965c36a223dbedfe0593e96bbb532754792",
+    "reproducibility/metrics/m1_lowercase_bootstrap_v1.json": "bc2d56ea1d317da60097d13eab5a15a8d81cf9c82367ad50abc0792afe9bfa81",
+    "reproducibility/metrics/m1_lowercase_v1.json": "91c75d6c8011506b5afb9d0ec6e3033127d54f8a63d5b4889a585e83f31c946d",
+    "reproducibility/runs.json": "67064258b7bc78ce1bcbda58f088e63ee9c0d0f184beadc79a5f9c484ca9ee08",
+    "reproducibility/SHOPEE_EXTRA_V1_FACTS.json": "6b7eeac6edf1d0d603e23a817c6f407493f0ee7fbd3e2614fd10786bd99eb557",
+    "reproducibility/TGDD_EXTRA_V1_FACTS.json": "feb04dbeb47abdccfd38ca3041365b2adf3b96beeaf20eb328406adecb683742",
+    "reproducibility/TIKI_EXTRA_V1_FACTS.json": "051915a6789d1dfeb2f52f01877245a92f6217de9a6751c2e01bf975de7649e4",
+    "reproducibility/week4/annotation_smoke.json": "eff982821ddfd76eb5d3ee5b1ff0288fcb86f526cfd400553a1a6b737eedee2a",
+    "reproducibility/week4/backbone_smoke.json": "1f59a6da448a6f9dbec99b2c36d190e5d4a147efabbca23fd00e7946643adca5",
+    "reproducibility/week4/environment.json": "e065daab7d599b5534f1e480a89e57ddf7c3cc4c1a270808101dd040865dad85",
+    "reproducibility/week5/annotation_smoke.json": "a58e651a16f8ad1b577149abd2c174907f8610c4f12e6fd18c9008176e9fac8c",
+    "reproducibility/week5/delivery.json": "507324f4760e8c354508b090cd06ee387726a266a3f747d38c03ebc46dd00a68",
+    "reproducibility/week5/doc_sync_validation.json": "d81e5d385eeb95499678cab97dc51b52f5e70ba5c58b2d7655a301301237d750",
+    "reproducibility/week5/validation.json": "ee9d127f343717f74ce436f21d795b19a10e8ee523cb6ea1148d604cab2fa5b6",
+    "reproducibility/week6/artifact_audit.json": "93cb594e675f0e39d630ecf07bd93a6fd43f331db344c15f85415d6dfdb7cc99",
+    "reproducibility/week6/cache_validation.json": "bb63e3df485a34a129392ca82be6c7cfe425ef1b5e50c0b0d657c21fc4e961d6",
+    "reproducibility/week6/calib_project_setup.json": "25e69892d1a94e9414a0051b1392d19a9b406adca6f426d40830f40dc58953bc",
+    "reproducibility/week6/eda_summary.json": "bf93dbc25a38dce7bac63d848cd4071b833ec202b19b660b6d64e13d8603d744",
+    "reproducibility/week6/figure_validation.json": "d68bc04d5ab76616101e74a0d092e89142fa59f6f00d6234b48c1e42fa294ba4",
+    "reproducibility/week6/g0_evidence.json": "895bc13382d0632e73a92c8ef5c1576005382a51bb814474b5ad47acb9efb494",
+    "reproducibility/week6/kaggle_package.json": "4b6a72c90bbac5badb9b25305c12a875f4093cba72865f20f81ad85b545bebd0",
+    "reproducibility/week6/m1_handoff.json": "33f1f27ebecc9e14ee85fb5c0ad6c9556a3c2d9a69c87f26aac7a43138a819ac",
+    "reproducibility/week6/validation.json": "ea49c1ee3f80c2ed7a095835f931a6c771e87cf901a0276dffef3142b2ef892b",
+    "output/pdf/VietTrust_M1_Bao_cao_chu_hoa_thuong.pdf": "2ba19af41215b0795bc8f009e7dc5c679ab36b58613974f66804d3268b5aa52f"
+  },
+  "cleanup": [
+    {
+      "path": "tmp/pdf-env",
+      "file_count": 2249,
+      "bytes": 53714548,
+      "status": "removed"
+    },
+    {
+      "path": "tmp/pdfs/append_case_technical.py",
+      "file_count": 1,
+      "bytes": 8220,
+      "status": "removed"
+    },
+    {
+      "path": "tmp/pdfs/validate_case_handoff.py",
+      "file_count": 1,
+      "bytes": 8712,
+      "status": "removed"
+    },
+    {
+      "path": "tmp/m1_case_final_pytest.log",
+      "file_count": 1,
+      "bytes": 16274,
+      "status": "removed"
+    },
+    {
+      "path": "tmp/m1_case_pytest.log",
+      "file_count": 1,
+      "bytes": 16242,
+      "status": "removed"
+    },
+    {
+      "path": "tmp/m1_case_verified_pytest.log",
+      "file_count": 1,
+      "bytes": 16254,
+      "status": "removed"
+    }
+  ],
+  "already_absent": [
+    "build",
+    ".playwright-cli",
+    ".cache/week5-checks",
+    ".cache/week6-final-wheel"
+  ],
+  "export_probe": {
+    "input": "16 self-authored synthetic rows, four classes",
+    "changed_parameter": "word and char sublinear_tf=False",
+    "export_accepted": true,
+    "loader_sublinear_tf": true,
+    "max_absolute_probability_difference": 0.00345191435668879,
+    "canonical_bundle_defect_claimed": false,
+    "reproduction": {
+      "light_and_segmented_inputs": [
+        "pin pin pin tot",
+        "vo vo dep",
+        "giao nhanh nhanh",
+        "abc xyz abc"
+      ],
+      "repeat_each_sequence": 4,
+      "labels_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "model": "make_classical(M1, C=2)",
+      "parameters": {
+        "features__branches__word__sublinear_tf": false,
+        "features__branches__char__sublinear_tf": false
+      },
+      "measurement": "max(abs(model.predict_proba(frame) - load_m1(exported).predict_proba(frame)))",
+      "input_provenance": "Self-authored synthetic strings; no corpus examples or row predictions."
+    }
+  },
+  "verification": {
+    "status": "completed_local_with_disclosed_limits",
+    "ruff": {
+      "command": ".venv\\Scripts\\python.exe -m ruff check .",
+      "exit_code": 0
+    },
+    "mypy": {
+      "command": ".venv\\Scripts\\python.exe -m mypy src",
+      "exit_code": 0,
+      "source_files": 65
+    },
+    "pytest": {
+      "command": ".venv\\Scripts\\python.exe -m pytest -q -ra",
+      "exit_code": 0,
+      "passed": 355,
+      "skipped": 3,
+      "seconds": 96.45,
+      "skip_reason": "Pinned tokenizer resources are not installed in the local D05 cache.",
+      "diagnostic": "PyJNIus Windows access violation diagnostic appeared during Java initialization; test process continued and exited 0. Not a newly fixed defect."
+    },
+    "docs": {
+      "command": ".venv\\Scripts\\python.exe -I scripts\\validate_docs.py .",
+      "exit_code": 0,
+      "passed": 787,
+      "failed": 0
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "source_test_config_unchanged_since_inventory": true,
+    "protected_hashes_unchanged": 68,
+    "ci_for_current_dirty_tree": "not_run",
+    "new_corpus_training": false,
+    "production_changed": false,
+    "full_semantic_audit_of_every_line_completed": false
+  },
+  "cleanup_outcome": {
+    "files_removed": 2254,
+    "bytes_removed": 53780250,
+    "protected_files_unchanged": 68,
+    "initial_batch_rejected": "blocked by policy; no files removed by rejected command",
+    "safe_fallback": "Explicit literal paths, one reviewed environment without Force and individual known files; deletion succeeded. No shell switching or blanket tmp cleanup."
+  },
+  "coverage_definitions": {
+    "focused_manual_review_not_exhaustive_branch_proof": "Code read with related callers/tests/contracts for audit conclusions; not a claim that every branch has been independently proved.",
+    "structural_inventory_or_targeted_reference_check_only": "Bytes inspected for inventory/AST/imports and targeted documentation checks; full semantic review not claimed."
+  },
+  "handoff_files": [
+    "docs/REVIEW_AND_UPGRADE_PLAN_VI.md",
+    "docs/CODEX_NEXT_SESSION_PROMPT_VI.md"
+  ]
+}

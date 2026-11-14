@@ -1,10 +1,10 @@
 """Regenerate reproducibility/INSIGHT_DATA_FACTS.json for the ReviewInsight (aspect-sentiment) layer.
 
 Usage:
-    python -I scripts/insight_data_facts.py <UIT-ViSD4SA clone> reproducibility/INSIGHT_DATA_FACTS.json \
+    python -I scripts/insight_data_facts.py <UIT-ViSD4SA clone> tmp/facts-check-new/INSIGHT_DATA_FACTS.json \
         [--visfd path/to/UIT-ViSFD.zip] [--vispam path/to/vispamdetection clone] \
-        [--eval-manifest data/manifests/viettrust_eval.json] [--swap-manifest data/manifests/viettrust_swap.json] \
-        [--anchor-manifest data/manifests/viettrust_anchor.json]
+        [--eval-manifest tmp/facts-check-new/viettrust_eval.json] [--swap-manifest tmp/facts-check-new/viettrust_swap.json] \
+        [--anchor-manifest tmp/facts-check-new/viettrust_anchor.json]
 
 Inputs (DATA_SPEC §13, §14, §16):
   * UIT-ViSD4SA clone: reads data/{train,dev,test}.jsonl (one JSON object per line: text, labels).
@@ -26,6 +26,7 @@ counts (as DATA_SPEC does for ViSpamReviews class counts) and label-free checks.
 
 from __future__ import annotations
 
+import argparse
 import collections
 import hashlib
 import io
@@ -39,17 +40,23 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ARGS = sys.argv[1:]
-SRC, OUT = Path(ARGS[0]), Path(ARGS[1])
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from reviewtrust.data.facts_safety import preflight_facts
+from reviewtrust.data.storage import write_once
 
-
-def opt(name: str) -> str | None:
-    return ARGS[ARGS.index(name) + 1] if name in ARGS else None
-
-
-VISFD, VISPAM = opt("--visfd"), opt("--vispam")
-EVAL_MANIFEST, SWAP_MANIFEST = opt("--eval-manifest"), opt("--swap-manifest")
-ANCHOR_MANIFEST = opt("--anchor-manifest")
+parser = argparse.ArgumentParser(description="Verify sources and create new facts/manifests without replacement.")
+parser.add_argument("source", type=Path)
+parser.add_argument("out", type=Path)
+for flag in ("visfd", "vispam", "eval-manifest", "swap-manifest", "anchor-manifest"):
+    parser.add_argument("--" + flag, type=Path)
+args = parser.parse_args()
+SRC, OUT = args.source, args.out
+VISFD, VISPAM = args.visfd, args.vispam
+EVAL_MANIFEST, SWAP_MANIFEST, ANCHOR_MANIFEST = args.eval_manifest, args.swap_manifest, args.anchor_manifest
+manifests = [p for p in (EVAL_MANIFEST, SWAP_MANIFEST, ANCHOR_MANIFEST) if p is not None]
+if manifests and VISPAM is None:
+    parser.error("Manifest output requires --vispam.")
+preflight_facts([OUT, *manifests], vispam=VISPAM, uit=SRC, visfd=VISFD)
 SPLITS = ["train", "dev", "test"]
 ASPECTS = [
     "SCREEN",
@@ -233,8 +240,7 @@ if VISPAM:
     ).encode()
     F["viettrust_eval_manifest_sha256"] = sha_bytes(manifest)
     if EVAL_MANIFEST:
-        Path(EVAL_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
-        Path(EVAL_MANIFEST).write_bytes(manifest)
+        write_once(EVAL_MANIFEST, manifest)
 
     # VietTrust-Swap (DATA_SPEC §14.6): in manifest order, each review gets one other product of its own subset,
     # drawn uniformly with a separate generator, so dev and test never mix and the eval sample is unchanged.
@@ -264,8 +270,7 @@ if VISPAM:
     swap_manifest = json.dumps(swaps, ensure_ascii=False).encode()
     F["viettrust_swap_manifest_sha256"] = sha_bytes(swap_manifest)
     if SWAP_MANIFEST:
-        Path(SWAP_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
-        Path(SWAP_MANIFEST).write_bytes(swap_manifest)
+        write_once(SWAP_MANIFEST, swap_manifest)
 
     # VietTrust-Anchor (DATA_SPEC §16): corpus rows that the team labels blind, mixed into the VietTrust-Live pass, to
     # separate annotator shift from temporal shift (RQ3c). One generator draws each label stratum in turn (row IDs in
@@ -297,10 +302,7 @@ if VISPAM:
     anchor_manifest = json.dumps([{"row_id": r} for r in picked], ensure_ascii=False).encode()
     F["viettrust_anchor_manifest_sha256"] = sha_bytes(anchor_manifest)
     if ANCHOR_MANIFEST:
-        Path(ANCHOR_MANIFEST).parent.mkdir(parents=True, exist_ok=True)
-        Path(ANCHOR_MANIFEST).write_bytes(anchor_manifest)
+        write_once(ANCHOR_MANIFEST, anchor_manifest)
 
-OUT.write_text(
-    json.dumps(F, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"
-)  # LF on every OS
+write_once(OUT, (json.dumps(F, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
 print(json.dumps({k: F[k] for k in F if not k.endswith("files")}, ensure_ascii=False)[:3000])

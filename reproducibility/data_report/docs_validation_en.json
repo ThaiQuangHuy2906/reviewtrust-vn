@@ -1,0 +1,5137 @@
+{
+ "artifact": "VietTrust 4.2.0 specification package (reviewtrust-vn)",
+ "scope": "Static documentation, link/anchor, JSON, consistency-with-DATA_FACTS and arithmetic checks. No application, training, integration or deployment tests are executed by this validator.",
+ "passed": 970,
+ "failed": 0,
+ "checks": [
+  {
+   "check": "utf8_no_replacement:.github/pull_request_template.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.github/pull_request_template.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/dependencies.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/dependencies.md",
+   "passed": true,
+   "details": 8
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/other-tools.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/other-tools.md",
+   "passed": true,
+   "details": 6
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/path-operations.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/path-operations.md",
+   "passed": true,
+   "details": 8
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/pydantic.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/pydantic.md",
+   "passed": true,
+   "details": 8
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/responses.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/responses.md",
+   "passed": true,
+   "details": 6
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/streaming.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/references/streaming.md",
+   "passed": true,
+   "details": 12
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md",
+   "passed": true,
+   "details": 30
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/httpx-0.28.1.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/httpx-0.28.1.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/huggingface_hub/templates/datasetcard_template.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/huggingface_hub/templates/datasetcard_template.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/huggingface_hub/templates/modelcard_template.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/huggingface_hub/templates/modelcard_template.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/idna-3.20.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/idna-3.20.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/mypy/typeshed/stdlib/_typeshed/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/mypy/typeshed/stdlib/_typeshed/README.md",
+   "passed": true,
+   "details": 4
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/narwhals-2.28.0.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/narwhals-2.28.0.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy/random/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy/random/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/pip/_vendor/idna/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/pip/_vendor/idna/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/pyarrow/tests/data/orc/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/pyarrow/tests/data/orc/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/scipy/fft/_pocketfft/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/scipy/fft/_pocketfft/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/sklearn/externals/array_api_compat/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/sklearn/externals/array_api_compat/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/sklearn/externals/array_api_extra/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/sklearn/externals/array_api_extra/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/starlette-1.10.0.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/starlette-1.10.0.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/torch-2.15.0+cu132.dist-info/licenses/third_party/concurrentqueue/moodycamel/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/torch-2.15.0+cu132.dist-info/licenses/third_party/concurrentqueue/moodycamel/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/torch-2.15.0+cu132.dist-info/licenses/third_party/fbgemm/external/asmjit/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/torch-2.15.0+cu132.dist-info/licenses/third_party/fbgemm/external/asmjit/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/torch-2.15.0+cu132.dist-info/licenses/third_party/pocketfft/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/torch-2.15.0+cu132.dist-info/licenses/third_party/pocketfft/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/typer/.agents/skills/typer/SKILL.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/typer/.agents/skills/typer/SKILL.md",
+   "passed": true,
+   "details": 34
+  },
+  {
+   "check": "utf8_no_replacement:.venv-gpu/Lib/site-packages/uvicorn-0.54.0.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:.venv-gpu/Lib/site-packages/uvicorn-0.54.0.dist-info/licenses/LICENSE.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:AGENTS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:AGENTS.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:CHANGELOG.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:CHANGELOG.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:CONTRIBUTING.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:CONTRIBUTING.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:data/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:data/README.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": 14
+  },
+  {
+   "check": "utf8_no_replacement:docs/annotation/CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/annotation/CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": 16
+  },
+  {
+   "check": "utf8_no_replacement:docs/annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/data/DATA_UPGRADE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/data/DATA_UPGRADE_VI.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/data/DATASET_CARDS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/data/DATASET_CARDS.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/DATA_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/DATA_SPEC.md",
+   "passed": true,
+   "details": 4
+  },
+  {
+   "check": "utf8_no_replacement:docs/DELIVERABLES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/DELIVERABLES.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/history/ADDENDUM_v3.1.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/history/ADDENDUM_v3.1.0_VI.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/history/MERGE_v3.0.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/history/MERGE_v3.0.0_VI.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md",
+   "passed": true,
+   "details": 4
+  },
+  {
+   "check": "utf8_no_replacement:docs/history/REVIEW_v2.0.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/history/REVIEW_v2.0.0_VI.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": 26
+  },
+  {
+   "check": "utf8_no_replacement:docs/KAGGLE_SETUP_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/KAGGLE_SETUP_VI.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/M1_CANDIDATE_INTEGRATION_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/M1_CANDIDATE_INTEGRATION_VI.md",
+   "passed": true,
+   "details": 4
+  },
+  {
+   "check": "utf8_no_replacement:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": 4
+  },
+  {
+   "check": "utf8_no_replacement:docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": 30
+  },
+  {
+   "check": "utf8_no_replacement:docs/MINH_C_NONE_HANDOFF_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/MINH_C_NONE_HANDOFF_VI.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/ML_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/ML_SPEC.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/PREPROCESSING_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/PREPROCESSING_VI.md",
+   "passed": true,
+   "details": 12
+  },
+  {
+   "check": "utf8_no_replacement:docs/progress/PROGRESS_WEEK6_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/progress/PROGRESS_WEEK6_VI.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/PROJECT_GUIDE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/PROJECT_GUIDE_VI.md",
+   "passed": true,
+   "details": 6
+  },
+  {
+   "check": "utf8_no_replacement:docs/PROJECT_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/PROJECT_SPEC.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/proposal/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/proposal/README.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/REFERENCES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/REFERENCES.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/reports/data_report/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/reports/data_report/README.md",
+   "passed": true,
+   "details": 6
+  },
+  {
+   "check": "utf8_no_replacement:docs/reports/M1_CASE_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/reports/M1_CASE_REPORT_VI.md",
+   "passed": true,
+   "details": 4
+  },
+  {
+   "check": "utf8_no_replacement:docs/reports/M1_CASE_WEIGHT_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/reports/M1_CASE_WEIGHT_REPORT_VI.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/reports/M1_CASE_WEIGHT_TABLES_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/reports/M1_CASE_WEIGHT_TABLES_VI.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/ROADMAP.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/SYSTEM_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/SYSTEM_SPEC.md",
+   "passed": true,
+   "details": 18
+  },
+  {
+   "check": "utf8_no_replacement:docs/WEEK6_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/WEEK6_HUY_VI.md",
+   "passed": true,
+   "details": 8
+  },
+  {
+   "check": "utf8_no_replacement:docs/WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": 6
+  },
+  {
+   "check": "utf8_no_replacement:docs/writing/IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/writing/IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:docs/writing/STE_AUDIT.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/writing/STE_AUDIT.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:docs/writing/STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:docs/writing/STE_POLICY_VI.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:models/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:models/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:README.md",
+   "passed": true,
+   "details": 6
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/agreement.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/d05/DOC_REVIEW.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/d05/DOC_REVIEW.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/d05/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/d05/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/decisions.md",
+   "passed": true,
+   "details": 2
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/experiments/m1_case_position_review.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/experiments/m1_case_position_review.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/experiments/m1_case_weight_review.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/experiments/m1_case_weight_review.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/experiments/m1_lowercase_review.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/experiments/m1_lowercase_review.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/folds.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/folds.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/insight/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/insight/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/reviews/baseline_2026_11_11.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/reviews/baseline_2026_11_11.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/reviews/week7_2026_11_13.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/reviews/week7_2026_11_13.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/week4/GITHUB_HANDOFF.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/week4/GITHUB_HANDOFF.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/week5/DOC_SYNC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/week5/DOC_SYNC.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/week5/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/week5/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/week6/DOC_REVIEW.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/week6/DOC_REVIEW.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "utf8_no_replacement:reproducibility/week6/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "balanced_fences:reproducibility/week6/README.md",
+   "passed": true,
+   "details": 0
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->#serve-frontend-apps",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->#streaming-json-lines-sse-bytes",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/streaming.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/streaming.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->#opentelemetry",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->#dependency-injection",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/dependencies.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/responses.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/pydantic.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/path-operations.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/other-tools.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/pydantic.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/responses.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/path-operations.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/dependencies.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/other-tools.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/streaming.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/other-tools.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/other-tools.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/pydantic.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:.venv-gpu/Lib/site-packages/fastapi/.agents/skills/fastapi/SKILL.md->references/path-operations.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:AGENTS.md->CONTRIBUTING.md#2-nhánh-và-commit",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/PROJECT_GUIDE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->AGENTS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->data/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->reproducibility/week5/delivery.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/WEEK6_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/PREPROCESSING_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->reproducibility/insight/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->AGENTS.md#before-finishing-any-task",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/ML_SPEC.md#15-run-records-and-reproducibility",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->CHANGELOG.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/writing/STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/writing/IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:CONTRIBUTING.md->docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/PREPROCESSING_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/DATA_SPEC.md#2-acquisition-and-fingerprints",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/DATA_SPEC.md#142-sample-frozen",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/DATA_SPEC.md#162-sample-frozen",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../reproducibility/reviews/baseline_2026_11_11.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/DATA_SPEC.md#156-collected-set-frozen",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/DATA_SPEC.md#157-supplementary-versions-v2-and-v3-decisions-d-33-d-34",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/data/DATA_UPGRADE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/data/DATASET_CARDS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:data/README.md->../docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->../WEEK6_HUY_VI.md#2-huy-tự-hoàn-thành-a03",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->../../reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->../WEEK6_HUY_VI.md#3-bắt-đầu-a04",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CHAY_LABEL_STUDIO_VI.md->../../reproducibility/week5/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CONG_CU_GAN_NHAN.md->HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CONG_CU_GAN_NHAN.md->CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CONG_CU_GAN_NHAN.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CONG_CU_GAN_NHAN.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CONG_CU_GAN_NHAN.md->CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CONG_CU_GAN_NHAN.md->CHAY_LABEL_STUDIO_VI.md#4-thao-tác-gán-nhãn-với-bản-gọn",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CONG_CU_GAN_NHAN.md->../../reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/CONG_CU_GAN_NHAN.md->../WEEK6_HUY_VI.md#2-huy-tự-hoàn-thành-a03",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../DATA_SPEC.md#15-recent-review-set-viettrust-live",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../DATA_SPEC.md#16-annotator-shift-anchor-viettrust-anchor",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../REFERENCES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../PROJECT_SPEC.md#62-routing-and-product-match",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../ML_SPEC.md#177-product-match-gate-rq5b",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../DATA_SPEC.md#15-recent-review-set-viettrust-live",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../DATA_SPEC.md#4-labels",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/annotation/HUONG_DAN_GAN_NHAN.md->../DATA_SPEC.md#16-annotator-shift-anchor-viettrust-anchor",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/data/DATA_UPGRADE_VI.md->../../reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/data/DATA_UPGRADE_VI.md->DATASET_CARDS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/data/DATA_UPGRADE_VI.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/data/DATA_UPGRADE_VI.md->../../reproducibility/folds.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/data/DATA_UPGRADE_VI.md->../../reproducibility/DATA_AUDIT.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/data/DATASET_CARDS.md->../../data/README.md#dataset-catalog",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/data/DATASET_CARDS.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../scripts/data_facts.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/DATA_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../scripts/insight_data_facts.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/INSIGHT_DATA_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/DATA_AUDIT.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../scripts/collect_live.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/LIVE_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../configs/live/live_v2.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../configs/live/live_v3.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/LIVE_V2_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/LIVE_V3_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->data/DATASET_CARDS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../configs/text/informal_lexicon_v0.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../configs/data/shopee_extra_v1.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/SHOPEE_EXTRA_V1_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../configs/data/tiki_extra_v1.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/TIKI_EXTRA_V1_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../configs/data/tgdd_extra_v1.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/TGDD_EXTRA_V1_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../configs/data/hoangha_extra_v1.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DATA_SPEC.md->../reproducibility/HOANGHA_EXTRA_V1_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DELIVERABLES.md->progress/PROGRESS_WEEK6_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DELIVERABLES.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DELIVERABLES.md->course/course_requirements.pdf",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DELIVERABLES.md->proposal/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DELIVERABLES.md->reports/data_report/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/DELIVERABLES.md->data/DATASET_CARDS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/ADDENDUM_v3.1.0_VI.md->../PROJECT_SPEC.md#12-decision-register",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/ADDENDUM_v3.1.0_VI.md->../../reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/ADDENDUM_v3.1.0_VI.md->../ML_SPEC.md#175-context-sensitivity-probe-m5-diagnostic-extension",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/ADDENDUM_v3.1.0_VI.md->../DATA_SPEC.md#4-labels",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/ADDENDUM_v3.1.0_VI.md->../PROJECT_SPEC.md#62-routing-and-product-match",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/ADDENDUM_v3.1.0_VI.md->../ML_SPEC.md#177-product-match-gate-rq5b",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/ADDENDUM_v3.1.0_VI.md->../DATA_SPEC.md#146-viettrust-swap-controlled-product-mismatch-pairs",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/ADDENDUM_v3.1.0_VI.md->../ML_SPEC.md#177-product-match-gate-rq5b",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md->../WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->CODEX_NEXT_SESSION_PROMPT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../../reproducibility/metrics/classical_cv.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../../reproducibility/metrics/m1_case_position_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../../src/reviewtrust/models/classical.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../M1_LOWERCASE_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../../src/reviewtrust/models/classical_bundle.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../../reproducibility/reviews/architecture_2026_11_11.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md->../../reproducibility/reviews/architecture_2026_11_11.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/history/REVIEW_v2.0.0_VI.md->../../CHANGELOG.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->reports/data_report/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->PROJECT_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->DATA_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->ML_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->SYSTEM_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->SYSTEM_SPEC.md#11-repository-layout",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->M1_LOWERCASE_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->WEEK6_HUY_VI.md#4-chạy-n01n02-trên-kaggle",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../CONTRIBUTING.md#2-nhánh-và-commit",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../data/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../data/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->annotation/CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->annotation/CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->WEEK6_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->data/DATA_UPGRADE_VI.md#17-viettrust-extra-v1-nhiều-nguồn-24102026-d-41",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->data/DATASET_CARDS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/folds.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/d05/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->PREPROCESSING_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->data/DATA_UPGRADE_VI.md#15-tái-lập-từ-môi-trường-sạch-đã-chạy-trên-máy-sv1-windows-python-3119",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/week7/context_audit.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/insight/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/insight/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/week6/README.md#n01--bằng-chứng-kaggle-do-huy-xuất",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->../reproducibility/decisions.md#d-75--n02-measured-cuda-timing-and-target-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->DELIVERABLES.md#3-báo-cáo-tiến-độ",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/IMPLEMENTATION_PLAN.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/KAGGLE_SETUP_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/KAGGLE_SETUP_VI.md->../reproducibility/week6/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/KAGGLE_SETUP_VI.md->WEEK6_HUY_VI.md#4-chạy-n01n02-trên-kaggle",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/KAGGLE_SETUP_VI.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/KAGGLE_SETUP_VI.md->LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/LOCAL_GPU_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/LOCAL_GPU_VI.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/LOCAL_GPU_VI.md->../reproducibility/decisions.md#d-85--isolated-laptop-cuda-environment-and-authored-input-feasibility",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/LOCAL_GPU_VI.md->../reproducibility/week7/local_gpu.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/LOCAL_GPU_VI.md->../reproducibility/week7/local_gpu_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/LOCAL_GPU_VI.md->../reproducibility/decisions.md#d-86--registered-n02-timing-on-the-local-cuda-machine",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/LOCAL_GPU_VI.md->../reproducibility/week7/local_timing.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/LOCAL_GPU_VI.md->../reproducibility/week7/local_timing_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CANDIDATE_INTEGRATION_VI.md->MINH_C_NONE_HANDOFF_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CANDIDATE_INTEGRATION_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CANDIDATE_INTEGRATION_VI.md->../reproducibility/experiments/d82_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CANDIDATE_INTEGRATION_VI.md->reports/M1_CASE_WEIGHT_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->../reproducibility/decisions.md#d-81--strict-m1-export-and-finite-case-by-weight-study",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->reports/M1_CASE_WEIGHT_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->reports/M1_CASE_WEIGHT_TABLES_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->../reproducibility/metrics/m1_case_weight_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->../reproducibility/experiments/m1_case_weight_review.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->M1_CANDIDATE_INTEGRATION_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->../reproducibility/reviews/baseline_2026_11_11.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md->M1_CANDIDATE_INTEGRATION_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->ML_SPEC.md#4-classical-models",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../reproducibility/decisions.md#d-78--controlled-m1-lowercase-experiment",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->reports/M1_CASE_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../CONTRIBUTING.md#1-cài-đặt-lần-đầu",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../reproducibility/metrics/m1_lowercase_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../reproducibility/experiments/m1_lowercase_review.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../reproducibility/experiments/m1_lowercase_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../reproducibility/metrics/m1_lowercase_bootstrap_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->reports/M1_CASE_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../reproducibility/decisions.md#d-79--m1-lowercase-before-segmentation-and-a-shareable-case-report",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../reproducibility/metrics/m1_case_position_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->reports/M1_CASE_REPORT_VI.md#6-chạy-lại-và-hồ-sơ-bàn-giao",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/M1_LOWERCASE_EXPERIMENT_VI.md->../reproducibility/experiments/m1_case_position_review.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/MINH_C_NONE_HANDOFF_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/MINH_C_NONE_HANDOFF_VI.md->reports/M1_CASE_WEIGHT_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/MINH_C_NONE_HANDOFF_VI.md->PREPROCESSING_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/MINH_C_NONE_HANDOFF_VI.md->../reproducibility/experiments/d82_authored_probes.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ML_SPEC.md->DATA_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ML_SPEC.md->SYSTEM_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ML_SPEC.md->PROJECT_SPEC.md#6-decision-semantics-shown-to-users",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ML_SPEC.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ML_SPEC.md->M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PREPROCESSING_VI.md->DATA_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PREPROCESSING_VI.md->ML_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PREPROCESSING_VI.md->../reproducibility/d05/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PREPROCESSING_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PREPROCESSING_VI.md->M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PREPROCESSING_VI.md->../CONTRIBUTING.md#1-cài-đặt-lần-đầu",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PREPROCESSING_VI.md->IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PREPROCESSING_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../DELIVERABLES.md#3-báo-cáo-tiến-độ",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../figures/train_class_distribution.png",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../figures/train_lengths_by_class.png",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../figures/uit_train_aspect_polarity.png",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/week6/figure_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/metrics/classical_cv.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/runs.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/week6/g0_evidence.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/insight/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/metrics/insight_dev.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/agreement/calib.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/decisions.md#d-76--import-huys-independently-annotated-a04-workbook",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/decisions.md#d-75--n02-measured-cuda-timing-and-target-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../WEEK6_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/progress/PROGRESS_WEEK6_VI.md->../../reproducibility/week6/validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DELIVERABLES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->PROJECT_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DATA_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ML_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->SYSTEM_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DELIVERABLES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->REFERENCES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->../CONTRIBUTING.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->proposal/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->../data/README.md#dataset-catalog",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->data/DATASET_CARDS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->data/DATA_UPGRADE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->reports/data_report/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->writing/STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->writing/IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->history/MERGE_v3.0.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->history/REVIEW_v2.0.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->../CHANGELOG.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DATA_SPEC.md#2-acquisition-and-fingerprints",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DATA_SPEC.md#133-why-uit-visd4sa-and-not-uit-visfd",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DATA_SPEC.md#14-in-domain-evaluation-set-viettrust-eval",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DATA_SPEC.md#146-viettrust-swap-controlled-product-mismatch-pairs",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ROADMAP.md#bảng-giai-đoạn-và-phân-công",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->proposal/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->../data/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ML_SPEC.md#51-frozen-fold-manifests-train-only",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DATA_SPEC.md#8-train-only-exploratory-facts",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ML_SPEC.md#75-run-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ML_SPEC.md#167-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->DELIVERABLES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->../reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->SYSTEM_SPEC.md#11-repository-layout",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->../CONTRIBUTING.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->../CONTRIBUTING.md#2-nhánh-và-commit",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->KAGGLE_SETUP_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->ML_SPEC.md#177-product-match-gate-rq5b",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_GUIDE_VI.md->PROJECT_SPEC.md#5-scope",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->DATA_SPEC.md#4-labels",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->ML_SPEC.md#1-metrics",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->ML_SPEC.md#16-reviewinsight-aspect--sentiment",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->ML_SPEC.md#17-routing-aggregation-and-end-to-end-evaluation",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->ML_SPEC.md#7-training-selection-and-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->ML_SPEC.md#8-calibration-rq3a",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->DATA_SPEC.md#15-recent-review-set-viettrust-live",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->DATA_SPEC.md#16-annotator-shift-anchor-viettrust-anchor",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->ML_SPEC.md#16-reviewinsight-aspect--sentiment",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->ML_SPEC.md#17-routing-aggregation-and-end-to-end-evaluation",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->DELIVERABLES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->course/course_requirements.pdf",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->DELIVERABLES.md#2-đề-cương-tuần-3",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->PROJECT_GUIDE_VI.md#10-phân-công-gợi-ý-cho-nhóm-2-người",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_SPEC.md->../CONTRIBUTING.md#2-nhánh-và-commit",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->reports/data_report/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week5/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/d05/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week6/cache_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week6/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/metrics/classical_cv.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/insight/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->reports/M1_CASE_WEIGHT_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->M1_CANDIDATE_INTEGRATION_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->MINH_C_NONE_HANDOFF_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week7/context_audit.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->WEEK7_HUY_VI.md#1-d07-đã-đo",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->WEEK7_HUY_VI.md#2-n03-đã-chuẩn-bị",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week7/local_gpu.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week7/local_gpu_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week7/local_timing.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week7/local_timing_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/decisions.md#d-76--import-huys-independently-annotated-a04-workbook",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week7/validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/reviews/week7_2026_11_13.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week6/g0_evidence.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/week7/readiness.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->MINH_C_NONE_HANDOFF_VI.md#2-minh-kiểm-local-trước",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->PREPROCESSING_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->KAGGLE_SETUP_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->annotation/CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../CONTRIBUTING.md#2-nhánh-và-commit",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/PROJECT_STATUS.md->../reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/proposal/README.md->VietTrust_Proposal.pdf",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/proposal/README.md->VietTrust_Proposal_EN.pdf",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/proposal/README.md->../../reproducibility/DATA_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/proposal/README.md->../../reproducibility/INSIGHT_DATA_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/REFERENCES.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../M1_LOWERCASE_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../../reproducibility/metrics/m1_lowercase_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../../reproducibility/metrics/m1_lowercase_bootstrap_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../../reproducibility/metrics/m1_case_position_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../../reproducibility/experiments/m1_case_position_review.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../../reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../ML_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../PREPROCESSING_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_REPORT_VI.md->../PROJECT_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_WEIGHT_REPORT_VI.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_WEIGHT_REPORT_VI.md->M1_CASE_WEIGHT_TABLES_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_WEIGHT_REPORT_VI.md->../../reproducibility/metrics/m1_case_weight_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_WEIGHT_REPORT_VI.md->../M1_CASE_WEIGHT_EXPERIMENT_VI.md#4-chạy-bằng-windows-cmd",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_WEIGHT_REPORT_VI.md->../../reproducibility/experiments/m1_case_weight_review.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_WEIGHT_TABLES_VI.md->../../reproducibility/metrics/m1_case_weight_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_WEIGHT_TABLES_VI.md->M1_CASE_WEIGHT_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/reports/M1_CASE_WEIGHT_TABLES_VI.md->../M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->reports/data_report/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->PROJECT_SPEC.md#5-scope",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../CONTRIBUTING.md#2-nhánh-và-commit",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->PROJECT_SPEC.md#10-milestones-and-gates",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../reproducibility/d05/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../reproducibility/week7/context_audit.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->annotation/CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../reproducibility/metrics/classical_cv.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../reproducibility/insight/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../reproducibility/metrics/insight_dev.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->progress/PROGRESS_WEEK6_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../reproducibility/week6/README.md#n01--bằng-chứng-kaggle-do-huy-xuất",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/ROADMAP.md->LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/SYSTEM_SPEC.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->MINH_C_NONE_HANDOFF_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->../reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->../reproducibility/agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->annotation/CHAY_LABEL_STUDIO_VI.md#1-mở-lại-hằng-ngày",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->../reproducibility/decisions.md#d-76--import-huys-independently-annotated-a04-workbook",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->DATA_SPEC.md#143-annotation-protocol",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->ML_SPEC.md#75-run-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->ML_SPEC.md#167-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->DATA_SPEC.md#2-acquisition-and-fingerprints",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->progress/PROGRESS_WEEK6_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK6_HUY_VI.md->DELIVERABLES.md#3-báo-cáo-tiến-độ",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK7_HUY_VI.md->PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK7_HUY_VI.md->ML_SPEC.md#7-training-selection-and-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK7_HUY_VI.md->../reproducibility/week7/context_audit.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK7_HUY_VI.md->../reproducibility/week7/readiness.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK7_HUY_VI.md->LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK7_HUY_VI.md->LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK7_HUY_VI.md->../reproducibility/week7/kaggle_package.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/WEEK7_HUY_VI.md->KAGGLE_SETUP_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/IT_TERMINOLOGY.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/IT_TERMINOLOGY.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/IT_TERMINOLOGY.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/IT_TERMINOLOGY.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->../../reproducibility/week5/DOC_SYNC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->../PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->../../reproducibility/week5/DOC_SYNC.md#6-rà-soát-trước-week-6-d-62",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->../../reproducibility/week7/validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_AUDIT.md->../../reproducibility/week7/local_timing_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->../../reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->../../AGENTS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->STE_AUDIT.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->STE_AUDIT.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->../../CONTRIBUTING.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->STE_AUDIT.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->STE_AUDIT.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->STE_AUDIT.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:docs/writing/STE_POLICY_VI.md->IT_TERMINOLOGY.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:models/README.md->../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:models/README.md->../docs/M1_CANDIDATE_INTEGRATION_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:models/README.md->../docs/MINH_C_NONE_HANDOFF_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:models/README.md->../docs/ML_SPEC.md#10-final-evaluation-gates-g3g4",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:models/README.md->../docs/SYSTEM_SPEC.md#2-model-bundle",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:models/README.md->../docs/DATA_SPEC.md#11-rights-and-privacy",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/PROJECT_GUIDE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/MINH_C_NONE_HANDOFF_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->CONTRIBUTING.md#2-nhánh-và-commit",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/DATA_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/REFERENCES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->reproducibility/DATA_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->reproducibility/INSIGHT_DATA_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/history/REVIEW_v2.0.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/annotation/CONG_CU_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/PROJECT_GUIDE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/PROJECT_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/DATA_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/data/DATASET_CARDS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/ML_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/SYSTEM_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/DELIVERABLES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/REFERENCES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/proposal/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/reports/data_report/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/course/course_requirements.pdf",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/history/MERGE_v3.0.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/history/ADDENDUM_v3.1.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/writing/STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->AGENTS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->CONTRIBUTING.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->reproducibility/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->scripts/validate_docs.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->data/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->docs/WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->AGENTS.md#before-finishing-any-task",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:README.md->CHANGELOG.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/DOC_REVIEW.md->validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/DOC_REVIEW.md->review_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->../../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->unicode_cache_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->tokenizer_smoke.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->DOC_REVIEW.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->../../docs/PREPROCESSING_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->review_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->unicode_cache_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->unicode_integrity_check.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->demo_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->final_artifact_audit.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/d05/README.md->final_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/decisions.md->../docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/decisions.md->week7/local_timing.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/decisions.md->week7/local_timing_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/decisions.md->../docs/LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_position_review.md->../../docs/reports/M1_CASE_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_position_review.md->../../docs/M1_LOWERCASE_EXPERIMENT_VI.md#7-bổ-sung-d-79-lowercase-trước-chuẩn-hóa-dấu-và-segmentation",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_position_review.md->m1_case_position_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_position_review.md->m1_lowercase_review.md#danh-sách-tệp-của-lượt-thay-đổi",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_weight_review.md->../../docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_weight_review.md->../reviews/baseline_2026_11_11.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_weight_review.md->../reviews/baseline_coverage_2026_11_11.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_weight_review.md->../../docs/reports/M1_CASE_WEIGHT_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_weight_review.md->../../docs/reports/M1_CASE_WEIGHT_TABLES_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_weight_review.md->../metrics/m1_case_weight_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_weight_review.md->../reviews/baseline_D81_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_case_weight_review.md->../../docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md#4-chạy-bằng-windows-cmd",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_lowercase_review.md->../../docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_lowercase_review.md->../metrics/m1_lowercase_v1.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/experiments/m1_lowercase_review.md->m1_lowercase_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../scripts/run_insight_baselines.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../metrics/insight_dev.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../configs/insight/baselines_v4.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../src/reviewtrust/insight/lexicon.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../configs/insight/lexicon_v1.yaml",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../src/reviewtrust/insight/i1.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../src/reviewtrust/features/tfidf.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../src/reviewtrust/insight/evaluation.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../tests/test_insight_baselines.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../docs/IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../reviews/baseline_2026_11_11.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../experiments/d82_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/insight/README.md->../../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/README.md->../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/README.md->../docs/reports/data_report/README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/README.md->../docs/WEEK7_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/README.md->../docs/LOCAL_GPU_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/README.md->../docs/M1_CANDIDATE_INTEGRATION_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/README.md->../docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/README.md->../docs/reports/M1_CASE_REPORT_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/reviews/baseline_2026_11_11.md->baseline_coverage_2026_11_11.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week4/GITHUB_HANDOFF.md->../../CONTRIBUTING.md#2-nhánh-và-commit",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week4/GITHUB_HANDOFF.md->../../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/DOC_SYNC.md->delivery.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/DOC_SYNC.md->../../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/DOC_SYNC.md->../../docs/writing/STE_POLICY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/DOC_SYNC.md->../../docs/writing/STE_AUDIT.md#15-đồng-bộ-sau-week-5-của-huy-d-61",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/DOC_SYNC.md->doc_sync_validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/README.md->delivery.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/README.md->../../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/README.md->DOC_SYNC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/README.md->DOC_SYNC.md#6-rà-soát-trước-week-6-d-62",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/README.md->../../docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week5/README.md->../../docs/KAGGLE_SETUP_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/DOC_REVIEW.md->validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/DOC_REVIEW.md->../../docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/DOC_REVIEW.md->../reviews/architecture_2026_11_11.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/README.md->../../docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/README.md->../agreement.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/README.md->../../docs/WEEK6_HUY_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/README.md->../../docs/PROJECT_STATUS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/README.md->../../docs/progress/PROGRESS_WEEK6_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/README.md->validation.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/README.md->kaggle_package.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "local_link:reproducibility/week6/README.md->../decisions.md#d-75--n02-measured-cuda-timing-and-target-budget",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:AGENTS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:CHANGELOG.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:CONTRIBUTING.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:.gitignore",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/PROJECT_GUIDE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:reproducibility/decisions.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:reproducibility/DATA_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:reproducibility/INSIGHT_DATA_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:scripts/data_facts.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:scripts/insight_data_facts.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:reproducibility/LIVE_FACTS.json",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:scripts/collect_live.py",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/annotation/HUONG_DAN_GAN_NHAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/history/MERGE_v3.0.0_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/proposal/main.tex",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/proposal/main_en.tex",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/proposal/VietTrust_Proposal.pdf",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/proposal/VietTrust_Proposal_EN.pdf",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "required_file:docs/course/course_requirements.pdf",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "cross_references_resolve",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "json_example:docs/SYSTEM_SPEC.md:0",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "json_example:docs/SYSTEM_SPEC.md:1",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "json_example:docs/SYSTEM_SPEC.md:2",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "json_example:docs/SYSTEM_SPEC.md:3",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "json_example:docs/SYSTEM_SPEC.md:4",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "json_example:docs/SYSTEM_SPEC.md:5",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "json_example:docs/SYSTEM_SPEC.md:6",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:README.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:AGENTS.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/PROJECT_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/DATA_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/ML_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/SYSTEM_SPEC.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/DELIVERABLES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/REFERENCES.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/PROJECT_GUIDE_VI.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/ROADMAP.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "version_present:docs/IMPLEMENTATION_PLAN.md",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:CLEAR_NO_SPAM",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:expected_bundle_sha256",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:job_token",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:10,490 Train count used as fact",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:product_relevant flag (replaced by match in 3.1.0)",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:eight research questions",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:four aggregation fixtures",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:retired research questions RQ6-RQ9 (merged into RQ1-RQ5 in 3.2.0)",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "no_stale_term:nine research questions",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "archive_hash_in_DATA_SPEC:vispamdetectionv2.zip",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "archive_hash_in_DATA_SPEC:full_meta_data.zip",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "archive_hash_in_DATA_SPEC:vispamdetection_dataset.zip",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "benchmark_file_hash_in_DATA_SPEC:full_meta_data.zip:full_meta_data/preprocessed/train.csv",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "benchmark_file_hash_in_DATA_SPEC:full_meta_data.zip:full_meta_data/preprocessed/dev.csv",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "benchmark_file_hash_in_DATA_SPEC:full_meta_data.zip:full_meta_data/preprocessed/test.csv",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:train:NO-SPAM",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:train:SPAM-1",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:train:SPAM-2",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:train:SPAM-3",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:train:total",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:dev:NO-SPAM",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:dev:SPAM-1",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:dev:SPAM-2",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:dev:SPAM-3",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:dev:total",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:test:NO-SPAM",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:test:SPAM-1",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:test:SPAM-2",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:test:SPAM-3",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_count_listed:test:total",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "bench_totals",
+   "passed": true,
+   "details": {
+    "NO-SPAM": 14600,
+    "SPAM-1": 282,
+    "SPAM-2": 1532,
+    "SPAM-3": 3422,
+    "total": 19836
+   }
+  },
+  {
+   "check": "raw_totals",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "dropped_rows_34",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "test_product_overlap_99_3",
+   "passed": true,
+   "details": {
+    "rows_with_seen_product": 3935,
+    "rows": 3963,
+    "products": 1484,
+    "products_seen": 1460
+   }
+  },
+  {
+   "check": "platform_rows",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "products_1716",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "product_groups_listed",
+   "passed": true,
+   "details": {
+    "rule": "connected components of product_key and normalized (NFC, whitespace) description, Train only",
+    "groups": 1637,
+    "multi_product_groups": 25,
+    "products_in_multi_product_groups": 72,
+    "rows_in_multi_product_groups": 530,
+    "max_products_per_group": 19,
+    "max_rows_per_group": 133
+   }
+  },
+  {
+   "check": "copy_signal_spam1_10_4pct",
+   "passed": true,
+   "details": {
+    "mean": 0.2479,
+    "share_gt_0_8": 0.1043
+   }
+  },
+  {
+   "check": "group_folds_have_all_classes:gcv3",
+   "passed": true,
+   "details": [
+    [
+     3503,
+     70,
+     368,
+     821
+    ],
+    [
+     3502,
+     70,
+     366,
+     821
+    ],
+    [
+     3502,
+     71,
+     369,
+     821
+    ]
+   ]
+  },
+  {
+   "check": "group_folds_have_all_classes:gcv5",
+   "passed": true,
+   "details": [
+    [
+     2101,
+     43,
+     222,
+     494
+    ],
+    [
+     2101,
+     42,
+     220,
+     492
+    ],
+    [
+     2103,
+     42,
+     220,
+     493
+    ],
+    [
+     2101,
+     42,
+     220,
+     492
+    ],
+    [
+     2101,
+     42,
+     221,
+     492
+    ]
+   ]
+  },
+  {
+   "check": "m0_accuracy_73_45",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "m0_macro_f1_21_17",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "spam1_recall_step_test",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "imbalance_ratio_49_8",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "spam1_share_1_48",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "spam_share_26_4",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "paper_metric_is_mean_per_class_f1:review_only",
+   "passed": true,
+   "details": {
+    "mean_f1": 0.71565,
+    "harmonic": 0.71634
+   }
+  },
+  {
+   "check": "paper_metric_is_mean_per_class_f1:description",
+   "passed": true,
+   "details": {
+    "mean_f1": 0.7349,
+    "harmonic": 0.73644
+   }
+  },
+  {
+   "check": "decision_fixtures_found",
+   "passed": true,
+   "details": 6
+  },
+  {
+   "check": "decision_fixture:0.60, 0.10, 0.15, 0.15",
+   "passed": true,
+   "details": {
+    "label": "NO-SPAM",
+    "q": 0.4,
+    "state": "NO_SPAM_TOP"
+   }
+  },
+  {
+   "check": "decision_fixture:0.50, 0.20, 0.20, 0.10",
+   "passed": true,
+   "details": {
+    "label": "NO-SPAM",
+    "q": 0.5,
+    "state": "NO_SPAM_TOP"
+   }
+  },
+  {
+   "check": "decision_fixture:0.40, 0.25, 0.20, 0.15",
+   "passed": true,
+   "details": {
+    "label": "NO-SPAM",
+    "q": 0.6,
+    "state": "MIXED_EVIDENCE"
+   }
+  },
+  {
+   "check": "decision_fixture:0.25, 0.25, 0.25, 0.25",
+   "passed": true,
+   "details": {
+    "label": "NO-SPAM",
+    "q": 0.75,
+    "state": "MIXED_EVIDENCE"
+   }
+  },
+  {
+   "check": "decision_fixture:0.18, 0.08, 0.61, 0.13",
+   "passed": true,
+   "details": {
+    "label": "SPAM-2",
+    "q": 0.82,
+    "state": "SPAM_TOP"
+   }
+  },
+  {
+   "check": "decision_fixture:0.30, 0.30, 0.20, 0.20",
+   "passed": true,
+   "details": {
+    "label": "NO-SPAM",
+    "q": 0.7,
+    "state": "MIXED_EVIDENCE"
+   }
+  },
+  {
+   "check": "window_policy_J6_K3",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "window_policy_K1",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "window_policy_J3_K4",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "window_policy_strictly_increasing",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "cloud_run_hours",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "mixed_evidence_lower_bound",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "neural_budget_rows_found",
+   "passed": true,
+   "details": 10
+  },
+  {
+   "check": "neural_budget_86",
+   "passed": true,
+   "details": 86
+  },
+  {
+   "check": "minimum_budget_80",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "insight_budget_11_total_97",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "visd4sa_hash_in_DATA_SPEC:data/train.jsonl",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "visd4sa_hash_in_DATA_SPEC:data/dev.jsonl",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "visd4sa_hash_in_DATA_SPEC:data/test.jsonl",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "visd4sa_counts",
+   "passed": true,
+   "details": {
+    "train": 7785,
+    "dev": 1112,
+    "test": 2225,
+    "total": 11122
+   }
+  },
+  {
+   "check": "visd4sa_counts_listed",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "visd4sa_spans_35396",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "visd4sa_invalid_offsets_listed",
+   "passed": true,
+   "details": {
+    "train": 81,
+    "dev": 14,
+    "test": 27
+   }
+  },
+  {
+   "check": "visd4sa_no_unknown_tags",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "visd4sa_pair_row_listed:SCREEN",
+   "passed": true,
+   "details": "| SCREEN | 501 | 41 | 393 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:CAMERA",
+   "passed": true,
+   "details": "| CAMERA | 1,240 | 271 | 637 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:FEATURES",
+   "passed": true,
+   "details": "| FEATURES | 829 | 98 | 1,633 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:BATTERY",
+   "passed": true,
+   "details": "| BATTERY | 2,168 | 281 | 1,269 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:PERFORMANCE",
+   "passed": true,
+   "details": "| PERFORMANCE | 2,390 | 268 | 1,620 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:STORAGE",
+   "passed": true,
+   "details": "| STORAGE | 57 | 18 | 18 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:DESIGN",
+   "passed": true,
+   "details": "| DESIGN | 1,022 | 47 | 359 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:PRICE",
+   "passed": true,
+   "details": "| PRICE | 520 | 230 | 211 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:GENERAL",
+   "passed": true,
+   "details": "| GENERAL | 3,617 | 254 | 850 |"
+  },
+  {
+   "check": "visd4sa_pair_row_listed:SER&ACC",
+   "passed": true,
+   "details": "| SER&ACC | 1,355 | 35 | 395 |"
+  },
+  {
+   "check": "visd4sa_conflicting_515",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "visfd_overlap_listed",
+   "passed": true,
+   "details": {
+    "visd4sa_texts_found_in_visfd": 10093,
+    "same_split": 5398,
+    "same_comment_label_set": 4736,
+    "split_mismatches": {
+     "visd4sa_dev->visfd_test": 218,
+     "visd4sa_dev->visfd_train": 701,
+     "visd4sa_test->visfd_dev": 206,
+     "visd4sa_test->visfd_train": 1440,
+     "visd4sa_train->visfd_dev": 720,
+     "visd4sa_train->visfd_test": 1423
+    }
+   }
+  },
+  {
+   "check": "visd4sa_vispam_no_overlap",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "viettrust_eval_row_listed:dev",
+   "passed": true,
+   "details": "| dev | 10 | 84 | 71 | 1 | 8 | 4 | 8 |"
+  },
+  {
+   "check": "viettrust_eval_row_listed:test",
+   "passed": true,
+   "details": "| test | 30 | 302 | 214 | 3 | 28 | 57 | 24 |"
+  },
+  {
+   "check": "viettrust_eval_total_386",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "viettrust_eval_manifest_hash_listed",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "viettrust_swap_row_listed:dev",
+   "passed": true,
+   "details": "| dev | 84 | 6 / 7.5 / 14 |"
+  },
+  {
+   "check": "viettrust_swap_row_listed:test",
+   "passed": true,
+   "details": "| test | 302 | 4 / 10.0 / 16 |"
+  },
+  {
+   "check": "viettrust_swap_manifest_hash_listed",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "viettrust_swap_seed_2027",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "annotation_hours",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "viettrust_eval_pool_listed",
+   "passed": true,
+   "details": {
+    "rows": 1642,
+    "products": 219,
+    "eligible_products": 160,
+    "rows_in_eligible_products": 1500,
+    "labels": {
+     "NO-SPAM": 1241,
+     "SPAM-1": 11,
+     "SPAM-2": 125,
+     "SPAM-3": 265,
+     "total": 1642
+    }
+   }
+  },
+  {
+   "check": "viettrust_anchor_row_listed:Pool",
+   "passed": true,
+   "details": "| Pool | 179 | 1,256 | 956 | 7 | 89 | 204 |"
+  },
+  {
+   "check": "viettrust_anchor_row_listed:Sample",
+   "passed": true,
+   "details": "| Sample | 97 | 167 | 80 | 7 | 40 | 40 |"
+  },
+  {
+   "check": "viettrust_anchor_pool_excludes_eval",
+   "passed": true,
+   "details": {
+    "rows": 1256,
+    "products": 179,
+    "labels": {
+     "NO-SPAM": 956,
+     "SPAM-1": 7,
+     "SPAM-2": 89,
+     "SPAM-3": 204,
+     "total": 1256
+    }
+   }
+  },
+  {
+   "check": "viettrust_anchor_quota",
+   "passed": true,
+   "details": {
+    "NO-SPAM": 80,
+    "SPAM-1": 7,
+    "SPAM-2": 40,
+    "SPAM-3": 40,
+    "total": 167,
+    "products": 97
+   }
+  },
+  {
+   "check": "viettrust_anchor_platforms_sum",
+   "passed": true,
+   "details": {
+    "shopee": {
+     "NO-SPAM": 27,
+     "SPAM-1": 4,
+     "SPAM-2": 12,
+     "SPAM-3": 30,
+     "total": 73
+    },
+    "tiki": {
+     "NO-SPAM": 53,
+     "SPAM-1": 3,
+     "SPAM-2": 28,
+     "SPAM-3": 10,
+     "total": 94
+    }
+   }
+  },
+  {
+   "check": "viettrust_anchor_platform_row_listed:shopee",
+   "passed": true,
+   "details": "| Sample, Shopee | — | 73 | 27 | 4 | 12 | 30 |"
+  },
+  {
+   "check": "viettrust_anchor_platform_row_listed:tiki",
+   "passed": true,
+   "details": "| Sample, Tiki | — | 94 | 53 | 3 | 28 | 10 |"
+  },
+  {
+   "check": "viettrust_anchor_manifest_hash_listed",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "viettrust_anchor_seed_2028",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "anchor_annotation_time",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "live_category_row_listed:1789",
+   "passed": true,
+   "details": "| Điện Thoại - Máy Tính Bảng | 1789 | 8 | 106 | 4 | 4 |"
+  },
+  {
+   "check": "live_category_row_listed:1846",
+   "passed": true,
+   "details": "| Laptop - Máy Vi Tính - Linh kiện | 1846 | 2 | 26 | 2 | 0 |"
+  },
+  {
+   "check": "live_category_row_listed:1815",
+   "passed": true,
+   "details": "| Thiết Bị Số - Phụ Kiện Số | 1815 | 10 | 25 | 10 | 0 |"
+  },
+  {
+   "check": "live_totals",
+   "passed": true,
+   "details": 178
+  },
+  {
+   "check": "live_hash_listed",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "live_pass_time",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "aggregation_fixtures_found",
+   "passed": true,
+   "details": 5
+  },
+  {
+   "check": "aggregation_fixture:A1",
+   "passed": true,
+   "details": {
+    "strengths": [
+     "BATTERY"
+    ],
+    "weaknesses": [],
+    "mixed": [],
+    "service": [],
+    "low_support": [
+     "BATTERY#POSITIVE"
+    ],
+    "warnings": [
+     "FEW_USABLE_REVIEWS"
+    ]
+   }
+  },
+  {
+   "check": "aggregation_fixture:A2",
+   "passed": true,
+   "details": {
+    "strengths": [
+     "BATTERY"
+    ],
+    "weaknesses": [
+     "BATTERY"
+    ],
+    "mixed": [
+     "BATTERY"
+    ],
+    "service": [],
+    "low_support": [
+     "BATTERY#POSITIVE",
+     "BATTERY#NEGATIVE"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "check": "aggregation_fixture:A3",
+   "passed": true,
+   "details": {
+    "strengths": [],
+    "weaknesses": [],
+    "mixed": [],
+    "service": [
+     "SER&ACC#POSITIVE"
+    ],
+    "low_support": [
+     "SER&ACC#POSITIVE"
+    ],
+    "warnings": [
+     "FEW_USABLE_REVIEWS",
+     "HIGH_FILTER_SHARE",
+     "NO_CLAIMS"
+    ]
+   }
+  },
+  {
+   "check": "aggregation_fixture:A4",
+   "passed": true,
+   "details": {
+    "strengths": [
+     "DESIGN"
+    ],
+    "weaknesses": [],
+    "mixed": [],
+    "service": [],
+    "low_support": [],
+    "warnings": []
+   }
+  },
+  {
+   "check": "aggregation_fixture:A5",
+   "passed": true,
+   "details": {
+    "strengths": [
+     "BATTERY"
+    ],
+    "weaknesses": [],
+    "mixed": [],
+    "service": [],
+    "low_support": [
+     "BATTERY#POSITIVE"
+    ],
+    "warnings": [
+     "FEW_USABLE_REVIEWS",
+     "HIGH_FILTER_SHARE"
+    ]
+   }
+  },
+  {
+   "check": "relevance_fixtures_found",
+   "passed": true,
+   "details": 14
+  },
+  {
+   "check": "relevance_types_include_always_aspects",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "relevance_fixture:G1",
+   "passed": true,
+   "details": [
+    "MATCH",
+    "TYPE_MENTIONED"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G2",
+   "passed": true,
+   "details": [
+    "MISMATCH",
+    "INCOMPATIBLE_ASPECT"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G3",
+   "passed": true,
+   "details": [
+    "MATCH",
+    "TYPE_MENTIONED"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G4",
+   "passed": true,
+   "details": [
+    "MISMATCH",
+    "OTHER_PRODUCT_TYPE"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G5",
+   "passed": true,
+   "details": [
+    "UNCERTAIN",
+    "NO_SIGNAL"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G6",
+   "passed": true,
+   "details": [
+    "MATCH",
+    "COMPATIBLE_ASPECT"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G7",
+   "passed": true,
+   "details": [
+    "NOT_CHECKED",
+    "PRODUCT_TYPE_UNKNOWN"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G8",
+   "passed": true,
+   "details": [
+    "UNCERTAIN",
+    "NO_SIGNAL"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G9",
+   "passed": true,
+   "details": [
+    "MATCH",
+    "TYPE_MENTIONED"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G10",
+   "passed": true,
+   "details": [
+    "MATCH",
+    "COMPATIBLE_ASPECT"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G11",
+   "passed": true,
+   "details": [
+    "MATCH",
+    "COMPATIBLE_ASPECT"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G12",
+   "passed": true,
+   "details": [
+    "UNCERTAIN",
+    "NO_SIGNAL"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G13",
+   "passed": true,
+   "details": [
+    "UNCERTAIN",
+    "NO_SIGNAL"
+   ]
+  },
+  {
+   "check": "relevance_fixture:G14",
+   "passed": true,
+   "details": [
+    "MATCH",
+    "COMPATIBLE_ASPECT"
+   ]
+  },
+  {
+   "check": "roadmap_task_ids_unique",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "plan_index_covers_roadmap",
+   "passed": true,
+   "details": {
+    "missing": [],
+    "unknown": []
+   }
+  },
+  {
+   "check": "plan_has_section_per_task",
+   "passed": true,
+   "details": null
+  },
+  {
+   "check": "plan_week_dates_match_calendar",
+   "passed": true,
+   "details": null
+  }
+ ]
+}

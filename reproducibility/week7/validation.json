@@ -1,0 +1,778 @@
+{
+  "version": "week7_validation_v1",
+  "date": "2026-11-13",
+  "decision": "D-84",
+  "scope": "D07 full-Train label-free audit, N03 software preparation, documentation consistency and scoped cleanup. No N03 corpus fits.",
+  "code_commit": "7084b1960b2d8de7564181b868fb7afb0374bd46",
+  "branch": "experiment/m1-lowercase",
+  "initial_worktree": "clean",
+  "delivery": "local uncommitted work; no new push, CI, merge or deployment",
+  "python": "3.11.9",
+  "checks": {
+    "ruff_check_all": {
+      "status": "passed",
+      "exit_code": 0
+    },
+    "mypy_src": {
+      "status": "passed",
+      "exit_code": 0,
+      "source_files": 72
+    },
+    "pytest_full": {
+      "exit_code": 0,
+      "passed": 453,
+      "skipped": 3,
+      "seconds": 125.96,
+      "skips": "Legacy D05 tokenizer tests require .cache/d05-tokenizers; absent. D07 used verified pinned snapshots in the Hugging Face cache.",
+      "environment_diagnostic": "Known PyJNIus/JVM Windows access-violation diagnostic at initialization; suite continued and exited 0. No claim that this environment issue is fixed."
+    },
+    "notebook": {
+      "schema": "passed",
+      "code_compilation": "passed",
+      "clean": true,
+      "cells": 8,
+      "kaggle_execution": "not executed"
+    },
+    "cli": {
+      "n03_plan": {
+        "exit_code": 0,
+        "result": {
+          "version": "neural_screen_plan_v1",
+          "config_sha256": "8d644885fc262d5815eaa17f8c25cfc4bdaa67966d9dd8f354ea1e290566f64b",
+          "manifest": "cv3_row",
+          "manifest_sha256": "75ab7e969cb397602b09856f456e8ca2da57da5375954c046080cc310597d430",
+          "backbones": {
+            "phobert": {
+              "name": "phobert",
+              "hf_id": "vinai/phobert-base",
+              "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+              "segmented": true,
+              "licence": "MIT",
+              "use_fast": false,
+              "use_safetensors": false
+            },
+            "visobert": {
+              "name": "visobert",
+              "hf_id": "uitnlp/visobert",
+              "revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+              "segmented": false,
+              "licence": "research-only; public serving confirmation pending",
+              "use_fast": true,
+              "use_safetensors": false
+            },
+            "bamibert": {
+              "name": "bamibert",
+              "hf_id": "Qualcomm-AI-Research/BamiBERT",
+              "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+              "segmented": false,
+              "licence": "BSD-3-Clause-Clear and Qualcomm responsible-AI license",
+              "use_fast": true,
+              "use_safetensors": true
+            }
+          },
+          "base_screen_fits": 27,
+          "additional_seed_fits": 6,
+          "maximum_edge_fits": 9,
+          "maximum_total_fits": 42,
+          "loss": "L0",
+          "max_epochs": 10,
+          "selection_statistic": "pooled OOF macro-F1",
+          "seed_sd_ddof": 1,
+          "edge_expansion": "one next rate per backbone, selected from the original grid",
+          "execution_requires": [
+            "G1 acceptance and public review URL",
+            "current sufficient GPU budget",
+            "CUDA"
+          ],
+          "fits_started": 0,
+          "held_out_used": false
+        }
+      },
+      "n03_pending_gate": {
+        "exit_code": 2,
+        "result": {
+          "status": "pending",
+          "reason": "G1 acceptance and public review URL remain pending.",
+          "fits_started": 0
+        }
+      },
+      "d07_help": {
+        "exit_code": 0
+      },
+      "n03_output_created": false
+    },
+    "m1_c_none_local": {
+      "status": "passed",
+      "authored_probes": 6,
+      "max_abs_delta": 0.0,
+      "manifest_sha256": "e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175"
+    },
+    "wheel": {
+      "sha256": "0ca26f92ffdb9ef7ebf1bee72caf3d2e805498eb17e5190752d12793b2e431b4",
+      "source_files": 72,
+      "source_byte_parity": "passed"
+    },
+    "documentation": {
+      "exit_code": 0,
+      "passed": 837,
+      "failed": 0,
+      "failures": []
+    },
+    "diff_check": {
+      "status": "passed",
+      "exit_code": 0
+    }
+  },
+  "d07": {
+    "final_report_sha256": "e350dbd184c193513ccb7f52f6c54c7dc050c0fd706407033fde855fa082f9f2",
+    "repeat_aggregate_parity": "eligibility, coverage and truncation exactly match preliminary audits; usability now uses the tokenizer mask",
+    "executed_source_hashes_verified": 9,
+    "model_fits": 0,
+    "labels_loaded": false,
+    "held_out_loaded": false,
+    "rows": 14284,
+    "backbones": {
+      "bamibert": {
+        "eligible_rows": 14284,
+        "usable_review_rows": 14284,
+        "unknown_only_review_rows": 0,
+        "truncated_reviews": 45,
+        "m4_e_required_if_selected": false,
+        "head_tail_ablation_required": false
+      },
+      "phobert": {
+        "eligible_rows": 14284,
+        "usable_review_rows": 14284,
+        "unknown_only_review_rows": 42,
+        "truncated_reviews": 5,
+        "m4_e_required_if_selected": false,
+        "head_tail_ablation_required": false
+      },
+      "visobert": {
+        "eligible_rows": 14284,
+        "usable_review_rows": 14284,
+        "unknown_only_review_rows": 0,
+        "truncated_reviews": 29,
+        "m4_e_required_if_selected": false,
+        "head_tail_ablation_required": false
+      }
+    }
+  },
+  "n03": {
+    "corpus_fits": 0,
+    "B_star": null,
+    "learning_rate": null,
+    "SD_L0": null,
+    "readiness": {
+      "version": "screen_readiness_v1",
+      "g1": {
+        "accepted": false,
+        "accepted_by": null,
+        "accepted_at": null,
+        "public_review_url": null,
+        "evidence": null
+      },
+      "gpu_budget": {
+        "checked_at": null,
+        "account": null,
+        "available_hours": null,
+        "required_hours": null,
+        "estimate_evidence": null
+      },
+      "integration_confirmation": {
+        "source": "Huy, conversation 2026-11-13",
+        "scope": "Treat Minh's C_none experimental integration as accepted",
+        "independent_api_web_verification": false,
+        "public_url_supplied": false
+      }
+    },
+    "tested_behaviors": [
+      "pooled OOF, not fold mean",
+      "strict challenger margin and rate ties",
+      "single edge expansion per backbone",
+      "scoring labels hidden from trainer",
+      "partial execution and completed replay",
+      "interrupted metadata commit recovery",
+      "prediction tamper detection",
+      "exact checkpoint resume with bounded retention",
+      "gate before data",
+      "notebook plan and pending gate",
+      "safe private archive restoration"
+    ]
+  },
+  "package": {
+    "uploaded": false,
+    "gpu_execution": false,
+    "archives": {
+      "viettrust-code.zip": {
+        "sha256": "ee1b590968038562ac9940894c53cd1bf08e1273360b72cda893e43159299bc7",
+        "bytes": 165400,
+        "members": 9,
+        "crc": "passed",
+        "source_byte_parity": "passed"
+      },
+      "viettrust-data.zip": {
+        "sha256": "46ceed769569a50bbc763f36d93450dceab21a182c2d909c9d6407162733505f",
+        "bytes": 128992489,
+        "members": 12,
+        "crc": "passed",
+        "source_byte_parity": "passed"
+      }
+    }
+  },
+  "protected_artifacts": {
+    "count": 74,
+    "status": "all byte-identical",
+    "sha256_before": {
+      "models/baseline_m1_week6/card.json": "6179487bc2c8675f4940957b80a56d5aa7558a1b42cdbeeea73013e767efdcb8",
+      "models/baseline_m1_week6/char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+      "models/baseline_m1_week6/char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+      "models/baseline_m1_week6/coefficients.npy": "77c8dacbcad9fd5e04d0c3ab88986547c4c4ecca019392296030aa1b8db175e3",
+      "models/baseline_m1_week6/config.yaml": "4998e948dc649bdf0163bb39bc8125ba044caedbb0ec6d30ba2bd76a72e76fdc",
+      "models/baseline_m1_week6/intercepts.npy": "42a5efb179ae9cb71b4a2b8b0049a87cf28ba4e5272b5a07e94551801753628c",
+      "models/baseline_m1_week6/manifest.json": "9c7d990c280a8d2a2a64df807da499b2d678ee77cd5253ceaa222f2ade494066",
+      "models/baseline_m1_week6/run.json": "204fa81e3266184699c7b6965195a7a017b42b400830a10ff5299d089eeaf0c3",
+      "models/baseline_m1_week6/word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+      "models/baseline_m1_week6/word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5",
+      "data/manifests/cv3_row.json": "e2fb538e849790545ca677be3a57fc605182e9095d3d9d6a83442b85d1a173a1",
+      "data/manifests/cv5_row.json": "b8b06c320bcbdddc2385e26c5f920f3784e6fbea04043662032e8f6f3c945354",
+      "data/manifests/gcv3_product.json": "a09b875494ad574be0765d2f5781f03a7c9f25126da38c5bb5f1e6a877fdaaba",
+      "data/manifests/gcv5_product.json": "097255a9726a330111d29ef15ebb68c3199f49d0ef2f0ac6ace43200d88827dc",
+      "data/manifests/schema_map.json": "2a6e137a78704bc04eeba4e42be67b328b136372fb2cae780cbc9a2d7b1af560",
+      "data/manifests/viettrust_anchor.json": "4a509cbc2147c6d81075ca5e8c1f6f0f9aa5ddfa944c91b24776796dfb9e78b3",
+      "data/manifests/viettrust_eval.json": "bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d",
+      "data/manifests/viettrust_swap.json": "48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f",
+      "reproducibility/agreement/calib.json": "8086dc6f4ee45701c31f449036293fa58578adc82d9cdc58dd58be59a9278d4c",
+      "reproducibility/CANDIDATE_POOLS.json": "939e93ea1092b7892f5a5cc8ac1e9804689ec84490f5b3313560e61d0b8402c9",
+      "reproducibility/d05/cache_validation.json": "86d5930d5c642b375412d01893b412ee5c38435e63d37e6d565339a64905f8d3",
+      "reproducibility/d05/demo_validation.json": "9b5cbfc768dcd5538229aed003d6e2b72b86e0e49415c63e323ec3a4f2dbc618",
+      "reproducibility/d05/final_artifact_audit.json": "965fd6298eaf73b19db929657854174ea8a0d027275aface369ad44c917736a7",
+      "reproducibility/d05/final_validation.json": "362486934df3c5f564b2fd7bc2c67a852e12daea7b3e2282905457848bfcf489",
+      "reproducibility/d05/review_cache_check.json": "e7d3fe020e60ded4622e626ac70bc978ee993db3e86fdb228deafd9d7bb99111",
+      "reproducibility/d05/review_validation.json": "a7db45e4df19446056e37c45d6fa8469914337d42b6b5a73bfd314ecbe5ad01f",
+      "reproducibility/d05/tokenizer_smoke.json": "ed49cbc5d432a2d5ad9dd374b5a2587dac5a53416e7920db64f76ecc893758b8",
+      "reproducibility/d05/unicode_cache_validation.json": "812eeb7207c01a19a68e4f0515c97e30d723ddee5fcab93a4baa59aac3a4a0c5",
+      "reproducibility/d05/unicode_integrity_check.json": "5d9362978f70e978beafc6282c92820a870d4775492a3545c9f25c312d8c3b88",
+      "reproducibility/d05/validation.json": "6a22fdc89348b45119902a5c7a3c9ae00324850669c94a06b5e08f936e0a3353",
+      "reproducibility/DATA_AUDIT.json": "829367697243d31b24d54e8dc19b7d7570506fa527d5a39a466616a55aae0e2e",
+      "reproducibility/DATA_FACTS.json": "95c158c8772c9793f4c64f779b38fa53585f7ccfa74ff1fbb9e42d745a07adc2",
+      "reproducibility/experiments/m1_case_position_validation.json": "bebeada3a5d6bbd406ea5c4c3c712e14838beeb96fd02deb6a7b268979051905",
+      "reproducibility/experiments/m1_lowercase_validation.json": "baedf8b80379fdfcd668f407b49f80390f7aad6c6bc248e3cbffd7d1c6d43dea",
+      "reproducibility/HOANGHA_EXTRA_V1_FACTS.json": "35ad8ba906c9d54f024840f92b224a785cb3ca6d00e91048d4bd4ef3e8bd65cb",
+      "reproducibility/insight/goal1_acceptance_check.json": "1202fec6d9b3c6a08c7a681effd3a8279965150d6666b1aa705c13a89de4defb",
+      "reproducibility/insight/lexicon_review.json": "bfd783e591c6725582c8c039ac68b52b2602d5989e0057f27149f99fe1e0a8ff",
+      "reproducibility/insight/validation.json": "97af2cbd941fe8cf47ba60001840ca16134e11a6237a583bdb072ab9670de670",
+      "reproducibility/INSIGHT_DATA_FACTS.json": "fe45dbd2d05b25d3a5da41f035816ad02547f0a72d6d2031cdd1cf968d2b2d3c",
+      "reproducibility/LIVE_FACTS.json": "e647d4df6d0640426ac895806f19f4287a1f0fec13978fc58718e4be296d3da1",
+      "reproducibility/LIVE_V2_FACTS.json": "06e9d370148b95408d67ce2594a5d3940e8c9d4290bb1c108592e72d3f178386",
+      "reproducibility/LIVE_V3_FACTS.json": "fcfff4b2594819242d80004184ac3264e7ffd3754ac7a146d4736fe6fe53b6aa",
+      "reproducibility/metrics/classical_cv.json": "e418b708c4826b797ad38d905e60f17381c9ef00e97bfb93a7759d9f6ae236d7",
+      "reproducibility/metrics/insight_dev.json": "ec84e706dbfa354b183f9ac12702d45bbd0b8fb6e36c59a6504cea4c3daab498",
+      "reproducibility/metrics/m1_case_position_v1.json": "dbd6482ef7156ab1b4714c2d2f717965c36a223dbedfe0593e96bbb532754792",
+      "reproducibility/metrics/m1_lowercase_bootstrap_v1.json": "bc2d56ea1d317da60097d13eab5a15a8d81cf9c82367ad50abc0792afe9bfa81",
+      "reproducibility/metrics/m1_lowercase_v1.json": "91c75d6c8011506b5afb9d0ec6e3033127d54f8a63d5b4889a585e83f31c946d",
+      "reproducibility/runs.json": "67064258b7bc78ce1bcbda58f088e63ee9c0d0f184beadc79a5f9c484ca9ee08",
+      "reproducibility/SHOPEE_EXTRA_V1_FACTS.json": "6b7eeac6edf1d0d603e23a817c6f407493f0ee7fbd3e2614fd10786bd99eb557",
+      "reproducibility/TGDD_EXTRA_V1_FACTS.json": "feb04dbeb47abdccfd38ca3041365b2adf3b96beeaf20eb328406adecb683742",
+      "reproducibility/TIKI_EXTRA_V1_FACTS.json": "051915a6789d1dfeb2f52f01877245a92f6217de9a6751c2e01bf975de7649e4",
+      "reproducibility/week4/annotation_smoke.json": "eff982821ddfd76eb5d3ee5b1ff0288fcb86f526cfd400553a1a6b737eedee2a",
+      "reproducibility/week4/backbone_smoke.json": "1f59a6da448a6f9dbec99b2c36d190e5d4a147efabbca23fd00e7946643adca5",
+      "reproducibility/week4/environment.json": "e065daab7d599b5534f1e480a89e57ddf7c3cc4c1a270808101dd040865dad85",
+      "reproducibility/week5/annotation_smoke.json": "a58e651a16f8ad1b577149abd2c174907f8610c4f12e6fd18c9008176e9fac8c",
+      "reproducibility/week5/delivery.json": "507324f4760e8c354508b090cd06ee387726a266a3f747d38c03ebc46dd00a68",
+      "reproducibility/week5/doc_sync_validation.json": "d81e5d385eeb95499678cab97dc51b52f5e70ba5c58b2d7655a301301237d750",
+      "reproducibility/week5/validation.json": "ee9d127f343717f74ce436f21d795b19a10e8ee523cb6ea1148d604cab2fa5b6",
+      "reproducibility/week6/artifact_audit.json": "93cb594e675f0e39d630ecf07bd93a6fd43f331db344c15f85415d6dfdb7cc99",
+      "reproducibility/week6/cache_validation.json": "bb63e3df485a34a129392ca82be6c7cfe425ef1b5e50c0b0d657c21fc4e961d6",
+      "reproducibility/week6/calib_project_setup.json": "25e69892d1a94e9414a0051b1392d19a9b406adca6f426d40830f40dc58953bc",
+      "reproducibility/week6/eda_summary.json": "bf93dbc25a38dce7bac63d848cd4071b833ec202b19b660b6d64e13d8603d744",
+      "reproducibility/week6/figure_validation.json": "d68bc04d5ab76616101e74a0d092e89142fa59f6f00d6234b48c1e42fa294ba4",
+      "reproducibility/week6/g0_evidence.json": "895bc13382d0632e73a92c8ef5c1576005382a51bb814474b5ad47acb9efb494",
+      "reproducibility/week6/kaggle_package.json": "4b6a72c90bbac5badb9b25305c12a875f4093cba72865f20f81ad85b545bebd0",
+      "reproducibility/week6/m1_handoff.json": "33f1f27ebecc9e14ee85fb5c0ad6c9556a3c2d9a69c87f26aac7a43138a819ac",
+      "reproducibility/week6/validation.json": "ea49c1ee3f80c2ed7a095835f931a6c771e87cf901a0276dffef3142b2ef892b",
+      "output/pdf/VietTrust_M1_Bao_cao_chu_hoa_thuong.pdf": "2ba19af41215b0795bc8f009e7dc5c679ab36b58613974f66804d3268b5aa52f",
+      "artifacts/experiments/m1_c_none_d82/bundle/card.json": "01d02124712a31f3e32885253f82d4ddb90b1e7fab7324e2fe453d3217dd1cca",
+      "artifacts/experiments/m1_c_none_d82/bundle/coefficients.npy": "ebdb26c85495b6ad1f2a1b5c9a386822b07a8c695a307b47e2905434dbd7f290",
+      "artifacts/experiments/m1_c_none_d82/bundle/intercepts.npy": "932acf71b4983771e7bcc158545dc4f51cac4bd2e73b6a65f2a78869c022d1f5",
+      "artifacts/experiments/m1_c_none_d82/bundle/manifest.json": "e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175",
+      "artifacts/handoff/VietTrust_C_none_D82_Minh.zip": "ea912680ba86427242419f84c1031e0535acb164823d4799cf9fe7508dc8d47f",
+      "artifacts/handoff/VietTrust_C_none_D82_Minh.zip.sha256": "c636c4991573557bdf71da3db991f61f04d3ec9ce9dc06d89bb380d32a7306ce"
+    },
+    "sha256_after": {
+      "models/baseline_m1_week6/card.json": "6179487bc2c8675f4940957b80a56d5aa7558a1b42cdbeeea73013e767efdcb8",
+      "models/baseline_m1_week6/char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+      "models/baseline_m1_week6/char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+      "models/baseline_m1_week6/coefficients.npy": "77c8dacbcad9fd5e04d0c3ab88986547c4c4ecca019392296030aa1b8db175e3",
+      "models/baseline_m1_week6/config.yaml": "4998e948dc649bdf0163bb39bc8125ba044caedbb0ec6d30ba2bd76a72e76fdc",
+      "models/baseline_m1_week6/intercepts.npy": "42a5efb179ae9cb71b4a2b8b0049a87cf28ba4e5272b5a07e94551801753628c",
+      "models/baseline_m1_week6/manifest.json": "9c7d990c280a8d2a2a64df807da499b2d678ee77cd5253ceaa222f2ade494066",
+      "models/baseline_m1_week6/run.json": "204fa81e3266184699c7b6965195a7a017b42b400830a10ff5299d089eeaf0c3",
+      "models/baseline_m1_week6/word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+      "models/baseline_m1_week6/word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5",
+      "data/manifests/cv3_row.json": "e2fb538e849790545ca677be3a57fc605182e9095d3d9d6a83442b85d1a173a1",
+      "data/manifests/cv5_row.json": "b8b06c320bcbdddc2385e26c5f920f3784e6fbea04043662032e8f6f3c945354",
+      "data/manifests/gcv3_product.json": "a09b875494ad574be0765d2f5781f03a7c9f25126da38c5bb5f1e6a877fdaaba",
+      "data/manifests/gcv5_product.json": "097255a9726a330111d29ef15ebb68c3199f49d0ef2f0ac6ace43200d88827dc",
+      "data/manifests/schema_map.json": "2a6e137a78704bc04eeba4e42be67b328b136372fb2cae780cbc9a2d7b1af560",
+      "data/manifests/viettrust_anchor.json": "4a509cbc2147c6d81075ca5e8c1f6f0f9aa5ddfa944c91b24776796dfb9e78b3",
+      "data/manifests/viettrust_eval.json": "bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d",
+      "data/manifests/viettrust_swap.json": "48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f",
+      "reproducibility/agreement/calib.json": "8086dc6f4ee45701c31f449036293fa58578adc82d9cdc58dd58be59a9278d4c",
+      "reproducibility/CANDIDATE_POOLS.json": "939e93ea1092b7892f5a5cc8ac1e9804689ec84490f5b3313560e61d0b8402c9",
+      "reproducibility/d05/cache_validation.json": "86d5930d5c642b375412d01893b412ee5c38435e63d37e6d565339a64905f8d3",
+      "reproducibility/d05/demo_validation.json": "9b5cbfc768dcd5538229aed003d6e2b72b86e0e49415c63e323ec3a4f2dbc618",
+      "reproducibility/d05/final_artifact_audit.json": "965fd6298eaf73b19db929657854174ea8a0d027275aface369ad44c917736a7",
+      "reproducibility/d05/final_validation.json": "362486934df3c5f564b2fd7bc2c67a852e12daea7b3e2282905457848bfcf489",
+      "reproducibility/d05/review_cache_check.json": "e7d3fe020e60ded4622e626ac70bc978ee993db3e86fdb228deafd9d7bb99111",
+      "reproducibility/d05/review_validation.json": "a7db45e4df19446056e37c45d6fa8469914337d42b6b5a73bfd314ecbe5ad01f",
+      "reproducibility/d05/tokenizer_smoke.json": "ed49cbc5d432a2d5ad9dd374b5a2587dac5a53416e7920db64f76ecc893758b8",
+      "reproducibility/d05/unicode_cache_validation.json": "812eeb7207c01a19a68e4f0515c97e30d723ddee5fcab93a4baa59aac3a4a0c5",
+      "reproducibility/d05/unicode_integrity_check.json": "5d9362978f70e978beafc6282c92820a870d4775492a3545c9f25c312d8c3b88",
+      "reproducibility/d05/validation.json": "6a22fdc89348b45119902a5c7a3c9ae00324850669c94a06b5e08f936e0a3353",
+      "reproducibility/DATA_AUDIT.json": "829367697243d31b24d54e8dc19b7d7570506fa527d5a39a466616a55aae0e2e",
+      "reproducibility/DATA_FACTS.json": "95c158c8772c9793f4c64f779b38fa53585f7ccfa74ff1fbb9e42d745a07adc2",
+      "reproducibility/experiments/m1_case_position_validation.json": "bebeada3a5d6bbd406ea5c4c3c712e14838beeb96fd02deb6a7b268979051905",
+      "reproducibility/experiments/m1_lowercase_validation.json": "baedf8b80379fdfcd668f407b49f80390f7aad6c6bc248e3cbffd7d1c6d43dea",
+      "reproducibility/HOANGHA_EXTRA_V1_FACTS.json": "35ad8ba906c9d54f024840f92b224a785cb3ca6d00e91048d4bd4ef3e8bd65cb",
+      "reproducibility/insight/goal1_acceptance_check.json": "1202fec6d9b3c6a08c7a681effd3a8279965150d6666b1aa705c13a89de4defb",
+      "reproducibility/insight/lexicon_review.json": "bfd783e591c6725582c8c039ac68b52b2602d5989e0057f27149f99fe1e0a8ff",
+      "reproducibility/insight/validation.json": "97af2cbd941fe8cf47ba60001840ca16134e11a6237a583bdb072ab9670de670",
+      "reproducibility/INSIGHT_DATA_FACTS.json": "fe45dbd2d05b25d3a5da41f035816ad02547f0a72d6d2031cdd1cf968d2b2d3c",
+      "reproducibility/LIVE_FACTS.json": "e647d4df6d0640426ac895806f19f4287a1f0fec13978fc58718e4be296d3da1",
+      "reproducibility/LIVE_V2_FACTS.json": "06e9d370148b95408d67ce2594a5d3940e8c9d4290bb1c108592e72d3f178386",
+      "reproducibility/LIVE_V3_FACTS.json": "fcfff4b2594819242d80004184ac3264e7ffd3754ac7a146d4736fe6fe53b6aa",
+      "reproducibility/metrics/classical_cv.json": "e418b708c4826b797ad38d905e60f17381c9ef00e97bfb93a7759d9f6ae236d7",
+      "reproducibility/metrics/insight_dev.json": "ec84e706dbfa354b183f9ac12702d45bbd0b8fb6e36c59a6504cea4c3daab498",
+      "reproducibility/metrics/m1_case_position_v1.json": "dbd6482ef7156ab1b4714c2d2f717965c36a223dbedfe0593e96bbb532754792",
+      "reproducibility/metrics/m1_lowercase_bootstrap_v1.json": "bc2d56ea1d317da60097d13eab5a15a8d81cf9c82367ad50abc0792afe9bfa81",
+      "reproducibility/metrics/m1_lowercase_v1.json": "91c75d6c8011506b5afb9d0ec6e3033127d54f8a63d5b4889a585e83f31c946d",
+      "reproducibility/runs.json": "67064258b7bc78ce1bcbda58f088e63ee9c0d0f184beadc79a5f9c484ca9ee08",
+      "reproducibility/SHOPEE_EXTRA_V1_FACTS.json": "6b7eeac6edf1d0d603e23a817c6f407493f0ee7fbd3e2614fd10786bd99eb557",
+      "reproducibility/TGDD_EXTRA_V1_FACTS.json": "feb04dbeb47abdccfd38ca3041365b2adf3b96beeaf20eb328406adecb683742",
+      "reproducibility/TIKI_EXTRA_V1_FACTS.json": "051915a6789d1dfeb2f52f01877245a92f6217de9a6751c2e01bf975de7649e4",
+      "reproducibility/week4/annotation_smoke.json": "eff982821ddfd76eb5d3ee5b1ff0288fcb86f526cfd400553a1a6b737eedee2a",
+      "reproducibility/week4/backbone_smoke.json": "1f59a6da448a6f9dbec99b2c36d190e5d4a147efabbca23fd00e7946643adca5",
+      "reproducibility/week4/environment.json": "e065daab7d599b5534f1e480a89e57ddf7c3cc4c1a270808101dd040865dad85",
+      "reproducibility/week5/annotation_smoke.json": "a58e651a16f8ad1b577149abd2c174907f8610c4f12e6fd18c9008176e9fac8c",
+      "reproducibility/week5/delivery.json": "507324f4760e8c354508b090cd06ee387726a266a3f747d38c03ebc46dd00a68",
+      "reproducibility/week5/doc_sync_validation.json": "d81e5d385eeb95499678cab97dc51b52f5e70ba5c58b2d7655a301301237d750",
+      "reproducibility/week5/validation.json": "ee9d127f343717f74ce436f21d795b19a10e8ee523cb6ea1148d604cab2fa5b6",
+      "reproducibility/week6/artifact_audit.json": "93cb594e675f0e39d630ecf07bd93a6fd43f331db344c15f85415d6dfdb7cc99",
+      "reproducibility/week6/cache_validation.json": "bb63e3df485a34a129392ca82be6c7cfe425ef1b5e50c0b0d657c21fc4e961d6",
+      "reproducibility/week6/calib_project_setup.json": "25e69892d1a94e9414a0051b1392d19a9b406adca6f426d40830f40dc58953bc",
+      "reproducibility/week6/eda_summary.json": "bf93dbc25a38dce7bac63d848cd4071b833ec202b19b660b6d64e13d8603d744",
+      "reproducibility/week6/figure_validation.json": "d68bc04d5ab76616101e74a0d092e89142fa59f6f00d6234b48c1e42fa294ba4",
+      "reproducibility/week6/g0_evidence.json": "895bc13382d0632e73a92c8ef5c1576005382a51bb814474b5ad47acb9efb494",
+      "reproducibility/week6/kaggle_package.json": "4b6a72c90bbac5badb9b25305c12a875f4093cba72865f20f81ad85b545bebd0",
+      "reproducibility/week6/m1_handoff.json": "33f1f27ebecc9e14ee85fb5c0ad6c9556a3c2d9a69c87f26aac7a43138a819ac",
+      "reproducibility/week6/validation.json": "ea49c1ee3f80c2ed7a095835f931a6c771e87cf901a0276dffef3142b2ef892b",
+      "output/pdf/VietTrust_M1_Bao_cao_chu_hoa_thuong.pdf": "2ba19af41215b0795bc8f009e7dc5c679ab36b58613974f66804d3268b5aa52f",
+      "artifacts/experiments/m1_c_none_d82/bundle/card.json": "01d02124712a31f3e32885253f82d4ddb90b1e7fab7324e2fe453d3217dd1cca",
+      "artifacts/experiments/m1_c_none_d82/bundle/coefficients.npy": "ebdb26c85495b6ad1f2a1b5c9a386822b07a8c695a307b47e2905434dbd7f290",
+      "artifacts/experiments/m1_c_none_d82/bundle/intercepts.npy": "932acf71b4983771e7bcc158545dc4f51cac4bd2e73b6a65f2a78869c022d1f5",
+      "artifacts/experiments/m1_c_none_d82/bundle/manifest.json": "e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175",
+      "artifacts/handoff/VietTrust_C_none_D82_Minh.zip": "ea912680ba86427242419f84c1031e0535acb164823d4799cf9fe7508dc8d47f",
+      "artifacts/handoff/VietTrust_C_none_D82_Minh.zip.sha256": "c636c4991573557bdf71da3db991f61f04d3ec9ce9dc06d89bb380d32a7306ce"
+    }
+  },
+  "specification_invariants": {
+    "PROJECT_SPEC": {
+      "section_headings": "unchanged",
+      "frozen_sha256_values": "unchanged",
+      "section_6_sha256": "956773c78e30d83dc40e31f4bac235915136d42976497209c7e516739135834d"
+    },
+    "DATA_SPEC": {
+      "section_headings": "unchanged",
+      "frozen_sha256_values": "unchanged"
+    },
+    "ML_SPEC": {
+      "section_headings": "unchanged",
+      "frozen_sha256_values": "unchanged"
+    },
+    "SYSTEM_SPEC": {
+      "section_headings": "unchanged",
+      "frozen_sha256_values": "unchanged",
+      "section_3_sha256": "8b19d6f2fde11da9de743f49758b3b86bf97468cc2aeb00abbd1790680413e70",
+      "section_4_sha256": "e8786cb5b15b3e618337049b7f6019171b16096da82df6cac94724ab7188c633"
+    }
+  },
+  "documentation_review": {
+    "method": "Impact review of current state, changed contracts, linked consumers and dated-history boundaries. Not a new audit of all external literature or every dependency.",
+    "archived_content": "unchanged except archive banner and relative links; verified against HEAD",
+    "current_files": 60,
+    "paths": [
+      {
+        "path": ".github/pull_request_template.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "24cdf17403534e99832836641fda924253a329424ab98eec82da38f2fba83ed4"
+      },
+      {
+        "path": "AGENTS.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "3cfbdb78c76e2a384a4fa95d6ef06d061058ee691d9b62c32e3b871be6a2c2d0"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "992fd0d2adaf7e4a1069865f93d2f1c4e506ed1177bce50ccb4316d9b45739a8"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "8854d3e38ce6288cad62db11f0ad7056f5d33c8e922cda2da8bab98b0bee834b"
+      },
+      {
+        "path": "README.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "df8c5f4601222887e85055113aca891e317bdffa982881d315546e0d0f22322a"
+      },
+      {
+        "path": "data/README.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "72383b9dd61359973d0488716f702461ac27546b1c6f7413ee3b53c0158ca894"
+      },
+      {
+        "path": "docs/CODEX_NEXT_SESSION_PROMPT_VI.md",
+        "review": "archived; references moved to docs/history"
+      },
+      {
+        "path": "docs/DATA_SPEC.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "168390787accf0be56768b2c19d16a39efc3d6f2faef0d37c04ae7e3b67bdb07"
+      },
+      {
+        "path": "docs/DELIVERABLES.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "922b56bb46b6288f623ec358e4b2cba790af7ff9fd2f88602ffa6f0a7606fde7"
+      },
+      {
+        "path": "docs/IMPLEMENTATION_PLAN.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "bc29ac7a144730772fc5753e7416f18fd2e9e06d97a1208be48e1f20cb1e7cfa"
+      },
+      {
+        "path": "docs/KAGGLE_SETUP_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "2443af39ad18dba95edc2e09f10564eaf16642c6c46a8ea26892a6da4019af72"
+      },
+      {
+        "path": "docs/M1_CANDIDATE_INTEGRATION_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "f1c3ce21fc945dfa027500279134209306d0446639edd5d43fb0279dd450f505"
+      },
+      {
+        "path": "docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "443d1b8484cc95d91104e7dafb39a5447ba799a821aedfb888eb57672973253f"
+      },
+      {
+        "path": "docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "756b718bf5eaabe473359fac70f73030206473126f0d3754d7ce1e1b0e3c35c4"
+      },
+      {
+        "path": "docs/MINH_C_NONE_HANDOFF_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "98027629c06695045beda25f114eea18f2e60a19c1ceeee025b454ff50db611f"
+      },
+      {
+        "path": "docs/ML_SPEC.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "2b0629dff471945860b934657d08eb73a076dfb8a9904d590be5b1d8a3f879a1"
+      },
+      {
+        "path": "docs/PREPROCESSING_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "e647cd7633e060e25c4eb60f2c501ef837257424a520cd90db5bf0ead4d4d29e"
+      },
+      {
+        "path": "docs/PROJECT_GUIDE_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "eb1dae2fca2213b64ac20c187843387fc0b2cd343b3af2e02ee4aa146f1fec88"
+      },
+      {
+        "path": "docs/PROJECT_SPEC.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "dc2d1a23d2b58b0585eada3c6500dce2d23ebd65c29e8ee62a51a35b51d2b19d"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "c7e48b004c94f41dd80ae0f8e2e55d2b022ddffcef42b9e0df4430f24bc4b43c"
+      },
+      {
+        "path": "docs/REFERENCES.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "a0ba61f07ee3f498a3038e6c94226ea4eae37285eda92d27c0df69d3d8f6eee3"
+      },
+      {
+        "path": "docs/REVIEW_AND_UPGRADE_PLAN_VI.md",
+        "review": "archived; references moved to docs/history"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "232650d563c8497f722294aaf64867670309e35cf2a5c758d994ae06104ca3db"
+      },
+      {
+        "path": "docs/SYSTEM_SPEC.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "182de19833ad52ac11336ba3c616e5b921e3e96ec4aa70c78a42088fb25d8085"
+      },
+      {
+        "path": "docs/WEEK6_HUY_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "89bf3de593448ee10f5d3841ce832206e947a51758397ceb9d91dcafe18b60a5"
+      },
+      {
+        "path": "docs/WEEK7_HUY_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "ae9379e2c81a837a0a196a248f41cfd901e64c86b520dc9748a3f7f3356748ff"
+      },
+      {
+        "path": "docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "604aa2f73b0a189d4378994758873af21f9873ce7d24e95d575fb57d077dbe92"
+      },
+      {
+        "path": "docs/annotation/CONG_CU_GAN_NHAN.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "8762419d4aec7be1a00e45613b1016b300808c945e0afae16c63f592f7616800"
+      },
+      {
+        "path": "docs/annotation/HUONG_DAN_GAN_NHAN.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "e3e3a8b574ae842c075f8c5737b11816b0ed5e42af25df6eb6b7f1a5e9e24658"
+      },
+      {
+        "path": "docs/data/DATASET_CARDS.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "80339224b754f39387bbdd912e4e9ab10c642ad7ad3649a14fed54dfb42b79f1"
+      },
+      {
+        "path": "docs/data/DATA_UPGRADE_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "840ae8c23cc1f693021471ad88919ac8c321ae393203d32531d44e1764e46123"
+      },
+      {
+        "path": "docs/history/ADDENDUM_v3.1.0_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "2c9dbb1d6006b00a82c877144aaa2d0bbfa1a1eaa03fee09a79aff02dc0ec275"
+      },
+      {
+        "path": "docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "6069b6475bd1366a7ab7cfe599d34214deb266e5a7474d0ff68c08927306b214"
+      },
+      {
+        "path": "docs/history/MERGE_v3.0.0_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "f1924c9ecc81ff262652db3025e992ddbbd092a192a3edfa45d059749f11f811"
+      },
+      {
+        "path": "docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "a5271e2484d53c371edc82bade0dd0c037775433172333a08b7ce1984c49e9ba"
+      },
+      {
+        "path": "docs/history/REVIEW_v2.0.0_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "c90c0aee6458e0cf258e4e23ac80f8e261d1aeadc69a36a170193c128ced02f9"
+      },
+      {
+        "path": "docs/progress/PROGRESS_WEEK6_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "f327bf689f97420df762e72cecc9aa1ca2b7b8b6fed03dda5272e0cdb0e4da26"
+      },
+      {
+        "path": "docs/proposal/README.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "b890063dcfe25ef0e518bc395d16f68a5df858801d57f4349e3d44bc43443b9a"
+      },
+      {
+        "path": "docs/reports/M1_CASE_REPORT_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "9179af96ce2320efd563076184b4392813e8b1ee8945badc5fe682dae92d7622"
+      },
+      {
+        "path": "docs/reports/M1_CASE_WEIGHT_REPORT_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "7469dc93cd512cfcdd669cf61c08792d13e06d374d2e55781ef09363aa0e6228"
+      },
+      {
+        "path": "docs/reports/M1_CASE_WEIGHT_TABLES_VI.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "5088a4d0d28c2c061490279f96e17a106556fce1b49e147d5c8bd2792e4395b6"
+      },
+      {
+        "path": "docs/writing/IT_TERMINOLOGY.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "e54566e67d4c931153651e81e660a375cde7d06d10b555a751d4c9f5dcea18cb"
+      },
+      {
+        "path": "docs/writing/STE_AUDIT.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "ba41cfac8bd68a767027d975cccd2738a5de0c732ff6811cdaec96add69debff"
+      },
+      {
+        "path": "docs/writing/STE_POLICY_VI.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "25076d71e23f39230030a512dec0ab2045936d3c6b89e9897c3286ecf74cba46"
+      },
+      {
+        "path": "models/README.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "c77d62823631e3da9b6f3941d56befb3bc7920530849f4e8d4c1cd754ccfc610"
+      },
+      {
+        "path": "reproducibility/README.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "1f78718d984f719095bf9a5157b28fb19f21a4704d5a43b89ed8f0177d14c496"
+      },
+      {
+        "path": "reproducibility/agreement.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "714a932a9231f00174e28b7dad27d50e35191d6f852f141dc844d1b6c9d22ca9"
+      },
+      {
+        "path": "reproducibility/d05/DOC_REVIEW.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "1760e3a5f56edb1d25867aad3789c35b86103d04130333844a61f8723ddc60c8"
+      },
+      {
+        "path": "reproducibility/d05/README.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "31c80ceeda11660782f3452e63a6675bbf4e5fd221fe142808dd8086919d14a5"
+      },
+      {
+        "path": "reproducibility/decisions.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "dcd441611f069dbc0340eb9ae5194d35dff15a4c9ca31a71deae03e554aa0c49"
+      },
+      {
+        "path": "reproducibility/experiments/m1_case_position_review.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "9661c5a6e0980b6d3671818d589ca46ca62da768791e11d1d920df90d072f976"
+      },
+      {
+        "path": "reproducibility/experiments/m1_case_weight_review.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "b167f44a615a9317a2e54f2354890817fce603e2d001d2b545de87d302f26db9"
+      },
+      {
+        "path": "reproducibility/experiments/m1_lowercase_review.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "961db837f06a0a631830c009e367c6502bcc47aeb1e7522a7780c670115d4dc7"
+      },
+      {
+        "path": "reproducibility/folds.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "ed39d7b77483962c151b00ea3ff03246f148e2d9ebf8d8ad060599fe9e5ad21a"
+      },
+      {
+        "path": "reproducibility/insight/README.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "cce191838693a81dc494bad97ded3349661c863329161af06a408ce44da50073"
+      },
+      {
+        "path": "reproducibility/reviews/baseline_2026_11_11.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "67111d72b496c55fb9328cfe812415d50afe12e04b3264594cd4ecec6a8541bf"
+      },
+      {
+        "path": "reproducibility/reviews/week7_2026_11_13.md",
+        "review": "current contract, guidance or status reviewed for D84 impact",
+        "sha256": "67fa4639564e24c5ad65c1a83b147bb98c568502183a44c278b2c51464b52c1e"
+      },
+      {
+        "path": "reproducibility/week4/GITHUB_HANDOFF.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "ef8111557b4851ad1892e275d5dac14bd475555a4c826c7d547dabacf1fc6eab"
+      },
+      {
+        "path": "reproducibility/week5/DOC_SYNC.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "17a769cec3d223fcbf182dbe95c6b4fd1d65e7c4635abbbe80044e7078a88490"
+      },
+      {
+        "path": "reproducibility/week5/README.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "b93f316db9317d6d3b0f1d7d949f388db615fb1c4ddb62f2be9706f840f0e249"
+      },
+      {
+        "path": "reproducibility/week6/DOC_REVIEW.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "bded867566cefbfe1d3fbbbe6ef56fc724aa01bb93871b55a21c247b5c3ce909"
+      },
+      {
+        "path": "reproducibility/week6/README.md",
+        "review": "dated evidence retained; current-status boundaries and links checked",
+        "sha256": "35712599c299bcc522b108d67f6d7f3441461ffcac595fc6e59f81b028e34f49"
+      }
+    ],
+    "archive_moves": {
+      "docs/CODEX_NEXT_SESSION_PROMPT_VI.md": "docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+      "docs/REVIEW_AND_UPGRADE_PLAN_VI.md": "docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md"
+    }
+  },
+  "cleanup": {
+    "status": "individual_files_deleted_and_absence_verified",
+    "items": [
+      {
+        "path": "artifacts/handoff/c_none_d82_check",
+        "files": 12,
+        "bytes": 33857315,
+        "basis": "byte-identical to retained D83 transfer ZIP"
+      },
+      {
+        "path": "build",
+        "files": 73,
+        "bytes": 416092,
+        "basis": "generated build output or completed D84 editing helper"
+      },
+      {
+        "path": "src/reviewtrust.egg-info",
+        "files": 5,
+        "bytes": 24673,
+        "basis": "generated build output or completed D84 editing helper"
+      },
+      {
+        "path": "tmp/d84/sync_docs.py",
+        "files": 1,
+        "bytes": 25960,
+        "basis": "generated build output or completed D84 editing helper"
+      },
+      {
+        "path": "tmp/d84/finish_docs.py",
+        "files": 1,
+        "bytes": 7342,
+        "basis": "generated build output or completed D84 editing helper"
+      },
+      {
+        "path": "tmp/d84/archive_links.py",
+        "files": 1,
+        "bytes": 1749,
+        "basis": "generated build output or completed D84 editing helper"
+      },
+      {
+        "path": "tmp/d84/update_notebook.py",
+        "files": 1,
+        "bytes": 7046,
+        "basis": "generated build output or completed D84 editing helper"
+      }
+    ],
+    "files": 94,
+    "bytes": 34340177,
+    "retained_archive_sha256": "ea912680ba86427242419f84c1031e0535acb164823d4799cf9fe7508dc8d47f",
+    "empty_directories_removed": 0,
+    "limitation": "Automatic approval review blocked directory deletion, including empty directory removal, with reason blocked by policy. All 94 verified files were deleted individually; empty directories remain."
+  },
+  "pending": [
+    "G0/G1 group acceptance and public single-review URL evidence",
+    "current GPU quota and sufficient measured N03 budget",
+    "N03 actual Kaggle execution and selection",
+    "Minh independent A04 pass, agreement and adjudication",
+    "B06 submission confirmation"
+  ]
+}

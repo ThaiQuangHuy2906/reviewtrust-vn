@@ -550,8 +550,99 @@ Phân biệt nguồn nhãn do Huy xác nhận, kiểm định dạng và đối 
 
 Đối chiếu cả bằng chứng Huy và PR #90 đã merge của Minh. Thay các dòng B07/B08 còn chờ bằng trạng thái có commit và CI; bổ sung số UIT Dev thật vào bản nháp B06. Giữ pending cho nộp báo cáo, ứng dụng, gate nhóm và A04 chung. D-77 phân biệt mã quyết định hiện hành với snapshot cũ. Rà 45 Markdown; giữ lịch sử có ngày và các hash nguồn. Tiếng Việt theo mục 10; tiếng Anh mới mang nhãn `STE-INSPIRED`, câu ngắn và tách rõ kết quả kiểm local với CI. Ghi việc xóa bị chặn thành phần chưa hoàn tất; không báo dung lượng ứng viên là dung lượng đã giải phóng.
 
-## 27. C_none cho API local — 14/11/2026
+## 27. Thí nghiệm lowercase M1 — 11/11/2026
+
+Phân biệt chất lượng trên review gốc, độ ổn định raw-case và xác suất chưa hiệu chỉnh. Báo cáo ghi đủ trade-off SPAM-1 và giới hạn chưa lượng hóa bất định. Đồng bộ tài liệu bị ảnh hưởng; giữ recipe chính thức, snapshot lịch sử, bundle đã bàn giao, phân công và gate. Tiếng Việt theo mục 10. Tiếng Anh mới trong README, ML_SPEC, models/README, CHANGELOG và D-78 mang nhãn `STE-INSPIRED`.
+
+Lượt tiếp theo cùng ngày bổ sung khoảng tin cậy exploratory từ OOF đã lưu. Ghi rõ tính điều kiện trên mô hình đã fit, chưa điều chỉnh nhiều so sánh và không phải kiểm định ưu thế đã đăng ký. Giữ JSON kiểm và kết quả A/B ban đầu như snapshot lịch sử. Tiếng Việt theo mục 10; tiếng Anh mới mang nhãn `STE-INSPIRED`.
+
+## 28. Vị trí lowercase và báo cáo gửi người kiểm thử — 11/11/2026
+
+Phân biệt hai ảnh đổi cả từ ngữ với stress test case-only. Tách nhãn, trạng thái, raw probability và chất lượng phân loại. Ghi đúng bằng chứng C chỉ ổn định trên tập biến đổi đã kiểm, chưa chứng minh ưu thế ngoài mẫu hoặc bảo đảm cho mọi input. Đồng bộ hướng tiếp theo từ “cần xin phạm vi nghiên cứu” sang D-79 đã được Huy cho phép; bundle mới vẫn cần quyết định riêng. Giữ D-78 và snapshot cũ như lịch sử. Rà 45 Markdown theo dõi cùng báo cáo/hồ sơ mới. Tiếng Việt theo mục 10; tiếng Anh mới trong README, ML_SPEC, model guide, changelog và D-79 mang nhãn `STE-INSPIRED`.
+
+## 29. Rà soát kiến trúc và prompt bàn giao — 11/11/2026
+
+D-80 phân biệt kiểm kê tự động, rà sâu các đường quan trọng và phần chưa audit ngữ nghĩa từng dòng. Đối chiếu 49 Markdown đầu vào theo trạng thái, hợp đồng và liên kết liên quan. Giữ lịch sử D-77 nhưng bỏ lệnh xóa toàn bộ tmp đã lỗi thời; ghi đúng dung lượng thực xóa mới, không dùng số kiểm kê cũ. Báo cáo nêu rõ bug export tái hiện, baseline khoa học M2w, bundle M1 tạm và nghiên cứu tiếp theo chưa chạy. Đồng bộ README, trạng thái, roadmap, kế hoạch, hướng dẫn Week 6 và model guide bằng liên kết. Không thay fixtures, số/hashes lịch sử, phân công hoặc gate. Tiếng Việt theo mục 10; tiếng Anh mới và docstring validator là `STE-INSPIRED`, chưa được chứng nhận tuân thủ đầy đủ.
+
+## 30. Hợp đồng export và nghiên cứu case/weight — 11/11/2026
+
+D-81 phân biệt audit trước sửa, regression, kết quả thí nghiệm và quyết định
+production còn chờ. Rà 45 Markdown theo dõi cùng tài liệu mới theo ảnh hưởng;
+giữ snapshot có ngày, số/hashes, label semantics và owner. Đổi chỉ dẫn onboarding
+để bảo toàn manifest đã đóng băng; đưa lệnh hiện hành về một hướng dẫn CMD.
+Báo cáo tách Macro-F1 OOF gộp khỏi mean/SD fold, class recall khỏi false alarm,
+độ ổn định case khỏi chất lượng xác suất. Khoảng bootstrap và Pareto chỉ exploratory.
+Tiếng Việt theo mục 10; tiếng Anh mới trong code, README, ML_SPEC, model guide,
+CHANGELOG và D-81 mang nhãn `STE-INSPIRED`. Không tuyên bố đã chứng nhận STE đầy đủ.
+
+## 31. Sửa facts/I0 và chuẩn bị tích hợp — D-82
+
+Rà 45 Markdown theo dõi cùng hướng dẫn D-81/D-82 theo ảnh hưởng. Tách snapshot
+D-81 khỏi trạng thái sửa F2/F3 mới; giữ số, hash, owner và gate. Bổ sung hướng dẫn
+bundle experimental, không coi fit toàn Train là đánh giá chất lượng. Tiếng Việt
+theo mục 10; tiếng Anh mới là `STE-INSPIRED`.
+
+## 32. Bàn giao GitHub và gói riêng — D-83
+
+Rà các Markdown hiện hành theo ảnh hưởng bàn giao. Hướng dẫn Minh chỉ rõ file
+gửi, lệnh thực tế và kết quả cần trả; phân biệt code GitHub, bundle riêng và kiểm
+API còn chờ. Giữ snapshot D-78–D-82 theo ngày, số/hash và owner. Tiếng Việt theo
+mục 10, tiếng Anh mới `STE-INSPIRED`.
+
+## 33. D07, chuẩn bị N03 và giảm trạng thái trùng — D-84
+
+Ngày 13/11/2026. Gom trạng thái vào PROJECT_STATUS; hướng dẫn thao tác Week 7
+dẫn tới bằng chứng D07 và readiness N03. Specs giữ hợp đồng, bỏ nhật ký triển khai
+trùng lặp. Sửa hai câu về M3/tone theo consumer và hợp đồng dữ liệu; ghi rõ số job
+classical, SD mẫu và định nghĩa token nội dung trong D-84. Không thay hash dữ liệu,
+fold, fixture quyết định, seed, nhãn, phân công hoặc thứ tự gate.
+
+Chuyển prompt D-81 và kế hoạch D-80 vào lịch sử, sửa liên kết; giữ số kiểm và kết
+quả cũ. Khôi phục dấu tiếng Việt ở mục 31–32 và bảng coverage D-81; không đổi
+kết quả hoặc trạng thái lịch sử của các snapshot đó.
+Danh mục Markdown và kiểm cuối ở [validation.json](../../reproducibility/week7/validation.json).
+Rà theo ảnh hưởng và nội dung liên quan, không tuyên bố audit mọi dependency.
+Tiếng Việt theo mục 10; tiếng Anh mới là `STE-INSPIRED`, chưa chứng nhận STE đầy đủ.
+
+## 34. Môi trường GPU laptop và giới hạn số đo — D-85
+
+Ngày 13/11/2026. Phân biệt môi trường CPU và CUDA, phép kiểm tổng hợp với fit
+corpus, quota Kaggle với thời gian máy local khả dụng. ML_SPEC §7.5/§16.7 giữ
+số fit và quy tắc cắt; yêu cầu số đo trên GPU sẽ chạy. Không chuyển timing Tesla
+T4 thành bằng chứng RTX 3070. Giữ snapshot D-84 và các hồ sơ có ngày.
+Tài liệu hiện hành dẫn đến LOCAL_GPU_VI và bằng chứng riêng của D-85. Tiếng Việt
+theo mục 10; tiếng Anh mới là `STE-INSPIRED`. Các spec dữ liệu, hành vi sản phẩm
+và runtime phục vụ không đổi trong D-85.
+
+## 35. N02 trên laptop, dự toán và điều kiện G1 — D-86
+
+Ngày 13/11/2026. Rà các Markdown theo ảnh hưởng của số đo mới. Sửa hướng dẫn
+đặt mọi timing corpus sau G1: PROJECT_SPEC §10 cho N02 chuẩn bị bằng chứng G1,
+còn N03 HPO vẫn chờ G1. Đồng bộ hướng dẫn ngân sách Kaggle/local với ML_SPEC
+§7.5; giữ nguyên bốn đặc tả trong đợt D-86.
+
+Phân biệt năm job N02 một epoch với N03 chưa chạy; số đo với dự toán; dự toán
+với giờ máy khả dụng. Ghi rõ kịch bản năm epoch không đổi tối đa mười epoch,
+25% là dự phòng kế hoạch, ngân sách Target toàn bộ còn chờ đo trên laptop.
+Giữ hồ sơ D-84/D-85 và Kaggle theo ngày. Bằng chứng và hash Markdown ở
+[kiểm D-86](../../reproducibility/week7/local_timing_validation.json).
+Tiếng Việt theo mục 10; tiếng Anh mới là `STE-INSPIRED`.
+
+## 36. Tích hợp main và dọn file tạm — 14/11/2026
+
+Rà Markdown theo ảnh hưởng bàn giao toàn bộ công việc. PROJECT_STATUS phân biệt
+lần tích hợp hiện tại với snapshot D-84–D-86; hướng dẫn C_none dùng `main`.
+Giữ nguyên nội dung báo cáo đã kiểm, số liệu, phân công, gate và hồ sơ lịch sử.
+Ghi đúng số file tạm đã xóa; không coi thư mục dữ liệu hoặc thí nghiệm là file rác.
+Tiếng Việt theo mục 10; tiếng Anh mới trong CHANGELOG và chỉ mục bằng chứng là
+`STE-INSPIRED`, chưa được chứng nhận tuân thủ STE đầy đủ.
+
+## 37. C_none cho API local — 14/11/2026
 
 Rà bàn giao bổ sung biên bản Goal 3, lỗi log đã sửa, 420 test và kết quả server thật. Đồng bộ trạng thái B04 để cho phép chuyển B05 local, giữ CI/merge và gate nhóm riêng. Không coi cảnh báo môi trường đã biết là đã được sửa.
 
-Ghi rõ quyền chọn model của Minh theo D-84. Phân biệt model API với baseline nghiên cứu, bằng chứng local với CI và release. Đồng bộ README, hướng dẫn model/tiền xử lý, trạng thái, kế hoạch, roadmap, ngoại lệ runtime và hồ sơ B04. Giữ các bảng metric và snapshot M1 cũ. Tiếng Việt theo mục 10; tiếng Anh mới là `STE-INSPIRED`. Xung đột ID D-78/D-79 giữa hai nhánh còn chờ xử lý trước tích hợp Git, không sửa lịch sử trong lượt này.
+Ghi rõ quyền chọn model của Minh theo D-90. Phân biệt model API với baseline nghiên cứu, bằng chứng local với CI và release. Đồng bộ README, hướng dẫn model/tiền xử lý, trạng thái, kế hoạch, roadmap, ngoại lệ runtime và hồ sơ B04. Giữ các bảng metric và snapshot M1 cũ. Tiếng Việt theo mục 10; tiếng Anh mới là `STE-INSPIRED`. Xung đột ID D-88/D-89 giữa hai nhánh còn chờ xử lý trước tích hợp Git, không sửa lịch sử trong lượt này.
+
+## 38. Gi?i quy?t xung ??t nh?nh API v?i main ? 14/11/2026
+
+Gi? ki?m exporter v? c?ng c? nghi?n c?u c?a main c?ng API ?? ki?m. C?p nh?t tr?ng th?i Git, gi?i th?ch ?nh x? ID theo D-91 v? gi? s? li?u/snapshot c?. Ti?ng Anh m?i l? STE-INSPIRED. Ki?m to?n repo sau t?ch h?p ???c ghi ri?ng, kh?ng thay b?ng ch?ng CI.

@@ -1,0 +1,39 @@
+version: m1_case_weight_v1
+decision: D-81
+C: 2.0
+seed: 42
+native_threads: 2
+manifests: [cv5_row, gcv5_product, cv3_row, gcv3_product]
+arms: [A_none, A_balanced, C_none, C_balanced]
+views: [original, lower, upper, mixed]
+mixed_policy: even_whitespace_words_upper_odd_lower_v1
+max_fold_fits: 64
+control_probability_atol: 1.0e-10
+control_metric_atol: 1.0e-12
+slices:
+  length: {unit: original_A_segmented_whitespace_words, upper_bounds: [5, 20, 50]}
+  uppercase: {unit: uppercase_letters_over_cased_letters, upper_bounds: [0, 0.5]}
+  symbols: unicode_P_or_S
+  emoji: Extended_Pictographic
+  oov: {unit: analyzer_occurrences_absent_from_fold_vocabulary, upper_bounds: [0, 0.25]}
+  low_support_rows: 50
+  low_support_per_class: 20
+bootstrap:
+  seed: 2026
+  replicates: 2000
+  clusters: product_group
+  contrasts: [C_none-A_none, C_balanced-A_balanced, C_balanced-C_none]
+  metrics: [macro_f1, spam1_f1]
+  interpretation: exploratory_conditional_on_OOF_no_multiplicity_adjustment
+probes:
+  source: authored_not_gold
+  estimator: cv5_row_fold_0
+  texts:
+    - sản phẩm rất tốt
+    - tôi bị ngu
+    - tôi rất ngu
+    - hàng giao nhanh
+    - máy dùng rất tệ
+    - điện thoại có màn hình đẹp
+    - hòa hợp và ủy quyền
+    - 'Pin &amp; sạc TỐT 👩‍💻!'

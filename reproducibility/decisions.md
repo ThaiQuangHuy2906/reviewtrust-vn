@@ -599,7 +599,281 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Subsequent authorization, 2026-11-10: Huy explicitly requested merging the pushed branch into main. PR #91 is the authoritative merge record, including the merged commit and its checks. The preceding delivery statement and JSON fields describe the earlier pre-merge snapshots. Recheck main, the exact PR head and verification before the authorized merge. No deployment, report submission or group gate is implied.
 - Current status: Huy's technical tasks and SV1 A04 pass have evidence. Minh's B07/B08 have merged evidence. API/web/Cloud Run, B06 submission, group acceptance and A04 SV2/agreement/adjudication retain their separate pending states. This integration changes no scientific contract or annotation rule.
 
-### D-78 — Define the M1-only boundary for the B04 API slice
+### D-78 — Controlled M1 lowercase experiment
+- Date / owner: 2026-11-11 / Huy requested a Train-only A/B study after a case-sensitivity report.
+- Artifact evidence: `models/baseline_m1_week6/card.json` records M1, C=2, seed 42, 14,284 Train rows and no calibration. Verify its manifest before execution. The registered recipe in ML_SPEC §4.1 remains case-preserving.
+- Authorized deviation: add an explicit experimental option that sets both M1 TF-IDF branches to `lowercase=True`. Default calls, M2–M5, ReviewInsight, the delivered bundle and historical registries retain their behavior. The legacy M1 exporter must reject this experimental representation because its loader fixes `lowercase=False`.
+- Protocol: refit fresh vocabulary, IDF and Logistic Regression inside each frozen Train fold for A and B. Fix C=2 and seed 42. Use all four registered manifests, without HPO or Dev/Test label access. Hash verification of held-out bytes is permitted and is not model evaluation. Record this study in a separate artifact directory and aggregate report.
+- Perturbations: compare raw original/lower/upper text through the same pinned normalization, tone table and RDRSegmenter. Train only on original fitting rows. Score each validation row and its case variants with that fold's model. Verify original live segmentation against the pinned cache. Distinguish classification on original reviews from perturbation stability, and report uncalibrated probability differences.
+- Privacy: keep row-level predictions in ignored private NumPy artifacts. Public examples use only authored sentences. Do not display corpus examples while Eval/Anchor annotation is incomplete. Report aggregate disagreement counts instead. No production replacement, export, deployment, registry rewrite or gate completion is authorized by this study.
+- Follow-up analysis, 2026-11-11: before calculating uncertainty, fix paired product-group resampling at 2,000 replicates and seed 2026 for all four saved OOF comparisons. Report B-minus-A percentile 95% intervals for macro-F1 and SPAM-1 F1. Reuse existing predictions, verify their hashes and refit no model. These are exploratory intervals conditional on fitted OOF models, without adjustment for multiple comparisons or a confirmatory superiority claim. They do not replace a held-out evaluation or change the baseline.
+- Follow-up result: all eight intervals have 2,000 valid draws over 1,637 product groups. Macro-F1 intervals for B-minus-A: cv5_row [0.001730, 0.018419], gcv5_product [-0.007037, 0.009294], cv3_row [-0.001199, 0.013071], gcv3_product [-0.001022, 0.015865]. Both group-CV intervals and every SPAM-1 interval contain zero. Retain A and the original study snapshot. Do not interpret the result as equivalence, non-inferiority, confirmed superiority or a held-out result. The separate bootstrap JSON keeps source fingerprints; a new preprocessing study remains optional and requires its own scope.
+- Results: completed 32 fold fits plus two full-Train fits for authored probes only. Pooled macro-F1 A/B: cv5_row 0.673294/0.682855, gcv5_product 0.675584/0.676697, cv3_row 0.667460/0.673479, gcv3_product 0.672775/0.679981. A reproduces historical five-fold scores and the delivered bundle's probe probabilities exactly. Original live segmentation matches all 14,284 cached Train rows. Lower/upper OOF flips on cv5_row fall from 12,027 to 5. B still changes features on some rows, and gcv5_product SPAM-1 F1 falls from 0.532051 to 0.514469. Retain A and investigate uncertainty before a baseline change. No calibration, held-out evaluation, deployment or historical rewrite occurred. The [report](../docs/M1_LOWERCASE_EXPERIMENT_VI.md) links aggregate results and records verification limits.
+
+### D-79 — M1 lowercase before segmentation and a shareable case report
+- Date / owner: 2026-11-11 / Huy authorized the recommended next experiment and requested a report to share with his colleague.
+- Evidence from the supplied images: the first input reads `tôi bị ngu`, the second reads `TÔI RẤT NGU`. They change a word as well as case. Both outputs show NO-SPAM, with different decision states. Their bundle ID matches the local handoff's manifest prefix. Do not treat these two images alone as a case-only experiment or claim access to the linked Drive file, which the web tool could not open.
+- Experimental deviation, fixed before execution: variant C lowercases the step-3 light text only on the M1 word path, before tone normalization and RDRSegmenter. Both TF-IDF branches use lowercase=True as in B. Keep the char input, original display text, project_light_v2, shared segmenter configuration, data, class labels, C=2, seed 42 and all four frozen manifests unchanged. Do not call this variant M1c, which is the existing context control.
+- Controls: refit A and B alongside C to add a mixed-case stress view. Verify their original/lower/upper OOF probabilities against the D-78 snapshot before accepting the comparison. Mixed case uppercases even-indexed whitespace words and lowercases odd-indexed words, preserving whitespace and word order. Use original fitting rows only, with fresh vocabulary/IDF/LR per model and fold.
+- Evaluation: retain original-review metrics, per-class reports and confusion matrices. Report original/lower, original/upper, original/mixed and lower/upper stability, including changed-input denominators. The seven authored probes include both screenshot phrases and receive no gold labels. No corpus example display is permitted.
+- Uncertainty: use paired product-group bootstrap, 2,000 draws, seed 2026, for C-minus-B macro-F1 and SPAM-1 F1 on all four OOF regimes. These are exploratory conditional intervals, not a new confirmatory test, model-selection threshold or Test result.
+- Output: a separate immutable study, private OOF arrays, public aggregate JSON and a Vietnamese report suitable for sharing. Explain the colleague's hypothesis, the limits of the screenshots and the distinction between spam and toxicity. No automatic export, bundle replacement, API/web change, deployment or external message is authorized. Preserve D-78 snapshots and historical registries.
+- Replay boundary: accept a newly generated private D-78 control by matching its scientific recipe, frozen manifests, execution identity and original metrics against the immutable public reference. Verify its private hashes and reproduce A/B probabilities directly. Timing and Git metadata can differ. Do not edit the original validation hash to accept a replay.
+- Results: two complete runs each used 48 fold fits and three full-Train authored-probe fits. Pooled Macro-F1 C: cv5_row 0.683035, gcv5_product 0.678018, cv3_row 0.675288, gcv3_product 0.680632. A/B matched D-78 OOF exactly. C had zero label flips and zero probability differences on all four case-view pairs in all four regimes; B still flipped 155 original/mixed inputs in cv5_row. All four exploratory C-minus-B macro-F1 intervals include zero. In gcv5_product, SPAM-1 F1 A/B/C is 0.532051/0.514469/0.519231. Keep the delivered A bundle; prioritize C as an experimental candidate, subject to an explicit case-policy and bundle-format decision. Both runs are preserved; all 12 OOF arrays reproduced exactly, with independent metrics and table verification in the separate validation file. No fitting recipe or historical artifact changed.
+- Source audit: preserve the executed module source with the second run. A later Ruff C401 edit changes only `set(generator)` into an equivalent set comprehension in the control validator. Compare every other function's AST with that executed source; retain both hashes. Do not rewrite completed summary fingerprints or rerun model selection for a lint-only edit.
+
+### D-80 — Architecture audit, scoped cleanup and next-session handoff
+- Date / owner: 2026-11-11 / Huy requested a rigorous product and baseline review, an actionable prompt for a new Codex session, removal of obsolete files and consistent current documentation.
+- Scope: inspect local code, consumers, tests, specifications and existing aggregate results. Preserve the dirty D-78/D-79 work. Report review coverage and limits. Do not claim an exhaustive semantic proof from a file inventory, static checks or passing tests.
+- Finding: the legacy M1 exporter rejects lowercase features, but does not validate the full vectorizer recipe. A synthetic fitted pipeline with sublinear_tf=False exports successfully; the loader reconstructs sublinear_tf=True. The observed maximum probability difference is 0.00345191435668879. This is a future export compatibility defect, not evidence that the existing canonical bundle is corrupt. Record a regression and versioned export contract as the next implementation priority; do not change model behavior in this audit.
+- Scientific direction: distinguish the selected classical comparator M2w from the temporary probabilistic M1 handoff. Propose a finite Train-only case-policy by class-weight experiment, with original-label quality, per-class trade-offs and case stability reported separately. This is a recommendation, not a completed experiment, model promotion or change to ML_SPEC selection rules.
+- Cleanup boundary: delete only reviewed disposable files under tmp. Keep the PDF renderer and delivered PDF. The four other D-77 cleanup paths are already absent; do not attribute their removal or the historical 95,224,572 bytes to this audit. Keep data, segmentation resources/cache, environments used by ML/annotation, dist, private experimental artifacts, frozen registries and historical Markdown.
+- Documentation: add an evidence report and a self-contained prompt. Replace obsolete whole-tmp cleanup instructions with the current scoped record, preserving the dated D-77 failure. Update current status and navigation. Correct the stale validator docstring; no validation behavior changes.
+- Cleanup result: the first batch command was rejected with `blocked by policy`. A safer sequence with explicit literal targets, no blanket tmp removal and no Force succeeded. Removed 2,254 files totaling 53,780,250 bytes. All 68 protected hashes remained unchanged. Kept the PDF renderer. The audit JSON records the inventory and outcome; no manual cleanup request remains for these targets.
+- Boundaries: no new corpus fit, Dev/Test selection, calibration, bundle replacement, production change, commit, push, external message or gate signoff. Future implementation must establish its own scientific identity and preserve completed study hashes.
+
+### D-81 — Strict M1 export and finite case-by-weight study
+
+- Date / owner: 2026-11-11 / Huy authorized C1–C4 in `docs/CODEX_NEXT_SESSION_PROMPT_VI.md`. This entry precedes production changes and new corpus fitting. English text is STE-INSPIRED.
+- Audit: `reproducibility/reviews/baseline_2026_11_11.md` records the frozen findings and per-file coverage. The synthetic export mismatch reproduces exactly. Preserve the initial dirty work and all historical artifacts.
+- Contract change: legacy export must reject every unsupported recipe before creating output. Preserve canonical A loading and probabilities. A separate experimental schema and raw adapter may support A/B/C with explicit metadata; neither changes shared preprocessing or the delivered bundle. No full-Train experimental bundle or automatic promotion is required.
+- Registered study: `configs/experiments/m1_case_weight_v1.yaml`; A_none, A_balanced, C_none, C_balanced; C=2, seed 42, two native threads. A preserves case; C lowercases only the word input after light normalization and before tone/segmentation, and both vectorizers lowercase. Balanced weights use only fitting labels. Keep all other parameters fixed. Four frozen manifests give at most 64 fold fits, each with fresh vocabulary, IDF and LR. Fit original reviews only; predict stress views only outside their fitting partition. No new C, threshold, seed, neural fit or augmentation.
+- Controls: A_none and C_none must match verified D-79 OOF with absolute probability tolerance 1e-10 and zero relative tolerance. Compare original metrics with absolute tolerance 1e-12; A_balanced also matches historical M1w C=2 where available. These tight numerical tolerances permit floating-point roundoff in the same pinned runtime, not a changed prediction recipe. Stop on mismatch; investigate before conclusions. Keep M2w as a historical comparator without refitting.
+- Analysis fixed before results: pooled and fold metrics, fixed four-class P/R/F1/support and confusion matrices; NO-to-spam and missed SPAM-1/2; uncalibrated NLL/Brier/ECE and reliability. Original/lower/upper/mixed use D-79 definitions. Report both all-row and changed-raw denominators, flips, mean/p95/max probability differences, and per-branch feature differences. Original A segmented whitespace units define length slices <=5, 6–20, 21–50, >50; uppercase/cased-letter ratio bins 0, (0,.5], >.5; Unicode punctuation/symbol and Extended_Pictographic flags; per-branch analyzer-occurrence OOV bins 0, (0,.25], >.25 against each fitting vocabulary. Flag fewer than 50 rows or any class support below 20; no subgroup superiority claim from small cells.
+- Uncertainty: paired product-group percentile bootstrap, 2,000 draws, seed 2026, C_none−A_none, C_balanced−A_balanced and C_balanced−C_none; Macro-F1 and SPAM-1 F1. Exploratory, conditional on fitted OOF; no multiplicity correction, equivalence or noninferiority claim. Repeated adaptive use of Train limits inference.
+- Authored probes use each arm's cv5 fold-0 model; keep the two old screenshot phrases in separate groups. No gold labels and no benchmark contribution. This avoids extra full-Train fits.
+- Persistence: ignored private per-fold arrays, checksums, source/config/dependency identity and resumable completed folds. No stale-result reuse after identity or hash drift. Public aggregate report and CMD commands only. Do not change frozen source hashes, registry, folds, data, cache, annotations, label semantics, thresholds, gates or task ownership. Out-of-scope findings go to their owners. No commit, push, external message or deployment.
+- Documentation safety: onboarding now copies and verifies frozen private manifests instead of calling historical facts scripts against their canonical paths. F3 remains a pending code fix; this documentation change does not regenerate facts or authorize held-out label use.
+- Results: completed 64 converged fold fits, no warnings and no full-Train fit. A_none/C_none reproduce D-79 probabilities exactly; A_balanced matches historical M1w C=2 on both five-fold manifests. C_balanced pooled Macro-F1 is 0.693895450 / 0.692647850 / 0.690849702 / 0.688627907 in cv5/gcv5/cv3/gcv3 order. Both C arms have zero measured case flips and probability deltas. Balanced weights reduce SPAM-1/2 misses but increase false spam alarms and worsen NLL/Brier; no production promotion. All 24 exploratory intervals have 2,000 valid draws. Preserve all historical evidence. The separate D-81 report and validation record contain the full tables, limitations and checks.
+- Replay verification: disabled the model factory, resumed the completed study and confirmed zero extra fits. All 497 private files retained their bytes and modification times. Independently recomputed all 16 original OOF reports, checked per-fold arrays and verified all 74 source/config snapshots. No new hypothesis or recipe was added after results.
+
+### D-82 — Facts safety, I0 rule score and experimental C integration preparation
+
+- Date / owner: 2026-11-11 / Huy authorized the follow-up fixes and a separate C_none trial. Record before production edits and any additional fit. STE-INSPIRED.
+- Fix F3 with reusable preflight checks: reject existing, duplicate or overlapping output paths before input access, verify every pinned input before parsing, and create files exclusively at write time. Preserve historical computation and frozen facts/manifests. Do not execute historical corpus-wide facts reconstruction in this task.
+- Fix F2 to meet PROJECT_SPEC and SYSTEM_SPEC: expose score=1 for an I0 rule hit; retain polarity calculation, pair order and raw evidence offsets. Do not edit the lexicon, rerun Dev selection or rewrite historical metrics.
+- Prepare one C_none full-Train fit for an isolated experimental bundle, using D-81's fixed C=2/seed42 and raw adapter. This is integration preparation, not an extra D-81 quality fit or production promotion. Check prepared/raw export parity with real segmentation and authored Unicode/HTML/case probes. Preserve A, D-81 source snapshots and results. API/web remains outside checkout and G1 pending.
+
+### D-83 — Authorized GitHub and private integration handoff
+
+- Date / owner: 2026-11-11 / Huy explicitly requested pushing the completed local work to GitHub and instructions for Minh. Commit/push the experiment branch; do not merge main or send messages on Huy's behalf.
+- Include the reviewed D-78–D-82 code and aggregate evidence already present in the dirty tree. Preserve frozen artifacts and dated validation snapshots. GitHub branch checks identify the published state; earlier not-pushed/not-CI fields describe their original snapshots.
+- Prepare a private ZIP containing only C_none bundle files and the three pinned segmentation resources. Add an authored-only reference and a no-training CLI check. Verify archive CRC, bundle fingerprints and actual inference after extraction. No corpus, annotation, OOF or row-level keys in this delivery.
+
+### D-84 — Train context audit, N03 preparation and current documentation
+
+- Date / owner: 2026-11-13 / Huy requests D07, N03 preparation, strict review,
+  removal of redundant files and consistent specifications.
+- Authorization and evidence: Huy asks to treat Minh's C_none integration as
+  accepted. Record this as a user confirmation. No application URL or current
+  GPU quota is available. G1 and actual backbone selection remain pending.
+- D07: verify the twelve corpus fingerprints and frozen folds before loading
+  Train. Use all 14,284 rows and the three pinned tokenizers. Report context
+  eligibility, review truncation and L=254/K=4 coverage as aggregates. Memoized
+  descriptions must retain row multiplicities. Fit no model and read no
+  held-out labels. Save resource, source and runtime identities with the audit.
+- N03: implement a separate finite screen on cv3_row, L0, seed 42, the three
+  registered rates/backbones, the single edge expansion of ML_SPEC §7.1, and
+  seeds 13/2026 for the selected recipe. Use pooled OOF scores. The seed SD uses
+  sample SD (`ddof=1`), fixed before any screen result. Require a recorded G1
+  acceptance and a current, sufficient GPU budget before corpus fitting.
+  Reuse the epoch trainer and its inner split. Keep private logits and resume
+  identities; reject conflicting artifacts. Do not run the screen in this
+  preparation while its gate is pending.
+- Verified packaging defect: new Kaggle packages must write their own manifest,
+  not attempt to replace the immutable Week-6 report. Keep all old packages and
+  scientific outputs. This changes packaging bookkeeping, not model behavior.
+- N03 storage: the existing trainer retains weights and optimizer state for
+  every epoch. Add an opt-in latest/best retention policy for N03, after each
+  checkpoint transaction commits. Preserve the default for existing callers.
+  After an N03 fold result and its logits pass integrity checks, remove only
+  that fold's temporary checkpoints and retain their final hash in the record.
+  N03 does not need these weights for Test; ML_SPEC §17.2's seed-42 group-CV
+  models remain mandatory and are outside this cleanup.
+- Specification corrections: M3 uses the fixed recipe in ML_SPEC §4.2, with no
+  C search. Tone normalization and segmentation apply only to PhoBERT in §6.1.
+  These clarifications follow DATA_SPEC §9.1 and existing consumers. Dataset
+  fingerprint mismatches stop work; they do not authorize changing frozen facts.
+  Correct the classical budget to the implemented 112 fold jobs (10 constant
+  M0 jobs and 102 other fits). Define SD_L0 as sample SD, ddof=1, before N03.
+  Remove the verbatim corpus-row illustration from DATA_SPEC §3 while retaining
+  its preprocessing conclusion, as AGENTS prohibits public raw rows.
+- D07 review found that membership in all_special_ids misclassified 42 PhoBERT
+  reviews as unusable. Authored emoji probes and the installed pinned tokenizer
+  show that unknown IDs occupy content positions (mask 0) in the existing adapter.
+  Define usability by the tokenizer's special_tokens_mask, as existing pooling
+  does; keep unknown-only inputs and report their count. This corrects the audit,
+  not the trainer or corpus. Preserve both preliminary audits and their executed
+  source privately, then rerun the corrected label-free audit to a new report.
+- Documentation: PROJECT_STATUS controls current evidence and blockers. Specs
+  keep contracts, not repeated dated progress logs. Remove obsolete operational
+  instructions from current guides; preserve dated decisions, published files
+  and experiment snapshots. Repair encoding damage without changing meaning.
+- Cleanup: inspect references and resolved workspace paths before deletion.
+  Remove only proven disposable copies or generated build/check files; preserve
+  source data, annotations, bundles, resources, experiment evidence and frozen
+  identities. Record actual deleted paths/counts and retained artifacts.
+- Results, 2026-11-13: D07 covers all 14,284 Train rows. E(x)=100% for all three
+  backbones; no M4_E is required by this measurement. Review truncation is
+  5/14,284 for PhoBERT, 29/14,284 for ViSoBERT and 45/14,284 for BamiBERT; none
+  triggers the >1% head+tail condition. Row-weighted mean description coverage
+  is 0.994821500144857 / 0.9310519834713363 / 0.9874694788587716 in that order.
+  All reviews have content positions; 42 PhoBERT reviews contain only unknown
+  IDs, retained without relabeling or deletion. No model fitting or held-out
+  label access occurred. The final aggregate report is
+  `reproducibility/week7/context_audit.json`; B*, rate and SD_L0 remain pending.
+- Delivery: N03 code, clean notebook and private local archives are prepared.
+  No upload, N03 corpus fit, commit/push, deployment or gate acceptance is claimed.
+  `reproducibility/week7/validation.json` records checks and preservation.
+  Cleanup removed 94 verified files (34,340,177 bytes). Directory deletion was
+  blocked by automatic approval review; empty directories remain. The retained
+  D83 ZIP exactly reproduces the removed 12-file extraction copy.
+
+### D-85 — Isolated laptop CUDA environment and authored-input feasibility
+
+- Date / owner: 2026-11-13 / Huy authorizes preparing local GPU execution and
+  checking feasibility after the laptop-versus-Kaggle discussion. Preserve the
+  uncommitted D-84 work, the CPU environment and all scientific artifacts.
+- Hardware preflight: Ryzen 7 6800H, RTX 3070 Laptop GPU with 8,192 MiB VRAM,
+  compute capability 8.6 and NVIDIA driver 621.01. The CPU environment contains
+  torch 2.15.0+cpu. The official cu132 index lists torch 2.15.0+cu132 for this
+  Python/platform. Use a separate `.venv-gpu`; do not change the driver or CPU
+  lock. Derive a private GPU install file from `requirements.lock`, replacing
+  only its CPU index and torch build, and record the resulting file and install.
+- This is an infrastructure check. Use authored or synthetic inputs only,
+  exact pinned pretrained backbones, the existing heads and trainer. Do not
+  read corpus data, fit N03, select B*, tune a rate, or use Dev/Test labels.
+  G1 and subsequent scientific gates remain unchanged.
+- Platform clarification: CUDA training may use Kaggle or a verified local
+  NVIDIA GPU. Measure a fold-epoch on the intended execution hardware before
+  committing to a corpus budget. Compare the resulting estimate with current
+  Kaggle quota or explicitly recorded local availability. Include evaluation,
+  checkpoint overhead and contingency. Keep all fit counts, seeds, selection
+  rules and cut order. The existing readiness account field identifies the
+  GPU provider account or the local owner/machine; do not invent available
+  hours. A short synthetic probe cannot satisfy the full budget requirement.
+- Measurement plan, fixed before timing: seed 42, L0 and learning rate 2e-5;
+  M4 for all three backbones, then M5 and I2 feasibility on each. Use sequence
+  lengths 128 and 256, effective batch 16, physical batch 4 with accumulation
+  4. These are capacity probes, not a change to N03's physical batch 16.
+  Run two warmup updates and five measured updates per condition, using
+  identical synthetic inputs within a condition. Time synchronized updates
+  with perf_counter_ns. Record every sample and peak CUDA allocated/reserved
+  bytes, GPU load/temperature, versions, parameter counts and source hashes.
+  Exclude downloads/model loading from update timing. Stop a failed condition
+  and report it; do not silently shorten sequences or discard slow samples.
+  Also check N03's unchanged physical batch 16 at length 256 for each M4
+  backbone, with the same two warmups and five samples. Do not infer that the
+  two batch layouts produce identical training trajectories.
+- Check the existing trainer's checkpoint/resume path on authored M4 inputs
+  with a real pinned backbone. Compare uninterrupted and interrupted runs
+  with the same schedule and seed; record observed equality or differences.
+  Keep checkpoints private and separate from corpus outputs.
+- Public evidence contains aggregate measurements only. Keep the harness,
+  generated requirements and installation logs under `artifacts/local_gpu_d85/`.
+  No commit, push, upload, deployment or gate acceptance is part of this work.
+- Diagnostic addendum after initial probe evidence: BamiBERT/M4/256 and
+  PhoBERT/M5/256 have finite loss but an AMP-skipped optimizer update, with
+  GradScaler changing 65,536 to 32,768. The original five-update criterion is
+  not met. Preserve those results. Hypothesis: the default scaler needs more
+  observed steps to settle for this synthetic input. For this signature only,
+  run a separate diagnostic with ten warmup attempts and five measured updates,
+  keeping the seed, input, model, initial scaler and optimizer unchanged.
+  Compare the shared initial loss/update/scale sequence with the original and
+  report all skipped steps. Do not replace the initial measurements, change
+  the production trainer, or interpret a passing diagnostic as a corpus result.
+- Results: installed torch 2.15.0+cu132 in the isolated environment; CUDA math
+  and pip dependency checks passed. Of 21 initial conditions, 18 met the five
+  measured-update criterion, including all three M4 batch-16/256-token cases.
+  Their measured median update times are 0.1567871 / 0.1476721 / 0.1491301 s
+  for PhoBERT / ViSoBERT / BamiBERT. Peak allocated memory is about
+  3.27 / 2.85 / 2.90 GiB. These are synthetic updates, not fold-epoch timings.
+- The three separate AMP diagnostics reproduce their common initial sequence
+  exactly. Each then records five complete updates after ten warmup attempts.
+  BamiBERT/M4/256 and BamiBERT/M5/128 skip one warmup update and settle at scale
+  32,768 in the measured window. PhoBERT/M5/256 skips two and uses scale 16,384.
+  No production change was required. Retain the initial non-passing records.
+- Resume: an uninterrupted three-epoch M4/PhoBERT fit and a run interrupted
+  after epoch one have exactly equal loss/update histories and logits (maximum
+  absolute difference 0). Epoch-one, epoch-three and best-weight hashes match.
+  This uses 32 fitting, 8 stopping and 8 scoring synthetic inputs only.
+- Evidence: `reproducibility/week7/local_gpu.json` and
+  `reproducibility/week7/local_gpu_validation.json`. Full local corpus timing,
+  available training hours, G1 and N03 remain pending. D-84 evidence stays
+  unchanged, and no commit/push or external upload occurred.
+
+### D-86 — Registered N02 timing on the local CUDA machine
+
+- Date / owner: 2026-11-13 / Huy asks to continue after D-85. Preserve the dirty
+  checkout, both Python environments, prior bundles and D-84/D-85 evidence.
+- Rechecked origin and recent pull requests. Main remains at 8cdd426 and the
+  experiment branch at 7084b19. No application slice or public URL is present
+  in the checked remote work. Keep G1 acceptance and N03 selection pending.
+- Gate interpretation: PROJECT_SPEC §10 includes first backbone timings in
+  G1 evidence and prohibits neural HPO before G1. The fixed N02 timing run is
+  a G1 preparation task, not HPO. D-85's current guide placed local corpus
+  timing after G1 too broadly. Correct that instruction; do not change the
+  controlling gate or infer G1 from the user's integration confirmation.
+- Execute the existing finite N02 plan in a new private directory on the
+  verified RTX 3070 Laptop: M4 with the three pinned backbones, M5/PhoBERT and
+  I2/PhoBERT, one measured epoch each. Keep seed 42, L0, rate 2e-5, batch 16,
+  accumulation 1, the full max-10-epoch schedule and the registered partitions.
+  M5/I2 use temporary timing backbones, not selected B*. Do not compare model
+  quality, run a grid, calibrate, or read ViSpamReviews Dev/Test or UIT Test labels.
+  I2 uses official UIT Train/Dev as the existing N02 protocol permits.
+- Verify all twelve source hashes, four manifests and the D05 cache before
+  corpus parsing/fitting. Use cached pinned resources and the separate CUDA
+  environment. Do not change data, labels, public recipes or the trainer.
+- Measurements: keep the existing trainer's synchronized epoch timers, which
+  include training and stopping evaluation. Record model/setup/checkpoint,
+  tokenization/cache preparation and total elapsed time separately. Observe
+  peak CUDA allocated/reserved bytes and hardware telemetry for each job.
+  Use four CPU threads and two interop threads, recorded in the local wrapper.
+  A single N02 epoch is one sample per job; no variance or sustained-throughput
+  claim follows from it. Preserve partial artifacts on any failure; stop rather
+  than silently change batch, precision, schedule or input.
+- Budget calculation fixed before results: show N03 with 33 and 42 fits at
+  5 and 10 epochs; for each grid/edge fit use its measured backbone timing,
+  and for the six additional-seed fits use the slowest measured M4 timing
+  until B* is selected. Include observed preparation and checkpoint costs
+  conservatively, then show a separate 25% planning reserve. This reserve is
+  a policy assumption, not a confidence interval. Do not invent local available
+  hours or mark the readiness budget accepted.
+- The current readiness file may receive the measured estimate, local machine
+  identity and estimate timestamp. Keep available_hours unknown and G1 false.
+  Historical validation snapshots continue to describe their earlier bytes.
+- Budget arithmetic: for backbone b and E epochs, use
+  cost_b(E) = preparation_b + E * (epoch_b + setup_and_checkpoint_b).
+  Repeating the full mixed setup/checkpoint overhead each epoch is deliberately
+  conservative because the existing timer does not separate those costs.
+  The 33-fit case is 9 * sum_b(cost_b) + 6 * max_b(cost_b); the 42-fit case uses
+  12 instead of 9. Add the observed common runner overhead once, then apply the
+  25% reserve. Actual N03 may reuse tokenization and load the model once per fit;
+  these estimates neither assume that saving nor establish a guaranteed ceiling.
+- Record aggregate results and updated current instructions. Keep original
+  Kaggle timings and synthetic D-85 probes as dated evidence. No commit/push,
+  deployment, external message or N03 corpus fit is authorized by this timing task.
+
+- Results: all five fixed jobs completed in 1,344.5555 seconds, including
+  preparation and checkpoint work. Train plus stop epoch seconds were
+  56.4317 / 61.8625 / 57.5598 for M4/PhoBERT, ViSoBERT and BamiBERT;
+  56.5071 for M5/PhoBERT and 48.1169 for I2/PhoBERT. The temporary M5 cache
+  encoded 3,402 windows from 1,637 descriptions in 767.9259 seconds.
+  Each job made optimizer updates; AMP skipped 5/1/4/5/0 attempts respectively.
+  No OOM or execution exception occurred. One epoch does not estimate variance.
+- N03 planning hours with 25% reserve: 33 fits at 5/10 epochs need 4.3288/8.1520
+  hours; 42 fits need 5.4858/10.3294 hours. Five epochs is an early-stopping
+  scenario, not a reduced maximum. The full Target budget remains unvalidated
+  on local hardware. Available local hours remain unknown; G1 is false and
+  N03 fits are zero. Neither B* nor the I2 backbone was selected.
+- Evidence: [local timings and arithmetic](week7/local_timing.json),
+  [verification and preservation](week7/local_timing_validation.json), and
+  [operating guide](../docs/LOCAL_GPU_VI.md). Current N02 instructions now use
+  measured hardware and Kaggle quota or local availability under ML_SPEC §7.5.
+  All four controlling specifications, source, tests and training configs are
+  unchanged in D-86. Existing dirty work and dated evidence are preserved.
+
+### D-88 — Define the M1-only boundary for the B04 API slice
 - Date / owner: 2026-11-10 / Minh (SV2), requested the complete B04 implementation with the Train-fitted M1 handoff.
 - Contract gap: SYSTEM_SPEC section 3.1 defines review usability and diagnostics for a Transformer backbone. B04 uses M1, which has no backbone tokenizer, no 256-token limit and no description windows. Do not invent backbone-token or window values for this temporary API.
 - Runtime rule: a review is usable when `project_light_v2` leaves at least one code point. Emoji-only, number-only and symbol-only reviews remain valid. Whitespace-only text, including whitespace produced by one HTML-entity decode, is `EMPTY_REVIEW`. The 3,000-code-point limit applies to the step-3 review text. The API does not apply Transformer truncation to M1.
@@ -609,14 +883,14 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Scope: this decision resolves only the M1 smoke exception that IMPLEMENTATION_PLAN B04 already authorizes. It changes no training data, model weights, probability, calibration, label, scientific gate or final runtime contract.
 - Alternatives rejected: require a Unicode letter, apply a Transformer token limit, fabricate token diagnostics, treat description or category as M1 input, trust arbitrary `X-Forwarded-For`, normalize invalid probabilities, or use a fallback model.
 
-### D-79 — Close B04 cancellation and local-server logging gaps
+### D-89 — Close B04 cancellation and local-server logging gaps
 - Date / owner: 2026-11-10 / Minh (SV2), requested fixes for the repeated Goal-3 review findings.
 - Findings: cancelling analyze released capacity while its shielded worker still ran. A late worker exception was not retrieved. The documented uvicorn defaults enabled access logs and trusted localhost forwarding headers, while the safe application logger stayed at WARNING. Deep JSON nesting escaped as a server error.
 - Runtime repair: retain inference capacity after cancellation until the worker finishes. Keep strong references to background workers and retrieve their exceptions without exposing their messages. Track warm-up in the same registry. During shutdown, stop readiness and allow existing workers to finish before resource cleanup. Python cannot terminate a native Java thread safely; a permanently stuck worker requires process termination by the operator or host. Graceful shutdown can therefore wait for that worker.
 - Local-server repair: use a versioned YAML logging configuration to emit only the registered application metadata and suppress uvicorn access logs. Disable proxy-header handling for the B04 direct-peer command. Log registered route paths or a fixed unmatched-route marker instead of arbitrary URL paths. B11 must supply its own explicit trusted-proxy configuration.
 - Input repair: reject excessive JSON nesting as MALFORMED_JSON. These repairs change no model arrays, preprocessing, probability, calibration, scientific gate or task ownership.
 
-### D-84 — Select the D-82 C-none bundle for the local B04 API
+### D-90 — Select the D-82 C-none bundle for the local B04 API
 - Date / owner: 2026-11-14 / Minh explicitly requested adding Huy's new model and using it as the primary API model.
 - Scope: select the existing C_none artifact for local B04 inference. Preserve the original M1 bundle and its benchmark results. This is not a new fit, calibration, Test event, classical benchmark selection or release approval.
 - Artifact: `models/m1_c_none_d82`, with manifest SHA-256 `e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175`. Verify the complete manifest, arrays and pinned resources before readiness. Reject any other experimental manifest. Preserve all source bundle bytes.
@@ -624,12 +898,19 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Selection: a versioned local serving config selects C_none by default. An explicit factory argument or VIETTRUST_BUNDLE overrides that path. An invalid selected bundle fails readiness without fallback.
 - API identity: return the verified card's model_id and stage. Expose case_policy and tfidf_lowercase on the model endpoint. Keep the four labels, decision rules, limits and uncalibrated warnings. Do not present M1_experimental as the canonical M1 benchmark or a production release.
 - Evidence boundary: Huy's D-81 report shows improved case stability and a small pooled macro-F1 increase, with a SPAM-1 group-CV trade-off. M2w remains the historical selected classical comparator. Local API parity and regression results belong in the B04 record.
-- Branch conflict: Huy's experiment branch uses D-78/D-79 for case studies, while this unmerged branch uses them for B04 decisions. Preserve both histories. Resolve those identifiers and references before a future branch integration; do not merge that branch for this scoped artifact integration.
+- Original branch conflict: research D-78/D-79 and API D-78/D-79 had different meanings. Integration D-91 assigns API D-88/D-89 and this selection D-90; research identifiers and dated JSON snapshots retain their original meanings.
+
+### D-91 — Resolve main integration on the review API branch
+- Date / owner: 2026-11-14 / Minh reported the pushed feature branch conflicts with main and requested help resolving them.
+- Integration: main `99e2fed` into feature `9702c8a`, without changing main or pushing the result. Preserve research results, frozen artifacts, strict export validation and both API bundle paths.
+- Identifier aliases: API D-78 becomes D-88; API D-79 becomes D-89; API D-84 becomes D-90. Research D-78/D-79/D-84 on main keep their meanings. Dated JSON snapshots retain their old IDs and must be interpreted using this branch-specific mapping.
+- Loader: keep main's complete exporter validation and `_load_m1_arrays` interface for experimental consumers. Retain duplicate-key rejection, the legacy card checks and the pinned C_none path from the API branch. Shared arrays use the stricter vocabulary, finite-value and IDF checks.
+- Documentation: keep the simplified current-state navigation and the new Data report, GPU and research evidence from main. Retain API startup instructions and current local completion evidence. Add the feature API to current status. Local checks do not establish CI, deployment or scientific gates.
+- Verification: full pytest initially exposed four experimental-loader error-contract regressions. After restoring the explicit legacy-schema rejection, 55 focused tests and the final full suite passed (536 tests, one Starlette warning, 144.63 seconds). Ruff and mypy passed for 83 source files; documentation checks passed 915/915. Both private bundles kept their hashes and passed actual-Java/API smoke with zero probability difference. The existing Windows PyJNIus diagnostic still appeared during the otherwise passing suite. No unresolved Git paths remain; merge commit and push are left to Minh.
 
 ### Pending entries (fill in when they happen)
 
 - D-31: number of gold weakness claims on VietTrust-Eval dev (after dev adjudication).
-- ROADMAP D07: context-eligibility count `E(x)` after preprocessing.
 - License fallback for ViSoBERT (DATA_SPEC §11): record it at G2 if `B*` is ViSoBERT and there is no confirmation for public serving.
 - ROADMAP N03 and N13: the selected ReviewGuard backbone `B*` and the I2 backbone, with their learning rates and screen tables.
 - ROADMAP N10: M5 promotion decision with the numbers of ML_SPEC §7.4.

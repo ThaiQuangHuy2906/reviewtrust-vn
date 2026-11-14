@@ -399,3 +399,33 @@ def test_completed_runner_refuses_corrupted_predictions(tmp_path, monkeypatch):
     prediction.write_bytes(b"synthetic corrupted artifact")
     with pytest.raises(ValueError, match="fingerprint"):
         runner.run_neural_smoke(cfg, tmp_path / "data", tmp_path / "output")
+
+
+def test_new_kaggle_package_preserves_week6_evidence(tmp_path, monkeypatch):
+    from reviewtrust.training import kaggle
+
+    monkeypatch.setattr(kaggle, "verify_corpora", lambda *a: None)
+    monkeypatch.setattr(kaggle, "load_manifest", lambda *a, **k: {})
+    monkeypatch.setattr(kaggle, "CachedSegmenter", lambda *a, **k: [None] * 23181)
+    files = [
+        "src/reviewtrust/__init__.py", "requirements-kaggle.txt", "configs/backbones.yaml",
+        "data/interim/segmented_v2.parquet", "data/interim/segmented_v2.parquet.sha256",
+        *(f"data/manifests/{name}.json" for name in kaggle.FOLD_HASHES),
+        *(f"data/raw/vispamdetection/dataset/{name}" for name in kaggle.ARCHIVES),
+        *(f"data/raw/UIT-ViSD4SA/{name}" for name in kaggle.UIT_FILES),
+    ]
+    for name in files:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"synthetic")
+    wheel = tmp_path / "dist/reviewtrust-4.2.0-py3-none-any.whl"
+    wheel.parent.mkdir()
+    with ZipFile(wheel, "w") as archive:
+        archive.writestr("reviewtrust/__init__.py", b"synthetic")
+    history = tmp_path / "reproducibility/week6/kaggle_package.json"
+    history.parent.mkdir(parents=True)
+    history.write_bytes(b"immutable Week 6 evidence")
+    output = tmp_path / "artifacts/week7/kaggle"
+    result = kaggle.prepare_kaggle(tmp_path, directory=output)
+    assert history.read_bytes() == b"immutable Week 6 evidence"
+    assert json.loads((output / "manifest.json").read_text())["archives"] == result["archives"]

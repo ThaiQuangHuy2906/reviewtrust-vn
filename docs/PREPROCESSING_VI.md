@@ -1,12 +1,16 @@
 # Tiền xử lý D05 và cache riêng tư
 
-**Ngoại lệ API C_none từ 14/11/2026:** [D-84](../reproducibility/decisions.md#d-84--select-the-d-82-c-none-bundle-for-the-local-b04-api) thêm lowercase riêng word view sau light normalization, trước tone và segment. Quy tắc này thuộc adapter M1 C_none; không đổi hàm D05 chung hoặc cache đã đóng băng. M1 gốc tiếp tục giữ case.
+**Ngoại lệ API C_none từ 14/11/2026:** [D-90](../reproducibility/decisions.md#d-90--select-the-d-82-c-none-bundle-for-the-local-b04-api) thêm lowercase riêng word view sau light normalization, trước tone và segment. Quy tắc này thuộc adapter M1 C_none; không đổi hàm D05 chung hoặc cache đã đóng băng. M1 gốc tiếp tục giữ case.
 
-**Ngày kiểm:** 07/11/2026 · **Người phụ trách:** Minh (SV2).
+**Phụ trách:** Minh (SV2). D05 triển khai `project_light_v2` theo [DATA_SPEC §9.1](DATA_SPEC.md).
+Quy tắc cửa sổ và mệnh đề nằm trong [ML_SPEC](ML_SPEC.md).
+[Hồ sơ D05](../reproducibility/d05/README.md) giữ các lần kiểm có ngày;
+[PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái merge và bằng chứng hiện hành.
 
-D05 triển khai `project_light_v2` theo [DATA_SPEC §9.1](DATA_SPEC.md). Quy tắc cửa sổ và mệnh đề nằm trong [ML_SPEC](ML_SPEC.md). Kết quả local nằm trong [hồ sơ D05](../reproducibility/d05/README.md). Hồ sơ này không xác nhận CI, merge hoặc G0/G1.
-
-**Đồng bộ 10/11/2026:** D05 đã merge qua PR #89. B07/B08 của Minh đã merge qua PR #90, có đường xử lý mệnh đề trong `insight/text.py`. Đường xử lý này giữ nguyên cache D05 và offset trên văn bản gốc; xem [hồ sơ Goal 1](../reproducibility/insight/README.md). Máy Huy có đủ bốn fold đúng hash; ghi nhận thiếu fold trên máy Minh trong snapshot cũ không mô tả máy Huy hiện tại.
+Riêng M1 experimental, `models/m1_experimental.py::RawM1Adapter` dùng chung cho
+nghiên cứu và inference. C lowercase nhánh word trước tone/segmentation; char và
+display text giữ hợp đồng. [Hướng dẫn case/weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md)
+ghi schema và kiểm parity. Ngoại lệ này không sửa cache D05 hoặc consumer ReviewInsight.
 
 ## 1. Chuẩn bị và tạo cache
 

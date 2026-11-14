@@ -1,6 +1,8 @@
 # Báo cáo tiến độ 1 — bản nháp Week 6
 
-**Bổ sung ứng dụng 14/11/2026:** API local chuyển sang M1 C_none theo D-84 và [hồ sơ B04](../../reproducibility/b04/README.md). Đây là lựa chọn tích hợp thử nghiệm; các bảng baseline lịch sử bên dưới không đổi. C_none chưa calibration hoặc đánh giá Test; không thay M2w là classical comparator đã chọn.
+**Bổ sung ứng dụng 14/11/2026:** API local chuyển sang M1 C_none theo D-90 và [hồ sơ B04](../../reproducibility/b04/README.md). Đây là lựa chọn tích hợp thử nghiệm; các bảng baseline lịch sử bên dưới không đổi. C_none chưa calibration hoặc đánh giá Test; không thay M2w là classical comparator đã chọn.
+
+> Báo cáo có ngày giữ kết quả tại thời điểm lập. [Trạng thái hiện hành](../PROJECT_STATUS.md) ghi các bước hoàn tất sau đó.
 
 Ngày lập: 07/11/2026; đồng bộ 10/11/2026. VietTrust 4.2.0. Thành viên: Thái Quang Huy và Nguyễn Văn Minh.
 

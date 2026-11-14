@@ -23,3 +23,9 @@ Khi thử câu tiếng Việt bằng PowerShell qua pipe, chạy `$OutputEncodin
 Giới hạn đã quan sát trên hai câu tự viết: I0 trả đúng `Pin tốt nhưng camera tệ.` và `Pin tệ.`; I1 dự đoán dư khía cạnh và cực tính ở cả hai câu. I1 quyết định 30 nhãn độc lập trên toàn review, không gắn riêng từng từ cảm xúc với khía cạnh. Điểm Dev tổng hợp không bảo đảm từng câu đúng. Giữ cấu hình đã đăng ký, không sửa ngưỡng để khớp hai ví dụ.
 
 Hoàn thành Goal 1 nghĩa là hoàn thành baseline B07/B08 và bảng Dev. N14 (chọn evidence cho I1), lưu mô hình phục vụ, I2, chọn runtime, Test và gate nhóm thuộc các task sau trong [kế hoạch](../../docs/IMPLEMENTATION_PLAN.md).
+
+**Sửa F2 tại D-82:** `InsightPair.score=1.0` cho mỗi I0 rule hit theo hợp đồng.
+Polarity sum chỉ quyết định cực tính; pair, thứ tự và evidence offsets giữ nguyên.
+Lexicon và bảng Dev cũ không đổi. [Phát hiện trước sửa](../reviews/baseline_2026_11_11.md)
+và [kiểm D-82](../experiments/d82_validation.json) giữ bằng chứng riêng.
+Trạng thái tích hợp runtime/API theo [PROJECT_STATUS](../../docs/PROJECT_STATUS.md).

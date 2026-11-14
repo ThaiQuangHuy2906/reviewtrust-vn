@@ -4,7 +4,7 @@
 
 The storage path, the version and the source of each dataset are in the dataset catalog of [`data/README.md`](../../data/README.md#dataset-catalog).
 
-**Implementation status, 2026-11-01:** the dataset versions and counts below retain their original evidence dates. D03/D04 passed local checks without changing these datasets. Huy's five synthetic tool tasks do not add corpus annotations. Refer to [PROJECT_STATUS](../PROJECT_STATUS.md).
+Dataset versions and counts retain their original evidence dates. [PROJECT_STATUS](../PROJECT_STATUS.md) records annotation progress, implementation evidence and pending gates.
 
 Roles (do not mix them into one "bigger benchmark"):
 
@@ -92,7 +92,7 @@ Roles (do not mix them into one "bigger benchmark"):
 ## C1. VietTrust-Eval and C2. VietTrust-Swap
 
 - **Purpose:** in-domain ReviewInsight evaluation, end-to-end report evaluation, MatchGate (DATA_SPEC §14). 40 Train products (10 dev, 30 test), 386 reviews, 386 swap pairs. Manifests frozen (hashes in DATA_SPEC).
-- **Status:** not annotated at this time. Label Studio exports are ready for the calibration round (50 UIT Train comments) and the dev passes (84 aspect items, 10 products, 168 match items). Code blocks the test exports until the `insight-freeze` tag.
+- **Status, 2026-11-13:** A03 calibration is complete. Huy's independent dev pass contains 84 aspect items, 10 products and 168 match items. Minh's independent pass, dev agreement and adjudication remain pending. Code blocks test exports until the `insight-freeze` tag; test annotation remains pending.
 - **Limits:** only 4 SPAM-1 reviews. 30 test products give wide intervals. We recommend that you do not extend the test set (D-39: the anchor sample makes each remaining pool spam-depleted).
 
 ## C3. VietTrust-Live (v1, v2, v3)

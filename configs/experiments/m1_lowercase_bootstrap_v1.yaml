@@ -1,0 +1,6 @@
+version: m1_lowercase_bootstrap_v1
+replicates: 2000
+seed: 2026
+clusters: product_group
+direction: B_minus_A
+metrics: [macro_f1, spam1_f1]
