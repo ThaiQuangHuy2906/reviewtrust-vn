@@ -84,7 +84,7 @@ The private copies go from one team member to the other through a private channe
 
 The authors of the two corpora supply them for research use, and the annotations are derived from ViSpamReviews rows. Do not redistribute rows or annotations. Redact phone numbers, URLs, shop names and order codes in all screenshots, figures and slides (DATA_SPEC §11).
 
-Dev adjudication completed on 14 November 2026 (D-93). The private final files are
+Dev adjudication completed on 14 November 2026 (D-95). The private final files are
 `annotations/dev.adjudicated.jsonl`, `annotations/match_dev.adjudicated.jsonl`, and
 `annotations/products_dev.adjudicated.jsonl`. They adopt SV1 by the joint decision
 reported by Huy. Both independent passes remain unchanged. See the

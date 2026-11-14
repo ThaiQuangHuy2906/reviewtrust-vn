@@ -424,3 +424,10 @@ Done means all of these:
 - The deployed app serves the evaluated bundle and no other bundle.
 - The report and the UI give the limitations and rights.
 - The five deliverables are submitted.
+
+## 15. Demo host selection (D-93)
+
+Minh selected Azure Container Apps through the permitted alternative in SYSTEM_SPEC §9.2 on 2026-11-14.
+D-09 in the decision table remains the historical default. The current deployment follows D-93.
+This selection changes no scientific gate or public-demo acceptance criterion.
+Refer to [PROJECT_STATUS](PROJECT_STATUS.md) for deployment evidence.

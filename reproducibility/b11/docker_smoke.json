@@ -1,0 +1,14 @@
+{
+    "date":  "2026-11-14",
+    "image_id":  "sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec",
+    "container_id":  "713e14bf1634e0fe2b55fda1ec433dcbd87b88fe9c6b406a3772917c9bb20c8e",
+    "bundle_id":  "e5ca048cedfb",
+    "ready_status":  200,
+    "local_startup_seconds":  4.299,
+    "measurement":  "fresh local Docker container: before docker run until first successful readyz",
+    "cloud_cold_start_measured":  false,
+    "user":  "uid=10001(viettrust) gid=10001(viettrust) groups=10001(viettrust)",
+    "cpu":  2,
+    "memory":  "4g",
+    "platform":  "linux/amd64"
+}

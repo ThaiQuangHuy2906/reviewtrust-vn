@@ -1,6 +1,6 @@
 # Lộ trình thực hiện VietTrust
 
-**Cập nhật B04 ngày 14/11/2026:** C_none là model mặc định của API local theo D-90. M1 gốc vẫn được giữ để đối chiếu. [Hồ sơ B04](../reproducibility/b04/README.md) ghi kiểm tích hợp thật và giới hạn; B04 đã merge qua PR #94 tại `92c13fe`, các kiểm PR xanh; web/deployment và gate nhóm còn chờ.
+**Cập nhật Goal 4 ngày 14/11/2026:** B04 có merge PR #94 trong checkout. Minh xác nhận QA B05 local; B11 đã qua build/run Docker Linux với model thật. [Hồ sơ thử](../reproducibility/release.md) ghi Azure Container Apps đã deploy theo D-93; HTTP/model thật qua, spending limit bật và cảnh báo 10 USD/tháng đã xác minh; không đóng gate nhóm.
 
 **Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 14/11/2026.
 
@@ -81,7 +81,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | A01 | **Đã hoàn thành (Issue #1).** Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (thống nhất ở bản 3.2.1: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live; bản hiện hành 3.3.0 thêm mục 11 về VietTrust-Anchor, D-31 — cả hai đọc lại mục 11 trước A06); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
 | A02 | **Hoàn thành kiểm local (30/10/2026).** Minh đã gán năm câu tự viết trên UI rồi nhập lại thành công; emoji/NFD/hai cặp/câu rỗng và 42 test local đều qua. D-55 khai báo đơn vị offset tường minh; kiểm CI hiện hành ở PR `feature/local-annotation-workflow` trước khi merge bản sửa. Bộ lọc và gate test/Live đã kiểm. Xem [hướng dẫn chạy](annotation/CONG_CU_GAN_NHAN.md) và `reproducibility/week4/annotation_smoke.json`. Chưa gán nhãn corpus thật | SV2 | TT | Xuất JSON nhãn + span, không có văn bản trong Git; test bộ lọc |
 | A03 | **Hoàn tất 07/11/2026; Huy xác nhận đã thảo luận khác biệt.** Hai bộ nhãn đủ 50 câu đúng mẫu. [Agreement](../reproducibility/agreement.md): SV1 0,883721; SV2 0,827815 với nhãn UIT, đều đạt 0,7; không cần vòng hai | SV1+SV2 | TT | Pair F1 với nhãn gốc ≥ 0,7 (hoặc đã làm lại một vòng); số này là mốc tham chiếu của người cho RQ4 |
-| A04 | **Hoàn tất 14/11/2026 (D-93): Huy xác nhận hai người thống nhất bộ SV1; đã kiểm và lưu riêng 84/168/10 bản ghi adjudicated. Agreement trước thống nhất giữ nguyên, κ match = 0,555351.** Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất. Bắt đầu Week 6, hoàn tất Week 7 | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
+| A04 | **Hoàn tất 14/11/2026 (D-95): Huy xác nhận hai người thống nhất bộ SV1; đã kiểm và lưu riêng 84/168/10 bản ghi adjudicated. Agreement trước thống nhất giữ nguyên, κ match = 0,555351.** Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất. Bắt đầu Week 6, hoàn tất Week 7 | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
 | A05 | **Sau tag `insight-freeze` (G2a)**: tập **test** — lượt khía cạnh 302 review + loại 30 sản phẩm; lượt khớp sản phẩm 604 mục; tính κ, thống nhất | SV1+SV2 | TT (khớp sản phẩm: MT) | κ test trong `agreement.md`; xong trước tuần 11 |
 | A06 | **Sau tag `design-freeze` (G2)**: gán nhãn spam VietTrust-Live (≤ 300 review) trộn chung một lượt với 167 dòng VietTrust-Anchor (DATA_SPEC §16), tính κ, thống nhất | SV1+SV2 | MT | κ trong `agreement.md` |
 
@@ -92,9 +92,9 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | B01 | **Đã triển khai và kiểm local Week 6 (D-72).** Có metric, calibration, bootstrap, Holm, Wilson và evidence hit; test công thức, biên và tái lập dùng dữ liệu giả. Không dùng Dev thật để fit nhiệt độ trong lượt này | SV1 | TT | Test ML xanh |
 | B02 | **Đã chạy local 07/11/2026.** M0–M3 có pooled OOF và từng fold trên hai manifest năm fold; M2w tốt nhất với `C=0.5`. [Kết quả](../reproducibility/metrics/classical_cv.json); M1 `C=2` đã fit toàn Train cho tích hợp G1 | SV1 | TT | Bảng pooled-OOF + per-fold |
 | B03 | **Đã chạy local 07/11/2026.** M2w và M1c có OOF trên `cv3_row` và `gcv3_product`; M1c dùng `C=2` của M1. Dự đoán giữ riêng tư, bảng tổng hợp ở hồ sơ B02 | SV1 | TT | Có dự đoán OOF để so cặp với M4/M5 |
-| B04 | **Hoàn thành backend local, rà bàn giao 14/11/2026 (D-88, D-89, D-90).** C_none mặc định; 420 test và smoke Java/uvicorn thật qua. Đã sửa log sai cho lỗi đầu vào 422. [Hồ sơ B04](../reproducibility/b04/README.md) ghi giao diện B05 và giới hạn shutdown; D-91 đã xử lý xung đột ID. PR #94 đã merge, kiểm PR xanh | SV2 | TT | Test API xanh |
-| B05 | `web/`: trang Kiểm tra một review + Giới thiệu, gọi API, trạng thái tải/lỗi | SV2 | TT | Chạy local, dùng được trên điện thoại |
-| B11 | **Triển khai thử sớm** lát cắt M1 (trang Kiểm tra một review) lên Cloud Run bằng Dockerfile tạm, để phát hiện sớm lỗi Java/VnCoreNLP, bộ nhớ, thanh toán | SV2 | TT | URL công khai chạy trước báo cáo tiến độ 1 |
+| B04 | **Đã merge PR #94 trong checkout `92c13fe`.** C_none mặc định; smoke Java/uvicorn thật qua. D-91 giải quyết ánh xạ ID. [Hồ sơ B04](../reproducibility/b04/README.md) giữ snapshot kiểm, giao diện B05 và giới hạn shutdown; CI của Goal 4 vẫn riêng | SV2 | TT | Test API xanh |
+| B05 | **Minh xác nhận QA local và cho tiếp tục B11 ngày 14/11.** Hai trang, bốn xác suất, các trạng thái, cảnh báo M1 và test DOM; xác nhận thủ công không thay kiểm browser tự động. [Hồ sơ thử](../reproducibility/release.md) giữ giới hạn | SV2 | TT | Chạy local, dùng được trên điện thoại |
+| B11 | **Đã deploy Azure, smoke HTTP/model thật qua.** Build Linux, 2 CPU/4 GiB, non-root, readiness/web/API và offline warm-up qua; bản sao bundle hỏng bị chặn. Azure Malaysia West có URL công khai, registry riêng tư, managed identity, spending limit On và cảnh báo 10 USD/tháng. Startup từ 0 replica đo 4,462811 giây; xem bằng chứng và giới hạn theo [runbook](WEB_DEPLOYMENT_VI.md) | SV2 | TT | URL công khai chạy trước báo cáo tiến độ 1 |
 | B07 | **Đã merge qua PR #90 ngày 09/11/2026, D-70.** IB/I0, khai thác Train và review ledger đầy đủ; lexicon_v3 có hash; I0 Dev micro-F1 0,601036. [Bằng chứng](../reproducibility/insight/README.md) | SV2 | TT | Code/test, lexicon đã rà và điểm IB/I0 Dev đã có |
 | B08 | **Đã merge qua PR #90 ngày 09/11/2026.** TF-IDF + 30 LR; C=2, τ=0,3; Dev micro-F1 0,711554. [Bảng kết quả](../reproducibility/metrics/insight_dev.json) | SV2 | TT | Bảng pair/aspect F1, chín cấu hình, Train-only và convergence đã kiểm |
 | B06 | **Đã chuẩn bị [bản nháp](progress/PROGRESS_WEEK6_VI.md); chưa ghi nhận đã nộp.** Báo cáo tiến độ 1 (DELIVERABLES §3) | SV1+SV2 | TT | Đã nộp |
@@ -157,7 +157,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | R02 | Hoàn thiện `/explain` và trang Mô hình | SV2 | MT | Test API + E2E xanh |
 | R10 | `/batch` và trang Hàng loạt | SV2 | MR | Test API xanh |
 | R03 | Dockerfile (Python 3.11, JRE 17, VnCoreNLP đã kiểm hash, chạy non-root) | SV2 | TT | `docker run` local, `/readyz` = 200 |
-| R04 | Deploy Cloud Run (2 vCPU, 4 GiB, timeout 180 s, max 2 instance), cảnh báo ngân sách; nếu không có thẻ thanh toán thì dùng nơi chạy dự phòng trong SYSTEM_SPEC §9.2 | SV2 | TT | URL công khai chạy |
+| R04 | Deploy Azure Container Apps theo D-93 và SYSTEM_SPEC §9.2; 2 vCPU, 4 GiB, tối đa 2 replica, cảnh báo ngân sách và giữ spending limit; kiểm riêng giới hạn ingress | SV2 | TT | URL công khai chạy |
 | R05 | Load test (cả `/product/analyze` 50 review), đo p50/p95, cold start, bộ nhớ | SV2 | TT | `reproducibility/release.md` |
 | R06 | Quét secret/dữ liệu trên repo và image | SV1 | TT | Không phát hiện |
 | R07 | Quay video demo dự phòng | SV1+SV2 | TT | Video theo kịch bản DELIVERABLES §6 |

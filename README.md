@@ -64,7 +64,7 @@ The grade depends on how the team executes this plan. The table shows what each 
 6. **An in-domain check is necessary.** UIT-ViSD4SA is smartphone feedback from one retailer. VietTrust analyzes marketplace reviews. VietTrust-Eval adds aspect labels to all 386 Train reviews of 40 sampled "Điện Thoai - Máy Tính" products. These reviews also have ViSpamReviews spam labels, so they are an oracle for the end-to-end study. A three-way product-match label and VietTrust-Swap test the product-match gate. VietTrust-Swap pairs each review again with a different product of its subset (seed 2027).
 7. **Some products share one description.** A Tiki boilerplate text describes 19 products. Thus, product-group cross-validation puts products that share a description into one group (1,637 groups for 1,684 Train products). Without these groups, the same description occurs in the training rows and in the scoring rows of a description-reading model.
 8. **A stronger backbone than PhoBERT is likely available.** With its own protocol, the ViSoBERT paper (EMNLP 2023) reports a four-class macro-F1 on ViSpamReviews of 79.06 for ViSoBERT and 76.18 for PhoBERT-base. ViSoBERT is pre-trained on Vietnamese social-media text. BamiBERT (2026) reports 78.20. Thus, VietTrust screens the three backbones on its own folds before it builds M5.
-9. **Free Hugging Face Docker Spaces are not available for new accounts.** Since 2026, a paid plan is necessary to create Docker or Gradio Spaces (official docs). Thus, the default deployment target is a portable container on Google Cloud Run.
+9. **Free Hugging Face Docker Spaces are not available for new accounts.** Since 2026, a paid plan is necessary to create Docker or Gradio Spaces (official docs). Minh selected Azure Container Apps with Azure for Students for the demo (D-93). SYSTEM_SPEC §9.2 permits this alternative.
 
 For details and evidence, refer to [DATA_SPEC](docs/DATA_SPEC.md), [REFERENCES](docs/REFERENCES.md), [reproducibility/DATA_FACTS.json](reproducibility/DATA_FACTS.json), [reproducibility/INSIGHT_DATA_FACTS.json](reproducibility/INSIGHT_DATA_FACTS.json) and the Vietnamese audit of the previous design ([docs/history/REVIEW_v2.0.0_VI.md](docs/history/REVIEW_v2.0.0_VI.md)).
 
@@ -88,7 +88,7 @@ For Huy's Windows setup, use [the Vietnamese Label Studio quick-start guide (VS 
 | [`docs/DELIVERABLES.md`](docs/DELIVERABLES.md) | The five submission items, report and slide outlines, demo script, rubric checklist (Vietnamese) |
 | [`docs/REFERENCES.md`](docs/REFERENCES.md) | Sources and the verification ledger |
 | [`docs/proposal/`](docs/proposal/README.md) | Week-3 project proposal in Vietnamese and English: LaTeX source (FIT-HCMUS template) and PDFs |
-| [`docs/reports/data_report/`](docs/reports/data_report/README.md) | English Data report for `docs/course/ml-data.pdf`: pinned instructor template, source, Train statistics, PDF and rebuildable ZIP. Repository evidence is indexed in the source README. The current report includes completed dev adjudication (D-93). Local verification does not confirm submission or a project gate |
+| [`docs/reports/data_report/`](docs/reports/data_report/README.md) | English Data report for `docs/course/ml-data.pdf`: pinned instructor template, source, Train statistics, PDF and rebuildable ZIP. Repository evidence is indexed in the source README. The current report includes completed dev adjudication (D-95). Local verification does not confirm submission or a project gate |
 | [`docs/course/course_requirements.pdf`](docs/course/course_requirements.pdf) | Course brief from the instructor |
 | [`docs/annotation/`](docs/annotation/HUONG_DAN_GAN_NHAN.md) | VietTrust-Eval annotation guideline (Vietnamese): aspects, polarities, spans, product match, swap pass, blind procedure, file format |
 | [`docs/history/`](docs/history/MERGE_v3.0.0_VI.md) | How the team merged the VietTrust idea in v3.0.0, how the team integrated the product-match addendum in v3.1.0 ([ADDENDUM_v3.1.0_VI.md](docs/history/ADDENDUM_v3.1.0_VI.md)), the audit of v1.3.0 and the v2.0.0 changes (Vietnamese) |
@@ -125,7 +125,7 @@ Reading order for humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTE
 
 ## Technology decisions
 
-Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM · `vinai/phobert-base` (MIT), `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` (research and educational use) · VnCoreNLP RDRSegmenter through `py_vncorenlp` (Java, used by PhoBERT and the TF-IDF word branch) · FastAPI + static HTML/CSS/JS (no build step) · one Docker image · training on Kaggle GPU notebooks · deployment on Google Cloud Run (alternatives in SYSTEM_SPEC §9).
+Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM · `vinai/phobert-base` (MIT), `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` (research and educational use) · VnCoreNLP RDRSegmenter through `py_vncorenlp` (Java, used by PhoBERT and the TF-IDF word branch) · FastAPI + static HTML/CSS/JS (no build step) · one Docker image · training on Kaggle GPU notebooks · deployment on Azure Container Apps under D-93 (hosting options in SYSTEM_SPEC §9).
 
 ## Repository layout
 
@@ -169,11 +169,17 @@ Before you close a task or start another task or week, follow the [documentation
 
 ## Run the local B04 M1 API on PowerShell
 
+The B05 trial UI is now served by this API. Open `/review.html` or `/about.html`.
+The trial redirects `/` to `/review.html`. Use the [web and deployment guide](docs/WEB_DEPLOYMENT_VI.md)
+for the private Docker context and Azure deployment preparation. [Trial evidence](reproducibility/release.md)
+records Minh's manual local-UI acceptance and the passing Linux container smoke.
+The [Azure demo](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/review.html) passed public HTTP and real-model smoke checks. This work does not close G1.
+
 Install the `serve` dependencies and keep the private M1 handoff outside Git. From the repository root, start one uvicorn process:
 
 ```powershell
 $env:VIETTRUST_BUNDLE = (Resolve-Path "models/m1_c_none_d82").Path
-.venv\Scripts\python.exe -m uvicorn --factory reviewtrust.serving.app:create_app --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers --log-config configs/serving/logging_v1.yaml
+.venv\Scripts\python.exe -m uvicorn --app-dir src --factory reviewtrust.serving.app:create_app --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers --log-config configs/serving/logging_v1.yaml
 ```
 
 Use another PowerShell terminal to check the four routes. The example review is team-written:

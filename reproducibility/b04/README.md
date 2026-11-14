@@ -6,6 +6,8 @@ B04 triển khai API kiểm tra một review bằng M1 theo ngoại lệ G1 tron
 
 [Biên bản rà soát bàn giao Goal 3 ngày 14/11](HANDOFF_REVIEW_VI.md) đối chiếu yêu cầu, ghi lỗi log đã sửa, giới hạn còn lại và giao diện cho B05. Các snapshot kiểm cũ bên dưới giữ phạm vi theo ngày.
 
+**Cập nhật sau snapshot:** checkout Goal 4 bắt đầu từ merge PR #94 (`92c13fe`). [Hồ sơ thử B05/B11](../release.md) ghi web và tích hợp local mới; không sửa số kiểm lịch sử bên dưới.
+
 ## C_none hiện hành — 14/11/2026
 
 Theo yêu cầu của Minh và [D-90](../decisions.md#d-90--select-the-d-82-c-none-bundle-for-the-local-b04-api), API mặc định chọn `models/m1_c_none_d82`. [Cấu hình](../../configs/serving/model_v1.yaml) chọn đường dẫn; factory argument có ưu tiên cao hơn biến `VIETTRUST_BUNDLE`, rồi mới đến cấu hình mặc định. Không fallback khi lựa chọn lỗi.
@@ -68,7 +70,7 @@ Làm theo [README mục Run the local B04 M1 API on PowerShell](../../README.md#
 
 - Đối chiếu GitHub ngày 14/11: PR #94 đã merge tại `92c13fe`; các kiểm PR `test` và `validate` đều thành công. Hồ sơ tích hợp bên dưới giữ diễn biến trước merge.
 - Graceful shutdown chờ worker native kết thúc. Python không thể dừng an toàn thread Java; nếu JVM treo vĩnh viễn, host hoặc người vận hành phải dừng tiến trình. D-89 ghi đánh đổi này. Không đóng segmenter trong lúc worker còn dùng nó.
-- B05 frontend và B11 Docker/Cloud Run chưa triển khai. Chưa có URL công khai.
+- B05 có frontend, smoke thật và xác nhận QA local của Minh. B11 đã deploy Azure và có URL công khai theo hồ sơ PR #95 đã merge. Xem [hồ sơ thử](../release.md).
 - M1 không dùng description/category. API cảnh báo rõ khi request gửi context.
 - Không có giải thích từ, batch hoặc product report trong phạm vi này.
 - G0/G1 chưa được nhóm xác nhận. Bước tiếp theo được phép trong nhánh ứng dụng là B05 hoặc B11; các gate khoa học giữ nguyên.

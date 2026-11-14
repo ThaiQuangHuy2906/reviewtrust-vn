@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-14",
+  "source_commit": "92c13fe",
+  "branch": "feature/review-web-cloud-run",
+  "local_only": true,
+  "ruff": {
+    "passed": true,
+    "command": ".venv/Scripts/ruff.exe check ."
+  },
+  "mypy": {
+    "passed": true,
+    "source_files": 85,
+    "command": ".venv/Scripts/mypy.exe src"
+  },
+  "pytest": {
+    "passed": 541,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "duration_seconds": 165.99,
+    "exit_code": 0,
+    "command": ".venv/Scripts/pytest.exe -q",
+    "known_diagnostic": "Windows PyJNIus access violation diagnostic appeared; suite completed with exit code 0"
+  },
+  "frontend": {
+    "passed": 10,
+    "failed": 0,
+    "command": "node --test tests/web/contract.test.mjs tests/web/controller.test.mjs",
+    "real_browser": false
+  },
+  "documentation": {
+    "passed": 954,
+    "failed": 0,
+    "tracked_markdown_reviewed": 64,
+    "review": "DOC_REVIEW.md"
+  },
+  "real_model_smoke": "local_model_smoke.json",
+  "real_http_smoke": "local_http_smoke.json",
+  "staged_context_smoke": "local_staged_smoke.json",
+  "browser": "pending: browser skill returned no browser; available browser list empty",
+  "docker": "pending: unavailable in PATH and checked default location",
+  "cloud_run": "pending: gcloud unavailable; deployment identity and budget not selected",
+  "ci": "not run for these local changes",
+  "pushed": false,
+  "group_gates_closed": [],
+  "handoff_scan": {
+    "new_files": 25,
+    "new_data_model_or_image_files": 0,
+    "new_private_paths": 0,
+    "private_key_or_token_pattern_hits": 0,
+    "scope": "changed/new text and file names; not full gitleaks or image scan"
+  },
+  "final_diff_check": "passed"
+}

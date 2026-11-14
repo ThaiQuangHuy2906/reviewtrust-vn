@@ -1,0 +1,193 @@
+{
+  "version": "b11_azure_deployment_v1",
+  "recorded_at_utc": "2026-11-14T09:35:56.700168+00:00",
+  "subscription": {
+    "quotaId": "AzureForStudents_2018-01-01",
+    "spendingLimit": "On",
+    "state": "Enabled"
+  },
+  "subscription_id": "cf34d9af-681d-49aa-97a2-022b0720bd89",
+  "resource_group": "rg-viettrust-demo",
+  "region": "malaysiawest",
+  "azure_cli_version": "2.92.0",
+  "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+  "app": {
+    "identityType": "UserAssigned",
+    "ingress": {
+      "additionalPortMappings": null,
+      "allowInsecure": false,
+      "clientCertificateMode": null,
+      "corsPolicy": null,
+      "customDomains": null,
+      "exposedPort": null,
+      "external": true,
+      "fqdn": "viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+      "ipSecurityRestrictions": null,
+      "stickySessions": null,
+      "targetPort": 8080,
+      "traffic": null,
+      "transport": "Http"
+    },
+    "registries": [
+      {
+        "identity": "/subscriptions/cf34d9af-681d-49aa-97a2-022b0720bd89/resourceGroups/rg-viettrust-demo/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-viettrust-pull",
+        "server": "viettrustminhcf34d9af.azurecr.io"
+      }
+    ],
+    "revision": "viettrust-demo--latest",
+    "state": "Succeeded",
+    "template": {
+      "containers": [
+        {
+          "env": [
+            {
+              "name": "PORT",
+              "value": "8080"
+            }
+          ],
+          "image": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec",
+          "name": "viettrust",
+          "probes": [
+            {
+              "failureThreshold": 12,
+              "httpGet": {
+                "path": "/readyz",
+                "port": 8080
+              },
+              "periodSeconds": 10,
+              "timeoutSeconds": 3,
+              "type": "Startup"
+            },
+            {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/readyz",
+                "port": 8080
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 3,
+              "type": "Readiness"
+            },
+            {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/healthz",
+                "port": 8080
+              },
+              "periodSeconds": 30,
+              "timeoutSeconds": 3,
+              "type": "Liveness"
+            }
+          ],
+          "resources": {
+            "cpu": 2,
+            "ephemeralStorage": "8Gi",
+            "memory": "4Gi"
+          }
+        }
+      ],
+      "initContainers": null,
+      "revisionSuffix": null,
+      "scale": {
+        "cooldownPeriod": null,
+        "maxReplicas": 2,
+        "minReplicas": 0,
+        "pollingInterval": null,
+        "rules": [
+          {
+            "http": {
+              "metadata": {
+                "concurrentRequests": "2"
+              }
+            },
+            "name": "http"
+          }
+        ]
+      },
+      "serviceBinds": null,
+      "terminationGracePeriodSeconds": null,
+      "volumes": null
+    }
+  },
+  "registry": {
+    "adminEnabled": false,
+    "anonymousPull": false,
+    "loginServer": "viettrustminhcf34d9af.azurecr.io",
+    "name": "viettrustminhcf34d9af",
+    "sku": "Basic",
+    "state": "Succeeded"
+  },
+  "budget": {
+    "amount": 10.0,
+    "name": "viettrust-demo-monthly",
+    "notifications": {
+      "actual100": {
+        "contactEmails": [],
+        "contactGroups": [],
+        "contactRoles": [
+          "Owner"
+        ],
+        "enabled": true,
+        "operator": "GreaterThanOrEqualTo",
+        "threshold": 100.0,
+        "thresholdType": "Actual"
+      },
+      "actual80": {
+        "contactEmails": [],
+        "contactGroups": [],
+        "contactRoles": [
+          "Owner"
+        ],
+        "enabled": true,
+        "operator": "GreaterThanOrEqualTo",
+        "threshold": 80.0,
+        "thresholdType": "Actual"
+      },
+      "forecast100": {
+        "contactEmails": [],
+        "contactGroups": [],
+        "contactRoles": [
+          "Owner"
+        ],
+        "enabled": true,
+        "operator": "GreaterThanOrEqualTo",
+        "threshold": 100.0,
+        "thresholdType": "Forecasted"
+      }
+    },
+    "timeGrain": "Monthly",
+    "timePeriod": {
+      "endDate": "2027-11-01T00:00:00Z",
+      "startDate": "2026-11-01T00:00:00Z"
+    }
+  },
+  "registry_digest": "sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec",
+  "bundle_id": "e5ca048cedfb",
+  "model_id": "M1_experimental",
+  "source_commit": "92c13fe",
+  "source_worktree_uncommitted": true,
+  "image_rebuilt_for_azure": false,
+  "cloud_cold_start_seconds": 4.462811,
+  "browser_layout_verified": false,
+  "prediction_values_saved": false,
+  "credit_balance_verified": false,
+  "credit_expiration_verified": false,
+  "observed_platform_restrictions": [
+    "ExpressRevisionSuffixNotSupported; Azure generated revision name"
+  ],
+  "corrected_requests": [
+    "Log destination string none rejected; REST null accepted",
+    "Explicit revisionSuffix rejected; omitted and Azure generated latest"
+  ],
+  "budget_request_note": "PUT process waited after server applied budget; interrupted locally. Independent GET verified persisted budget and enabled notifications.",
+  "pricing_snapshot_usd": {
+    "registry_basic_per_day": 0.1666,
+    "active_vcpu_per_second": 2.8e-05,
+    "active_gib_per_second": 4e-06,
+    "source": "https://prices.azure.com/api/retail/prices",
+    "before_free_allowance": true,
+    "not_an_actual_bill": true
+  },
+  "cloud_cold_start_evidence": "azure_cold_start.json",
+  "cloud_cold_start_scope": "One external readiness request after zero replicas; includes networking and platform startup."
+}

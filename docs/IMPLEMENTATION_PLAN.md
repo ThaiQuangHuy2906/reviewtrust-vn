@@ -8,11 +8,11 @@
 [Hướng dẫn Week 7](WEEK7_HUY_VI.md) ghi cách dùng D07/N03 hiện có.
 Các bước bên dưới mô tả phạm vi triển khai, không chứng minh task đã hoàn thành.
 
-B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 đã merge qua PR #94 ngày 14/11 tại `92c13fe`; các kiểm PR xanh. Phần web/Cloud Run và xác nhận nộp B06 còn chờ. D-77 ghi tích hợp hai nhánh và giữ nguyên giao thức khoa học.
+B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 có merge PR #94 trong checkout. Minh đã xác nhận QA B05 local; B11 có build/run Docker Linux qua smoke model thật. Azure Container Apps đã deploy theo D-93; HTTP/model thật qua theo [hồ sơ thử](../reproducibility/release.md). Xác nhận nộp B06 còn chờ. Giao thức khoa học giữ nguyên.
 
 [README Data report](reports/data_report/README.md) giữ bảng đối chiếu đề
 `docs/course/ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh
-facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo. PDF và ZIP source đặt cùng nguồn trong `docs/reports/data_report/`; build tạm ở `tmp/`. Export calib SV2 nhận ngày 14/11 khớp A03. Bốn tệp dev nhận bổ sung đã kiểm đủ 84/168/10; A04 đã hoàn tất sau xác nhận thống nhất dùng SV1 và kiểm bộ adjudicated (D-93).
+facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo. PDF và ZIP source đặt cùng nguồn trong `docs/reports/data_report/`; build tạm ở `tmp/`. Export calib SV2 nhận ngày 14/11 khớp A03. Bốn tệp dev nhận bổ sung đã kiểm đủ 84/168/10; A04 đã hoàn tất sau xác nhận thống nhất dùng SV1 và kiểm bộ adjudicated (D-95).
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 
@@ -34,13 +34,13 @@ Lịch theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầ
 |---|---|---|---|
 | 4 | 19–24/10 | G0 bắt đầu | Repo có khung code và CI; dữ liệu tải và kiểm hash; kiểm tra điều khoản sàn; công cụ gán nhãn chạy được |
 | 5 | 26–31/10 | Chuẩn bị G0 | Bộ nạp dữ liệu, nhóm sản phẩm, 4 fold manifest đã chốt hash; bắt đầu B01; chốt D-38; kiểm công cụ Label Studio và tài khoản Kaggle |
-| 6 | 02–07/11 | **G0 dữ liệu**, **G1 baseline** · báo cáo tiến độ 1 | M0–M3, M1c, IB/I0/I1 có bảng; API + trang Kiểm tra một review chạy M1 trên Cloud Run; đo thời gian ba xương sống |
+| 6 | 02–07/11 | **G0 dữ liệu**, **G1 baseline** · báo cáo tiến độ 1 | M0–M3, M1c, IB/I0/I1 có bảng; API + trang Kiểm tra một review chạy M1 trên Azure Container Apps; đo thời gian ba xương sống |
 | 7 | 09–14/11 | — | Vòng chọn xương sống xong, có `B*`; I2 chọn xương sống; tập dev VietTrust-Eval gán nhãn xong; module định tuyến, MatchGate, tổng hợp qua fixture |
 | 8 | 16–21/11 | **G2a** (`insight-freeze`, trước 21/11) | Trang Phân tích sản phẩm chạy M1 + I0; ReviewInsight runtime, MatchGate, quy tắc đã chốt; bắt đầu gán nhãn tập test |
 | 9 | 23–28/11 | — | M4/M5 đủ hai chế độ CV và ba seed; đối chứng mô tả xáo; robustness đã đóng băng |
 | 10 | 30/11–05/12 | **G2** (`design-freeze`) · báo cáo tiến độ 2 | Quyết định promote M5; bản ghi freeze; tập test VietTrust-Eval gán nhãn xong |
 | 11 | 07–12/12 | **G3**, **G4** | Huấn luyện lại toàn Train; hiệu chỉnh trên Dev; **sự kiện Test duy nhất**; bảng kết quả cuối |
-| 12 | 14–19/12 | Tuần dự trữ · chuẩn bị G5 | Phân tích lỗi; bundle, Docker, Cloud Run, load test, video demo dự phòng |
+| 12 | 14–19/12 | Tuần dự trữ · chuẩn bị G5 | Phân tích lỗi; bundle, Docker, Azure Container Apps, load test, video demo dự phòng |
 | 13–14 | 21/12/2026–02/01/2027 | **G5 phát hành** · nộp | Báo cáo, slide, demo, năm sản phẩm nộp |
 
 Hai nhánh chạy song song từ tuần 4: **SV1** lo dữ liệu ViSpamReviews và ReviewGuard; **SV2** lo khung repo, tiền xử lý, ReviewInsight, quy tắc, ứng dụng, dữ liệu mới. Cả hai cùng gán nhãn. Ai viết thì người kia nên review pull request khi có thể; review không bắt buộc (CONTRIBUTING §2).
@@ -152,11 +152,12 @@ G1; N03 vẫn chờ G1, theo PROJECT_SPEC §10.
 5. Xem hạn mức GPU tuần trong trang tài khoản (thường khoảng 30 giờ, Kaggle không công bố số cố định; REFERENCES V12). Mỗi phiên tối đa 12 giờ, nên mọi run phải lưu checkpoint mỗi epoch và chạy tiếp được.
 6. `/kaggle/working` **không còn** khi mở phiên mới. Muốn chạy tiếp một run bị ngắt: bấm "Save Version" để lưu output, rồi ở phiên sau thêm phiên bản output đó làm **input** và trỏ thư mục checkpoint vào đó. Chỉ giữ checkpoint **cuối** và **tốt nhất** của mỗi run để không đầy ổ đĩa (khoảng 20 GB).
 
-### 3.3 Google Cloud (triển khai)
+### 3.3 Azure for Students (triển khai, D-93)
 
-1. SV2 tạo project Google Cloud, bật billing (cần thẻ; có thể dùng thẻ ảo hoặc tín dụng sinh viên), **đặt cảnh báo ngân sách** ngay (ví dụ 5 USD).
-2. Bật Cloud Run, Artifact Registry, Cloud Build. Cài Google Cloud CLI trên máy.
-3. Nếu không có thẻ: dùng phương án dự phòng trong SYSTEM_SPEC §9.2 (Azure for Students hoặc chạy local + video) và ghi quyết định ngay tuần 4, không đợi đến tuần 12.
+1. Minh đã xác nhận đăng ký Azure for Students với 100 USD. Subscription đã được công cụ xác minh Enabled và spending limit On. Số dư và hạn dùng tín dụng còn chờ kiểm; 100 USD là mức Minh báo lúc đăng ký.
+2. Dùng Azure Container Apps theo phương án được SYSTEM_SPEC §9.2 cho phép. Giữ spending limit; không nâng cấp sang gói trả tiền.
+3. Theo [runbook B11](WEB_DEPLOYMENT_VI.md) để đăng nhập, kiểm subscription/quota/vùng, chọn registry riêng tư và đặt cảnh báo ngân sách trước deploy.
+4. Giữ Docker local và video làm phương án dự phòng. Chưa có URL thì chưa đóng B11.
 
 ### 3.4 Quy ước thư mục không đưa lên Git
 
@@ -577,12 +578,18 @@ Test bằng FastAPI TestClient và một bundle giả nhỏ tạo trong test. Kh
 
 #### B05 · Trang Kiểm tra một review và Giới thiệu · SV2 · TT
 
+**14/11/2026, D-92:** đã có hai trang và test logic/DOM, tích hợp model C_none thật. Minh đã xác nhận tự kiểm web local thấy ổn và cho tiếp tục B11. Đây là nghiệm thu local của người dùng, không phải kết quả browser tự động; thiết bị/browser cụ thể chưa ghi. Lệnh local và routing tạm `/` → `/review.html` ở [hướng dẫn web](WEB_DEPLOYMENT_VI.md).
+
 `web/review.html`, `web/about.html`, `web/css/`, `web/js/` theo SYSTEM_SPEC §5.1–§5.3: thẻ kết quả, bốn xác suất dạng thanh ngang có số phần trăm, `MIXED_EVIDENCE` màu hổ phách, câu miễn trừ, trạng thái tải/lỗi/giới hạn tốc độ/chưa sẵn sàng bằng tiếng Việt, hiển thị văn bản bằng `textContent`, dùng được ở bề rộng 360 px. Không dùng CDN; không có bước build.
 
-#### B11 · Triển khai thử sớm lên Cloud Run · SV2 · TT
+#### B11 · Triển khai thử sớm lên Azure · SV2 · TT
+
+**D-93, hiện hành:** Minh chọn Azure thay Google Cloud sau khi xác nhận đăng ký Azure for Students với 100 USD. Đã xác minh subscription Enabled, spending limit On, policy vùng và quota; deploy Malaysia West, HTTP/model thật qua. Cảnh báo 10 USD/tháng đã ghi. Startup từ 0 replica đo 4,462811 giây; phạm vi B05/B11 đã có bằng chứng, bàn giao Git và gate giữ riêng theo hồ sơ thử.
+
+**Snapshot 14/11/2026, D-92:** đã cài Docker Desktop/Google Cloud CLI, build và smoke container Linux với model thật. Đã sửa `JAVA_HOME` cho JRE 17 và bổ sung pin phụ thuộc gián tiếp từ lock gốc. Chưa deploy vì Minh chọn đăng nhập cloud sau; đích và ngân sách chưa được chọn. Dùng [runbook B11](WEB_DEPLOYMENT_VI.md) và [release smoke](../reproducibility/release.md) cho lệnh/bằng chứng hiện hành. Giữ nguyên artifact nguồn.
 
 1. `Dockerfile` tạm: `python:3.11-slim-bookworm` ghim theo digest, `openjdk-17-jre-headless` (SYSTEM_SPEC §9.1), VnCoreNLP tải theo commit cố định và kiểm hash, cài package, chép bundle M1 vào ảnh, chạy non-root, cổng `$PORT`.
-2. Build và deploy: `gcloud run deploy <tên-dịch-vụ> --image <ảnh> --region <vùng> --cpu 2 --memory 4Gi --concurrency 2 --timeout 180 --min-instances 0 --max-instances 2 --allow-unauthenticated` (thiếu `--allow-unauthenticated` thì người ngoài không mở được trang; mặc định concurrency của Cloud Run là 80, phải đặt 2 theo SYSTEM_SPEC §9.2); bật cảnh báo ngân sách nếu chưa bật.
+2. Theo D-93, deploy cùng image lên Azure Container Apps theo [runbook B11](WEB_DEPLOYMENT_VI.md). Kiểm subscription/quota trước; dùng 2 vCPU, 4 GiB, min 0/max 2 replica, ingress HTTPS công khai và readiness. Ngưỡng HTTP scaling không phải giới hạn concurrency; kiểm giới hạn ingress theo runbook. Giữ spending limit và đặt cảnh báo ngân sách.
 3. Ghi URL, digest ảnh, thời gian khởi động lạnh đo được vào `reproducibility/release.md` (mục "smoke").
 
 **Xong khi:** URL công khai trả lời `/readyz` = 200 và trang Kiểm tra một review chạy. Các lỗi về Java, bộ nhớ, thanh toán phải lộ ra **bây giờ**, không phải tuần 12.
@@ -658,7 +665,7 @@ Tổng phải nằm trong ngân sách GPU đã xác nhận cho 6 tuần (tuần 
 
 #### A04 · Gán nhãn tập dev VietTrust-Eval · SV1 + SV2 · TT (tuần 6–7)
 
-**Đối chiếu 14/11:** đã nhận và kiểm hai lượt SV1/SV2, tính [agreement dev](../reproducibility/agreement/dev_20261114.json) trước thống nhất. Sau đó Huy xác nhận hai người thống nhất dùng bộ SV1. Đã lưu riêng và kiểm bộ adjudicated; A04 hoàn tất theo [D-93 và hồ sơ](../reproducibility/agreement/dev_adjudication_20261114.json).
+**Đối chiếu 14/11:** đã nhận và kiểm hai lượt SV1/SV2, tính [agreement dev](../reproducibility/agreement/dev_20261114.json) trước thống nhất. Sau đó Huy xác nhận hai người thống nhất dùng bộ SV1. Đã lưu riêng và kiểm bộ adjudicated; A04 hoàn tất theo [D-95 và hồ sơ](../reproducibility/agreement/dev_adjudication_20261114.json).
 
 84 review (lượt khía cạnh), loại sản phẩm của 10 sản phẩm, 168 mục khớp sản phẩm (84 tự nhiên + 84 ghép chéo, trộn lẫn). Hai người làm độc lập, **không xem nhãn spam, dự đoán hay nhãn của nhau**; tính κ theo DATA_SPEC §14.3 bước 5 và lưu bằng chứng trong `reproducibility/agreement.md`; thống nhất từng chỗ khác nhau; lưu `dev.adjudicated.jsonl`. CLI `scripts/agreement.py` hiện chỉ hỗ trợ calib. Ước tính khoảng 1,5 giờ mỗi người cho hai lượt.
 
@@ -733,7 +740,7 @@ Viết tests/test_endtoend.py chỉ với sản phẩm giả tự viết, đủ 
 
 #### A04 · (tiếp) xong tập dev
 
-Đã hoàn tất ngày 14/11 theo D-93: agreement trước thống nhất và bộ adjudicated được dẫn trong `reproducibility/agreement.md`.
+Đã hoàn tất ngày 14/11 theo D-95: agreement trước thống nhất và bộ adjudicated được dẫn trong `reproducibility/agreement.md`.
 
 #### D11 · Thu thập VietTrust-Live · SV2 · MT — đã xong (23/10/2026): 16 sản phẩm, 178 review (DATA_SPEC §15.6)
 
@@ -832,7 +839,7 @@ Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt 
 
 #### Chuẩn bị song song cho tuần 11–12 (SV2)
 
-- R03: viết `Dockerfile` chính thức (khác bản tạm của B11 ở chỗ chép bundle thật và chạy `scripts/smoke_test.py`).
+- R03: hoàn thiện `Dockerfile` chính thức với bundle đã đánh giá theo G5 và chạy `scripts/smoke_test.py`. Bản thử B11 đã chép bundle M1 thật nhưng chưa phải bundle phát hành.
 - R01: viết `scripts/build_bundle.py` và chạy thử với **bundle giả** (trọng số ngẫu nhiên) để kiểm cấu trúc, hash, `bundle_id`.
 - R02, R08: hoàn thiện `/explain`, trang Mô hình và dashboard với mô hình tạm.
 
@@ -954,7 +961,7 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 
 1. R01: `python scripts/build_bundle.py --out models/bundles/<ngày>` → kiểm `bundle_id`, `card.json` khớp bảng Test.
 2. R03: build ảnh từ commit có tag (`git tag -a release-1 ...`), chạy local: `/readyz` = 200; chạy `scripts/smoke_test.py` (xác suất CPU của bundle khớp xác suất fp32 đã lưu ở sự kiện Test trên một mẫu nhỏ riêng tư, sai lệch tuyệt đối ≤ 1e-4, cùng argmax — SYSTEM_SPEC §8) và test Playwright.
-3. R04: đẩy ảnh lên Artifact Registry riêng tư, deploy Cloud Run bằng đúng lệnh ở B11 (2 vCPU, 4 GiB, `--concurrency 2`, `--timeout 180`, min 0, max 2, `--allow-unauthenticated`).
+3. R04: đẩy ảnh lên registry riêng tư, deploy Azure Container Apps theo B11/D-93 và runbook hiện hành. Chỉ dùng bundle phát hành đã đánh giá; đo lại hiệu năng theo SYSTEM_SPEC §7.
 4. R05: load test (ví dụ `locust`, 5 phút, 2 người dùng đồng thời, gồm `/product/analyze` 50 review); ghi p50/p95, khởi động lạnh, RSS đỉnh vào `reproducibility/release.md`.
 5. Kiểm footer giao diện hiện đúng `bundle_id` của bundle đã đánh giá.
 6. R06: quét secret và dữ liệu trên repo và danh sách tệp trong ảnh (`gitleaks` hoặc tương đương, cộng kiểm không có CSV/JSONL/trọng số trong Git); `pip-audit`.
@@ -968,7 +975,7 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 | Khi nào | Tín hiệu | Hành động | Ghi ở đâu |
 |---|---|---|---|
 | Tuần 4–5 | Dữ liệu lệch hash hoặc số | Dừng, không huấn luyện; tìm nguyên nhân (sai commit, giải nén lẫn `__MACOSX`) | `decisions.md` |
-| Tuần 4 | Không có thẻ cho Google Cloud | Chọn nơi chạy dự phòng SYSTEM_SPEC §9.2 ngay | `decisions.md` |
+| Tuần 4 | Không kích hoạt được tín dụng sinh viên | Chọn nơi chạy dự phòng SYSTEM_SPEC §9.2 ngay | `decisions.md` |
 | Tuần 4–6 | D10: sàn không cho phép | Bỏ D11, A06, R09; RQ3c "không kiểm tra được"; demo bằng sản phẩm tự viết | `decisions.md`, ROADMAP |
 | Tuần 6 (A03) | Pair F1 vòng hiệu chỉnh < 0,7 | Thảo luận, làm thêm một vòng; vẫn thấp thì báo cáo trung thực như mốc tham chiếu | `agreement.md` |
 | Tuần 6 | Tổng giờ GPU ước tính vượt hạn mức | Cắt theo thứ tự ML_SPEC §7.5 và §16.7; dùng hạn mức của cả hai tài khoản | `decisions.md` |
@@ -977,7 +984,7 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 | Tuần 10 | M5 không đạt quy tắc promote | Ứng dụng chạy M4; M5 vẫn được đánh giá ở Test; trả lời RQ1 trung thực | `decisions.md` |
 | Tuần 10 | Gán nhãn test chưa xong | Dời **toàn bộ** sự kiện Test (E03–E09) sang đầu tuần 12 để vẫn là **một** sự kiện duy nhất (AGENTS quy tắc 10), không tách riêng phần nào; **không** rút ngắn bằng cách bỏ người gán thứ hai | `decisions.md` |
 | Tuần 8–10 | Đo ở N15/N10 thấy vượt ngân sách bộ nhớ/độ trễ | Quyết định **trước G2**: không dùng I2 mà dùng mô hình `simple` của ML_SPEC §16.6 (I1 hoặc I0); không cắt văn bản thêm | `decisions.md` |
-| Tuần 12 | Sau Test vẫn chậm trên Cloud Run | Chỉ tối ưu không đổi dự đoán (số luồng, giữ ấm, min-instances khi demo); lượng tử hóa/ONNX là **mô hình mới**, phải đánh giá lại (SYSTEM_SPEC §7), không thay lặng lẽ | `decisions.md` |
+| Tuần 12 | Sau Test vẫn chậm trên Azure | Chỉ tối ưu không đổi dự đoán (số luồng, giữ ấm, min-instances khi demo); lượng tử hóa/ONNX là **mô hình mới**, phải đánh giá lại (SYSTEM_SPEC §7), không thay lặng lẽ | `decisions.md` |
 | Bất kỳ | Thấy mình đã nhìn vào Dev/Test trước khi được phép | Dừng, ghi lại, coi tập đó đã bị dùng, mô tả trong báo cáo | `decisions.md` |
 
 ---
@@ -1023,7 +1030,7 @@ Chạy API B04 bằng [lệnh PowerShell đã kiểm trong README](../README.md#
 |---|---|---|---|---|
 | 4 (19–24/10) | D01, D13; D14 đã chạy theo phạm vi được yêu cầu | D08, D09, D10, D11 đã có bằng chứng thu thập | A01 | Dữ liệu, facts và manifest theo các bằng chứng có ngày trong ROADMAP; mã làm sớm được xử lý theo rollback |
 | 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
-| 6 (02–07/11) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Cloud Run |
+| 6 (02–07/11) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Azure công khai |
 | 7 (09–14/11) | N03 chọn xương sống; D07 nếu chưa xong | N13, N14, B09; B08 nếu chưa xong | B12; xong A04 | `B*` ghi trong `decisions.md`; test fixture xanh; κ tập dev |
 | 8 (16–21/11) | N04, N05 | B10, N15, N19 | N20 (tag `insight-freeze`); sau tag mới bắt đầu A05 | Tag `insight-freeze`; demo sản phẩm mẫu ra báo cáo |
 | 9 (23–28/11) | N06, N07, N08, N17, N18; N09, N16 nếu còn thời gian | Hỗ trợ chạy Kaggle; chuẩn bị bundle và Docker cho tuần 11–12 | A05 | Bảng M5 hai chế độ CV; đối chứng mô tả xáo có khoảng tin cậy |

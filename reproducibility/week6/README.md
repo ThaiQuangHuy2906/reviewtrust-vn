@@ -21,7 +21,7 @@
 
 ## Việc còn chờ
 
-- [ ] Minh hoàn tất B05 (web) và B11 (Cloud Run). B04 đã merge qua PR #94 ngày 14/11, các kiểm PR xanh; B07/B08 đã có bằng chứng merge.
+- [x] B11 đã có URL công khai trên Azure theo D-93, smoke HTTP/model thật qua; startup và giới hạn theo hồ sơ thử. B04 đã merge PR #94; B05 có xác nhận QA local, Goal 4 đã merge qua PR #95. B07/B08 đã có bằng chứng merge. [Hồ sơ thử](../release.md) giữ giới hạn nghiệm thu.
 - [ ] Nhóm nghiệm thu G0/G1 theo hợp đồng và hoàn tất việc nộp B06. Bằng chứng kỹ thuật G0 local không tự thay xác nhận nhóm.
 
 Các bước Huy cần làm nằm trong [hướng dẫn Week 6](../../docs/WEEK6_HUY_VI.md). [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) là đầu mối trạng thái; [báo cáo tiến độ](../../docs/progress/PROGRESS_WEEK6_VI.md) là bản nháp.

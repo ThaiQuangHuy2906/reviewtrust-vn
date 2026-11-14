@@ -171,7 +171,11 @@ and validation of the three private final files. Only their annotator field chan
 The report distinguishes agreement before adjudication from the final team decision.
 
 The current build, numerical review, page inspection, source-package check and repository
-checks are recorded in `reproducibility/data_report/adjudication_20261114.json`.
+checks are recorded in `reproducibility/data_report/publication_20261114.json`.
+The publication integrates main PR #95. Current identifiers are D-94 for report
+organization and D-95 for dev adjudication. Earlier report/adjudication snapshots
+retain D-92/D-93; D-96 records this mapping. The current provenance ledger uses
+Git blob bytes so hashes can be checked on Windows and Linux.
 Build and page-render intermediates belong in `tmp/`. Final PDF and source ZIP belong
 here. The assignment is in `docs/course/ml-data.pdf`.
 
@@ -182,6 +186,7 @@ Earlier records retain their original scope, paths and hashes:
 - `review_20261114.json`: earlier publication review, before this revision.
 - `evidence_20261113.json`: consulted-source ledger from that delivery.
 - `revision_20261114.json`: revision before the team confirmed dev adjudication.
+- `adjudication_20261114.json`: local verification before GitHub publication.
 - `evidence_20261114_pre_adjudication.json`: source ledger for that revision.
 
 The current `evidence_provenance.json` identifies the sources consulted for this revision.

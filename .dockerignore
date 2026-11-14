@@ -1,0 +1,31 @@
+# Allow-list for the private context created by prepare_container.py.
+# Building from the repository root fails because models/runtime is not present.
+**
+!Dockerfile
+!.dockerignore
+!requirements-serving.lock
+!runtime-manifest.json
+!src/
+!src/reviewtrust/
+!src/reviewtrust/**/
+!src/reviewtrust/**/*.py
+!src/reviewtrust/py.typed
+!configs/
+!configs/text/
+!configs/text/segmenter.yaml
+!configs/text/tone_v1.yaml
+!configs/serving/
+!configs/serving/model_v1.yaml
+!configs/serving/logging_v1.yaml
+!web/
+!web/**/
+!web/**/*.html
+!web/**/*.css
+!web/**/*.js
+!models/
+!models/runtime/
+!models/runtime/**
+!models/vncorenlp/
+!models/vncorenlp/**
+**/__pycache__
+**/*.pyc

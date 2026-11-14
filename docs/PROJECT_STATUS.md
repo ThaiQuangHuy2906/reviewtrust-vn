@@ -10,12 +10,13 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 
 ## 1. Kết quả và bằng chứng
 
-**API của Minh:** [PR #94](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/94) đã merge vào `main` ngày 14/11/2026, commit `92c13fe`; local HEAD khớp commit này trước lượt sửa báo cáo. Các kiểm `test` và `validate` trên PR đều thành công khi đối chiếu qua GitHub CLI. API C_none, bundle `e5ca048cedfb`, đã qua kiểm Java/parity trong [hồ sơ API](../reproducibility/b04/README.md). Chưa có bằng chứng frontend, URL triển khai hoặc nghiệm thu G1.
+**Ứng dụng của Minh:** checkout hiện hành có merge PR #94 tại `92c13fe`; không còn merge đang chờ. API C_none giữ bundle `e5ca048cedfb`. Web và triển khai Azure đã merge qua [PR #95](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/95) tại `23f85b0`; các kiểm PR thành công khi đối chiếu GitHub. Minh đã xác nhận QA web local; container Linux với model/Java thật đã qua smoke, non-root và readiness. Theo D-93, Minh chọn Azure Container Apps và xác nhận đăng ký Azure for Students với 100 USD. Azure Malaysia West đã deploy đúng image; web/API, readiness và model thật qua smoke 200. Spending limit On; cảnh báo 10 USD/tháng đã xác minh. [Hồ sơ thử](../reproducibility/release.md) phân biệt kiểm tự động, xác nhận thủ công và giới hạn. Deployment có bằng chứng cloud riêng; không suy ra CI hoặc G1 từ kiểm local.
 
-**Rà Data report ngày 14/11:** bản PDF và ZIP source nằm cùng LaTeX trong `docs/reports/data_report/`. Đã sửa cách trình bày theo góp ý của Minh và kiểm lại export calibration SV2. Các sửa đổi của lượt này là local, chưa commit/push. [Hồ sơ cập nhật sau adjudication](../reproducibility/data_report/adjudication_20261114.json) tách kết quả mới khỏi các snapshot cũ.
+**Rà Data report ngày 14/11:** bản PDF và ZIP source nằm cùng LaTeX trong `docs/reports/data_report/`. Đã sửa cách trình bày theo góp ý của Minh và kiểm lại export calibration SV2. Bản cập nhật được bàn giao trên nhánh `docs/data-report-dev-adjudication` theo yêu cầu push của Huy. [Hồ sơ bàn giao](../reproducibility/data_report/publication_20261114.json) tách kết quả mới khỏi các snapshot cũ.
 
 | Phần việc | Kết quả đã có | Bằng chứng và giới hạn |
 |---|---|---|
+| B05/B11 — Goal 4 của Minh | Minh xác nhận QA giao diện local. Docker Linux đã build/run, web/API thật và readiness 200; kiểm offline và bundle hỏng qua | [Hướng dẫn](WEB_DEPLOYMENT_VI.md), [smoke](../reproducibility/release.md). 542 test Python qua. Docker Desktop đã cài. Đã deploy Azure công khai theo D-93; subscription Enabled, spending limit On, cảnh báo 10 USD/tháng. [HTTP Azure](../reproducibility/b11/azure_http_smoke.json) qua; số đo startup theo hồ sơ thử |
 | Data report — sửa 14/11/2026 | Báo cáo tiếng Anh bằng LaTeX theo đề `docs/course/ml-data.pdf`, PDF và ZIP source tái biên dịch local | [Bản chính và kiểm tra](reports/data_report/README.md). README giữ truy vết bằng chứng nội bộ; EDA bổ sung chỉ dùng Train. A04 hoàn tất theo xác nhận riêng của nhóm và bộ nhãn đã kiểm; chưa xác nhận nộp hoặc G0/G1 |
 | Week 4–5 của Huy; D02, D03, D04 | Đã hoàn thành phạm vi được ghi nhận; Week 5 đã merge qua PR #85/#86 | [Hồ sơ Week 5](../reproducibility/week5/README.md); bốn fold và dữ liệu giữ nguyên hash |
 | D05 — tiền xử lý | Đã merge qua PR #89; cache trên máy Huy có 23.181 dòng, đúng hash | [Hồ sơ D05](../reproducibility/d05/README.md), [kiểm cache Huy](../reproducibility/week6/cache_validation.json) |
@@ -28,13 +29,13 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 | D-85 — GPU laptop | Môi trường CUDA riêng nhận RTX 3070 8 GB; M4 cả ba backbone qua batch 16/256 token; resume khớp chính xác | [Kết quả và giới hạn](LOCAL_GPU_VI.md), [số đo](../reproducibility/week7/local_gpu.json), [kiểm bảo toàn](../reproducibility/week7/local_gpu_validation.json). 18/21 probe đạt ngay; ba probe AMP có hồ sơ chẩn đoán riêng. Phạm vi D-85 là đầu vào tổng hợp |
 | D-86 — N02 trên laptop | Đủ năm job, một epoch mỗi job; tổng 22,41 phút. N03 42 fit × 10 epoch dự toán 10,33 giờ gồm 25% dự phòng | [Số đo](../reproducibility/week7/local_timing.json), [kiểm bảo toàn](../reproducibility/week7/local_timing_validation.json), [cách đọc](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86). Chưa xác nhận giờ máy khả dụng hoặc ngân sách toàn bộ Target; chưa chọn backbone |
 | A03 | Hai người đạt ngưỡng; Huy xác nhận đã thảo luận khác biệt. Export SV2 nhận 14/11 khớp đủ 50 nhãn và agreement cũ | [Agreement](../reproducibility/agreement.md), [kiểm tệp SV2](../reproducibility/agreement/calib_sv2_receipt_20261114.json). Đây là calib, không phải A04 dev |
-| A04 — hoàn tất 14/11 | Huy xác nhận hai người thống nhất dùng bộ SV1. Đã lưu riêng và kiểm đủ 84 aspect, 168 match, 10 type adjudicated | [Hồ sơ adjudication](../reproducibility/agreement/dev_adjudication_20261114.json), D-93. Giữ hai bộ độc lập và agreement trước thống nhất (κ match = 0,555351). `completed.eval_dev=true`; test và Live/Anchor còn chờ |
+| A04 — hoàn tất 14/11 | Huy xác nhận hai người thống nhất dùng bộ SV1. Đã lưu riêng và kiểm đủ 84 aspect, 168 match, 10 type adjudicated | [Hồ sơ adjudication](../reproducibility/agreement/dev_adjudication_20261114.json), D-95. Giữ hai bộ độc lập và agreement trước thống nhất (κ match = 0,555351). `completed.eval_dev=true`; test và Live/Anchor còn chờ |
 
 ## 2. Xác nhận của người dùng, Git và kiểm local
 
 Huy cho phép coi phần tích hợp C_none của Minh đã chốt trong phiên 13/11. Đây là
 xác nhận phạm vi tích hợp experimental. Nhận định chưa có mã API trong snapshot
-của Huy đã được bổ sung bằng commit API của Minh phía trên; frontend và URL công khai vẫn chưa có bằng chứng. Không suy ra G1 hoặc deployment.
+của Huy đã được bổ sung bằng API merge PR #94. Goal 4 nay có frontend, xác nhận QA local và smoke HTTP Azure công khai. Chưa có browser tự động; không suy ra G1 từ deployment.
 
 Ngày 14/11, Huy cho phép đưa toàn bộ công việc còn lại và Data report vào `main`.
 Lần tích hợp này gồm D-78–D-86, công cụ tái lập và báo cáo tiếng Anh đã rà soát.
@@ -46,7 +47,7 @@ trên [PR #92](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/92),
 Commit `7084b19` và [validation.json](../reproducibility/week7/validation.json)
 giữ trạng thái lịch sử trước khi D-84–D-86 được tích hợp. Các trường chưa push
 trong snapshot đó không mô tả lần bàn giao hiện tại. Hồ sơ D-86 ghi việc kiểm
-14 remote ref khi chưa tìm thấy mã ứng dụng hoặc URL deployment. PR #94 bổ sung bằng chứng API vào `main`; frontend, deployment và nghiệm thu G1 vẫn chưa có bằng chứng.
+14 remote ref khi chưa tìm thấy mã ứng dụng hoặc URL deployment. PR #94 bổ sung API và PR #95 bổ sung web cùng bằng chứng triển khai Azure vào `main`. Nghiệm thu G1 vẫn cần xác nhận nhóm.
 [Audit D-84](../reproducibility/reviews/week7_2026_11_13.md)
 ghi phát hiện trước sửa và phạm vi rà soát.
 
@@ -55,7 +56,7 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 | Việc | Người phụ trách | Điều kiện hoặc bước tiếp |
 |---|---|---|
 | G0 | Huy + Minh | [Bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) đã có; nghiệm thu nhóm chưa được ghi nhận |
-| B05/B11 và G1 | Minh; Huy + Minh nghiệm thu | B04 đã merge qua PR #94. Cần web, URL công khai và nghiệm thu theo PROJECT_SPEC §10 |
+| B11 và G1 | Minh; Huy + Minh nghiệm thu | B05 có xác nhận UI local; B11 đã deploy Azure và qua smoke model thật. Đối chiếu startup theo [hồ sơ thử](../reproducibility/release.md), theo dõi tín dụng; PR #95 đã merge, nghiệm thu nhóm giữ riêng |
 | N03 | Huy | Chốt G1 và giờ máy khả dụng so với dự toán local D-86; nếu chuyển Kaggle, kiểm lại ngân sách trên GPU sẽ chạy. [Readiness](../reproducibility/week7/readiness.json) vẫn chưa đủ trước N03 |
 | B06 | Huy + Minh | Báo cáo đã có kết quả baseline; chưa có xác nhận nộp |
 | N13/N14/B09/B12 và các việc sau | Theo ROADMAP | Thực hiện theo phụ thuộc/gate đã đăng ký; không đánh dấu xong từ kết quả N01/N02 hoặc M1 |
