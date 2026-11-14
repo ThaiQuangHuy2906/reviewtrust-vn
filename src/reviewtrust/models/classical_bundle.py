@@ -14,7 +14,28 @@ from scipy.sparse import hstack  # type: ignore[import-untyped]
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
+from reviewtrust.constants import LABELS
 from reviewtrust.data.storage import json_bytes, write_once
+from reviewtrust.text.normalize import PREPROCESS_VERSION
+
+
+def _json_object(path: Path) -> dict[str, Any]:
+    """Read a UTF-8 JSON object and reject duplicate keys."""
+    def no_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate M1 metadata key.")
+            result[key] = value
+        return result
+
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicates)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("Invalid M1 JSON metadata.") from exc
+    if not isinstance(value, dict):
+        raise TypeError("M1 JSON metadata must be an object.")
+    return value
 
 
 def _array(path: Path, values: Any) -> None:
@@ -91,7 +112,7 @@ class M1Arrays:
 
 def load_m1(directory: Path) -> M1Arrays:
     """Verify every expected hash before loading JSON and pickle-free arrays."""
-    hashes = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    hashes = _json_object(directory / "manifest.json")
     expected = {
         "word/vocabulary.json",
         "word/idf.npy",
@@ -110,10 +131,35 @@ def load_m1(directory: Path) -> M1Arrays:
             or hashlib.sha256((directory / name).read_bytes()).hexdigest() != digest
         ):
             raise ValueError("M1 handoff fingerprint mismatch.")
+    card = _json_object(directory / "card.json")
+    calibration = card.get("calibration")
+    if (
+        card.get("model_id") != "M1"
+        or card.get("stage") != "G1 smoke only"
+        or card.get("labels") != list(LABELS)
+        or card.get("preprocess_version") != PREPROCESS_VERSION
+        or card.get("test_evaluated") is not False
+        or not isinstance(calibration, dict)
+        or set(calibration) != {"T", "applied"}
+        or type(calibration.get("T")) not in {int, float}
+        or float(calibration["T"]) != 1.0
+        or calibration.get("applied") is not False
+    ):
+        raise ValueError("M1 handoff card is incompatible.")
+    return _load_arrays(directory, lowercase=False)
+
+
+def _load_arrays(directory: Path, *, lowercase: bool) -> M1Arrays:
+    """Load validated arrays after the caller verifies the bundle and recipe."""
     vectors = []
     for name in ("word", "char"):
-        vocab = json.loads((directory / name / "vocabulary.json").read_text(encoding="utf-8"))
-        if not isinstance(vocab, dict) or sorted(vocab.values()) != list(range(len(vocab))):
+        vocab = _json_object(directory / name / "vocabulary.json")
+        if (
+            not vocab
+            or not all(isinstance(key, str) and key for key in vocab)
+            or not all(type(value) is int for value in vocab.values())
+            or sorted(vocab.values()) != list(range(len(vocab)))
+        ):
             raise ValueError("M1 vocabulary indices are invalid.")
         vectorizer = TfidfVectorizer(
             vocabulary=vocab,
@@ -121,7 +167,7 @@ def load_m1(directory: Path) -> M1Arrays:
             analyzer="word" if name == "word" else "char_wb",
             min_df=2,
             sublinear_tf=True,
-            lowercase=False,
+            lowercase=lowercase,
             token_pattern=r"(?u)\b\w+\b",
         )
         idf = np.load(directory / name / "idf.npy", allow_pickle=False)

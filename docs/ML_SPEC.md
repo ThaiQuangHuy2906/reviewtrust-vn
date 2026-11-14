@@ -93,6 +93,8 @@ Do not replace LightGBM silently. A replacement gets a new model ID.
 - Horizontal concatenation, then L2 row normalization. Fit the two vectorizers inside each training fold.
 - M1: `LogisticRegression(C ∈ {0.5, 1, 2}, solver="lbfgs", max_iter=2000)`. M2: `LinearSVC(C ∈ {0.5, 1, 2}, max_iter=5000)`. Canonical models use `class_weight=None`. The `class_weight="balanced"` variants `M1w` and `M2w` are part of classical selection (§7.3). Thus, comparison C1 does not mix architecture with imbalance handling.
 
+The local B04 API can use the separate C_none artifact under D-84. This runtime choice does not replace the canonical recipes or selection protocol above. The [B04 record](../reproducibility/b04/README.md) identifies its experimental case policy. Historical M1 and M2w results retain their original recipes.
+
 ### 4.2 M3 features
 
 Calculate these features before segmentation, unless the feature name identifies a different step:

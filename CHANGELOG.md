@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — 2026-11-14 (B04 C_none default)
+
+- Reviewed Goal 3 against the original B04 request before handoff. Fixed background logging that reported expected EMPTY_REVIEW/TEXT_TOO_LONG errors as inference failures. Kept HTTP 422 responses and safe logging unchanged; added regression coverage and a final handoff review.
+
+- Selected Huy's unchanged D-82 C_none artifact for the local API under Minh's authorization and D-84. Kept the original M1 artifact and benchmark selection.
+- Added a loader for the pinned candidate manifest, versioned default selection, the C word preprocessing path and truthful experimental API metadata.
+- Added synthetic selection, parity and failure tests. Checked real Java/API parity and case stability. Updated startup instructions, model guidance, specifications, status and the B04 evidence record.
+- Kept calibration, Test, release and group gates pending. Recorded the D-78/D-79 identifier conflict between the unmerged branches for later integration.
+
+## Unreleased — 2026-11-10 (B04 local M1 API)
+
+- Fixed the repeated B04 review findings under D-79. Cancellation retains inference capacity until the worker finishes. Background failures are retrieved safely. Shutdown waits for tracked workers, including failed or timed-out warm-up. Excessive JSON nesting returns a client error. The documented uvicorn command disables access logs and proxy headers and enables the versioned safe metadata logger. Added real-server privacy/rate-limit tests and worker lifecycle regressions. Recorded the native-worker shutdown limit and removed obsolete local-server commands.
+
+- Added the strict FastAPI B04 slice for one-review M1 inference, with verified startup-only bundle loading, D05 segmentation, full probability checks, bounded concurrency, rate limits, safe errors and security headers.
+- Added synthetic API/bundle/decision tests and a real M1 plus Java smoke check. The real smoke records bundle `9c7d990c280a`, five successful endpoints and zero direct/API probability difference without saving prediction values.
+- Hardened the B04 review after code review: expired peer keys no longer accumulate in the rate limiter; startup verifies the M1 Train identity and exact D05 preprocessing source hashes; probability responses require the fixed four-label distribution; unexpected failures keep the safe error shape and security headers. Kept direct-peer rate limiting for B04 under D-78; trusted-proxy handling remains part of B11.
+- Recorded D-78 for the M1-only diagnostics and usability boundary. Updated current status and PowerShell instructions. Frontend, Docker, Cloud Run, final runtime selection, Test evaluation and G1 acceptance remain pending.
+
 ## Unreleased — 2026-11-10 (authorized Week-6 merge)
 
 - Prepared PR #91 for Huy's explicit request to merge the pushed Week-6 branch into main. Current status and the Week-6 index point to the PR's merge commit and checks. Earlier JSON delivery fields retain their pre-merge snapshot scope.

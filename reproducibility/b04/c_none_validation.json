@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-14",
+  "scope": "local B04 C_none integration; no training, held-out evaluation or release",
+  "decision": "D-84",
+  "bundle_id": "e5ca048cedfb",
+  "manifest_sha256": "e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175",
+  "source_bundle_bytes_preserved": true,
+  "original_m1_hashes_and_smoke_passed": true,
+  "default_api_reference_check": {
+    "source": "Huy experiment/m1-lowercase: reproducibility/experiments/d82_authored_probes.json",
+    "authored_probes": 6,
+    "gold_labels": false,
+    "max_absolute_probability_error": 0.0,
+    "labels_and_decision_states_match": true,
+    "prediction_values_saved": false
+  },
+  "synthetic_targeted_tests": {"passed": 57},
+  "full_pytest": {"passed": 418, "warnings": 1, "seconds": 103.05, "exit_code": 0},
+  "ruff": "passed",
+  "mypy": {"status": "passed", "source_files": 72},
+  "documentation_check": {"passed": 735, "failed": 0},
+  "known_environment_diagnostics": [
+    "Starlette TestClient httpx deprecation warning",
+    "Existing Windows PyJNIus access-violation diagnostic during Java initialization; full pytest exits 0"
+  ],
+  "pending": [
+    "Resolve the separate branch meanings of D-78/D-79 before Git integration",
+    "Commit, push, CI, merge and group acceptance remain outside this local task",
+    "Calibration, Test and production release retain their gates"
+  ]
+}

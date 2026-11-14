@@ -1,5 +1,7 @@
 # Tiền xử lý D05 và cache riêng tư
 
+**Ngoại lệ API C_none từ 14/11/2026:** [D-84](../reproducibility/decisions.md#d-84--select-the-d-82-c-none-bundle-for-the-local-b04-api) thêm lowercase riêng word view sau light normalization, trước tone và segment. Quy tắc này thuộc adapter M1 C_none; không đổi hàm D05 chung hoặc cache đã đóng băng. M1 gốc tiếp tục giữ case.
+
 **Ngày kiểm:** 07/11/2026 · **Người phụ trách:** Minh (SV2).
 
 D05 triển khai `project_light_v2` theo [DATA_SPEC §9.1](DATA_SPEC.md). Quy tắc cửa sổ và mệnh đề nằm trong [ML_SPEC](ML_SPEC.md). Kết quả local nằm trong [hồ sơ D05](../reproducibility/d05/README.md). Hồ sơ này không xác nhận CI, merge hoặc G0/G1.

@@ -1,5 +1,7 @@
 # Báo cáo tiến độ 1 — bản nháp Week 6
 
+**Bổ sung ứng dụng 14/11/2026:** API local chuyển sang M1 C_none theo D-84 và [hồ sơ B04](../../reproducibility/b04/README.md). Đây là lựa chọn tích hợp thử nghiệm; các bảng baseline lịch sử bên dưới không đổi. C_none chưa calibration hoặc đánh giá Test; không thay M2w là classical comparator đã chọn.
+
 Ngày lập: 07/11/2026; đồng bộ 10/11/2026. VietTrust 4.2.0. Thành viên: Thái Quang Huy và Nguyễn Văn Minh.
 
 **Trạng thái: bản nháp, chưa ghi nhận đã nộp.** Mẫu nội dung theo [DELIVERABLES §3](../DELIVERABLES.md#3-báo-cáo-tiến-độ). Đã có bằng chứng N01/N02 Kaggle, ngân sách D-75, kết quả ReviewInsight của Minh và lượt A04 SV1 của Huy. URL ứng dụng và nghiệm thu nhóm còn chờ.
@@ -100,7 +102,8 @@ Ngày 10/11/2026, lượt A04 của Huy đã nhập từ Excel vào Label Studio
 | Việc | Chủ sở hữu | Bằng chứng còn thiếu |
 |---|---|---|
 | Hoàn tất A04 chung | Huy và Minh | Lượt SV1 đã nhập và kiểm đủ; cần SV2 độc lập, agreement trước thống nhất và bộ adjudicated theo lịch Week 7 |
-| B04/B05/B11 | Minh | Test API/web và URL Cloud Run chạy M1 |
+| B04 | Minh | Đã qua kiểm local bằng test tổng hợp và smoke M1/Java thật; chưa có CI/merge |
+| B05/B11 | Minh | Test web và URL Cloud Run chạy M1 |
 | G0/G1 | Nhóm | Xác nhận nghiệm thu theo PROJECT_SPEC §10; không suy ra từ kiểm local |
 | B06 | Nhóm | Bổ sung phần còn thiếu và xác nhận đã nộp |
 

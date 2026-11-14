@@ -1,10 +1,12 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
+**API local từ 14/11/2026:** Minh chọn M1 C_none theo D-84. [Hồ sơ B04](../reproducibility/b04/README.md) ghi bundle, kiểm parity và cách khởi động. M1 gốc và kết quả nghiên cứu giữ nguyên; chưa đổi gate hoặc trạng thái phát hành.
+
 **Phiên bản:** 4.2.0 · **Ngày:** 23/10/2026 (trạng thái cập nhật 10/11/2026) · **Dành cho:** mọi thành viên, đọc trước khi làm bất cứ việc gì.
 
 **Tiến độ hiện hành, 07/11/2026:** Week 5 của Huy đã tích hợp. D05 của Minh đã merge qua PR #89, CI merge xanh. Week 6 có thêm bộ đánh giá, EDA, CV cổ điển và neural. N01 và năm số đo N02 đã qua theo notebook Huy xuất trên Kaggle CUDA; D-75 giữ ngân sách Target. Các việc ứng dụng của Minh và nghiệm thu nhóm còn chờ. Xem [PROJECT_STATUS](PROJECT_STATUS.md) để phân biệt code, kiểm local, chạy corpus và gate. Lịch theo người ở [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) giữ nguyên. Các sơ đồ dưới đây mô tả thiết kế.
 
-**Đồng bộ 10/11/2026:** B07/B08 của Minh đã merge qua PR #90; IB/I0/I1 có số UIT Dev thật. A03 và lượt A04 SV1 của Huy đã hoàn tất. A04 chung còn SV2, agreement và thống nhất bất đồng; B06 chưa có xác nhận nộp. Các việc API/web/Cloud Run và gate nhóm vẫn còn chờ theo PROJECT_STATUS.
+**Đồng bộ 10/11/2026:** B07/B08 của Minh đã merge qua PR #90; IB/I0/I1 có số UIT Dev thật. B04 API M1 đã qua kiểm local bằng test tổng hợp và smoke bundle/Java thật. A03 và lượt A04 SV1 của Huy đã hoàn tất. A04 chung còn SV2, agreement và thống nhất bất đồng; B06 chưa có xác nhận nộp. Web/Cloud Run và gate nhóm vẫn còn chờ theo PROJECT_STATUS.
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 

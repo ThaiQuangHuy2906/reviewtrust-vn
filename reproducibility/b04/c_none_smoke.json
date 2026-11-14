@@ -1,0 +1,27 @@
+{
+  "authored_case_max_absolute_error": 0.0,
+  "authored_case_pairs": 6,
+  "authored_direct_api_max_absolute_error": 0.0,
+  "bundle_id": "e5ca048cedfb",
+  "calibration_applied": false,
+  "case_policy": "C",
+  "direct_api_max_absolute_error": 0.0,
+  "endpoints": {
+    "analyze": 200,
+    "docs": 200,
+    "healthz": 200,
+    "model": 200,
+    "readyz": 200
+  },
+  "input": "team-written synthetic sentence; no corpus row",
+  "manifest_sha256": "e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175",
+  "model_id": "M1_experimental",
+  "prediction_values_saved": false,
+  "preprocessing": "project_light_v2",
+  "probability_invariants": true,
+  "production_release": false,
+  "segmenter": "segmenter_v2",
+  "test_evaluated": false,
+  "tfidf_lowercase": true,
+  "version": "b04_smoke_v1"
+}
