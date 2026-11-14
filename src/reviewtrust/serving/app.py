@@ -13,7 +13,8 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from reviewtrust.constants import LABELS
@@ -353,4 +354,11 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
             timing_ms=result["timing_ms"],  # type: ignore[arg-type]
         )
 
+    @app.get("/", include_in_schema=False)
+    async def trial_home() -> RedirectResponse:
+        return RedirectResponse("/review.html", status_code=307)
+
+    # Mount last: API routes retain their error handling and lifecycle.
+    web_root = Path(__file__).resolve().parents[3] / "web"
+    app.mount("/", StaticFiles(directory=web_root, html=False, follow_symlink=False), name="web")
     return app

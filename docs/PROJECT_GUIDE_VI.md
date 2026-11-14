@@ -2,6 +2,8 @@
 
 **API local từ 14/11/2026:** Minh chọn M1 C_none theo D-90. [Hồ sơ B04](../reproducibility/b04/README.md) ghi bundle, kiểm parity và cách khởi động. M1 gốc và kết quả nghiên cứu giữ nguyên; chưa đổi gate hoặc trạng thái phát hành.
 
+**Web Goal 4:** Minh đã xác nhận QA local hai trang B05. Container Docker Linux đã qua smoke HTTP/model thật theo D-92. [Hướng dẫn web và Azure](WEB_DEPLOYMENT_VI.md) giữ lệnh; [hồ sơ thử](../reproducibility/release.md) ghi Minh đã chọn Azure for Students theo D-93; đã deploy công khai tại Malaysia West, smoke HTTP/model thật qua và cảnh báo 10 USD/tháng đã xác minh. Startup và các giới hạn theo hồ sơ thử.
+
 **Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Dành cho:** mọi thành viên.
 
 [PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái có bằng chứng;
@@ -20,7 +22,7 @@ Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo
 - **Trọng tâm học máy:** ReviewGuard — phân loại review vào 4 loại của ViSpamReviews: bình thường (`NO-SPAM`), review giả (`SPAM-1`), chỉ nói về shop/giao hàng (`SPAM-2`), không phải review (`SPAM-3`); điểm mới là ReviewGuard **nhận biết ngữ cảnh sản phẩm**: mô hình đề xuất **ContextTrust (M5)** đọc review cùng mô tả và danh mục sản phẩm. Xương sống mạnh nhất được chọn bằng một vòng so sánh PhoBERT-base, ViSoBERT và BamiBERT.
 - **Dữ liệu:** hai bộ công khai — ViSpamReviews v2 (19.836 review Shopee/Tiki có nhãn spam) cho ReviewGuard, UIT-ViSD4SA (11.122 bình luận điện thoại có nhãn khía cạnh) cho ReviewInsight — và hai bộ nhóm tự làm: VietTrust-Eval (386 review của 40 sản phẩm, nhóm tự gán nhãn khía cạnh và nhãn khớp sản phẩm, kèm 386 cặp ghép chéo VietTrust-Swap) để kiểm tra trong miền và end-to-end; VietTrust-Live (review mới năm 2025–2026 nhóm tự thu thập qua giao diện công khai của Tiki sau khi kiểm tra điều khoản; giới hạn 300 review, đã thu 215 review của 20 sản phẩm qua v1 và v3) để kiểm tra mô hình trên review đời thực, kèm 167 review cũ của ViSpamReviews (VietTrust-Anchor) nhóm gán nhãn lại cùng lượt để tách độ lệch người gán khỏi độ lệch thời gian. Ngoài ra có một kho phát triển **không nhãn** VietTrust-Extra v1 (Tiki, Thế Giới Di Động, Hoàng Hà Mobile; D-40 đến D-45) chỉ dùng để chọn ứng viên gán nhãn và cho các nghiên cứu "thêm dữ liệu" sau này — không bao giờ là tập Test.
 - **Điểm khoa học chính:** (1) ngữ cảnh sản phẩm *thật sự giúp* hay mô hình chỉ *ghi nhớ sản phẩm* (99,3% review Test thuộc sản phẩm đã có trong Train); (2) lọc spam có làm báo cáo sản phẩm *trung thực hơn* không, so với không lọc và với lọc "hoàn hảo" bằng nhãn thật.
-- **Sản phẩm phần mềm:** web tiếng Việt + REST API trên Google Cloud Run: phân tích sản phẩm (dán review, tải CSV hoặc nhập từ link sản phẩm), kiểm tra một review (xác suất + từ ảnh hưởng).
+- **Sản phẩm phần mềm:** web tiếng Việt + REST API trên Azure Container Apps (D-93): phân tích sản phẩm (dán review, tải CSV hoặc nhập từ link sản phẩm), kiểm tra một review (xác suất + từ ảnh hưởng).
 - **Năm câu hỏi nghiên cứu** (PROJECT_SPEC §4): RQ1 ngữ cảnh sản phẩm có giúp thật hay chỉ ghi nhớ sản phẩm (câu hỏi chính); RQ2 mô hình nào tốt nhất (cổ điển, PhoBERT, ViSoBERT, BamiBERT) và cách xử lý mất cân bằng; RQ3 độ tin cậy (xác suất, review không dấu, review mới); RQ4 mô hình khía cạnh chuyển sang review sàn; RQ5 lọc spam và MatchGate có làm báo cáo đúng hơn không.
 - **Ba mức phạm vi:** Tối thiểu (bắt buộc), Mục tiêu (kế hoạch chính), Mở rộng (chỉ khi dư thời gian) — xem PROJECT_SPEC §5 và cột Mức trong [ROADMAP](ROADMAP.md).
 - **Nộp cuối kỳ:** báo cáo PDF, mã nguồn, mô hình, slide, đường dẫn web (xem [DELIVERABLES](DELIVERABLES.md)).
@@ -119,7 +121,7 @@ flowchart LR
     H --> Z
     Z --> T[Dev: nhiệt độ T → Test một lần<br/>4 tập Test]
     T --> X[End-to-end P0/P_rand/P1/P*, P1+R]
-    T --> K[Bundle → Docker → Cloud Run]
+    T --> K[Bundle → Docker → Azure Container Apps]
     X --> L[Báo cáo, slide, demo]
     K --> L
 ```
@@ -154,7 +156,7 @@ Bốn manifest đã đóng băng. Khi kiểm lại hoặc dùng máy mới, theo
 ### Giai đoạn 2 — Baseline và web đầu tiên (G1, tuần 5–6, báo cáo tiến độ 1 tuần 02–07/11)
 
 - **Mục tiêu:** có kết quả thật đầu tiên và một ứng dụng chạy được.
-- **Việc làm:** tiền xử lý `project_light_v2` (D-38) + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; M1c; đo thời gian một epoch của ba xương sống trên Kaggle; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1, triển khai thử lên Cloud Run (B11); kiểm tra điều khoản của sàn cho VietTrust-Live (đã xong 23/10/2026, D10); viết test cho metric và API.
+- **Việc làm:** tiền xử lý `project_light_v2` (D-38) + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; M1c; đo thời gian một epoch của ba xương sống trên Kaggle; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1, triển khai thử lên Azure Container Apps (B11, D-93); kiểm tra điều khoản của sàn cho VietTrust-Live (đã xong 23/10/2026, D10); viết test cho metric và API.
 - **Đầu ra:** bảng kết quả baseline, ứng dụng chạy local, **báo cáo tiến độ 1**.
 - **Xong khi:** CI xanh, trang Kiểm tra một review chạy, bảng baseline có đủ F1 từng lớp.
 
@@ -179,7 +181,7 @@ Bốn manifest đã đóng băng. Khi kiểm lại hoặc dùng máy mới, theo
 
 ### Giai đoạn 5 — Đóng gói và triển khai (tuần dự trữ 12, 14–19/12; cổng G5 qua ở tuần 13–14 sau khi đã diễn tập demo)
 
-- **Việc làm:** tạo bundle (`safetensors` + ReviewInsight + `aggregation.json` + tokenizer + segmenter + `calibration.json` + `manifest.json`); hoàn thiện dashboard; Docker (Python 3.11 + Java); deploy Cloud Run; đo p50/p95 (cả báo cáo 50 review), thời gian khởi động; quét dữ liệu/secret; quay video demo dự phòng.
+- **Việc làm:** tạo bundle (`safetensors` + ReviewInsight + `aggregation.json` + tokenizer + segmenter + `calibration.json` + `manifest.json`); hoàn thiện dashboard; Docker (Python 3.11 + Java); deploy Azure Container Apps; đo p50/p95 (cả báo cáo 50 review), thời gian khởi động; quét dữ liệu/secret; quay video demo dự phòng.
 - **Xong khi:** `bundle_id` trên web trùng với bundle trong báo cáo; checklist SYSTEM_SPEC §10 đã tick hết.
 
 ### Giai đoạn 6 — Báo cáo, slide, bảo vệ (tuần 13–14, 21/12/2026–02/01/2027; ngày cụ thể theo giảng viên)
@@ -249,7 +251,7 @@ reviewtrust-vn/
 └── Dockerfile  pyproject.toml  requirements.lock
 ```
 
-Đây là bố cục đích. Chi tiết và phần đã có: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout). Notebook EDA và Kaggle Week 6 đã có; `web/` và Dockerfile phục vụ vẫn còn chờ. Phạm vi dữ liệu, đánh giá, kết quả CV và neural CPU/GPU được ghi riêng trong PROJECT_STATUS.
+Đây là bố cục đích. Chi tiết và phần đã có: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout). Notebook EDA và Kaggle Week 6 đã có; `web/` và Dockerfile phục vụ đã có; Azure công khai qua smoke model thật theo D-93. Phạm vi dữ liệu, đánh giá, kết quả CV và neural CPU/GPU được ghi riêng trong PROJECT_STATUS.
 
 ---
 
@@ -262,7 +264,7 @@ reviewtrust-vn/
 | Ba xương sống, ContextTrust, I2 | CUDA trên Kaggle hoặc [GPU local đã kiểm](LOCAL_GPU_VI.md); ghi quota hoặc thời gian máy khả dụng, lưu checkpoint mỗi epoch |
 | Gán nhãn VietTrust-Eval | Label Studio chạy trên máy, mỗi người một bản, che nhãn spam và dự đoán (A02) |
 | Lưu trọng số, nhãn | Kaggle Dataset **riêng tư** hoặc Google Drive giới hạn quyền |
-| Triển khai | Docker → Google Cloud Run (cần tài khoản thanh toán, đặt cảnh báo ngân sách) |
+| Triển khai | Docker → Azure Container Apps (Azure for Students, giữ spending limit, đặt cảnh báo ngân sách) |
 | Đề cương, báo cáo | LaTeX theo mẫu FIT-HCMUS, biên dịch XeLaTeX (Overleaf hoặc máy cá nhân) |
 | Làm việc nhóm | GitHub: nhánh, pull request, CI; review chéo khi có thể, không bắt buộc ([CONTRIBUTING](../CONTRIBUTING.md) §2) |
 
@@ -284,7 +286,7 @@ Nhóm: **SV1 = Thái Quang Huy (24127177)**, **SV2 = Nguyễn Văn Minh (2412720
 | Định tuyến, MatchGate, tổng hợp | Review | Chính |
 | VietTrust-Live: kiểm tra điều khoản, thu thập, nhập từ link | Review | Chính |
 | Gán nhãn VietTrust-Eval, khớp sản phẩm, VietTrust-Live (cả hai gán độc lập) | Cùng làm | Cùng làm |
-| API, dashboard, Docker, Cloud Run | Review | Chính |
+| API, dashboard, Docker, Azure | Review | Chính |
 | Thống kê, đánh giá end-to-end, phân tích lỗi | Chính | Cùng làm |
 | Báo cáo, slide, demo | Cùng làm | Cùng làm |
 

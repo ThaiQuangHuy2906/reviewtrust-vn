@@ -1,0 +1,18 @@
+{
+  "version": "b11_azure_scale_from_zero_v1",
+  "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+  "zero_replicas_observed_at_utc": "2026-11-14T09:41:03.604873+00:00",
+  "before_replica_count": 0,
+  "after_replicas": [
+    {
+      "created": "2026-11-14T09:41:05.5280504Z",
+      "name": "viettrust-demo--latest-6f7bca9f-672f-4238-9014-585d53d5d1f5"
+    }
+  ],
+  "readyz_status": 200,
+  "bundle_id": "e5ca048cedfb",
+  "scale_from_zero_readyz_seconds": 4.462811,
+  "measurement": "External HTTPS GET /readyz latency after control-plane zero replicas, includes networking/platform startup; one trial.",
+  "not_process_only_startup": true,
+  "prediction_values_saved": false
+}

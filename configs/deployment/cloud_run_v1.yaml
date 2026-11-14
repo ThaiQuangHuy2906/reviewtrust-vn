@@ -1,0 +1,21 @@
+version: b11_cloud_run_v1
+# Inactive alternative since D-93. Use azure_container_apps_v1.yaml for the demo.
+project_id: null
+region: null
+service: null
+artifact_repository: null
+budget_amount: null
+budget_currency: null
+cpu: 2
+memory: 4Gi
+concurrency: 2
+timeout_seconds: 180
+min_instances: 0
+max_instances: 2
+port: 8080
+public: true
+startup_probe_path: /readyz
+startup_probe_period_seconds: 10
+startup_probe_failure_threshold: 12
+startup_probe_timeout_seconds: 3
+proxy_headers: false

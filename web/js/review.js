@@ -1,0 +1,138 @@
+import { LABELS, STATES, WARNINGS, EXAMPLES, codepoints, percent, validateIdentity,
+  validatePrediction, requestJson, errorMessage, RequestSlot } from "./contract.js";
+
+const byId = (id) => document.getElementById(id);
+const form = byId("review-form");
+const review = byId("review");
+const description = byId("description");
+const category = byId("category");
+const result = byId("result");
+const status = byId("status");
+const button = byId("analyze");
+const slot = new RequestSlot();
+let modelGeneration = 0;
+
+function busy(value) {
+  button.disabled = value;
+  button.textContent = value ? "Đang phân tích…" : "Phân tích review →";
+  byId("output").setAttribute("aria-busy", String(value));
+}
+function message(text, kind = "idle") {
+  status.textContent = text;
+  status.dataset.kind = kind;
+}
+function edited() {
+  slot.invalidate();
+  busy(false);
+  result.hidden = true;
+  review.removeAttribute("aria-invalid");
+  byId("review-error").textContent = "";
+  byId("count").textContent = `${codepoints(review.value).toLocaleString("vi-VN")} ký tự`;
+  message("Nội dung đã thay đổi. Nhấn Phân tích review để xem kết quả mới.");
+}
+for (const field of [review, description, category]) field.addEventListener("input", edited);
+for (const example of document.querySelectorAll("[data-example]")) {
+  example.addEventListener("click", () => {
+    review.value = EXAMPLES[Number(example.dataset.example)];
+    edited();
+    review.focus();
+  });
+}
+
+async function loadModel() {
+  const generation = ++modelGeneration;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const model = validateIdentity(await requestJson("/api/v1/model", { signal: controller.signal }));
+    if (generation === modelGeneration) {
+      byId("model-status").textContent = `${model.model_id} · bundle ${model.bundle_id} · chỉ dùng review · chưa hiệu chỉnh`;
+    }
+  } catch (error) {
+    if (generation === modelGeneration) byId("model-status").textContent = `Metadata mô hình: ${errorMessage(error)}`;
+  } finally { clearTimeout(timeout); }
+}
+
+function render(value) {
+  const p = value.prediction;
+  byId("headline").textContent = STATES[p.decision_state] + (p.decision_state === "SPAM_TOP" ? LABELS[p.label][0].toLocaleLowerCase("vi") : "");
+  byId("headline").dataset.state = p.decision_state;
+  byId("state-explanation").textContent = p.decision_state === "MIXED_EVIDENCE"
+    ? "NO-SPAM là lớp đơn có xác suất cao nhất, nhưng tổng xác suất của ba loại spam lớn hơn 50%. Hãy xem toàn bộ phân phối; đây là tín hiệu hỗ trợ, không phải kết luận."
+    : "Trạng thái mô tả phân bố xác suất, không phải mức tin cậy hoặc ngưỡng kiểm duyệt đã được kiểm định.";
+  byId("predicted-label").textContent = `${p.label} · ${LABELS[p.label][0]}`;
+  byId("label-definition").textContent = LABELS[p.label][1];
+  byId("probabilities").replaceChildren();
+  for (const [label, [name]] of Object.entries(LABELS)) {
+    const row = document.createElement("div");
+    row.className = "probability-row";
+    const heading = document.createElement("div");
+    heading.className = "bar-heading";
+    const caption = document.createElement("span");
+    caption.textContent = `${label} · ${name}`;
+    const number = document.createElement("strong");
+    number.textContent = percent(p.probabilities[label]);
+    const bar = document.createElement("progress");
+    bar.max = 1;
+    bar.value = p.probabilities[label];
+    bar.setAttribute("aria-label", `${label}: ${percent(p.probabilities[label])}`);
+    heading.append(caption, number);
+    row.append(heading, bar);
+    byId("probabilities").append(row);
+  }
+  byId("spam-probability").textContent = percent(p.spam_probability);
+  byId("inference-mode").textContent = "Chế độ suy luận: chỉ dùng nội dung review.";
+  byId("calibration").textContent = "Chưa hiệu chỉnh xác suất · M1 thử nghiệm · chưa đánh giá Test.";
+  byId("warnings").replaceChildren();
+  for (const warning of value.warnings) {
+    const item = document.createElement("li");
+    item.textContent = WARNINGS[warning] || `Cảnh báo từ API: ${warning}`;
+    byId("warnings").append(item);
+  }
+  byId("result-version").textContent = `${value.model_id} · bundle ${value.bundle_id} · request ${value.request_id}`;
+  // Use response identity here; a model metadata request may have crossed a rollout.
+  modelGeneration += 1;
+  byId("model-status").textContent = `${value.model_id} · bundle ${value.bundle_id} · chỉ dùng review · chưa hiệu chỉnh`;
+  result.hidden = false;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (slot.controller) return;
+  result.hidden = true;
+  if (!review.value.trim()) {
+    review.setAttribute("aria-invalid", "true");
+    byId("review-error").textContent = "Hãy nhập nội dung review.";
+    message("Chưa có nội dung để phân tích.", "error");
+    review.focus();
+    return;
+  }
+  if (codepoints(description.value) > 20000) {
+    message("Mô tả vượt quá 20.000 Unicode code point. Hãy rút ngắn mô tả.", "error");
+    description.focus();
+    return;
+  }
+  // Do not normalize or decode entities in the browser. API enforces the post-normalization review limit.
+  const payload = { review_text: review.value, product_description: description.value || null, product_category: category.value || null };
+  const ticket = slot.begin();
+  busy(true);
+  message("Đang phân tích bằng mô hình. Vui lòng chờ…", "loading");
+  const timeout = setTimeout(() => { if (slot.current(ticket)) slot.controller?.abort(); }, 40000);
+  try {
+    const value = validatePrediction(await requestJson("/api/v1/analyze", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ticket.signal,
+    }));
+    if (!slot.current(ticket)) return;
+    render(value);
+    message("Đã phân tích. Hãy đọc cả bốn xác suất và giới hạn bên dưới.", "success");
+    byId("headline").focus();
+  } catch (error) {
+    if (!slot.current(ticket)) return;
+    message(errorMessage(error), "error");
+    if (error.status === 503) void loadModel();
+  } finally {
+    clearTimeout(timeout);
+    if (slot.current(ticket)) { slot.finish(ticket); busy(false); }
+  }
+});
+void loadModel();

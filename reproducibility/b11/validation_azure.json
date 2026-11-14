@@ -1,0 +1,37 @@
+{
+  "version": "b11_azure_validation_v1",
+  "ruff": {
+    "passed": true
+  },
+  "mypy": {
+    "passed": true,
+    "source_files": 85
+  },
+  "pytest": {
+    "passed": 542,
+    "failed": 0,
+    "warnings": 1,
+    "exit_code": 0,
+    "duration_seconds": 119.12,
+    "known_windows_pyjnius_diagnostic": true
+  },
+  "javascript": {
+    "passed": 10,
+    "failed": 0
+  },
+  "public_http_smoke": "azure_http_smoke.json",
+  "deployment": "azure_deployment.json",
+  "cold_start": "azure_cold_start.json",
+  "browser_available": false,
+  "manual_local_ui_accepted": true,
+  "ci_run": false,
+  "git_pushed": false,
+  "group_gates_changed": false,
+  "documentation_review": "DOC_REVIEW.md",
+  "prediction_values_saved": false,
+  "documentation": {
+    "passed": 972,
+    "failed": 0
+  },
+  "diff_check_passed": true
+}

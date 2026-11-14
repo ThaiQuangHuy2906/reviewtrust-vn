@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-14",
+  "owner": "Minh (SV2)",
+  "source": "user confirmation in conversation",
+  "local_web_opened": true,
+  "manual_ui_accepted": true,
+  "continue_b11_authorized": true,
+  "browser_automatically_observed": false,
+  "device_and_browser_details": null,
+  "cloud_deployment_confirmed": false,
+  "group_gate_acceptance": false
+}

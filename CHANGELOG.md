@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-14 — Azure demo deployment (D-93)
+
+- Recorded Minh's Azure for Students registration report and selection of Azure Container Apps instead of Cloud Run. Updated current plans, specifications, status, handoff and deployment guide. Added a preparation-only Azure config.
+- Deployed the verified Docker image to Azure Malaysia West with a private Basic registry, pull-only managed identity, HTTPS and 2 CPU/4 GiB with zero to two replicas. Verified the student spending limit and USD 10/month budget notifications. Public web/API and real-model smoke passed. Recorded REST log-destination and Express revision-name corrections.
+- Preserved model bytes, historical evidence and scientific gates. Browser layout, credit balance/expiration, CI/merge and final release audits remain separate.
+
+## Unreleased — 2026-11-14 (Goal 4 review web and trial packaging)
+
+- Recorded Minh's manual local-UI acceptance and authorization to continue B11. Kept automated browser evidence separate. Installed Docker Desktop and Google Cloud CLI. Added explicit runtime pins for cloudpickle, opentelemetry-api and tzdata from the main lock after the first Linux build exposed their transitive resolution; added a dependency-closure check.
+
+- Added Vietnamese review and about pages with same-origin API integration, four probability bars, API decision states, uncalibrated M1 warnings and safe DOM rendering. Added Unicode, transport, stale-response and UI controller tests without a frontend build.
+- Served the web directory after API routes and redirected the trial home to the review page under D-92. Kept inference, model bytes and preprocessing unchanged.
+- Added a digest-pinned Dockerfile, a runtime lock subset, a private context builder, image integrity checks, a single-worker entrypoint and a Cloud Run runbook. Fixed Linux PyJNIus startup by setting JAVA_HOME to the installed JRE 17. Verified real-model Docker HTTP smoke, non-root execution, offline warm-up and readiness rejection of a corrupted disposable bundle copy. Measured local fresh-container startup at 4.299 seconds. Cloud login, identity, budget and public deployment remain pending; Minh chose cloud login later.
+- Reviewed tracked Markdown for Goal 4 consistency. Updated current status, roadmap, implementation steps, README, C_none/B04 guidance and release evidence. Preserved historical snapshots and group gates. New English text is STE-INSPIRED.
+
 ## Unreleased — 2026-11-14 (review API branch integration)
 
 - Resolved conflicts with main while retaining strict model export checks, shared experimental loading, API safeguards and both verified model paths.

@@ -10,10 +10,11 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 
 ## 1. Kết quả và bằng chứng
 
-**API của Minh:** nhánh `feature/m1-review-api` có commit `9702c8a` đã khớp remote khi kiểm local. API C_none, bundle `e5ca048cedfb`, đã qua kiểm tích hợp Java và parity. Lượt này tích hợp `origin/main` tại `99e2fed` vào nhánh feature, chưa tạo merge commit hoặc push kết quả. [Hồ sơ API](../reproducibility/b04/README.md) giữ kiểm và giới hạn. Không suy ra G1 hoặc deployment.
+**Ứng dụng của Minh:** checkout hiện hành có merge PR #94 tại `92c13fe`; không còn merge đang chờ. API C_none giữ bundle `e5ca048cedfb`. Goal 4 triển khai trên nhánh `feature/review-web-cloud-run`, chưa commit/push. Minh đã xác nhận QA web local; container Linux với model/Java thật đã qua smoke, non-root và readiness. Theo D-93, Minh chọn Azure Container Apps và xác nhận đăng ký Azure for Students với 100 USD. Azure Malaysia West đã deploy đúng image; web/API, readiness và model thật qua smoke 200. Spending limit On; cảnh báo 10 USD/tháng đã xác minh. [Hồ sơ thử](../reproducibility/release.md) phân biệt kiểm tự động, xác nhận thủ công và giới hạn. Deployment có bằng chứng cloud riêng; không suy ra CI hoặc G1 từ kiểm local.
 
 | Phần việc | Kết quả đã có | Bằng chứng và giới hạn |
 |---|---|---|
+| B05/B11 — Goal 4 của Minh | Minh xác nhận QA giao diện local. Docker Linux đã build/run, web/API thật và readiness 200; kiểm offline và bundle hỏng qua | [Hướng dẫn](WEB_DEPLOYMENT_VI.md), [smoke](../reproducibility/release.md). 542 test Python qua. Docker Desktop đã cài. Đã deploy Azure công khai theo D-93; subscription Enabled, spending limit On, cảnh báo 10 USD/tháng. [HTTP Azure](../reproducibility/b11/azure_http_smoke.json) qua; số đo startup theo hồ sơ thử |
 | Data report — 13/11/2026 | Báo cáo tiếng Anh bằng LaTeX theo đề `ml-data.pdf`, PDF và ZIP source tái biên dịch local | [Bản chính và kiểm tra](reports/data_report/README.md). README giữ truy vết bằng chứng nội bộ; EDA bổ sung chỉ dùng Train. Không xác nhận đã nộp, không đóng A04 hoặc G0/G1 |
 | Week 4–5 của Huy; D02, D03, D04 | Đã hoàn thành phạm vi được ghi nhận; Week 5 đã merge qua PR #85/#86 | [Hồ sơ Week 5](../reproducibility/week5/README.md); bốn fold và dữ liệu giữ nguyên hash |
 | D05 — tiền xử lý | Đã merge qua PR #89; cache trên máy Huy có 23.181 dòng, đúng hash | [Hồ sơ D05](../reproducibility/d05/README.md), [kiểm cache Huy](../reproducibility/week6/cache_validation.json) |
@@ -32,7 +33,7 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 
 Huy cho phép coi phần tích hợp C_none của Minh đã chốt trong phiên 13/11. Đây là
 xác nhận phạm vi tích hợp experimental. Nhận định chưa có mã API trong snapshot
-của Huy đã được bổ sung bằng commit API của Minh phía trên; frontend và URL công khai vẫn chưa có bằng chứng. Không suy ra G1 hoặc deployment.
+của Huy đã được bổ sung bằng API merge PR #94. Goal 4 nay có frontend, xác nhận QA local và smoke HTTP Azure công khai. Chưa có browser tự động; không suy ra G1 từ deployment.
 
 Ngày 14/11, Huy cho phép đưa toàn bộ công việc còn lại và Data report vào `main`.
 Lần tích hợp này gồm D-78–D-86, công cụ tái lập và báo cáo tiếng Anh đã rà soát.
@@ -54,7 +55,7 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 | Việc | Người phụ trách | Điều kiện hoặc bước tiếp |
 |---|---|---|
 | G0 | Huy + Minh | [Bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) đã có; nghiệm thu nhóm chưa được ghi nhận |
-| B04/B05/B11 và G1 | Minh; Huy + Minh nghiệm thu | Đối chiếu API/web và URL công khai với PROJECT_SPEC §10; local checker của bundle không thay lát cắt web |
+| B11 và G1 | Minh; Huy + Minh nghiệm thu | B05 có xác nhận UI local; B11 đã deploy Azure và qua smoke model thật. Đối chiếu startup theo [hồ sơ thử](../reproducibility/release.md), theo dõi tín dụng và hoàn tất bàn giao Git; nghiệm thu nhóm giữ riêng |
 | N03 | Huy | Chốt G1 và giờ máy khả dụng so với dự toán local D-86; nếu chuyển Kaggle, kiểm lại ngân sách trên GPU sẽ chạy. [Readiness](../reproducibility/week7/readiness.json) vẫn chưa đủ trước N03 |
 | A04 chung | Minh, rồi cả hai | Lượt SV2 độc lập → agreement trước thống nhất → bộ adjudicated; giữ nguyên nhãn nguồn |
 | B06 | Huy + Minh | Báo cáo đã có kết quả baseline; chưa có xác nhận nộp |
