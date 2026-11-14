@@ -10,7 +10,7 @@ bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm �
 cho D07 và N03. Xác nhận tích hợp C_none không tự đóng G1.
 
 [Data report](reports/data_report/README.md) có bản LaTeX/PDF tiếng Anh riêng theo đề
-`ml-data.pdf`. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
+`docs/course/ml-data.pdf`; PDF và ZIP nằm ngay trong `docs/reports/data_report/`. Đã rà góp ý ngày 14/11. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
 
 **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard.
 **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng
@@ -81,7 +81,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | A01 | **Đã hoàn thành (Issue #1).** Đọc và thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (thống nhất ở bản 3.2.1: khía cạnh, khớp sản phẩm, nhãn spam cho VietTrust-Live; bản hiện hành 3.3.0 thêm mục 11 về VietTrust-Anchor, D-31 — cả hai đọc lại mục 11 trước A06); sửa nếu cần thì tăng phiên bản | SV1+SV2 | TT | Cả hai đồng ý trước khi gán nhãn |
 | A02 | **Hoàn thành kiểm local (30/10/2026).** Minh đã gán năm câu tự viết trên UI rồi nhập lại thành công; emoji/NFD/hai cặp/câu rỗng và 42 test local đều qua. D-55 khai báo đơn vị offset tường minh; kiểm CI hiện hành ở PR `feature/local-annotation-workflow` trước khi merge bản sửa. Bộ lọc và gate test/Live đã kiểm. Xem [hướng dẫn chạy](annotation/CONG_CU_GAN_NHAN.md) và `reproducibility/week4/annotation_smoke.json`. Chưa gán nhãn corpus thật | SV2 | TT | Xuất JSON nhãn + span, không có văn bản trong Git; test bộ lọc |
 | A03 | **Hoàn tất 07/11/2026; Huy xác nhận đã thảo luận khác biệt.** Hai bộ nhãn đủ 50 câu đúng mẫu. [Agreement](../reproducibility/agreement.md): SV1 0,883721; SV2 0,827815 với nhãn UIT, đều đạt 0,7; không cần vòng hai | SV1+SV2 | TT | Pair F1 với nhãn gốc ≥ 0,7 (hoặc đã làm lại một vòng); số này là mốc tham chiếu của người cho RQ4 |
-| A04 | **10/11/2026: lượt SV1 của Huy đã nhập từ Excel và kiểm đủ 84/168/10 bản ghi; còn SV2, agreement và thống nhất.** Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất. Bắt đầu Week 6, hoàn tất Week 7 | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
+| A04 | **Hoàn tất 14/11/2026 (D-95): Huy xác nhận hai người thống nhất bộ SV1; đã kiểm và lưu riêng 84/168/10 bản ghi adjudicated. Agreement trước thống nhất giữ nguyên, κ match = 0,555351.** Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất. Bắt đầu Week 6, hoàn tất Week 7 | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
 | A05 | **Sau tag `insight-freeze` (G2a)**: tập **test** — lượt khía cạnh 302 review + loại 30 sản phẩm; lượt khớp sản phẩm 604 mục; tính κ, thống nhất | SV1+SV2 | TT (khớp sản phẩm: MT) | κ test trong `agreement.md`; xong trước tuần 11 |
 | A06 | **Sau tag `design-freeze` (G2)**: gán nhãn spam VietTrust-Live (≤ 300 review) trộn chung một lượt với 167 dòng VietTrust-Anchor (DATA_SPEC §16), tính κ, thống nhất | SV1+SV2 | MT | κ trong `agreement.md` |
 

@@ -18,7 +18,7 @@ Phân công và điều kiện hoàn thành theo [ROADMAP](ROADMAP.md).
 - M1 đã fit lại trên 14.284 dòng Train với `C=2`, xuất JSON và `.npy` tại `models/baseline_m1_week6/`. Loader đã kiểm khớp xác suất với pipeline gốc. Đây là mô hình chưa hiệu chỉnh để Minh tích hợp B04/B05/B11; chưa phải bundle phát hành.
 - N01 đã qua theo notebook Huy xuất: M4/PhoBERT chạy một fold trên CUDA/Tesla T4. N02 đã có đủ năm epoch timing; [bằng chứng và D-75](../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75) ghi dự toán 39,809 giờ, hạn mức khoảng 48,533 giờ do Huy báo và quyết định giữ Target.
 - N02: đã tải gói JSON gốc 17.419 byte, kiểm đủ 12 file và đối chiếu registry/config/hash; không cần tải ZIP checkpoint/cache timing.
-- A03: đã hoàn tất. Huy đã gán và nhập đủ 50 câu SV1; [agreement](../reproducibility/agreement.md) hai người đạt ngưỡng và Huy xác nhận đã thảo luận khác biệt. Lượt A04 của Huy cũng đã nhập và kiểm đủ ngày 10/11; A04 chung còn SV2, agreement và thống nhất.
+- A03: đã hoàn tất. Huy đã gán và nhập đủ 50 câu SV1; [agreement](../reproducibility/agreement.md) hai người đạt ngưỡng và Huy xác nhận đã thảo luận khác biệt. Lượt A04 của Huy cũng đã nhập và kiểm đủ ngày 10/11. Đã nhận đủ SV2 và tính agreement ngày 14/11. Huy xác nhận hai người thống nhất dùng SV1; bộ adjudicated đã kiểm, A04 hoàn tất (D-95).
 
 ## 2. Huy tự hoàn thành A03
 
@@ -75,7 +75,7 @@ Lệnh import mặc định ghi `data/annotations/calib.SV1.jsonl` và từ ch�
 
 2. Giữ bản Excel gốc và ba JSON export `week6_dev_aspect_export.SV1.json`, `week6_dev_type_export.SV1.json`, `week6_dev_match_export.SV1.json` trong khu vực riêng tư. Ba JSONL trong bảng đã qua kiểm nguồn đóng băng, sidecar, XML, schema và đối chiếu lại nhãn Excel. Đây là kiểm kỹ thuật, không thay adjudication hoặc chứng minh chất lượng ngữ nghĩa. Không chạy lại importer vào các JSONL đã có vì công cụ từ chối ghi đè.
 
-3. Minh hoàn tất lượt SV2 độc lập, không xem SV1 khi còn gán. Sau khi đủ hai bộ, tính agreement trước rồi mới cùng thống nhất bất đồng. Giữ cả hai bản gốc và bản adjudicated; A04 chung chỉ hoàn tất khi đủ các bằng chứng đó. Chưa ghi nhận SV2 dev ở máy Huy. Không mở tập test trước `insight-freeze`; B06 và nghiệm thu nhóm giữ trạng thái ở PROJECT_STATUS.
+3. Ngày 14/11 đã nhận và kiểm đủ SV2, đồng thời tính [agreement dev](../reproducibility/agreement/dev_20261114.json). Huy đã xác nhận hai người thống nhất dùng bộ SV1. Ba file `dev.adjudicated.jsonl`, `match_dev.adjudicated.jsonl` và `products_dev.adjudicated.jsonl` đã lưu trong `data/annotations/`, kiểm đủ 84/168/10 mục. [Hồ sơ D-95](../reproducibility/agreement/dev_adjudication_20261114.json) ghi nguồn và hash. A04 hoàn tất; hai bộ độc lập giữ nguyên. Không mở tập test trước `insight-freeze`; B06 và nghiệm thu nhóm giữ trạng thái ở PROJECT_STATUS.
 
 ## 4. Chạy N01/N02 trên Kaggle
 
@@ -99,7 +99,7 @@ Archive data chứa các byte nguồn đã kiểm hash, gồm cả tập held-ou
 
 ## 5. Phần còn thiếu để đóng Week 6
 
-Phần kỹ thuật riêng của Huy (B01, B02/B03, D06, N01/N02) đã có bằng chứng hoàn tất; JSON gốc N02 đã lưu và kiểm. A03 và lượt dev A04 của Huy cũng đã hoàn tất. A04 chung cần bộ SV2, agreement trước thống nhất và bộ adjudicated theo lịch tuần 7. B06 là việc chung, chưa có xác nhận đã nộp. D07 đã đo ngày 13/11; kết quả ở hướng dẫn Week 7. B07/B08 của Minh đã merge qua PR #90, B04 qua PR #94. Minh đã xác nhận QA B05 local; B11 đã có URL Azure qua smoke HTTP/model thật theo D-93; số đo startup và giới hạn theo hồ sơ thử. Goal 4 chưa commit/push; hồ sơ thử giữ giới hạn nghiệm thu. Gói M1 ở mục 1 là đầu vào bàn giao cho các việc ứng dụng.
+Phần kỹ thuật riêng của Huy (B01, B02/B03, D06, N01/N02) đã có bằng chứng hoàn tất; JSON gốc N02 đã lưu và kiểm. A03 và lượt dev A04 của Huy cũng đã hoàn tất. A04 chung đã hoàn tất ngày 14/11: có hai bộ độc lập, agreement và bộ adjudicated theo xác nhận của nhóm (D-95). B06 là việc chung, chưa có xác nhận đã nộp. D07 đã đo ngày 13/11; kết quả ở hướng dẫn Week 7. B07/B08 của Minh đã merge qua PR #90, B04 qua PR #94. Minh đã xác nhận QA B05 local; B11 đã có URL Azure qua smoke HTTP/model thật theo D-93; số đo startup và giới hạn theo hồ sơ thử. Goal 4 đã merge qua PR #95; hồ sơ thử giữ giới hạn nghiệm thu. Gói M1 ở mục 1 là đầu vào bàn giao cho các việc ứng dụng.
 
 Bản nháp [báo cáo tiến độ 1](progress/PROGRESS_WEEK6_VI.md) có kết quả Train thật và các ô đang chờ. Hai người bổ sung phần còn thiếu, xác nhận G0/G1 theo hợp đồng và nộp B06. Các kiểm local và bản nháp không tự xác nhận gate, CI, merge, triển khai hoặc đã nộp báo cáo.
 

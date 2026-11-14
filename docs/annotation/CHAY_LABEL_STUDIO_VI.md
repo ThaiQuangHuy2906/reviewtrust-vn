@@ -10,7 +10,7 @@ Trạng thái triển khai và các bước còn chờ được tổng hợp tro
 
 **Kết quả sau gán, 07/11/2026:** export `week6_calib_export.SV1.json` đã nhập đủ 50 câu thành `data/annotations/calib.SV1.jsonl`. [Agreement](../../reproducibility/agreement.md) ghi cả hai người đạt ngưỡng, không cần gán lại calib. Thảo luận khác biệt và tiến độ dev được theo dõi riêng trong PROJECT_STATUS.
 
-**Dev A04, kiểm 10/11/2026:** đã nhập nhãn Huy tự gán trong Excel vào ba project hiện có: [aspect ID 3](http://127.0.0.1:8081/projects/3/data?labeling=1), [type ID 4](http://127.0.0.1:8081/projects/4/data?labeling=1), [match ID 5](http://127.0.0.1:8081/projects/5/data?labeling=1). Số task hoàn tất lần lượt 84/84, 10/10 và 168/168. Các JSONL cuối đã qua importer. Mở để xem nhãn đã nhập; không tạo lại project hoặc import lại task. Lượt SV1 đã xong; A04 chung còn SV2, agreement và thống nhất bất đồng theo [hướng dẫn A04](../WEEK6_HUY_VI.md#3-bắt-đầu-a04).
+**Dev A04, kiểm 10/11/2026:** đã nhập nhãn Huy tự gán trong Excel vào ba project hiện có: [aspect ID 3](http://127.0.0.1:8081/projects/3/data?labeling=1), [type ID 4](http://127.0.0.1:8081/projects/4/data?labeling=1), [match ID 5](http://127.0.0.1:8081/projects/5/data?labeling=1). Số task hoàn tất lần lượt 84/84, 10/10 và 168/168. Các JSONL cuối đã qua importer. Mở để xem nhãn đã nhập; không tạo lại project hoặc import lại task. Lượt SV1 đã xong. Cập nhật 14/11: nhãn SV2 đã kiểm và lưu JSONL riêng, agreement đã tính; chưa nhập SV2 vào database SV1. Sau đó Huy xác nhận hai người thống nhất dùng SV1; bộ adjudicated đã lưu JSONL riêng và A04 hoàn tất. Database vẫn giữ lượt SV1 độc lập; xem [hướng dẫn A04](../WEEK6_HUY_VI.md#3-bắt-đầu-a04).
 
 ## 1. Mở lại hằng ngày
 

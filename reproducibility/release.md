@@ -6,7 +6,7 @@
 
 | Hạng mục | Bằng chứng hiện hành |
 |---|---|
-| Checkout nguồn | `92c13fe`, merge PR #94; nhánh triển khai `feature/review-web-cloud-run`, thay đổi Goal 4 chưa commit/push |
+| Checkout nguồn | Các phép thử bắt đầu từ `92c13fe` trên nhánh `feature/review-web-cloud-run`. Phần triển khai đã merge qua PR #95 tại `23f85b0`; các kiểm PR thành công khi đối chiếu ngày 14/11 |
 | Artifact nguồn | `configs/serving/model_v1.yaml` → `models/m1_c_none_d82`; manifest `e5ca048cedfb0fe1e380127c1b699c4b14f0a4499dd911c33ae7c97c89a96175` |
 | Bundle ID/model | `e5ca048cedfb` / `M1_experimental`; chưa calibration/Test/G5 |
 | Model + Java local | [Smoke thật](b11/local_model_smoke.json): năm endpoint 200, direct/API parity bằng 0; sáu cặp hoa/thường tự viết có sai số bằng 0 |

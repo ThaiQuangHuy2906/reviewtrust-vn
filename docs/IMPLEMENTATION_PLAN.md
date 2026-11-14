@@ -11,8 +11,8 @@ Các bước bên dưới mô tả phạm vi triển khai, không chứng minh t
 B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 có merge PR #94 trong checkout. Minh đã xác nhận QA B05 local; B11 có build/run Docker Linux qua smoke model thật. Azure Container Apps đã deploy theo D-93; HTTP/model thật qua theo [hồ sơ thử](../reproducibility/release.md). Xác nhận nộp B06 còn chờ. Giao thức khoa học giữ nguyên.
 
 [README Data report](reports/data_report/README.md) giữ bảng đối chiếu đề
-`ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh
-facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo.
+`docs/course/ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh
+facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo. PDF và ZIP source đặt cùng nguồn trong `docs/reports/data_report/`; build tạm ở `tmp/`. Export calib SV2 nhận ngày 14/11 khớp A03. Bốn tệp dev nhận bổ sung đã kiểm đủ 84/168/10; A04 đã hoàn tất sau xác nhận thống nhất dùng SV1 và kiểm bộ adjudicated (D-95).
 
 Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
 
@@ -549,7 +549,7 @@ Chạy mô hình cổ điển tốt nhất và M1c (với `C` đã chọn cho M1
 
 **Cập nhật 14/11/2026 (D-90):** API local mặc định dùng C_none đã bàn giao, `model_id=M1_experimental`. Giữ M1 gốc để đối chiếu. Cấu hình, thứ tự tiền xử lý, hash, kiểm parity và lệnh khởi động nằm trong [hồ sơ B04](../reproducibility/b04/README.md). Không thay giao thức chọn baseline hoặc gate khoa học.
 
-**Rà bàn giao Goal 3 ngày 14/11:** sửa log gán nhầm lỗi đầu vào 422 thành lỗi suy luận 500; 420 test qua, smoke C_none/Java và uvicorn thật qua. B04 hoàn thành phạm vi backend local, cho phép chuyển B05. Hồ sơ B04 ghi giới hạn, người phụ trách và các việc CI/merge/gate còn chờ.
+**Rà bàn giao Goal 3 ngày 14/11:** sửa log gán nhầm lỗi đầu vào 422 thành lỗi suy luận 500; 420 test qua, smoke C_none/Java và uvicorn thật qua. B04 hoàn thành phạm vi backend local, cho phép chuyển B05. Hồ sơ B04 ghi giới hạn, người phụ trách và PR #94 đã merge với kiểm PR xanh; các gate còn chờ.
 
 **Hoàn thành kiểm local 10/11/2026 (D-88):** code và test API đã triển khai. Smoke với bundle M1 thật và Java thật đạt readiness, năm endpoint trả 200 và parity trực tiếp/API có sai số tuyệt đối lớn nhất 0. [Hồ sơ B04](../reproducibility/b04/README.md) ghi hash và giới hạn. Chưa có CI/merge, frontend hoặc Cloud Run.
 
@@ -665,7 +665,9 @@ Tổng phải nằm trong ngân sách GPU đã xác nhận cho 6 tuần (tuần 
 
 #### A04 · Gán nhãn tập dev VietTrust-Eval · SV1 + SV2 · TT (tuần 6–7)
 
-84 review (lượt khía cạnh), loại sản phẩm của 10 sản phẩm, 168 mục khớp sản phẩm (84 tự nhiên + 84 ghép chéo, trộn lẫn). Hai người làm độc lập, **không xem nhãn spam, dự đoán hay nhãn của nhau**; `scripts/agreement.py` tính κ (DATA_SPEC §14.3 bước 5); thống nhất từng chỗ khác nhau; lưu `dev.adjudicated.jsonl`. Ước tính khoảng 1,5 giờ mỗi người cho hai lượt.
+**Đối chiếu 14/11:** đã nhận và kiểm hai lượt SV1/SV2, tính [agreement dev](../reproducibility/agreement/dev_20261114.json) trước thống nhất. Sau đó Huy xác nhận hai người thống nhất dùng bộ SV1. Đã lưu riêng và kiểm bộ adjudicated; A04 hoàn tất theo [D-95 và hồ sơ](../reproducibility/agreement/dev_adjudication_20261114.json).
+
+84 review (lượt khía cạnh), loại sản phẩm của 10 sản phẩm, 168 mục khớp sản phẩm (84 tự nhiên + 84 ghép chéo, trộn lẫn). Hai người làm độc lập, **không xem nhãn spam, dự đoán hay nhãn của nhau**; tính κ theo DATA_SPEC §14.3 bước 5 và lưu bằng chứng trong `reproducibility/agreement.md`; thống nhất từng chỗ khác nhau; lưu `dev.adjudicated.jsonl`. CLI `scripts/agreement.py` hiện chỉ hỗ trợ calib. Ước tính khoảng 1,5 giờ mỗi người cho hai lượt.
 
 #### B06 · Báo cáo tiến độ 1 (hạn trong tuần 6) · SV1 + SV2 · TT
 
@@ -738,7 +740,7 @@ Viết tests/test_endtoend.py chỉ với sản phẩm giả tự viết, đủ 
 
 #### A04 · (tiếp) xong tập dev
 
-Kết thúc gán nhãn và thống nhất tập dev trước thứ Bảy 14/11; ghi κ vào `reproducibility/agreement.md`.
+Đã hoàn tất ngày 14/11 theo D-95: agreement trước thống nhất và bộ adjudicated được dẫn trong `reproducibility/agreement.md`.
 
 #### D11 · Thu thập VietTrust-Live · SV2 · MT — đã xong (23/10/2026): 16 sản phẩm, 178 review (DATA_SPEC §15.6)
 

@@ -1,12 +1,12 @@
 # Báo cáo tiến độ 1 — bản nháp Week 6
 
-**Bổ sung ứng dụng 14/11/2026:** API local chuyển sang M1 C_none theo D-90 và [hồ sơ B04](../../reproducibility/b04/README.md). Đây là lựa chọn tích hợp thử nghiệm; các bảng baseline lịch sử bên dưới không đổi. C_none chưa calibration hoặc đánh giá Test; không thay M2w là classical comparator đã chọn.
+**Bổ sung ứng dụng 14/11/2026:** PR #94 đã merge tại `92c13fe`, kiểm PR xanh. API local chuyển sang M1 C_none theo D-90 và [hồ sơ B04](../../reproducibility/b04/README.md). Đây là lựa chọn tích hợp thử nghiệm; các bảng baseline lịch sử bên dưới không đổi. C_none chưa calibration hoặc đánh giá Test; không thay M2w là classical comparator đã chọn.
 
 > Báo cáo có ngày giữ kết quả tại thời điểm lập. [Trạng thái hiện hành](../PROJECT_STATUS.md) ghi các bước hoàn tất sau đó.
 
 Ngày lập: 07/11/2026; đồng bộ 10/11/2026. VietTrust 4.2.0. Thành viên: Thái Quang Huy và Nguyễn Văn Minh.
 
-**Trạng thái: bản nháp, chưa ghi nhận đã nộp.** Mẫu nội dung theo [DELIVERABLES §3](../DELIVERABLES.md#3-báo-cáo-tiến-độ). Đã có bằng chứng N01/N02 Kaggle, ngân sách D-75, kết quả ReviewInsight của Minh và lượt A04 SV1 của Huy. URL ứng dụng và nghiệm thu nhóm còn chờ.
+**Trạng thái: bản nháp, chưa ghi nhận đã nộp.** Mẫu nội dung theo [DELIVERABLES §3](../DELIVERABLES.md#3-báo-cáo-tiến-độ). Đã có bằng chứng N01/N02 Kaggle, ngân sách D-75, kết quả ReviewInsight của Minh và A04 hoàn tất với hai lượt độc lập, agreement dev và bộ adjudicated (cập nhật 14/11, D-95). PR #95 đã bổ sung URL Azure và hồ sơ smoke; nghiệm thu nhóm còn chờ.
 
 ## 1. Dữ liệu và phương pháp
 
@@ -97,14 +97,13 @@ A03 đã kiểm và nhập đủ 50 câu SV1, rồi tính điểm với SV2 trê
 
 Cả hai đạt ngưỡng 0,7; không cần vòng hiệu chỉnh thứ hai. Polarity-set exact match giữa hai người đạt 129/142 (0,908451) trên các khía cạnh cả hai cùng nhận diện. Có κ cho cả 10 khía cạnh và 21/30 cặp; 9 cặp còn lại thiếu biến thiên lớp nên không tính κ. Chi tiết và supports nằm trong [agreement/calib.json](../../reproducibility/agreement/calib.json), tóm tắt ở [agreement.md](../../reproducibility/agreement.md). Đây là mốc tham chiếu người gán cho RQ4, không phải cận trên F1 mô hình. Huy xác nhận hai người đã thảo luận khác biệt; A03 hoàn tất và giữ nguyên nhãn gốc.
 
-Ngày 10/11/2026, lượt A04 của Huy đã nhập từ Excel vào Label Studio và kiểm đủ 84 aspect, 168 match, 10 type; giữ nguyên 310 span khớp văn bản gốc. Còn bộ nhãn độc lập của Minh, agreement và thống nhất bất đồng. [D-76](../../reproducibility/decisions.md#d-76--import-huys-independently-annotated-a04-workbook) ghi nguồn và giới hạn kiểm kỹ thuật. Hồ sơ N02 gốc đã nhận trong ZIP metadata 17.419 byte, kiểm đủ 12 JSON và tính nhất quán. Số đo ZIP khác snapshot notebook ban đầu; [D-75](../../reproducibility/decisions.md#d-75--n02-measured-cuda-timing-and-target-budget) giữ hai nguồn và dự toán ban đầu. Thực hiện phần còn lại theo [hướng dẫn Week 6](../WEEK6_HUY_VI.md).
+Ngày 10/11/2026, lượt A04 của Huy đã nhập từ Excel vào Label Studio và kiểm đủ 84 aspect, 168 match, 10 type; giữ nguyên 310 span khớp văn bản gốc. Cập nhật 14/11: đã có SV2 và agreement; Huy xác nhận hai người thống nhất dùng SV1, bộ adjudicated đã lưu và kiểm đủ (D-95). [D-76](../../reproducibility/decisions.md#d-76--import-huys-independently-annotated-a04-workbook) ghi nguồn và giới hạn kiểm kỹ thuật. Hồ sơ N02 gốc đã nhận trong ZIP metadata 17.419 byte, kiểm đủ 12 JSON và tính nhất quán. Số đo ZIP khác snapshot notebook ban đầu; [D-75](../../reproducibility/decisions.md#d-75--n02-measured-cuda-timing-and-target-budget) giữ hai nguồn và dự toán ban đầu. Thực hiện phần còn lại theo [hướng dẫn Week 6](../WEEK6_HUY_VI.md).
 
 ## 4. Phần đang chờ và rủi ro
 
 | Việc | Chủ sở hữu | Bằng chứng còn thiếu |
 |---|---|---|
-| Hoàn tất A04 chung | Huy và Minh | Lượt SV1 đã nhập và kiểm đủ; cần SV2 độc lập, agreement trước thống nhất và bộ adjudicated theo lịch Week 7 |
-| B04 | Minh | Đã qua kiểm local bằng test tổng hợp và smoke M1/Java thật; chưa có CI/merge |
+| B04 | Minh | Đã qua kiểm local và smoke Java; PR #94 đã merge ngày 14/11, các kiểm PR xanh. Web/deployment đã có bằng chứng trong PR #95 |
 | B05/B11 | Minh | B05 đã có xác nhận QA local; URL Azure chạy M1 qua smoke HTTP/model thật theo D-93; xem PROJECT_STATUS cho bằng chứng |
 | G0/G1 | Nhóm | Xác nhận nghiệm thu theo PROJECT_SPEC §10; không suy ra từ kiểm local |
 | B06 | Nhóm | Bổ sung phần còn thiếu và xác nhận đã nộp |

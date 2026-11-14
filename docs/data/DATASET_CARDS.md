@@ -92,7 +92,7 @@ Roles (do not mix them into one "bigger benchmark"):
 ## C1. VietTrust-Eval and C2. VietTrust-Swap
 
 - **Purpose:** in-domain ReviewInsight evaluation, end-to-end report evaluation, MatchGate (DATA_SPEC §14). 40 Train products (10 dev, 30 test), 386 reviews, 386 swap pairs. Manifests frozen (hashes in DATA_SPEC).
-- **Status, 2026-11-13:** A03 calibration is complete. Huy's independent dev pass contains 84 aspect items, 10 products and 168 match items. Minh's independent pass, dev agreement and adjudication remain pending. Code blocks test exports until the `insight-freeze` tag; test annotation remains pending.
+- **Status, 2026-11-14:** A03 calibration is complete. Both dev passes contain 84 aspect items, 10 products and 168 match items. [Dev agreement](../../reproducibility/agreement/dev_20261114.json) is recorded. Huy subsequently confirmed the joint decision to adopt SV1; [validated adjudicated files](../../reproducibility/agreement/dev_adjudication_20261114.json) complete dev annotation. Code blocks test exports until the `insight-freeze` tag; test annotation remains pending.
 - **Limits:** only 4 SPAM-1 reviews. 30 test products give wide intervals. We recommend that you do not extend the test set (D-39: the anchor sample makes each remaining pool spam-depleted).
 
 ## C3. VietTrust-Live (v1, v2, v3)

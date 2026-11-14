@@ -59,7 +59,7 @@ create standardized fields. Facts and manifests are checked before new derived
 artifacts are written to fresh paths. Git pins source versions.
 Python, pandas, \code{zipfile}, and \code{hashlib} support loading and verification.
 Before the report's supplementary computation, all 3 archives, 6 CSV members,
-and 3 JSONL files matched their registered hashes. Byte verification of
+and 3 JSONL files matched the specified hashes. Byte verification of
 Dev/Test does not analyze their labels.
 
 The ViSpamReviews README and UIT-ViSD4SA paper specify research use.
@@ -68,13 +68,14 @@ project, cite them, and keep corpus rows, derived annotations, and predictions
 private. Public download access does not establish permission to redistribute
 the corpora~\cite{vispamrepo,uit2021}.
 
-\subsection{Additional sampling and annotation}
+\subsection{VietTrust-Eval, Swap, and Anchor sampling and annotation}
 \label{sec:annotation}
 
 The annotators are Thái Quang Huy and Nguyễn Văn Minh.
-Test annotation for aspects and relevance begins after freezing ReviewInsight
-and the deterministic rules. Annotation of Live and Anchor begins after the
-overall design freeze, before probability calibration.
+We fix the aspect models, relevance rules, and evaluation methods before
+annotating the aspect and relevance test subsets.
+We also fix the spam models and their preprocessing before annotating Live
+and Anchor. These steps keep test labels from influencing model design.
 
 VietTrust-Eval is sampled from the Phones--Computers category of \bench{} Train.
 The source category is \textit{Điện Thoai - Máy Tính}.
@@ -88,19 +89,19 @@ reviews. Human annotation must still determine MISMATCH.
 
 \begin{table}[htbp]
 \centering
-\caption{Derived sets and team annotation status on 13 November 2026. A test subset is part of the evaluation design, not evidence of completed evaluation.}
+\caption{Derived sets and team annotation status on 14 November 2026. A test subset is part of the evaluation design, not evidence of completed evaluation.}
 \label{tab:annotation}
 \begin{tabularx}{\linewidth}{P{3.0cm}P{4.2cm}Y}
 \toprule
 Set & Size and unit & Recorded status\\
 \midrule
-Eval dev & 84 reviews, 10 products & Huy completed independent annotation. Minh's pass, agreement measurement, and adjudication remain pending.\\
-Eval test & 302 reviews, 30 products & Sampling complete. Annotation follows the aspect/rule freeze.\\
-Swap dev/test & 84/302 swapped pairs & For dev, Huy completed a mixed pass of 168 natural/swapped pairs. Minh's pass remains pending. Test awaits the aspect/rule freeze.\\
-Anchor & 167 Train reviews, 97 products & Sampling complete. Annotation joins the Live pass after the overall design freeze.\\
+Eval dev & 84 reviews, 10 products & Both passes validated. Agreement measured before joint adjudication. Final dev labels validated.\\
+Eval test & 302 reviews, 30 products & Sampling complete. Annotation follows fixing the aspect models and relevance rules.\\
+Swap dev/test & 84/302 swapped pairs & Dev: 168 natural/swapped pairs adjudicated and validated. Test awaits fixing the aspect models and relevance rules.\\
+Anchor & 167 Train reviews, 97 products & Sampling complete. Annotation joins the Live pass after fixing the spam models and preprocessing.\\
 \bottomrule
 \end{tabularx}
-\nguon{Our sampling and annotation records, checked on 13 November 2026.}
+\nguon{Our sampling and annotation records, checked on 14 November 2026.}
 \end{table}
 
 Anchor excludes all reviews of the 40 Eval products before sampling.

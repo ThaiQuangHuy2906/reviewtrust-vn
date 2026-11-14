@@ -8,8 +8,9 @@ classify spam under the ViSpamReviews label scheme. ReviewInsight then
 identifies aspects and sentiment in reviews.
 Product descriptions and categories provide context for the ReviewGuard study.
 They do not independently verify whether a reviewer purchased the product.
-M4 uses only review text. M5 also uses the product description and category
-to test the value of context.
+The study compares a classifier that reads only review text with a classifier
+that also reads the product description and category.
+This comparison tests whether product context adds useful information.
 
 Three concepts have distinct meanings. \textbf{Spam} follows the corpus
 annotation guidelines. \textbf{Sentiment} expresses an attitude toward an aspect.
@@ -53,9 +54,13 @@ This report examines the data foundation of that design, rather than model
 accuracy.
 
 \textbf{Evidence scope.} The report reflects project evidence available on
-13 November 2026. New exploratory data analysis (EDA) uses only Train from
-the two corpora. Structural Dev/Test statistics, Live statistics, and overlap
-results come from existing aggregate records. No new held-out labels were
-opened for analysis. The report distinguishes author statistics, project
-measurements, and pending annotations. The source package includes a requirement
-map, evidence references, and reproduction commands.
+14 November 2026. Exploratory data analysis (EDA) uses only the training
+splits (Train) of the two corpora. The development (Dev) and test (Test) splits
+retain their separate evaluation roles.
+Corpus counts and overlap results come from the acquisition checks of
+23 October and the structural audit of 24 October 2026.
+Live statistics describe the collection runs of 23--24 October.
+Supplementary Train statistics and tokenizer measurements were computed on
+13 November. Annotation exports received on 14 November support a calibration
+recheck, agreement measurement, and adjudication on the project dev subset
+(Section~\ref{sec:quality}). No new analysis of corpus Dev/Test labels was performed.

@@ -68,13 +68,13 @@ Làm theo [README mục Run the local B04 M1 API on PowerShell](../../README.md#
 
 ## Giới hạn và bước tiếp theo
 
-- Checkout hiện hành có merge PR #94 tại `92c13fe`. Thay đổi Goal 4 đang local trên nhánh riêng; chưa kết luận CI hoặc merge cho thay đổi mới.
+- Đối chiếu GitHub ngày 14/11: PR #94 đã merge tại `92c13fe`; các kiểm PR `test` và `validate` đều thành công. Hồ sơ tích hợp bên dưới giữ diễn biến trước merge.
 - Graceful shutdown chờ worker native kết thúc. Python không thể dừng an toàn thread Java; nếu JVM treo vĩnh viễn, host hoặc người vận hành phải dừng tiến trình. D-89 ghi đánh đổi này. Không đóng segmenter trong lúc worker còn dùng nó.
-- B05 có frontend, smoke thật và xác nhận QA local của Minh. B11 đã qua build/run Docker Linux bằng C_none, chưa có deploy hoặc URL công khai. Xem [hồ sơ thử](../release.md).
+- B05 có frontend, smoke thật và xác nhận QA local của Minh. B11 đã deploy Azure và có URL công khai theo hồ sơ PR #95 đã merge. Xem [hồ sơ thử](../release.md).
 - M1 không dùng description/category. API cảnh báo rõ khi request gửi context.
 - Không có giải thích từ, batch hoặc product report trong phạm vi này.
 - G0/G1 chưa được nhóm xác nhận. Bước tiếp theo được phép trong nhánh ứng dụng là B05 hoặc B11; các gate khoa học giữ nguyên.
 
-## T?ch h?p main v?o nh?nh API ? 14/11/2026
+## Tích hợp main vào nhánh API — 14/11/2026
 
-Theo D-91, ?? gi?i quy?t xung ??t v?i main `99e2fed`. Gi? ki?m recipe/export c?a main, interface `_load_m1_arrays` cho c?ng c? nghi?n c?u v? ki?m card/hash c?a API. C?c ID API hi?n h?nh l? D-88/D-89/D-90. Snapshot JSON c? gi? ID g?c. Hai bundle v?n ??ng hash v? qua smoke Java/API v?i sai s? 0. Ki?m to?n repo sau t?ch h?p v? tr?ng th?i Git ???c ghi trong s? D-91; k?t qu? local kh?ng thay CI.
+Theo D-91, đã giải quyết xung đột với main `99e2fed`. Giữ kiểm recipe/export của main, interface `_load_m1_arrays` cho công cụ nghiên cứu và kiểm card/hash của API. Các ID API hiện hành là D-88/D-89/D-90. Snapshot JSON cũ giữ ID gốc. Hai bundle vẫn đúng hash và qua smoke Java/API với sai số 0. Kiểm toàn repo sau tích hợp được ghi trong D-91. Sau đó, PR #94 đã merge tại `92c13fe`; trạng thái này được đối chiếu trực tiếp qua GitHub CLI, riêng với các kiểm local.
