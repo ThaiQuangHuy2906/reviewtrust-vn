@@ -66,47 +66,68 @@ This exercise checks consistency in aspect annotation, separately from
 probability calibration of a model.
 Against corpus gold, pair micro-F1 was 0.8837 for Huy and 0.8278 for Minh.
 Between annotators, polarity sets matched in 129/142 cases where both
-identified the aspect (90.85\%). Nine label pairs have undefined kappa because
-of insufficient variation. They are not assigned a kappa of 1.
+identified the aspect (90.85\%).
 These results describe annotator calibration on one sample. They measure
 neither model accuracy nor an upper bound on performance.
+
+Our reporting rule requires both positive and negative observations from
+each annotator for a binary label. Under this rule, kappa is not reported
+for nine of the 30 calibration label pairs. Six are mathematically undefined
+because neither annotator selected the label. The remaining three have
+$\kappa=0$ under Cohen's formula but are excluded by the reporting rule.
+These are \code{PERFORMANCE#NEUTRAL}, \code{STORAGE#NEGATIVE}, and
+\code{STORAGE#POSITIVE}. Thus, an omitted value does not necessarily mean
+that kappa is mathematically undefined.
 
 \textbf{Independent dev annotation.} Each annotator completed 84 aspect reviews,
 168 natural/swapped relevance pairs, and 10 product types.
 Checks confirmed complete coverage, valid formats, and spans within the original text.
+Table~\ref{tab:dev-agreement} summarizes agreement before joint review.
 
-Before adjudication, the annotators assigned identical pair sets to 59/84 reviews (70.24\%).
-Requiring identical evidence spans as well reduces exact matches to 30/84 reviews (35.71\%).
-Polarity sets match in 179/190 shared aspect instances (94.21\%).
-Aspect-presence kappa ranges from 0.6557 to 1.0000. Nine of the 30 pair-level
-kappa values are unavailable because an annotator lacks positive or negative examples.
+\begin{table}[H]
+\centering
+\caption{Dev agreement before adjudication. Exact matches compare the two independent annotation passes.}
+\label{tab:dev-agreement}
+\small\setstretch{1.1}
+\begin{tabularx}{\linewidth}{YrP{3.0cm}}
+\toprule
+Comparison & Result & Unit\\
+\midrule
+Exact aspect--polarity sets & 59/84 (70.24\%) & Reviews\\\addlinespace[4pt]
+Exact pair sets and evidence spans & 30/84 (35.71\%) & Reviews\\\addlinespace[4pt]
+Exact polarity sets for shared aspects & 179/190 (94.21\%) & Shared aspect instances\\\addlinespace[4pt]
+Exact relevance labels & 122/168 (72.62\%) & Natural/swapped pairs\\\addlinespace[4pt]
+Relevance Cohen's $\kappa$ & 0.5554 & 168 pairs\\\addlinespace[4pt]
+Exact product types & 10/10 & Products\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 Polarity agreement excludes aspects identified by only one annotator.
 The lower span-inclusive result shows additional differences in evidence
 selection, even when the pair sets agree.
+Aspect-presence kappa ranges from 0.6557 to 1.0000.
+The same reporting rule excludes nine dev pair-level kappas. Five are
+mathematically undefined, while four have $\kappa=0$ under Cohen's formula.
 
-\textbf{Product relevance.} Labels match in 122/168 pairs (72.62\%), with Cohen's
-$\kappa=0.5554$. Separate kappa values are 0.2133 for the 84 natural pairs
-and 0.5560 for the 84 swapped pairs. These subsets have different label mixes.
-Product types agree for all 10 products.
-Of the 46 relevance disagreements, 37 involve Huy assigning MATCH and Minh
-assigning NONE. Under the guideline, MATCH includes an opinion about the
+\textbf{Product relevance.} Kappa is 0.2133 for the 84 natural pairs and
+0.5560 for the 84 swapped pairs. Their label mixes differ.
+Huy assigned MATCH and Minh NONE in 37 of the 46 disagreements.
+Under the guideline, MATCH includes an opinion about the
 target product or a compatible feature, including short generic praise.
 NONE covers no product opinion or insufficient evidence to decide.
 These counts do not establish the cause of individual disagreements.
 
-\textbf{Joint adjudication.} Huy and Minh jointly reviewed the content,
-discussed their differences, and agreed on labels that reflect the text's
-meaning in the relevant product context. The agreed set retains Huy's labels and spans for
-all 84 reviews, 168 relevance pairs, and 10 product types.
-Both independent passes remain unchanged for reproducibility.
+\textbf{Joint adjudication.} Huy and Minh jointly reviewed the text and
+product context, discussed differences, and agreed on the final labels.
+The consensus retains Huy's labels and spans for all 84 reviews,
+168 relevance pairs, and 10 product types. Both independent passes remain unchanged.
 
-The final set is the team's consensus reference, without an independent
-estimate of semantic accuracy. Format checks cannot provide that estimate.
-All agreement statistics describe the independent passes before discussion.
+The consensus reference has no independent estimate of semantic accuracy.
+Format checks cannot supply one. All agreement statistics precede discussion.
 The 25 pair-set differences, 54 differences including spans, and 46 relevance
-disagreements describe initial variability, not pending decisions.
-These counts use different units and cannot be added.
-Later evaluation must account for uncertainty in evidence selection and relevance.
+disagreements use different units and cannot be added.
+Evidence selection and relevance remain sources of annotation uncertainty.
 
 \subsection{Remaining coverage gaps}
 

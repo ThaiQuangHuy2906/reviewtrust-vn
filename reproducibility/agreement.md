@@ -11,7 +11,11 @@ Run ID: `calib-ab26b99a7db7c490`. Git commit: `51359d94284045f01eb7ec1073c15a3a9
 
 Cohen's kappa covers each aspect and all 30 pairs in the JSON report, with supports.
 Each annotator needs positive and negative observations for the binary label.
-Kappa is unavailable for 9 of the 30 pairs under this policy.
+Kappa is not reported for 9 of the 30 pairs under this reporting policy.
+Six are mathematically undefined because both annotators have zero positive
+observations. The other three have formula-defined κ = 0: `PERFORMANCE#NEUTRAL`,
+`STORAGE#NEGATIVE` and `STORAGE#POSITIVE`. Their null outputs reflect the
+reporting policy, rather than an undefined formula.
 Polarity-set exact match: 0.908451 (129/142 shared aspects).
 
 Both annotators meet the registered pair micro-F1 threshold of 0.7.
@@ -38,8 +42,11 @@ raw-text spans. They do not prove the original UI configuration or blind annotat
 | Product types | 10/10 | Products |
 
 [The dev record](agreement/dev_20261114.json) contains kappa for each aspect and pair,
-supports, confusion matrices and source hashes. Nine pair-level kappas are unavailable
-under the existing class-variation rule. The binary kappas were checked against
+supports, confusion matrices and source hashes. Nine pair-level kappas are not
+reported under the existing rule that each annotator must have positive and
+negative observations. Five are mathematically undefined. Four are defined
+zeros excluded by this rule: `CAMERA#NEUTRAL`, `STORAGE#NEUTRAL`,
+`DESIGN#NEUTRAL` and `SER&ACC#NEUTRAL`. The binary kappas were checked against
 scikit-learn; relevance kappa was also derived from the confusion-matrix marginals.
 Different label mixes limit comparisons between the natural and swapped subsets.
 
@@ -80,3 +87,21 @@ This pattern does not establish the cause of each disagreement.
 Joint review establishes the team's consensus reference. It does not supply
 an independent estimate of semantic accuracy or a new agreement score.
 The original agreement and adjudication receipts remain historical evidence.
+
+## Formula and reporting-rule verification — 15 November 2026
+
+[D-99](decisions.md#d-99--correct-kappa-reporting-language-and-summarize-annotation-agreement)
+corrects the report's earlier description of all nine calibration values as
+mathematically undefined. The existing JSON records and calculation rule stay unchanged.
+
+For each binary pair, the observed agreement is `(both_positive + both_negative) / n`.
+With positive counts `a` and `b`, expected agreement is
+`(a*b + (n-a)*(n-b)) / n²`. Cohen's formula is `(p_o - p_e) / (1 - p_e)`.
+The formula is undefined when `p_e = 1`. The project's reporting rule also
+omits some values whose denominator is nonzero.
+
+All 60 pair tables were checked with exact rational arithmetic, installed
+scikit-learn, and the unchanged `_binary_agreement` implementation on synthetic
+cell reconstructions. No private rows were read. The calculation and aggregate
+counts are in [the verification record](data_report/kappa_verification_20261115.json).
+The formula is also documented in [scikit-learn's official reference](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html).

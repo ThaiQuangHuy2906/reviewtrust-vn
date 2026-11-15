@@ -77,7 +77,7 @@ All presentation adaptations are local to `main.tex` or the report sections:
 - `fix-cm` resolves the reproducible 13 pt math-font size warning. Mathematics retains the template's Computer Modern family; body text and figures use Times New Roman.
 - Section headings have no decorative rule. Their font, color and numbering remain unchanged.
 - Prose tables use the template small font, 4 pt between rows, single spacing in long tables and 1.1 spacing in short tables. Numeric tables retain their previous typography. `longtable` repeats column headings. Needspace protects headings and the beginning of the quality table; the directory tree stays on one page.
-- Figures can move near their discussion. Float limits prevent isolated small figures, and the n-gram figure uses 74% of the text width. Short figure titles and separate method notes preserve all denominators and caveats. The conclusion starts on a new page.
+- Figures can move near their discussion. The D-99 revision lets the token table float and keeps the n-gram figure before its interpretation to prevent overflow after the new agreement table. The n-gram figure uses 74% of the text width. Short figure titles and separate method notes preserve all denominators and caveats. The conclusion starts on a new page.
 - Contents show top-level sections. Identifiers and URLs can break at separators; emergency line stretch is 2 em. No body-font, margin or line-spacing reduction, or negative spacing, was added to compress pages.
 
 ## 3. Evidence and reproduction
@@ -122,17 +122,18 @@ an additional row below identifies it.
 | Extra source counts and candidate pools | `TIKI_EXTRA_V1_FACTS.json`, `TGDD_EXTRA_V1_FACTS.json`, `HOANGHA_EXTRA_V1_FACTS.json`, `SHOPEE_EXTRA_V1_FACTS.json`; `docs/data/DATASET_CARDS.md` section for VietTrust-Extra |
 | Table 5, schemas; Table 6 and Section 4, preprocessing illustrations/transformations | `src/reviewtrust/data/vispam.py`, `visd4sa.py`; `src/reviewtrust/text/normalize.py`, `segment.py`; DATA_SPEC and PREPROCESSING_VI; `data_report/train_statistics.json`: `vispam.source_columns`, `raw_columns`, `uit.source_fields`, `required_empty`, `metadata` |
 | Table 7, quality and overlap | `DATA_AUDIT.json`: `integrity`, `duplicates`, `visd4sa_spans`, `products`; `DATA_FACTS.json`: `product_groups`, `paper_population_product_overlap_with_train`; `INSIGHT_DATA_FACTS.json`: `visd4sa_invalid_span_offsets`, `visd4sa_visfd_overlap`, `visd4sa_vispam_exact_text_overlap`; `data_report/train_statistics.json`: `vispam.quality`, `uit.quality` |
-| Annotation calibration and remaining work | `agreement/calib.json`: `sample_size`, `annotators`, `inter_annotator.polarity_set_exact_match`; `agreement.md`; `agreement/calib_sv2_receipt_20261114.json`; `agreement/dev_20261114.json`; `docs/PROJECT_STATUS.md`; joint-review clarification in `agreement.md` and D-98; no row-level annotations displayed |
-| Table 8, class counts and shares | `data_report/train_statistics.json`: `vispam.class_counts`, `rows`; checked against `DATA_FACTS.json.counts_paper_population.train` |
-| Tables 9-10, raw lengths; segmented and normalized lengths | `data_report/train_statistics.json`: `vispam.lengths`, `uit.lengths`; definitions in `method`; character, whitespace and RDR units remain distinct |
+| Table 8, dev agreement; annotation calibration and remaining work | `agreement/calib.json`: `sample_size`, `annotators`, `inter_annotator.polarity_set_exact_match`; `agreement.md`; `agreement/calib_sv2_receipt_20261114.json`; `agreement/dev_20261114.json`; `docs/PROJECT_STATUS.md`; joint-review clarification in `agreement.md` and D-98; no row-level annotations displayed |
+| Kappa reporting distinction in Section 5.2 | `data_report/kappa_verification_20261115.json`: all 30 aggregate pair tables per subset, exact formula results, reporting eligibility and implementation/library checks |
+| Table 9, class counts and shares | `data_report/train_statistics.json`: `vispam.class_counts`, `rows`; checked against `DATA_FACTS.json.counts_paper_population.train` |
+| Tables 10-11, raw lengths; segmented and normalized lengths | `data_report/train_statistics.json`: `vispam.lengths`, `uit.lengths`; definitions in `method`; character, whitespace and RDR units remain distinct |
 | Figure 1, raw length histograms | Same aggregate: `vispam.length_histograms`; 30 fixed-width bins per text field, class-specific denominators |
-| Table 11, tokens, truncation, coverage, eligibility | `week7/context_audit.json`: `backbones.*.review_content_tokens`, `truncated_reviews`, `description_rows`, `eligible_rows`; recorded D07 audit, not rerun experiments |
+| Table 12, tokens, truncation, coverage, eligibility | `week7/context_audit.json`: `backbones.*.review_content_tokens`, `truncated_reviews`, `description_rows`, `eligible_rows`; recorded D07 audit, not rerun experiments |
 | Figure 2, categories; platform prose | `data_report/train_statistics.json`: `vispam.platform_category_class_counts`; percentages within category/platform |
 | Product counts and review counts per product | Same aggregate: `vispam.products`, `groups`, `reviews_per_product`; frozen group properties in `DATA_FACTS.json.product_groups` and `folds.md` |
-| Table 12, metadata | Same aggregate: `vispam.metadata`, `rating_counts`; descriptive audit only, with equal review-row weights |
+| Table 13, metadata | Same aggregate: `vispam.metadata`, `rating_counts`; descriptive audit only, with equal review-row weights |
 | Figure 3, aspect/polarity; span and pair counts | Same aggregate: `uit.pairs`, `pair_assignments`, `spans`, `invalid_spans`, `lengths`; checked against `INSIGHT_DATA_FACTS.json.visd4sa_train_comment_pairs`; conflicting polarity from `visd4sa_train_comments_with_conflicting_polarity` |
-| Table 13, associations and VIF | Same aggregate: `vispam.spearman`, `cramers_v`, `vif_log1p_four_raw_lengths`; definitions in `method` and `report_stats.py` |
-| Table 14, copy containment | Same aggregate: `vispam.copy_views.legacy_raw`, `nfc_raw`, `copy_v2_by_class`; earlier raw result in `week6/eda_summary.json`; raw, NFC-only and v2 definitions are not interchangeable |
+| Table 14, associations and VIF | Same aggregate: `vispam.spearman`, `cramers_v`, `vif_log1p_four_raw_lengths`; definitions in `method` and `report_stats.py` |
+| Table 15, copy containment | Same aggregate: `vispam.copy_views.legacy_raw`, `nfc_raw`, `copy_v2_by_class`; earlier raw result in `week6/eda_summary.json`; raw, NFC-only and v2 definitions are not interchangeable |
 | Character signals and normalization effects | Same aggregate: `vispam.quality`, `style_present`, `uit.quality`; Unicode P/S counts and explicit denominators |
 | Figure 4, protected n-grams | Same aggregate: `vispam.ngrams`; excluded Eval/Anchor manifests checked by the existing protected-row loader; each class has its own denominator |
 
@@ -183,8 +184,23 @@ No labels, aggregate measurements or completion flags changed.
 The same revision identifies missing-description handling as planned system behavior.
 The term figure explains occurrence-based selection separately from review coverage.
 The original figure data and ordering remain unchanged.
-Current build, visual review, source-package verification and repository checks are
-recorded in `reproducibility/data_report/editorial_20261115.json`.
+The D-98 wording revision was merged through PR #98. D-99 addresses follow-up
+feedback: it distinguishes mathematical non-definition from omissions under
+the reporting rule, replaces introductory exchange history with the method,
+and summarizes dev agreement in Table 8. The summary has explicit comparison
+units and retains conditional polarity interpretation in the prose.
+The existing calculation rule and stored agreement JSON are unchanged.
+The current PDF has 30 pages including cover and contents, 15 tables, and four figures.
+
+All 60 aggregate pair tables were checked with exact rational arithmetic,
+installed scikit-learn and the unchanged code. Of nine calibration omissions,
+six are undefined and three are defined zeros. Dev has five undefined and
+four defined zeros among its nine omissions. The complete aggregate-only
+check is `reproducibility/data_report/kappa_verification_20261115.json`.
+
+Current build, visual review, source-package verification and repository checks
+are recorded in `reproducibility/data_report/kappa_revision_20261115.json`.
+The earlier D-98 local checks remain in `reproducibility/data_report/editorial_20261115.json`.
 The preceding layout checks are in `reproducibility/data_report/layout_20261114.json`.
 The preceding numerical and adjudication verification is recorded in
 `reproducibility/data_report/publication_20261114.json`; that delivery was merged in PR #96.
@@ -207,6 +223,7 @@ Earlier records retain their original scope, paths and hashes:
 - `evidence_20261114_pre_adjudication.json`: source ledger for that revision.
 - `evidence_20261114_pre_layout.json`: source ledger from PR #96, before the layout changes.
 - `evidence_20261114_pre_editorial.json`: source ledger from D-97, before the annotation-method clarification.
+- `evidence_20261115_pre_kappa.json`: source ledger from D-98 before the reporting-rule correction.
 
 The current `evidence_provenance.json` identifies the sources consulted for this revision.
 Historical output paths in the earlier records describe their original delivery.

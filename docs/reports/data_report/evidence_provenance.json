@@ -1,7 +1,7 @@
 {
   "evidence_date": "2026-11-15",
   "paths_relative_to": "repository root",
-  "scope": "D-98 editorial clarification of human joint dev review, agreement interpretation, planned runtime and term-frequency display. Existing scientific measurements are preserved.",
+  "scope": "D-99: distinguish formula-defined kappa from values omitted under the unchanged reporting rule; state the annotation method in the introduction and add the dev agreement table. No private data or stored metrics change.",
   "source_sha256": {
     "configs/data_report_v1.yaml": "f2f526787c5f20e18f488642849fa3445cf7b86b511872fa358a1d3df3157856",
     "configs/text/segmenter.yaml": "72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba",
@@ -11,7 +11,7 @@
     "docs/ML_SPEC.md": "af2e975de747507973dcbf8eb8e638c8afea7f5839eec50c51e7c51e2ef591dd",
     "docs/PREPROCESSING_VI.md": "b06a71cfc494de3892d6302be58b010b051dcac536361c6a76523a385c083bba",
     "docs/PROJECT_SPEC.md": "a7570e9abf4b7d4c0a9cfe792b6d0d704d4e1589684417f180a2cdacd467abb6",
-    "docs/PROJECT_STATUS.md": "c55fdfab34fb764c20ee85ce5c3319ac0d71059db419d4233d6c426200e75f32",
+    "docs/PROJECT_STATUS.md": "36dc3734cc193f6131b63e17ccff7d1d3266338ef0a37b8c8e8a103d1d858c72",
     "docs/REFERENCES.md": "b9848c30484f4949dd3832538834de15674f6717797e4fc7d31408d984efb3ba",
     "docs/SYSTEM_SPEC.md": "46ecd4e791456ef52623299d196deb8769688e336efff5b59fa8d38ee65994d4",
     "docs/course/ml-data.pdf": "bdca1f269200cb77ed591a5e669af50e05d44077b58b952f8b3a4155282def63",
@@ -29,12 +29,12 @@
     "reproducibility/SHOPEE_EXTRA_V1_FACTS.json": "6b7eeac6edf1d0d603e23a817c6f407493f0ee7fbd3e2614fd10786bd99eb557",
     "reproducibility/TGDD_EXTRA_V1_FACTS.json": "feb04dbeb47abdccfd38ca3041365b2adf3b96beeaf20eb328406adecb683742",
     "reproducibility/TIKI_EXTRA_V1_FACTS.json": "051915a6789d1dfeb2f52f01877245a92f6217de9a6751c2e01bf975de7649e4",
-    "reproducibility/agreement.md": "3bd08f765739949583067f44c50775d899168213a9c1c948c977e415d1ee96a2",
+    "reproducibility/agreement.md": "9de727cb618279cd0d249e34b25e1bcea4cd7c5ee1004e6f6c0df2ed60e6a5a3",
     "reproducibility/agreement/calib.json": "8086dc6f4ee45701c31f449036293fa58578adc82d9cdc58dd58be59a9278d4c",
     "reproducibility/agreement/calib_sv2_receipt_20261114.json": "c9c9040ad2eb9d246a2bb6d31bd13ae86f977e4446872215dd4fe9aa741307d1",
     "reproducibility/agreement/dev_20261114.json": "390c5a3c0d4f4ccd84df867834ec6be263f19c75ef569a8de3b3a010a409287d",
     "reproducibility/data_report/train_statistics.json": "cd578b6899c290aadba84407829d62b3a14d48479504631b6c4c31fb74b7cb5d",
-    "reproducibility/decisions.md": "e3f20856207d2a40a5a6f223d6f1e7403c7dda1e0b36e08b706c493b90cb7146",
+    "reproducibility/decisions.md": "9fac6d826f3785175b24f60bc5390a07bc73b3d3481de3b9bece2306e5c05bf0",
     "reproducibility/folds.md": "65f699b605b65f8480e1f7c04410b5fbd5a758bd570aeaa36f00fc9a4c63d807",
     "reproducibility/week6/eda_summary.json": "bf93dbc25a38dce7bac63d848cd4071b833ec202b19b660b6d64e13d8603d744",
     "reproducibility/week6/figure_validation.json": "d68bc04d5ab76616101e74a0d092e89142fa59f6f00d6234b48c1e42fa294ba4",
@@ -44,7 +44,9 @@
     "src/reviewtrust/data/report_figures.py": "bdb87e885a178a506d064252bd655a41910d8fee5a978bae0dada5ec8a635ae9",
     "src/reviewtrust/data/report_stats.py": "c1e6309156e17f3ec2a25199ed8cec1d8086c81da9f4a9d381a63cae45101afa",
     "reproducibility/agreement/dev_adjudication_20261114.json": "289740afe0387258de9200f17f9bf687a7ad4237d4a730c9275a89fbd2bcfe62",
-    "configs/annotation.yaml": "cc73b8f93577c27476a2869f749cc3788c83691e276dccf0ea25a159bb2ff7f4"
+    "configs/annotation.yaml": "cc73b8f93577c27476a2869f749cc3788c83691e276dccf0ea25a159bb2ff7f4",
+    "reproducibility/data_report/kappa_verification_20261115.json": "41a804a22d723f2fa81e8aa9438b0fea4f898d746f0b4c735567a5d036ca64ac",
+    "src/reviewtrust/evaluation/agreement.py": "4da99af82e2f412c19e33a55586e3227270de1d67d68b9a74791c97db2e47685"
   },
   "report_language": "en",
   "revision_verified_on": "2026-11-15",
@@ -91,12 +93,15 @@
     "src/reviewtrust/data/report_figures.py": "Git HEAD blob bytes",
     "src/reviewtrust/data/report_stats.py": "Git HEAD blob bytes",
     "reproducibility/agreement/dev_adjudication_20261114.json": "Git HEAD blob bytes",
-    "configs/annotation.yaml": "Git HEAD blob bytes"
+    "configs/annotation.yaml": "Git HEAD blob bytes",
+    "reproducibility/data_report/kappa_verification_20261115.json": "Current worktree text, UTF-8 with LF line endings",
+    "src/reviewtrust/evaluation/agreement.py": "Git HEAD blob bytes"
   },
   "human_method_clarification": {
     "date": "2026-11-15",
     "reported_by": "Huy",
     "statement": "Both annotators jointly reviewed content, discussed differences, and agreed on the final labels.",
     "record": "reproducibility/decisions.md#d-98--clarify-joint-annotation-review-in-the-data-report"
-  }
+  },
+  "statistical_verification": "reproducibility/data_report/kappa_verification_20261115.json"
 }

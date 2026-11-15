@@ -669,3 +669,7 @@ Giữ hồ sơ thất bại JAVA_HOME và snapshot kiểm cũ. Tiếng Anh mới
 ## D-98 — Biên tập phương pháp gán nhãn trong Data report, 15/11/2026
 
 Rà các Markdown được Git theo dõi theo phạm vi báo cáo và A04. Cập nhật tài liệu hiện hành bị ảnh hưởng; giữ snapshot có ngày và đặc tả khoa học. Phân biệt xác nhận cùng rà nội dung của Huy với kiểm định dạng, số agreement trước thảo luận và chất lượng ngữ nghĩa chưa đo độc lập. Giữ nguồn SV1, số liệu, nhãn và gate. Báo cáo phân biệt hành vi thiết kế với ứng dụng baseline hiện hành, số lần xuất hiện với tỷ lệ review chứa từ. Tiếng Việt theo mục 10; tiếng Anh mới là STE-INSPIRED, không tuyên bố tuân thủ đầy đủ.
+
+## D-99 — Quy tắc báo cáo κ và bảng agreement, 15/11/2026
+
+Phân biệt giá trị không được báo cáo theo quy tắc với giá trị không xác định theo công thức. Đối chiếu số đếm của 60 nhãn nhị phân tổng hợp và code hiện hành; giữ JSON gốc, nhãn và giao thức. Bỏ lịch sử trao đổi trong mở đầu báo cáo, nêu phương pháp gán nhãn, thêm bảng kết quả trước thống nhất với đơn vị rõ ràng. Cập nhật tài liệu hiện hành bị ảnh hưởng, giữ receipt lịch sử. Tiếng Anh mới là STE-INSPIRED; tiếng Việt theo mục 10, không tuyên bố tuân thủ đầy đủ.

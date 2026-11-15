@@ -10,7 +10,7 @@ bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm �
 cho D07 và N03. Xác nhận tích hợp C_none không tự đóng G1.
 
 [Data report](reports/data_report/README.md) có bản LaTeX/PDF tiếng Anh riêng theo đề
-`docs/course/ml-data.pdf`; PDF và ZIP nằm ngay trong `docs/reports/data_report/`. D-97 cập nhật bố cục. Ngày 15/11, D-98 làm rõ cách hai người cùng rà nội dung và chốt nhãn, diễn giải agreement và cách đọc biểu đồ. README báo cáo dẫn hồ sơ kiểm local. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
+`docs/course/ml-data.pdf`; PDF và ZIP nằm ngay trong `docs/reports/data_report/`. D-97 cập nhật bố cục. Ngày 15/11, D-98 làm rõ cách hai người cùng rà nội dung và chốt nhãn, diễn giải agreement và cách đọc biểu đồ. D-99 sửa cách mô tả κ và thêm bảng agreement trước thống nhất. README báo cáo dẫn hồ sơ kiểm local. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
 
 **SV1 = Thái Quang Huy (24127177)** phụ trách ReviewGuard.
 **SV2 = Nguyễn Văn Minh (24127205)** phụ trách ReviewInsight, các quy tắc, ứng dụng
