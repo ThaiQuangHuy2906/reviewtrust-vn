@@ -979,3 +979,12 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Preserve all private labels, aggregate measurements, annotation completion flags, scientific contracts and gates. There is no runtime or protocol deviation. Keep earlier dated receipts unchanged.
 - Verification: rebuild and inspect the PDF and standalone source ZIP, review tracked Markdown for consistency, and run the repository checks. This request authorizes local edits, not commit, push, publication or course submission.
 - Publication follow-up, 2026-11-15: Huy explicitly authorized pushing this revision to GitHub and merging it into main through a PR. Existing local verification remains the pre-publication snapshot; GitHub records CI and merge.
+
+### D-99 — Correct kappa reporting language and summarize annotation agreement
+
+- Date / owner: 2026-11-15 / Huy, requested careful evaluation of follow-up Data report feedback.
+- Verified distinction: `_binary_agreement` reports a binary kappa only when each annotator has both positive and negative observations. A null output under that rule does not by itself mean that Cohen's formula is undefined.
+- Evidence: exact rational calculation from all 30 aggregate pair tables per subset, checked against installed scikit-learn and existing code on synthetic reconstructions of the counts. Calibration: nine excluded pairs comprise six mathematically undefined and three defined zeros. Dev: nine excluded pairs comprise five undefined and four defined zeros. No private annotation rows or held-out corpus labels are needed for this calculation.
+- Report change: correct the calibration and dev wording, replace the introductory clarification history with the annotation method, and add a compact table of agreement before adjudication. Keep prose to explain denominators, evidence selection and relevance.
+- Preserve the existing calculation/reporting rule, source JSON outputs, private labels, figures, Train statistics and scientific gates. No behavior or protocol deviation occurs. Earlier receipts remain historical records.
+- Verification: rebuild and inspect the PDF and standalone ZIP, verify aggregate and source integrity, review tracked Markdown and run repository checks. Local preparation, GitHub publication and course submission remain separate states.

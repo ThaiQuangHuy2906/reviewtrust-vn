@@ -134,7 +134,7 @@ These measurements use the verified project cache, not the authors'
 Table~\ref{tab:tokens} reproduces those measurements.
 This report did not rerun backbone experiments.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Recorded content-token counts and coverage under a 254-token window budget, with at most four description windows. Each backbone uses 14,284 Train reviews. Mean coverage weights review rows equally.}
 \label{tab:tokens}
@@ -369,7 +369,7 @@ present in at least five reviews per class. Terms with digits, URL/email
 patterns, or masking markers are excluded. Displayed terms passed manual
 privacy review. Lowercasing applies only to this display, not model preprocessing.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.74\linewidth]{figures/ngrams.pdf}
 \caption{Review coverage of the five most frequent terms in each class of the protected Train display subset.}

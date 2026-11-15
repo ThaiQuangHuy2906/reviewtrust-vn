@@ -1,0 +1,452 @@
+{
+  "date": "2026-11-15",
+  "decision": "D-99",
+  "base_commit": "4dd490d210790dc9e88b47aaf78e7fc7f3bbd268",
+  "scope": "Correct the statistical interpretation of omitted kappas, state annotation method, add a concise dev agreement table, and adjust float placement after pagination changes.",
+  "review_dispositions": [
+    {
+      "feedback": "Nine calibration kappas described as undefined",
+      "disposition": "accepted",
+      "evidence": "All 30 calibration tables checked: six undefined, three formula-defined zeros excluded by the reporting rule."
+    },
+    {
+      "feedback": "State dev exclusions as a reporting rule",
+      "disposition": "accepted",
+      "evidence": "All 30 dev tables checked: five undefined, four defined zeros excluded by the same rule."
+    },
+    {
+      "feedback": "Remove exchange history from introduction",
+      "disposition": "accepted",
+      "evidence": "Replaced with independent labeling followed by joint review and consensus adjudication."
+    },
+    {
+      "feedback": "Summarize dev agreement in a compact table",
+      "disposition": "accepted",
+      "evidence": "New Table 8: six rows with results and comparison units; existing Tables 8-14 now Tables 9-15."
+    }
+  ],
+  "statistical_check": {
+    "record": "reproducibility/data_report/kappa_verification_20261115.json",
+    "sha256": "41a804a22d723f2fa81e8aa9438b0fea4f898d746f0b4c735567a5d036ca64ac",
+    "all_60_binary_pairs_match_code_and_sklearn": true,
+    "private_records_read": false
+  },
+  "page_count": 30,
+  "previous_page_count": 29,
+  "table_count": 15,
+  "figure_count": 4,
+  "integrity": {
+    "existing_14_table_contents_preserved": true,
+    "immutable_files_verified": [
+      "reproducibility/data_report/train_statistics.json",
+      "configs/annotation.yaml",
+      "reproducibility/agreement/calib.json",
+      "reproducibility/agreement/dev_20261114.json",
+      "src/reviewtrust/evaluation/agreement.py",
+      "docs/reports/data_report/fit_hcmus.sty",
+      "docs/reports/data_report/references.bib",
+      "docs/reports/data_report/template_provenance.json",
+      "docs/reports/data_report/figures/aspect_polarity.pdf",
+      "docs/reports/data_report/figures/categories.pdf",
+      "docs/reports/data_report/figures/figure_provenance.json",
+      "docs/reports/data_report/figures/hcmus_logo.png",
+      "docs/reports/data_report/figures/lengths.pdf",
+      "docs/reports/data_report/figures/ngrams.pdf"
+    ],
+    "private_file_hash_checks": {
+      "six_independent_dev_files": true,
+      "three_final_dev_files": true,
+      "two_calibration_files": true,
+      "method": "Byte hashes only; annotation content not parsed or displayed."
+    },
+    "code_calculation_and_reporting_rule_changed": false,
+    "frozen_agreement_json_changed": false,
+    "scientific_gates_changed": false
+  },
+  "build": {
+    "xelatex_bibtex_xelatex_xelatex": "passed",
+    "layout_font_reference_warnings": []
+  },
+  "source_package": {
+    "files": [
+      "main.tex",
+      "fit_hcmus.sty",
+      "references.bib",
+      "README.md",
+      "template_provenance.json",
+      "evidence_provenance.json",
+      "sections/01_gioithieu.tex",
+      "sections/02_nguon.tex",
+      "sections/03_quanly.tex",
+      "sections/04_tienxuly.tex",
+      "sections/05_chatluong.tex",
+      "sections/06_eda.tex",
+      "sections/07_ketluan.tex",
+      "figures/aspect_polarity.pdf",
+      "figures/categories.pdf",
+      "figures/figure_provenance.json",
+      "figures/hcmus_logo.png",
+      "figures/lengths.pdf",
+      "figures/ngrams.pdf"
+    ],
+    "file_count": 19,
+    "byte_comparison": "passed",
+    "standalone_build": "passed",
+    "text_match": true,
+    "identical_rendered_pages": 30
+  },
+  "visual_review": {
+    "status": "passed",
+    "pages_inspected": 30,
+    "detail_pages": [
+      2,
+      14,
+      15
+    ],
+    "observations": "All 30 rendered pages inspected in contact sheets. Printed pages 2, 14 and 15 inspected individually. Annotation table, labels and units are legible. No clipping, overlaps, missing glyphs, isolated table headings or LaTeX layout/font/reference warnings.",
+    "limits": "Local rendering only; no Overleaf or submission check."
+  },
+  "local_checks": {
+    "ruff": {
+      "command": [
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 0.22
+    },
+    "mypy": {
+      "command": [
+        "-m",
+        "mypy",
+        "src"
+      ],
+      "exit_code": 0,
+      "seconds": 7.92
+    },
+    "pytest": {
+      "command": [
+        "-m",
+        "pytest"
+      ],
+      "exit_code": 0,
+      "seconds": 187.05
+    },
+    "docs": {
+      "command": [
+        "-I",
+        "scripts/validate_docs.py",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 1.67,
+      "result": {
+        "passed": 1089,
+        "failed": 0,
+        "failures": []
+      }
+    }
+  },
+  "pytest_summary": {
+    "passed": 539,
+    "skipped": 3,
+    "warnings": 1,
+    "seconds": 184.15,
+    "skip_reason": "Missing local D05 pinned-tokenizer caches.",
+    "warning": "Existing Starlette TestClient httpx deprecation."
+  },
+  "markdown_review": {
+    "count": 67,
+    "files": [
+      {
+        "path": ".github/pull_request_template.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "AGENTS.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "review": "updated"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "README.md",
+        "review": "updated"
+      },
+      {
+        "path": "data/README.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/DATA_SPEC.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/DELIVERABLES.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/IMPLEMENTATION_PLAN.md",
+        "review": "updated"
+      },
+      {
+        "path": "docs/KAGGLE_SETUP_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/LOCAL_GPU_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/M1_CANDIDATE_INTEGRATION_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/MINH_C_NONE_HANDOFF_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/ML_SPEC.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/PREPROCESSING_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/PROJECT_GUIDE_VI.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/PROJECT_SPEC.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "review": "updated"
+      },
+      {
+        "path": "docs/REFERENCES.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "review": "updated"
+      },
+      {
+        "path": "docs/SYSTEM_SPEC.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/WEB_DEPLOYMENT_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/WEEK6_HUY_VI.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/WEEK7_HUY_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/annotation/CONG_CU_GAN_NHAN.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/annotation/HUONG_DAN_GAN_NHAN.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/data/DATASET_CARDS.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/data/DATA_UPGRADE_VI.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/history/ADDENDUM_v3.1.0_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/history/MERGE_v3.0.0_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/history/REVIEW_v2.0.0_VI.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "docs/progress/PROGRESS_WEEK6_VI.md",
+        "review": "updated"
+      },
+      {
+        "path": "docs/proposal/README.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/reports/M1_CASE_REPORT_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/reports/M1_CASE_WEIGHT_REPORT_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/reports/M1_CASE_WEIGHT_TABLES_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/reports/data_report/README.md",
+        "review": "updated"
+      },
+      {
+        "path": "docs/writing/IT_TERMINOLOGY.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "docs/writing/STE_AUDIT.md",
+        "review": "updated"
+      },
+      {
+        "path": "docs/writing/STE_POLICY_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "models/README.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/README.md",
+        "review": "updated"
+      },
+      {
+        "path": "reproducibility/agreement.md",
+        "review": "updated"
+      },
+      {
+        "path": "reproducibility/b04/HANDOFF_REVIEW_VI.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/b04/README.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/b11/DOC_REVIEW.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/d05/DOC_REVIEW.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/d05/README.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/decisions.md",
+        "review": "updated"
+      },
+      {
+        "path": "reproducibility/experiments/m1_case_position_review.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/experiments/m1_case_weight_review.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "reproducibility/experiments/m1_lowercase_review.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/folds.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/insight/README.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/release.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/reviews/baseline_2026_11_11.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/reviews/week7_2026_11_13.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/week4/GITHUB_HANDOFF.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/week5/DOC_SYNC.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/week5/README.md",
+        "review": "reviewed_no_affected_statements"
+      },
+      {
+        "path": "reproducibility/week6/DOC_REVIEW.md",
+        "review": "reviewed_affected_context_unchanged"
+      },
+      {
+        "path": "reproducibility/week6/README.md",
+        "review": "reviewed_affected_context_unchanged"
+      }
+    ],
+    "scope": "Reviewed all tracked Markdown for formula-versus-reporting-policy language, report evidence references, table numbering and completion. Updated affected current text; preserved dated receipts and contracts."
+  },
+  "artifact_sha256": {
+    "docs/reports/data_report/VietTrust_Data_Report.pdf": "142255e3531a877d9e54041d0217251cbd0b6af20b96104c87a1b1727a9c141e",
+    "docs/reports/data_report/VietTrust_Data_Report_LaTeX.zip": "1f671ec3512a5c771b4ad53130d469a4b468a1bead5f488aebf59627c3d53785",
+    "docs/reports/data_report/evidence_provenance.json": "1ccad606d44819f5813d8267a147fa62cb9c1cde230380b4fb7548e3eaa0c95b"
+  },
+  "delivery": {
+    "scope": "Pre-publication local verification snapshot; GitHub records subsequent publication and CI",
+    "commit": false,
+    "push": false,
+    "ci": "Not run at time of this local verification snapshot",
+    "course_submission": "Not confirmed"
+  },
+  "unresolved_review_items": [],
+  "final_diff_review": {
+    "completed": true,
+    "existing_tables_and_figures_preserved": true,
+    "unresolved_report_inconsistencies": []
+  }
+}

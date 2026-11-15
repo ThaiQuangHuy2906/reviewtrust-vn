@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-11-15 (Data report kappa reporting correction)
+
+- Corrected the report's claim that all nine omitted calibration kappas are mathematically undefined. Six are undefined and three are zero but omitted by the existing reporting rule. Clarified the corresponding dev split of five undefined and four defined zeros.
+- Verified all 60 aggregate pair tables against exact Cohen kappa calculations, installed scikit-learn and the existing implementation. Kept calculation rules, stored metrics, labels and gates unchanged.
+- Replaced introductory exchange history with the annotation method and added a dev agreement summary with explicit units. Updated the source evidence index and related current documentation. D-99 records the correction.
+
 ## Unreleased — 2026-11-15 (Data report annotation wording)
 
 - Recorded Huy's clarification that both annotators jointly reviewed content, discussed differences, and agreed on final labels (D-98). Preserved SV1 provenance, independent annotations and earlier receipts.
