@@ -70,14 +70,8 @@ identified the aspect (90.85\%).
 These results describe annotator calibration on one sample. They measure
 neither model accuracy nor an upper bound on performance.
 
-Our reporting rule requires both positive and negative observations from
-each annotator for a binary label. Under this rule, kappa is not reported
-for nine of the 30 calibration label pairs. Six are mathematically undefined
-because neither annotator selected the label. The remaining three have
-$\kappa=0$ under Cohen's formula but are excluded by the reporting rule.
-These are \code{PERFORMANCE#NEUTRAL}, \code{STORAGE#NEGATIVE}, and
-\code{STORAGE#POSITIVE}. Thus, an omitted value does not necessarily mean
-that kappa is mathematically undefined.
+Our reporting rule requires positive and negative observations from each
+annotator. It omits kappa for nine of the 30 calibration label pairs.\footnote{\raggedright Six values are mathematically undefined because neither annotator selected the label. The other three have $\kappa=0$ under Cohen's formula: \code{PERFORMANCE#NEUTRAL}, \code{STORAGE#NEGATIVE}, and \code{STORAGE#POSITIVE}. The reporting rule excludes these defined values too.}
 
 \textbf{Independent dev annotation.} Each annotator completed 84 aspect reviews,
 168 natural/swapped relevance pairs, and 10 product types.

@@ -360,27 +360,25 @@ cross-validation, and a shuffled-description control.
 
 \subsection{Frequent words and n-grams in the display subset}
 
-The display covers 13,731 Train reviews, excluding 386 Eval and 167 Anchor
-reviews to protect independent annotation. Class denominators are
+The display excludes 386 Eval and 167 Anchor reviews to protect independent
+annotation. It covers 13,731 Train reviews, with class denominators
 10,142/\allowbreak200/\allowbreak1,027/\allowbreak2,362.
-It uses cached segmentation, masks product names and contact patterns, and
-removes placeholders. CountVectorizer counts lowercased unigrams and bigrams
-present in at least five reviews per class. Terms with digits, URL/email
-patterns, or masking markers are excluded. Displayed terms passed manual
-privacy review. Lowercasing applies only to this display, not model preprocessing.
+Cached segmentation precedes masking of product names and contact patterns
+and removal of placeholders. CountVectorizer counts lowercase unigrams and
+bigrams present in at least five reviews per class. We exclude terms with
+digits, URL/email patterns, or masking markers. Displayed terms passed manual
+privacy review. Lowercasing affects this display only.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.74\linewidth]{figures/ngrams.pdf}
-\caption{Review coverage of the five most frequent terms in each class of the protected Train display subset.}
-\reporttablenote{\textit{Note:} Terms are ranked by total occurrences, counting repetitions. Bars show the percentage of reviews containing each term at least once. Each panel gives its denominator. Bar lengths need not decrease. Vietnamese terms are retained.}
+\caption{Review coverage of the top five terms per class in the protected Train subset.}
+\reporttablenote{\textit{Note:} Selection uses total occurrences, including repetitions. Bars show the percentage of reviews containing each term, so lengths need not decrease. Panels give denominators. Vietnamese terms are retained.}
 \label{fig:ngrams}
 \end{figure}
 
-``cảm\_ơn'' (thank you) has 147 occurrences in 53/200 SPAM-1 reviews
-(26.50\%). ``ok'' has 509 occurrences in 170/2,362 SPAM-3 reviews (7.20\%).
-Repeated uses within one review increase occurrence counts but contribute
-only once to review coverage. ``hàng'' (goods)
-appears across classes and cannot alone determine a label. Protection filters
-remove different shares per class. This display cannot be generalized exactly
-to the full corpus or used to revise a lexicon from Eval data.
+In SPAM-1, ``cảm\_ơn'' (thank you) occurs 147 times in 53/200 reviews
+(26.50\%). In SPAM-3, ``ok'' occurs 509 times in 170/2,362 reviews (7.20\%).
+Coverage counts each review once. ``hàng'' (goods) occurs across classes and
+cannot determine labels alone. Unequal filtering prevents exact generalization
+to the full corpus. This display cannot guide lexicon revisions from Eval data.
