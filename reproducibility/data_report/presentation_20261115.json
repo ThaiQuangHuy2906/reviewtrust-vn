@@ -1,0 +1,229 @@
+{
+  "date": "2026-11-15",
+  "decision": "D-100",
+  "base_commit": "4e946c692234bef4fc6661a512ac0020f17dd187",
+  "scope": "Presentation refinements requested by Huy; publishing through a PR is authorized.",
+  "changes": [
+    "Calibration reporting rule and nine omissions in main prose; detailed distinction and three labels in a footnote.",
+    "N-gram method, caption and interpretation compacted with no changes to results or controls.",
+    "N-gram introduction and Figure 4 share printed page 25; interpretation and full conclusion fit on page 26.",
+    "Conclusion shortened with scientific claims preserved; references stay on their own final page."
+  ],
+  "page_count": 29,
+  "previous_page_count": 30,
+  "table_count": 15,
+  "figure_count": 4,
+  "integrity": {
+    "protected_sources": [
+      "reproducibility/data_report/train_statistics.json",
+      "reproducibility/data_report/kappa_verification_20261115.json",
+      "reproducibility/data_report/kappa_revision_20261115.json",
+      "reproducibility/agreement/calib.json",
+      "reproducibility/agreement/dev_20261114.json",
+      "reproducibility/agreement/dev_adjudication_20261114.json",
+      "configs/annotation.yaml",
+      "src/reviewtrust/evaluation/agreement.py",
+      "docs/reports/data_report/fit_hcmus.sty",
+      "docs/reports/data_report/references.bib",
+      "docs/reports/data_report/template_provenance.json",
+      "docs/reports/data_report/figures/aspect_polarity.pdf",
+      "docs/reports/data_report/figures/categories.pdf",
+      "docs/reports/data_report/figures/figure_provenance.json",
+      "docs/reports/data_report/figures/hcmus_logo.png",
+      "docs/reports/data_report/figures/lengths.pdf",
+      "docs/reports/data_report/figures/ngrams.pdf"
+    ],
+    "protected_bytes_unchanged": true,
+    "specifications_unchanged_after_markdown_line_ending_normalization": true,
+    "all_15_table_contents_unchanged": true,
+    "all_numeric_tokens_in_sections_unchanged": true,
+    "body_and_figure_size_unchanged": true,
+    "private_annotation_content_read": false,
+    "calculation_rules_labels_or_gates_changed": false
+  },
+  "build": {
+    "xelatex_bibtex_xelatex_xelatex": "passed",
+    "layout_font_reference_warnings": []
+  },
+  "source_package": {
+    "files": [
+      "main.tex",
+      "fit_hcmus.sty",
+      "references.bib",
+      "README.md",
+      "template_provenance.json",
+      "evidence_provenance.json",
+      "sections/01_gioithieu.tex",
+      "sections/02_nguon.tex",
+      "sections/03_quanly.tex",
+      "sections/04_tienxuly.tex",
+      "sections/05_chatluong.tex",
+      "sections/06_eda.tex",
+      "sections/07_ketluan.tex",
+      "figures/aspect_polarity.pdf",
+      "figures/categories.pdf",
+      "figures/figure_provenance.json",
+      "figures/hcmus_logo.png",
+      "figures/lengths.pdf",
+      "figures/ngrams.pdf"
+    ],
+    "file_count": 19,
+    "byte_comparison": "passed",
+    "standalone_build": "passed",
+    "text_match": true,
+    "identical_rendered_pages": 29
+  },
+  "visual_review": {
+    "status": "passed",
+    "pages_inspected": 29,
+    "detail_pages": [
+      14,
+      25,
+      26,
+      27
+    ],
+    "observations": "All 29 rendered pages reviewed in contact sheets. Kappa footnote, n-gram introduction/figure, interpretation/full conclusion and final references inspected individually. No clipping, overlaps, missing glyphs, isolated continuation pages or layout/font/reference warnings. Body font and figure dimensions unchanged.",
+    "limits": "Local rendering and standalone build only; no Overleaf or submission check."
+  },
+  "local_checks": {
+    "ruff": {
+      "command": [
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 0.25
+    },
+    "mypy": {
+      "command": [
+        "-m",
+        "mypy",
+        "src"
+      ],
+      "exit_code": 0,
+      "seconds": 5.48
+    },
+    "pytest": {
+      "command": [
+        "-m",
+        "pytest"
+      ],
+      "exit_code": 0,
+      "seconds": 192.91
+    },
+    "docs": {
+      "command": [
+        "-I",
+        "scripts/validate_docs.py",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 1.67,
+      "result": {
+        "passed": 1090,
+        "failed": 0,
+        "failures": []
+      }
+    }
+  },
+  "pytest_summary": {
+    "passed": 539,
+    "skipped": 3,
+    "warnings": 1,
+    "seconds": 190.08,
+    "skip_reason": "Missing local D05 pinned-tokenizer caches.",
+    "warning": "Existing Starlette TestClient httpx deprecation."
+  },
+  "markdown_review": {
+    "count": 67,
+    "files": [
+      ".github/pull_request_template.md",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "data/README.md",
+      "docs/DATA_SPEC.md",
+      "docs/DELIVERABLES.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/KAGGLE_SETUP_VI.md",
+      "docs/LOCAL_GPU_VI.md",
+      "docs/M1_CANDIDATE_INTEGRATION_VI.md",
+      "docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+      "docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+      "docs/MINH_C_NONE_HANDOFF_VI.md",
+      "docs/ML_SPEC.md",
+      "docs/PREPROCESSING_VI.md",
+      "docs/PROJECT_GUIDE_VI.md",
+      "docs/PROJECT_SPEC.md",
+      "docs/PROJECT_STATUS.md",
+      "docs/REFERENCES.md",
+      "docs/ROADMAP.md",
+      "docs/SYSTEM_SPEC.md",
+      "docs/WEB_DEPLOYMENT_VI.md",
+      "docs/WEEK6_HUY_VI.md",
+      "docs/WEEK7_HUY_VI.md",
+      "docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+      "docs/annotation/CONG_CU_GAN_NHAN.md",
+      "docs/annotation/HUONG_DAN_GAN_NHAN.md",
+      "docs/data/DATASET_CARDS.md",
+      "docs/data/DATA_UPGRADE_VI.md",
+      "docs/history/ADDENDUM_v3.1.0_VI.md",
+      "docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+      "docs/history/MERGE_v3.0.0_VI.md",
+      "docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md",
+      "docs/history/REVIEW_v2.0.0_VI.md",
+      "docs/progress/PROGRESS_WEEK6_VI.md",
+      "docs/proposal/README.md",
+      "docs/reports/M1_CASE_REPORT_VI.md",
+      "docs/reports/M1_CASE_WEIGHT_REPORT_VI.md",
+      "docs/reports/M1_CASE_WEIGHT_TABLES_VI.md",
+      "docs/reports/data_report/README.md",
+      "docs/writing/IT_TERMINOLOGY.md",
+      "docs/writing/STE_AUDIT.md",
+      "docs/writing/STE_POLICY_VI.md",
+      "models/README.md",
+      "reproducibility/README.md",
+      "reproducibility/agreement.md",
+      "reproducibility/b04/HANDOFF_REVIEW_VI.md",
+      "reproducibility/b04/README.md",
+      "reproducibility/b11/DOC_REVIEW.md",
+      "reproducibility/d05/DOC_REVIEW.md",
+      "reproducibility/d05/README.md",
+      "reproducibility/decisions.md",
+      "reproducibility/experiments/m1_case_position_review.md",
+      "reproducibility/experiments/m1_case_weight_review.md",
+      "reproducibility/experiments/m1_lowercase_review.md",
+      "reproducibility/folds.md",
+      "reproducibility/insight/README.md",
+      "reproducibility/release.md",
+      "reproducibility/reviews/baseline_2026_11_11.md",
+      "reproducibility/reviews/week7_2026_11_13.md",
+      "reproducibility/week4/GITHUB_HANDOFF.md",
+      "reproducibility/week5/DOC_SYNC.md",
+      "reproducibility/week5/README.md",
+      "reproducibility/week6/DOC_REVIEW.md",
+      "reproducibility/week6/README.md"
+    ],
+    "scope": "Reviewed tracked Markdown for affected report layout, page counts, receipt references and completion. Updated affected current documents; preserved dated receipts and all scientific contracts."
+  },
+  "artifact_sha256": {
+    "docs/reports/data_report/VietTrust_Data_Report.pdf": "c025bea0264b17bf2e6d902378a98bf43416d617e0e3c0c088929acc794ef53b",
+    "docs/reports/data_report/VietTrust_Data_Report_LaTeX.zip": "0bb550e7223e780c331400acd6da20945862c034a0a8e9ba0a13440fe3fd3f30",
+    "docs/reports/data_report/evidence_provenance.json": "760d0f3fb0d516a6daf19f73d913a93bd18d656c661633cb8152115c8e594079"
+  },
+  "delivery": {
+    "scope": "Pre-publication local verification snapshot; GitHub records subsequent publication and CI",
+    "commit": false,
+    "push": false,
+    "ci": "Not run at time of this snapshot",
+    "course_submission": "Not confirmed"
+  },
+  "unresolved_review_items": [],
+  "final_diff_review": {
+    "completed": true,
+    "unresolved_report_inconsistencies": []
+  }
+}

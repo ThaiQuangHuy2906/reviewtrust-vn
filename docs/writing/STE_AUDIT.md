@@ -673,3 +673,7 @@ Rà các Markdown được Git theo dõi theo phạm vi báo cáo và A04. Cập
 ## D-99 — Quy tắc báo cáo κ và bảng agreement, 15/11/2026
 
 Phân biệt giá trị không được báo cáo theo quy tắc với giá trị không xác định theo công thức. Đối chiếu số đếm của 60 nhãn nhị phân tổng hợp và code hiện hành; giữ JSON gốc, nhãn và giao thức. Bỏ lịch sử trao đổi trong mở đầu báo cáo, nêu phương pháp gán nhãn, thêm bảng kết quả trước thống nhất với đơn vị rõ ràng. Cập nhật tài liệu hiện hành bị ảnh hưởng, giữ receipt lịch sử. Tiếng Anh mới là STE-INSPIRED; tiếng Việt theo mục 10, không tuyên bố tuân thủ đầy đủ.
+
+## D-100 — Trình bày cuối Data report, 15/11/2026
+
+Giữ quy tắc κ và số trường hợp bị loại trong phần chính; chuyển giải thích và ba tên nhãn xuống chú thích. Rút câu chữ trong phần n-gram, giữ số liệu, phương pháp, bộ lọc và giới hạn diễn giải. Rút câu chữ trong kết luận và bỏ ngắt trang bắt buộc trước phần này, giữ nguyên nhận định khoa học. Tài liệu tham khảo vẫn bắt đầu ở trang riêng. Giữ cỡ chữ thân bài, kích thước hình và toàn bộ nội dung số của bảng. Rà Markdown hiện hành và giữ receipt lịch sử. Tiếng Anh mới là STE-INSPIRED; tiếng Việt theo mục 10.

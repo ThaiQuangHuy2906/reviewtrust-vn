@@ -988,3 +988,10 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Report change: correct the calibration and dev wording, replace the introductory clarification history with the annotation method, and add a compact table of agreement before adjudication. Keep prose to explain denominators, evidence selection and relevance.
 - Preserve the existing calculation/reporting rule, source JSON outputs, private labels, figures, Train statistics and scientific gates. No behavior or protocol deviation occurs. Earlier receipts remain historical records.
 - Verification: rebuild and inspect the PDF and standalone ZIP, verify aggregate and source integrity, review tracked Markdown and run repository checks. Local preparation, GitHub publication and course submission remain separate states.
+
+### D-100 — Compact the final Data report presentation
+
+- Date / owner: 2026-11-15 / Huy, requested two presentation refinements and publication to main through a PR.
+- Scope: keep the calibration kappa reporting rule and omission count in the main text. Move the mathematical distinction and three label names into a footnote. Compact the n-gram discussion so its introduction and Figure 4 share a page. Remove the forced break before the conclusion so the interpretation continues into it instead of occupying an otherwise empty page. Shorten the conclusion while preserving its claims so it fits on page 26. Keep references on a separate page.
+- Preserve body and figure typography, all numerical results, annotation labels, reporting conventions, privacy filters, source figures and scientific gates. No runtime or protocol deviation occurs.
+- Verification: rebuild and inspect the report, check the standalone source ZIP, compare protected source hashes and table contents, review tracked Markdown, and run repository checks. Record local verification separately from GitHub CI and merge.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-11-15 (Data report final presentation)
+
+- Shortened the calibration kappa paragraph to its reporting rule and omission count. Preserved the mathematical distinction and three label names in a footnote.
+- Compacted the n-gram method, caption and interpretation. Kept its introduction and Figure 4 on printed page 25 and let the interpretation continue into the conclusion on page 26. Shortened the conclusion without changing claims and removed its forced page break. References retain a separate page.
+- Rebuilt the PDF and standalone source ZIP without changing body font, figure dimensions, results, labels, calculation rules or scientific gates. D-100 records this presentation revision.
+
 ## Unreleased — 2026-11-15 (Data report kappa reporting correction)
 
 - Corrected the report's claim that all nine omitted calibration kappas are mathematically undefined. Six are undefined and three are zero but omitted by the existing reporting rule. Clarified the corresponding dev split of five undefined and four defined zeros.

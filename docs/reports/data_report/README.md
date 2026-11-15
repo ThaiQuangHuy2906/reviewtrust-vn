@@ -77,7 +77,7 @@ All presentation adaptations are local to `main.tex` or the report sections:
 - `fix-cm` resolves the reproducible 13 pt math-font size warning. Mathematics retains the template's Computer Modern family; body text and figures use Times New Roman.
 - Section headings have no decorative rule. Their font, color and numbering remain unchanged.
 - Prose tables use the template small font, 4 pt between rows, single spacing in long tables and 1.1 spacing in short tables. Numeric tables retain their previous typography. `longtable` repeats column headings. Needspace protects headings and the beginning of the quality table; the directory tree stays on one page.
-- Figures can move near their discussion. The D-99 revision lets the token table float and keeps the n-gram figure before its interpretation to prevent overflow after the new agreement table. The n-gram figure uses 74% of the text width. Short figure titles and separate method notes preserve all denominators and caveats. The conclusion starts on a new page.
+- Figures can move near their discussion. The token table can float. The n-gram figure retains 74% of the text width and precedes its interpretation. D-100 compacts its method, caption and interpretation without changing numerical results or privacy controls. The introduction and Figure 4 share printed page 25. The interpretation continues into the conclusion on page 26. Removing the forced break before the conclusion and shortening its prose avoids an isolated interpretation page. References start on a new page and fit on one page. Short figure titles and separate method notes preserve all denominators and caveats.
 - Contents show top-level sections. Identifiers and URLs can break at separators; emergency line stretch is 2 em. No body-font, margin or line-spacing reduction, or negative spacing, was added to compress pages.
 
 ## 3. Evidence and reproduction
@@ -190,7 +190,8 @@ the reporting rule, replaces introductory exchange history with the method,
 and summarizes dev agreement in Table 8. The summary has explicit comparison
 units and retains conditional polarity interpretation in the prose.
 The existing calculation rule and stored agreement JSON are unchanged.
-The current PDF has 30 pages including cover and contents, 15 tables, and four figures.
+D-99 was merged through PR #99. D-100 keeps the calibration reporting rule and nine omissions in the main text. A footnote retains the six undefined values, three defined zeros and their label names. It also compacts the n-gram presentation and conclusion without changing scientific claims. The conclusion follows the EDA without a forced page break. References retain their separate page. Body text and figure dimensions remain unchanged.
+The current PDF has 29 pages including cover and contents, 15 tables, and four figures.
 
 All 60 aggregate pair tables were checked with exact rational arithmetic,
 installed scikit-learn and the unchanged code. Of nine calibration omissions,
@@ -199,7 +200,8 @@ four defined zeros among its nine omissions. The complete aggregate-only
 check is `reproducibility/data_report/kappa_verification_20261115.json`.
 
 Current build, visual review, source-package verification and repository checks
-are recorded in `reproducibility/data_report/kappa_revision_20261115.json`.
+are recorded in `reproducibility/data_report/presentation_20261115.json`.
+The preceding D-99 verification remains in `reproducibility/data_report/kappa_revision_20261115.json`.
 The earlier D-98 local checks remain in `reproducibility/data_report/editorial_20261115.json`.
 The preceding layout checks are in `reproducibility/data_report/layout_20261114.json`.
 The preceding numerical and adjudication verification is recorded in
@@ -224,6 +226,7 @@ Earlier records retain their original scope, paths and hashes:
 - `evidence_20261114_pre_layout.json`: source ledger from PR #96, before the layout changes.
 - `evidence_20261114_pre_editorial.json`: source ledger from D-97, before the annotation-method clarification.
 - `evidence_20261115_pre_kappa.json`: source ledger from D-98 before the reporting-rule correction.
+- `evidence_20261115_pre_compact.json`: source ledger from D-99 before the final presentation changes.
 
 The current `evidence_provenance.json` identifies the sources consulted for this revision.
 Historical output paths in the earlier records describe their original delivery.
