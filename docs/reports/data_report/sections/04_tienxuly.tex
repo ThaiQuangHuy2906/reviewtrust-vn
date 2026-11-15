@@ -92,8 +92,10 @@ These checks do not modify or interpolate metadata.
 
 A review that becomes empty causes an error rather than silent removal from
 the benchmark. Neither corpus has such Train cases in the report checks.
-At runtime, a missing or unusable description selects the review-only branch
-with a warning. A failure of the context-aware classifier remains an error.
+In the planned context-aware system, a missing or unusable description selects
+the review-only classifier with a warning. A failure of the context-aware
+classifier remains an error. This design rule does not describe the current
+review-only baseline application.
 Duplicate rows are detected and counted, but official rows, labels, and splits
 remain intact. Product-group checks and overlap reporting control leakage
 without rewriting the benchmark.

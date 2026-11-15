@@ -61,3 +61,22 @@ It is the current completion evidence for A04. The three final files are private
 `data/annotations/`; `configs/annotation.yaml` now records `completed.eval_dev=true`.
 The team decision was reported by Huy; no item-level discussion transcript was supplied.
 Test and Live/Anchor annotations remain pending under their existing gates.
+
+## Clarification of joint dev review — 15 November 2026
+
+Huy confirmed that both annotators reviewed the content together, discussed
+differences, and agreed on the final labels. This clarification supplements
+the 14 November record and explains the human review behind the final decision.
+The final files retain SV1's labels and spans. No new annotation pass or label
+change is recorded. Refer to [D-98](decisions.md#d-98--clarify-joint-annotation-review-in-the-data-report).
+
+The 59/84 pair-set matches and 30/84 matches including spans measure agreement
+before discussion. The 179/190 polarity matches are conditional on both
+annotators identifying an aspect. Of 46 relevance disagreements, 37 have
+SV1=MATCH and SV2=NONE. The guideline includes short generic product praise
+under MATCH. NONE covers no product opinion or inability to decide.
+This pattern does not establish the cause of each disagreement.
+
+Joint review establishes the team's consensus reference. It does not supply
+an independent estimate of semantic accuracy or a new agreement score.
+The original agreement and adjudication receipts remain historical evidence.

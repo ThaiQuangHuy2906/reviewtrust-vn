@@ -3,7 +3,7 @@
 The canonical source is `main.tex`. From the repository root, the deliverables are
 [VietTrust_Data_Report.pdf](VietTrust_Data_Report.pdf) and
 [VietTrust_Data_Report_LaTeX.zip](VietTrust_Data_Report_LaTeX.zip), beside the source in `docs/reports/data_report/`.
-The report reflects evidence checked on 14 November 2026. It addresses `docs/course/ml-data.pdf`,
+The report includes the team's annotation-method clarification of 15 November 2026. It addresses `docs/course/ml-data.pdf`,
 not the proposal or the final project report. Writing classification: **STE-INSPIRED**.
 
 The PDF is written for a reader without repository access. It cites public papers and
@@ -98,7 +98,7 @@ Configuration is `configs/data_report_v1.yaml`; reusable logic is in
 all source hashes and the D05 cache. It opens only Train labels. Byte checks of Dev/Test
 are not label analysis. The D05 cache includes UIT Dev, but the report looks up Train keys only.
 
-The current revision reuses the exact aggregate JSON computed on 13 November; it does
+The current revision reuses the exact aggregate JSON computed on 13 November. It does
 not rerun corpus analysis. Its SHA-256 remains
 `cd578b6899c290aadba84407829d62b3a14d48479504631b6c4c31fb74b7cb5d`.
 The figure generator `src/reviewtrust/data/report_figures.py` reads aggregates only.
@@ -122,7 +122,7 @@ an additional row below identifies it.
 | Extra source counts and candidate pools | `TIKI_EXTRA_V1_FACTS.json`, `TGDD_EXTRA_V1_FACTS.json`, `HOANGHA_EXTRA_V1_FACTS.json`, `SHOPEE_EXTRA_V1_FACTS.json`; `docs/data/DATASET_CARDS.md` section for VietTrust-Extra |
 | Table 5, schemas; Table 6 and Section 4, preprocessing illustrations/transformations | `src/reviewtrust/data/vispam.py`, `visd4sa.py`; `src/reviewtrust/text/normalize.py`, `segment.py`; DATA_SPEC and PREPROCESSING_VI; `data_report/train_statistics.json`: `vispam.source_columns`, `raw_columns`, `uit.source_fields`, `required_empty`, `metadata` |
 | Table 7, quality and overlap | `DATA_AUDIT.json`: `integrity`, `duplicates`, `visd4sa_spans`, `products`; `DATA_FACTS.json`: `product_groups`, `paper_population_product_overlap_with_train`; `INSIGHT_DATA_FACTS.json`: `visd4sa_invalid_span_offsets`, `visd4sa_visfd_overlap`, `visd4sa_vispam_exact_text_overlap`; `data_report/train_statistics.json`: `vispam.quality`, `uit.quality` |
-| Annotation calibration and remaining work | `agreement/calib.json`: `sample_size`, `annotators`, `inter_annotator.polarity_set_exact_match`; `agreement.md`; `agreement/calib_sv2_receipt_20261114.json`; `agreement/dev_20261114.json`; `docs/PROJECT_STATUS.md`; no row-level annotations displayed |
+| Annotation calibration and remaining work | `agreement/calib.json`: `sample_size`, `annotators`, `inter_annotator.polarity_set_exact_match`; `agreement.md`; `agreement/calib_sv2_receipt_20261114.json`; `agreement/dev_20261114.json`; `docs/PROJECT_STATUS.md`; joint-review clarification in `agreement.md` and D-98; no row-level annotations displayed |
 | Table 8, class counts and shares | `data_report/train_statistics.json`: `vispam.class_counts`, `rows`; checked against `DATA_FACTS.json.counts_paper_population.train` |
 | Tables 9-10, raw lengths; segmented and normalized lengths | `data_report/train_statistics.json`: `vispam.lengths`, `uit.lengths`; definitions in `method`; character, whitespace and RDR units remain distinct |
 | Figure 1, raw length histograms | Same aggregate: `vispam.length_histograms`; 30 fixed-width bins per text field, class-specific denominators |
@@ -172,15 +172,27 @@ Huy then confirmed that he and Minh agreed to use SV1 for the final dev labels.
 and validation of the three private final files. Only their annotator field changes.
 The report distinguishes agreement before adjudication from the final team decision.
 
-The current layout build, content review, page inspection, source-package check and repository
-checks are recorded in `reproducibility/data_report/layout_20261114.json`.
+On 15 November, Huy clarified that both annotators jointly reviewed the content,
+discussed differences, and agreed on the final labels. D-98 records this clarification.
+The report explains that human review alongside the final set's SV1 provenance.
+It distinguishes consensus from independent semantic validation and interprets
+agreement before discussion, including evidence-span differences and MATCH/NONE.
+Export reconciliation details remain in this README and the original receipts.
+No labels, aggregate measurements or completion flags changed.
+
+The same revision identifies missing-description handling as planned system behavior.
+The term figure explains occurrence-based selection separately from review coverage.
+The original figure data and ordering remain unchanged.
+Current build, visual review, source-package verification and repository checks are
+recorded in `reproducibility/data_report/editorial_20261115.json`.
+The preceding layout checks are in `reproducibility/data_report/layout_20261114.json`.
 The preceding numerical and adjudication verification is recorded in
 `reproducibility/data_report/publication_20261114.json`; that delivery was merged in PR #96.
-The D-97 layout revision has 29 pages, including the cover and contents. It preserves the scientific results and private annotations.
+The D-97 layout snapshot has 29 pages, including the cover and contents. It preserves the scientific results and private annotations.
 The preceding publication integrated main PR #95. Current identifiers are D-94 for report
 organization and D-95 for dev adjudication. Earlier report/adjudication snapshots
-retain D-92/D-93; D-96 records this mapping. The current provenance ledger uses
-Git blob bytes so hashes can be checked on Windows and Linux.
+retain D-92/D-93; D-96 records this mapping. The current provenance ledger states its byte basis for each source. Modified
+text sources use UTF-8 with LF line endings for cross-platform verification.
 Build and page-render intermediates belong in `tmp/`. Final PDF and source ZIP belong
 here. The assignment is in `docs/course/ml-data.pdf`.
 
@@ -194,6 +206,7 @@ Earlier records retain their original scope, paths and hashes:
 - `adjudication_20261114.json`: local verification before GitHub publication.
 - `evidence_20261114_pre_adjudication.json`: source ledger for that revision.
 - `evidence_20261114_pre_layout.json`: source ledger from PR #96, before the layout changes.
+- `evidence_20261114_pre_editorial.json`: source ledger from D-97, before the annotation-method clarification.
 
 The current `evidence_provenance.json` identifies the sources consulted for this revision.
 Historical output paths in the earlier records describe their original delivery.

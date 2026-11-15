@@ -58,7 +58,7 @@ Guard predictions for Eval must be out-of-fold by product group.
 A model trained on the same product cannot supply those predictions.
 This is a leakage safeguard, not EDA evidence that context improves prediction.
 
-\subsection{Manual checks, annotation, and remaining coverage gaps}
+\subsection{Annotation agreement and joint adjudication}
 
 The two annotators completed calibration on 50 UIT Train comments,
 sampled with seed 2026 under annotation guideline version 3.3.0.
@@ -68,34 +68,48 @@ Against corpus gold, pair micro-F1 was 0.8837 for Huy and 0.8278 for Minh.
 Between annotators, polarity sets matched in 129/142 cases where both
 identified the aspect (90.85\%). Nine label pairs have undefined kappa because
 of insufficient variation. They are not assigned a kappa of 1.
-The 14 November check of Minh's supplied export reproduced all 50 normalized
-annotation records and the previously recorded agreement results.
 These results describe annotator calibration on one sample. They measure
 neither model accuracy nor an upper bound on performance.
 
-Both dev annotation passes were available for comparison on 14 November:
-84 aspect items, 168 natural/swapped relevance pairs, and 10 product types
-for each annotator. The supplied aspect JSON and JSONL records agree exactly.
-All items match the fixed sample, schemas, and valid raw-text offsets.
-These checks establish file consistency, not independent proof of blind annotation.
+\textbf{Independent dev annotation.} Each annotator completed 84 aspect reviews,
+168 natural/swapped relevance pairs, and 10 product types.
+Checks confirmed complete coverage, valid formats, and spans within the original text.
 
 Before adjudication, the annotators assigned identical pair sets to 59/84 reviews (70.24\%).
-Including evidence-span boundaries reduces exact matches to 30/84 reviews.
+Requiring identical evidence spans as well reduces exact matches to 30/84 reviews (35.71\%).
 Polarity sets match in 179/190 shared aspect instances (94.21\%).
 Aspect-presence kappa ranges from 0.6557 to 1.0000. Nine of the 30 pair-level
 kappa values are unavailable because an annotator lacks positive or negative examples.
-For relevance, labels match in 122/168 pairs (72.62\%), with Cohen's
+Polarity agreement excludes aspects identified by only one annotator.
+The lower span-inclusive result shows additional differences in evidence
+selection, even when the pair sets agree.
+
+\textbf{Product relevance.} Labels match in 122/168 pairs (72.62\%), with Cohen's
 $\kappa=0.5554$. Separate kappa values are 0.2133 for the 84 natural pairs
 and 0.5560 for the 84 swapped pairs. These subsets have different label mixes.
 Product types agree for all 10 products.
+Of the 46 relevance disagreements, 37 involve Huy assigning MATCH and Minh
+assigning NONE. Under the guideline, MATCH includes an opinion about the
+target product or a compatible feature, including short generic praise.
+NONE covers no product opinion or insufficient evidence to decide.
+These counts do not establish the cause of individual disagreements.
 
-On 14 November, Huy confirmed that both annotators had agreed to adopt his
-dev annotations. The final set retains his labels and spans for all 84 reviews,
-168 relevance pairs, and 10 product types. Separate final files passed schema,
-sample, and offset checks. Both independent passes remain unchanged. The
-25 pair-set differences, 54 differences including spans, and 46 relevance
-disagreements describe agreement before adjudication, not unresolved items.
-These counts use different units and must not be added together.
+\textbf{Joint adjudication.} Huy and Minh jointly reviewed the content,
+discussed their differences, and agreed on labels that reflect the text's
+meaning in the relevant product context. The agreed set retains Huy's labels and spans for
+all 84 reviews, 168 relevance pairs, and 10 product types.
+Both independent passes remain unchanged for reproducibility.
+
+The final set is the team's consensus reference, without an independent
+estimate of semantic accuracy. Format checks cannot provide that estimate.
+All agreement statistics describe the independent passes before discussion.
+The 25 pair-set differences, 54 differences including spans, and 46 relevance
+disagreements describe initial variability, not pending decisions.
+These counts use different units and cannot be added.
+Later evaluation must account for uncertainty in evidence selection and relevance.
+
+\subsection{Remaining coverage gaps}
+
 The full Eval sample contains only four SPAM-1 reviews among its 386 reviews.
 This limited support restricts separate analysis of the rare class.
 

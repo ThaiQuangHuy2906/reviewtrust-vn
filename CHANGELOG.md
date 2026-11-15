@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-11-15 (Data report annotation wording)
+
+- Recorded Huy's clarification that both annotators jointly reviewed content, discussed differences, and agreed on final labels (D-98). Preserved SV1 provenance, independent annotations and earlier receipts.
+- Revised the report to explain agreement before adjudication, conditional polarity agreement, evidence-span differences and the MATCH/NONE distinction. Kept export checks in reproduction records and distinguished consensus from independent semantic validation.
+- Clarified planned context-aware behavior and occurrence ranking versus review coverage in the term figure. Updated related documentation and prepared a rebuilt PDF and source ZIP. This revision changes no labels, measurements, runtime behavior or scientific gate.
+
 ## Unreleased — 2026-11-14 (Data report layout)
 
 - Removed decorative section rules through a report-local override. Added separation between prose-table rows and kept numeric-table typography unchanged.

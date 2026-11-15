@@ -665,3 +665,7 @@ Giữ hồ sơ thất bại JAVA_HOME và snapshot kiểm cũ. Tiếng Anh mới
 ## D-93 — Azure đã deploy, 14/11/2026
 
 Đồng bộ trạng thái theo HTTP/model thật và metadata Azure. Giữ snapshot chuẩn bị riêng, không viết đè bằng chứng local. Dẫn runbook thay vì lặp lệnh cloud; phân biệt budget alert, spending limit và số dư chưa kiểm. Không đổi nghĩa mô hình hoặc gate; tiếng Anh mới là STE-INSPIRED.
+
+## D-98 — Biên tập phương pháp gán nhãn trong Data report, 15/11/2026
+
+Rà các Markdown được Git theo dõi theo phạm vi báo cáo và A04. Cập nhật tài liệu hiện hành bị ảnh hưởng; giữ snapshot có ngày và đặc tả khoa học. Phân biệt xác nhận cùng rà nội dung của Huy với kiểm định dạng, số agreement trước thảo luận và chất lượng ngữ nghĩa chưa đo độc lập. Giữ nguồn SV1, số liệu, nhãn và gate. Báo cáo phân biệt hành vi thiết kế với ứng dụng baseline hiện hành, số lần xuất hiện với tỷ lệ review chứa từ. Tiếng Việt theo mục 10; tiếng Anh mới là STE-INSPIRED, không tuyên bố tuân thủ đầy đủ.
