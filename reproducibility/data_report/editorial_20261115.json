@@ -1,0 +1,428 @@
+{
+  "date": "2026-11-15",
+  "decision": "D-98",
+  "base_commit": "b86f9f9b0a49aede14d209a98c053d36e84530ab",
+  "scope": "Editorial revision after peer feedback and explicit human clarification of joint semantic review.",
+  "human_confirmation": {
+    "date": "2026-11-15",
+    "reported_by": "Huy",
+    "statement": "Both annotators jointly reviewed content, discussed differences, and agreed on the final labels.",
+    "record": "reproducibility/decisions.md#d-98--clarify-joint-annotation-review-in-the-data-report"
+  },
+  "independent_semantic_accuracy": "Not measured. Human confirmation is distinguished from technical checks and pre-adjudication agreement.",
+  "page_count": 29,
+  "table_count": 14,
+  "figure_count": 4,
+  "integrity": {
+    "all_table_contents_unchanged": true,
+    "statistics_figures_template_and_config_unchanged": [
+      "reproducibility/data_report/train_statistics.json",
+      "configs/annotation.yaml",
+      "docs/reports/data_report/fit_hcmus.sty",
+      "docs/reports/data_report/references.bib",
+      "docs/reports/data_report/template_provenance.json",
+      "docs/reports/data_report/figures/aspect_polarity.pdf",
+      "docs/reports/data_report/figures/categories.pdf",
+      "docs/reports/data_report/figures/figure_provenance.json",
+      "docs/reports/data_report/figures/hcmus_logo.png",
+      "docs/reports/data_report/figures/lengths.pdf",
+      "docs/reports/data_report/figures/ngrams.pdf"
+    ],
+    "six_independent_and_three_final_annotation_hashes_match_receipt": true,
+    "new_corpus_analysis": false,
+    "new_labels_or_predictions": false,
+    "scientific_gates_changed": false
+  },
+  "build": {
+    "xelatex_bibtex_xelatex_xelatex": "passed",
+    "layout_font_reference_warnings": []
+  },
+  "source_package": {
+    "files": [
+      "main.tex",
+      "fit_hcmus.sty",
+      "references.bib",
+      "README.md",
+      "template_provenance.json",
+      "evidence_provenance.json",
+      "sections/01_gioithieu.tex",
+      "sections/02_nguon.tex",
+      "sections/03_quanly.tex",
+      "sections/04_tienxuly.tex",
+      "sections/05_chatluong.tex",
+      "sections/06_eda.tex",
+      "sections/07_ketluan.tex",
+      "figures/aspect_polarity.pdf",
+      "figures/categories.pdf",
+      "figures/figure_provenance.json",
+      "figures/hcmus_logo.png",
+      "figures/lengths.pdf",
+      "figures/ngrams.pdf"
+    ],
+    "file_count": 19,
+    "byte_comparison": "passed",
+    "standalone_build": "passed",
+    "text_match": true,
+    "identical_rendered_pages": 29,
+    "publication_followup": "Only the source ledger in the ZIP changed to reflect publication authorization and the updated status. All packaged bytes match current source files; TeX, figure bytes and PDF remain the visually verified revision."
+  },
+  "visual_review": {
+    "status": "passed",
+    "pages_inspected": 29,
+    "detail_pages": [
+      14,
+      15,
+      25
+    ],
+    "observations": "All pages inspected as rendered contact sheets; annotation and term-display pages inspected individually. No clipped text, overlaps, isolated trailing page, missing glyphs or reference warnings. Original typography and figure size retained.",
+    "limits": "Local rendering only; no Overleaf or submission check."
+  },
+  "markdown_review": {
+    "count": 67,
+    "files": [
+      {
+        "path": ".github/pull_request_template.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "AGENTS.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "README.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "data/README.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/DATA_SPEC.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/DELIVERABLES.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/IMPLEMENTATION_PLAN.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "docs/KAGGLE_SETUP_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/LOCAL_GPU_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/M1_CANDIDATE_INTEGRATION_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/M1_CASE_WEIGHT_EXPERIMENT_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/M1_LOWERCASE_EXPERIMENT_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/MINH_C_NONE_HANDOFF_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/ML_SPEC.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/PREPROCESSING_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/PROJECT_GUIDE_VI.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/PROJECT_SPEC.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/PROJECT_STATUS.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "docs/REFERENCES.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "docs/SYSTEM_SPEC.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/WEB_DEPLOYMENT_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/WEEK6_HUY_VI.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "docs/WEEK7_HUY_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/annotation/CHAY_LABEL_STUDIO_VI.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/annotation/CONG_CU_GAN_NHAN.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/annotation/HUONG_DAN_GAN_NHAN.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/data/DATASET_CARDS.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/data/DATA_UPGRADE_VI.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/history/ADDENDUM_v3.1.0_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/history/CODEX_NEXT_SESSION_PROMPT_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/history/MERGE_v3.0.0_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/history/REVIEW_AND_UPGRADE_PLAN_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/history/REVIEW_v2.0.0_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/progress/PROGRESS_WEEK6_VI.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "docs/proposal/README.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/reports/M1_CASE_REPORT_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/reports/M1_CASE_WEIGHT_REPORT_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/reports/M1_CASE_WEIGHT_TABLES_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/reports/data_report/README.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "docs/writing/IT_TERMINOLOGY.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "docs/writing/STE_AUDIT.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "docs/writing/STE_POLICY_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "models/README.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/README.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "reproducibility/agreement.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "reproducibility/b04/HANDOFF_REVIEW_VI.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/b04/README.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/b11/DOC_REVIEW.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/d05/DOC_REVIEW.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/d05/README.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/decisions.md",
+        "disposition": "updated"
+      },
+      {
+        "path": "reproducibility/experiments/m1_case_position_review.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/experiments/m1_case_weight_review.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "reproducibility/experiments/m1_lowercase_review.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/folds.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/insight/README.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/release.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/reviews/baseline_2026_11_11.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/reviews/week7_2026_11_13.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/week4/GITHUB_HANDOFF.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/week5/DOC_SYNC.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/week5/README.md",
+        "disposition": "scanned_no_affected_contract"
+      },
+      {
+        "path": "reproducibility/week6/DOC_REVIEW.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      },
+      {
+        "path": "reproducibility/week6/README.md",
+        "disposition": "reviewed_relevant_context_unchanged"
+      }
+    ],
+    "scope": "All tracked Markdown scanned for affected report, annotation, runtime and display statements. Relevant current procedures compared with the unchanged scientific contracts. Dated historical statements preserved."
+  },
+  "local_checks": {
+    "ruff": {
+      "command": [
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 0.23
+    },
+    "mypy": {
+      "command": [
+        "-m",
+        "mypy",
+        "src"
+      ],
+      "exit_code": 0,
+      "seconds": 7.8
+    },
+    "pytest": {
+      "command": [
+        "-m",
+        "pytest"
+      ],
+      "exit_code": 0,
+      "seconds": 186.99
+    },
+    "docs": {
+      "command": [
+        "-I",
+        "scripts/validate_docs.py",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 1.67,
+      "result": {
+        "passed": 1085,
+        "failed": 0,
+        "failures": []
+      },
+      "earlier_attempt": "One missing-link failure before this new receipt was written; final rerun passed."
+    }
+  },
+  "artifact_sha256": {
+    "docs/reports/data_report/VietTrust_Data_Report.pdf": "faaa3c9fb1d46c17e3398352a75a92e9a67fee3076a784dd24f3cfdce1d65606",
+    "docs/reports/data_report/VietTrust_Data_Report_LaTeX.zip": "d0afe32377bfe7317ce9d6c537a1a79b417f8a67442fb30a23cd52c489911c7a",
+    "docs/reports/data_report/evidence_provenance.json": "e8f308c192d716ed8a9eae0fff7196528d91f8e08533ca1d9405afa4ea57e203"
+  },
+  "delivery": {
+    "commit": false,
+    "push": false,
+    "ci": "not run for this local revision",
+    "course_submission": "not confirmed",
+    "scope": "Pre-publication local snapshot. Subsequent PR and merge status is recorded on GitHub."
+  },
+  "pytest_summary": {
+    "passed": 539,
+    "skipped": 3,
+    "warnings": 1,
+    "seconds": 184.01,
+    "warning": "Existing Starlette TestClient httpx deprecation.",
+    "skip_reason": "Three pinned-tokenizer integration cases skipped because local D05 tokenizer cache directories are absent."
+  },
+  "final_diff_review": {
+    "completed": true,
+    "unresolved_report_inconsistencies": []
+  },
+  "cleanup_limit": "Automatic approval review blocked removal of a disposable texput.log and empty nested report tmp directories with reason: blocked by policy. They remain ignored and are excluded from the source ZIP.",
+  "publication_authorization": {
+    "date": "2026-11-15",
+    "source": "Huy explicitly requested GitHub push and merge into main.",
+    "workflow": "Branch, commit, push, pull request, successful CI, merge."
+  }
+}

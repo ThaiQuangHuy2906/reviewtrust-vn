@@ -1,6 +1,6 @@
 # Trạng thái triển khai VietTrust
 
-**Hợp đồng:** 4.2.0 · **Đối chiếu:** 14/11/2026 · **Bàn giao Git:** mục 2.
+**Hợp đồng:** 4.2.0 · **Đối chiếu:** 15/11/2026 · **Bàn giao Git:** mục 2.
 
 D07 đã đo toàn bộ Train. N02 đã đo đủ năm job trên laptop và lập dự toán N03.
 N03 đã có runner, cấu hình và notebook; chưa chạy chọn backbone trên corpus.
@@ -12,12 +12,12 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 
 **Ứng dụng của Minh:** checkout hiện hành có merge PR #94 tại `92c13fe`; không còn merge đang chờ. API C_none giữ bundle `e5ca048cedfb`. Web và triển khai Azure đã merge qua [PR #95](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/95) tại `23f85b0`; các kiểm PR thành công khi đối chiếu GitHub. Minh đã xác nhận QA web local; container Linux với model/Java thật đã qua smoke, non-root và readiness. Theo D-93, Minh chọn Azure Container Apps và xác nhận đăng ký Azure for Students với 100 USD. Azure Malaysia West đã deploy đúng image; web/API, readiness và model thật qua smoke 200. Spending limit On; cảnh báo 10 USD/tháng đã xác minh. [Hồ sơ thử](../reproducibility/release.md) phân biệt kiểm tự động, xác nhận thủ công và giới hạn. Deployment có bằng chứng cloud riêng; không suy ra CI hoặc G1 từ kiểm local.
 
-**Rà Data report ngày 14/11:** bản sửa nội dung và adjudication đã merge qua [PR #96](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/96). Theo yêu cầu tiếp theo của Huy, D-97 sửa bố cục Section, bảng và hình. PDF và ZIP source nằm cùng LaTeX trong `docs/reports/data_report/`; [hồ sơ bố cục](../reproducibility/data_report/layout_20261114.json) ghi kiểm tra local. CI và merge của lần sửa bố cục được xác nhận riêng trên GitHub.
+**Rà Data report ngày 15/11:** bản sửa nội dung và adjudication đã merge qua [PR #96](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/96). Theo yêu cầu tiếp theo của Huy, D-97 sửa bố cục Section, bảng và hình. PDF và ZIP source nằm cùng LaTeX trong `docs/reports/data_report/`; [hồ sơ bố cục](../reproducibility/data_report/layout_20261114.json) ghi kiểm tra local. Ngày 15/11, Huy xác nhận hai người đã cùng rà nội dung, thảo luận và chốt nhãn. D-98 bổ sung phương pháp này, diễn giải agreement và sửa câu runtime cùng chú thích biểu đồ. [Hồ sơ biên tập](../reproducibility/data_report/editorial_20261115.json) ghi kiểm tra local. Huy đã cho phép push và merge vào main. PR trên GitHub xác nhận trạng thái CI và merge; xác nhận nộp báo cáo còn chờ.
 
 | Phần việc | Kết quả đã có | Bằng chứng và giới hạn |
 |---|---|---|
 | B05/B11 — Goal 4 của Minh | Minh xác nhận QA giao diện local. Docker Linux đã build/run, web/API thật và readiness 200; kiểm offline và bundle hỏng qua | [Hướng dẫn](WEB_DEPLOYMENT_VI.md), [smoke](../reproducibility/release.md). 542 test Python qua. Docker Desktop đã cài. Đã deploy Azure công khai theo D-93; subscription Enabled, spending limit On, cảnh báo 10 USD/tháng. [HTTP Azure](../reproducibility/b11/azure_http_smoke.json) qua; số đo startup theo hồ sơ thử |
-| Data report — sửa 14/11/2026 | Báo cáo tiếng Anh bằng LaTeX theo đề `docs/course/ml-data.pdf`, PDF và ZIP source tái biên dịch local | [Bản chính và kiểm tra](reports/data_report/README.md). README giữ truy vết bằng chứng nội bộ; EDA bổ sung chỉ dùng Train. A04 hoàn tất theo xác nhận riêng của nhóm và bộ nhãn đã kiểm; chưa xác nhận nộp hoặc G0/G1 |
+| Data report — sửa 15/11/2026 | Báo cáo tiếng Anh bằng LaTeX theo đề `docs/course/ml-data.pdf`, PDF và ZIP source tái biên dịch local | [Bản chính và kiểm tra](reports/data_report/README.md). README giữ truy vết bằng chứng nội bộ; EDA bổ sung chỉ dùng Train. A04 hoàn tất theo xác nhận riêng của nhóm và bộ nhãn đã kiểm; chưa xác nhận nộp hoặc G0/G1 |
 | Week 4–5 của Huy; D02, D03, D04 | Đã hoàn thành phạm vi được ghi nhận; Week 5 đã merge qua PR #85/#86 | [Hồ sơ Week 5](../reproducibility/week5/README.md); bốn fold và dữ liệu giữ nguyên hash |
 | D05 — tiền xử lý | Đã merge qua PR #89; cache trên máy Huy có 23.181 dòng, đúng hash | [Hồ sơ D05](../reproducibility/d05/README.md), [kiểm cache Huy](../reproducibility/week6/cache_validation.json) |
 | B01, D06, B02/B03 | Hàm đánh giá, tám hình EDA tổng hợp và CV cổ điển đã có kết quả Train | [Hồ sơ Week 6](../reproducibility/week6/README.md), [bảng CV](../reproducibility/metrics/classical_cv.json). M2w thắng với C=0,5; M1 là bundle xác suất để tích hợp |

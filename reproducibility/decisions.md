@@ -969,3 +969,13 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Scope: remove the decorative section rule through a local override; separate rows in prose tables; use single spacing in long prose tables and 1.1 spacing in short prose tables; reserve room for the first quality-table rows; allow figures to move near their discussion. Preserve body typography, scientific meaning, all figure data, labels and data. Shorten the display-method and interpretation paragraphs without changing their population, counts or privacy controls; separate figure titles from method notes.
 - The pinned instructor style and logo remain byte-identical. These report-local presentation choices supersede the fixed-figure-placement description in the report README. No project specification, runtime behavior or scientific gate changes.
 - Verification: rebuild the PDF and source ZIP, inspect every rendered page, check content and source integrity, and run repository checks. Local validation and GitHub CI are recorded separately.
+
+### D-98 — Clarify joint annotation review in the Data report
+
+- Date / owner: 2026-11-15 / Huy, requested editorial review of the Data report and Minh's feedback.
+- Human clarification: Huy confirmed that both annotators reviewed the content together, discussed differences, and agreed on the final labels. This supplements D-95's recorded adoption of SV1. It does not report a new annotation pass or a change to the final files.
+- Report treatment: describe joint semantic review and the final set's SV1 provenance together. Interpret agreement before adjudication, including evidence-span differences and the MATCH/NONE pattern. Consensus is the team's reference, not independent proof of error-free labels. No item-level discussion transcript or causal explanation for individual disagreements was supplied.
+- Editorial scope: keep export reconciliation details in reproduction records, distinguish the planned context-aware system from the current baseline, and clarify occurrence ranking versus review coverage in the term figure.
+- Preserve all private labels, aggregate measurements, annotation completion flags, scientific contracts and gates. There is no runtime or protocol deviation. Keep earlier dated receipts unchanged.
+- Verification: rebuild and inspect the PDF and standalone source ZIP, review tracked Markdown for consistency, and run the repository checks. This request authorizes local edits, not commit, push, publication or course submission.
+- Publication follow-up, 2026-11-15: Huy explicitly authorized pushing this revision to GitHub and merging it into main through a PR. Existing local verification remains the pre-publication snapshot; GitHub records CI and merge.
