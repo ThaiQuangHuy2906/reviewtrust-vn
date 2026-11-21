@@ -7,7 +7,7 @@
 Tài liệu này giữ mã việc, phân công, mức và điều kiện hoàn thành. Trạng thái kèm
 bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm ở
 [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md). [Hướng dẫn Week 7](WEEK7_HUY_VI.md)
-giữ cách chạy D07 và N03. Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; N03 chọn B\* = PhoBERT-base (D-101).
+giữ cách chạy D07 và N03. Ngày 21/11, nhóm đã nghiệm thu G0/G1 (D-101, D-103); N03 chọn B\* = PhoBERT-base; N04 giữ L0 (D-103); G2a lùi tới 27/11 (D-104).
 
 [Data report](reports/data_report/README.md) có bản LaTeX/PDF tiếng Anh riêng theo đề
 `docs/course/ml-data.pdf`; PDF và ZIP nằm ngay trong `docs/reports/data_report/`. D-97 cập nhật bố cục. Ngày 15/11, D-98 làm rõ cách hai người cùng rà nội dung và chốt nhãn, diễn giải agreement và cách đọc biểu đồ. D-99 sửa cách mô tả κ và thêm bảng agreement trước thống nhất. D-100 rút chi tiết κ xuống chú thích và gom phần trình bày n-gram, giữ cỡ chữ và kích thước hình. README báo cáo dẫn hồ sơ kiểm local. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
@@ -97,9 +97,9 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | B11 | **Đã deploy Azure, smoke HTTP/model thật qua.** Build Linux, 2 CPU/4 GiB, non-root, readiness/web/API và offline warm-up qua; bản sao bundle hỏng bị chặn. Azure Malaysia West có URL công khai, registry riêng tư, managed identity, spending limit On và cảnh báo 10 USD/tháng. Startup từ 0 replica đo 4,462811 giây; xem bằng chứng và giới hạn theo [runbook](WEB_DEPLOYMENT_VI.md) | SV2 | TT | URL công khai chạy trước báo cáo tiến độ 1 |
 | B07 | **Đã merge qua PR #90 ngày 09/11/2026, D-70.** IB/I0, khai thác Train và review ledger đầy đủ; lexicon_v3 có hash; I0 Dev micro-F1 0,601036. [Bằng chứng](../reproducibility/insight/README.md) | SV2 | TT | Code/test, lexicon đã rà và điểm IB/I0 Dev đã có |
 | B08 | **Đã merge qua PR #90 ngày 09/11/2026.** TF-IDF + 30 LR; C=2, τ=0,3; Dev micro-F1 0,711554. [Bảng kết quả](../reproducibility/metrics/insight_dev.json) | SV2 | TT | Bảng pair/aspect F1, chín cấu hình, Train-only và convergence đã kiểm |
-| B06 | **Đã chuẩn bị [bản nháp](progress/PROGRESS_WEEK6_VI.md); chưa ghi nhận đã nộp.** Báo cáo tiến độ 1 (DELIVERABLES §3) | SV1+SV2 | TT | Đã nộp |
+| B06 | **Đã nộp 15/11/2026 (D-105).** Báo cáo tiến độ 1 của môn học là Data report: `02-data-report.pdf` trên Moodle. Bản nháp `progress/PROGRESS_WEEK6_VI.md` chỉ là hồ sơ nội bộ | SV1+SV2 | TT | Đã nộp |
 
-## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a, tuần 7–8, chốt trước 21/11)
+## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a, tuần 7–8; D-104 lùi tới 27/11, giữ đủ phạm vi)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | N01 | **Đạt điều kiện smoke GPU ngày 07/11/2026 theo notebook Huy xuất.** M4/PhoBERT chạy xong cv3_row fold 0, seed 42 trên CUDA/Tesla T4. Code, test CPU và phạm vi kiểm ở [hồ sơ Week 6](../reproducibility/week6/README.md#n01--bằng-chứng-kaggle-do-huy-xuất). G1 và B\* ghi nhận sau, ở D-101 | SV1 | TT | Chạy thử 1 fold thành công |
 | N02 | **Hoàn tất theo notebook Huy xuất ngày 07/11/2026 và D-75.** Đủ năm epoch timing CUDA/Tesla T4; dự toán 39,809 giờ so với khoảng 48,533 giờ còn lại do Huy báo. Giữ Target 97 fit, chưa cắt thí nghiệm. [Bằng chứng lịch sử](../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75). D-86 đã đo thêm đủ năm job trên laptop; [dự toán N03 local](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86) có. Ngày 21/11, Huy xác nhận giờ máy và N03 chạy xong (D-101) | SV1 | TT | Ghi vào `decisions.md`, quyết định có cắt thí nghiệm không |
 | N03 | **Hoàn tất 21/11/2026 (D-101).** 39 fit local trên RTX 3070; B\* = PhoBERT-base, rate 2e-5, `SD_L0` = 0,011028. [Số tổng hợp](../reproducibility/metrics/backbone_screen.json). Vòng chọn xương sống: M4-P, M4-V, M4-B × 3 learning rate × `cv3_row` (seed 42) → chọn `B*` (ML_SPEC §7.3 bước 2); rồi M4 trên `B*` seed 13 và 2026 với L0 | SV1 | TT | Bảng ba xương sống; `B*` và learning rate ghi vào `decisions.md`; có `SD_L0` |
-| N04 | M4: loss L1, L2 (seed 42), quy tắc thay L0 của ML_SPEC §7.3 | SV1 | MT | Ghi loss được chọn và lý do |
+| N04 | **Hoàn tất 21/11/2026 (D-103): giữ L0.** L1 0,7402 và L2 0,7374 thấp hơn L0 0,7484. [Số tổng hợp](../reproducibility/metrics/loss_study.json). M4: loss L1, L2 (seed 42), quy tắc thay L0 của ML_SPEC §7.3 | SV1 | MT | Ghi loss được chọn và lý do |
 | N05 | M4 trên `gcv3_product` 3 seed | SV1 | TT | Bảng mean ± SD hai chế độ |
 | N06 | Cache cửa sổ mô tả bằng `B*` đóng băng cho các mô tả của Train (mô tả của Dev/Test được mã hóa ở E02/E03) | SV1 | TT | File cache + hash, test chọn cửa sổ `[0,3,5]` |
 | N07 | M5 trên `B*`: 3 learning rate trên `cv3_row` (seed 42), seed 13, 2026; `gcv3_product` 3 seed | SV1 | TT | Bảng hai chế độ |

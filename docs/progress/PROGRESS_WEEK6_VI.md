@@ -6,7 +6,7 @@
 
 Ngày lập: 07/11/2026; đồng bộ 10/11/2026. VietTrust 4.2.0. Thành viên: Thái Quang Huy và Nguyễn Văn Minh.
 
-**Trạng thái: bản nháp, chưa ghi nhận đã nộp.** Mẫu nội dung theo [DELIVERABLES §3](../DELIVERABLES.md#3-báo-cáo-tiến-độ). Đã có bằng chứng N01/N02 Kaggle, ngân sách D-75, kết quả ReviewInsight của Minh và A04 hoàn tất với hai lượt độc lập, agreement dev và bộ adjudicated (cập nhật 14/11, D-95). PR #95 đã bổ sung URL Azure và hồ sơ smoke; nghiệm thu nhóm còn chờ.
+**Trạng thái: hồ sơ nội bộ, không nộp riêng.** Mốc tiến độ 1 của môn học đã nộp bằng Data report ngày 15/11/2026 (D-105). Mẫu nội dung theo [DELIVERABLES §3](../DELIVERABLES.md#3-báo-cáo-tiến-độ). Đã có bằng chứng N01/N02 Kaggle, ngân sách D-75, kết quả ReviewInsight của Minh và A04 hoàn tất với hai lượt độc lập, agreement dev và bộ adjudicated (cập nhật 14/11, D-95). PR #95 đã bổ sung URL Azure và hồ sơ smoke; nghiệm thu nhóm còn chờ.
 
 ## 1. Dữ liệu và phương pháp
 
