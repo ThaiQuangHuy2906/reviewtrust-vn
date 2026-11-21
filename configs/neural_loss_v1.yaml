@@ -1,0 +1,16 @@
+version: neural_loss_v1
+manifest: cv3_row
+backbone: phobert
+learning_rate: 0.00002
+seed: 42
+candidates: [L1, L2]
+contingent_seeds: [13, 2026]
+baseline_dir: artifacts/week7/n03
+baseline_summary_sha256: 00029689c68b34ce2f4f8a659750908f7aef1fb5f32ae2b1487c93a4487f5b41
+max_epochs: 10
+batch_size: 16
+gradient_accumulation_steps: 1
+device: cuda
+backbones_config: configs/backbones.yaml
+segmenter_config: configs/text/segmenter.yaml
+local_files_only: false

@@ -57,7 +57,7 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 |---|---|---|
 | G0 | Huy + Minh | [Bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) đã có; nghiệm thu nhóm chưa được ghi nhận |
 | B11 và G1 | Minh; Huy + Minh nghiệm thu | Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; web Azure và `/readyz` trả 200 cùng ngày (D-101). Xác nhận riêng của Minh chưa lưu trong repo. Theo dõi tín dụng Azure theo [hồ sơ thử](../reproducibility/release.md) |
-| N04, N05 | Huy | Bước tiếp sau N03. N04: loss L1, L2 trên PhoBERT-base 2e-5, seed 42; loss mới chỉ thay L0 nếu hơn trên 0,011028; quy tắc chọn giữa L1 và L2 đã đăng ký trước ở D-102. N05: M4 trên `gcv3_product`, ba seed |
+| N04, N05 | Huy | Bước tiếp sau N03. N04: loss L1, L2 trên PhoBERT-base 2e-5, seed 42; loss mới chỉ thay L0 nếu hơn trên 0,011028; quy tắc chọn giữa L1 và L2 đã đăng ký trước ở D-102. `choose_loss` đã merge; runner N04 đã viết và test trên dữ liệu giả, chưa fit thật. N05: M4 trên `gcv3_product`, ba seed |
 | G2a: B09, B12, N13, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Hạn G2a 21/11 đã qua; chưa có tag `insight-freeze`. B12 chờ `route_v1`/`aggregate_v1` của B09. Nhóm cần chọn lùi G2a hay cắt theo bảng xử lý sự cố (hàng tuần 8) ở [IMPLEMENTATION_PLAN mục 7](IMPLEMENTATION_PLAN.md) và ghi vào `decisions.md` |
 | B06 | Huy + Minh | Báo cáo đã có kết quả baseline; chưa có xác nhận nộp |
 | N14 và các việc sau | Theo ROADMAP | Thực hiện theo phụ thuộc/gate đã đăng ký |
