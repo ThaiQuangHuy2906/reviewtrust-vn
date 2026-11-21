@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-11-21 (N04 runner)
+
+- Added `training/loss_study.py`, `configs/neural_loss_v1.yaml` and `scripts/run_loss_study.py`. The runner verifies the N03 seed-42 L0 baseline by hash before corpus access, fits L1 and L2, applies `choose_loss` and runs seeds 13 and 2026 only if a loss replaces L0.
+- Added CPU tests with synthetic data for the recipe check, baseline tamper and row checks, both decision paths, session limits, resume and output safety. No N04 corpus fit has run.
+- Documented the runner interface and commands in IMPLEMENTATION_PLAN and the status in PROJECT_STATUS.
+
 ## Unreleased — 2026-11-21 (N04 `choose_loss`)
 
 - Added `choose_loss`, `LossScores` and `LossDecision` to `training/selection.py`. The function applies ML_SPEC §7.3 step 4 and D-102 with exact decimal comparisons and records a reason code for each candidate.
