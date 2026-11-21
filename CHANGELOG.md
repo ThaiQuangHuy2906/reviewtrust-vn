@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-11-21 (N04 result, G0/G1, G2a delay, course submissions)
+
+- Recorded the N04 loss study (D-103): L1 and L2 are both below L0, so L0 stays. Added aggregate evidence in `reproducibility/metrics/loss_study.json`.
+- Recorded Minh's confirmation of G0 and G1 acceptance (D-103).
+- Recorded the decision to delay G2a to 27/11 and keep its full scope (D-104). The week-10 Test-event rule stays.
+- Recorded the week-3 proposal and week-6 Data report submissions (D-105). B06 is complete; DELIVERABLES §3 and the week-6 draft now state that the course required no separate progress document.
+
 ## Unreleased — 2026-11-21 (N04 runner)
 
 - Added `training/loss_study.py`, `configs/neural_loss_v1.yaml` and `scripts/run_loss_study.py`. The runner verifies the N03 seed-42 L0 baseline by hash before corpus access, fits L1 and L2, applies `choose_loss` and runs seeds 13 and 2026 only if a loss replaces L0.

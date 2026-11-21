@@ -1,0 +1,121 @@
+{
+  "version": "n04_loss_study_evidence_v1",
+  "task": "N04",
+  "decision": "D-103",
+  "date": "2026-11-21",
+  "scope": "Train cv3_row OOF aggregates only. No rows, row IDs, predictions or logits. Dev/Test labels not used.",
+  "interpretation": "Train CV development estimates with selection bias; no Test claim",
+  "held_out_used": false,
+  "recipe": {
+    "backbone": "phobert",
+    "learning_rate": 2e-05,
+    "seed": 42,
+    "manifest": "cv3_row"
+  },
+  "rule": "ML_SPEC 7.3 step 4 with D-102",
+  "baseline": {
+    "source": "N03 seed-42 L0 of B* (D-101)",
+    "summary_sha256": "00029689c68b34ce2f4f8a659750908f7aef1fb5f32ae2b1487c93a4487f5b41",
+    "L0_seed42": {
+      "macro_f1": 0.7483505920681568,
+      "accuracy": 0.9014281713805656,
+      "weighted_f1": 0.8998749673780367,
+      "per_class_f1": {
+        "NO-SPAM": 0.9395405646638794,
+        "SPAM-1": 0.5354330708661418,
+        "SPAM-2": 0.6402978129362494,
+        "SPAM-3": 0.8781309198063566
+      },
+      "nll": 0.2994436909949076,
+      "ECE15_top": 0.0318326803868412
+    },
+    "SD_L0": 0.011028473256988577
+  },
+  "candidates": {
+    "L1": {
+      "pooled": {
+        "macro_f1": 0.7401837701541645,
+        "accuracy": 0.8911369364323719,
+        "weighted_f1": 0.8936445090694909,
+        "per_class_f1": {
+          "NO-SPAM": 0.9334226774517781,
+          "SPAM-1": 0.5267665952890792,
+          "SPAM-2": 0.6247396917950854,
+          "SPAM-3": 0.8758061160807156
+        },
+        "nll": 0.3333524174288499,
+        "ECE15_top": 0.031834288278814606
+      },
+      "fold_macro_f1": [
+        0.7399368659435541,
+        0.7477807440512367,
+        0.7346230386602011
+      ],
+      "best_epochs": [
+        2,
+        2,
+        3
+      ]
+    },
+    "L2": {
+      "pooled": {
+        "macro_f1": 0.7373650569070702,
+        "accuracy": 0.8905068608232988,
+        "weighted_f1": 0.8943519153939113,
+        "per_class_f1": {
+          "NO-SPAM": 0.9336982092275193,
+          "SPAM-1": 0.5130260521042084,
+          "SPAM-2": 0.621273166800967,
+          "SPAM-3": 0.8814627994955864
+        },
+        "nll": 0.3977157884444242,
+        "ECE15_top": 0.019180394957941205
+      },
+      "fold_macro_f1": [
+        0.7351702773740041,
+        0.7479024892129269,
+        0.730855176595557
+      ],
+      "best_epochs": [
+        4,
+        4,
+        2
+      ]
+    }
+  },
+  "decision_detail": {
+    "eligible": [
+      "L1",
+      "L2"
+    ],
+    "margin": 0.011028473256988577,
+    "qualified": [],
+    "reasons": {
+      "L1": [
+        "BELOW_MARGIN"
+      ],
+      "L2": [
+        "BELOW_MARGIN"
+      ]
+    },
+    "selected": "L0"
+  },
+  "selected_loss": "L0",
+  "execution": {
+    "total_fits": 6,
+    "fit_runtime_hours": 0.5813927197777765,
+    "wall_clock": "2026-11-21 18:35 to 19:11 (+07:00), one process, exit 0",
+    "gpu": "local RTX 3070 Laptop 8 GB, .venv-gpu",
+    "code_identity": [
+      {
+        "code_commit": "db2519a87611ada0c60f40d8e11490b3dbd00fa0",
+        "code_dirty": false
+      }
+    ]
+  },
+  "private_outputs": {
+    "directory": "artifacts/week8/n04 (ignored)",
+    "summary_sha256": "d0da81ee74b55f4aeae1637adf005d01f67559e4fe0501b11e72d92530bc9e3c",
+    "identity_sha256": "ff3aa455befd57f7e2264c97f19f528f53bd15b1e9bea5983a87ce6fc16d000a"
+  }
+}

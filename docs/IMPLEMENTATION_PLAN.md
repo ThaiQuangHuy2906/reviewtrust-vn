@@ -776,6 +776,8 @@ Làm đúng **quy trình chốt G2a** ở mục 6.1. Sau tag này mới được
 
 #### N04 · Loss study · SV1 · MT
 
+**Hoàn tất 21/11/2026 (D-103): giữ L0.** Kết quả ở `reproducibility/metrics/loss_study.json`.
+
 L1, L2 trên `B*`, seed 42, `cv3_row`. Một loss chỉ đủ điều kiện nếu F1 của `SPAM-1` và `SPAM-2` không thấp hơn L0 quá 0,05; loss tốt nhất đủ điều kiện chỉ thay L0 nếu macro-F1 hơn L0 **trên** `max(0,005, SD_L0)` (ML_SPEC §7.3 bước 4). Nếu thay: chạy lại seed 13 và 2026 với loss mới (6 lần). Ghi mọi ứng viên kể cả thất bại. Khi cả L1 và L2 cùng qua ngưỡng, chọn theo D-102: L2 chỉ thắng nếu hơn L1 trên `max(0,005, SD_L0)`, còn lại chọn L1.
 
 Runner `training/loss_study.py` dùng lại L0 seed 42 của N03 (không fit lại L0) sau khi kiểm hash `summary.json` và dự đoán từng fold; cấu hình ở `configs/neural_loss_v1.yaml`. Commit code trước khi chạy để run ghi `code_dirty: false`. Lệnh đầu chỉ in kế hoạch; lệnh sau chạy trên GPU và ghi output riêng tư vào `artifacts/week8/n04/`:
@@ -988,7 +990,7 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 | Tuần 6 (A03) | Pair F1 vòng hiệu chỉnh < 0,7 | Thảo luận, làm thêm một vòng; vẫn thấp thì báo cáo trung thực như mốc tham chiếu | `agreement.md` |
 | Tuần 6 | Tổng giờ GPU ước tính vượt hạn mức | Cắt theo thứ tự ML_SPEC §7.5 và §16.7; dùng hạn mức của cả hai tài khoản | `decisions.md` |
 | Tuần 6–7 | Một xương sống không nạp được với phiên bản `transformers` đã ghim | Thử phiên bản khác thỏa cả ba; nếu không thể, bỏ xương sống đó khỏi vòng chọn và ghi lý do | `decisions.md` |
-| Tuần 8 | Chưa kịp chốt G2a trước 21/11 | Cắt đúng thứ tự PROJECT_SPEC §5: MatchGate và VietTrust-Swap trước (hoặc để MatchGate ở `display_only`), rồi seed phụ của I2, rồi thu vòng chọn I2 còn một xương sống (PhoBERT-base, hoặc `B*` nếu đã chọn), rồi bỏ I2 và dùng I1 (ML_SPEC §16.7); không lùi việc gán nhãn test quá tuần 8 | `decisions.md` |
+| Tuần 8 | Chưa kịp chốt G2a trước 21/11 | Cắt đúng thứ tự PROJECT_SPEC §5: MatchGate và VietTrust-Swap trước (hoặc để MatchGate ở `display_only`), rồi seed phụ của I2, rồi thu vòng chọn I2 còn một xương sống (PhoBERT-base, hoặc `B*` nếu đã chọn), rồi bỏ I2 và dùng I1 (ML_SPEC §16.7); không lùi việc gán nhãn test quá tuần 8. **Lần này không áp dụng:** D-104 lùi G2a tới 27/11 và giữ đủ phạm vi | `decisions.md` |
 | Tuần 10 | M5 không đạt quy tắc promote | Ứng dụng chạy M4; M5 vẫn được đánh giá ở Test; trả lời RQ1 trung thực | `decisions.md` |
 | Tuần 10 | Gán nhãn test chưa xong | Dời **toàn bộ** sự kiện Test (E03–E09) sang đầu tuần 12 để vẫn là **một** sự kiện duy nhất (AGENTS quy tắc 10), không tách riêng phần nào; **không** rút ngắn bằng cách bỏ người gán thứ hai | `decisions.md` |
 | Tuần 8–10 | Đo ở N15/N10 thấy vượt ngân sách bộ nhớ/độ trễ | Quyết định **trước G2**: không dùng I2 mà dùng mô hình `simple` của ML_SPEC §16.6 (I1 hoặc I0); không cắt văn bản thêm | `decisions.md` |

@@ -1022,3 +1022,28 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Reasons for the L1 preference: L1 is the authors' recipe, so it keeps comparability with the published PhoBERT baseline. The budget cut order of ML_SPEC §7.5 cuts L2 before L1. `m` is the noise margin of the loss study itself; one seed cannot separate a smaller L1–L2 difference from seed variation. This follows the default-within-margin logic of §7.3 step 2.
 - Alternatives not used: an exact-tie-only rule lets noise-level differences decide between L1 and L2. A 0.005 preference band applied before the L0 threshold can keep L0 when the literal rule replaces it (for example, L2 = L0 + 0.0125 and L1 = L0 + 0.0105).
 - Scope: no change to the candidates, recipe, folds, inner splits, seeds, stopping criterion or L0 replacement threshold. NLL and ECE are reported but do not select. Keep the results of each candidate, also of failed candidates.
+
+### D-103 — Record the N04 loss-study result and Minh's G0/G1 confirmation
+
+- Date / owner: 2026-11-21 / Huy. Minh confirmed in the team chat on 2026-11-21: "đồng ý nghiệm thu G1 và G0". This adds Minh's confirmation to the G1 record of D-101 and records the team acceptance of G0. Huy relayed the message; the chat itself is not stored in the repository.
+- Execution: `scripts/run_loss_study.py --execute` ran on the local RTX 3070 (`.venv-gpu`) from 18:35 to 19:11 (+07:00) and stopped with exit code 0. It fitted L1 and L2 (PhoBERT-base, 2e-5, seed 42, `cv3_row`, 6 fits, 0.58 h fit time). All fits record commit `db2519a` with `code_dirty: false`. The runner verified the N03 L0 baseline (summary SHA-256 and per-fold prediction hashes) before corpus access.
+- Result (pooled OOF): L0 macro-F1 0.7484 (SPAM-1 F1 0.5354, SPAM-2 F1 0.6403); L1 0.7402 (0.5268, 0.6247); L2 0.7374 (0.5130, 0.6213). Both candidates are eligible under the SPAM-F1 limits. Neither exceeds L0 by more than `m` = 0.011028; both are lower than L0. Thus **L0 stays** under ML_SPEC §7.3 step 4 and D-102. Reason codes: L1 `BELOW_MARGIN`, L2 `BELOW_MARGIN`.
+- Consequence: no contingent seed fits run. The M4 recipe stays PhoBERT-base, 2e-5, L0, and M5 uses L0. `final_epochs` of M4 comes from the nine N03 seed-13/42/2026 folds.
+- Calibration is reported only: L2 has lower ECE (0.0192 vs 0.0318) but higher NLL (0.3977 vs 0.2994). These values do not select. Values are Train CV estimates with selection bias, not Test claims. No Dev/Test labels were used.
+- Evidence: `reproducibility/metrics/loss_study.json` (aggregates only). Predictions, logits and fold outputs stay in the ignored `artifacts/week8/n04/` (summary SHA-256 `d0da81ee74b55f4aeae1637adf005d01f67559e4fe0501b11e72d92530bc9e3c`).
+- Next permitted step for Huy: N05 (M4 on `gcv3_product`, three seeds, with seed-42 fold weights kept for N17).
+
+### D-104 — Delay G2a and keep its full scope
+
+- Date / owner: 2026-11-21 / Huy. Huy decided this after the planned G2a date (21/11) passed. Minh's confirmation of this decision is not stored in the repository.
+- Rule changed: the week-8 fallback in IMPLEMENTATION_PLAN §7 says to cut scope in the PROJECT_SPEC §5 order if G2a is not closed by 21/11, and not to delay test annotation past week 8. The team does not apply that cut. G2a keeps all items (B09, B10, B12, N13, N15, N19, N20, MatchGate and VietTrust-Swap).
+- New target: tag `insight-freeze` by Friday 27/11/2026. A05 starts after the tag and must still finish before week 11 (by 05/12).
+- Safety rule kept: if test annotation is not complete in week 10, move the whole Test event (E03–E09) to the start of week 12 as one event (IMPLEMENTATION_PLAN §7). Do not shorten annotation by removing the second annotator.
+- Reason: Huy states that the remaining G2a work fits the new date; the A05 window from 28/11 to 05/12 covers about 5.5 hours per annotator.
+- Scope: no change to the frozen protocol, gates, owners or the ReviewInsight/MatchGate designs. Gate order stays G2a → G2.
+
+### D-105 — Record course submissions for weeks 3 and 6
+
+- Date / owner: 2026-11-21 / Huy, with Moodle screenshots shown in the session.
+- The course milestone "Báo cáo tiến độ lần 1" (week 6: data collection, preprocessing, EDA) is the Data report assignment. Huy submitted `02-data-report.pdf` on 15/11/2026 16:54, before the 15/11 23:00 deadline. The project proposal (week 3) was submitted as `02-project-proposal.pdf` on 18/10/2026 18:42, before the 18/10 23:00 deadline. Both show "Đã nộp để chấm điểm" and are not graded yet.
+- Correction: DELIVERABLES §3 and ROADMAP B06 described a separate week-6 progress report with baselines and G1 evidence. The course requires no separate document; B06 is complete with the Data report. The internal draft `docs/progress/PROGRESS_WEEK6_VI.md` stays as a historical record and was not submitted.
