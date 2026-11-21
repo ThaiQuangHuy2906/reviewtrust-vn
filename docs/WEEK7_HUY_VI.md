@@ -2,7 +2,10 @@
 
 Đối chiếu 13/11/2026. [PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái nhóm;
 [ML_SPEC §7](ML_SPEC.md#7-training-selection-and-budget) quy định cách chọn mô hình.
-D07 đã đo local. N03 đã có phần mềm; chưa chạy fit trên corpus hoặc chọn B*.
+D07 đã đo local. **Cập nhật 21/11/2026:** N03 đã chạy đủ 39 fit trên laptop và chọn
+B\* = PhoBERT-base, rate 2e-5, `SD_L0` = 0,011028 (D-101,
+[số tổng hợp](../reproducibility/metrics/backbone_screen.json)). Mục 2–4 giữ cách
+chạy và điều kiện; trạng thái readiness ghi bên dưới là của ngày 13/11.
 
 ## 1. D07 đã đo
 
@@ -68,14 +71,18 @@ Trước fit, ghi bằng chứng vào một bản riêng của
 3. Phiên thực thi có CUDA. Giữ cấu hình đầy đủ; thiếu ngân sách thì ghi quyết định
    cắt theo ML_SPEC §7.5 trước khi sửa kế hoạch, không bỏ fit âm thầm.
 
-Readiness trong repo hiện ghi **chưa đủ**. Xác nhận tích hợp C_none của Huy đã được
-ghi riêng, không thay bằng chứng web hoặc ngân sách. CLI `--execute` với bản này dừng
-trước dữ liệu và trả mã 2; đó là trạng thái chờ, không phải một run N03 thất bại.
+Bản `readiness.json` ngày 13/11 ghi **chưa đủ** và được giữ làm hồ sơ lịch sử. CLI
+`--execute` với bản này dừng trước dữ liệu và trả mã 2. Run N03 ngày 21/11 dùng bản
+riêng [readiness_n03_20261121.json](../reproducibility/week7/readiness_n03_20261121.json):
+
+```bat
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_backbone_screen.py --execute --readiness reproducibility\week7\readiness_n03_20261121.json
+```
 
 Kaggle và GPU local đều được phép theo ML_SPEC §7.5. [Hướng dẫn GPU local](LOCAL_GPU_VI.md)
 ghi môi trường D-85 và năm job N02 trên corpus của D-86. [Dự toán local](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86)
-đã có: tối đa 42 fit × 10 epoch khoảng 10,33 giờ, gồm 25% dự phòng. Thời gian
-máy khả dụng chưa được xác nhận; readiness vẫn chờ. Trường `account` ghi tài
+đã có: tối đa 42 fit × 10 epoch khoảng 10,33 giờ, gồm 25% dự phòng. Run thật
+có 39 fit, 3,60 giờ fit, vì early stopping dừng phần lớn fit sau 4–5 epoch. Trường `account` ghi tài
 khoản nhà cung cấp hoặc chủ máy/mã máy local. Không thay batch hoặc runtime
 giữa một run đang tiếp tục.
 

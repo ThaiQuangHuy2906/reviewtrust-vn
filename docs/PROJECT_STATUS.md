@@ -1,10 +1,10 @@
 # Trạng thái triển khai VietTrust
 
-**Hợp đồng:** 4.2.0 · **Đối chiếu:** 15/11/2026 · **Bàn giao Git:** mục 2.
+**Hợp đồng:** 4.2.0 · **Đối chiếu:** 21/11/2026 · **Bàn giao Git:** mục 2.
 
-D07 đã đo toàn bộ Train. N02 đã đo đủ năm job trên laptop và lập dự toán N03.
-N03 đã có runner, cấu hình và notebook; chưa chạy chọn backbone trên corpus.
-Bước tiếp theo của Huy theo [hướng dẫn Week 7](WEEK7_HUY_VI.md).
+Ngày 21/11, Huy báo nhóm đã nghiệm thu G1. N03 đã chạy đủ 39 fit trên laptop và
+chọn **B\* = PhoBERT-base, learning rate 2e-5, `SD_L0` = 0,011028** (D-101).
+Bước tiếp theo của Huy là N04 và N05 theo [ROADMAP](ROADMAP.md).
 Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMAP giữ phân công và
 điều kiện hoàn thành, hồ sơ có ngày giữ bằng chứng tại thời điểm kiểm.
 
@@ -25,7 +25,7 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 | N01/N02 | Một fold M4/PhoBERT smoke và năm job timing CUDA/Tesla T4 đã có bằng chứng | [Hồ sơ N02](../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75). Quota D-75 là số lịch sử, không xác nhận GPU còn lại hôm nay |
 | M1 case/weight — D-78 đến D-83 | D-81 đủ 64 fold fit và 24 khoảng bootstrap; D-82 có bundle C_none riêng và sửa hai lỗi facts/I0 | [Báo cáo](reports/M1_CASE_WEIGHT_REPORT_VI.md), [kiểm D-82](M1_CANDIDATE_INTEGRATION_VI.md), [gói bàn giao](MINH_C_NONE_HANDOFF_VI.md). C_none vẫn là biến thể M1 experimental, chưa calibration; bundle A giữ nguyên |
 | D07 — đủ điều kiện ngữ cảnh | Cả ba backbone: E(x) = 14.284/14.284; review bị cắt dưới 1% | [Báo cáo D07](../reproducibility/week7/context_audit.json), [cách đọc kết quả](WEEK7_HUY_VI.md#1-d07-đã-đo). Không fit mô hình hoặc đọc nhãn held-out |
-| N03 — chọn backbone | Đã chuẩn bị phần mềm và kiểm bằng dữ liệu giả; số fit N03 thật = 0 | [Kế hoạch và gate](WEEK7_HUY_VI.md#2-n03-đã-chuẩn-bị); B*, learning rate và SD_L0 còn chờ |
+| N03 — chọn backbone | **Xong 21/11 (D-101).** 39 fit trên RTX 3070, 3,60 giờ fit. OOF gộp `cv3_row` macro-F1 tốt nhất: PhoBERT 0,7484 (2e-5), BamiBERT 0,7341 (5e-6), ViSoBERT 0,6987 (1e-5). B\* = PhoBERT-base, rate 2e-5; ba seed 0,7484/0,7264/0,7394, `SD_L0` = 0,011028 | [Số tổng hợp](../reproducibility/metrics/backbone_screen.json), [readiness](../reproducibility/week7/readiness_n03_20261121.json). Ước lượng Train CV có selection bias, không phải kết quả Test. Không dùng nhãn Dev/Test. Run ghi `code_dirty` do file readiness chưa commit |
 | D-85 — GPU laptop | Môi trường CUDA riêng nhận RTX 3070 8 GB; M4 cả ba backbone qua batch 16/256 token; resume khớp chính xác | [Kết quả và giới hạn](LOCAL_GPU_VI.md), [số đo](../reproducibility/week7/local_gpu.json), [kiểm bảo toàn](../reproducibility/week7/local_gpu_validation.json). 18/21 probe đạt ngay; ba probe AMP có hồ sơ chẩn đoán riêng. Phạm vi D-85 là đầu vào tổng hợp |
 | D-86 — N02 trên laptop | Đủ năm job, một epoch mỗi job; tổng 22,41 phút. N03 42 fit × 10 epoch dự toán 10,33 giờ gồm 25% dự phòng | [Số đo](../reproducibility/week7/local_timing.json), [kiểm bảo toàn](../reproducibility/week7/local_timing_validation.json), [cách đọc](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86). Chưa xác nhận giờ máy khả dụng hoặc ngân sách toàn bộ Target; chưa chọn backbone |
 | A03 | Hai người đạt ngưỡng; Huy xác nhận đã thảo luận khác biệt. Export SV2 nhận 14/11 khớp đủ 50 nhãn và agreement cũ | [Agreement](../reproducibility/agreement.md), [kiểm tệp SV2](../reproducibility/agreement/calib_sv2_receipt_20261114.json). Đây là calib, không phải A04 dev |
@@ -56,19 +56,19 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 | Việc | Người phụ trách | Điều kiện hoặc bước tiếp |
 |---|---|---|
 | G0 | Huy + Minh | [Bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) đã có; nghiệm thu nhóm chưa được ghi nhận |
-| B11 và G1 | Minh; Huy + Minh nghiệm thu | B05 có xác nhận UI local; B11 đã deploy Azure và qua smoke model thật. Đối chiếu startup theo [hồ sơ thử](../reproducibility/release.md), theo dõi tín dụng; PR #95 đã merge, nghiệm thu nhóm giữ riêng |
-| N03 | Huy | Chốt G1 và giờ máy khả dụng so với dự toán local D-86; nếu chuyển Kaggle, kiểm lại ngân sách trên GPU sẽ chạy. [Readiness](../reproducibility/week7/readiness.json) vẫn chưa đủ trước N03 |
+| B11 và G1 | Minh; Huy + Minh nghiệm thu | Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; web Azure và `/readyz` trả 200 cùng ngày (D-101). Xác nhận riêng của Minh chưa lưu trong repo. Theo dõi tín dụng Azure theo [hồ sơ thử](../reproducibility/release.md) |
+| N04, N05 | Huy | Bước tiếp sau N03. N04: loss L1, L2 trên PhoBERT-base 2e-5, seed 42; loss mới chỉ thay L0 nếu hơn trên 0,011028. N05: M4 trên `gcv3_product`, ba seed |
+| G2a: B09, B12, N13, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Hạn G2a 21/11 đã qua; chưa có tag `insight-freeze`. B12 chờ `route_v1`/`aggregate_v1` của B09. Nhóm cần chọn lùi G2a hay cắt theo bảng xử lý sự cố (hàng tuần 8) ở [IMPLEMENTATION_PLAN mục 7](IMPLEMENTATION_PLAN.md) và ghi vào `decisions.md` |
 | B06 | Huy + Minh | Báo cáo đã có kết quả baseline; chưa có xác nhận nộp |
-| N13/N14/B09/B12 và các việc sau | Theo ROADMAP | Thực hiện theo phụ thuộc/gate đã đăng ký; không đánh dấu xong từ kết quả N01/N02 hoặc M1 |
+| N14 và các việc sau | Theo ROADMAP | Thực hiện theo phụ thuộc/gate đã đăng ký |
 
-G2a, G2, G3, G4 và G5 chưa đóng. D-84–D-86 không đọc nhãn ViSpamReviews Dev/Test
-hoặc UIT Test. D-85 dùng đầu vào tổng hợp; D-86 dùng ViSpamReviews Train và UIT
-Train/Dev cho N02 theo hợp đồng. Chưa có kết quả N03, calibration, Test hoặc
-bundle phát hành.
+G2a, G2, G3, G4 và G5 chưa đóng. D-84–D-86 và D-101 không đọc nhãn ViSpamReviews
+Dev/Test hoặc UIT Test. D-85 dùng đầu vào tổng hợp; D-86 dùng ViSpamReviews Train và UIT
+Train/Dev cho N02 theo hợp đồng; D-101 chỉ dùng ViSpamReviews Train. Chưa có calibration, Test hoặc bundle phát hành.
 
 ## 4. Tài liệu thao tác và lịch sử
 
-- [Week 7 của Huy: D07 và N03](WEEK7_HUY_VI.md).
+- [Week 7 của Huy: D07 và N03](WEEK7_HUY_VI.md); [kết quả N03](../reproducibility/metrics/backbone_screen.json).
 - [Chạy checker C_none trên máy cá nhân](MINH_C_NONE_HANDOFF_VI.md#2-minh-kiểm-local-trước).
 - [Tiền xử lý và cache](PREPROCESSING_VI.md); [Kaggle](KAGGLE_SETUP_VI.md); [GPU laptop](LOCAL_GPU_VI.md).
 - [Label Studio](annotation/CHAY_LABEL_STUDIO_VI.md), [export/import](annotation/CONG_CU_GAN_NHAN.md), [quy tắc gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md).

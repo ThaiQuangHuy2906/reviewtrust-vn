@@ -1,0 +1,325 @@
+{
+  "version": "n03_screen_evidence_v1",
+  "task": "N03",
+  "decision": "D-101",
+  "date": "2026-11-21",
+  "scope": "Train cv3_row OOF aggregates only. No rows, row IDs, predictions or logits. Dev/Test labels not used.",
+  "interpretation": "Train CV development estimates with selection bias; no Test claim",
+  "held_out_used": false,
+  "manifest": "cv3_row",
+  "loss": "L0",
+  "production_seed": 42,
+  "selection_rule": "ML_SPEC §7.3 step 2: PhoBERT-base is default; a challenger replaces it only if its best-rate pooled OOF macro-F1 exceeds PhoBERT-base by more than 0.005.",
+  "result": {
+    "B_star": "phobert",
+    "learning_rate": 2e-05,
+    "SD_L0": 0.011028473256988577,
+    "seed_sd_ddof": 1,
+    "L0_macro_f1_mean_3_seeds": 0.7380711133707231,
+    "loss_replacement_margin": 0.011028473256988577
+  },
+  "screen": {
+    "bamibert": {
+      "selected_learning_rate": 5e-06,
+      "edge_rate": 5e-06,
+      "candidates": [
+        {
+          "learning_rate": 1e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.7323954894721098,
+            "accuracy": 0.9012881545785494,
+            "macro_precision": 0.7804300309035723,
+            "macro_recall": 0.6975434091970307,
+            "weighted_f1": 0.8979820718776758,
+            "per_class_f1": {
+              "NO-SPAM": 0.9406213501518337,
+              "SPAM-1": 0.49572649572649574,
+              "SPAM-2": 0.6167400881057269,
+              "SPAM-3": 0.8764940239043825
+            },
+            "nll": 0.2979361202980727,
+            "ECE15_top": 0.038026756078420675
+          }
+        },
+        {
+          "learning_rate": 2e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.7212248293209274,
+            "accuracy": 0.8957574908989079,
+            "macro_precision": 0.7649401787619999,
+            "macro_recall": 0.6869524750159309,
+            "weighted_f1": 0.891951171600238,
+            "per_class_f1": {
+              "NO-SPAM": 0.935871836545159,
+              "SPAM-1": 0.4743935309973046,
+              "SPAM-2": 0.6063936063936064,
+              "SPAM-3": 0.8682403433476394
+            },
+            "nll": 0.3189209668808116,
+            "ECE15_top": 0.034638694695747624
+          }
+        },
+        {
+          "learning_rate": 3e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.717271673931894,
+            "accuracy": 0.894637356482778,
+            "macro_precision": 0.7751760619213162,
+            "macro_recall": 0.6773439823351755,
+            "weighted_f1": 0.8905258337028337,
+            "per_class_f1": {
+              "NO-SPAM": 0.9355828220858896,
+              "SPAM-1": 0.46920821114369504,
+              "SPAM-2": 0.599603567888999,
+              "SPAM-3": 0.8646920946089921
+            },
+            "nll": 0.33270149079229927,
+            "ECE15_top": 0.03302987249603383
+          }
+        },
+        {
+          "learning_rate": 5e-06,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.7341325714788169,
+            "accuracy": 0.8978577429291515,
+            "macro_precision": 0.8034050046600953,
+            "macro_recall": 0.6890130072601921,
+            "weighted_f1": 0.8940082691622456,
+            "per_class_f1": {
+              "NO-SPAM": 0.9382807783402219,
+              "SPAM-1": 0.5345345345345346,
+              "SPAM-2": 0.5929549902152642,
+              "SPAM-3": 0.8707599828252469
+            },
+            "nll": 0.30650932311955853,
+            "ECE15_top": 0.03302290306259668
+          }
+        }
+      ]
+    },
+    "phobert": {
+      "selected_learning_rate": 2e-05,
+      "edge_rate": null,
+      "candidates": [
+        {
+          "learning_rate": 1e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.7218304721537185,
+            "accuracy": 0.8972976757210865,
+            "macro_precision": 0.7864767814970033,
+            "macro_recall": 0.6776440911157635,
+            "weighted_f1": 0.8924694866997388,
+            "per_class_f1": {
+              "NO-SPAM": 0.937094682230869,
+              "SPAM-1": 0.49122807017543857,
+              "SPAM-2": 0.5846938775510204,
+              "SPAM-3": 0.8743052586575459
+            },
+            "nll": 0.30195420829515457,
+            "ECE15_top": 0.019945959816639304
+          }
+        },
+        {
+          "learning_rate": 2e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.7483505920681568,
+            "accuracy": 0.9014281713805656,
+            "macro_precision": 0.7742752143376972,
+            "macro_recall": 0.7264617023499825,
+            "weighted_f1": 0.8998749673780367,
+            "per_class_f1": {
+              "NO-SPAM": 0.9395405646638794,
+              "SPAM-1": 0.5354330708661418,
+              "SPAM-2": 0.6402978129362494,
+              "SPAM-3": 0.8781309198063566
+            },
+            "nll": 0.2994436909949076,
+            "ECE15_top": 0.0318326803868412
+          }
+        },
+        {
+          "learning_rate": 3e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.7348864109626875,
+            "accuracy": 0.8993979277513302,
+            "macro_precision": 0.7664627337140042,
+            "macro_recall": 0.7082559971945883,
+            "weighted_f1": 0.8965791300300509,
+            "per_class_f1": {
+              "NO-SPAM": 0.9385110251270337,
+              "SPAM-1": 0.5063938618925832,
+              "SPAM-2": 0.6193737769080235,
+              "SPAM-3": 0.8752669799231098
+            },
+            "nll": 0.3197031978963531,
+            "ECE15_top": 0.04444362052611536
+          }
+        }
+      ]
+    },
+    "visobert": {
+      "selected_learning_rate": 1e-05,
+      "edge_rate": 5e-06,
+      "candidates": [
+        {
+          "learning_rate": 1e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.6986908343029291,
+            "accuracy": 0.8912769532343882,
+            "macro_precision": 0.8046454999535498,
+            "macro_recall": 0.6446685678414055,
+            "weighted_f1": 0.8839752449205923,
+            "per_class_f1": {
+              "NO-SPAM": 0.932914723671453,
+              "SPAM-1": 0.4605263157894737,
+              "SPAM-2": 0.5323974082073434,
+              "SPAM-3": 0.8689248895434463
+            },
+            "nll": 0.3247295621937838,
+            "ECE15_top": 0.03407666693467509
+          }
+        },
+        {
+          "learning_rate": 2e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.6948103722485687,
+            "accuracy": 0.8875665079809577,
+            "macro_precision": 0.7435708344828793,
+            "macro_recall": 0.6601966704720361,
+            "weighted_f1": 0.8812975130638221,
+            "per_class_f1": {
+              "NO-SPAM": 0.9306537306537307,
+              "SPAM-1": 0.45595854922279794,
+              "SPAM-2": 0.5266015200868621,
+              "SPAM-3": 0.8660276890308839
+            },
+            "nll": 0.33231620376034127,
+            "ECE15_top": 0.040235255676010266
+          }
+        },
+        {
+          "learning_rate": 3e-05,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.6948518054623074,
+            "accuracy": 0.8907868944273313,
+            "macro_precision": 0.7671424198398491,
+            "macro_recall": 0.6500259108009722,
+            "weighted_f1": 0.8827048371501377,
+            "per_class_f1": {
+              "NO-SPAM": 0.932494489346069,
+              "SPAM-1": 0.45231607629427795,
+              "SPAM-2": 0.5290396779758482,
+              "SPAM-3": 0.8655569782330346
+            },
+            "nll": 0.3358595980384005,
+            "ECE15_top": 0.04437993860427453
+          }
+        },
+        {
+          "learning_rate": 5e-06,
+          "seed": 42,
+          "pooled": {
+            "macro_f1": 0.6976354671545579,
+            "accuracy": 0.8907168860263232,
+            "macro_precision": 0.8099893075143153,
+            "macro_recall": 0.6469900024383111,
+            "weighted_f1": 0.8852443520589719,
+            "per_class_f1": {
+              "NO-SPAM": 0.9332468014092342,
+              "SPAM-1": 0.4413793103448276,
+              "SPAM-2": 0.5450921773791729,
+              "SPAM-3": 0.8708235794849968
+            },
+            "nll": 0.3310943165538014,
+            "ECE15_top": 0.0359578610129405
+          }
+        }
+      ]
+    }
+  },
+  "B_star_seeds": {
+    "13": {
+      "macro_f1": 0.7264216535470651,
+      "accuracy": 0.8984878185382246,
+      "macro_precision": 0.7658009474729672,
+      "macro_recall": 0.69806219687232,
+      "weighted_f1": 0.8937055463009432,
+      "per_class_f1": {
+        "NO-SPAM": 0.9386415129236603,
+        "SPAM-1": 0.5119617224880383,
+        "SPAM-2": 0.5797872340425532,
+        "SPAM-3": 0.8752961447340082
+      },
+      "nll": 0.3016342828713813,
+      "ECE15_top": 0.02605938996602057
+    },
+    "2026": {
+      "macro_f1": 0.7394410944969471,
+      "accuracy": 0.9026183141977038,
+      "macro_precision": 0.8111884440760283,
+      "macro_recall": 0.6925359343552299,
+      "weighted_f1": 0.8965945318170155,
+      "per_class_f1": {
+        "NO-SPAM": 0.9404568833696307,
+        "SPAM-1": 0.5641025641025641,
+        "SPAM-2": 0.5681570338058888,
+        "SPAM-3": 0.8850478967097043
+      },
+      "nll": 0.31801387974966594,
+      "ECE15_top": 0.04484223092590513
+    },
+    "42": {
+      "macro_f1": 0.7483505920681568,
+      "accuracy": 0.9014281713805656,
+      "macro_precision": 0.7742752143376972,
+      "macro_recall": 0.7264617023499825,
+      "weighted_f1": 0.8998749673780367,
+      "per_class_f1": {
+        "NO-SPAM": 0.9395405646638794,
+        "SPAM-1": 0.5354330708661418,
+        "SPAM-2": 0.6402978129362494,
+        "SPAM-3": 0.8781309198063566
+      },
+      "nll": 0.2994436909949076,
+      "ECE15_top": 0.0318326803868412
+    }
+  },
+  "execution": {
+    "total_fits": 39,
+    "fit_runtime_hours": 3.5976696230277794,
+    "wall_clock": "2026-11-21 13:52 to 17:32 (+07:00), one process, exit 0",
+    "epochs_run_counts": {
+      "3": 1,
+      "4": 23,
+      "5": 11,
+      "6": 4
+    },
+    "best_epoch_counts": {
+      "1": 1,
+      "2": 23,
+      "3": 11,
+      "4": 4
+    },
+    "estimate_D86_hours": 10.329394553854176,
+    "gpu": "local RTX 3070 Laptop 8 GB, .venv-gpu",
+    "code_commit": "e0eaedc0b869cdc696fd76eda39b2375be5db41b",
+    "code_dirty": true,
+    "code_dirty_cause": "Only untracked file at launch: reproducibility/week7/readiness_n03_20261121.json. No tracked source change.",
+    "readiness": "reproducibility/week7/readiness_n03_20261121.json"
+  },
+  "private_outputs": {
+    "directory": "artifacts/week7/n03 (ignored)",
+    "summary_sha256": "00029689c68b34ce2f4f8a659750908f7aef1fb5f32ae2b1487c93a4487f5b41",
+    "identity_sha256": "1213253e58195bdd01226022c5fff62d7e7ebd754394346367e3cce95a48da1e"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "screen_readiness_v1",
+  "g1": {
+    "accepted": true,
+    "accepted_by": "Huy (SV1); Huy reports group G1 acceptance in session 2026-11-21",
+    "accepted_at": "2026-11-21",
+    "public_review_url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/review.html",
+    "evidence": "reproducibility/release.md; reproducibility/b11/azure_http_smoke.json; recheck 2026-11-21T06:50:58+00:00: review.html 200, /readyz 200 status=ready bundle_id=e5ca048cedfb"
+  },
+  "gpu_budget": {
+    "checked_at": "2026-11-21T06:50:58+00:00",
+    "account": "Huy / local RTX 3070 Laptop 8 GB",
+    "available_hours": 11.0,
+    "required_hours": 10.329394553854176,
+    "estimate_evidence": "reproducibility/week7/local_timing.json (D-86; 42 fits x 10 epochs; 25% reserve); availability confirmed by Huy in session 2026-11-21"
+  },
+  "integration_confirmation": {
+    "source": "Huy, conversation 2026-11-13",
+    "scope": "Treat Minh's C_none experimental integration as accepted",
+    "independent_api_web_verification": false,
+    "public_url_supplied": true
+  }
+}

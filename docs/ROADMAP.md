@@ -2,12 +2,12 @@
 
 **Cập nhật Goal 4 ngày 14/11/2026:** B04 có merge PR #94 trong checkout. Minh xác nhận QA B05 local; B11 đã qua build/run Docker Linux với model thật. [Hồ sơ thử](../reproducibility/release.md) ghi Azure Container Apps đã deploy theo D-93; HTTP/model thật qua, spending limit bật và cảnh báo 10 USD/tháng đã xác minh; không đóng gate nhóm.
 
-**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 14/11/2026.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 21/11/2026.
 
 Tài liệu này giữ mã việc, phân công, mức và điều kiện hoàn thành. Trạng thái kèm
 bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm ở
-[IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md). Huy dùng [hướng dẫn Week 7](WEEK7_HUY_VI.md)
-cho D07 và N03. Xác nhận tích hợp C_none không tự đóng G1.
+[IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md). [Hướng dẫn Week 7](WEEK7_HUY_VI.md)
+giữ cách chạy D07 và N03. Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; N03 chọn B\* = PhoBERT-base (D-101).
 
 [Data report](reports/data_report/README.md) có bản LaTeX/PDF tiếng Anh riêng theo đề
 `docs/course/ml-data.pdf`; PDF và ZIP nằm ngay trong `docs/reports/data_report/`. D-97 cập nhật bố cục. Ngày 15/11, D-98 làm rõ cách hai người cùng rà nội dung và chốt nhãn, diễn giải agreement và cách đọc biểu đồ. D-99 sửa cách mô tả κ và thêm bảng agreement trước thống nhất. D-100 rút chi tiết κ xuống chú thích và gom phần trình bày n-gram, giữ cỡ chữ và kích thước hình. README báo cáo dẫn hồ sơ kiểm local. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
@@ -119,7 +119,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 |---|---|---|---|---|
 | N01 | **Đạt điều kiện smoke GPU ngày 07/11/2026 theo notebook Huy xuất.** M4/PhoBERT chạy xong cv3_row fold 0, seed 42 trên CUDA/Tesla T4. Code, test CPU và phạm vi kiểm ở [hồ sơ Week 6](../reproducibility/week6/README.md#n01--bằng-chứng-kaggle-do-huy-xuất). Chưa chọn backbone hoặc nghiệm thu G1 | SV1 | TT | Chạy thử 1 fold thành công |
 | N02 | **Hoàn tất theo notebook Huy xuất ngày 07/11/2026 và D-75.** Đủ năm epoch timing CUDA/Tesla T4; dự toán 39,809 giờ so với khoảng 48,533 giờ còn lại do Huy báo. Giữ Target 97 fit, chưa cắt thí nghiệm; chưa chọn backbone hoặc đóng G1. [Bằng chứng lịch sử](../reproducibility/week6/README.md#n02--timing-cuda-và-ngân-sách-d-75). D-86 đã đo thêm đủ năm job trên laptop; [dự toán N03 local](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86) có, giờ máy khả dụng còn chờ | SV1 | TT | Ghi vào `decisions.md`, quyết định có cắt thí nghiệm không |
-| N03 | **Đã chuẩn bị code/notebook; chưa fit, chờ G1 và xác nhận giờ GPU khả dụng so với dự toán D-86.** Vòng chọn xương sống: M4-P, M4-V, M4-B × 3 learning rate × `cv3_row` (seed 42) → chọn `B*` (ML_SPEC §7.3 bước 2); rồi M4 trên `B*` seed 13 và 2026 với L0 | SV1 | TT | Bảng ba xương sống; `B*` và learning rate ghi vào `decisions.md`; có `SD_L0` |
+| N03 | **Hoàn tất 21/11/2026 (D-101).** 39 fit local trên RTX 3070; B\* = PhoBERT-base, rate 2e-5, `SD_L0` = 0,011028. [Số tổng hợp](../reproducibility/metrics/backbone_screen.json). Vòng chọn xương sống: M4-P, M4-V, M4-B × 3 learning rate × `cv3_row` (seed 42) → chọn `B*` (ML_SPEC §7.3 bước 2); rồi M4 trên `B*` seed 13 và 2026 với L0 | SV1 | TT | Bảng ba xương sống; `B*` và learning rate ghi vào `decisions.md`; có `SD_L0` |
 | N04 | M4: loss L1, L2 (seed 42), quy tắc thay L0 của ML_SPEC §7.3 | SV1 | MT | Ghi loss được chọn và lý do |
 | N05 | M4 trên `gcv3_product` 3 seed | SV1 | TT | Bảng mean ± SD hai chế độ |
 | N06 | Cache cửa sổ mô tả bằng `B*` đóng băng cho các mô tả của Train (mô tả của Dev/Test được mã hóa ở E02/E03) | SV1 | TT | File cache + hash, test chọn cửa sổ `[0,3,5]` |

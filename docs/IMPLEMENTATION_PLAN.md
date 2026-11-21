@@ -1,6 +1,6 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu:** 14/11/2026.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu:** 21/11/2026.
 **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI của nhóm.
 
 [PROJECT_STATUS](PROJECT_STATUS.md) giữ kết quả, bằng chứng và phần còn chờ.
@@ -677,7 +677,7 @@ Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). M�
 
 #### N03 · Vòng chọn xương sống · SV1 · TT
 
-**Phần mềm đã chuẩn bị; chưa chạy corpus:** `training/screen.py` cung cấp
+**Hoàn tất 21/11/2026 (D-101):** B\* = PhoBERT-base, rate 2e-5, `SD_L0` = 0,011028; số tổng hợp ở `reproducibility/metrics/backbone_screen.json`. `training/screen.py` cung cấp
 `choose_learning_rate`, `choose_backbone`, `screen_plan` và `run_screen`.
 CLI là `scripts/run_backbone_screen.py`; notebook là `notebooks/kaggle_backbone_screen.ipynb`.
 [Hướng dẫn Week 7](WEEK7_HUY_VI.md) giữ cách đóng gói, ghi readiness và chạy tiếp.
