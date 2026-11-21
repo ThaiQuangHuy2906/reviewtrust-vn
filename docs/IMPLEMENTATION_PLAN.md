@@ -643,7 +643,7 @@ Test: kích thước, masked mean, logit adjustment, resume cho kết quả gi�
 
 **Hoàn tất theo bằng chứng 07/11/2026:** `viettrust-week6-huy.ipynb` ghi đủ năm epoch timing trên CUDA/Tesla T4, không có exception. [D-75](../reproducibility/decisions.md#d-75--n02-measured-cuda-timing-and-target-budget) ghi bảng dự toán, hạn mức do Huy báo và quyết định giữ Target 97 fit. Chưa chọn backbone hoặc đóng G1. Quy trình dưới dùng để tái lập hoặc cập nhật ngân sách.
 
-D-86 đã đo lại đủ năm job trên RTX 3070 Laptop ngày 13/11/2026. [Hồ sơ local](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86) có dự toán N03; chưa xác nhận giờ máy khả dụng hoặc lập lại ngân sách toàn bộ Target trên laptop.
+D-86 đã đo lại đủ năm job trên RTX 3070 Laptop ngày 13/11/2026. [Hồ sơ local](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86) có dự toán N03. Ngày 21/11, Huy xác nhận giờ máy và N03 chạy xong (D-101); ngân sách toàn bộ Target trên laptop chưa lập lại.
 
 Trên GPU sẽ chạy (Kaggle hoặc local), đo một fold-epoch của M4 với **mỗi** xương sống, một fold-epoch M5 (dùng một cache cửa sổ mô tả **tạm** mã hóa bằng PhoBERT-base chỉ để đo giờ, vì `B*` chưa có) và một epoch I2. Điền bảng sau vào `decisions.md`:
 

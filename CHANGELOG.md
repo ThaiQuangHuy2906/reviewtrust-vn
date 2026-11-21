@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-11-21 (status consistency after D-101)
+
+- Removed stale "G1 pending" and "machine hours pending" statements from PROJECT_STATUS, ROADMAP (N01/N02), IMPLEMENTATION_PLAN and the local GPU guide. These statements contradicted D-101.
+- Kept `viettrust-week6-huy.ipynb` and its outputs unchanged, because D-75 and `reproducibility/week6/README.md` use the file and its SHA-256 as N02 evidence.
+
 ## Unreleased — 2026-11-21 (G1 acceptance and N03 backbone screen)
 
 - Recorded Huy's report of G1 acceptance and a dated N03 readiness file with the public review URL and the local GPU budget. Kept the 2026-11-13 readiness file as a historical record.

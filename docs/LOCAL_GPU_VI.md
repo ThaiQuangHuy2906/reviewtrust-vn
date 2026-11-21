@@ -102,7 +102,8 @@ chất lượng.
 N02 đo một epoch với công thức cố định để chuẩn bị bằng chứng G1; có thể đo
 trước khi G1 đóng theo PROJECT_SPEC §10. G1 vẫn là điều kiện trước vòng tìm
 siêu tham số/chọn backbone N03. D-86 sửa cách đặt timing sau G1 quá chặt ở
-hướng dẫn D-85; không đổi gate trong đặc tả.
+hướng dẫn D-85; không đổi gate trong đặc tả. Ngày 21/11, Huy báo nhóm đã nghiệm thu
+G1 và N03 đã chạy (D-101).
 
 Lập dự toán trên máy sẽ thực sự chạy, gồm epoch, đánh giá, checkpoint và dự
 phòng. Laptop cần thời gian máy khả dụng; Kaggle cần quota hiện hành.
