@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-11-21 (N04 choice rule)
+
+- Registered D-102 before any N04 fit. When L1 and L2 both pass the L0 replacement threshold, L2 is selected only if it exceeds L1 by more than `max(0.005, SD_L0)`; otherwise L1 is selected. The keep/replace outcome of ML_SPEC §7.3 step 4 does not change.
+- Added references to D-102 in the N04 task description and the project status.
+
 ## Unreleased — 2026-11-21 (status consistency after D-101)
 
 - Removed stale "G1 pending" and "machine hours pending" statements from PROJECT_STATUS, ROADMAP (N01/N02), IMPLEMENTATION_PLAN and the local GPU guide. These statements contradicted D-101.

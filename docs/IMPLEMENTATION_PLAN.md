@@ -775,7 +775,7 @@ Làm đúng **quy trình chốt G2a** ở mục 6.1. Sau tag này mới được
 
 #### N04 · Loss study · SV1 · MT
 
-L1, L2 trên `B*`, seed 42, `cv3_row`. Một loss chỉ đủ điều kiện nếu F1 của `SPAM-1` và `SPAM-2` không thấp hơn L0 quá 0,05; loss tốt nhất đủ điều kiện chỉ thay L0 nếu macro-F1 hơn L0 **trên** `max(0,005, SD_L0)` (ML_SPEC §7.3 bước 4). Nếu thay: chạy lại seed 13 và 2026 với loss mới (6 lần). Ghi mọi ứng viên kể cả thất bại.
+L1, L2 trên `B*`, seed 42, `cv3_row`. Một loss chỉ đủ điều kiện nếu F1 của `SPAM-1` và `SPAM-2` không thấp hơn L0 quá 0,05; loss tốt nhất đủ điều kiện chỉ thay L0 nếu macro-F1 hơn L0 **trên** `max(0,005, SD_L0)` (ML_SPEC §7.3 bước 4). Nếu thay: chạy lại seed 13 và 2026 với loss mới (6 lần). Ghi mọi ứng viên kể cả thất bại. Khi cả L1 và L2 cùng qua ngưỡng, chọn theo D-102: L2 chỉ thắng nếu hơn L1 trên `max(0,005, SD_L0)`, còn lại chọn L1.
 
 #### N05 · M4 trên `gcv3_product` · SV1 · TT
 
