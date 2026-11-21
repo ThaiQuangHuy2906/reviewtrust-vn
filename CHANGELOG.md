@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-11-21 (N04 `choose_loss`)
+
+- Added `choose_loss`, `LossScores` and `LossDecision` to `training/selection.py`. The function applies ML_SPEC §7.3 step 4 and D-102 with exact decimal comparisons and records a reason code for each candidate.
+- Added CPU tests for each boundary, the D-101 thresholds and a randomized check that D-102 never changes the keep/replace outcome. The N04 runner is not implemented yet.
+
 ## Unreleased — 2026-11-21 (N04 choice rule)
 
 - Registered D-102 before any N04 fit. When L1 and L2 both pass the L0 replacement threshold, L2 is selected only if it exceeds L1 by more than `max(0.005, SD_L0)`; otherwise L1 is selected. The keep/replace outcome of ML_SPEC §7.3 step 4 does not change.

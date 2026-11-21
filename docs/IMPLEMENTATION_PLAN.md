@@ -220,7 +220,7 @@ Bảng này giữ giao diện đích cho cả các tuần sau. D07 và N03 có c
 | CV cổ điển | `training/cv.py`, `training/classical.py` | `run_classical_cv(model_id, C, manifest_name, df) -> CVResult`; `run_classical_screen` chạy kế hoạch và lưu OOF riêng tư | ML_SPEC §5, §7.3 |
 | Kiểm ngữ cảnh D07 | `data/context_audit.py` | `run_context_audit(data, output, ...)` kiểm nguồn và đo Train không kèm nhãn, ghi tổng hợp một lần | DATA_SPEC §10, ML_SPEC §6.1–§6.2 |
 | Vòng chọn N03 | `training/screen.py` | `screen_plan(config)` không đọc corpus; `run_screen(config, data, output, readiness, max_new_fits=...)` kiểm G1/ngân sách GPU, lưu OOF riêng tư và kết quả tổng hợp | ML_SPEC §5, §7.3 |
-| Quy tắc chọn | `training/selection.py`, `training/screen.py` | Đã có `choose_C`, `best_classical`; N03 có `choose_learning_rate`, `choose_backbone`. `choose_loss` và `final_epochs` thuộc task sau, chưa triển khai | ML_SPEC §7.3 |
+| Quy tắc chọn | `training/selection.py`, `training/screen.py` | Đã có `choose_C`, `best_classical`; N03 có `choose_learning_rate`, `choose_backbone`. N04 có `choose_loss` (D-102, `LossScores`, `LossDecision`); runner N04 và `final_epochs` chưa triển khai | ML_SPEC §7.3 |
 | Bản ghi run | `training/registry.py` | `RunRecord` (các trường ML_SPEC §15); `append_run(record)` vào `reproducibility/runs.json`; `save_predictions(run_id, ...)` vào `artifacts/predictions/` | ML_SPEC §15 |
 | Huấn luyện lại | `training/refit.py` | `refit_full_train(cfg, final_epochs, seed)` | ML_SPEC §10.1 |
 | Đo lường | `evaluation/metrics.py` | `macro_f1`, `per_class_report`, `confusion`, `nll`, `brier`, `ece15_top`, `ece15_q`, `average_precision_any_spam`; `pair_micro_f1`, `pair_macro_f1`, `aspect_f1` | ML_SPEC §1, §16.5 |
