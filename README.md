@@ -7,8 +7,8 @@
 **Instructor:** TS. Bùi Tiến Lên. **Repository:** `reviewtrust-vn`; package `reviewtrust`.
 **Contract:** `4.2.0`, dated 2026-10-23.
 
-The [Week-7 guide](docs/WEEK7_HUY_VI.md) records D07 and the prepared N03 screen.
-N03 corpus fitting requires G1 acceptance and a current GPU budget.
+The [Week-7 guide](docs/WEEK7_HUY_VI.md) records D07 and the N03 screen procedure.
+On 2026-11-21, N03 selected `B*` = PhoBERT-base at learning rate 2e-5 after Huy reported G1 acceptance (D-101).
 The [C_none handoff](docs/MINH_C_NONE_HANDOFF_VI.md) provides a local M1 checker.
 The [local GPU guide](docs/LOCAL_GPU_VI.md) covers Huy's separate CUDA environment, measured N02 corpus timings and the N03 budget estimate.
 Current results, user confirmations, Git delivery and pending gates are recorded separately in PROJECT_STATUS.

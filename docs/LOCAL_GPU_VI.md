@@ -167,3 +167,8 @@ chưa làm tròn, runtime và hash. [Kiểm D-86](../reproducibility/week7/local
 giữ kết quả đối chiếu và bảo toàn. Artifact riêng tư nằm ở
 `artifacts/local_timing_d86/`. Readiness đã ghi dự toán N03 tối đa 10,3294 giờ;
 thời gian máy khả dụng còn `null`, G1 còn `false`, N03 đã chạy 0 fit.
+
+Cập nhật 21/11/2026 (D-101): N03 đã chạy trên máy này với bản readiness riêng
+ngày 21/11. Run có 39 fit, 3,60 giờ fit và kết thúc sau khoảng 3 giờ 40 phút.
+Thời gian thật thấp hơn dự toán vì phần lớn fit dừng sớm sau 4–5 epoch. Số này
+chỉ mô tả N03; không dùng nó thay dự toán của các task sau khi chưa đo lại.

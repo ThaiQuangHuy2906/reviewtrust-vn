@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-11-21 (G1 acceptance and N03 backbone screen)
+
+- Recorded Huy's report of G1 acceptance and a dated N03 readiness file with the public review URL and the local GPU budget. Kept the 2026-11-13 readiness file as a historical record.
+- Recorded the completed N03 screen (39 local fits). `B*` is PhoBERT-base at learning rate 2e-5, and `SD_L0` is 0.011028. Added aggregate evidence in `reproducibility/metrics/backbone_screen.json`; predictions and logits stay private. D-101 records the result and its limits.
+- Updated project status, roadmap, implementation plan, Week-7 guide, README and evidence index. Listed N04/N05 as Huy's next step and the overdue G2a decision as a team item.
+
 ## Unreleased — 2026-11-15 (Data report final presentation)
 
 - Shortened the calibration kappa paragraph to its reporting rule and omission count. Preserved the mathematical distinction and three label names in a footnote.
