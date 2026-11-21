@@ -1006,3 +1006,19 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Code identity: the run records commit `e0eaedc` with `code_dirty: true`. The only change in the working tree at launch was the untracked readiness file above. No tracked source file changed.
 - Evidence: `reproducibility/metrics/backbone_screen.json` holds aggregate metrics only. Predictions, logits and fold outputs stay in the ignored directory `artifacts/week7/n03/` (summary SHA-256 `00029689c68b34ce2f4f8a659750908f7aef1fb5f32ae2b1487c93a4487f5b41`).
 - Next permitted step: N04 (loss study on `B*`) and N05 (M4 on `gcv3_product`). G2a, B12 and A05 remain pending on Minh's B09 and on a team decision about the G2a date or scope cuts.
+
+### D-102 — Register the N04 choice rule between L1 and L2
+
+- Date / owner: 2026-11-21 / Huy. The team records this rule before the first N04 fit. No L1 or L2 result exists on this date.
+- Gap: ML_SPEC §7.3 step 4 selects "the best eligible candidate". It does not define a tie or a near-tie between L1 and L2.
+- Inputs: unrounded seed-42 pooled `cv3_row` OOF metrics of M4 on PhoBERT-base at 2e-5. Compare values with exact decimal arithmetic (`Decimal(str(value))`), as `choose_backbone` does. Let `m = max(0.005, SD_L0)` = 0.011028473256988577 (D-101).
+- Rule:
+  1. Eligibility: a candidate is eligible if its SPAM-1 F1 is at least L0's SPAM-1 F1 − 0.05 (0.4854330708661418) and its SPAM-2 F1 is at least L0's SPAM-2 F1 − 0.05 (0.5902978129362494).
+  2. Qualification: an eligible candidate qualifies if its macro-F1 minus L0's macro-F1 is more than `m`. Thus, its macro-F1 must be more than 0.759379065325145377.
+  3. If no candidate qualifies, L0 stays.
+  4. If one candidate qualifies, it replaces L0.
+  5. If both qualify, L2 replaces L0 only if its macro-F1 is higher than L1's by more than `m`. In all other cases, L1 replaces L0.
+- Effect: the keep/replace outcome is the same as with the literal "best eligible candidate" rule. The rule changes only the choice between two qualifying candidates whose difference is `m` or less.
+- Reasons for the L1 preference: L1 is the authors' recipe, so it keeps comparability with the published PhoBERT baseline. The budget cut order of ML_SPEC §7.5 cuts L2 before L1. `m` is the noise margin of the loss study itself; one seed cannot separate a smaller L1–L2 difference from seed variation. This follows the default-within-margin logic of §7.3 step 2.
+- Alternatives not used: an exact-tie-only rule lets noise-level differences decide between L1 and L2. A 0.005 preference band applied before the L0 threshold can keep L0 when the literal rule replaces it (for example, L2 = L0 + 0.0125 and L1 = L0 + 0.0105).
+- Scope: no change to the candidates, recipe, folds, inner splits, seeds, stopping criterion or L0 replacement threshold. NLL and ECE are reported but do not select. Keep the results of each candidate, also of failed candidates.
