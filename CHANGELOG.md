@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-12-05 (GitHub issue tracker reset)
+
+- Closed all 66 old task issues (#15–#80). The 27 issues of completed tasks have a comment with the evidence. The other 39 issues point to their new issues.
+- Opened one new issue for each of the 39 remaining tasks (#113–#151). Each issue has the owner, tier, gate and done condition from ROADMAP, and the gate labels `G2a`, `G2`, `G3-G4` and `G5`. Opened and pinned the plan issue #112, which lists them in gate order.
+- Linked #112 from CONTRIBUTING and the submission checklist. ROADMAP and the checklist stay the source of truth (D-54).
+
 ## Unreleased — 2026-12-05 (N07, N08 and N17 results)
 
 - Recorded the N07/N08 result: 30 fits on commit `205cc6e` with a clean tree, 2.99 h of fit time. The M5 learning rate is 2e-5 (no edge rule). Pooled OOF macro-F1 is 0.7419 ± 0.0035 on `cv3_row` and 0.7259 ± 0.0048 on `gcv3_product`. The paired product-cluster bootstrap gives M5 − M4 +0.0126 [0.0048, 0.0201] on `cv3_row`, +0.0030 [−0.0108, 0.0171] on `gcv3_product`, and M5 − M5 shuffled +0.0092 [0.0009, 0.0170]. Added aggregate evidence in `reproducibility/metrics/rq1_cv.json`. The promotion inputs are recorded; N10 decides.

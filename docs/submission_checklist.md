@@ -16,6 +16,9 @@ tuần: nhóm làm lúc nào cũng được, miễn là đủ, đúng quy tắc 
   vẫn theo ROADMAP; quy tắc vẫn theo đặc tả; cách làm theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
 - Mức theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối thiểu (phải có),
   **MT** = Mục tiêu, **MR** = Mở rộng.
+- Trên GitHub, mỗi việc chưa xong có một issue, và issue ghim
+  [#112](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/issues/112) liệt kê chúng
+  theo gate. File này vẫn là nguồn chính.
 
 **Đã xong trước ngày 05/12/2026** (bằng chứng ở PROJECT_STATUS): đề cương, Data report
 (báo cáo tiến độ 1), G0, G1, A01–A04, N01–N04, web và API bản đầu trên Azure (B04, B05, B11).

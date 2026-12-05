@@ -24,7 +24,7 @@ Week 6 có [hướng dẫn bàn giao M1, gán nhãn và chạy Kaggle](docs/WEEK
 
 B07/B08 đã merge qua PR #90 ngày 09/11/2026 theo D-70. [Danh mục file Goal 1](reproducibility/insight/README.md) dẫn code, cấu hình và kết quả. Công việc khác và gate của nhóm theo kế hoạch riêng.
 
-Quy trình: **tạo nhánh → làm một việc → chạy kiểm tra → mở PR → merge khi được phép**. Ghi tiến độ và bằng chứng trong ROADMAP; issue và GitHub Project là tùy chọn.
+Quy trình: **tạo nhánh → làm một việc → chạy kiểm tra → mở PR → merge khi được phép**. Ghi tiến độ và bằng chứng trong ROADMAP; issue và GitHub Project là tùy chọn. Từ 05/12/2026, mỗi việc còn lại có một issue, và issue ghim [#112](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/issues/112) liệt kê chúng theo gate. Khi xong một việc, đóng issue của việc đó, kèm link bằng chứng.
 
 - `main` luôn chạy được; không push thẳng, chỉ merge qua pull request (PR). Các kiểm tra local ở mục 3 phải qua; ghi kết quả trong PR. Theo D-47, review chéo không bắt buộc.
 - CI tự chạy trên push và PR để báo kết quả kiểm tra. Theo D-63, không có đầu việc cấu hình hoặc xác minh bảo vệ nhánh và required checks trên GitHub. Không dùng các thiết lập đó làm điều kiện đóng việc, tuần hoặc mốc.
