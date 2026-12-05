@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-12-05 (N05 result, N06 runner, local checks instead of CI)
+
+- Recorded the N05 result: M4 on `gcv3_product`, 9 fits on commit `ee9ac48` with a clean tree. Pooled OOF macro-F1 is 0.7353 ± 0.0191 (three seeds) against 0.7381 ± 0.0110 on `cv3_row`. Added aggregate evidence in `reproducibility/metrics/m4_group_cv.json`. The seed-42 fold models stay for N17.
+- Added `training/description_cache.py`, `configs/description_cache_v1.yaml` and `scripts/run_description_cache.py` for N06. The runner verifies the N03 summary and `B*` before corpus access and records the context-eligibility count (DATA_SPEC §10). No N06 corpus run has happened yet.
+- `_description_cache` now also reports `coverage_below_one`, `windows_total_max` and `descriptions_over_four_windows` (ML_SPEC §6.2 step 4). The cache arrays are unchanged.
+- Recorded D-107: the submission does not require a green CI run, because GitHub Actions cannot start jobs on this account. The evidence is the local checks on the submitted commit. Updated DELIVERABLES §7, the submission checklist, PROJECT_STATUS and CONTRIBUTING.
+
 ## Unreleased — 2026-12-05 (N05 runner)
 
 - Added `training/group_cv.py`, `configs/neural_group_v1.yaml` and `scripts/run_m4_group_cv.py` for N05 (M4 on `gcv3_product`, three seeds). The runner verifies the N03 and N04 summaries by hash before corpus access, keeps the seed-42 fold models with their SHA-256 for N17 and writes an aggregate-only row/group table. It selects nothing.

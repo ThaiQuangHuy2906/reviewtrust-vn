@@ -1057,3 +1057,11 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Kept: the gates and their order, task owners, scope tiers, the registered cut order (PROJECT_SPEC §5, ML_SPEC §7.5, §16.7), the Dev and Test rules, and the two independent annotators. Any cut needs a new decision record before the work changes.
 - Open item: N12 (progress report 2) is a course milestone. Huy confirms whether the course still requires a separate submission or whether the final submission replaces it. No evidence exists for either answer on this date.
 - Documents changed: PROJECT_SPEC §10 (order instead of weeks), ROADMAP, IMPLEMENTATION_PLAN (§1, §5 open-gate headings, §6 headings, §7, §8, §9.2), PROJECT_GUIDE_VI, ML_SPEC §9, DATA_SPEC §14.3, DELIVERABLES, PROJECT_STATUS, CONTRIBUTING, README and the annotation guideline (week numbers only; version 3.3.0 and its rules unchanged, as with D-50). Completed dates and dated evidence are historical and stay unchanged.
+
+### D-107 — Remove the green-CI item from the submission; keep local checks
+
+- Date / owner: 2026-12-05 / Huy. Huy decided this in the session.
+- Context: from PR #107 (05/12/2026), GitHub Actions starts no job, because the GitHub account has no spending limit left (billing). Thus, no commit after `d573702` can get a CI result. DELIVERABLES §7 required "CI xanh" for the source-code part of the rubric, and PROJECT_STATUS §2 asked for a green CI run on the submitted commit or a recorded decision.
+- Decision: the submission does not require a green GitHub Actions run. The evidence is the local checks on the submitted commit: `ruff check .`, `mypy src`, `pytest` and `python -I scripts/validate_docs.py .`. The person who runs them records the commands and results in PROJECT_STATUS and in each PR.
+- Kept: the CI workflow files stay unchanged (AGENTS rule 28 describes them). If billing returns, CI runs again with no change. Local results are reported as local, never as CI (AGENTS "Before finishing any task"). D-63 stays: branch protection and required checks are not a completion criterion.
+- Documents changed: DELIVERABLES §7, `docs/submission_checklist.md` §5, PROJECT_STATUS §2, CONTRIBUTING (local evidence in the PR).

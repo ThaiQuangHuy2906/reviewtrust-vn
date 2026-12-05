@@ -250,6 +250,7 @@ def _description_cache(
     unique: dict[str, tuple[Any, ...]] = {}
     row_hashes: dict[str, str] = {}
     coverage: list[float] = []
+    totals: list[int] = []
     for row in frame.itertuples(index=False):
         text = segmented.segment(row.row_id, "description") if spec.segmented else row.description_light
         key = sha256(text.encode("utf-8")).hexdigest()
@@ -260,6 +261,7 @@ def _description_cache(
                 raise ValueError("The M5 timing population contains an unusable description.")
             unique[key] = encoded
             coverage.append(windows.token_coverage)
+            totals.append(windows.windows_total)
     identity = {
         "preprocess_version": "project_light_v2",
         "encoder_revision": spec.revision,
@@ -327,6 +329,9 @@ def _description_cache(
         "encoded_windows": len(embeddings),
         "coverage_mean": float(np.mean(coverage)),
         "coverage_min": float(np.min(coverage)),
+        "coverage_below_one": sum(value < 1 for value in coverage),
+        "windows_total_max": max(totals),
+        "descriptions_over_four_windows": sum(total > 4 for total in totals),
         "setup_seconds": perf_counter() - started,
         "temporary_for_timing": True,
     }

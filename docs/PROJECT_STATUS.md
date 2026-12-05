@@ -7,7 +7,7 @@ chọn **B\* = PhoBERT-base, learning rate 2e-5, `SD_L0` = 0,011028** (D-101).
 N04 giữ L0 (D-103); Minh xác nhận G0/G1 ngày 21/11. G2a giữ đủ phạm vi (D-104).
 **Hạn nộp cuối kỳ: 12/12/2026 21:30, đủ năm sản phẩm.** Dự án không còn hạn theo tuần (D-106);
 việc còn lại theo thứ tự gate ở [checklist nộp bài](submission_checklist.md).
-Từ 21/11 tới 05/12 repo không ghi thêm kết quả mới. Bước tiếp theo của Huy là N05 theo [ROADMAP](ROADMAP.md).
+Từ 21/11 tới 05/12 repo không ghi thêm kết quả mới. Ngày 05/12, N05 chạy xong 9 fit (M4 trên `gcv3_product`); bước tiếp theo của Huy là N06 → N07/N08 theo [ROADMAP](ROADMAP.md). Theo D-107, bài nộp dùng kiểm local thay cho CI xanh.
 Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMAP giữ phân công và
 điều kiện hoàn thành, hồ sơ có ngày giữ bằng chứng tại thời điểm kiểm.
 
@@ -31,6 +31,7 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 | N03 — chọn backbone | **Xong 21/11 (D-101).** 39 fit trên RTX 3070, 3,60 giờ fit. OOF gộp `cv3_row` macro-F1 tốt nhất: PhoBERT 0,7484 (2e-5), BamiBERT 0,7341 (5e-6), ViSoBERT 0,6987 (1e-5). B\* = PhoBERT-base, rate 2e-5; ba seed 0,7484/0,7264/0,7394, `SD_L0` = 0,011028 | [Số tổng hợp](../reproducibility/metrics/backbone_screen.json), [readiness](../reproducibility/week7/readiness_n03_20261121.json). Ước lượng Train CV có selection bias, không phải kết quả Test. Không dùng nhãn Dev/Test. Run ghi `code_dirty` do file readiness chưa commit |
 | D-85 — GPU laptop | Môi trường CUDA riêng nhận RTX 3070 8 GB; M4 cả ba backbone qua batch 16/256 token; resume khớp chính xác | [Kết quả và giới hạn](LOCAL_GPU_VI.md), [số đo](../reproducibility/week7/local_gpu.json), [kiểm bảo toàn](../reproducibility/week7/local_gpu_validation.json). 18/21 probe đạt ngay; ba probe AMP có hồ sơ chẩn đoán riêng. Phạm vi D-85 là đầu vào tổng hợp |
 | N04 — loss study | **Xong 21/11 (D-103).** 6 fit; L1 0,7402 và L2 0,7374 đều thấp hơn L0 0,7484, không vượt ngưỡng 0,011028; **giữ L0** | [Số tổng hợp](../reproducibility/metrics/loss_study.json). Train CV, không dùng Dev/Test; commit `db2519a`, `code_dirty: false` |
+| N05 — M4 trên `gcv3_product` | **Xong 05/12.** 9 fit trên RTX 3070 Laptop, 0,88 giờ fit. Macro-F1 OOF gộp, mean ± SD ba seed: `gcv3_product` 0,7353 ± 0,0191 (seed 42/13/2026: 0,7511/0,7140/0,7406); `cv3_row` (N03) 0,7381 ± 0,0110; chênh row − group 0,0028. F1 SPAM-1 trung bình 0,5150 (group) và 0,5372 (row). Giữ trọng số ba fold seed 42 kèm SHA-256 cho N17 | [Số tổng hợp](../reproducibility/metrics/m4_group_cv.json). Chỉ mô tả, không chọn gì; chưa phải bằng chứng RQ1 (cần bootstrap N08). Train CV, không dùng Dev/Test; commit `ee9ac48`, `code_dirty: false` |
 | D-86 — N02 trên laptop | Đủ năm job, một epoch mỗi job; tổng 22,41 phút. N03 42 fit × 10 epoch dự toán 10,33 giờ gồm 25% dự phòng | [Số đo](../reproducibility/week7/local_timing.json), [kiểm bảo toàn](../reproducibility/week7/local_timing_validation.json), [cách đọc](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86). Ngày 21/11, Huy xác nhận 11 giờ máy và N03 đã chạy trên laptop (D-101). Ngân sách toàn bộ Target trên laptop vẫn chưa lập lại |
 | A03 | Hai người đạt ngưỡng; Huy xác nhận đã thảo luận khác biệt. Export SV2 nhận 14/11 khớp đủ 50 nhãn và agreement cũ | [Agreement](../reproducibility/agreement.md), [kiểm tệp SV2](../reproducibility/agreement/calib_sv2_receipt_20261114.json). Đây là calib, không phải A04 dev |
 | A04 — hoàn tất 14/11 | Huy xác nhận hai người thống nhất dùng bộ SV1. Đã lưu riêng và kiểm đủ 84 aspect, 168 match, 10 type adjudicated | [Hồ sơ adjudication](../reproducibility/agreement/dev_adjudication_20261114.json), D-95. Giữ hai bộ độc lập và agreement trước thống nhất (κ match = 0,555351). `completed.eval_dev=true`; test và Live/Anchor còn chờ |
@@ -48,7 +49,7 @@ phạm vi, kiểm local và việc dọn file tạm. Trạng thái merge và CI 
 trên [PR #92](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/92),
 độc lập với các kiểm local.
 
-Từ PR #107 (05/12/2026), GitHub Actions không chạy vì tài khoản hết hạn mức hoặc lỗi thanh toán; job dừng trước khi chạy code. Các PR từ đó chỉ có bằng chứng kiểm local (`ruff`, `mypy`, `pytest`, `validate_docs`), ghi trong từng PR. Trước khi nộp, cần một lần CI xanh trên commit nộp hoặc ghi quyết định sửa mục "CI xanh" của DELIVERABLES §7.
+Từ PR #107 (05/12/2026), GitHub Actions không chạy vì tài khoản hết hạn mức hoặc lỗi thanh toán; job dừng trước khi chạy code. Các PR từ đó chỉ có bằng chứng kiểm local (`ruff`, `mypy`, `pytest`, `validate_docs`), ghi trong từng PR. Theo D-107, Huy quyết định bài nộp không cần CI xanh; bằng chứng là bốn lệnh kiểm local trên commit nộp (mục 5 của [checklist nộp bài](submission_checklist.md)).
 
 Commit `7084b19` và [validation.json](../reproducibility/week7/validation.json)
 giữ trạng thái lịch sử trước khi D-84–D-86 được tích hợp. Các trường chưa push
@@ -63,7 +64,8 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 |---|---|---|
 | G0 | Huy + Minh | **Đã nghiệm thu 21/11 (D-103).** Minh xác nhận trong chat nhóm; [bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) |
 | B11 và G1 | Minh; Huy + Minh nghiệm thu | Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; web Azure và `/readyz` trả 200 cùng ngày (D-101). Xác nhận riêng của Minh chưa lưu trong repo. Theo dõi tín dụng Azure theo [hồ sơ thử](../reproducibility/release.md) |
-| N05 | Huy | Runner `scripts/run_m4_group_cv.py` đã có test CPU; chưa chạy GPU. M4 (PhoBERT-base, 2e-5, L0) trên `gcv3_product`, ba seed; giữ trọng số ba fold seed 42 cho N17 |
+| N06 | Huy | Runner `scripts/run_description_cache.py` đã có test CPU; chưa chạy GPU. Cache cửa sổ mô tả Train bằng `B*` đóng băng; ghi số dòng đủ điều kiện ngữ cảnh. Sau đó N07/N08 (M5 và đối chứng mô tả xáo) |
+| Trọng số N05 | Huy | Giữ ba mô hình fold seed 42 trong `artifacts/n05/jobs/` tới hết sự kiện Test (N17, ML_SPEC §17.2, §17.7). Huy là người gán nhãn A05: không mở tệp dự đoán theo dòng trong `artifacts/n05/` trước khi A05 xong |
 | G2a: B09, B10, B12, N13, N14, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Chưa có bằng chứng xong ngày 05/12. D-104 giữ đủ phạm vi; hạn 27/11 và 05/12 của D-104 được thay bằng thứ tự gate (D-106). A05 xong trước sự kiện Test. B12 chờ `route_v1`/`aggregate_v1` của B09 |
 | B06 | Huy + Minh | **Đã nộp (D-105).** Data report `02-data-report.pdf` nộp Moodle 15/11/2026 16:54, đúng hạn; chưa chấm điểm |
 | N12 | Huy + Minh | Huy xác nhận môn học còn yêu cầu nộp báo cáo tiến độ 2 riêng hay đã gộp vào lần nộp cuối kỳ (D-106) |

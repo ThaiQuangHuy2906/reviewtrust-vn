@@ -800,6 +800,8 @@ Runner `training/loss_study.py` dùng lại L0 seed 42 của N03 (không fit l�
 
 Huy là người gán nhãn A05: không mở tệp dự đoán theo dòng trong `artifacts/n05/` trước khi A05 xong (AGENTS quy tắc 7).
 
+**Hoàn tất 05/12/2026:** 9 fit, commit `ee9ac48`, cây sạch. Macro-F1 OOF gộp `gcv3_product` 0,7353 ± 0,0191 so với `cv3_row` 0,7381 ± 0,0110. Số tổng hợp ở `reproducibility/metrics/m4_group_cv.json`; bảng này chỉ mô tả, câu trả lời RQ1 dùng bootstrap của N08.
+
 #### A05 · Gán nhãn tập test (bắt đầu sau tag `insight-freeze`) · SV1 + SV2 · TT (khớp sản phẩm: MT)
 
 302 review (lượt khía cạnh), loại sản phẩm của 30 sản phẩm, 604 mục khớp sản phẩm (trộn). Khoảng 5,5 giờ mỗi người; chia thành nhiều buổi, nghỉ sau mỗi 50 mục. Tính κ, thống nhất, lưu `test.adjudicated.jsonl` và tệp khớp sản phẩm đã thống nhất. **Không ai được nhìn kết quả mô hình trên tập này** cho đến sự kiện Test.
@@ -809,6 +811,13 @@ Huy là người gán nhãn A05: không mở tệp dự đoán theo dòng trong 
 #### N06 · Cache cửa sổ mô tả · SV1 · TT
 
 Mã hóa các mô tả của **Train** bằng `B*` **đóng băng** (đúng revision); mô tả của Dev và Test chỉ được mã hóa ở E02/E03 (cùng hàm, cùng khóa cache), theo chính sách cửa sổ `L=254, K=4`; cache khóa theo (hash mô tả, phiên bản tiền xử lý, revision bộ mã hóa, chính sách cửa sổ); lưu kèm `windows_total`, `windows_used`, `token_coverage`; ghi hash tệp cache. Test chọn cửa sổ `J=6, K=3` → `[0, 3, 5]`.
+
+**Giao diện đã có:** `training/description_cache.py`, `configs/description_cache_v1.yaml`, `scripts/run_description_cache.py`. Runner kiểm hash summary N03 và `B*` trước khi đọc dữ liệu. Nó mã hóa một lần mỗi mô tả riêng biệt của Train bằng `B*` đóng băng (cùng hàm `_description_cache` với N02), lưu mảng riêng tư trong `artifacts/n06/arrays/description-windows/` kèm manifest hash. Summary chỉ có số tổng hợp: số dòng Train, số dòng có E(x) (DATA_SPEC §10), `m4_e_required`, số mô tả riêng biệt, số cửa sổ, độ phủ token, số mô tả có hơn bốn cửa sổ và `code_identity`. Nếu một mô tả không có token nội dung, runner dừng; khi đó cần `M4_E` (ML_SPEC §6.4). Phân bố theo từng backbone đã có ở báo cáo D07 (`reproducibility/week7/context_audit.json`). N07 đọc lại cache này và kiểm hash manifest.
+
+```powershell
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_description_cache.py            # chỉ in kế hoạch
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_description_cache.py --execute  # mã hóa một lần; chạy lại chỉ kiểm hash
+```
 
 #### N07 · M5 trên `B*` · SV1 · TT
 
