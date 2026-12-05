@@ -1065,3 +1065,30 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 - Decision: the submission does not require a green GitHub Actions run. The evidence is the local checks on the submitted commit: `ruff check .`, `mypy src`, `pytest` and `python -I scripts/validate_docs.py .`. The person who runs them records the commands and results in PROJECT_STATUS and in each PR.
 - Kept: the CI workflow files stay unchanged (AGENTS rule 28 describes them). If billing returns, CI runs again with no change. Local results are reported as local, never as CI (AGENTS "Before finishing any task"). D-63 stays: branch protection and required checks are not a completion criterion.
 - Documents changed: DELIVERABLES §7, `docs/submission_checklist.md` §5, PROJECT_STATUS §2, CONTRIBUTING (local evidence in the PR).
+
+### D-108 — N07/N08 runner: readings of ML_SPEC §7.6 and §12.1
+
+- Date / owner: 2026-12-05 / Huy (delegated to the coding agent; Huy approved the N05–N08 design and delegated commit, PR and merge in the session).
+- Context: N07 (M5 on `B*`) and N08 (shuffled-description control and the RQ1 bootstrap) share one runner, `training/context_cv.py`, because N08 uses the learning rate that N07 selects. Three steps of the protocol are not literal in `docs/`. This record fixes them before the first corpus fit.
+- Decision:
+  1. **Category of a product group (§7.6 step 2).** A product group (D-23) can contain products of more than one category. The group belongs to its most frequent category; a tie goes to the category of the first row in file order. The summary counts the groups with more than one category and the rows that receive a description from outside their own category.
+  2. **Seed average (§7.6, §12.1).** "Predictions averaged across seeds 13 and 2026" means the mean of the softmax probabilities of the unscaled pooled OOF logits, then the argmax. The three-seed secondary analysis uses the same rule. No code in `src/` had an earlier convention.
+  3. **Fold category vocabulary (§4.3, §5.3).** The vocabulary of each fold comes from the inner fitting rows only (not the early-stopping rows), the same as the N02 timing code. Index 0 is unknown.
+  4. **Shuffled windows (§7.6, IMPLEMENTATION_PLAN N08).** A row of a moved group gets the cached frozen-`B*` windows of the representative row of the next group: the first row in file order whose normalized description is that group's canonical description. Because the description encoder is frozen and deterministic, this equals encoding the shuffled description again. The copy signal is calculated again against the received description. In a category with a single group, each row keeps its own description and copy signal.
+- Kept: the grid `{1e-5, 2e-5, 3e-5}`, the edge rule, the tie rule (smaller rate), seeds, product-group clusters, 2,000 replicates with seed 2026, `final_epochs` (§7.3 step 5) and every Train-only rule. The runner selects only the M5 learning rate. It reports the §7.4 CV inputs as numbers; N10 makes the promotion decision with the CPU latency.
+- Evidence: CPU tests with synthetic data in `tests/test_context_cv.py` (by-hand shuffle example, edge rule, check order, kept weights, resume).
+
+### D-109 — N18 robustness transforms: readings of ML_SPEC §11 and the teencode dictionary
+
+- Date / owner: 2026-12-05 / Huy (implementation delegated to the coding agent in the session; Huy approved the new folder `configs/robustness/`).
+- Context: ML_SPEC §11 defines four transforms and a manual spot check of 50 Train examples for each transform. Some details are not literal. This record fixes them before the spot check and before the freeze at G2.
+- Decision:
+  1. **Random positions.** Each row gets its own generator from the frozen seed 2031, the transform name and the row identity (SHA-256). Thus, a row gets the same result in every run and in any row order. The spot-check sample uses seed 2032. These seeds are implementation choices, not model-selection choices.
+  2. **Counts.** "10% of words" and "10% of punctuation marks" are rounded half up. A review with at least one eligible word or mark changes at least once, so the spot check always sees a change. A word is a Unicode `\w+` run after NFC.
+  3. **No diacritics.** Remove the Latin combining marks U+0300–U+036F after NFD, map `đ`/`Đ` to `d`/`D`, then NFC. Emoji variation selectors stay.
+  4. **Teencode.** A word matches its lowercase NFC form in the dictionary. The replacement keeps the case pattern of the word (all capitals or a first capital).
+  5. **Repeated characters.** The final vowel of a word is its last letter with the base `a e i o u y` (any marks). The transform adds two copies of that same character (`tốt` → `tốốốt`). It is applied only to gold `NO-SPAM` rows (ML_SPEC §11).
+  6. **Spacing/punctuation.** A punctuation mark is a Unicode `P*` character. The transform removes horizontal spaces after a mark (line breaks stay), then doubles the chosen marks.
+  7. **Spot check.** The sample holds 50 changed reviews for each transform from ViSpamReviews Train, after `exclude_eval_rows` removes the VietTrust-Eval and VietTrust-Anchor rows (AGENTS rule 7). The worksheet is private (`artifacts/n18/`). A transform is rejected if the person marks at least one item as "the label can change". Only the counts are committed.
+  8. **Dictionary.** `configs/robustness/teencode_v1.yaml` holds the three examples of ML_SPEC §11 (`ko`, `dc`, `wa`) and 22 frequent forms from `informal_lexicon_v0` (D-37). The coding agent proposed 25 entries. As D-37 requires, a person chose them: on 2026-12-05 Huy reviewed the list and kept all 25 entries. `status` in `robustness_v1.yaml` stays `proposed` until the spot check is complete. If no transform is rejected, it changes to `frozen` before G2.
+- Kept: the four transforms of ML_SPEC §11, no emoji insertion, Test use only at E05 in the single Test event.

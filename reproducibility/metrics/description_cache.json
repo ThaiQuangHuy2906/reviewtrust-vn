@@ -1,0 +1,31 @@
+{
+  "version": "n06_description_cache_evidence_v1",
+  "task": "N06",
+  "date": "2026-12-05",
+  "scope": "Train descriptions only; counts and hashes. No text, rows or embeddings.",
+  "summary_sha256": "c2a42c50cad3762c27daaa783eefb3f5c0af1255b5fd7cff5b2c92b8b815ec33",
+  "backbone": "phobert",
+  "backbone_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+  "preprocess_version": "project_light_v2",
+  "window_policy": {
+    "K": 4,
+    "L": 254
+  },
+  "train_rows": 14284,
+  "context_eligible_rows": 14284,
+  "m4_e_required": false,
+  "unique_descriptions": 1637,
+  "encoded_windows": 3402,
+  "coverage_mean": 0.994143935140545,
+  "coverage_min": 0.32111492936235203,
+  "coverage_below_one": 30,
+  "windows_total_max": 11,
+  "descriptions_over_four_windows": 30,
+  "description_set_sha256": "5ebe506f75487303b74f18daa47b79c0363e5cdb9d3f7c300d6866715b9d8e6e",
+  "cache_manifest_sha256": "d51397c9bb8dd5840fb78b84459c61803f9d4029794587e74e54cccc0c0d8066",
+  "code_identity": {
+    "code_commit": "393a8ae969cb520440fafa18fa007ea88a279c61",
+    "code_dirty": false
+  },
+  "held_out_used": false
+}

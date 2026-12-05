@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — 2026-12-05 (N06 result, N07/N08, N17 and N18 runners)
+
+- Recorded the N06 result: E(x) for 14,284 of 14,284 Train rows, so `M4_E` is not needed. 1,637 unique descriptions, 3,402 windows, token coverage mean 0.9941 and minimum 0.3211; 30 descriptions have more than four windows. Run on commit `393a8ae` with a clean tree. Added aggregate evidence in `reproducibility/metrics/description_cache.json`.
+- Added `training/context_cv.py`, `configs/neural_context_v1.yaml` and `scripts/run_context_cv.py` for N07 and N08: the M5 learning-rate screen with the edge rule, `cv3_row` and `gcv3_product` with three seeds, the shuffled-description control, the paired product-cluster bootstrap, `final_epochs` and the seed-42 fold models for N17. The runner verifies the N03–N06 summaries by hash before corpus access. Promotion inputs are computed; N10 decides. No N07 corpus fit has run.
+- Added `training/eval_oof.py` and `scripts/run_eval_oof.py` for N17: seed-42 `gcv3_product` out-of-fold logits for VietTrust-Eval and VietTrust-Anchor rows. The config waits for the N07 summary hash. No N17 run has happened.
+- Added `evaluation/robustness.py`, `configs/robustness/robustness_v1.yaml` (status `proposed`), `configs/robustness/teencode_v1.yaml` (25 entries chosen by Huy) and `scripts/robustness_spot_check.py` for N18. The spot-check sheet excludes VietTrust-Eval and VietTrust-Anchor rows. The config is frozen only after Huy's manual check.
+- Recorded D-108 (readings of ML_SPEC §7 for N07 and N08) and D-109 (readings of ML_SPEC §11 and the teencode dictionary for N18).
+- Added CPU tests with synthetic data for the three runners and the four transforms.
+
 ## Unreleased — 2026-12-05 (N05 result, N06 runner, local checks instead of CI)
 
 - Recorded the N05 result: M4 on `gcv3_product`, 9 fits on commit `ee9ac48` with a clean tree. Pooled OOF macro-F1 is 0.7353 ± 0.0191 (three seeds) against 0.7381 ± 0.0110 on `cv3_row`. Added aggregate evidence in `reproducibility/metrics/m4_group_cv.json`. The seed-42 fold models stay for N17.

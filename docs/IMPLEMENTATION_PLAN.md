@@ -819,6 +819,8 @@ Mã hóa các mô tả của **Train** bằng `B*` **đóng băng** (đúng revi
 .venv-gpu\Scripts\python.exe -X utf8 scripts\run_description_cache.py --execute  # mã hóa một lần; chạy lại chỉ kiểm hash
 ```
 
+**Hoàn tất 05/12/2026:** commit `393a8ae`, cây sạch. E(x) đúng với 14.284/14.284 dòng, nên không cần `M4_E`. Có 1.637 mô tả riêng biệt và 3.402 cửa sổ. Độ phủ token trung bình 0,9941, thấp nhất 0,3211; 30 mô tả có hơn bốn cửa sổ (tối đa 11). Số tổng hợp ở `reproducibility/metrics/description_cache.json`.
+
 #### N07 · M5 trên `B*` · SV1 · TT
 
 1. Lưới learning rate riêng `{1e-5, 2e-5, 3e-5}` trên `cv3_row`, seed 42 (cộng quy tắc biên nếu cần).
@@ -827,19 +829,40 @@ Mã hóa các mô tả của **Train** bằng `B*` **đóng băng** (đúng revi
 4. Khởi tạo nhánh review từ `B*` gốc đã huấn luyện sẵn, **không** từ M4 đã tinh chỉnh; dùng đúng phần tách dừng sớm của M4 để so cặp (ML_SPEC §5.4, §6.3).
 5. Lưu logit chưa hiệu chỉnh OOF của mọi dòng Train và **giữ trọng số** ba mô hình fold seed 42 trên `gcv3_product` (cần cho N17 và E09).
 
+**Giao diện đã có (N07 và N08 dùng chung):** `training/context_cv.py`, `configs/neural_context_v1.yaml`, `scripts/run_context_cv.py`. Trước khi đọc dữ liệu, runner kiểm hash summary N03, N04, N05, N06 và hash manifest cache N06. Thứ tự chạy: dò rate (9 fit, thêm 3 nếu quy tắc biên áp dụng) → seed 13, 2026 trên `cv3_row` (6) → ba seed trên `gcv3_product` (9, giữ `best.safetensors` của seed 42) → N08 (6). Runner chỉ chọn learning rate của M5. Nó ghi các số đầu vào của ML_SPEC §7.4 nhưng không quyết định promote (N10 quyết định). D-108 ghi bốn cách đọc đặc tả: danh mục của nhóm, cách lấy trung bình seed, từ vựng danh mục theo fold, và cửa sổ của mô tả xáo. Summary chỉ có số tổng hợp.
+
+```powershell
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_context_cv.py            # chỉ in kế hoạch
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_context_cv.py --execute  # 30 hoặc 33 fit, chạy tiếp được
+```
+
 #### N08 · Đối chứng mô tả xáo và phân tích RQ1 · SV1 · TT
 
 1. Hoán vị mô tả theo **đúng thủ tục ML_SPEC §7.6** (mô tả đại diện của mỗi nhóm, trộn danh sách nhóm trong từng danh mục bằng `default_rng(42)`, mỗi nhóm nhận mô tả của nhóm kế tiếp theo vòng; danh mục chỉ có một nhóm giữ nguyên mô tả và được đếm trong báo cáo), giữ review và nhãn, **tính lại tín hiệu chép** và **mã hóa lại cửa sổ** theo mô tả đã xáo; chạy M5 với seed 13 và 2026 trên `cv3_row` (6 lần).
 2. Phân tích RQ1 (ML_SPEC §7.6, §12.1): bootstrap cặp theo cụm nhóm sản phẩm, 2.000 lần, seed 2026, trên OOF trung bình của **seed 13 và 2026** (chính); ba seed là phụ. Tính M5 − M4 ở hai chế độ, hiệu hai mức tăng, và M5 − M5 xáo.
 3. Bảng vào `reproducibility/metrics/rq1_cv.json`.
 
+N08 chạy trong cùng runner với N07 (xem giao diện ở N07), vì nó dùng learning rate mà N07 chọn.
+
 #### N17 · Dự đoán OOF cho VietTrust-Eval · SV1 · TT
 
 Trích **logit chưa hiệu chỉnh** `gcv3_product` seed 42 của M4 và M5 cho 386 dòng VietTrust-Eval và 167 dòng VietTrust-Anchor (DATA_SPEC §16) từ các run N05/N07 (mỗi sản phẩm được dự đoán bởi mô hình chưa thấy nó). Lưu riêng tư kèm hash. Nhiệt độ `T` chỉ được áp dụng sau E02. Khi N10 quyết định mô hình chạy thật, dùng bộ tương ứng (ML_SPEC §17.2). **Giữ trọng số** của ba mô hình fold seed 42 trên `gcv3_product` của M4 và M5 đến hết sự kiện Test: nếu M5 được dùng, các cặp VietTrust-Swap được chấm bằng mô hình fold chưa thấy sản phẩm **nguồn**, với mô tả và danh mục của sản phẩm **đích** (ML_SPEC §17.7).
 
+**Giao diện đã có:** `training/eval_oof.py`, `scripts/run_eval_oof.py`. File cấu hình `configs/eval_oof_v1.yaml` được thêm sau N07, vì nó cần hash summary N07. Trước khi ghi bất kỳ tệp nào, runner kiểm hash summary N05/N07 và hash từng tệp dự đoán. Nó cũng kiểm rằng mỗi nhóm sản phẩm nằm trọn trong một fold `gcv3_product`. Runner lưu riêng tư logit chưa hiệu chỉnh của M4 và M5 cho hai tập, theo thứ tự manifest, kèm số fold; summary chỉ có số đếm và hash. Không in hay mở các tệp này trước khi A05 và A06 xong.
+
 #### N18 · Các phép biến đổi độ bền · SV1 · MT
 
 `evaluation/robustness.py` theo ML_SPEC §11: bỏ dấu (kể cả `đ` → `d`, giữ hoa/thường), teencode theo từ điển `configs/robustness/teencode_v1.yaml`, lặp ký tự (chỉ áp cho dòng vàng `NO-SPAM`, báo cáo recall `NO-SPAM` riêng), khoảng trắng/dấu câu. Kiểm tay 50 ví dụ **Train** mỗi phép, loại phép nào có thể đổi nhãn; đóng băng từ điển và seed trước G2.
+
+**Giao diện đã có:** `evaluation/robustness.py`, `configs/robustness/robustness_v1.yaml` (seed 2031, seed mẫu kiểm 2032, trạng thái `proposed`), `configs/robustness/teencode_v1.yaml` (25 mục; ngày 05/12 Huy giữ cả 25 mục đề xuất) và `scripts/robustness_spot_check.py`. D-109 ghi các cách đọc ML_SPEC §11. Mẫu kiểm chỉ lấy dòng Train có thay đổi, sau khi `exclude_eval_rows` loại các dòng VietTrust-Eval và VietTrust-Anchor. Bảng kiểm là tệp riêng tư; chỉ số đếm được commit.
+
+```powershell
+.venv\Scripts\python.exe -X utf8 scripts\robustness_spot_check.py              # chỉ in kế hoạch
+.venv\Scripts\python.exe -X utf8 scripts\robustness_spot_check.py --build      # tạo artifacts\n18\spot_check.tsv (200 mục)
+.venv\Scripts\python.exe -X utf8 scripts\robustness_spot_check.py --summarize  # sau khi Huy điền cột label_can_change (yes/no)
+```
+
+Một câu trả lời `yes` sẽ loại phép đó. Nếu không phép nào bị loại, đổi `status` thành `frozen` trước G2.
 
 #### N09, N16 · Mức Mở rộng · SV1 · MR
 
