@@ -378,13 +378,13 @@ A positive temperature keeps the argmax, but it changes `q` and can add or remov
 
 There are two freezes. The team records each freeze with a commit hash.
 
-- **G2a (week 8), rules and ReviewInsight.** This freeze includes:
+- **G2a, rules and ReviewInsight.** This freeze includes:
   - The ReviewInsight models, lexicon file, thresholds, clause rules and runtime choice (§16)
   - `routing_v1`, `relevance_v1` with `product_types_v1.yaml` and its runtime mode, `aggregate_v1` with `m_min`
   - The end-to-end policies, references and metrics (§17).
 
   After G2a, the team can label the VietTrust-Eval and VietTrust-Swap test items.
-- **G2 (week 10), ReviewGuard.** This freeze includes:
+- **G2, ReviewGuard.** This freeze includes:
   - The M5 promotion decision (§7.4)
   - The license-fallback model (DATA_SPEC §11), if the ViSoBERT license is unconfirmed and `B*` is ViSoBERT
   - Preprocessing and segmenter versions, fold manifests, backbone revision, architectures

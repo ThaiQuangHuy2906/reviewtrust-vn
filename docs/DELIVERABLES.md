@@ -2,7 +2,7 @@
 
 **Phiên bản hợp đồng:** 4.2.0 · **Ngày:** 23/10/2026.
 
-Bảng yêu cầu dưới đây không phải bằng chứng đã nộp. [Bản nháp tiến độ 1](progress/PROGRESS_WEEK6_VI.md)
+Hạn nộp cuối kỳ và danh sách việc còn lại theo thứ tự gate nằm ở [checklist nộp bài](submission_checklist.md) (D-106). Bảng yêu cầu dưới đây không phải bằng chứng đã nộp. [Bản nháp tiến độ 1](progress/PROGRESS_WEEK6_VI.md)
 giữ kết quả Week 6; trạng thái nộp, URL, Test và các gate theo [PROJECT_STATUS](PROJECT_STATUS.md).
 
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
@@ -41,7 +41,7 @@ hạn đề cương hoặc gợi ý độ dài báo cáo cuối kỳ. Có artifa
 
 **Tuần 6 (G0 + G1, phạm vi nội bộ):** bảng kiểm dữ liệu cả hai corpus (hash, số dòng, so với paper/README), các hình EDA trên Train (DATA_SPEC §8, §13.2), phát hiện chồng lấn sản phẩm và chồng lấn UIT-ViSFD, kết quả M0–M3 trên `cv5_row` và `gcv5_product` (Macro-F1 của OOF gộp và F1 từng lớp; mean ± SD qua fold chỉ mô tả theo ML_SPEC §7.3), M1c, IB/I0/I1 trên UIT-ViSD4SA Dev, kết quả vòng hiệu chỉnh gán nhãn và tiến độ gán nhãn tập dev VietTrust-Eval (κ nếu đã xong), thời gian đo được của ba xương sống, ảnh chụp API + trang Kiểm tra một review chạy M1 đã triển khai thử trên Azure Container Apps, kết quả kiểm tra điều khoản của sàn.
 
-**Tuần 10 (G2):** bảng vòng chọn xương sống (ba xương sống × learning rate) và `B*`, bảng loss study, M4/M5 trên `cv3_row` và `gcv3_product` với 3 seed, đối chứng mô tả xáo, quyết định có promote M5 hay không (theo ML_SPEC §7.4), I2 trên UIT Dev, lựa chọn ReviewInsight runtime và chế độ MatchGate (đã chốt ở G2a), trang Phân tích sản phẩm chạy M1 + I0, bản ghi hai lần chốt (commit hash). Chưa có số Test ở mốc này; tập test VietTrust-Eval được gán nhãn sau G2a (tuần 8–10) nhưng chưa được chấm điểm.
+**Báo cáo tiến độ 2 (G2), nếu môn học còn yêu cầu nộp riêng (D-106):** bảng vòng chọn xương sống (ba xương sống × learning rate) và `B*`, bảng loss study, M4/M5 trên `cv3_row` và `gcv3_product` với 3 seed, đối chứng mô tả xáo, quyết định có promote M5 hay không (theo ML_SPEC §7.4), I2 trên UIT Dev, lựa chọn ReviewInsight runtime và chế độ MatchGate (đã chốt ở G2a), trang Phân tích sản phẩm chạy M1 + I0, bản ghi hai lần chốt (commit hash). Chưa có số Test ở mốc này; tập test VietTrust-Eval được gán nhãn sau G2a nhưng chưa được chấm điểm.
 
 ## 4. Dàn ý báo cáo cuối kỳ
 
@@ -109,6 +109,8 @@ Quy tắc viết: mỗi kết luận đi kèm số và độ bất định; dùn
 Dự phòng: bật min-instances = 1 trước buổi bảo vệ ít nhất 30 phút; có `docker run` trên laptop; có video ghi sẵn toàn bộ kịch bản.
 
 ## 7. Checklist theo rubric
+
+Dùng cùng mục 5 của [checklist nộp bài](submission_checklist.md) trước khi nộp.
 
 **Báo cáo khoa học (30%)**
 - [ ] Vấn đề có trích dẫn bối cảnh Việt Nam; RQ rõ ràng.

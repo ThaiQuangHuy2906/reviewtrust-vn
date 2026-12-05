@@ -77,9 +77,10 @@ For Huy's Windows setup, use [the Vietnamese Label Studio quick-start guide (VS 
 |---|---|
 | [`docs/WEEK7_HUY_VI.md`](docs/WEEK7_HUY_VI.md) | D07 results, N03 preparation, private Kaggle packaging and resume |
 | [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) | Current implementation evidence, owners, delivery and pending gates |
+| [`docs/submission_checklist.md`](docs/submission_checklist.md) | The only deadline (final submission, D-106) and the remaining work in gate order (Vietnamese) |
 | [`docs/PROJECT_GUIDE_VI.md`](docs/PROJECT_GUIDE_VI.md) | **Start here.** End-to-end guide in Vietnamese: what the project does, each phase, key concepts, golden rules |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Task checklist by milestone with owners and done criteria (Vietnamese) |
-| [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) | Step-by-step implementation plan for weeks 4–14 (Vietnamese): module interfaces, files, tests, commands, prompts for AI coding tools, freeze/Test/release runbooks, decision points. It does not override the specs |
+| [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) | Step-by-step implementation plan in gate order (Vietnamese): module interfaces, files, tests, commands, prompts for AI coding tools, freeze/Test/release runbooks, decision points. It does not override the specs |
 | [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) | Names, problem, users, research questions, scope, routing and claim semantics, milestones, decisions, definition of done |
 | [`docs/DATA_SPEC.md`](docs/DATA_SPEC.md) | Facts, with their checks, for ViSpamReviews, UIT-ViSD4SA and VietTrust-Eval. Schema, splits, leakage, preprocessing, annotation, rights — **controls data facts** |
 | [`docs/data/`](docs/data/DATASET_CARDS.md) | Dataset cards of each dataset and pool (`DATASET_CARDS.md`) and the data-upgrade report in Vietnamese (`DATA_UPGRADE_VI.md`: audit, source ledger, collection, EDA, reproduction, defense Q&A) |

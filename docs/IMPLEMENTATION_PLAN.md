@@ -1,10 +1,10 @@
 # Kế hoạch triển khai VietTrust
 
-**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu:** 21/11/2026.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu:** 05/12/2026.
 **Dành cho:** Thái Quang Huy (SV1), Nguyễn Văn Minh (SV2) và công cụ AI của nhóm.
 
 [PROJECT_STATUS](PROJECT_STATUS.md) giữ kết quả, bằng chứng và phần còn chờ.
-[ROADMAP](ROADMAP.md) giữ phân công và điều kiện xong; mục 9.2 giữ lịch theo người.
+[ROADMAP](ROADMAP.md) giữ phân công và điều kiện xong; mục 9.2 giữ thứ tự việc theo người. Hạn nộp duy nhất và danh sách việc còn lại nằm ở [checklist nộp bài](submission_checklist.md) (D-106).
 [Hướng dẫn Week 7](WEEK7_HUY_VI.md) ghi cách dùng D07/N03 hiện có.
 Các bước bên dưới mô tả phạm vi triển khai, không chứng minh task đã hoàn thành.
 
@@ -14,7 +14,7 @@ B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã b
 `docs/course/ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh
 facts/EDA lịch sử để ghi đè bằng chứng khi cập nhật báo cáo. PDF và ZIP source đặt cùng nguồn trong `docs/reports/data_report/`; build tạm ở `tmp/`. D-97 cập nhật bố cục báo cáo. D-98 ghi xác nhận ngày 15/11 về việc hai người cùng rà nội dung, thảo luận và chốt nhãn; bản sửa làm rõ phương pháp và diễn giải agreement. D-99 phân biệt quy tắc báo cáo κ với tính xác định theo công thức và thêm bảng agreement. D-100 rút phần κ vào chú thích và sửa ngắt trang ở cuối EDA, giữ nguyên quy tắc và số liệu. README báo cáo dẫn hồ sơ kiểm tra mới. Export calib SV2 nhận ngày 14/11 khớp A03. Bốn tệp dev nhận bổ sung đã kiểm đủ 84/168/10; A04 đã hoàn tất sau xác nhận thống nhất dùng SV1 và kiểm bộ adjudicated (D-95).
 
-Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ tuần 4 đến khi nộp. Nó không đặt ra quy tắc mới.
+Tài liệu này trả lời câu hỏi **"làm thế nào"**, từng bước, từ khởi động đến khi nộp. Nó không đặt ra quy tắc mới.
 
 | Tài liệu | Trả lời câu hỏi | Khi mâu thuẫn |
 |---|---|---|
@@ -26,28 +26,28 @@ Mọi con số kỹ thuật (siêu tham số, seed, ngưỡng, giới hạn API)
 
 ---
 
-## 1. Toàn cảnh 11 tuần còn lại
+## 1. Toàn cảnh các giai đoạn
 
-Lịch theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầu 28/09/2026). Tuần tính từ thứ Hai đến thứ Bảy.
+Dự án không có hạn theo tuần (D-106). Hạn duy nhất là lần nộp cuối kỳ trong [checklist nộp bài](submission_checklist.md). Bảng dưới xếp theo thứ tự gate; chưa qua gate trước thì chưa làm việc sau gate. Ba dòng đầu đã xong và giữ làm lịch sử.
 
-| Tuần | Ngày | Mốc | Kết quả phải có cuối tuần |
-|---|---|---|---|
-| 4 | 19–24/10 | G0 bắt đầu | Repo có khung code và CI; dữ liệu tải và kiểm hash; kiểm tra điều khoản sàn; công cụ gán nhãn chạy được |
-| 5 | 26–31/10 | Chuẩn bị G0 | Bộ nạp dữ liệu, nhóm sản phẩm, 4 fold manifest đã chốt hash; bắt đầu B01; chốt D-38; kiểm công cụ Label Studio và tài khoản Kaggle |
-| 6 | 02–07/11 | **G0 dữ liệu**, **G1 baseline** · báo cáo tiến độ 1 | M0–M3, M1c, IB/I0/I1 có bảng; API + trang Kiểm tra một review chạy M1 trên Azure Container Apps; đo thời gian ba xương sống |
-| 7 | 09–14/11 | — | Vòng chọn xương sống xong, có `B*`; I2 chọn xương sống; tập dev VietTrust-Eval gán nhãn xong; module định tuyến, MatchGate, tổng hợp qua fixture |
-| 8 | 16–21/11 | **G2a** (`insight-freeze`, trước 21/11) | Trang Phân tích sản phẩm chạy M1 + I0; ReviewInsight runtime, MatchGate, quy tắc đã chốt; bắt đầu gán nhãn tập test |
-| 9 | 23–28/11 | — | M4/M5 đủ hai chế độ CV và ba seed; đối chứng mô tả xáo; robustness đã đóng băng |
-| 10 | 30/11–05/12 | **G2** (`design-freeze`) · báo cáo tiến độ 2 | Quyết định promote M5; bản ghi freeze; tập test VietTrust-Eval gán nhãn xong |
-| 11 | 07–12/12 | **G3**, **G4** | Huấn luyện lại toàn Train; hiệu chỉnh trên Dev; **sự kiện Test duy nhất**; bảng kết quả cuối |
-| 12 | 14–19/12 | Tuần dự trữ · chuẩn bị G5 | Phân tích lỗi; bundle, Docker, Azure Container Apps, load test, video demo dự phòng |
-| 13–14 | 21/12/2026–02/01/2027 | **G5 phát hành** · nộp | Báo cáo, slide, demo, năm sản phẩm nộp |
+| Giai đoạn | Mốc | Kết quả phải có trước khi qua bước sau |
+|---|---|---|
+| Khởi động (đã xong) | G0 bắt đầu | Repo có khung code và CI; dữ liệu tải và kiểm hash; kiểm tra điều khoản sàn; công cụ gán nhãn chạy được |
+| Chuẩn bị G0 (đã xong) | Chuẩn bị G0 | Bộ nạp dữ liệu, nhóm sản phẩm, 4 fold manifest đã chốt hash; bắt đầu B01; chốt D-38; kiểm công cụ Label Studio và tài khoản Kaggle |
+| G0, G1 (đã xong) | **G0 dữ liệu**, **G1 baseline** · báo cáo tiến độ 1 | M0–M3, M1c, IB/I0/I1 có bảng; API + trang Kiểm tra một review chạy M1 trên Azure Container Apps; đo thời gian ba xương sống |
+| Trước G2a | — | Vòng chọn xương sống xong, có `B*`; I2 chọn xương sống; tập dev VietTrust-Eval gán nhãn xong; module định tuyến, MatchGate, tổng hợp qua fixture |
+| G2a | **G2a** (`insight-freeze`) | Trang Phân tích sản phẩm chạy M1 + I0; ReviewInsight runtime, MatchGate, quy tắc đã chốt; bắt đầu gán nhãn tập test |
+| Trước G2 | — | M4/M5 đủ hai chế độ CV và ba seed; đối chứng mô tả xáo; robustness đã đóng băng |
+| G2 | **G2** (`design-freeze`) · báo cáo tiến độ 2 nếu môn học còn yêu cầu nộp riêng | Quyết định promote M5; bản ghi freeze; tập test VietTrust-Eval gán nhãn xong |
+| G3, G4 | **G3**, **G4** | Huấn luyện lại toàn Train; hiệu chỉnh trên Dev; **sự kiện Test duy nhất**; bảng kết quả cuối |
+| Chuẩn bị G5 | — | Phân tích lỗi; bundle, Docker, Azure Container Apps, load test, video demo dự phòng |
+| G5 | **G5 phát hành** · nộp | Báo cáo, slide, demo; năm sản phẩm nộp trước hạn trong checklist nộp bài |
 
-Hai nhánh chạy song song từ tuần 4: **SV1** lo dữ liệu ViSpamReviews và ReviewGuard; **SV2** lo khung repo, tiền xử lý, ReviewInsight, quy tắc, ứng dụng, dữ liệu mới. Cả hai cùng gán nhãn. Ai viết thì người kia nên review pull request khi có thể; review không bắt buộc (CONTRIBUTING §2).
+Hai nhánh chạy song song: **SV1** lo dữ liệu ViSpamReviews và ReviewGuard; **SV2** lo khung repo, tiền xử lý, ReviewInsight, quy tắc, ứng dụng, dữ liệu mới. Cả hai cùng gán nhãn. Ai viết thì người kia nên review pull request khi có thể; review không bắt buộc (CONTRIBUTING §2).
 
-Sau rollback ngày 26/10/2026, D02 và A02 từng phải làm lại. D02/A02 và phần việc Week 5 của Huy đã có bằng chứng mới. Bảng trên tóm tắt mốc của nhóm; khi chọn việc và thời điểm thực hiện, dùng lịch theo người ở mục 9.2. D05, D06 và A03 thực hiện ở Week 6; D07 có thể sang Week 7. Trạng thái thực hiện nằm trong PROJECT_STATUS.
+Sau rollback ngày 26/10/2026, D02 và A02 từng phải làm lại. D02/A02 và phần việc Week 5 của Huy đã có bằng chứng mới. Bảng trên tóm tắt mốc của nhóm; khi chọn việc, dùng thứ tự theo người ở mục 9.2. D05, D06 và A03 thực hiện ở Week 6; D07 có thể sang Week 7. Trạng thái thực hiện nằm trong PROJECT_STATUS.
 
-**Đường găng** (trễ là trễ cả dự án): D01 → D03 → D04 → N01 → N02 → N03 → N07/N08 → N11 → E01–E04. Dữ liệu và fold phải chốt trong tuần 5; Kaggle phải chạy được trong tuần 6.
+**Đường găng** (trễ là trễ cả dự án): D01 → D03 → D04 → N01 → N02 → N03 → N07/N08 → N11 → E01–E04.
 
 ---
 
@@ -146,7 +146,7 @@ G1; N03 vẫn chờ G1, theo PROJECT_SPEC §10.
 ### 3.2 Kaggle (GPU)
 
 1. Mỗi người một tài khoản Kaggle, **xác minh số điện thoại** để bật GPU và Internet trong notebook. Image Kaggle hiện dựng trên Colab runtime với **Python 3.13** (Kaggle/docker-python, `Dockerfile.tmpl`, kiểm ngày 23/10/2026), khác Python 3.11 trên máy: `requirements-kaggle.txt` dùng đúng các bản ghim của D02 (có wheel cho cả hai) và notebook đầu tiên (N01) in `python --version` vào bản ghi run. Việc tách từ VnCoreNLP chạy trên máy (cache của D05), nên Kaggle không cần Java.
-2. Tạo **Kaggle Dataset riêng tư** `viettrust-data`: tải lên ba tệp **đã giải nén** `full_meta_data/preprocessed/{train,dev,test}.csv` của ViSpamReviews, ba tệp `data/*.jsonl` của UIT-ViSD4SA, thư mục `manifests/` (fold manifest, schema map; không có văn bản) và cache tách từ `interim/segmented_v2.parquet` (D05; thêm phần Dev/Test ở tuần 11). Cache phải ghi `project_light_v2`; không dùng cache v1 dưới tên v2. Kaggle có thể tự giải nén tệp `.zip` khi tải lên, nên `verify_fingerprints` phải kiểm **hash từng tệp CSV** (DATA_SPEC §2) và chấp nhận cả zip lẫn thư mục đã giải nén. Chia sẻ dataset riêng tư cho người còn lại. Việc có tệp held-out trong storage không cho phép đọc nhãn trước gate.
+2. Tạo **Kaggle Dataset riêng tư** `viettrust-data`: tải lên ba tệp **đã giải nén** `full_meta_data/preprocessed/{train,dev,test}.csv` của ViSpamReviews, ba tệp `data/*.jsonl` của UIT-ViSD4SA, thư mục `manifests/` (fold manifest, schema map; không có văn bản) và cache tách từ `interim/segmented_v2.parquet` (D05; thêm phần Dev/Test ngay trước E02). Cache phải ghi `project_light_v2`; không dùng cache v1 dưới tên v2. Kaggle có thể tự giải nén tệp `.zip` khi tải lên, nên `verify_fingerprints` phải kiểm **hash từng tệp CSV** (DATA_SPEC §2) và chấp nhận cả zip lẫn thư mục đã giải nén. Chia sẻ dataset riêng tư cho người còn lại. Việc có tệp held-out trong storage không cho phép đọc nhãn trước gate.
 3. Tạo Kaggle Dataset riêng tư `viettrust-code`: mỗi lần cần chạy, tải lên wheel của package (`python -m build` tạo `dist/reviewtrust-<phiên-bản>-py3-none-any.whl`), tệp `requirements-kaggle.txt` và thư mục `configs/`. Ghi số phiên bản dataset vào bản ghi run. Cách này không cần đưa token GitHub vào Kaggle.
 4. Tạo Kaggle Dataset riêng tư `viettrust-artifacts` để lưu đầu ra (dự đoán OOF, trọng số, nhật ký); tải về máy vào `artifacts/` (thư mục bị Git bỏ qua).
 5. Xem hạn mức GPU tuần trong trang tài khoản (thường khoảng 30 giờ, Kaggle không công bố số cố định; REFERENCES V12). Mỗi phiên tối đa 12 giờ, nên mọi run phải lưu checkpoint mỗi epoch và chạy tiếp được.
@@ -261,9 +261,9 @@ Không in văn bản review, không để output có bảng dữ liệu. Ghi th�
 
 ---
 
-## 5. Kế hoạch theo tuần
+## 5. Kế hoạch theo giai đoạn
 
-Mỗi việc ghi: **mã ROADMAP · tên · người · mức**, rồi các bước làm, file, lệnh kiểm tra, điều kiện xong và câu lệnh riêng cho AI (dán sau khung chung ở 2.2). Mức: **TT** tối thiểu, **MT** mục tiêu, **MR** mở rộng.
+Ba mục "Tuần 4–6" ghi việc đã xong, giữ tên tuần làm lịch sử. Từ mục "Trước G2a", tiêu đề theo gate và không có hạn theo tuần (D-106). Mỗi việc ghi: **mã ROADMAP · tên · người · mức**, rồi các bước làm, file, lệnh kiểm tra, điều kiện xong và câu lệnh riêng cho AI (dán sau khung chung ở 2.2). Mức: **TT** tối thiểu, **MT** mục tiêu, **MR** mở rộng.
 
 ### Tuần 4 (19–24/10) — khởi động và dữ liệu
 
@@ -388,7 +388,7 @@ Không thuộc kế hoạch gốc; nhóm yêu cầu làm giàu dữ liệu. **K�
 
 ### Tuần 5 (26–31/10) — G0: dữ liệu, fold, tiền xử lý, EDA
 
-Đây là nhóm việc của lịch ban đầu. Lịch hiện hành theo người ở mục 9.2: D03, D04 và bắt đầu B01 thuộc Week 5 của Huy; D05, D06 và A03 thực hiện ở Week 6, D07 ở Week 6 hoặc Week 7. G0 chưa được xác nhận hoàn thành.
+Đây là nhóm việc của lịch ban đầu. Sau rollback, D03, D04 và bắt đầu B01 thuộc Week 5 của Huy; D05, D06 và A03 thực hiện ở Week 6, D07 ở Week 7. Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103).
 
 #### D03 · Bộ nạp dữ liệu và nhóm sản phẩm · SV1 · TT
 
@@ -448,7 +448,7 @@ kiểm đúng các số trong DATA_SPEC §5.1, §6 (1.637 nhóm/1.684 sản ph�
 2. `Segmenter`: tải jar và mô hình VnCoreNLP từ commit cố định, kiểm SHA-256, chỉ nạp `wseg`, đường dẫn tuyệt đối, khóa luồng; ghi phiên bản và hash vào `configs/text/segmenter.yaml`.
 3. `pack_windows` và `select_window_indices` đúng ML_SPEC §6.2 (ví dụ `J=6, K=3` → `[0, 3, 5]`; `K=1` → `[0]`).
 4. `clauses_v1` đúng ML_SPEC §16.4, giữ bản đồ offset về văn bản gốc.
-5. `scripts/presegment.py` và `CachedSegmenter` trong `text/segment.py`: tách từ **một lần trên máy** (có Java) cho văn bản PhoBERT cần (review và mô tả ViSpamReviews, bình luận UIT-ViSD4SA), ghi `data/interim/segmented_v2.parquet` (khóa `row_id`, văn bản đã tách; không bao giờ commit) kèm SHA-256 và phiên bản segmenter vào `configs/text/segmenter.yaml`. Bây giờ chỉ làm ViSpamReviews Train và UIT-ViSD4SA Train/Dev; Dev/Test, VietTrust-Live và các phép biến đổi độ bền trên Test làm ở tuần 11, ngay trước E02 (mục 6.3). `CachedSegmenter` báo lỗi khi thiếu khóa, không tự tách. Test: kết quả của `CachedSegmenter` trùng `Segmenter` trên câu tự viết.
+5. `scripts/presegment.py` và `CachedSegmenter` trong `text/segment.py`: tách từ **một lần trên máy** (có Java) cho văn bản PhoBERT cần (review và mô tả ViSpamReviews, bình luận UIT-ViSD4SA), ghi `data/interim/segmented_v2.parquet` (khóa `row_id`, văn bản đã tách; không bao giờ commit) kèm SHA-256 và phiên bản segmenter vào `configs/text/segmenter.yaml`. Bây giờ chỉ làm ViSpamReviews Train và UIT-ViSD4SA Train/Dev; Dev/Test, VietTrust-Live và các phép biến đổi độ bền trên Test làm ngay trước E02 (mục 6.3). `CachedSegmenter` báo lỗi khi thiếu khóa, không tự tách. Test: kết quả của `CachedSegmenter` trùng `Segmenter` trên câu tự viết.
 
 **Kiểm tra:** các ca trong SYSTEM_SPEC §8 dòng "Unit — text"; `project_light_v2` giải mã entity đúng một lần, giữ emoji và chuỗi ZWJ; chuỗi NFD thành NFC; ký tự điều khiển bị bỏ; mệnh đề tách trước "nhưng", "tuy nhiên", "mà", "song". Kiểm offset sau entity, NFD và khoảng trắng cùng xuất hiện; nhãn gốc không bị sửa.
 **Xong khi:** test xanh; `pytest -m java` xanh trên máy có Java; tài nguyên đúng hash và cache v2 của ba split được phép đã kiểm. Kết quả local không thay CI, merge hoặc gate của nhóm.
@@ -674,7 +674,7 @@ Tổng phải nằm trong ngân sách GPU đã xác nhận cho 6 tuần (tuần 
 
 Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). Mọi số lấy từ `reproducibility/`; ghi rõ những gì chưa có thay vì ước lượng.
 
-### Tuần 7 (09–14/11) — chọn xương sống, ReviewInsight, các quy tắc
+### Trước G2a — chọn xương sống, ReviewInsight, các quy tắc
 
 #### N03 · Vòng chọn xương sống · SV1 · TT
 
@@ -745,11 +745,11 @@ Viết tests/test_endtoend.py chỉ với sản phẩm giả tự viết, đủ 
 
 #### D11 · Thu thập VietTrust-Live · SV2 · MT — đã xong (23/10/2026): 16 sản phẩm, 178 review (DATA_SPEC §15.6)
 
-`scripts/collect_live.py` theo DATA_SPEC §15.2: chọn 20 sản phẩm theo quy tắc cố định **viết trước khi thu** (ghi sàn, URL danh mục, cách sắp xếp, ngày; bỏ sản phẩm có dưới 5 review có chữ — DATA_SPEC §15.2), tối đa 15 review mới nhất mỗi sản phẩm, một yêu cầu mỗi giây, User-Agent mô tả rõ, bỏ tên/ID/ảnh ngay khi nhận, che số điện thoại/email/URL; dữ liệu lưu riêng tư; `reproducibility/LIVE_FACTS.json` chỉ có số đếm, ngày và hash. Hoàn tất trước tuần 10.
+`scripts/collect_live.py` theo DATA_SPEC §15.2: chọn 20 sản phẩm theo quy tắc cố định **viết trước khi thu** (ghi sàn, URL danh mục, cách sắp xếp, ngày; bỏ sản phẩm có dưới 5 review có chữ — DATA_SPEC §15.2), tối đa 15 review mới nhất mỗi sản phẩm, một yêu cầu mỗi giây, User-Agent mô tả rõ, bỏ tên/ID/ảnh ngay khi nhận, che số điện thoại/email/URL; dữ liệu lưu riêng tư; `reproducibility/LIVE_FACTS.json` chỉ có số đếm, ngày và hash.
 
-### Tuần 8 (16–21/11) — G2a: chốt quy tắc và ReviewInsight
+### G2a — chốt quy tắc và ReviewInsight
 
-Mục tiêu: **chốt G2a sớm trong tuần (nhắm thứ Tư 18/11, muộn nhất thứ Bảy 21/11)** để có đủ thời gian gán nhãn tập test trong tuần 8–10.
+Mục tiêu: **chốt G2a càng sớm càng tốt**, vì A05 chỉ bắt đầu sau tag và phải xong trước sự kiện Test.
 
 #### B10 · Trang Phân tích sản phẩm bản đầu · SV2 · TT
 
@@ -793,9 +793,9 @@ Runner `training/loss_study.py` dùng lại L0 seed 42 của N03 (không fit l�
 
 #### A05 · Gán nhãn tập test (bắt đầu sau tag `insight-freeze`) · SV1 + SV2 · TT (khớp sản phẩm: MT)
 
-302 review (lượt khía cạnh), loại sản phẩm của 30 sản phẩm, 604 mục khớp sản phẩm (trộn). Khoảng 5,5 giờ mỗi người; chia đều tuần 8–10, nghỉ sau mỗi 50 mục. Tính κ, thống nhất, lưu `test.adjudicated.jsonl` và tệp khớp sản phẩm đã thống nhất. **Không ai được nhìn kết quả mô hình trên tập này** cho đến sự kiện Test.
+302 review (lượt khía cạnh), loại sản phẩm của 30 sản phẩm, 604 mục khớp sản phẩm (trộn). Khoảng 5,5 giờ mỗi người; chia thành nhiều buổi, nghỉ sau mỗi 50 mục. Tính κ, thống nhất, lưu `test.adjudicated.jsonl` và tệp khớp sản phẩm đã thống nhất. **Không ai được nhìn kết quả mô hình trên tập này** cho đến sự kiện Test.
 
-### Tuần 9 (23–28/11) — M5 và các đối chứng
+### Trước G2 — M5 và các đối chứng
 
 #### N06 · Cache cửa sổ mô tả · SV1 · TT
 
@@ -827,7 +827,7 @@ Trích **logit chưa hiệu chỉnh** `gcv3_product` seed 42 của M4 và M5 cho
 
 Chỉ làm khi mọi việc MT đã xong: R1 (công thức tác giả, 3 seed, ML_SPEC §4.4) và probe độ nhạy ngữ cảnh cùng ba đối chứng M5 còn lại (ML_SPEC §17.5).
 
-### Tuần 10 (30/11–05/12) — G2: chốt thiết kế · báo cáo tiến độ 2
+### G2 — chốt thiết kế · báo cáo tiến độ 2
 
 #### N10 · Quyết định promote M5 · SV1 + SV2 · TT
 
@@ -841,21 +841,21 @@ Làm đúng **quy trình chốt G2** ở mục 6.2.
 
 Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). Không có số Test.
 
-#### A05 · (tiếp) xong tập test trước hết tuần 10
+#### A05 · (tiếp) xong tập test trước sự kiện Test
 
 #### A06 · Gán nhãn VietTrust-Live (sau tag `design-freeze`) · SV1 + SV2 · MT
 
-Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt trộn VietTrust-Live với 167 dòng VietTrust-Anchor (seed cố định, công cụ không cho biết mục nào là dòng cũ); khoảng 1,6 giờ mỗi người (382 mục: 178 + 37 Live v1, v3 + 167 Anchor; DATA_SPEC §15.7); κ riêng cho mục Live và mục Anchor, rồi thống nhất; xong trước sự kiện Test (tuần 11).
+Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt trộn VietTrust-Live với 167 dòng VietTrust-Anchor (seed cố định, công cụ không cho biết mục nào là dòng cũ); khoảng 1,6 giờ mỗi người (382 mục: 178 + 37 Live v1, v3 + 167 Anchor; DATA_SPEC §15.7); κ riêng cho mục Live và mục Anchor, rồi thống nhất; xong trước sự kiện Test.
 
-#### Chuẩn bị song song cho tuần 11–12 (SV2)
+#### Chuẩn bị song song cho G3–G5 (SV2)
 
 - R03: hoàn thiện `Dockerfile` chính thức với bundle đã đánh giá theo G5 và chạy `scripts/smoke_test.py`. Bản thử B11 đã chép bundle M1 thật nhưng chưa phải bundle phát hành.
 - R01: viết `scripts/build_bundle.py` và chạy thử với **bundle giả** (trọng số ngẫu nhiên) để kiểm cấu trúc, hash, `bundle_id`.
 - R02, R08: hoàn thiện `/explain`, trang Mô hình và dashboard với mô hình tạm.
 
-### Tuần 11 (07–12/12) — G3, G4: hiệu chỉnh và sự kiện Test duy nhất
+### G3, G4 — hiệu chỉnh và sự kiện Test duy nhất
 
-Toàn bộ tuần theo **quy trình sự kiện Test** ở mục 6.3. Thứ tự: E01 → E02 → (A06 xong) → E03, E07 → E04, E08, E09, E05.
+Toàn bộ giai đoạn theo **quy trình sự kiện Test** ở mục 6.3. Thứ tự: E01 → E02 → (A06 xong) → E03, E07 → E04, E08, E09, E05.
 
 #### E01 · Huấn luyện lại trên toàn Train · SV1 · TT
 
@@ -889,11 +889,11 @@ Trên VietTrust-Eval test và VietTrust-Swap test theo ML_SPEC §17.7: recall/pr
 
 Chạy bốn phép biến đổi đã đóng băng ở N18 trên Test cho M2, M4, M5 và (thăm dò) hai xương sống còn lại; báo mức giảm macro-F1 từng phép.
 
-### Tuần 12 (14–19/12) — tuần dự trữ: phân tích lỗi, bundle, triển khai
+### Chuẩn bị G5 — phân tích lỗi, bundle, triển khai
 
 #### E06 · Phân tích lỗi · SV1 + SV2 · TT
 
-Bắt đầu ngay sau E03 trong tuần 11 (ROADMAP xếp ở Mốc 4), hoàn tất trong tuần 12.
+Bắt đầu ngay sau E03 (ROADMAP xếp ở Mốc 4), hoàn tất trước khi viết chương phân tích lỗi của báo cáo.
 
 Theo ML_SPEC §13: cặp nhầm lẫn chính (`SPAM-1`↔`NO-SPAM`, `SPAM-2`↔`NO-SPAM`), theo nền tảng, danh mục, độ dài, tỉ lệ chép; mười ví dụ đã che và **diễn đạt lại** cho mỗi lỗi chính; lỗi khía cạnh do lệch miền; nhận định không được hỗ trợ và nguyên nhân (guard sai, khía cạnh sai, ảnh hưởng `m_min`).
 
@@ -921,7 +921,7 @@ Chỉ khi mọi việc MT đã xong (SYSTEM_SPEC §3.4).
 
 Làm đúng **quy trình đóng gói và triển khai** ở mục 6.4.
 
-### Tuần 13–14 (21/12/2026–02/01/2027) — báo cáo, slide, bảo vệ
+### G5 — báo cáo, slide, nộp và bảo vệ
 
 #### W01 · Báo cáo cuối · SV1 + SV2 · TT
 
@@ -945,7 +945,7 @@ Năm sản phẩm theo DELIVERABLES §1 và checklist §7: báo cáo PDF, mã ng
 
 Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bước, ghi trạng thái và bằng chứng tại mã việc tương ứng trong ROADMAP, hai người cùng xác nhận.
 
-### 6.1 Chốt G2a (`insight-freeze`) — việc N20, tuần 8
+### 6.1 Chốt G2a (`insight-freeze`) — việc N20
 
 1. Kiểm đủ điều kiện: VietTrust-Eval dev đã thống nhất nhãn (A04); I1, I2 đã chọn trên UIT Dev (B08, N13); ReviewInsight chạy thật đã chọn (N15); `lexicon_v1.yaml`, `clauses_v1`, `product_types_v1.yaml` và chế độ MatchGate đã chốt (B07, N19); `routing_v1`, `aggregate_v1` qua mọi fixture (B09); chính sách end-to-end, tham chiếu và metric đã viết code (`evaluation/endtoend.py`, việc B12) và có test trên dữ liệu giả.
 2. Ghi `reproducibility/freeze.md` mục G2a: danh sách ở ML_SPEC §9 (G2a), hash của từng tệp cấu hình, ID mô hình ReviewInsight, chế độ MatchGate, `m_min = 2`.
@@ -953,21 +953,21 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 4. Từ đây: không sửa các tệp trên; mọi sửa đổi bắt buộc phải ghi `decisions.md` và mô tả trung thực trong báo cáo.
 5. Bắt đầu A05.
 
-### 6.2 Chốt G2 (`design-freeze`) — việc N11, tuần 10
+### 6.2 Chốt G2 (`design-freeze`) — việc N11
 
 1. Kiểm đủ: `B*` và learning rate (N03); loss (N04); M4, M5 đủ hai chế độ, ba seed (N05, N07); đối chứng mô tả xáo và phân tích RQ1 (N08); `final_epochs` của M4 và M5 đã tính; quyết định promote M5 (N10); phép biến đổi độ bền và seed đã đóng băng (N18); registry Test (ML_SPEC §10.1) đã liệt kê; kế hoạch bootstrap và kiểm định không đổi (ML_SPEC §12).
 2. Ghi `reproducibility/freeze.md` mục G2: toàn bộ danh sách ML_SPEC §9 (G2), gồm phiên bản tiền xử lý và tách từ, hash fold manifest, revision xương sống, kiến trúc, loss, mọi siêu tham số, `final_epochs`, chính sách cửa sổ, phương pháp hiệu chỉnh và giải thích, ngữ nghĩa API, registry Test.
 3. Tag: `git tag -a design-freeze -m "G2: ReviewGuard design frozen"` và push tag.
 4. Từ đây mới được mở Dev ViSpamReviews (một lần, E02) và gán nhãn VietTrust-Live cùng VietTrust-Anchor (A06).
 
-### 6.3 Sự kiện Test — tuần 11
+### 6.3 Sự kiện Test
 
 1. **Trước khi chạy:** registry đã liệt kê đủ mô hình và seed; script đánh giá đã có test trên dữ liệu giả; nhãn tập test VietTrust-Eval/Swap và VietTrust-Live đã thống nhất; mọi trọng số huấn luyện lại đã lưu kèm hash; cache tách từ của Dev/Test, VietTrust-Live và các phép biến đổi độ bền trên Test đã tạo trên máy (`scripts/presegment.py`, việc D05) và tải lên `viettrust-data`.
 2. **Chạy một lần:** một notebook duy nhất `notebooks/kaggle_test_event.ipynb` (mô hình neural) và một script duy nhất `scripts/run_test_event.py` (mô hình cổ điển, I0, I1, end-to-end) chạy mọi mô hình trên mọi tập Test, mô hình neural ở fp32 (không autocast), ghi xác suất/nhãn vào `artifacts/predictions/test_event/` và hash vào `reproducibility/freeze.md` (mục Test event: ngày giờ, commit, hash từng tệp).
 3. **Tính số từ dự đoán đã lưu:** mọi metric, bảng, hình tính lại từ tệp dự đoán; được vẽ lại, **không** được huấn luyện lại, chỉnh ngưỡng hay chọn lại mô hình.
 4. **Nếu có lỗi code sau khi đã chạy Test:** sửa lỗi tính toán (ví dụ sai công thức metric) thì được tính lại từ dự đoán đã lưu; lỗi làm thay đổi dự đoán thì phải ghi `decisions.md`, coi Test đã bị dùng và mô tả trung thực trong báo cáo.
 
-### 6.4 Đóng gói và triển khai (chuẩn bị G5) — tuần 12
+### 6.4 Đóng gói và triển khai (chuẩn bị G5)
 
 1. R01: `python scripts/build_bundle.py --out models/bundles/<ngày>` → kiểm `bundle_id`, `card.json` khớp bảng Test.
 2. R03: build ảnh từ commit có tag (`git tag -a release-1 ...`), chạy local: `/readyz` = 200; chạy `scripts/smoke_test.py` (xác suất CPU của bundle khớp xác suất fp32 đã lưu ở sự kiện Test trên một mẫu nhỏ riêng tư, sai lệch tuyệt đối ≤ 1e-4, cùng argmax — SYSTEM_SPEC §8) và test Playwright.
@@ -984,24 +984,24 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 
 | Khi nào | Tín hiệu | Hành động | Ghi ở đâu |
 |---|---|---|---|
-| Tuần 4–5 | Dữ liệu lệch hash hoặc số | Dừng, không huấn luyện; tìm nguyên nhân (sai commit, giải nén lẫn `__MACOSX`) | `decisions.md` |
-| Tuần 4 | Không kích hoạt được tín dụng sinh viên | Chọn nơi chạy dự phòng SYSTEM_SPEC §9.2 ngay | `decisions.md` |
-| Tuần 4–6 | D10: sàn không cho phép | Bỏ D11, A06, R09; RQ3c "không kiểm tra được"; demo bằng sản phẩm tự viết | `decisions.md`, ROADMAP |
-| Tuần 6 (A03) | Pair F1 vòng hiệu chỉnh < 0,7 | Thảo luận, làm thêm một vòng; vẫn thấp thì báo cáo trung thực như mốc tham chiếu | `agreement.md` |
-| Tuần 6 | Tổng giờ GPU ước tính vượt hạn mức | Cắt theo thứ tự ML_SPEC §7.5 và §16.7; dùng hạn mức của cả hai tài khoản | `decisions.md` |
-| Tuần 6–7 | Một xương sống không nạp được với phiên bản `transformers` đã ghim | Thử phiên bản khác thỏa cả ba; nếu không thể, bỏ xương sống đó khỏi vòng chọn và ghi lý do | `decisions.md` |
-| Tuần 8 | Chưa kịp chốt G2a trước 21/11 | Cắt đúng thứ tự PROJECT_SPEC §5: MatchGate và VietTrust-Swap trước (hoặc để MatchGate ở `display_only`), rồi seed phụ của I2, rồi thu vòng chọn I2 còn một xương sống (PhoBERT-base, hoặc `B*` nếu đã chọn), rồi bỏ I2 và dùng I1 (ML_SPEC §16.7); không lùi việc gán nhãn test quá tuần 8. **Lần này không áp dụng:** D-104 lùi G2a tới 27/11 và giữ đủ phạm vi | `decisions.md` |
-| Tuần 10 | M5 không đạt quy tắc promote | Ứng dụng chạy M4; M5 vẫn được đánh giá ở Test; trả lời RQ1 trung thực | `decisions.md` |
-| Tuần 10 | Gán nhãn test chưa xong | Dời **toàn bộ** sự kiện Test (E03–E09) sang đầu tuần 12 để vẫn là **một** sự kiện duy nhất (AGENTS quy tắc 10), không tách riêng phần nào; **không** rút ngắn bằng cách bỏ người gán thứ hai | `decisions.md` |
-| Tuần 8–10 | Đo ở N15/N10 thấy vượt ngân sách bộ nhớ/độ trễ | Quyết định **trước G2**: không dùng I2 mà dùng mô hình `simple` của ML_SPEC §16.6 (I1 hoặc I0); không cắt văn bản thêm | `decisions.md` |
-| Tuần 12 | Sau Test vẫn chậm trên Azure | Chỉ tối ưu không đổi dự đoán (số luồng, giữ ấm, min-instances khi demo); lượng tử hóa/ONNX là **mô hình mới**, phải đánh giá lại (SYSTEM_SPEC §7), không thay lặng lẽ | `decisions.md` |
+| Kiểm dữ liệu (G0) | Dữ liệu lệch hash hoặc số | Dừng, không huấn luyện; tìm nguyên nhân (sai commit, giải nén lẫn `__MACOSX`) | `decisions.md` |
+| Chuẩn bị môi trường | Không kích hoạt được tín dụng sinh viên | Chọn nơi chạy dự phòng SYSTEM_SPEC §9.2 ngay | `decisions.md` |
+| Trước G1 | D10: sàn không cho phép | Bỏ D11, A06, R09; RQ3c "không kiểm tra được"; demo bằng sản phẩm tự viết | `decisions.md`, ROADMAP |
+| A03 | Pair F1 vòng hiệu chỉnh < 0,7 | Thảo luận, làm thêm một vòng; vẫn thấp thì báo cáo trung thực như mốc tham chiếu | `agreement.md` |
+| N02 | Tổng giờ GPU ước tính vượt hạn mức | Cắt theo thứ tự ML_SPEC §7.5 và §16.7; dùng hạn mức của cả hai tài khoản | `decisions.md` |
+| N03 | Một xương sống không nạp được với phiên bản `transformers` đã ghim | Thử phiên bản khác thỏa cả ba; nếu không thể, bỏ xương sống đó khỏi vòng chọn và ghi lý do | `decisions.md` |
+| G2a | Không đủ thời gian để chốt G2a và vẫn xong A05 trước hạn nộp | Cắt đúng thứ tự PROJECT_SPEC §5: MatchGate và VietTrust-Swap trước (hoặc để MatchGate ở `display_only`), rồi seed phụ của I2, rồi thu vòng chọn I2 còn một xương sống (PhoBERT-base, hoặc `B*` nếu đã chọn), rồi bỏ I2 và dùng I1 (ML_SPEC §16.7). D-104 giữ đủ phạm vi G2a; mỗi lần cắt mới cần Huy và Minh quyết định và ghi mục mới (D-106) | `decisions.md` |
+| N10 | M5 không đạt quy tắc promote | Ứng dụng chạy M4; M5 vẫn được đánh giá ở Test; trả lời RQ1 trung thực | `decisions.md` |
+| Trước sự kiện Test | Gán nhãn test chưa xong | Sự kiện Test (E03–E09) vẫn là **một** sự kiện duy nhất (AGENTS quy tắc 10), không tách riêng phần nào. Mặc định chờ A05 xong rồi chạy. Chạy khi A05 chưa xong là phương án cuối, làm mất việc mức Tối thiểu (E07 phần VietTrust-Eval, E08); cần Huy và Minh ghi quyết định trước và báo cáo là việc không hoàn thành ([checklist nộp bài](submission_checklist.md) mục 4). **Không** rút ngắn bằng cách bỏ người gán thứ hai | `decisions.md` |
+| N15, N10 | Đo ở N15/N10 thấy vượt ngân sách bộ nhớ/độ trễ | Quyết định **trước G2**: không dùng I2 mà dùng mô hình `simple` của ML_SPEC §16.6 (I1 hoặc I0); không cắt văn bản thêm | `decisions.md` |
+| Sau sự kiện Test | Sau Test vẫn chậm trên Azure | Chỉ tối ưu không đổi dự đoán (số luồng, giữ ấm, min-instances khi demo); lượng tử hóa/ONNX là **mô hình mới**, phải đánh giá lại (SYSTEM_SPEC §7), không thay lặng lẽ | `decisions.md` |
 | Bất kỳ | Thấy mình đã nhìn vào Dev/Test trước khi được phép | Dừng, ghi lại, coi tập đó đã bị dùng, mô tả trong báo cáo | `decisions.md` |
 
 ---
 
 ## 8. Kiểm tra cuối trước khi nộp
 
-Đánh dấu cùng [DELIVERABLES §7](DELIVERABLES.md#7-checklist-theo-rubric):
+Đánh dấu cùng [DELIVERABLES §7](DELIVERABLES.md#7-checklist-theo-rubric) và mục 5 của [checklist nộp bài](submission_checklist.md):
 
 - [ ] Bảy bước của đề bài đều có mục trong báo cáo và có minh chứng (PROJECT_SPEC §8).
 - [ ] Mô hình cuối được so với M0–M3, với hai xương sống còn lại và với 71,56/73,49 của tác giả (nêu khác giao thức).
@@ -1034,23 +1034,23 @@ Chạy API B04 bằng [lệnh PowerShell đã kiểm trong README](../README.md#
 
 ### 9.2 Chỉ mục việc theo tuần
 
-**Lịch hiện hành theo người.** Bảng này hợp nhất chỉ mục và lịch đã sắp lại sau rollback. Phạm vi việc, người làm và điều kiện xong vẫn theo ROADMAP; trạng thái thực hiện và bằng chứng nằm trong [PROJECT_STATUS](PROJECT_STATUS.md). Cột cuối nêu đầu ra của nhóm, không tự xác nhận gate đã đạt. Bản lịch trước điều chỉnh còn trong lịch sử Git.
+**Thứ tự việc theo người.** Không có hạn theo tuần (D-106); hạn duy nhất ở [checklist nộp bài](submission_checklist.md). Bảng xếp theo thứ tự gate; ba dòng đầu đã xong và giữ làm lịch sử. Phạm vi việc, người làm và điều kiện xong vẫn theo ROADMAP; trạng thái thực hiện và bằng chứng nằm trong [PROJECT_STATUS](PROJECT_STATUS.md). Cột cuối nêu đầu ra của nhóm, không tự xác nhận gate đã đạt. Bản lịch trước điều chỉnh còn trong lịch sử Git.
 
-| Tuần | Huy (SV1) | Minh (SV2) | Hai người cùng làm | Cuối tuần phải có |
+| Giai đoạn | Huy (SV1) | Minh (SV2) | Hai người cùng làm | Phải có trước khi qua bước sau |
 |---|---|---|---|---|
-| 4 (19–24/10) | D01, D13; D14 đã chạy theo phạm vi được yêu cầu | D08, D09, D10, D11 đã có bằng chứng thu thập | A01 | Dữ liệu, facts và manifest theo các bằng chứng có ngày trong ROADMAP; mã làm sớm được xử lý theo rollback |
-| 5 (26–31/10) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
-| 6 (02–07/11) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Azure công khai |
-| 7 (09–14/11) | N03 chọn xương sống; D07 nếu chưa xong | N13, N14, B09; B08 nếu chưa xong | B12; xong A04 | `B*` ghi trong `decisions.md`; test fixture xanh; κ tập dev |
-| 8 (16–21/11) | N04, N05 | B10, N15, N19 | N20 (tag `insight-freeze`); sau tag mới bắt đầu A05 | Tag `insight-freeze`; demo sản phẩm mẫu ra báo cáo |
-| 9 (23–28/11) | N06, N07, N08, N17, N18; N09, N16 nếu còn thời gian | Hỗ trợ chạy Kaggle; chuẩn bị bundle và Docker cho tuần 11–12 | A05 | Bảng M5 hai chế độ CV; đối chứng mô tả xáo có khoảng tin cậy |
-| 10 (30/11–05/12) | — | — | N10, N11 (tag `design-freeze`), N12; xong A05; sau tag mới bắt đầu A06 | Tag `design-freeze`; báo cáo tiến độ 2; κ tập test |
-| 11 (07–12/12) | E01, E02, E03, E04, E05 | E07, E09 | E08; xong A06 trước sự kiện Test | Dự đoán Test và hash; bảng kết quả cuối; không chạy lại Test |
-| 12 (14–19/12) | R06 | R01, R02, R03, R04, R05, R08, R09; R10 nếu còn thời gian | E06, R07 | URL công khai chạy đúng bundle đã đánh giá |
-| 13–14 (21/12–02/01) | — | — | W01, W02, W03, W04 | Nộp đủ năm sản phẩm |
+| Khởi động (đã xong) | D01, D13; D14 đã chạy theo phạm vi được yêu cầu | D08, D09, D10, D11 đã có bằng chứng thu thập | A01 | Dữ liệu, facts và manifest theo các bằng chứng có ngày trong ROADMAP; mã làm sớm được xử lý theo rollback |
+| Chuẩn bị G0 (đã xong) | D03 bộ nạp dữ liệu và nhóm sản phẩm; D04 script chia fold, chạy vào thư mục tạm và so với hash đã đóng băng; bắt đầu B01 | D02 khung repo, phụ thuộc, CI (làm đầu tuần, vì mọi việc code cần nó); A02 công cụ gán nhãn | Quyết D-38; mỗi người cài Label Studio; xác minh tài khoản Kaggle | CI xanh trên `main`; test dữ liệu thật khớp DATA_SPEC; bốn hash fold trùng `folds.md`; năm câu tự viết đi qua Label Studio đúng định dạng |
+| G0, G1 (đã xong) | Xong B01; B02, B03; D06 notebook EDA; N01, N02; D07 nếu kịp | D05 tiền xử lý; B07 (IB, I0); B04, B05, B11; B08 nếu kịp | A03 vòng hiệu chỉnh; bắt đầu A04; B06 báo cáo tiến độ 1 | G0 và G1: hình EDA, bảng M0–M3 và M1c, I0 trên UIT Dev, thời gian ba xương sống, URL Azure công khai |
+| Trước G2a | N03 chọn xương sống; D07 nếu chưa xong | N13, N14, B09; B08 nếu chưa xong | B12; xong A04 | `B*` ghi trong `decisions.md`; test fixture xanh; κ tập dev |
+| G2a | N04, N05 | B10, N15, N19 | N20 (tag `insight-freeze`); sau tag mới bắt đầu A05 | Tag `insight-freeze`; demo sản phẩm mẫu ra báo cáo |
+| Trước G2 | N06, N07, N08, N17, N18; N09, N16 nếu còn thời gian | Hỗ trợ chạy Kaggle; chuẩn bị bundle và Docker cho G3–G5 | A05 | Bảng M5 hai chế độ CV; đối chứng mô tả xáo có khoảng tin cậy |
+| G2 | — | — | N10, N11 (tag `design-freeze`), N12; xong A05; sau tag mới bắt đầu A06 | Tag `design-freeze`; báo cáo tiến độ 2; κ tập test |
+| G3, G4 | E01, E02, E03, E04, E05 | E07, E09 | E08; xong A06 trước sự kiện Test | Dự đoán Test và hash; bảng kết quả cuối; không chạy lại Test |
+| Chuẩn bị G5 | R06 | R01, R02, R03, R04, R05, R08, R09; R10 nếu còn thời gian | E06, R07 | URL công khai chạy đúng bundle đã đánh giá |
+| G5 | — | — | W01, W02, W03, W04 | Nộp đủ năm sản phẩm trước hạn |
 
 T00 đã xong ngày 18/10/2026. `scripts/validate_docs.py` kiểm rằng bảng trên có đủ mọi mã việc của ROADMAP trừ T00; không có mã lạ.
 
 Trạng thái hoàn thành và bằng chứng theo từng phần việc nằm ở [PROJECT_STATUS](PROJECT_STATUS.md).
 
-Nếu trễ: được lùi D07 và B08 sang tuần 7. Không lùi B02, B03, B07, N02, B11, vì chúng là bằng chứng của G1. Nếu vẫn trễ, cắt theo thứ tự của PROJECT_SPEC §5 và không bao giờ cắt M5.
+Nếu không đủ thời gian trước hạn nộp: cắt theo thứ tự của PROJECT_SPEC §5, ghi quyết định trước khi đổi việc và không bao giờ cắt M5 ([checklist nộp bài](submission_checklist.md) mục 4).

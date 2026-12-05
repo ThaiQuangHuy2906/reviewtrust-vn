@@ -1,0 +1,139 @@
+# Checklist nộp bài VietTrust
+
+**Hạn nộp duy nhất: 12/12/2026 21:30.** Đây là lần nộp cuối kỳ, gồm đủ năm sản phẩm
+của đề môn học. Huy báo hạn này ngày 05/12/2026 (D-106). Dự án không còn hạn theo
+tuần: nhóm làm lúc nào cũng được, miễn là đủ, đúng quy tắc và nộp trước hạn này.
+
+## Cách dùng
+
+- **Thứ tự bắt buộc duy nhất là thứ tự gate** của [PROJECT_SPEC §10](PROJECT_SPEC.md#10-milestones-and-gates):
+  G2a → G2 → G3 → G4 → G5. Chưa qua gate trước thì chưa làm việc nằm sau gate đó.
+  Trong cùng một gate, làm theo thứ tự nào cũng được.
+- **Tick một ô** khi việc đó đủ điều kiện "Xong khi" trong [ROADMAP](ROADMAP.md) và
+  [PROJECT_STATUS](PROJECT_STATUS.md) đã ghi bằng chứng. Không tick dựa trên kiểm local
+  của người khác hoặc lời hứa sẽ xong.
+- File này chỉ gom những việc cần cho lần nộp. Phạm vi việc, người làm và điều kiện xong
+  vẫn theo ROADMAP; quy tắc vẫn theo đặc tả; cách làm theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
+- Mức theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối thiểu (phải có),
+  **MT** = Mục tiêu, **MR** = Mở rộng.
+
+**Đã xong trước ngày 05/12/2026** (bằng chứng ở PROJECT_STATUS): đề cương, Data report
+(báo cáo tiến độ 1), G0, G1, A01–A04, N01–N04, web và API bản đầu trên Azure (B04, B05, B11).
+
+## 1. Năm sản phẩm phải nộp
+
+Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](DELIVERABLES.md#1-năm-sản-phẩm-bắt-buộc).
+
+- [ ] **Báo cáo đồ án (PDF).** Đủ bảy bước của đề, mọi số lấy từ kết quả đã lưu. Cần: W01, và các bảng kết quả từ E03–E09.
+- [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
+- [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
+- [ ] **Slide bảo vệ (PDF và PPTX).** Cần: W02.
+- [ ] **URL ứng dụng web công khai.** Chạy đúng bundle đã đánh giá; `/readyz` trả 200. Cần: R03, R04, R05, R08.
+
+## 2. Việc còn lại theo thứ tự gate
+
+### 2.1 G2a — chốt quy tắc và ReviewInsight (tag `insight-freeze`)
+
+- [ ] B09 — định tuyến, MatchGate, tổng hợp; test fixture xanh · Minh · TT (MatchGate: MT)
+- [ ] B10 — `/api/v1/product/analyze` và trang Phân tích sản phẩm bản đầu · Minh · TT
+- [ ] B12 — code đánh giá end-to-end, test trên dữ liệu giả · Huy + Minh · TT (MatchGate: MT)
+- [ ] N13 — I2 chọn xương sống trên UIT-ViSD4SA Dev · Minh · MT
+- [ ] N14 — mệnh đề bằng chứng và evidence hit · Minh · TT
+- [ ] N15 — chọn ReviewInsight runtime · Minh · TT
+- [ ] N19 — danh sách loại sản phẩm và chế độ MatchGate · Minh · MT
+- [ ] N20 — tạo tag `insight-freeze` theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.1 · Huy + Minh · TT
+
+Chỉ sau tag `insight-freeze`:
+
+- [ ] A05 — gán nhãn tập test VietTrust-Eval và VietTrust-Swap, hai người độc lập, tính κ, thống nhất · Huy + Minh · TT (khớp sản phẩm: MT)
+
+### 2.2 G2 — chốt thiết kế ReviewGuard (tag `design-freeze`)
+
+Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên làm song song với G2a được.
+
+- [ ] N05 — M4 trên `gcv3_product`, ba seed; giữ trọng số fold seed 42 cho N17 · Huy · TT
+- [ ] N06 — cache cửa sổ mô tả · Huy · TT
+- [ ] N07 — M5 trên `B*`, hai chế độ CV · Huy · TT
+- [ ] N08 — đối chứng mô tả xáo và bootstrap theo cặp · Huy · TT
+- [ ] N17 — dự đoán OOF `gcv3_product` cho VietTrust-Eval và VietTrust-Anchor · Huy · TT
+- [ ] N18 — bốn phép biến đổi robustness, đóng băng cấu hình · Huy · MT
+- [ ] N09 — R1 theo công thức tác giả · Huy · MR
+- [ ] N16 — probe độ nhạy ngữ cảnh của M5 · Huy · MR
+- [ ] N10 — quyết định promote M5; đo latency và bộ nhớ · Huy + Minh · TT
+- [ ] N11 — tạo tag `design-freeze` theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.2 · Huy + Minh · TT
+
+Chỉ sau tag `design-freeze`:
+
+- [ ] A06 — gán nhãn spam VietTrust-Live cùng VietTrust-Anchor · Huy + Minh · MT
+
+**Cần Huy xác nhận:** N12 (báo cáo tiến độ 2) còn phải nộp riêng lên Moodle hay đã gộp
+vào lần nộp cuối kỳ. Chưa có bằng chứng cho câu trả lời nào.
+
+### 2.3 G3–G4 — hiệu chỉnh và sự kiện Test duy nhất
+
+Làm theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.3. Trước sự kiện
+Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
+
+- [ ] E01 — huấn luyện lại trên toàn Train với `final_epochs` · Huy · TT
+- [ ] E02 — chạy Dev một lần, fit nhiệt độ · Huy · MT
+- [ ] E03 — Test ReviewGuard một lần; VietTrust-Live · Huy · TT (Live: MT)
+- [ ] E07 — Test ReviewInsight một lần · Minh · TT
+- [ ] E04 — thống kê cuối, bootstrap, Holm · Huy · TT
+- [ ] E08 — end-to-end trên VietTrust-Eval test · Huy + Minh · TT
+- [ ] E09 — MatchGate trên VietTrust-Eval test và VietTrust-Swap test · Minh · MT
+- [ ] E05 — robustness trên Test · Huy · MT
+- [ ] E06 — phân tích lỗi · Huy + Minh · TT
+
+### 2.4 G5 — đóng gói, triển khai, báo cáo và nộp
+
+- [ ] R01 — bundle phát hành và `card.json` · Minh · TT
+- [ ] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT
+- [ ] R02 — `/explain` và trang Mô hình · Minh · MT
+- [ ] R09 — nhập từ link sản phẩm · Minh · MT
+- [ ] R10 — `/batch` và trang Hàng loạt · Minh · MR
+- [ ] R03 — Dockerfile với bundle phát hành · Minh · TT
+- [ ] R04 — deploy Azure đúng bundle đã đánh giá · Minh · TT
+- [ ] R05 — load test · Minh · TT
+- [ ] R06 — quét secret và dữ liệu trên repo và image · Huy · TT
+- [ ] R07 — video demo dự phòng · Huy + Minh · TT
+- [ ] W01 — báo cáo cuối · Huy + Minh · TT
+- [ ] W02 — slide · Huy + Minh · TT
+- [ ] W03 — tập demo và câu hỏi phản biện · Huy + Minh · TT
+- [ ] W04 — đóng gói và nộp năm sản phẩm trước 12/12/2026 21:30 · Huy + Minh · TT
+
+## 3. Không được bỏ để kịp hạn
+
+Các quy tắc dưới đây giữ nguyên dù thiếu thời gian ([AGENTS.md](../AGENTS.md), quy tắc 7, 10, 13 và 16):
+
+- M5 với lưới learning rate riêng, `gcv3_product` và đối chứng mô tả xáo là mức Tối thiểu. Không cắt.
+- Chỉ dùng Dev ViSpamReviews sau tag `design-freeze`, một lần cho mỗi mô hình được hiệu chỉnh.
+- Các tập Test chỉ chấm trong **một** sự kiện, sau G2, trên registry đã chốt. Không chạy lại.
+- Tập test VietTrust-Eval chỉ gán nhãn sau tag `insight-freeze`, vẫn đủ hai người gán độc lập.
+- Không điền số ước đoán. Việc bị cắt hoặc chạy lỗi vẫn ghi trong báo cáo.
+
+## 4. Nếu không đủ thời gian
+
+- **Cắt theo thứ tự đã đăng ký**, không tự chọn: [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope)
+  cho toàn dự án, [ML_SPEC §7.5](ML_SPEC.md) cho GPU của ReviewGuard,
+  [ML_SPEC §16.7](ML_SPEC.md) cho ReviewInsight. Thứ tự bắt đầu từ mọi việc MR, rồi
+  VietTrust-Live, MatchGate, I2, robustness, loss study.
+- Mỗi lần cắt cần Huy và Minh cùng quyết định, ghi một mục mới trong
+  [decisions.md](../reproducibility/decisions.md) **trước** khi đổi việc.
+- Phương án cũ "dời sự kiện Test sang tuần dự trữ" không còn dùng được, vì hạn nộp là
+  12/12. **Mặc định: chờ A05 xong rồi mới chạy sự kiện Test.** Vì vậy G2a và A05 là
+  đường găng: trễ ở đây là trễ cả lần nộp.
+- Chỉ khi không còn cách nào khác, Huy và Minh mới được quyết định chạy sự kiện Test khi
+  A05 chưa xong, và phải ghi quyết định trước khi chạy. Cách này **làm mất các việc mức
+  Tối thiểu** (VietTrust-Eval có nhãn, phần VietTrust-Eval của E07, end-to-end E08), nên
+  không phải một bước cắt trong thứ tự đã đăng ký. Báo cáo phải ghi đây là việc không
+  hoàn thành (AGENTS quy tắc 16). Không được chạy một sự kiện Test thứ hai.
+
+## 5. Kiểm tra cuối trước khi bấm nộp
+
+- [ ] Tick hết [DELIVERABLES §7](DELIVERABLES.md#7-checklist-theo-rubric) và [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 8.
+- [ ] ZIP mã nguồn tạo bằng `git archive` từ commit đã nộp; mở thử, không có `data/`, `artifacts/`, trọng số hoặc `.env`.
+- [ ] Hash của bundle mô hình khớp `card.json` và bảng Test trong báo cáo.
+- [ ] URL mở được từ một mạng khác; `/readyz` trả 200; `bundle_id` ở chân trang khớp báo cáo.
+- [ ] PDF báo cáo và slide mở được; không còn chữ "TBD" hoặc số chưa có nguồn.
+- [ ] Trang nộp bài trên Moodle hiện trạng thái đã nộp trước 12/12/2026 21:30.
+- [ ] Ghi ngày giờ nộp và tên file vào decisions.md và PROJECT_STATUS.
