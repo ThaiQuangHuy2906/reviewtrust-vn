@@ -48,6 +48,8 @@ phạm vi, kiểm local và việc dọn file tạm. Trạng thái merge và CI 
 trên [PR #92](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/92),
 độc lập với các kiểm local.
 
+Từ PR #107 (05/12/2026), GitHub Actions không chạy vì tài khoản hết hạn mức hoặc lỗi thanh toán; job dừng trước khi chạy code. Các PR từ đó chỉ có bằng chứng kiểm local (`ruff`, `mypy`, `pytest`, `validate_docs`), ghi trong từng PR. Trước khi nộp, cần một lần CI xanh trên commit nộp hoặc ghi quyết định sửa mục "CI xanh" của DELIVERABLES §7.
+
 Commit `7084b19` và [validation.json](../reproducibility/week7/validation.json)
 giữ trạng thái lịch sử trước khi D-84–D-86 được tích hợp. Các trường chưa push
 trong snapshot đó không mô tả lần bàn giao hiện tại. Hồ sơ D-86 ghi việc kiểm
@@ -61,7 +63,7 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 |---|---|---|
 | G0 | Huy + Minh | **Đã nghiệm thu 21/11 (D-103).** Minh xác nhận trong chat nhóm; [bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) |
 | B11 và G1 | Minh; Huy + Minh nghiệm thu | Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; web Azure và `/readyz` trả 200 cùng ngày (D-101). Xác nhận riêng của Minh chưa lưu trong repo. Theo dõi tín dụng Azure theo [hồ sơ thử](../reproducibility/release.md) |
-| N05 | Huy | Bước tiếp sau N04. M4 (PhoBERT-base, 2e-5, L0) trên `gcv3_product`, ba seed; giữ trọng số ba fold seed 42 cho N17 |
+| N05 | Huy | Runner `scripts/run_m4_group_cv.py` đã có test CPU; chưa chạy GPU. M4 (PhoBERT-base, 2e-5, L0) trên `gcv3_product`, ba seed; giữ trọng số ba fold seed 42 cho N17 |
 | G2a: B09, B10, B12, N13, N14, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Chưa có bằng chứng xong ngày 05/12. D-104 giữ đủ phạm vi; hạn 27/11 và 05/12 của D-104 được thay bằng thứ tự gate (D-106). A05 xong trước sự kiện Test. B12 chờ `route_v1`/`aggregate_v1` của B09 |
 | B06 | Huy + Minh | **Đã nộp (D-105).** Data report `02-data-report.pdf` nộp Moodle 15/11/2026 16:54, đúng hạn; chưa chấm điểm |
 | N12 | Huy + Minh | Huy xác nhận môn học còn yêu cầu nộp báo cáo tiến độ 2 riêng hay đã gộp vào lần nộp cuối kỳ (D-106) |

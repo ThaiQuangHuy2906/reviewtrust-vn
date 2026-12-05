@@ -1,0 +1,18 @@
+version: neural_group_v1
+manifest: gcv3_product
+backbone: phobert
+learning_rate: 0.00002
+loss: L0
+seeds: [42, 13, 2026]
+kept_weights_seed: 42
+row_reference_dir: artifacts/week7/n03
+row_reference_summary_sha256: 00029689c68b34ce2f4f8a659750908f7aef1fb5f32ae2b1487c93a4487f5b41
+loss_study_dir: artifacts/week8/n04
+loss_study_summary_sha256: d0da81ee74b55f4aeae1637adf005d01f67559e4fe0501b11e72d92530bc9e3c
+max_epochs: 10
+batch_size: 16
+gradient_accumulation_steps: 1
+device: cuda
+backbones_config: configs/backbones.yaml
+segmenter_config: configs/text/segmenter.yaml
+local_files_only: false

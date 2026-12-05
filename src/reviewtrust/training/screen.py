@@ -221,9 +221,17 @@ def _write_result(path: Path, result: dict[str, Any]) -> None:
     _recover_result(path)
 
 
-def _remove_completed_checkpoints(job: Path, saved: dict[str, Any]) -> None:
-    """Retire this N03 fold's transient weights only after its logits are verified."""
+def _remove_completed_checkpoints(job: Path, saved: dict[str, Any], *, keep_best: bool = False) -> None:
+    """Retire this fold's transient weights only after its logits are verified.
+
+    With ``keep_best`` the verified ``best.safetensors`` stays (N05 keeps the
+    seed-42 ``gcv3_product`` fold models for N17 and the swap pairs, ML_SPEC 17.2).
+    """
     directory = job / "checkpoints"
+    if keep_best:
+        best = directory / "best.safetensors"
+        if directory.is_symlink() or best.is_symlink() or not best.is_file():
+            raise ValueError("The kept fold model is missing or is not a regular file.")
     if not directory.exists():
         return
     root = job.resolve()
@@ -239,8 +247,10 @@ def _remove_completed_checkpoints(job: Path, saved: dict[str, Any]) -> None:
     if best.exists() and sha256(best.read_bytes()).hexdigest() != saved["best_checkpoint_sha256"]:
         raise ValueError("N03 best checkpoint differs before cleanup.")
     for path in paths:
-        path.unlink()
-    directory.rmdir()
+        if not (keep_best and path.name == "best.safetensors"):
+            path.unlink()
+    if not keep_best:
+        directory.rmdir()
 
 
 def run_screen(

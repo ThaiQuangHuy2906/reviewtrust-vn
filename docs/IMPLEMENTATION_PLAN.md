@@ -791,6 +791,15 @@ Runner `training/loss_study.py` dùng lại L0 seed 42 của N03 (không fit l�
 
 `B*`, loss đã chọn, ba seed × 3 fold. Lưu **logit chưa hiệu chỉnh** OOF của **mọi** dòng Train (cần cho N17) và giữ trọng số ba mô hình fold seed 42.
 
+**Giao diện đã có:** `training/group_cv.py`, `configs/neural_group_v1.yaml`, `scripts/run_m4_group_cv.py`. Runner kiểm hash summary N03 (`cv3_row`, ba seed) và N04 (loss `L0`, D-103) trước khi đọc dữ liệu, chạy 9 fit theo thứ tự seed 42 → 13 → 2026, giữ `best.safetensors` của ba fold seed 42 kèm SHA-256 và xoá checkpoint của hai seed còn lại. Summary chỉ có số tổng hợp: bảng hai chế độ (mean ± SD, `ddof=1`) cho macro-F1, F1 SPAM-1 và SPAM-2, cùng chênh lệch row − group để mô tả; N05 không chọn gì. Không có lệnh in kế hoạch nào đọc dữ liệu.
+
+```powershell
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_m4_group_cv.py            # chỉ in kế hoạch
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_m4_group_cv.py --execute  # 9 fit, chạy tiếp được
+```
+
+Huy là người gán nhãn A05: không mở tệp dự đoán theo dòng trong `artifacts/n05/` trước khi A05 xong (AGENTS quy tắc 7).
+
 #### A05 · Gán nhãn tập test (bắt đầu sau tag `insight-freeze`) · SV1 + SV2 · TT (khớp sản phẩm: MT)
 
 302 review (lượt khía cạnh), loại sản phẩm của 30 sản phẩm, 604 mục khớp sản phẩm (trộn). Khoảng 5,5 giờ mỗi người; chia thành nhiều buổi, nghỉ sau mỗi 50 mục. Tính κ, thống nhất, lưu `test.adjudicated.jsonl` và tệp khớp sản phẩm đã thống nhất. **Không ai được nhìn kết quả mô hình trên tập này** cho đến sự kiện Test.

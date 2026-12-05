@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-12-05 (N05 runner)
+
+- Added `training/group_cv.py`, `configs/neural_group_v1.yaml` and `scripts/run_m4_group_cv.py` for N05 (M4 on `gcv3_product`, three seeds). The runner verifies the N03 and N04 summaries by hash before corpus access, keeps the seed-42 fold models with their SHA-256 for N17 and writes an aggregate-only row/group table. It selects nothing.
+- Added an optional `keep_best` flag to the checkpoint cleanup in `training/screen.py`; N03 and N04 behavior is unchanged.
+- Added CPU tests with synthetic data. No N05 corpus fit has run.
+- Recorded in PROJECT_STATUS that GitHub Actions has not run since PR #107 (account spending limit); evidence is local only.
+
 ## Unreleased — 2026-12-05 (one submission deadline, no weekly deadlines)
 
 - Added `docs/submission_checklist.md`: the only deadline (final submission, 12/12/2026 21:30), the five deliverables, the remaining tasks in gate order with owners and tiers, the rules that cannot be cut, the registered cut order and a final pre-submission check.
