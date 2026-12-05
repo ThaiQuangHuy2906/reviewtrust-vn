@@ -52,7 +52,7 @@ Chỉ sau tag `insight-freeze`:
 Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên làm song song với G2a được.
 
 - [x] N05 — M4 trên `gcv3_product`, ba seed; giữ trọng số fold seed 42 cho N17 · Huy · TT (xong 05/12, [số tổng hợp](../reproducibility/metrics/m4_group_cv.json))
-- [ ] N06 — cache cửa sổ mô tả · Huy · TT
+- [x] N06 — cache cửa sổ mô tả · Huy · TT (xong 05/12, [số tổng hợp](../reproducibility/metrics/description_cache.json))
 - [ ] N07 — M5 trên `B*`, hai chế độ CV · Huy · TT
 - [ ] N08 — đối chứng mô tả xáo và bootstrap theo cặp · Huy · TT
 - [ ] N17 — dự đoán OOF `gcv3_product` cho VietTrust-Eval và VietTrust-Anchor · Huy · TT

@@ -1,0 +1,32 @@
+# N18 teencode dictionary (ML_SPEC 11). Standard word -> teencode form, applied to each matching word.
+# Sources: the three examples of ML_SPEC 11 (ko, dc, wa) and candidates of
+# configs/text/informal_lexicon_v0.yaml (ViLexNorm train split, CC BY-NC-SA 4.0, D-37).
+# Huy chose the entries by hand on 2026-12-05 and kept all 25 proposed entries (D-37, D-109).
+# Any change after the freeze is a new version.
+version: teencode_v1
+entries:
+- {standard: không, teencode: ko}
+- {standard: được, teencode: dc}
+- {standard: quá, teencode: wa}
+- {standard: rồi, teencode: r}
+- {standard: vậy, teencode: z}
+- {standard: với, teencode: vs}
+- {standard: luôn, teencode: lun}
+- {standard: gì, teencode: j}
+- {standard: trước, teencode: trc}
+- {standard: cũng, teencode: cx}
+- {standard: làm, teencode: lm}
+- {standard: thôi, teencode: thui}
+- {standard: mình, teencode: mk}
+- {standard: nhiều, teencode: nhìu}
+- {standard: biết, teencode: bt}
+- {standard: muốn, teencode: mún}
+- {standard: nữa, teencode: nx}
+- {standard: mới, teencode: ms}
+- {standard: nói, teencode: ns}
+- {standard: người, teencode: ng}
+- {standard: đang, teencode: đag}
+- {standard: xong, teencode: xog}
+- {standard: nhưng, teencode: nhg}
+- {standard: phải, teencode: pải}
+- {standard: siêu, teencode: siu}

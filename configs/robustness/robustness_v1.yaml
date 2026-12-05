@@ -1,0 +1,10 @@
+version: robustness_v1
+status: proposed
+seed: 2031
+word_rate: 0.1
+repeat_extra: 2
+punctuation_rate: 0.1
+teencode_dictionary: teencode_v1.yaml
+teencode_dictionary_sha256: 680287f28d909cdd8ac434564e4ec877d0747ad6b05001153414a793aebb069f
+spot_check_seed: 2032
+spot_check_size: 50
