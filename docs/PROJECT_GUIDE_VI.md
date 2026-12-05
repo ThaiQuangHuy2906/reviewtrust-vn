@@ -7,7 +7,7 @@
 **Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Dành cho:** mọi thành viên.
 
 [PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái có bằng chứng;
-[IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) giữ lịch theo người.
+[IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) giữ thứ tự việc theo người; [checklist nộp bài](submission_checklist.md) giữ hạn nộp duy nhất.
 Các sơ đồ dưới đây mô tả thiết kế. Huy dùng [hướng dẫn Week 7](WEEK7_HUY_VI.md)
 cho D07/N03; không suy ra task đã xong từ mô tả kiến trúc.
 
@@ -126,7 +126,7 @@ flowchart LR
     K --> L
 ```
 
-**Ứng dụng web được làm từ tuần 5:** tuần 6 có bản chạy thử trang Kiểm tra một review với M1 (G1), tuần 8 có trang Phân tích sản phẩm với M1 + I0 (G2a); sau đó thay bằng mô hình tốt nhất (PROJECT_SPEC §10).
+**Ứng dụng web được làm song song với nghiên cứu:** G1 có bản chạy thử trang Kiểm tra một review với M1, G2a có trang Phân tích sản phẩm với M1 + I0; sau đó thay bằng mô hình tốt nhất (PROJECT_SPEC §10).
 
 ---
 
@@ -134,17 +134,17 @@ flowchart LR
 
 Mỗi giai đoạn có: mục tiêu → việc làm → đầu ra → "xong khi". Danh sách việc chi tiết có mã số nằm trong [ROADMAP](ROADMAP.md).
 
-Các giai đoạn ở đây trùng với các mốc của ROADMAP (giai đoạn 1 là Mốc 1, giai đoạn 2b là Mốc 2b, …). Gán nhãn (Mốc 1b) chạy song song từ tuần 4 đến tuần 11. Bảng việc theo giai đoạn và theo người: [ROADMAP — Bảng giai đoạn và phân công](ROADMAP.md#bảng-giai-đoạn-và-phân-công).
+Các giai đoạn ở đây trùng với các mốc của ROADMAP (giai đoạn 1 là Mốc 1, giai đoạn 2b là Mốc 2b, …). Gán nhãn (Mốc 1b) chạy song song: tập dev trước G2a, tập test sau G2a. Dự án không có hạn theo tuần; hạn duy nhất là lần nộp cuối kỳ trong [checklist nộp bài](submission_checklist.md) (D-106). Bảng việc theo giai đoạn và theo người: [ROADMAP — Bảng giai đoạn và phân công](ROADMAP.md#bảng-giai-đoạn-và-phân-công).
 
-### Giai đoạn 0 — Đề cương (tuần 3, 12–17/10)
+### Giai đoạn 0 — Đề cương
 
 - **Mục tiêu:** thầy duyệt đề tài.
 - **Đầu ra:** `docs/proposal/VietTrust_Proposal.pdf` (và bản tiếng Anh; đã hoàn chỉnh, gồm thông tin nhóm — xem [proposal/README](proposal/README.md)).
 - **Xong khi:** đã nộp và nhận phản hồi.
 
-### Giai đoạn 1 — Dữ liệu (G0, tuần 4–5, 19/10–31/10)
+### Giai đoạn 1 — Dữ liệu (G0)
 
-Thời gian trong tiêu đề là lịch ban đầu. Lịch hiện hành chuyển D06 và A03 sang Week 6, D07 sang Week 6 hoặc Week 7; G0 được kiểm khi đủ điều kiện trong PROJECT_SPEC §10.
+Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện trong PROJECT_SPEC §10.
 
 Bốn manifest đã đóng băng. Khi kiểm lại hoặc dùng máy mới, theo [data/README bước 4](../data/README.md); chỉ tái lập vào thư mục tạm và không ghi đè bản gốc.
 
@@ -153,19 +153,19 @@ Bốn manifest đã đóng băng. Khi kiểm lại hoặc dùng máy mới, theo
 - **Song song:** thống nhất [hướng dẫn gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md) (A01), làm công cụ gán nhãn che nhãn spam, vòng hiệu chỉnh 50 bình luận, gán nhãn tập dev của VietTrust-Eval.
 - **Xong khi:** số liệu khớp DATA_SPEC; fold đã chốt và ghi hash vào `reproducibility/`.
 
-### Giai đoạn 2 — Baseline và web đầu tiên (G1, tuần 5–6, báo cáo tiến độ 1 tuần 02–07/11)
+### Giai đoạn 2 — Baseline và web đầu tiên (G1, báo cáo tiến độ 1)
 
 - **Mục tiêu:** có kết quả thật đầu tiên và một ứng dụng chạy được.
 - **Việc làm:** tiền xử lý `project_light_v2` (D-38) + tách từ VnCoreNLP; M0, M1, M1w, M2, M2w, M3 trên `cv5_row` và `gcv5_product`; chọn `C` theo quy tắc; M1c; đo thời gian một epoch của ba xương sống trên Kaggle; IB và I0 trên UIT-ViSD4SA Dev; FastAPI + trang Kiểm tra một review với M1, triển khai thử lên Azure Container Apps (B11, D-93); kiểm tra điều khoản của sàn cho VietTrust-Live (đã xong 23/10/2026, D10); viết test cho metric và API.
 - **Đầu ra:** bảng kết quả baseline, ứng dụng chạy local, **báo cáo tiến độ 1**.
 - **Xong khi:** CI xanh, trang Kiểm tra một review chạy, bảng baseline có đủ F1 từng lớp.
 
-### Giai đoạn 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a, tuần 7–8, chốt trước 21/11)
+### Giai đoạn 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a)
 
 - **Việc làm:** I1; I2 so ba xương sống trên UIT-ViSD4SA Dev; chọn ReviewInsight chạy thật trên VietTrust-Eval dev; module định tuyến, MatchGate và tổng hợp với fixture G1–G14, A1–A5; trang Phân tích sản phẩm (M1 + I0); **chốt G2a** (tag `insight-freeze`).
 - **Xong khi:** ứng dụng trả báo cáo cho một sản phẩm mẫu; tag `insight-freeze` có commit hash. Từ đây được gán nhãn tập test VietTrust-Eval.
 
-### Giai đoạn 3 — Mô hình neural ReviewGuard (tuần 6–10, báo cáo tiến độ 2 tuần 30/11–05/12)
+### Giai đoạn 3 — Mô hình neural ReviewGuard (G2, báo cáo tiến độ 2)
 
 - **Mục tiêu:** trả lời RQ2 và RQ1 bằng bằng chứng CV.
 - **Việc làm (CUDA trên Kaggle hoặc local):** đo thời gian một epoch trên GPU sẽ chạy; **vòng chọn xương sống**: PhoBERT-base, ViSoBERT, BamiBERT × 3 learning rate trên `cv3_row` → chọn `B*`; M4 trên `B*` chạy seed 13 và 2026 → thử loss L1, L2; M4 trên `gcv3_product`; M5 trên `B*` chọn learning rate riêng, chạy cả hai cách chia và đối chứng mô tả xáo (bắt buộc, không bao giờ cắt); I2 làm ở giai đoạn 2b. Theo đúng ngân sách 86 + 11 = 97 lần huấn luyện (mức Mục tiêu; mức Tối thiểu 80, chưa tính I2) và thứ tự cắt giảm ([ML_SPEC §7.5](ML_SPEC.md#75-run-budget), [§16.7](ML_SPEC.md#167-budget)).
@@ -173,20 +173,20 @@ Bốn manifest đã đóng băng. Khi kiểm lại hoặc dùng máy mới, theo
 - **Đầu ra:** bảng CV hai chế độ kèm khoảng tin cậy bootstrap, kết quả loss study, **báo cáo tiến độ 2**, bản ghi **chốt thiết kế (G2)** kèm commit hash.
 - **Xong khi:** mọi thứ trong danh sách freeze của ML_SPEC §9 đã ghi lại.
 
-### Giai đoạn 4 — Hiệu chỉnh và Test (G3–G4, tuần 11, 07–12/12)
+### Giai đoạn 4 — Hiệu chỉnh và Test (G3–G4)
 
 - **Mục tiêu:** con số cuối cùng, trung thực.
-- **Việc làm:** (tập test VietTrust-Eval đã gán ở tuần 8–10, sau G2a); gán nhãn spam VietTrust-Live cùng VietTrust-Anchor; huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho mọi tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live); đánh giá end-to-end P0/P_rand/P1/P*, P1+R và MatchGate (RQ5, việc E08–E09); bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
+- **Việc làm:** (tập test VietTrust-Eval đã gán sau G2a); gán nhãn spam VietTrust-Live cùng VietTrust-Anchor; huấn luyện lại trên toàn bộ Train với số epoch đã chốt; chạy Dev một lần → học nhiệt độ `T`; chạy **Test đúng một lần** cho mọi tập Test (ViSpamReviews, UIT-ViSD4SA, VietTrust-Eval test, VietTrust-Live); đánh giá end-to-end P0/P_rand/P1/P*, P1+R và MatchGate (RQ5, việc E08–E09); bootstrap theo cụm sản phẩm; phân tích lỗi; robustness (bỏ dấu, teencode…).
 - **Xong khi:** dự đoán Test đã lưu; mọi bảng trong báo cáo được sinh từ file đó.
 
-### Giai đoạn 5 — Đóng gói và triển khai (tuần dự trữ 12, 14–19/12; cổng G5 qua ở tuần 13–14 sau khi đã diễn tập demo)
+### Giai đoạn 5 — Đóng gói và triển khai (chuẩn bị G5; G5 qua sau khi đã diễn tập demo)
 
 - **Việc làm:** tạo bundle (`safetensors` + ReviewInsight + `aggregation.json` + tokenizer + segmenter + `calibration.json` + `manifest.json`); hoàn thiện dashboard; Docker (Python 3.11 + Java); deploy Azure Container Apps; đo p50/p95 (cả báo cáo 50 review), thời gian khởi động; quét dữ liệu/secret; quay video demo dự phòng.
 - **Xong khi:** `bundle_id` trên web trùng với bundle trong báo cáo; checklist SYSTEM_SPEC §10 đã tick hết.
 
-### Giai đoạn 6 — Báo cáo, slide, bảo vệ (tuần 13–14, 21/12/2026–02/01/2027; ngày cụ thể theo giảng viên)
+### Giai đoạn 6 — Báo cáo, slide, nộp và bảo vệ (G5)
 
-- Theo dàn ý, checklist và câu hỏi phản biện trong [DELIVERABLES](DELIVERABLES.md).
+- Theo dàn ý, checklist và câu hỏi phản biện trong [DELIVERABLES](DELIVERABLES.md). Nộp đủ năm sản phẩm trước hạn trong [checklist nộp bài](submission_checklist.md).
 
 ---
 
@@ -318,6 +318,6 @@ Ai làm phần nào thì người kia nên review pull request của phần đó
 
 **Thu thập review mới có vi phạm gì không?** Nhóm đã kiểm tra điều khoản và `robots.txt` trước khi gửi yêu cầu (DATA_SPEC §15.2; D10, 23/10/2026): Tiki cho phép có điều kiện (tối đa 20 sản phẩm, 300 review), Shopee không. VietTrust-Live đã thu 215 review; bỏ tên và mã người dùng ngay khi nhận, không đưa lên GitHub, không hiện trên web công khai. Kho Extra không nhãn là việc khác (D-40 đến D-45) và không bao giờ là tập kiểm tra.
 
-**Có cần làm UI đẹp trước không?** Không. Làm cho chạy đúng trước (tuần 6), làm đẹp sau khi có mô hình cuối.
+**Có cần làm UI đẹp trước không?** Không. Làm cho chạy đúng trước (G1), làm đẹp sau khi có mô hình cuối.
 
 **Repo nên để public hay private?** Nên để **private** trong lúc làm: thư mục `docs/course/` chứa đề bài của giảng viên và dữ liệu chỉ dùng cho nghiên cứu. Khi công khai, bỏ đề bài nếu giảng viên không đồng ý và kiểm tra lại không có dữ liệu.

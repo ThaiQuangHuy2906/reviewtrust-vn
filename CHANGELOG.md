@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 2026-12-05 (one submission deadline, no weekly deadlines)
+
+- Added `docs/submission_checklist.md`: the only deadline (final submission, 12/12/2026 21:30), the five deliverables, the remaining tasks in gate order with owners and tiers, the rules that cannot be cut, the registered cut order and a final pre-submission check.
+- Removed weekly deadlines and future week dates from PROJECT_SPEC §10, ROADMAP, IMPLEMENTATION_PLAN, PROJECT_GUIDE_VI, ML_SPEC §9, DATA_SPEC §14.3 and DELIVERABLES (D-106). Gate order, owners, scope tiers and protocol rules are unchanged. Completed dates stay as history.
+- Replaced the "move the Test event to week 12" fallback: the default is to wait for A05 before the single Test event. Running it without complete A05 is a recorded last resort that loses Minimum-tier items and is reported as a failure.
+- Removed week numbers from the annotation guideline (version 3.3.0 and its rules unchanged).
+- Recorded the open question about a separate progress report 2 (N12).
+
 ## Unreleased — 2026-11-21 (N04 result, G0/G1, G2a delay, course submissions)
 
 - Recorded the N04 loss study (D-103): L1 and L2 are both below L0, so L0 stays. Added aggregate evidence in `reproducibility/metrics/loss_study.json`.

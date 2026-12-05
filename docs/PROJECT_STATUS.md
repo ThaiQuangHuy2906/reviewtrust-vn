@@ -1,11 +1,13 @@
 # Trạng thái triển khai VietTrust
 
-**Hợp đồng:** 4.2.0 · **Đối chiếu:** 21/11/2026 · **Bàn giao Git:** mục 2.
+**Hợp đồng:** 4.2.0 · **Đối chiếu:** 05/12/2026 · **Bàn giao Git:** mục 2.
 
 Ngày 21/11, Huy báo nhóm đã nghiệm thu G1. N03 đã chạy đủ 39 fit trên laptop và
 chọn **B\* = PhoBERT-base, learning rate 2e-5, `SD_L0` = 0,011028** (D-101).
-N04 giữ L0 (D-103); Minh xác nhận G0/G1 ngày 21/11. G2a lùi tới 27/11, giữ đủ phạm vi (D-104).
-Bước tiếp theo của Huy là N05 theo [ROADMAP](ROADMAP.md).
+N04 giữ L0 (D-103); Minh xác nhận G0/G1 ngày 21/11. G2a giữ đủ phạm vi (D-104).
+**Hạn nộp cuối kỳ: 12/12/2026 21:30, đủ năm sản phẩm.** Dự án không còn hạn theo tuần (D-106);
+việc còn lại theo thứ tự gate ở [checklist nộp bài](submission_checklist.md).
+Từ 21/11 tới 05/12 repo không ghi thêm kết quả mới. Bước tiếp theo của Huy là N05 theo [ROADMAP](ROADMAP.md).
 Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMAP giữ phân công và
 điều kiện hoàn thành, hồ sơ có ngày giữ bằng chứng tại thời điểm kiểm.
 
@@ -60,9 +62,10 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 | G0 | Huy + Minh | **Đã nghiệm thu 21/11 (D-103).** Minh xác nhận trong chat nhóm; [bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) |
 | B11 và G1 | Minh; Huy + Minh nghiệm thu | Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; web Azure và `/readyz` trả 200 cùng ngày (D-101). Xác nhận riêng của Minh chưa lưu trong repo. Theo dõi tín dụng Azure theo [hồ sơ thử](../reproducibility/release.md) |
 | N05 | Huy | Bước tiếp sau N04. M4 (PhoBERT-base, 2e-5, L0) trên `gcv3_product`, ba seed; giữ trọng số ba fold seed 42 cho N17 |
-| G2a: B09, B12, N13, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | D-104: lùi G2a tới 27/11, giữ đủ phạm vi; A05 xong trước 05/12. B12 chờ `route_v1`/`aggregate_v1` của B09 |
+| G2a: B09, B10, B12, N13, N14, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Chưa có bằng chứng xong ngày 05/12. D-104 giữ đủ phạm vi; hạn 27/11 và 05/12 của D-104 được thay bằng thứ tự gate (D-106). A05 xong trước sự kiện Test. B12 chờ `route_v1`/`aggregate_v1` của B09 |
 | B06 | Huy + Minh | **Đã nộp (D-105).** Data report `02-data-report.pdf` nộp Moodle 15/11/2026 16:54, đúng hạn; chưa chấm điểm |
-| N14 và các việc sau | Theo ROADMAP | Thực hiện theo phụ thuộc/gate đã đăng ký |
+| N12 | Huy + Minh | Huy xác nhận môn học còn yêu cầu nộp báo cáo tiến độ 2 riêng hay đã gộp vào lần nộp cuối kỳ (D-106) |
+| Các việc sau G2a | Theo ROADMAP | Thực hiện theo thứ tự gate ở [checklist nộp bài](submission_checklist.md); nộp trước 12/12/2026 21:30 |
 
 G2a, G2, G3, G4 và G5 chưa đóng. D-84–D-86 và D-101 không đọc nhãn ViSpamReviews
 Dev/Test hoặc UIT Test. D-85 dùng đầu vào tổng hợp; D-86 dùng ViSpamReviews Train và UIT
@@ -74,7 +77,7 @@ Train/Dev cho N02 theo hợp đồng; D-101 chỉ dùng ViSpamReviews Train. Ch�
 - [Chạy checker C_none trên máy cá nhân](MINH_C_NONE_HANDOFF_VI.md#2-minh-kiểm-local-trước).
 - [Tiền xử lý và cache](PREPROCESSING_VI.md); [Kaggle](KAGGLE_SETUP_VI.md); [GPU laptop](LOCAL_GPU_VI.md).
 - [Label Studio](annotation/CHAY_LABEL_STUDIO_VI.md), [export/import](annotation/CONG_CU_GAN_NHAN.md), [quy tắc gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md).
-- [Phân công](ROADMAP.md), [lịch theo người](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần), [quy trình cộng tác](../CONTRIBUTING.md#2-nhánh-và-commit).
+- [Checklist nộp bài](submission_checklist.md), [phân công](ROADMAP.md), [thứ tự việc theo người](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần), [quy trình cộng tác](../CONTRIBUTING.md#2-nhánh-và-commit).
 - [Chỉ mục bằng chứng](../reproducibility/README.md) và [sổ quyết định](../reproducibility/decisions.md).
 
 Snapshot cũ, báo cáo có ngày, đề cương đã phát hành và quyết định cũ mô tả đúng

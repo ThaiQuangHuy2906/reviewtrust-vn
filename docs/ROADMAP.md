@@ -2,12 +2,12 @@
 
 **Cập nhật Goal 4 ngày 14/11/2026:** B04 có merge PR #94 trong checkout. Minh xác nhận QA B05 local; B11 đã qua build/run Docker Linux với model thật. [Hồ sơ thử](../reproducibility/release.md) ghi Azure Container Apps đã deploy theo D-93; HTTP/model thật qua, spending limit bật và cảnh báo 10 USD/tháng đã xác minh; không đóng gate nhóm.
 
-**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 21/11/2026.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 05/12/2026.
 
 Tài liệu này giữ mã việc, phân công, mức và điều kiện hoàn thành. Trạng thái kèm
 bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm ở
 [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md). [Hướng dẫn Week 7](WEEK7_HUY_VI.md)
-giữ cách chạy D07 và N03. Ngày 21/11, nhóm đã nghiệm thu G0/G1 (D-101, D-103); N03 chọn B\* = PhoBERT-base; N04 giữ L0 (D-103); G2a lùi tới 27/11 (D-104).
+giữ cách chạy D07 và N03. Ngày 21/11, nhóm đã nghiệm thu G0/G1 (D-101, D-103); N03 chọn B\* = PhoBERT-base; N04 giữ L0 (D-103). Từ 05/12/2026, dự án không còn hạn theo tuần; hạn duy nhất là lần nộp cuối kỳ trong [checklist nộp bài](submission_checklist.md) (D-106).
 
 [Data report](reports/data_report/README.md) có bản LaTeX/PDF tiếng Anh riêng theo đề
 `docs/course/ml-data.pdf`; PDF và ZIP nằm ngay trong `docs/reports/data_report/`. D-97 cập nhật bố cục. Ngày 15/11, D-98 làm rõ cách hai người cùng rà nội dung và chốt nhãn, diễn giải agreement và cách đọc biểu đồ. D-99 sửa cách mô tả κ và thêm bảng agreement trước thống nhất. D-100 rút chi tiết κ xuống chú thích và gom phần trình bày n-gram, giữ cỡ chữ và kích thước hình. README báo cáo dẫn hồ sơ kiểm local. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
@@ -22,23 +22,23 @@ Cột **Mức** theo [PROJECT_SPEC §5](PROJECT_SPEC.md#5-scope): **TT** = Tối
 Quy trình cộng tác theo [CONTRIBUTING](../CONTRIBUTING.md#2-nhánh-và-commit): issue,
 GitHub Project và quản trị required checks đều không phải điều kiện hoàn thành task.
 
-Lịch tuần theo kế hoạch năm học 2026–2027 của Khoa (tuần 1 bắt đầu 28/09/2026; tuần 12 là tuần dự trữ; tuần 13–14 là đợt thi, nộp cuối kỳ dự kiến trong khoảng này — xác nhận với thầy). Ba nhánh chạy song song từ tuần 4: **ReviewGuard** (SV1), **ReviewInsight + quy tắc + gán nhãn** (SV2, cả hai cùng gán), **ứng dụng** (SV2, từ tuần 5).
+Dự án không có hạn theo tuần (D-106). Hạn duy nhất là lần nộp cuối kỳ, ghi ở [checklist nộp bài](submission_checklist.md). Thứ tự bắt buộc là thứ tự gate bên dưới; trong cùng một gate, làm việc nào trước cũng được. Ngày ghi trong các ô đã xong là ngày hoàn thành, không phải hạn. Ba nhánh chạy song song: **ReviewGuard** (SV1), **ReviewInsight + quy tắc + gán nhãn** (SV2, cả hai cùng gán), **ứng dụng** (SV2).
 
 ## Bảng giai đoạn và phân công
 
-Bảng này gom các việc theo giai đoạn và theo người làm, để dễ theo dõi. Trạng thái và điều kiện xong của từng việc vẫn ghi ở các bảng mốc bên dưới. Lịch làm việc theo tuần của từng người nằm ở cuối [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
+Bảng này gom các việc theo giai đoạn và theo người làm, để dễ theo dõi. Trạng thái và điều kiện xong của từng việc vẫn ghi ở các bảng mốc bên dưới. Thứ tự việc của từng người nằm ở cuối [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
 
-| Giai đoạn | Tuần theo lịch | Mốc kiểm tra | Huy (SV1) | Minh (SV2) | Hai người cùng làm |
-|---|---|---|---|---|---|
-| 0. Đề cương | 3 | — | — | — | T00 |
-| 1. Dữ liệu và khung repo | 4–6; D07 có thể sang 7 | G0, kiểm ở tuần 6 | D01, D03, D04, D06, D07, D13, D14 | D02, D05, D08, D09, D10 | — |
-| 1b. Gán nhãn (song song) | 4–11 | — | — | A02 | A01, A03, A04, A05, A06 |
-| 2. Baseline và web đầu tiên | 5–6 | G1 và báo cáo tiến độ 1, tuần 6 | B01, B02, B03 | B04, B05, B07, B08, B11 | B06 |
-| 2b. Quy tắc, ReviewInsight, báo cáo sản phẩm | 7–8 | G2a, trước 21/11 | — | B09, B10, N13, N14, N15, N19, D11 | B12, N20 |
-| 3. Mô hình neural ReviewGuard | 6–10 | G2 và báo cáo tiến độ 2, tuần 10 | N01, N02, N03, N04, N05, N06, N07, N08, N09, N16, N17, N18 | — | N10, N11, N12 |
-| 4. Hiệu chỉnh và Test | 11 | G3, G4 | E01, E02, E03, E04, E05 | E07, E09 | E06, E08 |
-| 5. Đóng gói và triển khai | 12 (tuần dự trữ) | Chuẩn bị G5 | R06 | R01, R02, R03, R04, R05, R08, R09, R10 | R07 |
-| 6. Báo cáo và bảo vệ | 13–14 | G5 | — | — | W01, W02, W03, W04 |
+| Giai đoạn | Mốc kiểm tra | Huy (SV1) | Minh (SV2) | Hai người cùng làm |
+|---|---|---|---|---|
+| 0. Đề cương | — | — | — | T00 |
+| 1. Dữ liệu và khung repo | G0 | D01, D03, D04, D06, D07, D13, D14 | D02, D05, D08, D09, D10 | — |
+| 1b. Gán nhãn (song song) | Dev trước G2a; test sau G2a | — | A02 | A01, A03, A04, A05, A06 |
+| 2. Baseline và web đầu tiên | G1 và báo cáo tiến độ 1 | B01, B02, B03 | B04, B05, B07, B08, B11 | B06 |
+| 2b. Quy tắc, ReviewInsight, báo cáo sản phẩm | G2a | — | B09, B10, N13, N14, N15, N19, D11 | B12, N20 |
+| 3. Mô hình neural ReviewGuard | G2 | N01, N02, N03, N04, N05, N06, N07, N08, N09, N16, N17, N18 | — | N10, N11, N12 |
+| 4. Hiệu chỉnh và Test | G3, G4 | E01, E02, E03, E04, E05 | E07, E09 | E06, E08 |
+| 5. Đóng gói và triển khai | Chuẩn bị G5 | R06 | R01, R02, R03, R04, R05, R08, R09, R10 | R07 |
+| 6. Báo cáo, nộp và bảo vệ | G5; nộp trước hạn trong checklist nộp bài | — | — | W01, W02, W03, W04 |
 
 Ý nghĩa các mốc kiểm tra ([PROJECT_SPEC §10](PROJECT_SPEC.md#10-milestones-and-gates)). Mốc chưa đạt thì chưa được bắt đầu giai đoạn sau:
 
@@ -49,15 +49,15 @@ Bảng này gom các việc theo giai đoạn và theo người làm, để dễ
 - **G3, G4:** hiệu chỉnh nhiệt độ trên Dev một lần, rồi chấm mọi tập Test đúng một lần.
 - **G5:** bundle triển khai trùng bundle đã đánh giá; nộp đủ năm sản phẩm.
 
-## Mốc 0 — Đề cương (tuần 3, 12–17/10)
+## Mốc 0 — Đề cương
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | T00 | Đề cương VietTrust (tiếng Việt + tiếng Anh) trong `docs/proposal/` — **đã xong 18/10/2026** | SV1+SV2 | TT | PDF dưới 10 trang |
 
-## Mốc 1 — Dữ liệu (G0, tuần 4–5, 19/10–31/10)
+## Mốc 1 — Dữ liệu (G0)
 
-Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D06 thực hiện ở Week 6 và D07 có thể sang Week 7; lịch theo người ở IMPLEMENTATION_PLAN mục 9.2 điều khiển thời điểm thực hiện. Chỉ đóng G0 khi đủ điều kiện của PROJECT_SPEC §10.
+Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PROJECT_SPEC §10.
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | D13 | **Đã xong 23/10/2026 (D-31).** Sinh manifest VietTrust-Anchor (`--anchor-manifest`): 167 dòng Train cùng danh mục, ngoài 40 sản phẩm VietTrust-Eval, phân tầng theo nhãn gốc (DATA_SPEC §16); riêng tư, kiểm hash | SV1 | MT | Hash khớp DATA_SPEC §16.2 |
 | D14 | **Đã chạy 24–25/10/2026 theo yêu cầu của nhóm (D-40 đến D-44).** VietTrust-Extra v1: kho phát triển **không nhãn** từ Tiki (151 sản phẩm / 3.792 review), Thế Giới Di Động (394 / 5.768), Hoàng Hà Mobile (428 / 11.166) bằng `scripts/extra_pool.py` (mã thu thập đã lưu trữ); Shopee, Lazada, FPT Shop, CellphoneS không thu (lý do trong D-40, D-41); audit chồng lấn; từ D-45 chạy theo config, không cần commit hay ghi quyết định trước; lô 100 ứng viên gán nhãn mỗi nguồn (nhãn trống). Không bao giờ là Dev/Test/holdout; dùng huấn luyện chờ D-39 | SV1 | MR | Facts `reproducibility/*_EXTRA_V1_FACTS.json`; dataset card B4–B6 |
 
-## Mốc 1b — Gán nhãn (dev tuần 4–7; test tuần 8–10 sau G2a)
+## Mốc 1b — Gán nhãn (dev trước G2a; test sau G2a)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -82,10 +82,10 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | A02 | **Hoàn thành kiểm local (30/10/2026).** Minh đã gán năm câu tự viết trên UI rồi nhập lại thành công; emoji/NFD/hai cặp/câu rỗng và 42 test local đều qua. D-55 khai báo đơn vị offset tường minh; kiểm CI hiện hành ở PR `feature/local-annotation-workflow` trước khi merge bản sửa. Bộ lọc và gate test/Live đã kiểm. Xem [hướng dẫn chạy](annotation/CONG_CU_GAN_NHAN.md) và `reproducibility/week4/annotation_smoke.json`. Chưa gán nhãn corpus thật | SV2 | TT | Xuất JSON nhãn + span, không có văn bản trong Git; test bộ lọc |
 | A03 | **Hoàn tất 07/11/2026; Huy xác nhận đã thảo luận khác biệt.** Hai bộ nhãn đủ 50 câu đúng mẫu. [Agreement](../reproducibility/agreement.md): SV1 0,883721; SV2 0,827815 với nhãn UIT, đều đạt 0,7; không cần vòng hai | SV1+SV2 | TT | Pair F1 với nhãn gốc ≥ 0,7 (hoặc đã làm lại một vòng); số này là mốc tham chiếu của người cho RQ4 |
 | A04 | **Hoàn tất 14/11/2026 (D-95): Huy xác nhận hai người thống nhất bộ SV1; đã kiểm và lưu riêng 84/168/10 bản ghi adjudicated. Agreement trước thống nhất giữ nguyên, κ match = 0,555351.** Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất. Bắt đầu Week 6, hoàn tất Week 7 | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
-| A05 | **Sau tag `insight-freeze` (G2a)**: tập **test** — lượt khía cạnh 302 review + loại 30 sản phẩm; lượt khớp sản phẩm 604 mục; tính κ, thống nhất | SV1+SV2 | TT (khớp sản phẩm: MT) | κ test trong `agreement.md`; xong trước tuần 11 |
+| A05 | **Sau tag `insight-freeze` (G2a)**: tập **test** — lượt khía cạnh 302 review + loại 30 sản phẩm; lượt khớp sản phẩm 604 mục; tính κ, thống nhất | SV1+SV2 | TT (khớp sản phẩm: MT) | κ test trong `agreement.md`; xong trước sự kiện Test (E03–E09) |
 | A06 | **Sau tag `design-freeze` (G2)**: gán nhãn spam VietTrust-Live (≤ 300 review) trộn chung một lượt với 167 dòng VietTrust-Anchor (DATA_SPEC §16), tính κ, thống nhất | SV1+SV2 | MT | κ trong `agreement.md` |
 
-## Mốc 2 — Baseline và web đầu tiên (G1, tuần 5–6; báo cáo tiến độ 1 tuần 6, 02–07/11)
+## Mốc 2 — Baseline và web đầu tiên (G1; báo cáo tiến độ 1)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | B08 | **Đã merge qua PR #90 ngày 09/11/2026.** TF-IDF + 30 LR; C=2, τ=0,3; Dev micro-F1 0,711554. [Bảng kết quả](../reproducibility/metrics/insight_dev.json) | SV2 | TT | Bảng pair/aspect F1, chín cấu hình, Train-only và convergence đã kiểm |
 | B06 | **Đã nộp 15/11/2026 (D-105).** Báo cáo tiến độ 1 của môn học là Data report: `02-data-report.pdf` trên Moodle. Bản nháp `progress/PROGRESS_WEEK6_VI.md` chỉ là hồ sơ nội bộ | SV1+SV2 | TT | Đã nộp |
 
-## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a, tuần 7–8; D-104 lùi tới 27/11, giữ đủ phạm vi)
+## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a; D-104 giữ đủ phạm vi)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -109,11 +109,11 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | N14 | Mệnh đề bằng chứng (ML_SPEC §16.4) cho IB, I0–I2, evidence hit trên UIT Dev theo số mệnh đề | SV2 | TT | Bảng hit rate |
 | N15 | Chọn ReviewInsight runtime trên VietTrust-Eval dev (ML_SPEC §16.6) | SV2 | TT | Ghi vào `decisions.md` |
 | N19 | Danh sách loại sản phẩm `configs/relevance/product_types_v1.yaml` (từ tên sản phẩm Train ngoài tập test, rà trên 5 sản phẩm dev đầu); quy tắc runtime của MatchGate trên 5 sản phẩm dev sau (ML_SPEC §17.7) | SV2 | MT | Có hash; `active`/`display_only` ghi vào `decisions.md` |
-| D11 | **Đã xong 23/10/2026: 16 sản phẩm Tiki, 178 review (DATA_SPEC §15.6); bổ sung 24/10/2026: v2 rỗng theo luật, v3 4 sản phẩm, 37 review (DATA_SPEC §15.7, D-33, D-34).** Nếu được phép: script thu thập VietTrust-Live (20 sản phẩm × tối đa 15 review mới nhất), bỏ dữ liệu cá nhân ngay khi nhận, che số điện thoại/email/link, ghi `reproducibility/LIVE_FACTS.json` (chỉ số đếm và hash) | SV2 | MT | Tệp riêng tư + hash; không có văn bản trong Git; xong trước tuần 10 |
+| D11 | **Đã xong 23/10/2026: 16 sản phẩm Tiki, 178 review (DATA_SPEC §15.6); bổ sung 24/10/2026: v2 rỗng theo luật, v3 4 sản phẩm, 37 review (DATA_SPEC §15.7, D-33, D-34).** Nếu được phép: script thu thập VietTrust-Live (20 sản phẩm × tối đa 15 review mới nhất), bỏ dữ liệu cá nhân ngay khi nhận, che số điện thoại/email/link, ghi `reproducibility/LIVE_FACTS.json` (chỉ số đếm và hash) | SV2 | MT | Tệp riêng tư + hash; không có văn bản trong Git |
 | B12 | `src/reviewtrust/evaluation/endtoend.py`: chính sách P0, P_rand, P1, P*, P1+R, P1+R* và biến thể gold, tham chiếu `C*`, `C*_rel`, metric nhận định và MatchGate (ML_SPEC §17); test trên dữ liệu giả — phải xong **trước** G2a vì G2a chốt cả phần này | SV1+SV2 | TT (MatchGate: MT) | Test xanh; có trong danh sách chốt G2a |
 | N20 | **Chốt G2a**: ReviewInsight, lexicon, mệnh đề, `routing_v1`, `relevance_v1` + danh sách loại, `aggregate_v1`, chính sách và độ đo end-to-end (ML_SPEC §9); commit hash | SV1+SV2 | TT | Tag `insight-freeze` trên Git |
 
-## Mốc 3 — Mô hình neural ReviewGuard (tuần 6–10; báo cáo tiến độ 2 tuần 10, 30/11–05/12)
+## Mốc 3 — Mô hình neural ReviewGuard (G2)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -131,9 +131,9 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | N09 | R1: công thức tác giả, 3 seed | SV1 | MR | Cấu hình và log sẵn sàng cho Test |
 | N16 | Probe độ nhạy ngữ cảnh của M5 (ML_SPEC §17.5); ba đối chứng M5 còn lại | SV1 | MR | Bảng chẩn đoán |
 | N11 | **Chốt thiết kế G2**: danh sách ReviewGuard của ML_SPEC §9, commit hash | SV1+SV2 | TT | Tag `design-freeze` trên Git |
-| N12 | Báo cáo tiến độ 2 | SV1+SV2 | TT | Đã nộp |
+| N12 | Báo cáo tiến độ 2. Huy xác nhận môn học còn yêu cầu nộp riêng hay đã gộp vào lần nộp cuối kỳ (D-106) | SV1+SV2 | TT | Đã nộp, hoặc đã ghi rõ không cần nộp riêng |
 
-## Mốc 4 — Hiệu chỉnh và Test (G3–G4, tuần 11, 07–12/12)
+## Mốc 4 — Hiệu chỉnh và Test (G3–G4)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -147,7 +147,7 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | E05 | Chạy robustness đã đóng băng ở N18 trên Test | SV1 | MT | Bảng robustness |
 | E06 | Phân tích lỗi theo lớp/nền tảng/danh mục/độ dài; lỗi khía cạnh; nhận định không được hỗ trợ | SV1+SV2 | TT | Mục phân tích lỗi trong báo cáo |
 
-## Mốc 5 — Đóng gói và triển khai (tuần dự trữ 12, 14–19/12; cổng G5 qua ở tuần 13–14 sau khi đã diễn tập demo)
+## Mốc 5 — Đóng gói và triển khai (chuẩn bị G5; G5 qua sau khi đã diễn tập demo)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -162,11 +162,11 @@ Lịch ban đầu của nhóm việc này là tuần 4–5. Sau rollback, D05/D0
 | R06 | Quét secret/dữ liệu trên repo và image | SV1 | TT | Không phát hiện |
 | R07 | Quay video demo dự phòng | SV1+SV2 | TT | Video theo kịch bản DELIVERABLES §6 |
 
-## Mốc 6 — Báo cáo và bảo vệ (tuần 13–14, 21/12/2026–02/01/2027)
+## Mốc 6 — Báo cáo, nộp và bảo vệ (G5)
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | W01 | Báo cáo cuối theo DELIVERABLES §4 (dùng lại mẫu LaTeX trong `docs/proposal/`), kèm phụ lục khai báo công cụ AI | SV1+SV2 | TT | PDF, mọi số có nguồn |
 | W02 | Slide theo DELIVERABLES §5 | SV1+SV2 | TT | PDF + PPTX |
 | W03 | Tập demo, tập trả lời câu hỏi phản biện (DELIVERABLES §9) | SV1+SV2 | TT | Tập ít nhất 2 lần |
-| W04 | Đóng gói nộp: báo cáo, mã nguồn ZIP (không dữ liệu), mô hình (kênh riêng), slide, URL | SV1+SV2 | TT | Checklist DELIVERABLES §7 tick hết |
+| W04 | Đóng gói nộp: báo cáo, mã nguồn ZIP (không dữ liệu), mô hình (kênh riêng), slide, URL | SV1+SV2 | TT | [Checklist nộp bài](submission_checklist.md) tick hết; đã nộp trước hạn |

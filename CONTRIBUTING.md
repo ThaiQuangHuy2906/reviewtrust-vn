@@ -65,4 +65,4 @@ Văn bản tiếng Anh mới hoặc viết lại theo [docs/writing/STE_POLICY_V
 
 Khi viết tiếng Việt, dùng câu chủ động, thuật ngữ nhất quán và một chỉ dẫn chính mỗi câu. Đặt điều kiện trước hành động. Giữ nguyên số liệu, ngoại lệ, lệnh và mức bắt buộc. Đây là áp dụng nguyên tắc về độ rõ ràng, không phải tuyên bố tiếng Việt tuân thủ STE.
 
-Trạng thái triển khai dùng [PROJECT_STATUS](docs/PROJECT_STATUS.md) làm đầu mối; lịch theo người dùng [IMPLEMENTATION_PLAN mục 9.2](docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần). Khi sửa quy trình, cập nhật hướng dẫn đang dùng và dẫn về nguồn này. Giữ hồ sơ có ngày cũ với phạm vi lịch sử; không dùng kết quả cũ làm bằng chứng kiểm mới.
+Trạng thái triển khai dùng [PROJECT_STATUS](docs/PROJECT_STATUS.md) làm đầu mối; hạn nộp duy nhất và việc còn lại dùng [checklist nộp bài](docs/submission_checklist.md); thứ tự việc theo người dùng [IMPLEMENTATION_PLAN mục 9.2](docs/IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần). Khi sửa quy trình, cập nhật hướng dẫn đang dùng và dẫn về nguồn này. Giữ hồ sơ có ngày cũ với phạm vi lịch sử; không dùng kết quả cũ làm bằng chứng kiểm mới.
