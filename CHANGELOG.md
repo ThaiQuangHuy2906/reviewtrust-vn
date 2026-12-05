@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-12-05 (N07, N08 and N17 results)
+
+- Recorded the N07/N08 result: 30 fits on commit `205cc6e` with a clean tree, 2.99 h of fit time. The M5 learning rate is 2e-5 (no edge rule). Pooled OOF macro-F1 is 0.7419 ± 0.0035 on `cv3_row` and 0.7259 ± 0.0048 on `gcv3_product`. The paired product-cluster bootstrap gives M5 − M4 +0.0126 [0.0048, 0.0201] on `cv3_row`, +0.0030 [−0.0108, 0.0171] on `gcv3_product`, and M5 − M5 shuffled +0.0092 [0.0009, 0.0170]. Added aggregate evidence in `reproducibility/metrics/rq1_cv.json`. The promotion inputs are recorded; N10 decides.
+- Added `configs/eval_oof_v1.yaml` and recorded the N17 result: seed-42 `gcv3_product` OOF logits of M4 and M5 for 386 VietTrust-Eval rows and 167 VietTrust-Anchor rows, on commit `9af9dc9` with a clean tree. Added counts and hashes in `reproducibility/metrics/eval_oof.json`. The logits stay private.
+- Recorded that the N18 spot-check sheet exists and waits for Huy's answers. The registered sample has no `SPAM-1` row.
+
 ## Unreleased — 2026-12-05 (N06 result, N07/N08, N17 and N18 runners)
 
 - Recorded the N06 result: E(x) for 14,284 of 14,284 Train rows, so `M4_E` is not needed. 1,637 unique descriptions, 3,402 windows, token coverage mean 0.9941 and minimum 0.3211; 30 descriptions have more than four windows. Run on commit `393a8ae` with a clean tree. Added aggregate evidence in `reproducibility/metrics/description_cache.json`.

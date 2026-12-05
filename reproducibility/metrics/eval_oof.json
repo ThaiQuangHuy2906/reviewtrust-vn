@@ -1,0 +1,71 @@
+{
+  "version": "n17_eval_oof_evidence_v1",
+  "task": "N17",
+  "date": "2026-12-05",
+  "scope": "Counts and hashes only. No rows, row IDs, logits or labels. Labels were not read.",
+  "summary_sha256": "0576ff4373bb884684a5de0dce914b36bc26bbfcdc8633de8082210dcf00fc3d",
+  "seed": 42,
+  "manifest": "gcv3_product",
+  "manifest_sha256": "5e29e0e5424097aa6fca4700f98d55310d26bd0e858f9778fb572c89a5a269d5",
+  "models": [
+    "M4",
+    "M5"
+  ],
+  "sets": {
+    "anchor": {
+      "rows": 167,
+      "rows_per_fold": [
+        69,
+        55,
+        43
+      ]
+    },
+    "eval": {
+      "rows": 386,
+      "rows_per_fold": [
+        120,
+        185,
+        81
+      ],
+      "subsets": {
+        "dev": 84,
+        "test": 302
+      }
+    }
+  },
+  "prediction_hashes": {
+    "N17.M4.gcv3_product.seed42.anchor": {
+      "folds.npy": "9d7293c763e25e949125873f6056ae3dbc528b05fd870982e76b0f229efede2b",
+      "logits.npy": "d253d7242a90dc709d81861b04758dd8fadd9c73f49922bbe11a892071479a71",
+      "row_ids.npy": "877a37542119fc96eb765eba8f1a2b706f07f7b16e4f56e79cce7ae22ce24862"
+    },
+    "N17.M4.gcv3_product.seed42.eval": {
+      "folds.npy": "60560b3030bc6d41513bde3d5e2b1194f208732820686150df520238e88101c3",
+      "logits.npy": "c143b37b85b4d3e670ac979318232550341f4a13256f52f7ea8cd017a3242a8f",
+      "row_ids.npy": "1d9c481e9705da0c51e5dc5d5603bf10baead841b91e0eb588243730d88bced0"
+    },
+    "N17.M5.gcv3_product.seed42.anchor": {
+      "folds.npy": "9d7293c763e25e949125873f6056ae3dbc528b05fd870982e76b0f229efede2b",
+      "logits.npy": "ef90bee2d05b785b59a2c940213c5d0da1fa034088283cf37fa8a5c18e9a5763",
+      "row_ids.npy": "877a37542119fc96eb765eba8f1a2b706f07f7b16e4f56e79cce7ae22ce24862"
+    },
+    "N17.M5.gcv3_product.seed42.eval": {
+      "folds.npy": "60560b3030bc6d41513bde3d5e2b1194f208732820686150df520238e88101c3",
+      "logits.npy": "3268fe7b9009f7e35aaa9e13493a6d66a6d54a1e3d8a06526471eda0064e9ab0",
+      "row_ids.npy": "1d9c481e9705da0c51e5dc5d5603bf10baead841b91e0eb588243730d88bced0"
+    }
+  },
+  "source_summaries_sha256": {
+    "N05": "628dbfe73f1d5613f9aaed2c2752c9e1d68812484a066007e58fcbaabd87edec",
+    "N07": "031d80cde3455b0803d3ce3836ed151eafbdf2899e1d5cb529349a0acc82092e"
+  },
+  "config_sha256": "b7a54c5f72494bc37d06829b2a27f323c728b3dd389cda2dda852732c731102f",
+  "temperature_applied": false,
+  "product_groups_single_fold": true,
+  "labels_used": false,
+  "held_out_used": false,
+  "code": {
+    "code_commit": "9af9dc92e5d9a83b1fbd7299a04e648881f76a4d",
+    "code_dirty": false
+  }
+}

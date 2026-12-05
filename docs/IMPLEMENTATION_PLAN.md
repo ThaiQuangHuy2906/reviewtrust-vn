@@ -844,11 +844,13 @@ Mã hóa các mô tả của **Train** bằng `B*` **đóng băng** (đúng revi
 
 N08 chạy trong cùng runner với N07 (xem giao diện ở N07), vì nó dùng learning rate mà N07 chọn.
 
+**Hoàn tất 05/12/2026 (N07 và N08):** 30 fit, commit `205cc6e`, cây sạch, 2,99 giờ fit; chọn learning rate 2e-5, quy tắc biên không áp dụng; `final_epochs` của M5 = 2. Số tổng hợp, bootstrap và đầu vào promote ở [rq1_cv.json](../reproducibility/metrics/rq1_cv.json); tóm tắt ở [PROJECT_STATUS](PROJECT_STATUS.md).
+
 #### N17 · Dự đoán OOF cho VietTrust-Eval · SV1 · TT
 
 Trích **logit chưa hiệu chỉnh** `gcv3_product` seed 42 của M4 và M5 cho 386 dòng VietTrust-Eval và 167 dòng VietTrust-Anchor (DATA_SPEC §16) từ các run N05/N07 (mỗi sản phẩm được dự đoán bởi mô hình chưa thấy nó). Lưu riêng tư kèm hash. Nhiệt độ `T` chỉ được áp dụng sau E02. Khi N10 quyết định mô hình chạy thật, dùng bộ tương ứng (ML_SPEC §17.2). **Giữ trọng số** của ba mô hình fold seed 42 trên `gcv3_product` của M4 và M5 đến hết sự kiện Test: nếu M5 được dùng, các cặp VietTrust-Swap được chấm bằng mô hình fold chưa thấy sản phẩm **nguồn**, với mô tả và danh mục của sản phẩm **đích** (ML_SPEC §17.7).
 
-**Giao diện đã có:** `training/eval_oof.py`, `scripts/run_eval_oof.py`. File cấu hình `configs/eval_oof_v1.yaml` được thêm sau N07, vì nó cần hash summary N07. Trước khi ghi bất kỳ tệp nào, runner kiểm hash summary N05/N07 và hash từng tệp dự đoán. Nó cũng kiểm rằng mỗi nhóm sản phẩm nằm trọn trong một fold `gcv3_product`. Runner lưu riêng tư logit chưa hiệu chỉnh của M4 và M5 cho hai tập, theo thứ tự manifest, kèm số fold; summary chỉ có số đếm và hash. Không in hay mở các tệp này trước khi A05 và A06 xong.
+**Giao diện đã có:** `training/eval_oof.py`, `scripts/run_eval_oof.py`, `configs/eval_oof_v1.yaml` (chứa hash summary N05 và N07). Trước khi ghi bất kỳ tệp nào, runner kiểm hash summary N05/N07 và hash từng tệp dự đoán. Nó cũng kiểm rằng mỗi nhóm sản phẩm nằm trọn trong một fold `gcv3_product`. Runner lưu riêng tư logit chưa hiệu chỉnh của M4 và M5 cho hai tập, theo thứ tự manifest, kèm số fold; summary chỉ có số đếm và hash. Không in hay mở các tệp này trước khi A05 và A06 xong.
 
 #### N18 · Các phép biến đổi độ bền · SV1 · MT
 
