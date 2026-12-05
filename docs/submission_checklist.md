@@ -51,7 +51,7 @@ Chỉ sau tag `insight-freeze`:
 
 Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên làm song song với G2a được.
 
-- [ ] N05 — M4 trên `gcv3_product`, ba seed; giữ trọng số fold seed 42 cho N17 · Huy · TT
+- [x] N05 — M4 trên `gcv3_product`, ba seed; giữ trọng số fold seed 42 cho N17 · Huy · TT (xong 05/12, [số tổng hợp](../reproducibility/metrics/m4_group_cv.json))
 - [ ] N06 — cache cửa sổ mô tả · Huy · TT
 - [ ] N07 — M5 trên `B*`, hai chế độ CV · Huy · TT
 - [ ] N08 — đối chứng mô tả xáo và bootstrap theo cặp · Huy · TT
@@ -131,6 +131,7 @@ Các quy tắc dưới đây giữ nguyên dù thiếu thời gian ([AGENTS.md](
 ## 5. Kiểm tra cuối trước khi bấm nộp
 
 - [ ] Tick hết [DELIVERABLES §7](DELIVERABLES.md#7-checklist-theo-rubric) và [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 8.
+- [ ] Trên commit nộp, chạy local `ruff check .`, `mypy src`, `pytest` và `python -I scripts/validate_docs.py .`; ghi lệnh và kết quả vào PROJECT_STATUS. Bài nộp không cần CI xanh (D-107).
 - [ ] ZIP mã nguồn tạo bằng `git archive` từ commit đã nộp; mở thử, không có `data/`, `artifacts/`, trọng số hoặc `.env`.
 - [ ] Hash của bundle mô hình khớp `card.json` và bảng Test trong báo cáo.
 - [ ] URL mở được từ một mạng khác; `/readyz` trả 200; `bundle_id` ở chân trang khớp báo cáo.

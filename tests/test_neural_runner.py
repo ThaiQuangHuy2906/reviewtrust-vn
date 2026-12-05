@@ -365,6 +365,9 @@ def test_timing_covers_three_backbones_m5_and_i2_without_test_access(tmp_path, m
     m5 = summary["jobs"][3]
     assert m5["description_cache"]["encoder_revision"] == "01daacda68afe13d83023d16ec647239e344a1e6"
     assert m5["description_cache"]["window_policy"] == {"L": 254, "K": 4}
+    assert m5["description_cache"]["windows_total_max"] == 1
+    assert m5["description_cache"]["descriptions_over_four_windows"] == 0
+    assert m5["description_cache"]["coverage_below_one"] == 0
     assert m5["category_vocabulary_size"] == 1  # Fitting rows have only "known".
     assert not list((tmp_path / "output/predictions").rglob("logits.npy"))
     caches = list((tmp_path / "output").rglob("embeddings.npy"))

@@ -34,7 +34,7 @@ Quy trình: **tạo nhánh → làm một việc → chạy kiểm tra → mở 
 
 ## 3. Trước khi mở pull request
 
-- Chạy `ruff check .`, `mypy src`, `pytest` và kiểm kết quả. CI hiện hành chạy `pytest -q -m "not data and not java and not slow and not network"`; trên máy có dữ liệu hoặc Java, chạy thêm các test tương ứng. Kết quả local không thay trạng thái CI của PR.
+- Chạy `ruff check .`, `mypy src`, `pytest` và kiểm kết quả. CI hiện hành chạy `pytest -q -m "not data and not java and not slow and not network"`; trên máy có dữ liệu hoặc Java, chạy thêm các test tương ứng. Kết quả local không thay trạng thái CI của PR. Khi GitHub Actions không chạy (D-107), ghi lệnh và kết quả local vào mô tả PR, và gọi chúng là kiểm local, không gọi là CI.
 - `python -I scripts/validate_docs.py .` xanh nếu có sửa tài liệu.
 - Không có tệp dữ liệu, trọng số, khóa API, đầu ra notebook chứa văn bản review (`git status` sạch các tệp đó).
 - Thay đổi so với đặc tả đã ghi vào [reproducibility/decisions.md](reproducibility/decisions.md).
