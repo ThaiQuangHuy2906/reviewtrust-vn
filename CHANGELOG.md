@@ -3,6 +3,7 @@
 ## Unreleased — 2026-12-07 (N18 answers)
 
 - Recorded 200 N18 answers from Huy's confirmations in chat (D-111). All four transforms passed the Train spot check. Froze `robustness_v1.yaml` and recorded the counts and configuration hashes.
+- Recorded Huy's confirmation that he checked all 200 pairs. Updated the CI status after the repository became public.
 
 ## Unreleased — 2026-12-05 (N18 review procedure)
 

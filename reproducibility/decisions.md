@@ -1110,6 +1110,7 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
 
 - On 2026-12-07, Huy accepted the existing AI suggestions together in chat and asked the coding agent to record his answers.
 - The agent records the 199 suggestions with an explicit `no` as Huy's answers. On the same date, Huy chose `no` in chat for the one `xem kỹ` item.
+- On 2026-12-07, Huy confirmed in chat that he personally checked all 200 pairs of original and transformed reviews before he finalized the answers.
 - The evidence records Huy's confirmation in chat for the 199 suggestions and his separate answer for one item. D-110 defines the counts, and D-109 defines the sample and rejection rule.
 - All four transforms passed the registered Train spot check. The [N18 evidence](metrics/robustness_spot_check.json) records the counts and the hash of the frozen configuration.
 
