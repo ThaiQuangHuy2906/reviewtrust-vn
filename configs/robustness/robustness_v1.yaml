@@ -1,5 +1,5 @@
 version: robustness_v1
-status: proposed
+status: frozen
 seed: 2031
 word_rate: 0.1
 repeat_extra: 2

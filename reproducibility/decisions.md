@@ -1092,3 +1092,33 @@ The HEAD versions of the Tiki, Thế Giới Di Động and Hoàng Hà Mobile con
   7. **Spot check.** The sample holds 50 changed reviews for each transform from ViSpamReviews Train, after `exclude_eval_rows` removes the VietTrust-Eval and VietTrust-Anchor rows (AGENTS rule 7). The worksheet is private (`artifacts/n18/`). A transform is rejected if the person marks at least one item as "the label can change". Only the counts are committed.
   8. **Dictionary.** `configs/robustness/teencode_v1.yaml` holds the three examples of ML_SPEC §11 (`ko`, `dc`, `wa`) and 22 frequent forms from `informal_lexicon_v0` (D-37). The coding agent proposed 25 entries. As D-37 requires, a person chose them: on 2026-12-05 Huy reviewed the list and kept all 25 entries. `status` in `robustness_v1.yaml` stays `proposed` until the spot check is complete. If no transform is rejected, it changes to `frozen` before G2.
 - Kept: the four transforms of ML_SPEC §11, no emoji insertion, Test use only at E05 in the single Test event.
+
+### D-110 — N18 spot check: the coding agent suggests an answer, Huy decides each item
+
+- Date / owner: 2026-12-05 / Huy.
+- Context: ML_SPEC §11 and D-109 item 7 require a person to mark each of the 200 spot-check items. On 2026-12-05, Huy asked the coding agent to prepare an answer for each item. Huy then reviews and corrects these answers.
+- Decision:
+  1. **Suggestions.** The coding agent reads each item (original text, transformed text and gold label). It gives one suggestion with a short reason: `no`, `yes` or `xem kỹ` (borderline). It uses the registered question of the view and the class definitions of DATA_SPEC §4. The suggestions stay private in `artifacts/n18/ai_draft.tsv`.
+  2. **Review.** Huy reviews all 200 items in a separate offline view, `artifacts/n18/spot_check_review.html`. The view shows the suggestion and its reason. An item counts as answered only after Huy confirms it or selects a different answer. A `xem kỹ` item has no preselected answer.
+  3. **Final answer.** Huy's answer is the final answer. The rejection rule of D-109 item 7 does not change: one final `yes` rejects the transform.
+  4. **Evidence.** The exported `answers.tsv` keeps the suggestion next to the final answer. For each transform, the N18 evidence reports the counts of suggestions, the counts of final answers and the number of items where Huy changed the suggestion. It does not report row text.
+- Reason: this saves review time before G2. It follows the procedure of D-37 and D-109 item 8: the agent proposes and a person chooses.
+- Risk and control: Huy can accept a suggestion without reading the item (automation bias). The view requires a decision for each item and has no "confirm all" button. The evidence reports the change counts, and the final report states that an agent prepared the suggestions.
+- Kept: the four transforms, the registered sample of 50 Train items for each transform, the seeds, the registered question and the rejection rule (ML_SPEC §11, D-109).
+
+### D-111 — Huy confirms the N18 answers in chat
+
+- On 2026-12-07, Huy accepted the existing AI suggestions together in chat and asked the coding agent to record his answers.
+- The agent records the 199 suggestions with an explicit `no` as Huy's answers. On the same date, Huy chose `no` in chat for the one `xem kỹ` item.
+- On 2026-12-07, Huy confirmed in chat that he personally checked all 200 pairs of original and transformed reviews before he finalized the answers.
+- The evidence records Huy's confirmation in chat for the 199 suggestions and his separate answer for one item. D-110 defines the counts, and D-109 defines the sample and rejection rule.
+- All four transforms passed the registered Train spot check. The [N18 evidence](metrics/robustness_spot_check.json) records the counts and the hash of the frozen configuration.
+
+A changed suggestion is an explicit AI `yes` or `no` that differs from Huy's answer. The `xem kỹ` column counts cases the AI referred to Huy.
+
+| Transform | AI `no` | AI `yes` | AI `xem kỹ` | Huy `no` | Huy `yes` | Changed suggestions |
+|---|---:|---:|---:|---:|---:|---:|
+| `no_diacritics` | 49 | 0 | 1 | 50 | 0 | 0 |
+| `teencode` | 50 | 0 | 0 | 50 | 0 | 0 |
+| `repeated_characters` | 50 | 0 | 0 | 50 | 0 | 0 |
+| `spacing_punctuation` | 50 | 0 | 0 | 50 | 0 | 0 |

@@ -856,12 +856,16 @@ Trích **logit chưa hiệu chỉnh** `gcv3_product` seed 42 của M4 và M5 cho
 
 `evaluation/robustness.py` theo ML_SPEC §11: bỏ dấu (kể cả `đ` → `d`, giữ hoa/thường), teencode theo từ điển `configs/robustness/teencode_v1.yaml`, lặp ký tự (chỉ áp cho dòng vàng `NO-SPAM`, báo cáo recall `NO-SPAM` riêng), khoảng trắng/dấu câu. Kiểm tay 50 ví dụ **Train** mỗi phép, loại phép nào có thể đổi nhãn; đóng băng từ điển và seed trước G2.
 
-**Giao diện đã có:** `evaluation/robustness.py`, `configs/robustness/robustness_v1.yaml` (seed 2031, seed mẫu kiểm 2032, trạng thái `proposed`), `configs/robustness/teencode_v1.yaml` (25 mục; ngày 05/12 Huy giữ cả 25 mục đề xuất) và `scripts/robustness_spot_check.py`. D-109 ghi các cách đọc ML_SPEC §11. Mẫu kiểm chỉ lấy dòng Train có thay đổi, sau khi `exclude_eval_rows` loại các dòng VietTrust-Eval và VietTrust-Anchor. Bảng kiểm là tệp riêng tư; chỉ số đếm được commit.
+**Giao diện** gồm `evaluation/robustness.py`, `configs/robustness/robustness_v1.yaml` (seed 2031, seed mẫu kiểm 2032), `configs/robustness/teencode_v1.yaml` (25 mục Huy giữ ngày 05/12) và `scripts/robustness_spot_check.py`. D-109 ghi các cách đọc ML_SPEC §11. Mẫu kiểm chỉ lấy dòng Train có thay đổi sau khi `exclude_eval_rows` loại các dòng VietTrust-Eval và VietTrust-Anchor. Bảng kiểm là tệp riêng tư. Hồ sơ công bố chỉ có số tổng hợp và hash cấu hình.
+
+**Cách duyệt (D-110):** AI đề xuất một đáp án cho mỗi mục (`no`, `yes` hoặc `xem kỹ`, kèm lý do) trong tệp riêng tư `artifacts/n18/ai_draft.tsv`. Huy duyệt cả 200 mục trong `artifacts/n18/spot_check_review.html`: mỗi mục chỉ được tính khi Huy xác nhận hoặc chọn đáp án khác. Đáp án của Huy là đáp án cuối. Huy tải `answers.tsv` vào `artifacts/n18/`, rồi chạy `artifacts/n18/merge_answers.py` để gộp vào bảng kiểm trước `--summarize`.
+
+**Kết quả 07/12 (D-111).** Huy xác nhận chung 199 đề xuất `no` trong chat và chọn `no` cho mục bỏ dấu còn lại. Đã gộp đủ 200 đáp án và chạy tổng hợp. Cả bốn phép đạt 50/50 mục và cấu hình đã chuyển sang `frozen`. [Bằng chứng N18](../reproducibility/metrics/robustness_spot_check.json).
 
 ```powershell
 .venv\Scripts\python.exe -X utf8 scripts\robustness_spot_check.py              # chỉ in kế hoạch
 .venv\Scripts\python.exe -X utf8 scripts\robustness_spot_check.py --build      # tạo artifacts\n18\spot_check.tsv (200 mục)
-.venv\Scripts\python.exe -X utf8 scripts\robustness_spot_check.py --summarize  # sau khi Huy điền cột label_can_change (yes/no)
+.venv\Scripts\python.exe -X utf8 scripts\robustness_spot_check.py --summarize  # sau khi gộp câu trả lời Huy đã duyệt vào cột label_can_change (yes/no)
 ```
 
 Một câu trả lời `yes` sẽ loại phép đó. Nếu không phép nào bị loại, đổi `status` thành `frozen` trước G2.

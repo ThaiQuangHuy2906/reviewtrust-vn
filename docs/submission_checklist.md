@@ -59,7 +59,7 @@ Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên làm song so
 - [x] N07 — M5 trên `B*`, hai chế độ CV · Huy · TT (xong 05/12, [số tổng hợp](../reproducibility/metrics/rq1_cv.json))
 - [x] N08 — đối chứng mô tả xáo và bootstrap theo cặp · Huy · TT (xong 05/12, cùng file số tổng hợp)
 - [x] N17 — dự đoán OOF `gcv3_product` cho VietTrust-Eval và VietTrust-Anchor · Huy · TT (xong 05/12, [số đếm và hash](../reproducibility/metrics/eval_oof.json))
-- [ ] N18 — bốn phép biến đổi robustness, đóng băng cấu hình · Huy · MT
+- [x] N18 — bốn phép biến đổi robustness, đóng băng cấu hình · Huy · MT (xong local 07/12, [bằng chứng](../reproducibility/metrics/robustness_spot_check.json))
 - [ ] N09 — R1 theo công thức tác giả · Huy · MR
 - [ ] N16 — probe độ nhạy ngữ cảnh của M5 · Huy · MR
 - [ ] N10 — quyết định promote M5; đo latency và bộ nhớ · Huy + Minh · TT

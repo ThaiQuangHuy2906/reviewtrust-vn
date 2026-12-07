@@ -1,0 +1,30 @@
+{
+  "config_sha256": "c69aad3ab0bf7c08ebafb480ea7945949d306ab206c42b88dad3d1bf2bf64559",
+  "held_out_used": false,
+  "scope": "Train only; VietTrust-Eval and VietTrust-Anchor rows excluded. Counts only, no text.",
+  "task": "N18",
+  "teencode_dictionary_sha256": "680287f28d909cdd8ac434564e4ec877d0747ad6b05001153414a793aebb069f",
+  "transforms": {
+    "no_diacritics": {
+      "checked": 50,
+      "decision": "accepted",
+      "label_can_change": 0
+    },
+    "repeated_characters": {
+      "checked": 50,
+      "decision": "accepted",
+      "label_can_change": 0
+    },
+    "spacing_punctuation": {
+      "checked": 50,
+      "decision": "accepted",
+      "label_can_change": 0
+    },
+    "teencode": {
+      "checked": 50,
+      "decision": "accepted",
+      "label_can_change": 0
+    }
+  },
+  "version": "n18_spot_check_evidence_v1"
+}
