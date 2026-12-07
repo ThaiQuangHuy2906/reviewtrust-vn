@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — 2026-12-07 (N18 answers)
+
+- Recorded 200 N18 answers from Huy's confirmations in chat (D-111). All four transforms passed the Train spot check. Froze `robustness_v1.yaml` and recorded the counts and configuration hashes.
+
+## Unreleased — 2026-12-05 (N18 review procedure)
+
+- Recorded D-110: for the N18 spot check, the coding agent suggests an answer for each of the 200 items, and Huy reviews and decides each item. Huy's answer is the final answer. The rejection rule of D-109 does not change. The suggestions and the review view stay private in `artifacts/n18/`.
+- Updated the N18 rows of PROJECT_STATUS and IMPLEMENTATION_PLAN.
+
 ## Unreleased — 2026-12-05 (GitHub issue tracker reset)
 
 - Closed all 66 old task issues (#15–#80). The 27 issues of completed tasks have a comment with the evidence. The other 39 issues point to their new issues.

@@ -127,7 +127,7 @@ Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PR
 | N08 | **Hoàn tất 05/12/2026.** M5 − M5 xáo trên `cv3_row` +0,0092 [0,0009; 0,0170]; M5 − M4 trên `gcv3_product` +0,0030 [−0,0108; 0,0171]. [Số tổng hợp](../reproducibility/metrics/rq1_cv.json). M5 với mô tả bị xáo, seed 13 và 2026 (tính lại tín hiệu chép); bootstrap theo cặp M5 − M4 và M5 − M5 xáo (ML_SPEC §7.6, §12.1) | SV1 | TT | Bảng đối chứng có khoảng tin cậy |
 | N10 | Quyết định promote M5 (ML_SPEC §7.4), đo latency CPU và bộ nhớ khi nạp M4 + M5 + I2 | SV1+SV2 | TT | Ghi vào `decisions.md` |
 | N17 | **Hoàn tất 05/12/2026.** 386 dòng VietTrust-Eval và 167 dòng VietTrust-Anchor, M4 và M5. [Số đếm và hash](../reproducibility/metrics/eval_oof.json). Lưu dự đoán OOF `gcv3_product` của công thức ReviewGuard runtime cho các review VietTrust-Eval và VietTrust-Anchor (ML_SPEC §17.2) | SV1 | TT | File riêng tư + hash |
-| N18 | Cài 4 phép biến đổi robustness (ML_SPEC §11), kiểm tay 50 ví dụ Train mỗi phép, đóng băng từ điển teencode và seed | SV1 | MT | Bảng kiểm tay; cấu hình đã freeze |
+| N18 | **Hoàn thành local 07/12/2026.** Huy xác nhận 200 đáp án Train, 50 mục mỗi phép. Cả bốn phép đạt. Từ điển teencode và seed đã đóng băng cùng cấu hình (ML_SPEC §11, D-111). [Bằng chứng](../reproducibility/metrics/robustness_spot_check.json) | SV1 | MT | Bảng kiểm đã tổng hợp. Cấu hình `frozen` |
 | N09 | R1: công thức tác giả, 3 seed | SV1 | MR | Cấu hình và log sẵn sàng cho Test |
 | N16 | Probe độ nhạy ngữ cảnh của M5 (ML_SPEC §17.5); ba đối chứng M5 còn lại | SV1 | MR | Bảng chẩn đoán |
 | N11 | **Chốt thiết kế G2**: danh sách ReviewGuard của ML_SPEC §9, commit hash | SV1+SV2 | TT | Tag `design-freeze` trên Git |
