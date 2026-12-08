@@ -83,7 +83,7 @@ Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PR
 | A03 | **Hoàn tất 07/11/2026; Huy xác nhận đã thảo luận khác biệt.** Hai bộ nhãn đủ 50 câu đúng mẫu. [Agreement](../reproducibility/agreement.md): SV1 0,883721; SV2 0,827815 với nhãn UIT, đều đạt 0,7; không cần vòng hai | SV1+SV2 | TT | Pair F1 với nhãn gốc ≥ 0,7 (hoặc đã làm lại một vòng); số này là mốc tham chiếu của người cho RQ4 |
 | A04 | **Hoàn tất 14/11/2026 (D-95): Huy xác nhận hai người thống nhất bộ SV1; đã kiểm và lưu riêng 84/168/10 bản ghi adjudicated. Agreement trước thống nhất giữ nguyên, κ match = 0,555351.** Tập **dev**: lượt khía cạnh 84 review + loại 10 sản phẩm; lượt khớp sản phẩm 168 mục (trộn); tính κ, thống nhất. Bắt đầu Week 6, hoàn tất Week 7 | SV1+SV2 | TT | `reproducibility/agreement.md` có κ dev; nhãn thống nhất lưu riêng tư |
 | A05 | **Đã mở khóa sau tag `insight-freeze` (G2a, 09/12/2026)**: tập **test** — lượt khía cạnh 302 review + loại 30 sản phẩm; lượt khớp sản phẩm 604 mục; tính κ, thống nhất | SV1+SV2 | TT (khớp sản phẩm: MT) | κ test trong `agreement.md`; xong trước sự kiện Test (E03–E09) |
-| A06 | **Đã mở khóa sau tag `design-freeze` (G2, 09/12/2026)**: gán nhãn spam VietTrust-Live (≤ 300 review) trộn chung một lượt với 167 dòng VietTrust-Anchor (DATA_SPEC §16), tính κ, thống nhất | SV1+SV2 | MT | κ trong `agreement.md` |
+| A06 | **Đã mở khóa sau tag `design-freeze` (G2, 09/12/2026); đã xuất gói mù SV1 (`382` mục: `178` Live v1 + `37` Live v3 + `167` Anchor) sau bản sửa D-118**: gán nhãn spam VietTrust-Live trộn chung một lượt với 167 dòng VietTrust-Anchor (DATA_SPEC §16), chờ gán độc lập hai người, tính κ, thống nhất | SV1+SV2 | MT | κ trong `agreement.md` |
 
 ## Mốc 2 — Baseline và web đầu tiên (G1; báo cáo tiến độ 1)
 
@@ -140,8 +140,8 @@ ghi bảng đối chiếu SHA-256 đầy đủ cho gate G2a đã chốt ngày 09
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| E01 | Huấn luyện lại toàn Train với `final_epochs` (M4, M5 × 3 seed; hai xương sống không được chọn 1 lần, seed 42; mô hình cổ điển 1 lần) | SV1 | TT | Trọng số lưu riêng tư |
-| E02 | Dev một lần (fp32) → fit `T`, kiểm tra điều kiện hợp lệ | SV1 | MT | `calibration.json` |
+| E01 | **Hoàn thành 09/12/2026 (D-118, `#129`).** Huấn luyện lại toàn Train (`14.284` dòng, `code_dirty: false`, `0,64 giờ` fit): `7` mô hình cổ điển (không `pickle`, `parity = 0,0`), `8` mô hình neural (`M4/M5 × 3` ep=2, `M4-V s42` ep=2, `M4-B s42` ep=4), xác minh `3` checkpoint `R1` N09. Trọng số riêng tư lưu trong `artifacts/e01/`. [Bảng tổng hợp](../reproducibility/e01_e02/README.md) · [e01_refit.json](../reproducibility/metrics/e01_refit.json) | SV1 | TT | Trọng số lưu riêng tư |
+| E02 | **Hoàn thành 09/12/2026 (D-118, `#130`).** Tiền tách từ không nhãn `23.855` dòng vào `data/interim/segmented_heldout_v2.parquet` ([heldout_presegment.json](../reproducibility/metrics/heldout_presegment.json)); chạy Dev (`1.589` dòng) đúng một lần ở `fp32` (tắt autocast/TF32): **`M4` s42** `T = 1,212031` (`applied = true`, NLL `0,280986 → 0,270818`), **`M5` s42** `T = 1,342032` (`applied = true`, NLL `0,335243 → 0,306936`). [Bảng tổng hợp](../reproducibility/e01_e02/README.md) · [calibration.json](../reproducibility/metrics/calibration.json) | SV1 | MT | `calibration.json` |
 | E03 | **Test một lần** cho toàn bộ registry ReviewGuard (fp32), lưu dự đoán; chạy VietTrust-Live bằng ReviewGuard runtime; phân rã RQ3c bằng VietTrust-Anchor (DATA_SPEC §15.4) | SV1 | TT (Live: MT) | File dự đoán + hash; không chạy lại |
 | E07 | **Test một lần** cho IB, I0–I2 trên UIT-ViSD4SA Test và VietTrust-Eval test | SV2 | TT | Bảng pair/aspect F1, evidence hit, khoảng tin cậy |
 | E04 | Bootstrap theo cụm sản phẩm, Wilson cho recall, so sánh C1–C2 với p-value và Holm (C3 đã báo cáo trên CV) | SV1 | TT | Bảng kết quả cuối |

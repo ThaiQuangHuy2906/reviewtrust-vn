@@ -930,9 +930,13 @@ Toàn bộ giai đoạn theo **quy trình sự kiện Test** ở mục 6.3. Th�
 
 #### E01 · Huấn luyện lại trên toàn Train · SV1 · TT
 
+**Hoàn tất 09/12/2026 ([D-118](../reproducibility/decisions.md#d-118--quy-cách-lưu-trữ-e01-tách-cache-held-out-e02-và-sửa-đường-dẫn-live-v3-cho-a06)):** `scripts/run_refit.py` (`configs/refit_v1.yaml`) chạy đủ `7` mô hình cổ điển (lưu không `pickle`, `parity_max_abs_error = 0,0`) và `8` mô hình neural (`18` epoch, `float32` `.safetensors`, `code_dirty: false`) trong `2.309,07 giây` (`artifacts/e01/`), đồng thời xác minh `3` checkpoint `R1` N09; bằng chứng tại [e01_e02/README.md](../reproducibility/e01_e02/README.md) và [e01_refit.json](../reproducibility/metrics/e01_refit.json).
+
 M4 và M5 với ba seed, số epoch `final_epochs` riêng của từng mô hình (trung vị epoch tốt nhất qua 3 seed × 3 fold `cv3_row`, làm tròn nửa lên, giới hạn [1, 10]); hai xương sống không được chọn: một lần seed 42, với `final_epochs` là trung vị epoch tốt nhất của ba fold seed 42 `cv3_row` ở rate đã chọn (ML_SPEC §7.3 bước 5); mô hình cổ điển: một lần với `C` đã chọn; I2 đã huấn luyện xong ở N13 (theo Dev của UIT-ViSD4SA). Không có early stopping, không dùng Dev.
 
 #### E02 · Hiệu chỉnh trên Dev · SV1 · MT
+
+**Hoàn tất 09/12/2026 ([D-118](../reproducibility/decisions.md#d-118--quy-cách-lưu-trữ-e01-tách-cache-held-out-e02-và-sửa-đường-dẫn-live-v3-cho-a06)):** `scripts/presegment_heldout.py` xuất riêng `data/interim/segmented_heldout_v2.parquet` (`23.855` dòng không nhãn, giữ nguyên byte-by-byte D05 và `segmenter.yaml`, [heldout_presegment.json](../reproducibility/metrics/heldout_presegment.json)); `scripts/run_calibration.py` chạy Dev (`1.589` dòng) đúng một lần ở `fp32` thuần (`M4` s42 `T = 1,212031`, `M5` s42 `T = 1,342032`, đều `applied = true`, `test_used = false`, [calibration.json](../reproducibility/metrics/calibration.json)).
 
 Trước đó: chạy `scripts/presegment.py` cho Dev/Test, VietTrust-Live và phép biến đổi độ bền trên Test (D05 bước 5), tải cache lên `viettrust-data`. Với M4, M5 seed 42 và (nếu đã ghi ở G2) mô hình dự phòng giấy phép của DATA_SPEC §11: chạy Dev **một lần** ở fp32, lưu logit và metric chưa hiệu chỉnh, fit nhiệt độ bằng `fit_temperature`, kiểm điều kiện hợp lệ (ML_SPEC §8). Ghi `calibration.json` (`T`, `applied`, NLL trước/sau).
 
