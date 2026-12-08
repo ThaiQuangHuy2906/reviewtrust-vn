@@ -1,6 +1,6 @@
 # GPU laptop — môi trường CUDA chung và số đo N02
 
-Đối chiếu 08/12/2026. Trang này hướng dẫn môi trường CUDA dùng chung của nhóm theo
+Đối chiếu 09/12/2026. Trang này hướng dẫn môi trường CUDA dùng chung của nhóm theo
 [D-112](../reproducibility/decisions.md#d-112--unify-the-local-cuda-environment-on-torch-2150cu132-and-keep-cpu-serving-and-ci)
 và giữ hồ sơ đo laptop của Huy theo D-85/D-86.
 [PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái nhóm;
@@ -13,10 +13,10 @@ lượt huấn luyện và đánh giá neural local trên hai máy:
 `torch==2.15.0+cu132` (CUDA 13.2) qua tệp `requirements-cuda.lock` ở thư mục gốc repo.
 
 - Máy Huy: Ryzen 7 6800H, NVIDIA RTX 3070 Laptop GPU (VRAM 8.192 MiB), driver `621.01`,
-  đã xác minh chạy qua D-85, D-86, N03–N08 và N17.
-- Máy Minh: NVIDIA RTX 4060 (compute capability 8.9, tương thích nhị phân với `sm_86`
-  trong wheel `cu132`), cần NVIDIA display driver `>= 580`. Huy dự đoán máy Minh đã có
-  driver `>= 580`; kiểm tra trực tiếp driver và CUDA trên máy Minh vẫn chờ Minh chạy.
+  đã xác minh chạy qua D-85, D-86, N03–N09, N16 và N17.
+- Máy Minh: NVIDIA RTX 4060 Laptop GPU (VRAM 8 GiB, compute capability 8.9, tương thích nhị phân
+  với `sm_86` trong wheel `cu132`, yêu cầu NVIDIA display driver `>= 580`), đã xác minh chạy đủ
+  11 lượt N13 (`torch==2.15.0+cu132`, [bảng kết quả](../reproducibility/metrics/insight_i2_uit_dev_20261208.json)).
 
 Môi trường `.venv` mặc định và `requirements.lock` tiếp tục dùng PyTorch CPU cho CI
 GitHub Actions (`ubuntu-latest`) và kiểm hồi quy CPU. Web công khai trên Azure Container

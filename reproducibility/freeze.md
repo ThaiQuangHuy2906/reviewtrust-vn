@@ -1,10 +1,10 @@
 # Hồ sơ đóng băng VietTrust
 
-## G2a — READY FOR TAG (`insight-freeze`, 09/12/2026)
+## G2a — FROZEN (`insight-freeze`, 09/12/2026)
 
-- **Ngày đóng băng:** 09/12/2026 (N20, theo [IMPLEMENTATION_PLAN](../docs/IMPLEMENTATION_PLAN.md) mục 6.1 và [ML_SPEC §9](../docs/ML_SPEC.md#9-design-freeze-gate-g2)).
+- **Ngày đóng băng:** 09/12/2026 (N20, theo [IMPLEMENTATION_PLAN §6.1](../docs/IMPLEMENTATION_PLAN.md#61-chốt-g2a-insight-freeze--việc-n20) và [ML_SPEC §9](../docs/ML_SPEC.md#9-design-freeze-gate-g2)).
 - **Cơ sở xác nhận:** Minh đã bàn giao toàn bộ G2a qua [PR #155](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/155) (`db9b433`, gồm D-113 và ngoại lệ D-114 đã thống nhất); Huy đã rà soát, merge PR #155 và ủy quyền chốt N20 cùng tag `insight-freeze` ngày 09/12/2026.
-- **Commit đối chiếu trên `main`:** `133a5d4794248177fa3f9ac070cbf2c99c56d3eb` (chứa nguyên trạng mọi mã nguồn, cấu hình, quy tắc, từ điển và kiểm thử G2a từ PR #155 `db9b433`). PR đóng băng này chỉ cập nhật tài liệu; annotated tag `insight-freeze` gắn lên commit merge của PR này trên `main`, với mọi tệp mã và cấu hình đóng băng khớp byte-by-byte bảng SHA-256 bên dưới.
+- **Tag và commit trên `main`:** annotated tag `insight-freeze` (đối tượng tag `8391b836d2e4e4ad3656cb54d1591bcffe6e35a2`) gắn trên commit merge `94645334c0e45e81f5d28de8d49b2cb6ee7c75fb` ([PR #157](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/157)); toàn bộ mã nguồn, cấu hình, quy tắc, từ điển và kiểm thử G2a giữ nguyên byte-by-byte so với nền `133a5d4794248177fa3f9ac070cbf2c99c56d3eb` (PR #155 `db9b433`) theo bảng SHA-256 bên dưới. Các issue G2a (`#113–#120`) đã đóng.
 - **Mở khóa sau tag:** [A05](../docs/ROADMAP.md) (gán nhãn độc lập tập test VietTrust-Eval 302 review và VietTrust-Swap 604 cặp). Từ thời điểm gắn tag, không sửa các thành phần đóng băng bên dưới; mọi thay đổi bắt buộc phải ghi vào [decisions.md](decisions.md) và báo cáo trung thực.
 
 ### Danh mục thành phần đóng băng G2a (ML_SPEC §9)
@@ -22,7 +22,7 @@
 | Chính sách, tham chiếu và độ đo end-to-end (B12) | `P0`, `P_rand` (20 seed), `P1`, `P*`, `P1+R`, `P1+R*`, biến thể gold; tham chiếu `C*` và `C*_rel` cho cả sản phẩm và dịch vụ (gồm gold `SPAM-2` theo ML_SPEC §17.3–§17.4) | `src/reviewtrust/evaluation/endtoend.py` |
 | Phạm vi G2a | D-104 giữ đủ I2, MatchGate và VietTrust-Swap | [g2a/README.md](g2a/README.md) |
 
-### Bảng đối chiếu SHA-256 trên cây Git (`main` tại `133a5d4`)
+### Bảng đối chiếu SHA-256 trên cây Git (`insight-freeze`, `9464533` / nền mã `133a5d4`)
 
 | Tệp / Trọng số | SHA-256 |
 |---|---|
@@ -57,4 +57,4 @@
 
 ## G2 — NOT READY (chờ N10 và N11)
 
-Toàn bộ thí nghiệm ReviewGuard trước chốt (`N01–N09`, `N16–N18`) đã hoàn tất và merge trên `main` (`133a5d4`). Mục G2 (`design-freeze`) sẽ được điền đầy đủ theo [ML_SPEC §9](../docs/ML_SPEC.md#9-design-freeze-gate-g2) và [IMPLEMENTATION_PLAN](../docs/IMPLEMENTATION_PLAN.md) mục 6.2 sau khi ghi quyết định N10 vào [decisions.md](decisions.md).
+Toàn bộ thí nghiệm ReviewGuard trước chốt (`N01–N09`, `N16–N18`) đã hoàn tất và merge trên `main` (`133a5d4`). Mục G2 (`design-freeze`) sẽ được điền đầy đủ theo [ML_SPEC §9](../docs/ML_SPEC.md#9-design-freeze-gate-g2) và [IMPLEMENTATION_PLAN §6.2](../docs/IMPLEMENTATION_PLAN.md#62-chốt-g2-design-freeze--việc-n11) sau khi ghi quyết định N10 vào [decisions.md](decisions.md).

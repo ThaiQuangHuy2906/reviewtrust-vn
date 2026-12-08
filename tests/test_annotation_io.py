@@ -1,7 +1,9 @@
 """Synthetic tests of blind tasks, exact offsets, gates and write-once imports."""
 
 import copy
+import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -10,9 +12,11 @@ from xml.etree import ElementTree
 import pytest
 
 from reviewtrust.constants import PAIRS
+from reviewtrust.data import annotation_io
 from reviewtrust.data.annotation_io import (
     AnnotationItem,
     export_bundle,
+    git_gate,
     import_annotations,
     label_config,
     load_annotation_config,
@@ -238,7 +242,116 @@ def test_storage_and_private_paths(tmp_path):
         private_path(tmp_path, tmp_path / ".." / "public.json")
 
 
-def test_cli_refuses_locked_exports_without_reading_data(tmp_path):
+def _load_script(name: str):
+    path = REPO / "scripts" / name
+    spec = importlib.util.spec_from_file_location(name.removesuffix(".py"), path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_require_gate_rejects_truthy_non_boolean_and_missing_git(monkeypatch):
+    with pytest.raises(SchemaError, match="insight-freeze"):
+        require_gate("aspect", "test", lambda _: "approved")  # type: ignore[arg-type, return-value]
+
+    def missing_git(*args, **kwargs):
+        raise FileNotFoundError("git is not installed")
+
+    monkeypatch.setattr(annotation_io.subprocess, "run", missing_git)
+    assert git_gate(REPO, "insight-freeze") is False
+    with pytest.raises(SchemaError, match="insight-freeze"):
+        require_gate("aspect", "test", lambda tag: git_gate(REPO, tag))
+
+
+def test_git_gate_enforces_tag_ancestry_in_isolated_repo(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git_env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "Test",
+        "GIT_AUTHOR_EMAIL": "test@example.com",
+        "GIT_COMMITTER_NAME": "Test",
+        "GIT_COMMITTER_EMAIL": "test@example.com",
+    }
+
+    def run_git(*args: str) -> None:
+        subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, env=git_env)
+
+    assert git_gate(tmp_path / "not_a_repo", "insight-freeze") is False
+    run_git("init", "-b", "main")
+    (repo / "README.md").write_text("init\n", encoding="utf-8")
+    run_git("add", "README.md")
+    run_git("commit", "-m", "initial")
+    assert git_gate(repo, "insight-freeze") is False
+    assert git_gate(repo, "design-freeze") is False
+
+    # A tag on an unrelated orphan commit must NOT satisfy ancestry for HEAD.
+    run_git("checkout", "--orphan", "other")
+    (repo / "other.txt").write_text("orphan\n", encoding="utf-8")
+    run_git("add", "other.txt")
+    run_git("commit", "-m", "orphan")
+    run_git("tag", "-a", "design-freeze", "-m", "unrelated tag")
+    run_git("checkout", "main")
+    assert git_gate(repo, "design-freeze") is False
+
+    # An annotated tag on an ancestor commit satisfies the gate.
+    run_git("tag", "-a", "insight-freeze", "-m", "frozen")
+    (repo / "README.md").write_text("after freeze\n", encoding="utf-8")
+    run_git("add", "README.md")
+    run_git("commit", "-m", "after freeze")
+    assert git_gate(repo, "insight-freeze") is True
+    assert git_gate(repo, "design-freeze") is False
+
+
+@pytest.mark.parametrize(
+    "task,subset",
+    [("aspect", "test"), ("match", "test"), ("type", "test"), ("spam", "live")],
+)
+def test_cli_refuses_locked_exports_without_reading_data(task, subset, tmp_path, capsys):
+    absent = tmp_path / "absent"
+    exporter = _load_script("annotation_export.py")
+    export_rc = exporter.main(
+        ["--task", task, "--subset", subset, "--annotator", "SV2", "--data", str(absent)],
+        has_gate=lambda _: False,
+    )
+    export_err = capsys.readouterr().err
+    assert export_rc == 1
+    assert "SchemaError" in export_err
+    assert not absent.exists()
+
+    importer = _load_script("annotation_import.py")
+    import_rc = importer.main(
+        [
+            "--task",
+            task,
+            "--subset",
+            subset,
+            "--annotator",
+            "SV2",
+            "--data",
+            str(absent),
+            "--bundle",
+            str(tmp_path / "missing_bundle"),
+            "--input",
+            str(tmp_path / "missing_export.json"),
+        ],
+        has_gate=lambda _: False,
+    )
+    import_err = capsys.readouterr().err
+    assert import_rc == 1
+    assert "SchemaError" in import_err
+    assert not absent.exists()
+
+
+def test_cli_subprocess_fails_closed_without_git_or_data(tmp_path):
+    empty_bin = tmp_path / "empty_bin"
+    empty_bin.mkdir()
+    minimal_env = {"PATH": str(empty_bin)}
+    for key in ("SYSTEMROOT", "WINDIR"):
+        if key in os.environ:
+            minimal_env[key] = os.environ[key]
+    absent = tmp_path / "absent"
     result = subprocess.run(
         [
             sys.executable,
@@ -251,12 +364,13 @@ def test_cli_refuses_locked_exports_without_reading_data(tmp_path):
             "--annotator",
             "SV2",
             "--data",
-            str(tmp_path / "absent"),
+            str(absent),
         ],
         capture_output=True,
         text=True,
         check=False,
+        env=minimal_env,
     )
     assert result.returncode == 1
     assert "SchemaError" in result.stderr
-    assert not (tmp_path / "absent").exists()
+    assert not absent.exists()

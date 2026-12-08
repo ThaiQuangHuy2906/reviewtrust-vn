@@ -10,7 +10,7 @@ Theo [D-93](../reproducibility/decisions.md#d-93--select-azure-for-the-project-d
 
 Dùng môi trường và [lệnh khởi động API trong README](../README.md#run-the-local-b04-m1-api-on-powershell).
 Nếu chạy từ source mà chưa cài editable, thêm `--app-dir src` vào lệnh uvicorn.
-Trên nhánh G2a local, mở dashboard tại `http://127.0.0.1:8000/`.
+Sau khi merge B10 (PR #155, `db9b433`), mở dashboard tại `http://127.0.0.1:8000/`.
 Trang kiểm từng review ở `/review.html` và trang giới thiệu ở `/about.html`.
 Xem [runbook G2a](G2A_MINH_VI.md) để thử sản phẩm mẫu với M1 và I0.
 
@@ -172,7 +172,7 @@ Nguồn đối chiếu:
 .venv\Scripts\mypy.exe src
 .venv\Scripts\pytest.exe
 .venv\Scripts\python.exe -I scripts/validate_docs.py .
-node --test tests/web/contract.test.mjs tests/web/controller.test.mjs
+node --test tests/web/contract.test.mjs tests/web/controller.test.mjs tests/web/product.test.mjs
 ```
 
 Node 24 chỉ dùng để chạy test, không phục vụ web hoặc build sản phẩm.
