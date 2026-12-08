@@ -1,0 +1,12 @@
+version: i2_screen_v1
+fit_split: train
+selection_split: dev
+backbones: [phobert, visobert, bamibert]
+learning_rates: [0.00002, 0.00003, 0.00005]
+thresholds: [0.3, 0.4, 0.5]
+screen_seed: 42
+replication_seeds: [13, 2026]
+batch_size: 16
+max_epochs: 10
+backbones_config: configs/backbones.yaml
+segmenter_config: configs/text/segmenter.yaml

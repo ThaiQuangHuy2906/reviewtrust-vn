@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added the I2 Train/Dev screen runner and tests for the registered Dev selection rule (N13).
+  The timing and screen results are tracked separately from the implementation.
+
 ## Unreleased — 2026-12-07 (N18 answers)
 
 - Recorded 200 N18 answers from Huy's confirmations in chat (D-111). All four transforms passed the Train spot check. Froze `robustness_v1.yaml` and recorded the counts and configuration hashes.
