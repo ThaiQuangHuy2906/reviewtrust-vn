@@ -210,7 +210,7 @@ def _live_items(data_dir: Path, config: dict[str, Any]) -> list[AnnotationItem]:
     repository = Path(__file__).resolve().parents[3]
     sources = [
         ("LIVE_FACTS.json", data_dir / "live/viettrust_live.json"),
-        ("LIVE_V3_FACTS.json", data_dir / "live/v3/viettrust_live.json"),
+        ("LIVE_V3_FACTS.json", data_dir / "live/v3/viettrust_live_v3.json"),
     ]
     items: list[AnnotationItem] = []
     for facts_name, path in sources:
