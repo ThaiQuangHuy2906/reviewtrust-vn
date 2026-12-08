@@ -20,6 +20,10 @@
 !configs/insight/
 !configs/insight/lexicon_v1.yaml
 !configs/insight/lexicon_v1.yaml.sha256
+!configs/relevance/
+!configs/relevance/matchgate_v1.yaml
+!configs/relevance/product_types_v1.yaml
+!configs/relevance/product_types_v1.yaml.sha256
 !web/
 !web/**/
 !web/**/*.html

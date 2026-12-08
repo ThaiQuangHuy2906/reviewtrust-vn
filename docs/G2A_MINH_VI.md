@@ -16,13 +16,14 @@ Chuẩn bị bundle M1 C_none và tài nguyên Java theo
 .venv/Scripts/python.exe -m uvicorn reviewtrust.serving.app:create_app --factory --host 127.0.0.1 --port 8765 --no-access-log
 ```
 
-Mở `http://127.0.0.1:8765/index.html`. Chọn **Điện thoại Mẫu A**. Sau khi gửi,
+Mở `http://127.0.0.1:8765/`. Chọn **Điện thoại Mẫu A**. Sau khi gửi,
 kiểm điểm mạnh, điểm yếu, danh sách bằng chứng và bộ lọc. Thử mở một review từ
 báo cáo sang trang kiểm tra từng review. Có thể nhập CSV thay cho mẫu.
 
-Bản thử dùng M1 C_none và I0. Dashboard báo `CONTEXT_NOT_CHECKED` trong khi
-N19 chưa có resource đã rà và chế độ đã chốt. API giữ mã bundle thật và cảnh báo
-xác suất M1 chưa hiệu chỉnh. Trang `/review.html` giữ luồng B04.
+Bản thử dùng M1 C_none và I0. Dashboard chạy MatchGate ở chế độ
+`display_only` theo N19. Với loại sản phẩm chưa nhận diện, dashboard báo
+`CONTEXT_NOT_CHECKED`. API giữ mã bundle thật và cảnh báo xác suất M1 chưa
+hiệu chỉnh. Trang `/review.html` giữ luồng B04.
 
 ## 2. Chạy N13 trên CUDA
 
@@ -52,19 +53,38 @@ Kết quả ở `artifacts/i2-worktree/artifacts/i2_screen_v1/`. Checkpoint và 
 `report.json` và giữ danh tính cấu hình, commit và hash. Trong G2a chỉ dùng
 UIT Train để fit và UIT Dev để chọn.
 
+Từ gốc repo, chạy lệnh sau để xuất logit UIT Dev từ các best checkpoint đã hoàn tất.
+Lệnh dùng CPU mặc định và ghi dưới `dev_logits/` trong thư mục riêng của lượt chạy.
+
+```powershell
+.venv/Scripts/python.exe scripts/run_i2_screen.py --export-logits --output artifacts/i2-worktree/artifacts/i2_screen_v1
+```
+
+Lệnh kiểm hash đầu vào và thứ tự dòng. Sai số tuyệt đối cho phép khi so sigmoid
+với xác suất đã lưu là `2e-5` vì phép tính FP32 có thể khác theo thiết bị.
+Có thể chạy lại khi có thêm checkpoint. Nếu CPU không khớp sai số, kiểm nguyên nhân
+và dùng `--device cuda` trên GPU của lượt chạy sau khi GPU rảnh.
+
 ## 3. Chạy N14, N15 và N19
+
+Các lệnh N19 dưới đây mô tả lượt Dev đã thực hiện. Kết quả dùng đúng tài
+nguyên và chế độ ghi trong [D-114](../reproducibility/decisions.md#d-114--ngoại-lệ-hai-thuật-ngữ-matchgate-của-n19).
 
 Chạy từ thư mục gốc của nhánh triển khai:
 
 ```powershell
 .venv/Scripts/python.exe scripts/run_insight_evidence.py --output artifacts/insight/n14_baselines.json
-.venv/Scripts/python.exe scripts/run_insight_evidence.py --i2-run artifacts/i2-worktree/artifacts/i2_screen_v1 --output artifacts/insight/n14_all.json
+.venv-gpu/Scripts/python.exe scripts/run_insight_evidence.py --i2-run artifacts/i2-worktree/artifacts/i2_screen_v1 --i2-device cuda --output artifacts/insight/n14_all.json
 .venv/Scripts/python.exe -X utf8 scripts/audit_matchgate_terms.py
 ```
 
-Lệnh đầu đo IB, I0 và I1. Lệnh thứ hai dùng cấu hình I2 đã chọn với trọng số
-seed 42. Runner ghi số trường hợp mệnh đề khác nhau bằng điểm nếu gặp.
-Trường hợp đó cần nhóm xác nhận quy tắc trước khi công bố bảng của mô hình.
+Lệnh đầu đo IB, I0 và I1. Lệnh thứ hai thêm I2 seed 42. Runner áp dụng
+[D-113](../reproducibility/decisions.md#d-113--chọn-mệnh-đề-đầu-khi-điểm-bằng-nhau)
+và ghi số review và cặp dự đoán có mệnh đề đồng điểm.
+Lệnh thứ ba kiểm nguồn Train và so khớp cả cụm từ với từ điển khía cạnh.
+Với tài nguyên đã đo, nguồn Train đạt và phép đối chiếu báo hai mục được
+duyệt theo D-114. Lệnh trả mã 0. Với mục trùng ngoài ngoại lệ, lệnh trả mã 1.
+Xem [hồ sơ rà N19](../reproducibility/g2a/README.md#kiểm-ngoại-lệ-n19-theo-d-114).
 
 Lấy ba tệp A04 adjudicated qua kênh riêng theo [data/README](../data/README.md).
 Tệp phải khớp receipt. Khi có I2 seed 42 và A04, chạy:
@@ -72,20 +92,52 @@ Tệp phải khớp receipt. Khi có I2 seed 42 và A04, chạy:
 ```powershell
 $i2Run = "artifacts/i2-worktree/artifacts/i2_screen_v1"
 .venv/Scripts/python.exe scripts/run_g2a_dev.py n15 --i2-run $i2Run --output artifacts/insight/n15_dev.json
-.venv/Scripts/python.exe scripts/run_g2a_dev.py n19-review --i2-run $i2Run --runtime-decision artifacts/insight/n15_dev.json --output artifacts/insight/n19_review.json
-.venv/Scripts/python.exe scripts/run_g2a_dev.py n19-policy --i2-run $i2Run --runtime-decision artifacts/insight/n15_dev.json --output artifacts/insight/n19_policy.json
 ```
 
-Nếu N15 cần kết quả ngân sách, phối hợp Huy đo M4 và I2 theo SYSTEM_SPEC §7.
-Gọi lại N15 với `--budget <tệp-số-đo>` và một đường dẫn output mới. Tệp đo cần
-`i2_weights_sha256`, `guard_model_id`, `device`, `vcpus`, `memory_limit_gib`,
-`torch_threads`, `review_count`, `warm_requests`, `p95_seconds` và
-`peak_rss_gib`. Ghi phần cứng, workload, số warmup, ID trọng số guard và
-phương pháp đo cạnh kết quả. N15 chỉ tạo kết quả ứng viên để nhóm ghi quyết định.
+Phối hợp Huy đo ngân sách theo SYSTEM_SPEC §7. Gọi lại N15 với
+`--budget <tệp-mục-lục>` và một đường dẫn output mới. Tệp mục lục JSON dùng
+`version: n15_cpu_budget_v1`, `m4` và các mục `i2_latency`, `i2_memory`,
+`i1_latency`. Mục `i1_latency` áp dụng khi kiểm ứng viên I1. Mỗi mục có
+`path` tính từ thư mục mục lục và `sha256` của tệp kết quả đo.
 
-Chỉ dùng `n19-review` để rà với năm sản phẩm Dev đầu. Khi Minh đã rà danh sách,
-cập nhật trạng thái `reviewed` và hash cùng nhau. Sau đó dùng `n19-policy` cho
-năm sản phẩm Dev sau và giữ nguyên danh sách theo kết quả phép đo đó.
+- Mỗi tệp kết quả ghi `m4`, `device`, `vcpus`, `memory_limit_gib`,
+  `torch_threads`, `hardware`, `workload`, `method`, `warmup_requests`
+  và `measured_requests`. Danh tính model có `model_id`, `weights_sha256`
+  và `revision` cho model neural. Ghi giới hạn thực của môi trường đo.
+- Tệp latency ghi `insight`, `endpoint` là `/api/v1/product/analyze`,
+  `review_count` là 50 và `p95_seconds`. Với I1, `insight` có thêm
+  `baseline_sha256` của bảng B08.
+- Tệp memory ghi `peak_rss_gib`, `simultaneously_loaded: true` và danh
+  tính trong `loaded_encoders` với bốn trường `m4`, `m5_review`,
+  `m5_description` và `i2`. Ghi phương pháp kiểm bốn encoder cùng nạp.
+
+Khi bằng chứng I2 thiếu hoặc sai, N15 giữ trạng thái ngân sách `pending`.
+Nhóm xác nhận kết quả đo thực tế và ghi quyết định runtime.
+
+Huy bàn giao checkpoint M4 và M5 fold 0, seed 42 cho phép đo N15 trước
+calibration. Sau khi kiểm SHA-256 gói và các thành phần, dùng
+`scripts/benchmark_n15_cpu.py` trong container Linux 2 vCPU, 4 GiB.
+Truyền thư mục checkpoint qua `--handoff`, lượt I2 đủ 11 fit qua `--i2-run`
+và thư mục trống dưới `artifacts/` qua `--output`. Runner dùng 50 review tự
+viết và chấm mệnh đề bằng I2 seed 42. Tệp `index.json` trỏ đến hai kết quả
+cần cho `run_g2a_dev.py n15 --budget`. Chế độ `--preflight` ghi phép kiểm
+trên máy hiện hành. Chỉ lượt Linux đúng giới hạn mới sinh mục lục N15.
+
+Lượt N19 đã ghi trong hồ sơ chạy lệnh sau cho mục có đích thuộc năm sản
+phẩm Dev đầu. Bước này dùng nhãn loại của năm sản phẩm đầu để chấm độ đúng
+của loại đích. Runner dùng kết quả N15 đã chọn I2 và quy tắc bằng chứng D-113.
+
+```powershell
+$n15Decision = "reproducibility/metrics/insight_runtime_decision_20261208.json"
+.venv/Scripts/python.exe scripts/run_g2a_dev.py n19-review --i2-run $i2Run --runtime-decision $n15Decision --output artifacts/insight/n19_review.json
+```
+
+Minh cập nhật trạng thái `reviewed` và hash cùng nhau trước lượt đo đã ghi.
+Lệnh sau đã chấm nhóm có đích thuộc năm sản phẩm Dev cuối với đúng hash đã rà.
+
+```powershell
+.venv/Scripts/python.exe scripts/run_g2a_dev.py n19-policy --i2-run $i2Run --runtime-decision $n15Decision --output artifacts/insight/n19_policy.json
+```
 
 ## 4. Kiểm trước bàn giao
 

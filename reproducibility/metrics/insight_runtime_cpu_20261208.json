@@ -1,0 +1,165 @@
+{
+  "handoff_manifest": {
+    "backbone": {
+      "id": "vinai/phobert-base",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6"
+    },
+    "contains_n15_measurements": false,
+    "models": {
+      "M4": {
+        "best_epoch": 2,
+        "fold": 0,
+        "learning_rate": 2e-05,
+        "path": "M4/best.safetensors",
+        "run_id": "N05.M4.phobert.lr2e-05.L0.seed42.fold0",
+        "seed": 42,
+        "sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117",
+        "size_bytes": 540811144
+      },
+      "M5": {
+        "best_epoch": 2,
+        "category_count": 12,
+        "fold": 0,
+        "learning_rate": 2e-05,
+        "path": "M5/best.safetensors",
+        "run_id": "N07.M5.phobert.gcv3_product.lr2e-05.seed42.fold0",
+        "seed": 42,
+        "sha256": "e9ae370e233d333b32674c9f87cedf43b838bbc43d02d9d97887a17e123352ca",
+        "size_bytes": 542688616
+      }
+    },
+    "purpose": "CPU benchmark feasibility check",
+    "reference_git_commit": "348ec4e78f3a599009082811aa0749c5cbc902a5",
+    "training_partition": "ViSpamReviews Train, gcv3_product fold 0"
+  },
+  "handoff_zip_sha256": "6a87b926f1ebcc83b36dedc1b7e1a65c1e67112d1d60c2b06aa1901286463927",
+  "host_code": {
+    "code_commit": "42d86be07a6a8ba0dfade01537e44cebe1e5f414",
+    "code_dirty": true
+  },
+  "i2_budget_passed": true,
+  "image_id": "sha256:e09c4fa834a7a70a2a4110eb620f375a31ec66e910a4fb9a29666b43f8f9fc88",
+  "index": {
+    "i2_latency": {
+      "path": "i2_latency.json",
+      "sha256": "10694bebe1389f421c4b54a9881847f1b6500318c446b81acd69b04f735e98c1"
+    },
+    "i2_memory": {
+      "path": "i2_memory.json",
+      "sha256": "1153202a594010c86ecb9f71d58e86e2da012e8778f7dfdac27f3126c97df530"
+    },
+    "m4": {
+      "model_id": "M4",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "weights_sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117"
+    },
+    "version": "n15_cpu_budget_v1"
+  },
+  "index_sha256": "a74d92597c9af3e57b727499662fbcd7ae379924fdce7fb7167aad6ce87f151a",
+  "measurements": {
+    "i2_latency": {
+      "benchmark_source_sha256": "a774c19835a3821ba3b1a9592e144607c41ebe4502defeeeee9f797f9413c609",
+      "clause_scoring_calls": 740,
+      "code_commit": null,
+      "code_dirty": null,
+      "device": "cpu",
+      "durations_seconds": [
+        10.133983412999953,
+        9.962974073999987,
+        10.385648699,
+        9.684949795999955,
+        12.949286128999972,
+        12.233958416000007,
+        10.829442172999961,
+        11.185830614999986,
+        10.14939651100002,
+        9.493473644000005,
+        10.585451519999992,
+        12.706728483000006,
+        10.420181899,
+        10.510537440000007,
+        10.39653592500008,
+        9.308310350999932,
+        9.406185379000021,
+        10.695897748000107,
+        11.4594749580001,
+        10.219790052000008
+      ],
+      "endpoint": "/api/v1/product/analyze",
+      "hardware": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36 ",
+      "insight": {
+        "model_id": "I2",
+        "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+        "weights_sha256": "90e26e5e1bd2a6f2f8194f49398e182f40defec5025be10f7a2742aa7e3d6ebc"
+      },
+      "m4": {
+        "model_id": "M4",
+        "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+        "weights_sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117"
+      },
+      "measured_requests": 20,
+      "memory_limit_gib": 4.0,
+      "method": "FastAPI TestClient ASGI request, sequential fp32, real routing and clauses_v1 evidence",
+      "p50_seconds": 10.40835891200004,
+      "p95_seconds": 12.718856365300004,
+      "preflight": false,
+      "product_report_source_sha256": "71c10c4d9863ebe60ec9b9edf1bb45718ec1eea62baba5e51fdc5d057cf64633",
+      "review_count": 50,
+      "torch_threads": 2,
+      "torch_version": "2.15.0+cpu",
+      "vcpus": 2.0,
+      "warmup_requests": 2,
+      "workload": "n15 authored multi-clause phone reviews v1",
+      "workload_sha256": "6fca2db14efa1695f3ab660295fde381dc90db112fd7062922d77ec5271437a0"
+    },
+    "i2_memory": {
+      "benchmark_source_sha256": "a774c19835a3821ba3b1a9592e144607c41ebe4502defeeeee9f797f9413c609",
+      "code_commit": null,
+      "code_dirty": null,
+      "device": "cpu",
+      "hardware": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36 ",
+      "loaded_encoders": {
+        "i2": {
+          "model_id": "I2",
+          "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+          "weights_sha256": "90e26e5e1bd2a6f2f8194f49398e182f40defec5025be10f7a2742aa7e3d6ebc"
+        },
+        "m4": {
+          "model_id": "M4",
+          "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+          "weights_sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117"
+        },
+        "m5_description": {
+          "model_id": "M5",
+          "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+          "weights_sha256": "a0b0f0912c710147fbaac015b0a4011216a0061a56c03b840b639e40d3bb49cc"
+        },
+        "m5_review": {
+          "model_id": "M5",
+          "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+          "weights_sha256": "e9ae370e233d333b32674c9f87cedf43b838bbc43d02d9d97887a17e123352ca"
+        }
+      },
+      "m4": {
+        "model_id": "M4",
+        "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+        "weights_sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117"
+      },
+      "measured_requests": 1,
+      "memory_limit_gib": 4.0,
+      "method": "FastAPI TestClient ASGI request, sequential fp32, real routing and clauses_v1 evidence",
+      "peak_rss_gib": 2.7345352172851562,
+      "preflight": false,
+      "product_report_source_sha256": "71c10c4d9863ebe60ec9b9edf1bb45718ec1eea62baba5e51fdc5d057cf64633",
+      "simultaneously_loaded": true,
+      "torch_threads": 2,
+      "torch_version": "2.15.0+cpu",
+      "vcpus": 2.0,
+      "warmup_requests": 2,
+      "workload": "n15 authored multi-clause phone reviews v1",
+      "workload_sha256": "6fca2db14efa1695f3ab660295fde381dc90db112fd7062922d77ec5271437a0"
+    }
+  },
+  "scope": "Docker Linux local, synthetic endpoint evaluation pre-calibration",
+  "version": "n15_linux_cpu_benchmark_v1"
+}

@@ -48,7 +48,8 @@ def stage_context(destination: Path, bundle_path: Path | None = None) -> dict[st
     for name in ("Dockerfile", ".dockerignore", "requirements-serving.lock",
                  "configs/serving/logging_v1.yaml", "configs/text/segmenter.yaml",
                  "configs/text/tone_v1.yaml", "configs/insight/lexicon_v1.yaml",
-                 "configs/insight/lexicon_v1.yaml.sha256"):
+                 "configs/insight/lexicon_v1.yaml.sha256", "configs/relevance/matchgate_v1.yaml",
+                 "configs/relevance/product_types_v1.yaml", "configs/relevance/product_types_v1.yaml.sha256"):
         _copy(ROOT / name, destination / name, ROOT)
     for directory, suffixes in (("src/reviewtrust", {".py", ".typed"}),
                                 ("web", {".html", ".css", ".js", ".mjs"})):

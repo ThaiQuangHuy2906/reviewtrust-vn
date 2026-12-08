@@ -1,8 +1,12 @@
 """Check the product endpoint through the existing FastAPI application."""
 
+import shutil
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
+from reviewtrust.aggregation.resources import load_matchgate_policy
 from reviewtrust.insight.lexicon import Lexicon
 from reviewtrust.product.report import ProductReportService
 from reviewtrust.serving.app import create_app
@@ -43,6 +47,52 @@ def test_product_report_endpoint(client):
     assert data["strengths"][0]["evidence"][0]["clause"] == "Pin tốt."
     assert data["reviews"][0]["match"]["status"] == "NOT_CHECKED"
     assert response.headers["cache-control"] == "no-store"
+
+
+def test_product_request_openapi_references_resolve(client):
+    spec = client.get("/openapi.json").json()
+    body = spec["paths"]["/api/v1/product/analyze"]["post"]["requestBody"]
+    assert body["required"] is True
+    seen = set()
+
+    def resolve(schema):
+        if isinstance(schema, list):
+            for item in schema:
+                resolve(item)
+        if not isinstance(schema, dict):
+            return
+        ref = schema.get("$ref")
+        if ref and ref not in seen:
+            assert ref.startswith("#/components/schemas/")
+            seen.add(ref)
+            target = spec
+            for key in ref[2:].split("/"):
+                target = target[key]
+            resolve(target)
+        for value in schema.values():
+            resolve(value)
+
+    resolve(body["content"]["application/json"]["schema"])
+    assert "#/components/schemas/ProductContext" in seen
+    assert "#/components/schemas/ProductReview" in seen
+
+
+def test_reviewed_matchgate_reports_mismatch_without_filtering(client, tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    relevance = shutil.copytree(root / "configs/relevance", tmp_path / "relevance")
+    types, mode = load_matchgate_policy(relevance)
+    client.app.state.product_reports.types = types
+    client.app.state.product_reports.mode = mode
+    response = _post(client, [{"text": "Đĩa CD dùng ổn."}], {"name": "Điện thoại mẫu"})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["versions"]["relevance_mode"] == "display_only"
+    assert data["reviews"][0]["match"]["status"] == "MISMATCH"
+    assert data["reviews"][0]["bucket"] == "product"
+    type_file = relevance / "product_types_v1.yaml"
+    type_file.write_bytes(type_file.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="type hash"):
+        load_matchgate_policy(relevance)
 
 
 @pytest.mark.parametrize(("count", "status"), [(100, 200), (101, 413)])

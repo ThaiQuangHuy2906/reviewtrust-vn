@@ -1,0 +1,152 @@
+{
+  "first_five_review": {
+    "a04_receipt_sha256": "289740afe0387258de9200f17f9bf687a7ad4237d4a730c9275a89fbd2bcfe62",
+    "candidate_mode": null,
+    "code_commit": "42d86be07a6a8ba0dfade01537e44cebe1e5f414",
+    "code_dirty": true,
+    "detection": {
+      "natural": {
+        "coverage": 1.0,
+        "false_rejection": 0.10526315789473684,
+        "gold_match": 38,
+        "gold_mismatch": 0,
+        "gold_mismatch_share": 0.0,
+        "gold_none": 5,
+        "gold_none_MATCH_count": 0,
+        "gold_none_MATCH_share": 0.0,
+        "gold_none_MISMATCH_count": 0,
+        "gold_none_MISMATCH_share": 0.0,
+        "gold_none_NOT_CHECKED_count": 0,
+        "gold_none_NOT_CHECKED_share": 0.0,
+        "gold_none_UNCERTAIN_count": 5,
+        "gold_none_UNCERTAIN_share": 1.0,
+        "gold_none_share": 0.11627906976744186,
+        "items": 43,
+        "precision": null,
+        "recall": null
+      },
+      "swap": {
+        "coverage": 1.0,
+        "false_rejection": 0.05555555555555555,
+        "gold_match": 18,
+        "gold_mismatch": 27,
+        "gold_mismatch_share": 0.574468085106383,
+        "gold_none": 2,
+        "gold_none_MATCH_count": 0,
+        "gold_none_MATCH_share": 0.0,
+        "gold_none_MISMATCH_count": 0,
+        "gold_none_MISMATCH_share": 0.0,
+        "gold_none_NOT_CHECKED_count": 0,
+        "gold_none_NOT_CHECKED_share": 0.0,
+        "gold_none_UNCERTAIN_count": 2,
+        "gold_none_UNCERTAIN_share": 1.0,
+        "gold_none_share": 0.0425531914893617,
+        "items": 47,
+        "precision": 0.9,
+        "recall": 0.3333333333333333
+      }
+    },
+    "evidence_decision": "D-113",
+    "i0_lexicon_sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+    "i1_baseline_sha256": "ec84e706dbfa354b183f9ac12702d45bbd0b8fb6e36c59a6504cea4c3daab498",
+    "i2_weights_sha256": "90e26e5e1bd2a6f2f8194f49398e182f40defec5025be10f7a2742aa7e3d6ebc",
+    "insight_model_id": "I2",
+    "items": 90,
+    "n15_result_sha256": "13856e4859e41b6174f31e3eb8f76ffc1c0825adcaf34f718e667a4f1e74cfd6",
+    "product_types_sha256": "4efd522d1e91b91b755fbfca6389469dd5ad3d49ae6c858a16aa33f6c59b2098",
+    "rule_counts": {
+      "gold_match": 56,
+      "gold_match_rejected": 5,
+      "swap_gold_mismatch": 27,
+      "swap_gold_mismatch_detected": 9
+    },
+    "task": "n19-review",
+    "type_metrics": {
+      "accuracy": 1.0,
+      "checked": 5,
+      "correct": 5,
+      "coverage": 1.0,
+      "products": 5
+    }
+  },
+  "last_five_policy": {
+    "a04_receipt_sha256": "289740afe0387258de9200f17f9bf687a7ad4237d4a730c9275a89fbd2bcfe62",
+    "candidate_mode": "display_only",
+    "code_commit": "42d86be07a6a8ba0dfade01537e44cebe1e5f414",
+    "code_dirty": true,
+    "detection": {
+      "natural": {
+        "coverage": 1.0,
+        "false_rejection": 0.05405405405405406,
+        "gold_match": 37,
+        "gold_mismatch": 0,
+        "gold_mismatch_share": 0.0,
+        "gold_none": 4,
+        "gold_none_MATCH_count": 0,
+        "gold_none_MATCH_share": 0.0,
+        "gold_none_MISMATCH_count": 0,
+        "gold_none_MISMATCH_share": 0.0,
+        "gold_none_NOT_CHECKED_count": 0,
+        "gold_none_NOT_CHECKED_share": 0.0,
+        "gold_none_UNCERTAIN_count": 4,
+        "gold_none_UNCERTAIN_share": 1.0,
+        "gold_none_share": 0.0975609756097561,
+        "items": 41,
+        "precision": null,
+        "recall": null
+      },
+      "swap": {
+        "coverage": 1.0,
+        "different_type_recall": 0.36363636363636365,
+        "false_rejection": 0.058823529411764705,
+        "gold_match": 17,
+        "gold_mismatch": 13,
+        "gold_mismatch_share": 0.35135135135135137,
+        "gold_none": 7,
+        "gold_none_MATCH_count": 0,
+        "gold_none_MATCH_share": 0.0,
+        "gold_none_MISMATCH_count": 1,
+        "gold_none_MISMATCH_share": 0.14285714285714285,
+        "gold_none_NOT_CHECKED_count": 0,
+        "gold_none_NOT_CHECKED_share": 0.0,
+        "gold_none_UNCERTAIN_count": 6,
+        "gold_none_UNCERTAIN_share": 0.8571428571428571,
+        "gold_none_share": 0.1891891891891892,
+        "items": 37,
+        "precision": 0.7142857142857143,
+        "recall": 0.38461538461538464,
+        "same_type_recall": 0.5
+      }
+    },
+    "evidence_decision": "D-113",
+    "i0_lexicon_sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+    "i1_baseline_sha256": "ec84e706dbfa354b183f9ac12702d45bbd0b8fb6e36c59a6504cea4c3daab498",
+    "i2_weights_sha256": "90e26e5e1bd2a6f2f8194f49398e182f40defec5025be10f7a2742aa7e3d6ebc",
+    "insight_model_id": "I2",
+    "items": 78,
+    "n15_result_sha256": "13856e4859e41b6174f31e3eb8f76ffc1c0825adcaf34f718e667a4f1e74cfd6",
+    "product_types_sha256": "c8923c8bc9556045382296429677873731807f828495b3c35ad3e8a4d40e95b0",
+    "rule_counts": {
+      "gold_match": 54,
+      "gold_match_rejected": 3,
+      "swap_gold_mismatch": 13,
+      "swap_gold_mismatch_detected": 5
+    },
+    "task": "n19-policy",
+    "type_metrics": {
+      "accuracy": 1.0,
+      "checked": 5,
+      "correct": 5,
+      "coverage": 1.0,
+      "products": 5
+    }
+  },
+  "type_freeze_before_policy": {
+    "draft_sha256": "4efd522d1e91b91b755fbfca6389469dd5ad3d49ae6c858a16aa33f6c59b2098",
+    "evidence_decision": "D-113",
+    "review_result_sha256": "643e5afbf83902877f50e832b62744d8c4a978f72435ad2516c2c089267ba22e",
+    "reviewed_sha256": "c8923c8bc9556045382296429677873731807f828495b3c35ad3e8a4d40e95b0",
+    "types_changed": false
+  },
+  "version": "n19_dev_v1"
+}

@@ -48,13 +48,22 @@ def i2_probabilities(
     device: torch.device, batch_size: int = 16,
 ) -> NDArray[np.float64]:
     """Score inference inputs in fp32 and apply independent sigmoid probabilities."""
+    logits = i2_logits(model, examples, pad_id=pad_id, device=device, batch_size=batch_size)
+    return torch.from_numpy(logits).to(device).sigmoid().cpu().numpy().astype(np.float64)
+
+
+def i2_logits(
+    model: nn.Module, examples: Sequence[NeuralExample], *, pad_id: int,
+    device: torch.device, batch_size: int = 16,
+) -> NDArray[np.float32]:
+    """Return the unscaled fp32 logits in the order of the input rows."""
     collate = NeuralCollator(pad_id)
     model.eval()
     score = []
-    with torch.inference_mode():
+    with torch.inference_mode(), torch.autocast(device.type, enabled=False):
         for start in range(0, len(examples), batch_size):
             batch = collate(examples[start:start + batch_size])
             batch.pop("labels", None)
             logits = model(**{key: value.to(device) for key, value in batch.items()})
-            score.append(logits.float().sigmoid().cpu().numpy().astype(np.float64))
-    return np.concatenate(score, axis=0) if score else np.empty((0, 30), dtype=np.float64)
+            score.append(logits.float().cpu().numpy())
+    return np.concatenate(score, axis=0) if score else np.empty((0, 30), dtype=np.float32)

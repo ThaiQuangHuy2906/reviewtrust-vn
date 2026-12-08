@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -12,12 +13,13 @@ from numpy.typing import NDArray
 
 from reviewtrust.data.storage import json_bytes
 from reviewtrust.data.visd4sa import load_visd4sa, verify_visd4sa
-from reviewtrust.insight.evidence import UnresolvedEvidenceTie, evidence_report, scored_evidence
+from reviewtrust.insight.evidence import EvidenceTies, evidence_report, scored_evidence
 from reviewtrust.insight.i1 import fit_i1, make_i1, pair_matrix
 from reviewtrust.insight.i2_artifact import I2Artifact
 from reviewtrust.insight.lexicon import apply_i0, apply_ib
 from reviewtrust.insight.run import load_reviewed_lexicon
 from reviewtrust.paths import data_root
+from reviewtrust.text.clauses import clauses_v1
 from reviewtrust.text.normalize import project_light_v2
 from reviewtrust.text.segment import CachedSegmenter, sha256_file
 from reviewtrust.training.registry import code_identity, write_matching
@@ -31,6 +33,7 @@ def main() -> None:
     parser.add_argument("--baseline-run", type=Path, default=Path("artifacts/insight/baselines_v4_r1"))
     parser.add_argument("--output", type=Path, default=Path("artifacts/insight/n14_dev.json"))
     parser.add_argument("--i2-run", type=Path)
+    parser.add_argument("--i2-device", default="cpu")
     args = parser.parse_args()
     source = data_root() / "raw/UIT-ViSD4SA"
     verify_visd4sa(source)
@@ -72,22 +75,19 @@ def main() -> None:
 
     def score(clauses_to_score) -> NDArray[np.float64]:
         samples = np.asarray([[clauses[clause], clause] for clause in clauses_to_score], dtype=object)
-        return model.predict_proba(samples)
+        return model.decision_function(samples)
 
-    predictions = []
-    tied_reviews = 0
-    for row, scores in zip(dev, probabilities, strict=True):
-        try:
-            predictions.append(scored_evidence(row.text, scores, threshold, score))
-        except UnresolvedEvidenceTie:
-            tied_reviews += 1
-    if not tied_reviews:
-        results["I1"] = evidence_report(dev, predictions)
+    i1_ties = EvidenceTies()
+    predictions = [
+        scored_evidence(row.text, scores, threshold, score, ties=i1_ties)
+        for row, scores in zip(dev, probabilities, strict=True)
+    ]
+    results["I1"] = evidence_report(dev, predictions)
     i2_state = "pending"
     i2_sha256 = None
-    i2_tied_reviews = None
+    i2_ties = None
     if args.i2_run is not None:
-        i2 = I2Artifact(args.i2_run)
+        i2 = I2Artifact(args.i2_run, device=args.i2_device)
         segmented = i2.selection.backbone == "phobert"
         scores = i2.probabilities([
             cache.segment(f"uit:dev:{index}") if segmented else project_light_v2(row.text)
@@ -95,25 +95,28 @@ def main() -> None:
         ])
 
         def score_i2(clause_texts):
-            return i2.probabilities([clauses[text] if segmented else text for text in clause_texts])
+            return i2.logits([clauses[text] if segmented else text for text in clause_texts])
 
-        i2_predictions = []
-        i2_tied_reviews = 0
-        for row, review_scores in zip(dev, scores, strict=True):
-            try:
-                i2_predictions.append(scored_evidence(row.text, review_scores, i2.selection.threshold, score_i2))
-            except UnresolvedEvidenceTie:
-                i2_tied_reviews += 1
-        if not i2_tied_reviews:
-            results["I2"] = evidence_report(dev, i2_predictions)
-        i2_state = "tie rule pending" if i2_tied_reviews else "measured"
+        i2_ties = EvidenceTies()
+        i2_predictions = [
+            scored_evidence(row.text, review_scores, i2.selection.threshold, score_i2, ties=i2_ties)
+            for row, review_scores in zip(dev, scores, strict=True)
+        ]
+        results["I2"] = evidence_report(dev, i2_predictions)
+        i2_state = "measured"
         i2_sha256 = i2.weights_sha256
+    zero_clause = [index for index, row in enumerate(dev) if not clauses_v1(row.text)]
+    zero_clause_predictions = {"I1": sum(bool(predictions[index]) for index in zero_clause)}
+    if i2_ties is not None:
+        zero_clause_predictions["I2"] = sum(bool(i2_predictions[index]) for index in zero_clause)
     report = {
         **code_identity(), "partition": "UIT Dev", "comments": len(dev), "metrics": results,
         "baseline_run_id": baseline["run_id"], "i1_C": rate, "i1_threshold": threshold,
-        "i1_distinct_tied_reviews": tied_reviews, "baseline_record_sha256": sha256_file(BASELINE),
+        "baseline_record_sha256": sha256_file(BASELINE), "evidence_decision": "D-113",
+        "exact_ties": {"I1": asdict(i1_ties), "I2": asdict(i2_ties) if i2_ties is not None else None},
+        "zero_clause_reviews": len(zero_clause), "zero_clause_fallback_reviews": zero_clause_predictions,
         "lexicon_sha256": sha256_file(lexicon_path), "clause_cache_sha256": sha256_file(clause_path),
-        "i2": i2_state, "i2_weights_sha256": i2_sha256, "i2_distinct_tied_reviews": i2_tied_reviews,
+        "i2": i2_state, "i2_weights_sha256": i2_sha256, "i2_device": args.i2_device if args.i2_run else None,
     }
     write_matching(args.output, json_bytes(report))
     print(json.dumps(report))

@@ -27,14 +27,23 @@ def main() -> None:
     with TestClient(create_app()) as client:
         readiness = client.get("/readyz")
         assert readiness.status_code == 200, "The real M1 bundle and segmenter must be ready."
-        page = client.get("/index.html")
-        assert page.status_code == 200
+        page = client.get("/", follow_redirects=False)
+        assert page.status_code == 200 and 'id="product-form"' in page.text
+        review_page = client.get("/review.html")
+        assert review_page.status_code == 200 and 'id="review-form"' in review_page.text
         response = client.post("/api/v1/product/analyze", json={
             "product": {"name": "Điện thoại Mẫu A", "category": "Điện Thoai - Máy Tính"},
             "reviews": [{"text": text} for text in texts],
         })
         assert response.status_code == 200, f"Product endpoint returned HTTP {response.status_code}."
         report = response.json()
+        assert report["versions"]["relevance_mode"] == "display_only"
+        assert any(
+            row["match"] is not None and row["match"]["status"] != "NOT_CHECKED" for row in report["reviews"]
+        ), "The reviewed product type list must recognize the sample."
+        assert report["counts"]["context_mismatch"] == 0
+        unknown = client.post("/api/v1/product/analyze", json={"product": {}, "reviews": [{"text": texts[0]}]})
+        assert unknown.status_code == 200 and "CONTEXT_NOT_CHECKED" in unknown.json()["warnings"]
         evidence_count = 0
         for claim in report["strengths"] + report["weaknesses"]:
             for item in claim["evidence"]:
@@ -42,6 +51,7 @@ def main() -> None:
                 evidence_count += 1
         print(json.dumps({
             **code_identity(), "readiness_http": readiness.status_code, "dashboard_http": page.status_code,
+            "review_page_http": review_page.status_code, "warnings": report["warnings"],
             "api_http": response.status_code, "bundle_id": report["bundle_id"], "versions": report["versions"],
             "counts": report["counts"], "strengths": len(report["strengths"]),
             "weaknesses": len(report["weaknesses"]), "evidence_count": evidence_count,

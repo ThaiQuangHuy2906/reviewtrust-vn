@@ -1,0 +1,130 @@
+{
+  "evidence_decision": "D-113",
+  "handoff_zip_sha256": "6a87b926f1ebcc83b36dedc1b7e1a65c1e67112d1d60c2b06aa1901286463927",
+  "i2_budget_passed": true,
+  "image_id": "sha256:e09c4fa834a7a70a2a4110eb620f375a31ec66e910a4fb9a29666b43f8f9fc88",
+  "index": {
+    "i2_latency": {
+      "path": "i2_latency.json",
+      "sha256": "7870faaddb36749d5a625e66ab7ee664a5827239393bc10e6b8ccda99f1138e6"
+    },
+    "i2_memory": {
+      "path": "i2_memory.json",
+      "sha256": "330dfbd60ceff9859f1bf216c6602436f941a3a49e3b6b0fc90614def1bd984d"
+    },
+    "m4": {
+      "model_id": "M4",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "weights_sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117"
+    },
+    "version": "n15_cpu_budget_v1"
+  },
+  "index_sha256": "907adb3640cf0b0adfc9f871bfda89c9cf7fac5e8fa3b9b498e709b2617fdd28",
+  "measurements": {
+    "i2_latency": {
+      "benchmark_source_sha256": "de5087fe6053761021311736ef0ec067445759d55cd6a3aacfd58782137630f0",
+      "clause_scoring_calls": 740,
+      "code_commit": null,
+      "code_dirty": null,
+      "device": "cpu",
+      "durations_seconds": [
+        12.962299182999999,
+        13.314939820999996,
+        12.135808659000006,
+        12.450460439000011,
+        13.59958075999998,
+        13.392822833999986,
+        12.536477058000003,
+        12.839465758000017,
+        13.392568898999997,
+        13.695790388999995,
+        13.572318622999973,
+        12.934664432999995,
+        12.488038531999962,
+        12.20535432500003,
+        13.18006303300001,
+        13.33558307300001,
+        13.20682985999997,
+        13.37916183499999,
+        12.657919397,
+        12.487063970000008
+      ],
+      "endpoint": "/api/v1/product/analyze",
+      "hardware": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36 ",
+      "insight": {
+        "model_id": "I2",
+        "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+        "weights_sha256": "90e26e5e1bd2a6f2f8194f49398e182f40defec5025be10f7a2742aa7e3d6ebc"
+      },
+      "m4": {
+        "model_id": "M4",
+        "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+        "weights_sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117"
+      },
+      "measured_requests": 20,
+      "memory_limit_gib": 4.0,
+      "method": "FastAPI TestClient ASGI request, sequential fp32, real routing and clauses_v1 evidence",
+      "p50_seconds": 13.071181108000005,
+      "p95_seconds": 13.604391241449981,
+      "preflight": false,
+      "product_report_source_sha256": "71c10c4d9863ebe60ec9b9edf1bb45718ec1eea62baba5e51fdc5d057cf64633",
+      "review_count": 50,
+      "torch_threads": 2,
+      "torch_version": "2.15.0+cpu",
+      "vcpus": 2.0,
+      "warmup_requests": 2,
+      "workload": "n15 authored multi-clause phone reviews v1",
+      "workload_sha256": "6fca2db14efa1695f3ab660295fde381dc90db112fd7062922d77ec5271437a0"
+    },
+    "i2_memory": {
+      "benchmark_source_sha256": "de5087fe6053761021311736ef0ec067445759d55cd6a3aacfd58782137630f0",
+      "code_commit": null,
+      "code_dirty": null,
+      "device": "cpu",
+      "hardware": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36 ",
+      "loaded_encoders": {
+        "i2": {
+          "model_id": "I2",
+          "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+          "weights_sha256": "90e26e5e1bd2a6f2f8194f49398e182f40defec5025be10f7a2742aa7e3d6ebc"
+        },
+        "m4": {
+          "model_id": "M4",
+          "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+          "weights_sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117"
+        },
+        "m5_description": {
+          "model_id": "M5",
+          "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+          "weights_sha256": "a0b0f0912c710147fbaac015b0a4011216a0061a56c03b840b639e40d3bb49cc"
+        },
+        "m5_review": {
+          "model_id": "M5",
+          "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+          "weights_sha256": "e9ae370e233d333b32674c9f87cedf43b838bbc43d02d9d97887a17e123352ca"
+        }
+      },
+      "m4": {
+        "model_id": "M4",
+        "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+        "weights_sha256": "733bf7ecf0c6a5245677d9d261f710261b06b4e90d83a8027bacf553dc394117"
+      },
+      "measured_requests": 1,
+      "memory_limit_gib": 4.0,
+      "method": "FastAPI TestClient ASGI request, sequential fp32, real routing and clauses_v1 evidence",
+      "peak_rss_gib": 2.731121063232422,
+      "preflight": false,
+      "product_report_source_sha256": "71c10c4d9863ebe60ec9b9edf1bb45718ec1eea62baba5e51fdc5d057cf64633",
+      "simultaneously_loaded": true,
+      "torch_threads": 2,
+      "torch_version": "2.15.0+cpu",
+      "vcpus": 2.0,
+      "warmup_requests": 2,
+      "workload": "n15 authored multi-clause phone reviews v1",
+      "workload_sha256": "6fca2db14efa1695f3ab660295fde381dc90db112fd7062922d77ec5271437a0"
+    }
+  },
+  "n15_result_sha256": "13856e4859e41b6174f31e3eb8f76ffc1c0825adcaf34f718e667a4f1e74cfd6",
+  "selected": "I2",
+  "version": "n15_linux_cpu_benchmark_v1"
+}

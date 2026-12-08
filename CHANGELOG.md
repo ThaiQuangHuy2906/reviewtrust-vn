@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- Recorded D-114 and restricted the N19 audit exception to the two approved term and aspect pairs.
+- Paired end-to-end scores and references by product ID. Added regression tests
+  for reordered products, invalid product IDs and unknown policy names.
+- Included the product dashboard tests in CI. Added an N19 audit for whole-term
+  conflicts with the aspect lexicon.
+- Recorded the N19 term conflict and the B12 input checks that need review before G2a.
+- Updated the G2a handoff with the local dashboard result and the missing CI tests.
+
+- Applied D-113 to I1 and I2 evidence selection. Added tests for exact ties,
+  duplicate clauses, original offsets and reviews with no clauses.
+- Recorded the MatchGate Dev result and configured the trial to display match results.
+
+- Recorded the verified A04 Dev handoff from Huy to Minh.
+- Added the complete I2 screen and the recorded ReviewInsight runtime scores.
+- Recorded the I1 and I2 evidence ties from the UIT Dev rerun.
+- Added the CPU benchmark for the M4 and I2 endpoint and the four-encoder memory check.
+- Recorded the I2 choice after the CPU benchmark and the evidence tie in the MatchGate review.
+- Corrected the G2a Dev data boundary, CPU budget checks and end-to-end metrics.
+- Added a private I2 logit export and checks for the full set of registered fits.
+- Made the product dashboard the local home page and corrected the product request schema.
+
 - Added the I2 Train/Dev screen runner and tests for the registered Dev selection rule (N13).
   The timing and screen results are tracked separately from the implementation.
 - Added the product-report rules, endpoint and trial dashboard (B09 and B10).

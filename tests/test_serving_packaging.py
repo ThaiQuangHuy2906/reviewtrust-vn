@@ -23,6 +23,8 @@ def test_staged_context_copies_only_runtime_inputs_and_detects_corruption(
         "configs/serving/logging_v1.yaml": "{}", "configs/text/segmenter.yaml": "{}",
         "configs/text/tone_v1.yaml": "tone", "src/reviewtrust/__init__.py": "",
         "configs/insight/lexicon_v1.yaml": "reviewed", "configs/insight/lexicon_v1.yaml.sha256": "digest",
+        "configs/relevance/matchgate_v1.yaml": "policy", "configs/relevance/product_types_v1.yaml": "types",
+        "configs/relevance/product_types_v1.yaml.sha256": "digest",
         "src/reviewtrust/py.typed": "", "web/review.html": "hello",
         "models/private/manifest.json": json.dumps({"card.json": "unused-by-test-loader"}),
         "models/private/card.json": "{}", "models/private/extra-private-file.txt": "no",
@@ -44,6 +46,7 @@ def test_staged_context_copies_only_runtime_inputs_and_detects_corruption(
     evidence = packaging.stage_context(context, source / "models/private")
     assert evidence["bundle_id"] == "fixture"
     assert (context / "models/runtime/card.json").read_text() == "{}"
+    assert (context / "configs/relevance/matchgate_v1.yaml").read_text() == "policy"
     assert not (context / "models/runtime/extra-private-file.txt").exists()
     assert not (context / "data").exists()
     assert not (context / ".env").exists()

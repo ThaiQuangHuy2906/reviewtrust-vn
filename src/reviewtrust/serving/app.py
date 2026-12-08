@@ -13,10 +13,11 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
+from reviewtrust.aggregation.resources import load_matchgate_policy
 from reviewtrust.constants import LABELS
 from reviewtrust.insight.run import load_reviewed_lexicon
 from reviewtrust.product.report import ProductReportService
@@ -200,10 +201,11 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
             lexicon = await asyncio.to_thread(load_reviewed_lexicon, _ROOT / "configs/insight/lexicon_v1.yaml")
             if lexicon is None:
                 raise ValueError("Product reports require a reviewed I0 lexicon.")
+            product_types, match_mode = await asyncio.to_thread(load_matchgate_policy, _ROOT / "configs/relevance")
             app.state.product_reports = ProductReportService(
                 inference.predict, lambda text: segmenter.segment(segmenter.normalize_tone(text)),
                 lexicon, bundle_id=bundle.bundle_id, model_id=bundle.card["model_id"],
-                types={}, mode="display_only",
+                types=product_types, mode=match_mode,
             )
             app.state.bundle = bundle
             app.state.segmenter = segmenter
@@ -377,11 +379,26 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
             timing_ms=result["timing_ms"],  # type: ignore[arg-type]
         )
 
+    product_schema = ProductRequest.model_json_schema(ref_template="#/components/schemas/{model}")
+    product_components = product_schema.pop("$defs", {})
+    default_openapi = app.openapi
+
+    def openapi() -> dict[str, Any]:
+        """Register models for the product body that the route parses manually."""
+        schema = default_openapi()
+        components = schema.setdefault("components", {}).setdefault("schemas", {})
+        for name, definition in product_components.items():
+            if components.setdefault(name, definition) != definition:
+                raise ValueError("Conflicting product OpenAPI component.")
+        return schema
+
+    app.openapi = openapi  # type: ignore[method-assign]
+
     @app.post(
         "/api/v1/product/analyze",
         response_model=ProductResponse,
         openapi_extra={"requestBody": {"required": True, "content": {
-            "application/json": {"schema": ProductRequest.model_json_schema()},
+            "application/json": {"schema": product_schema},
         }}},
     )
     async def analyze_product(request: Request) -> ProductResponse:
@@ -412,8 +429,8 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
             raise ApiError("TIMEOUT", retryable=True) from None
 
     @app.get("/", include_in_schema=False)
-    async def trial_home() -> RedirectResponse:
-        return RedirectResponse("/review.html", status_code=307)
+    async def trial_home() -> FileResponse:
+        return FileResponse(_ROOT / "web/index.html")
 
     # Mount last: API routes retain their error handling and lifecycle.
     web_root = Path(__file__).resolve().parents[3] / "web"
