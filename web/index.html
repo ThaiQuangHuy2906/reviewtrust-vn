@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phân tích sản phẩm · VietTrust</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/product.css">
+  <script type="module" src="/js/product.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/index.html">VietTrust</a>
+    <nav aria-label="Điều hướng chính">
+      <a href="/index.html" aria-current="page">Phân tích sản phẩm</a>
+      <a href="/review.html">Kiểm tra một review</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <h1>Phân tích sản phẩm</h1>
+    <form id="product-form" class="panel">
+      <label for="name">Tên sản phẩm</label>
+      <input id="name" maxlength="300">
+      <label for="category">Danh mục</label>
+      <input id="category" maxlength="100">
+      <label for="description">Mô tả</label>
+      <textarea id="description" rows="3" maxlength="20000"></textarea>
+      <label for="reviews">Review, mỗi review trên một dòng</label>
+      <textarea id="reviews" rows="6"></textarea>
+      <label for="csv">Hoặc chọn CSV có cột review_text và review_id (tùy chọn)</label>
+      <input id="csv" type="file" accept=".csv,text/csv">
+      <label for="sample">Dùng sản phẩm mẫu</label>
+      <select id="sample"><option value="">Chọn mẫu</option></select>
+      <button type="submit">Phân tích</button>
+    </form>
+    <p id="product-status" role="status" aria-live="polite"></p>
+    <article id="product-report" hidden></article>
+  </main>
+</body>
+</html>

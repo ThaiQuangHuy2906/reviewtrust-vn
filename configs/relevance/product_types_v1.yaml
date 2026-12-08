@@ -1,0 +1,71 @@
+version: product_types_v1
+status: reviewed
+types:
+  "điện thoại":
+    terms: [điện thoại, iphone]
+    aspects: [SCREEN, CAMERA, FEATURES, BATTERY, PERFORMANCE, STORAGE]
+    may_name: ["ốp lưng, kính cường lực, miếng dán", "sạc, cáp, pin dự phòng", "tai nghe, loa"]
+  "máy tính bảng, máy đọc sách":
+    terms: [máy tính bảng, máy đọc sách, ipad]
+    aspects: [SCREEN, CAMERA, FEATURES, BATTERY, PERFORMANCE, STORAGE]
+    may_name: ["ốp lưng, kính cường lực, miếng dán", "sạc, cáp, pin dự phòng"]
+  "laptop, máy tính để bàn":
+    terms: [laptop, máy tính để bàn]
+    aspects: [SCREEN, CAMERA, FEATURES, BATTERY, PERFORMANCE, STORAGE]
+    may_name: ["màn hình máy tính", "sạc, cáp, pin dự phòng", "chuột, bàn phím", "linh kiện máy tính khác", "thẻ nhớ, USB, ổ cứng"]
+  "màn hình máy tính":
+    terms: [màn hình máy tính]
+    aspects: [SCREEN, FEATURES, PERFORMANCE]
+    may_name: ["laptop, máy tính để bàn", "sạc, cáp, pin dự phòng"]
+  "tai nghe, loa":
+    terms: [tai nghe, loa bluetooth]
+    aspects: [FEATURES, BATTERY, PERFORMANCE]
+    may_name: ["điện thoại", "laptop, máy tính để bàn", "sạc, cáp, pin dự phòng"]
+  "sạc, cáp, pin dự phòng":
+    terms: [củ sạc, cáp sạc, pin dự phòng]
+    aspects: [FEATURES, PERFORMANCE]
+    may_name: ["điện thoại", "máy tính bảng, máy đọc sách", "laptop, máy tính để bàn", "tai nghe, loa", "đồng hồ thông minh"]
+  "ốp lưng, kính cường lực, miếng dán":
+    terms: [ốp lưng, kính cường lực, miếng dán]
+    aspects: [FEATURES]
+    may_name: ["điện thoại", "máy tính bảng, máy đọc sách", "đồng hồ thông minh"]
+  "giá đỡ, gậy chụp ảnh":
+    terms: [giá đỡ]
+    aspects: [FEATURES]
+    may_name: ["điện thoại", "máy tính bảng, máy đọc sách", "laptop, máy tính để bàn"]
+  "chuột, bàn phím":
+    terms: [chuột không dây, chuột có dây, bàn phím]
+    aspects: [FEATURES, BATTERY, PERFORMANCE]
+    may_name: ["laptop, máy tính để bàn", "máy tính bảng, máy đọc sách"]
+  "thẻ nhớ, USB, ổ cứng":
+    terms: [thẻ nhớ, ổ cứng, usb]
+    aspects: [FEATURES, PERFORMANCE, STORAGE]
+    may_name: ["điện thoại", "máy tính bảng, máy đọc sách", "laptop, máy tính để bàn"]
+  "linh kiện máy tính khác":
+    terms: [ram]
+    aspects: [FEATURES, PERFORMANCE, STORAGE]
+    may_name: ["laptop, máy tính để bàn", "thẻ nhớ, USB, ổ cứng"]
+  "thiết bị mạng":
+    terms: [bộ phát wifi, router]
+    aspects: [FEATURES, PERFORMANCE]
+    may_name: ["laptop, máy tính để bàn", "điện thoại"]
+  "máy in, mực in":
+    terms: [máy in]
+    aspects: [FEATURES, PERFORMANCE]
+    may_name: ["laptop, máy tính để bàn"]
+  "đĩa CD/DVD":
+    terms: [đĩa cd, đĩa dvd]
+    aspects: [FEATURES, STORAGE]
+    may_name: ["laptop, máy tính để bàn"]
+  "phần mềm":
+    terms: [phần mềm]
+    aspects: [FEATURES, PERFORMANCE]
+    may_name: ["laptop, máy tính để bàn", "điện thoại"]
+  "đồng hồ thông minh":
+    terms: [đồng hồ thông minh, apple watch]
+    aspects: [SCREEN, FEATURES, BATTERY, PERFORMANCE]
+    may_name: ["điện thoại", "sạc, cáp, pin dự phòng"]
+  "khác":
+    terms: []
+    aspects: []
+    may_name: []

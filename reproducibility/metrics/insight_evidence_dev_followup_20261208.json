@@ -1,0 +1,58 @@
+{
+  "baseline_record_sha256": "ec84e706dbfa354b183f9ac12702d45bbd0b8fb6e36c59a6504cea4c3daab498",
+  "baseline_run_id": "baselines_v4_r1",
+  "clause_cache_sha256": "758f849e1f3932e381cd30b4fade5bcada417a78f7caeb9415260c841a9076ea",
+  "code_commit": "42d86be07a6a8ba0dfade01537e44cebe1e5f414",
+  "code_dirty": true,
+  "comments": 1112,
+  "i1_C": 2,
+  "i1_distinct_tied_reviews": 1,
+  "i1_threshold": 0.3,
+  "i2": "tie rule pending",
+  "i2_distinct_tied_reviews": 1,
+  "i2_weights_sha256": "90e26e5e1bd2a6f2f8194f49398e182f40defec5025be10f7a2742aa7e3d6ebc",
+  "lexicon_sha256": "c11b8dcbc77cd4641b8afc890bb93cbdf0c7bae546b92df5d4c1a017345781ee",
+  "metrics": {
+    "I0": {
+      "1": {
+        "excluded": 4,
+        "hit_rate": 1.0,
+        "hits": 183,
+        "support": 183
+      },
+      "2-3": {
+        "excluded": 1,
+        "hit_rate": 0.9431818181818182,
+        "hits": 415,
+        "support": 440
+      },
+      "4+": {
+        "excluded": 3,
+        "hit_rate": 0.9376461418550273,
+        "hits": 1203,
+        "support": 1283
+      }
+    },
+    "IB": {
+      "1": {
+        "excluded": 0,
+        "hit_rate": 1.0,
+        "hits": 68,
+        "support": 68
+      },
+      "2-3": {
+        "excluded": 1,
+        "hit_rate": 1.0,
+        "hits": 161,
+        "support": 161
+      },
+      "4+": {
+        "excluded": 1,
+        "hit_rate": 1.0,
+        "hits": 299,
+        "support": 299
+      }
+    }
+  },
+  "partition": "UIT Dev"
+}

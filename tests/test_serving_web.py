@@ -12,9 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_trial_pages_available_even_when_model_not_ready(tmp_path: Path) -> None:
     with TestClient(create_app(tmp_path / "missing")) as client:
         assert client.get("/readyz").status_code == 503
-        redirect = client.get("/", follow_redirects=False)
-        assert redirect.status_code == 307
-        assert redirect.headers["location"] == "/review.html"
+        home = client.get("/", follow_redirects=False)
+        assert home.status_code == 200
+        assert 'id="product-form"' in home.text
+        assert 'id="review-form"' in client.get("/review.html").text
         for path, content_type in (
             ("/review.html", "text/html"), ("/about.html", "text/html"),
             ("/css/app.css", "text/css"), ("/js/review.js", "javascript"),

@@ -101,6 +101,10 @@ Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PR
 
 ## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a; D-104 giữ đủ phạm vi)
 
+[Hồ sơ G2a ngày 08/12](../reproducibility/g2a/README.md) ghi kết quả local trên
+nhánh Minh, gồm test hồi quy B12 và phép kiểm thuật ngữ N19. [Hồ sơ freeze](../reproducibility/freeze.md)
+ghi các bước nghiệm thu còn mở.
+
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | B09 | `src/reviewtrust/aggregation/`: `routing_v1`, `relevance_v1` (MatchGate), `aggregate_v1`, cảnh báo báo cáo; test fixture G1–G14, A1–A5 và bất biến (SYSTEM_SPEC §4) | SV2 | TT (MatchGate: MT) | Test xanh |
@@ -108,7 +112,7 @@ Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PR
 | N13 | I2: 3 xương sống (PhoBERT-base, ViSoBERT, BamiBERT) × 3 learning rate (seed 42) + seed 13, 2026 cho cấu hình được chọn trên UIT-ViSD4SA; xương sống, rate và ngưỡng `τ` chọn cùng lúc trên Dev | SV2 | MT | Bảng Dev; trọng số lưu riêng tư |
 | N14 | Mệnh đề bằng chứng (ML_SPEC §16.4) cho IB, I0–I2, evidence hit trên UIT Dev theo số mệnh đề | SV2 | TT | Bảng hit rate |
 | N15 | Chọn ReviewInsight runtime trên VietTrust-Eval dev (ML_SPEC §16.6) | SV2 | TT | Ghi vào `decisions.md` |
-| N19 | Danh sách loại sản phẩm `configs/relevance/product_types_v1.yaml` (từ tên sản phẩm Train ngoài tập test, rà trên 5 sản phẩm dev đầu); quy tắc runtime của MatchGate trên 5 sản phẩm dev sau (ML_SPEC §17.7) | SV2 | MT | Có hash; `active`/`display_only` ghi vào `decisions.md` |
+| N19 | Danh sách loại sản phẩm `configs/relevance/product_types_v1.yaml` (từ tên sản phẩm Train ngoài tập test, rà trên 5 sản phẩm dev đầu); quy tắc runtime của MatchGate trên 5 sản phẩm dev sau (ML_SPEC §17.7) | SV2 | MT | Đã ghi hash, `display_only` và ngoại lệ hai thuật ngữ trong [D-114](../reproducibility/decisions.md#d-114--ngoại-lệ-hai-thuật-ngữ-matchgate-của-n19) |
 | D11 | **Đã xong 23/10/2026: 16 sản phẩm Tiki, 178 review (DATA_SPEC §15.6); bổ sung 24/10/2026: v2 rỗng theo luật, v3 4 sản phẩm, 37 review (DATA_SPEC §15.7, D-33, D-34).** Nếu được phép: script thu thập VietTrust-Live (20 sản phẩm × tối đa 15 review mới nhất), bỏ dữ liệu cá nhân ngay khi nhận, che số điện thoại/email/link, ghi `reproducibility/LIVE_FACTS.json` (chỉ số đếm và hash) | SV2 | MT | Tệp riêng tư + hash; không có văn bản trong Git |
 | B12 | `src/reviewtrust/evaluation/endtoend.py`: chính sách P0, P_rand, P1, P*, P1+R, P1+R* và biến thể gold, tham chiếu `C*`, `C*_rel`, metric nhận định và MatchGate (ML_SPEC §17); test trên dữ liệu giả — phải xong **trước** G2a vì G2a chốt cả phần này | SV1+SV2 | TT (MatchGate: MT) | Test xanh; có trong danh sách chốt G2a |
 | N20 | **Chốt G2a**: ReviewInsight, lexicon, mệnh đề, `routing_v1`, `relevance_v1` + danh sách loại, `aggregate_v1`, chính sách và độ đo end-to-end (ML_SPEC §9); commit hash | SV1+SV2 | TT | Tag `insight-freeze` trên Git |

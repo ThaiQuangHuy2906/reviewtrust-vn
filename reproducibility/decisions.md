@@ -1138,3 +1138,167 @@ A changed suggestion is an explicit AI `yes` or `no` that differs from Huy's ans
   4. Add `tests/test_cuda_lock.py` to keep `requirements-cuda.lock` synchronized with `requirements.lock`.
 - Alternatives rejected: replacing `requirements.lock` with `+cu132` (forces multi-gigabyte CUDA wheels on GPU-less CI runners), and migrating public web serving and `SYSTEM_SPEC §7` to cloud GPU without verified Azure student GPU quota and four days before the final submission.
 - Affects: `requirements-cuda.lock`, `tests/test_cuda_lock.py`, `docs/LOCAL_GPU_VI.md`, `docs/KAGGLE_SETUP_VI.md`, `docs/PROJECT_GUIDE_VI.md`, `docs/ROADMAP.md`, `CONTRIBUTING.md`, `README.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/PROJECT_STATUS.md`, `CHANGELOG.md`. No scientific protocol, data hash, model selection or gate status changes. English text: `STE-INSPIRED`.
+
+### G2a open items — 2026-12-08
+
+- N15 and N19 require the three private files in the A04 adjudication receipt.
+  The local SV2 exports have a different provenance. The Dev command stops
+  before it uses labels if an adjudicated file is missing.
+- B10 uses the approved trial pair M1 + I0. The N19 type list is a draft.
+  The trial shows `CONTEXT_NOT_CHECKED` until a reviewed list and policy are
+  available.
+- ML_SPEC §16.4 gives the highest clause score as the rule. It gives no
+  choice between clauses with the same maximum at different offsets. The
+  evidence command reports this condition and leaves that model's rate
+  pending when it occurs. I1 has one such review on UIT Dev. Minh and Huy
+  own the clarification.
+- N20 stays open. See the [local record](g2a/README.md).
+
+### G2a corrections from the 08/12 review
+
+- The N19 review step uses target products 0–4. Its report uses type gold
+  only for those targets. The policy step uses targets 5–9 after the team
+  records the reviewed resource hash.
+- N15 checks independent CPU latency and peak RSS records. The memory record
+  identifies the four encoders loaded together. Invalid evidence keeps the
+  budget pending.
+- The I2 export uses finished checkpoints and verified UIT Dev probabilities.
+  It writes a separate private record for each run. Existing run records
+  retain their original bytes.
+
+### Tiếp nhận A04 tại máy Minh ngày 08/12/2026
+
+- Minh đã nhận từ Huy ba tệp JSONL adjudicated. Các tệp khớp
+  [biên nhận A04](agreement/dev_adjudication_20261114.json). N15 dùng 71 review
+  gold `NO-SPAM` của VietTrust-Eval Dev.
+- Minh xác nhận nhóm còn chờ quy tắc N14 khi hai mệnh đề khác vị trí có cùng
+  điểm cao nhất. [Lượt chạy lại trên UIT Dev](metrics/insight_evidence_dev_followup_20261208.json)
+  gặp một trường hợp ở I1 và một trường hợp ở I2. Hai bảng evidence giữ
+  trạng thái chờ quyết định.
+- [N13](metrics/insight_i2_uit_dev_20261208.json) xác nhận cấu hình I2 seed 42
+  là PhoBERT, learning rate `5e-5` và ngưỡng `0.5`. Hai lượt seed lặp đã
+  hoàn tất. N15 dùng checkpoint seed 42.
+- [N15](metrics/insight_runtime_dev_20261208.json) xác định I1 là ứng viên
+  đơn giản. Chênh lệch I2 − I1 vượt biên `0.02`. Quyết định còn chờ phép
+  đo CPU. Minh sẽ hỏi Huy về hồ sơ đo hoặc artifact M4 và M5.
+- N19 đã kiểm loại đích của năm sản phẩm đầu. Phép đo chính sách trên năm
+  sản phẩm cuối chờ quyết định runtime N15.
+
+### Quyết định N15 sau phép đo CPU ngày 08/12/2026
+
+- Đã kiểm SHA-256 gói Huy bàn giao và đủ 9 thành phần. Hash M4 và M5 khớp
+  hồ sơ N05 và N07. Gói dùng hai checkpoint fold 0, seed 42 trước calibration.
+- [Phép đo CPU](metrics/insight_runtime_cpu_20261208.json) dùng container
+  Linux 2 vCPU, 4 GiB, I2 seed 42 đã huấn luyện và endpoint báo cáo có
+  chấm mệnh đề. Warm p95 là 12,72 giây trên 20 yêu cầu, mỗi yêu cầu 50
+  review tự viết. Peak RSS khi giữ đủ bốn encoder là 2,73 GiB.
+- [Kết quả N15](metrics/insight_runtime_decision_20261208.json) chọn I2 theo
+  ML_SPEC §16.6. I2 hơn I1 0,1142 pair micro-F1 và đạt hai ngưỡng CPU.
+  Kết quả N07 trên CV vẫn giữ nguyên. Hồ sơ chốt nhóm ở mục G2a.
+- Lượt `n19-review` dùng I2 trên năm sản phẩm Dev đầu dừng với
+  `UnresolvedEvidenceTie`. Nhóm cần thống nhất quy tắc cho hai mệnh đề cùng
+  điểm cao nhất ở các vị trí khác nhau. Danh sách loại vẫn ở trạng thái nháp.
+  Phép đo chính sách trên năm sản phẩm cuối chưa chạy.
+
+### D-113 — Chọn mệnh đề đầu khi điểm bằng nhau
+
+- Ngày 08/12/2026, Huy xác nhận với Minh quy tắc chung cho I1 và I2.
+  Nếu nhiều mệnh đề có cùng điểm cao nhất cho một nhãn, chọn mệnh đề đầu
+  theo thứ tự `clauses_v1(raw_text)`. So sánh bằng chính xác với `==`.
+- I1 xếp mệnh đề theo điểm quyết định logistic trước sigmoid. I2 dùng
+  logit FP32 với autocast tắt. Mỗi nội dung mệnh đề đã chuẩn hóa chỉ
+  được chấm một lần trong batch. Các vị trí gốc vẫn được giữ để chọn
+  đoạn và đếm hòa điểm.
+- Dùng điểm mệnh đề để lấy argmax. Ngưỡng `τ` chỉ áp dụng trên xác suất
+  toàn review. Xác suất đó là `score` trong API và dùng để xếp ba review
+  bằng chứng của `aggregate_v1`. Review có một mệnh đề dùng đoạn đó.
+  Với review có dự đoán và không có mệnh đề, dùng cả review và thống kê
+  nhóm 0 mệnh đề riêng. Đo overlap bằng `evidence_hit` trên offset gốc.
+- Chọn thứ tự xuất hiện vì quy tắc xác định này nhất quán với cách chọn
+  bằng chứng I0 và thứ tự khi hòa điểm của tổng hợp. Điểm Dev dùng để
+  báo cáo, không dùng để chọn giữa các quy tắc hòa điểm. E07, N19 và phần
+  phục vụ I1/I2 dùng cùng bộ chọn bằng chứng.
+- [Lượt đo lại N15](metrics/insight_runtime_cpu_d113_20261208.json) với
+  D-113 đạt p95 13,60 giây và peak RSS 2,73 GiB trên Linux 2 vCPU, 4 GiB.
+  Lựa chọn I2 vẫn đạt ML_SPEC §16.6.
+
+### Rà danh sách N19 trước khi đo chính sách
+
+- Trên năm sản phẩm đầu, I2 và bản nháp MatchGate xử lý 90 mục. Loại đích
+  khớp 5/5. MatchGate loại nhầm 5/56 mục gold `MATCH` và phát hiện
+  9/27 cặp swap gold `MISMATCH`.
+- Giữ danh sách thuật ngữ, khía cạnh tương thích và quan hệ loại đã rà.
+  Chuyển trạng thái tài nguyên sang `reviewed` và ghi hash trước khi đo
+  năm sản phẩm cuối. Áp dụng tiêu chí ML_SPEC §17.7 trên nhóm cuối.
+
+### Kết quả N19 trên năm sản phẩm Dev cuối
+
+- [Bảng kết quả](metrics/matchgate_dev_d113_20261208.json) có 78 mục.
+  MatchGate loại nhầm 3/54 mục `MATCH` (5,56%). Có 13 cặp swap
+  `MISMATCH`, trong đó phát hiện 5 (38,46%).
+- Hai tiêu chí swap đạt. Tỷ lệ loại nhầm vượt 5%, nên chọn
+  `display_only`. [Cấu hình MatchGate](../configs/relevance/matchgate_v1.yaml)
+  gắn chế độ với đúng hash danh sách đã rà.
+
+### Xung đột N19 khi rà trước N20 ngày 08/12/2026
+
+PROJECT_SPEC §6.2 yêu cầu thuật ngữ loại sản phẩm khác thuật ngữ khía cạnh.
+Đối chiếu hai YAML công khai, với dấu nối từ của bộ tách từ được đổi thành
+khoảng trắng, cho thấy hai trường hợp trùng. Danh sách loại dùng `ram` và
+`bàn phím`. Từ điển I0 dùng `ram` cho PERFORMANCE và `bàn_phím` cho FEATURES.
+Phép kiểm nguồn Train xác nhận đủ 32 thuật ngữ xuất hiện trong tên sản phẩm.
+Phép kiểm đó chỉ đo sự hiện diện trong Train.
+
+Nhóm đã dùng danh sách này để đo năm sản phẩm Dev cuối. Kết quả
+`display_only` và số đếm đã công bố thuộc về đúng hash trong hồ sơ N19.
+Minh và Huy cần ghi cách xử lý xung đột theo PROJECT_SPEC §6.2 và
+ML_SPEC §17.7 trước N20. Việc sửa tài nguyên dựa trên năm sản phẩm cuối
+sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định chung.
+
+### Kiểm đầu vào B12 và tài nguyên N19 trước N20
+
+- B12 kiểm định danh sản phẩm khi chấm tham chiếu và khi ghép các policy.
+  Thứ tự định danh ổn định xác định thứ tự lấy mẫu bootstrap và luồng
+  ngẫu nhiên của `P_rand`. Mỗi lượt dùng đúng một trong 20 seed đã đăng ký.
+  Hàm dừng nếu tên policy sai hoặc nếu định danh thiếu, trùng hay lệch tập.
+  Hồ sơ kết quả chỉ ghi số liệu tổng hợp.
+- Phép rà thuật ngữ N19 kiểm nguồn Train và đối chiếu cả cụm từ với từ điển
+  khía cạnh. Đổi dấu nối từ của bộ tách từ thành khoảng trắng trước khi so.
+  Phép rà báo lỗi khi phát hiện xung đột. Huy và Minh quyết định cách xử lý
+  tài nguyên theo quy tắc Dev đã đăng ký.
+
+### D-114 — Ngoại lệ hai thuật ngữ MatchGate của N19
+
+- Ngày 08/12/2026, Huy và Minh phê duyệt giữ danh sách
+  `product_types_v1.yaml` đã đo và chế độ `display_only`. Ngoại lệ của
+  PROJECT_SPEC §6.2 chỉ áp dụng cho `ram` ↔ `PERFORMANCE` và
+  `bàn phím` ↔ `FEATURES` (`bàn_phím` trong từ điển).
+- Từ điển khía cạnh lấy từ review điện thoại UIT-ViSD4SA. Trong miền
+  VietTrust-Eval, RAM và bàn phím có thể là bộ phận được nhắc đến trong
+  review hoặc là sản phẩm bán rời thuộc các loại linh kiện và bàn phím.
+- Nhóm đã chấm năm sản phẩm Dev cuối một lần theo ML_SPEC §17.7.
+  Tỷ lệ loại nhầm gold `MATCH` là 3/54 (5,56%, ngưỡng tối đa 5%).
+  Có 13 cặp swap gold `MISMATCH` (tối thiểu 10).
+  Recall trên các cặp này là 5/13 (38,46%, tối thiểu 30%).
+  Giữ bộ tài nguyên và số đo để bảo toàn lần đánh giá trên nhóm quyết định.
+  Ở chế độ `display_only`, MatchGate hiển thị cờ tham khảo và giữ các
+  review có cờ trong nhóm tổng hợp. [Bảng Dev](metrics/matchgate_dev_d113_20261208.json)
+- Checker so toàn bộ thuật ngữ khía cạnh sau chuẩn hóa NFC, chữ thường,
+  khoảng trắng và dấu nối từ. Hai cặp được duyệt chỉ áp dụng cho đúng
+  các hash của danh sách, từ điển và cấu hình `display_only` đã ghi.
+  Mọi trường hợp trùng khác làm checker báo lỗi.
+- Khi làm E09, xem riêng các mục gold `MATCH` bị đánh dấu nhầm trên điện
+  thoại và laptop do MatchGate bắt `ram` hoặc `bàn phím`. Báo cáo số đếm
+  tổng hợp theo thuật ngữ và loại đích từ kết quả E09.
+
+### Làm rõ phép chấm dịch vụ và cảnh báo ngữ cảnh sau rà soát PR #155
+
+- Theo PROJECT_SPEC §6.2–§6.3, phép chấm dịch vụ B12 dùng cả review vàng
+  `NO-SPAM` và `SPAM-2` cho tham chiếu theo nhãn spam. Bằng chứng dịch vụ
+  phải thuộc một trong hai nhãn này và chứa đúng cặp vàng. ML_SPEC §17.3–§17.4
+  ghi rõ quy tắc này. Tham chiếu sản phẩm `C*` dùng `NO-SPAM` và
+  `C*_rel` chọn theo `MATCH`.
+- B10 dùng ngoại lệ D-88 cho M1 và bảng SYSTEM_SPEC §3.3 cho M4 ở chế độ
+  chỉ đọc review. Lý do chọn ReviewGuard và kết quả kiểm tra khớp sản phẩm
+  là hai cảnh báo riêng.
+- Hai bản sửa kiểm bằng dữ liệu tự viết trước N20.

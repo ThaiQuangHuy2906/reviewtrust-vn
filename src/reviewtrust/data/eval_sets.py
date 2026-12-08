@@ -45,7 +45,7 @@ def load_anchor_manifest(data_dir: Path | None = None) -> list[dict[str, Any]]:
     return _manifest("anchor", data_dir)
 
 
-def annotation_train(data_dir: Path) -> Any:
+def annotation_train(data_dir: Path, *, metadata_only: bool = False) -> Any:
     """Read only raw Train fields needed by A02, without labels or clean columns."""
     verify_corpora(data_dir)
     source = data_dir / "raw/vispamdetection/dataset/full_meta_data.zip"
@@ -53,7 +53,7 @@ def annotation_train(data_dir: Path) -> Any:
         frame = pd.read_csv(
             io.BytesIO(zipped.read("full_meta_data/preprocessed/train.csv")),
             keep_default_na=False,
-            usecols=["link", "comment", "category", "product_name"],
+            usecols=["link", "category"] if metadata_only else ["link", "comment", "category", "product_name"],
         )
     frame["row_id"] = [f"train:{index}" for index in range(len(frame))]
     frame["product_key"] = frame["link"].str.split("?").str[0].str.strip()
@@ -63,7 +63,7 @@ def annotation_train(data_dir: Path) -> Any:
 def sample_product_order(data_dir: Path | None = None) -> list[str]:
     """Reproduce product indices and require exact agreement with frozen Eval rows."""
     root = data_dir if data_dir is not None else data_root()
-    frame = annotation_train(root)
+    frame = annotation_train(root, metadata_only=True)
     pool = frame.loc[frame["category"] == "Điện Thoai - Máy Tính"]
     sizes = pool.groupby("product_key").size()
     eligible = sorted(sizes[sizes >= 5].index)

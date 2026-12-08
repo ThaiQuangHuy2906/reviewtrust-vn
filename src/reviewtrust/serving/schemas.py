@@ -3,8 +3,9 @@
 import math
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, StrictStr, field_validator
 
+from reviewtrust.aggregation.routing import Bucket, MatchMode
 from reviewtrust.constants import LABELS
 
 
@@ -36,6 +37,160 @@ class AnalyzeRequest(StrictModel):
         if value is not None and len(value) > 100:
             raise ValueError("text_too_long")
         return value
+
+
+class ProductContext(StrictModel):
+    """Optional product fields with code-point limits."""
+
+    name: StrictStr | None = Field(default=None, max_length=300)
+    category: StrictStr | None = Field(default=None, max_length=100)
+    description: StrictStr | None = Field(default=None, max_length=20_000)
+
+
+class ProductReview(StrictModel):
+    """Retain invalid text for per-item errors and validate IDs as a group."""
+
+    text: JsonValue = None
+    review_id: JsonValue = None
+
+
+class ProductRequest(StrictModel):
+    """One product with a nonempty review list."""
+
+    product: ProductContext
+    reviews: list[ProductReview] = Field(min_length=1)
+
+
+class ProductVersions(StrictModel):
+    """Published identity of the guard, insight and rule components."""
+
+    guard_model_id: str
+    inference_mode: str
+    insight_model_id: str
+    routing: str
+    relevance: str
+    relevance_mode: MatchMode
+    aggregation: str
+    m_min: int
+
+
+class ProductIdentity(StrictModel):
+    """User-provided display fields."""
+
+    name: str | None
+    category: str
+
+
+class ProductCounts(StrictModel):
+    """Five exclusive buckets and report totals."""
+
+    submitted: int
+    valid: int
+    product: int
+    service: int
+    flagged: int
+    uncertain: int
+    context_mismatch: int
+    no_aspect_evidence: int
+
+
+class ClaimEvidence(StrictModel):
+    """One displayed excerpt and its review-level score."""
+
+    review_id: str
+    clause: str
+    score: float
+
+
+class ProductClaim(StrictModel):
+    """One supported positive or negative aspect claim."""
+
+    aspect: str
+    aspect_vi: str
+    polarity: Literal["POSITIVE", "NEGATIVE"]
+    count: int
+    support: int
+    mixed: bool
+    warnings: list[str]
+    evidence: list[ClaimEvidence]
+
+
+class AspectSummary(StrictModel):
+    """Polarity counts and distinct review support for one aspect."""
+
+    aspect: str
+    aspect_vi: str
+    positive: int
+    neutral: int
+    negative: int
+    support: int
+
+
+class ServiceSummary(StrictModel):
+    """Service counts and claims held outside the product claim pools."""
+
+    reviews: int
+    ser_acc_positive: int
+    ser_acc_negative: int
+    strengths: list[ProductClaim]
+    weaknesses: list[ProductClaim]
+
+
+class ProductMatch(StrictModel):
+    """One deterministic MatchGate result."""
+
+    status: Literal["MATCH", "MISMATCH", "UNCERTAIN", "NOT_CHECKED"]
+    reason: Literal[
+        "TYPE_MENTIONED", "COMPATIBLE_ASPECT", "OTHER_PRODUCT_TYPE",
+        "INCOMPATIBLE_ASPECT", "NO_SIGNAL", "PRODUCT_TYPE_UNKNOWN",
+    ]
+    evidence: str | None
+
+
+class ProductPair(StrictModel):
+    """One ReviewInsight tag, probability or rule score, and excerpt."""
+
+    pair: str
+    score: float
+    clause: str
+
+
+class ReviewSummary(StrictModel):
+    """Public result for one valid submitted review."""
+
+    review_id: str
+    bucket: Bucket
+    label: Literal["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3"]
+    decision_state: Literal["NO_SPAM_TOP", "SPAM_TOP", "MIXED_EVIDENCE"]
+    spam_probability: float
+    match: ProductMatch | None
+    pairs: list[ProductPair]
+
+
+class ProductItemError(StrictModel):
+    """Safe per-review validation error."""
+
+    review_id: str
+    code: str
+
+
+class ProductResponse(StrictModel):
+    """The public product report contract."""
+
+    request_id: str
+    bundle_id: str
+    versions: ProductVersions
+    product: ProductIdentity
+    counts: ProductCounts
+    guard_classes: dict[str, int]
+    strengths: list[ProductClaim]
+    weaknesses: list[ProductClaim]
+    aspects: list[AspectSummary]
+    service: ServiceSummary
+    reviews: list[ReviewSummary]
+    errors: list[ProductItemError]
+    warnings: list[str]
+    timing_ms: int
 
 
 class CalibrationInfo(StrictModel):

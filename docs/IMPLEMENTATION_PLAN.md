@@ -7,8 +7,9 @@
 [ROADMAP](ROADMAP.md) giữ phân công và điều kiện xong; mục 9.2 giữ thứ tự việc theo người. Hạn nộp duy nhất và danh sách việc còn lại nằm ở [checklist nộp bài](submission_checklist.md) (D-106).
 [Hướng dẫn Week 7](WEEK7_HUY_VI.md) ghi cách dùng D07/N03 hiện có.
 Các bước bên dưới mô tả phạm vi triển khai, không chứng minh task đã hoàn thành.
+[Runbook G2a của Minh](G2A_MINH_VI.md) giữ lệnh thực chạy, cách tiếp tục I2 và cách kiểm demo.
 
-B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 có merge PR #94 trong checkout. Minh đã xác nhận QA B05 local; B11 có build/run Docker Linux qua smoke model thật. Azure Container Apps đã deploy theo D-93; HTTP/model thật qua theo [hồ sơ thử](../reproducibility/release.md). Xác nhận nộp B06 còn chờ. Giao thức khoa học giữ nguyên.
+B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 có merge PR #94 trong checkout. Minh đã xác nhận QA B05 local; B11 có build/run Docker Linux qua smoke model thật. Azure Container Apps đã deploy theo D-93; HTTP/model thật qua theo [hồ sơ thử](../reproducibility/release.md). Huy đã nộp B06 ngày 15/11 theo D-105.
 
 [README Data report](reports/data_report/README.md) giữ bảng đối chiếu đề
 `docs/course/ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh
@@ -700,7 +701,10 @@ G1 và ngân sách GPU trên máy sẽ chạy phải đủ trước fit. `SD_L0`
 
 #### N14 · Mệnh đề bằng chứng và evidence hit · SV2 · TT
 
-`insight/evidence.py`: với mỗi cặp dự đoán, mệnh đề có điểm cao nhất khi chấm riêng từng mệnh đề (I0: mệnh đề đầu tiên mà luật sinh ra cặp đó); review một mệnh đề là bằng chứng của chính nó. Evidence hit: mệnh đề (đổi về offset gốc) phủ ít nhất một nửa độ dài của đoạn ngắn hơn trong hai đoạn với một span vàng cùng nhãn (ML_SPEC §16.4). Báo cáo theo số mệnh đề (1, 2–3, ≥ 4) trên UIT Dev, cạnh IB.
+`insight/evidence.py` chọn mệnh đề cho từng cặp dự đoán theo ML_SPEC §16.4
+và [D-113](../reproducibility/decisions.md#d-113--chọn-mệnh-đề-đầu-khi-điểm-bằng-nhau).
+Chấm evidence hit với offset gốc và span vàng hợp lệ. Báo cáo theo số
+mệnh đề (0, 1, 2–3, ≥ 4) trên UIT Dev, cạnh IB.
 
 #### B09 · Định tuyến, MatchGate, tổng hợp · SV2 · TT (MatchGate: MT)
 
@@ -728,7 +732,7 @@ Không có điểm số sản phẩm, không câu sinh tự do; câu nhận đ�
 Phải xong **trước G2a**, vì G2a chốt cả chính sách, tham chiếu và metric end-to-end (ML_SPEC §9, §17.6).
 
 1. `evaluation/endtoend.py`: `apply_policy` cho P0, P_rand (20 seed: 2026 + i, i = 0…19), P1, P*, P1+R, P1+R* và các biến thể gold (ML_SPEC §17.1); `reference_claims` cho `C*` và `C*_rel` (§17.3); `claim_metrics` (precision/recall gộp, F1, tỉ lệ bỏ trống, evidence support, nhiễm bằng chứng sản phẩm, coverage — §17.4); `matchgate_metrics` (§17.7: recall/precision `MISMATCH` tách cặp khác loại và cùng loại, tỉ lệ loại nhầm, coverage, phần vượt quá guard, bài kiểm tra chèn).
-2. Mọi hàm nhận dự đoán và nhãn đã có sẵn, không gọi mô hình; tái dùng `aggregate_v1` và `route_v1`.
+2. Các hàm nhận dự đoán và nhãn đã có sẵn, dùng lại `aggregate_v1` và `route_v1`. Chấm tham chiếu và ghép policy theo định danh sản phẩm. Các hàm từ chối tên policy sai hoặc định danh thiếu, trùng hay lệch tập. Chỉ công bố số liệu tổng hợp.
 3. Test trên **sản phẩm giả tự viết** (không dùng VietTrust-Eval): P* trên nhãn vàng tái tạo đúng `C*` (kiểm tra cài đặt); P_rand bỏ đúng số review P1 bỏ ở mỗi sản phẩm; precision gộp là micro-average; hiệu precision chỉ tính trên sản phẩm cả hai chính sách đều có nhận định.
 
 **Câu lệnh cho AI:**
@@ -770,7 +774,7 @@ Trên VietTrust-Eval **dev** (review vàng `NO-SPAM`): tính `F` = pair micro-F1
 
 1. Soạn `configs/relevance/product_types_v1.yaml` từ tên sản phẩm Train **ngoài** tập test VietTrust-Eval; tên loại đúng như hướng dẫn gán nhãn §10; thuật ngữ loại là danh từ sản phẩm, không phải thuật ngữ khía cạnh của `lexicon_v1`.
 2. Chỉ được sửa danh sách dựa trên **5 sản phẩm dev đầu** (chỉ số 0–4 theo `sample_product_order()`); áp quy tắc runtime trên **5 sản phẩm dev sau** (chỉ số 5–9) (mọi mục, tự nhiên và ghép chéo): dùng `active` khi tỉ lệ loại nhầm mục vàng `MATCH` ≤ 5%, có ít nhất 10 cặp ghép chéo vàng `MISMATCH` và recall trên chúng ≥ 0,30; ngược lại `display_only` (ML_SPEC §17.7).
-3. Ghi hash danh sách và chế độ vào `decisions.md`.
+3. Kiểm nguồn Train và đối chiếu thuật ngữ với từ điển khía cạnh theo [hướng dẫn N19](G2A_MINH_VI.md#3-chạy-n14-n15-và-n19). Ghi hash danh sách và chế độ vào `decisions.md`.
 
 #### N20 · Chốt G2a (`insight-freeze`) · SV1 + SV2 · TT
 
@@ -921,6 +925,7 @@ Chạy toàn bộ registry ReviewGuard (ML_SPEC §10.1) trên ViSpamReviews Test
 #### E07 · Test ReviewInsight một lần · SV2 · TT
 
 IB, I0, I1, I2 (ba seed, chạy thật seed 42) trên UIT-ViSD4SA Test và VietTrust-Eval test (chính: 214 review vàng `NO-SPAM`; phụ: cả 302); pair/aspect F1, evidence hit theo số mệnh đề, khoảng bootstrap (ML_SPEC §16.5).
+Tái dùng bộ chọn bằng chứng N14 theo [D-113](../reproducibility/decisions.md#d-113--chọn-mệnh-đề-đầu-khi-điểm-bằng-nhau).
 
 #### E04 · Thống kê cuối · SV1 · TT
 
@@ -933,6 +938,8 @@ Chính sách P0, P_rand (20 seed: 2026 + i, i = 0…19), P1, P* và biến thể
 #### E09 · MatchGate · SV2 · MT
 
 Trên VietTrust-Eval test và VietTrust-Swap test theo ML_SPEC §17.7: recall/precision `MISMATCH` (chia cặp khác loại và cùng loại), tỉ lệ loại nhầm, coverage, phần "vượt quá guard"; end-to-end tự nhiên và bài kiểm tra chèn. Ghi rõ là stress test, không phải tần suất thực tế.
+
+Báo cáo số mục gold `MATCH` bị đánh dấu nhầm trên điện thoại và laptop do hai thuật ngữ trong [D-114](../reproducibility/decisions.md#d-114--ngoại-lệ-hai-thuật-ngữ-matchgate-của-n19).
 
 #### E05 · Độ bền · SV1 · MT
 

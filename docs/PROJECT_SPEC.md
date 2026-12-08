@@ -194,6 +194,7 @@ MatchGate has no learned parameters. Its only resource is a hand-written product
 The term rules are:
 
 - A type term is a product noun, not a `lexicon_v1` aspect term. For example, the monitor type uses "màn hình máy tính", not "màn hình", and the charger type uses "củ sạc", not "sạc".
+- The reviewed `display_only` configuration permits two overlaps with the aspect lexicon. Refer to [D-114](../reproducibility/decisions.md#d-114--ngoại-lệ-hai-thuật-ngữ-matchgate-của-n19).
 - Terms match as whole words in the lowercased step-3 text of DATA_SPEC §9.1.
 - If the text contains no Vietnamese diacritic, terms of two or more syllables also match with the diacritics stripped from the two sides (`đ` → `d`). This rule does not apply to a text that contains a diacritic. Thus, "dien thoai" finds the phone type, but a review typed with diacritics matches only on its exact words.
 

@@ -10,8 +10,9 @@ Theo [D-93](../reproducibility/decisions.md#d-93--select-azure-for-the-project-d
 
 Dùng môi trường và [lệnh khởi động API trong README](../README.md#run-the-local-b04-m1-api-on-powershell).
 Nếu chạy từ source mà chưa cài editable, thêm `--app-dir src` vào lệnh uvicorn.
-Mở `http://127.0.0.1:8000/review.html` và `http://127.0.0.1:8000/about.html`.
-Đường dẫn `/` chuyển tạm sang `/review.html`; dashboard sản phẩm chưa triển khai.
+Trên nhánh G2a local, mở dashboard tại `http://127.0.0.1:8000/`.
+Trang kiểm từng review ở `/review.html` và trang giới thiệu ở `/about.html`.
+Xem [runbook G2a](G2A_MINH_VI.md) để thử sản phẩm mẫu với M1 và I0.
 
 Minh đã xác nhận tự kiểm giao diện local thấy ổn và cho tiếp tục B11. Xác nhận này
 khác với kiểm browser tự động; chưa ghi thiết bị/browser cụ thể.

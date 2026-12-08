@@ -693,9 +693,18 @@ For each VietTrust-Eval product, take the reviews with the ViSpamReviews gold la
 
 A second reference `C*_rel` uses the reviews with the adjudicated `match_gold` value `MATCH` (DATA_SPEC §14.3), not the spam label. Thus, the conclusion does not depend only on the ViSpamReviews labels. Report each metric against the two references.
 
+For the service reference based on spam labels, apply `aggregate_v1` to the gold
+`SER&ACC` pairs of gold NO-SPAM and SPAM-2 reviews (PROJECT_SPEC §6.3).
+For the service reference based on match labels, use gold `MATCH` reviews.
+Both service references use `m_min = 2`.
+
 ### 17.4 Metrics
 
 Claims are product claims (strengths and weaknesses), unless the text identifies a different type. Score service claims independently, with the same definitions, on the service section.
+
+For service evidence support, count all displayed service evidence reviews in
+the denominator. Count a review in the numerator if its gold label is NO-SPAM
+or SPAM-2 and its gold aspect labels include the claimed pair.
 
 | Metric | Definition |
 |---|---|
@@ -704,7 +713,7 @@ Claims are product claims (strengths and weaknesses), unless the text identifies
 | Claim F1 | Harmonic mean of the pooled precision and recall |
 | Abstention rate | Share of products with `Ĉ_p = ∅`, for each policy |
 | Evidence support | Share of displayed product-claim evidence reviews with the gold label NO-SPAM **and** with gold aspect labels that contain the claimed pair |
-| Product-evidence contamination | Share of displayed **product-claim** evidence reviews with the gold label SPAM-1, SPAM-2 or SPAM-3 (service-claim evidence is SPAM-2 by design, and it is not counted) |
+| Product-evidence contamination | Share of displayed **product-claim** evidence reviews with the gold label SPAM-1, SPAM-2 or SPAM-3 |
 | Coverage | Share of valid reviews in the product bucket (P2: mean weight) |
 
 Uncertainty: product-cluster bootstrap (2,000 replicates, seed 2026) for each metric and for the paired differences P1 − P0, P1 − P_rand and P* − P1. Calculate the paired differences in precision on the products where the two policies each make a minimum of one claim. Report the abstention rates next to these differences. With 30 products, the intervals will be wide. Report them as they are.

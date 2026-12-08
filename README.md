@@ -2,6 +2,7 @@
 
 > **Mới vào dự án:** đọc [hướng dẫn tiếng Việt](docs/PROJECT_GUIDE_VI.md).
 > Xem [trạng thái và bằng chứng hiện hành](docs/PROJECT_STATUS.md) trước khi chọn việc tiếp theo.
+> Chạy bản thử báo cáo sản phẩm và thí nghiệm G2a theo [hướng dẫn máy Minh](docs/G2A_MINH_VI.md).
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS.
 **Instructor:** TS. Bùi Tiến Lên. **Repository:** `reviewtrust-vn`; package `reviewtrust`.
@@ -170,8 +171,8 @@ Before you close a task or start another task or week, follow the [documentation
 
 ## Run the local B04 M1 API on PowerShell
 
-The B05 trial UI is now served by this API. Open `/review.html` or `/about.html`.
-The trial redirects `/` to `/review.html`. Use the [web and deployment guide](docs/WEB_DEPLOYMENT_VI.md)
+The B10 trial opens the product dashboard at `/`. The B05 pages are at `/review.html` and `/about.html`.
+Use the [web and deployment guide](docs/WEB_DEPLOYMENT_VI.md)
 for the private Docker context and Azure deployment preparation. [Trial evidence](reproducibility/release.md)
 records Minh's manual local-UI acceptance and the passing Linux container smoke.
 The [Azure demo](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/review.html) passed public HTTP and real-model smoke checks. This work does not close G1.

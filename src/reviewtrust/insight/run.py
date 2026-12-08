@@ -77,7 +77,8 @@ def _review_table(candidates: list[Any]) -> bytes:
     return stream.getvalue().encode("utf-8-sig")
 
 
-def _load_reviewed(path: Path) -> Lexicon | None:
+def load_reviewed_lexicon(path: Path) -> Lexicon | None:
+    """Load the reviewed I0 resource after checking its provenance and hash."""
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
     if config["status"] == "draft":
         return None
@@ -111,6 +112,9 @@ def _load_reviewed(path: Path) -> Lexicon | None:
     lexicon = Lexicon({a: set(terms) for a, terms in aspects.items()}, polarities, reviewed=True)
     validate_lexicon(lexicon)
     return lexicon
+
+
+_load_reviewed = load_reviewed_lexicon
 
 
 def run_baselines(
@@ -218,7 +222,7 @@ def run_baselines(
         )
     }
     lexicon_path = Path(config["lexicon"])
-    lexicon = _load_reviewed(lexicon_path)
+    lexicon = load_reviewed_lexicon(lexicon_path)
     if lexicon is None:
         raise ValueError("Goal 1 requires a completed itemwise lexicon review.")
     lexicon_record = yaml.safe_load(lexicon_path.read_text(encoding="utf-8"))
