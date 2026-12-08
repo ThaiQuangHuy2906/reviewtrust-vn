@@ -35,21 +35,21 @@ Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](D
 
 ## 2. Việc còn lại theo thứ tự gate
 
-### 2.1 G2a — chốt quy tắc và ReviewInsight (tag `insight-freeze`)
+### 2.1 G2a — chốt quy tắc và ReviewInsight (tag `insight-freeze`, đã chốt 09/12)
 
-Xem [bằng chứng ngày 08/12](../reproducibility/g2a/README.md) (đã merge qua PR #155 tại `db9b433` với CI xanh) và
-[hồ sơ freeze](../reproducibility/freeze.md) để đối chiếu trước khi tạo tag `insight-freeze` ở N20.
+Xem [bằng chứng ngày 08/12](../reproducibility/g2a/README.md) (PR #155 tại `db9b433`, CI xanh) và
+[hồ sơ freeze](../reproducibility/freeze.md) (bảng đối chiếu SHA-256 trên `main` cho tag `insight-freeze`).
 
-- [ ] B09 — định tuyến, MatchGate, tổng hợp; test fixture xanh · Minh · TT (MatchGate: MT)
-- [ ] B10 — `/api/v1/product/analyze` và trang Phân tích sản phẩm bản đầu · Minh · TT
-- [ ] B12 — code đánh giá end-to-end, test trên dữ liệu giả · Huy + Minh · TT (MatchGate: MT)
-- [ ] N13 — I2 chọn xương sống trên UIT-ViSD4SA Dev · Minh · MT
-- [ ] N14 — mệnh đề bằng chứng và evidence hit · Minh · TT
-- [ ] N15 — chọn ReviewInsight runtime · Minh · TT
-- [ ] N19 — danh sách loại sản phẩm và chế độ MatchGate · Minh · MT
-- [ ] N20 — tạo tag `insight-freeze` theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.1 · Huy + Minh · TT
+- [x] B09 — định tuyến, MatchGate, tổng hợp; test fixture xanh · Minh · TT (MatchGate: MT) (PR #155, `db9b433`)
+- [x] B10 — `/api/v1/product/analyze` và trang Phân tích sản phẩm bản đầu · Minh · TT (PR #155, `db9b433`)
+- [x] B12 — code đánh giá end-to-end, test trên dữ liệu giả · Huy + Minh · TT (MatchGate: MT) (PR #155, `db9b433`)
+- [x] N13 — I2 chọn xương sống trên UIT-ViSD4SA Dev · Minh · MT (PR #155, [bảng Dev](../reproducibility/metrics/insight_i2_uit_dev_20261208.json))
+- [x] N14 — mệnh đề bằng chứng và evidence hit · Minh · TT (PR #155, [bảng hit rate](../reproducibility/metrics/insight_evidence_dev_d113_20261208.json))
+- [x] N15 — chọn ReviewInsight runtime · Minh · TT (PR #155, chọn I2, [quyết định](../reproducibility/metrics/insight_runtime_decision_20261208.json))
+- [x] N19 — danh sách loại sản phẩm và chế độ MatchGate · Minh · MT (PR #155, `display_only`, D-114, [bảng Dev](../reproducibility/metrics/matchgate_dev_d113_20261208.json))
+- [x] N20 — tạo tag `insight-freeze` theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.1 · Huy + Minh · TT (09/12, [hồ sơ freeze](../reproducibility/freeze.md))
 
-Chỉ sau tag `insight-freeze`:
+Chỉ sau tag `insight-freeze` (**đã mở khóa**):
 
 - [ ] A05 — gán nhãn tập test VietTrust-Eval và VietTrust-Swap, hai người độc lập, tính κ, thống nhất · Huy + Minh · TT (khớp sản phẩm: MT)
 

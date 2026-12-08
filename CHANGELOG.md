@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Finalized the G2a freeze record (`reproducibility/freeze.md`, N20) with verified SHA-256 hashes on `main` (`133a5d4`) for tag `insight-freeze`, and marked G2a deliverables (B09, B10, B12, N13, N14, N15, N19, N20) complete to unblock A05.
 - Implemented and ran N09 (`R1` authors' PhoBERT recipe, 3 seeds under the registered Dev exception) and N16 (M5 context-sensitivity probe on `gcv3_product` seed 42 and three remaining M5 controls `category_only`, `description_only`, `no_copy_signal` on `cv3_row` seed 42), recorded D-115, and added aggregate evidence in `reproducibility/metrics/r1_dev.json` and `reproducibility/metrics/context_probe.json`.
 - Updated `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/submission_checklist.md` and `reproducibility/README.md` with N09, N16 and the merged PR #155 state.
 - Corrected B12 service references and evidence support for gold SPAM-2
