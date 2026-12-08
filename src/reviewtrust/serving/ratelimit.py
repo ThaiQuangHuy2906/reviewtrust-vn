@@ -76,7 +76,7 @@ class InferenceGate:
             return
         error = task.exception()
         # The request handler records expected input errors as 422.
-        if error is not None and not isinstance(error, ReviewInputError):
+        if error is not None and not isinstance(error, (ReviewInputError, ApiError)):
             logger.error(
                 "request_id=background route=inference status=500 duration_ms=0 "
                 "bundle_id=none code=INFERENCE_FAILED"

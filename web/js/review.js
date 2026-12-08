@@ -2,6 +2,19 @@ import { LABELS, STATES, WARNINGS, EXAMPLES, codepoints, percent, validateIdenti
   validatePrediction, requestJson, errorMessage, RequestSlot } from "./contract.js";
 
 const byId = (id) => document.getElementById(id);
+const productTab = globalThis.window?.opener;
+if (productTab) {
+  function receiveDraft(event) {
+    if (event.origin !== location.origin || event.source !== productTab ||
+        event.data?.type !== "viettrust-review-draft" || typeof event.data.text !== "string") return;
+    window.removeEventListener("message", receiveDraft);
+    window.opener = null;
+    byId("review").value = event.data.text;
+    byId("review").dispatchEvent(new Event("input"));
+  }
+  window.addEventListener("message", receiveDraft);
+  productTab.postMessage({ type: "viettrust-review-ready" }, location.origin);
+}
 const form = byId("review-form");
 const review = byId("review");
 const description = byId("description");

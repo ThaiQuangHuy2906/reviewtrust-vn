@@ -8,7 +8,7 @@ import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -18,6 +18,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from reviewtrust.constants import LABELS
+from reviewtrust.insight.run import load_reviewed_lexicon
+from reviewtrust.product.report import ProductReportService
 from reviewtrust.serving.bundle import LoadedBundle, default_bundle_path, load_bundle
 from reviewtrust.serving.errors import ApiError, ReviewInputError, error_response
 from reviewtrust.serving.inference import (
@@ -32,11 +34,16 @@ from reviewtrust.serving.schemas import (
     CalibrationInfo,
     Diagnostics,
     ModelInfo,
+    ProductRequest,
+    ProductResponse,
 )
 from reviewtrust.text.segment import Segmenter
 
 MAX_ANALYZE_BODY = 256 * 1024
 ANALYZE_TIMEOUT_SECONDS = 30.0
+PRODUCT_TIMEOUT_SECONDS = 90.0
+MAX_PRODUCT_BODY = 1024 * 1024
+_ROOT = Path(__file__).resolve().parents[3]
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff",
@@ -44,6 +51,7 @@ SECURITY_HEADERS = {
     "Cache-Control": "no-store",
 }
 logger = logging.getLogger("reviewtrust.serving")
+T = TypeVar("T")
 
 
 def _request_id(request: Request) -> str:
@@ -64,23 +72,23 @@ def _reject_constant(_: str) -> None:
     raise ValueError("constant")
 
 
-async def _read_limited_body(request: Request) -> bytes:
+async def _read_limited_body(request: Request, limit: int = MAX_ANALYZE_BODY) -> bytes:
     content_length = request.headers.get("content-length")
     if content_length is not None:
         try:
-            if int(content_length) > MAX_ANALYZE_BODY:
+            if int(content_length) > limit:
                 raise ApiError("PAYLOAD_TOO_LARGE")
         except ValueError:
             pass
     body = bytearray()
     async for chunk in request.stream():
         body.extend(chunk)
-        if len(body) > MAX_ANALYZE_BODY:
+        if len(body) > limit:
             raise ApiError("PAYLOAD_TOO_LARGE")
     return bytes(body)
 
 
-def _parse_request(body: bytes) -> AnalyzeRequest:
+def _parse_json(body: bytes) -> dict[str, Any]:
     try:
         decoded = body.decode("utf-8")
         value = json.loads(
@@ -92,6 +100,11 @@ def _parse_request(body: bytes) -> AnalyzeRequest:
         raise ApiError("MALFORMED_JSON") from None
     if not isinstance(value, dict):
         raise ApiError("INVALID_TYPE")
+    return value
+
+
+def _parse_request(body: bytes) -> AnalyzeRequest:
+    value = _parse_json(body)
     try:
         return AnalyzeRequest.model_validate(value)
     except ValidationError as exc:
@@ -106,6 +119,24 @@ def _parse_request(body: bytes) -> AnalyzeRequest:
         ):
             raise ApiError("TEXT_TOO_LONG") from None
         raise ApiError("INVALID_TYPE") from None
+
+
+def _require_json(request: Request) -> None:
+    parts = [part.strip().lower() for part in request.headers.get("content-type", "").split(";")]
+    charset = [part for part in parts[1:] if part.startswith("charset=")]
+    if parts[0] != "application/json" or (charset and charset != ["charset=utf-8"]):
+        raise ApiError("UNSUPPORTED_MEDIA_TYPE")
+
+
+async def _run_worker(gate: InferenceGate, timeout: float, work: Callable[[], T]) -> T:
+    async with gate.slot() as lease:
+        worker = asyncio.create_task(asyncio.to_thread(work))
+        gate.track(worker)
+        try:
+            return await asyncio.wait_for(asyncio.shield(worker), timeout=timeout)
+        except (TimeoutError, asyncio.CancelledError):
+            lease.release_when_done(worker)
+            raise
 
 
 def _peer_key(request: Request) -> str:
@@ -150,6 +181,7 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
         app.state.ready = False
         app.state.bundle = None
         app.state.inference = None
+        app.state.product_reports = None
         app.state.segmenter = None
         selected = configured
         try:
@@ -164,6 +196,14 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
             app.state.inference_gate.track(warmup)
             await asyncio.wait_for(
                 asyncio.shield(warmup), timeout=ANALYZE_TIMEOUT_SECONDS
+            )
+            lexicon = await asyncio.to_thread(load_reviewed_lexicon, _ROOT / "configs/insight/lexicon_v1.yaml")
+            if lexicon is None:
+                raise ValueError("Product reports require a reviewed I0 lexicon.")
+            app.state.product_reports = ProductReportService(
+                inference.predict, lambda text: segmenter.segment(segmenter.normalize_tone(text)),
+                lexicon, bundle_id=bundle.bundle_id, model_id=bundle.card["model_id"],
+                types={}, mode="display_only",
             )
             app.state.bundle = bundle
             app.state.segmenter = segmenter
@@ -189,6 +229,7 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
                         "bundle_id=none code=INFERENCE_FAILED"
                     )
             app.state.inference = None
+            app.state.product_reports = None
             app.state.segmenter = None
             app.state.bundle = None
 
@@ -200,6 +241,7 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
         redoc_url=None,
     )
     app.state.rate_limiter = RateLimiter()
+    app.state.product_rate_limiter = RateLimiter(limit=3)
     app.state.inference_gate = InferenceGate()
 
     @app.middleware("http")
@@ -291,14 +333,7 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
         },
     )
     async def analyze(request: Request) -> AnalyzeResponse:
-        content_type = request.headers.get("content-type", "")
-        parts = [part.strip().lower() for part in content_type.split(";")]
-        media_type = parts[0]
-        if media_type != "application/json":
-            raise ApiError("UNSUPPORTED_MEDIA_TYPE")
-        charset_parts = [part for part in parts[1:] if part.startswith("charset=")]
-        if charset_parts and charset_parts != ["charset=utf-8"]:
-            raise ApiError("UNSUPPORTED_MEDIA_TYPE")
+        _require_json(request)
         await app.state.rate_limiter.check(_peer_key(request))
         body = await _read_limited_body(request)
         payload = _parse_request(body)
@@ -307,22 +342,10 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
         service: InferenceService = app.state.inference
         context_supplied = payload.product_description is not None or payload.product_category is not None
         try:
-            async with app.state.inference_gate.slot() as lease:
-                worker = asyncio.create_task(
-                    asyncio.to_thread(
-                        service.predict,
-                        payload.review_text,
-                        context_supplied=context_supplied,
-                    )
-                )
-                app.state.inference_gate.track(worker)
-                try:
-                    result = await asyncio.wait_for(
-                        asyncio.shield(worker), timeout=ANALYZE_TIMEOUT_SECONDS
-                    )
-                except (TimeoutError, asyncio.CancelledError):
-                    lease.release_when_done(worker)
-                    raise
+            result = await _run_worker(
+                app.state.inference_gate, ANALYZE_TIMEOUT_SECONDS,
+                lambda: service.predict(payload.review_text, context_supplied=context_supplied),
+            )
         except ReviewInputError as exc:
             raise ApiError(exc.code) from None
         except ApiError:
@@ -353,6 +376,40 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
             warnings=result["warnings"],  # type: ignore[arg-type]
             timing_ms=result["timing_ms"],  # type: ignore[arg-type]
         )
+
+    @app.post(
+        "/api/v1/product/analyze",
+        response_model=ProductResponse,
+        openapi_extra={"requestBody": {"required": True, "content": {
+            "application/json": {"schema": ProductRequest.model_json_schema()},
+        }}},
+    )
+    async def analyze_product(request: Request) -> ProductResponse:
+        _require_json(request)
+        await app.state.product_rate_limiter.check(_peer_key(request))
+        value = _parse_json(await _read_limited_body(request, MAX_PRODUCT_BODY))
+        if isinstance(value.get("reviews"), list) and len(value["reviews"]) > 100:
+            raise ApiError("TOO_MANY_REVIEWS")
+        try:
+            payload = ProductRequest.model_validate(value)
+        except ValidationError as exc:
+            errors = exc.errors(include_input=False, include_url=False)
+            if any(error["type"] == "extra_forbidden" for error in errors):
+                raise ApiError("UNKNOWN_FIELD") from None
+            if any(error["type"] == "string_too_long" for error in errors):
+                raise ApiError("TEXT_TOO_LONG") from None
+            raise ApiError("INVALID_TYPE") from None
+        if not app.state.ready:
+            raise ApiError("NOT_READY", retryable=True)
+        service: ProductReportService = app.state.product_reports
+        try:
+            result = await _run_worker(
+                app.state.inference_gate, PRODUCT_TIMEOUT_SECONDS,
+                lambda: service.build(payload, _request_id(request)),
+            )
+            return ProductResponse.model_validate(result)
+        except TimeoutError:
+            raise ApiError("TIMEOUT", retryable=True) from None
 
     @app.get("/", include_in_schema=False)
     async def trial_home() -> RedirectResponse:

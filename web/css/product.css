@@ -1,0 +1,13 @@
+.shell { padding-top: 2rem; padding-bottom: 2rem; }
+.panel { border: 1px solid var(--line); background: #fff; padding: 1.25rem; border-radius: 10px; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.panel input { display: block; width: 100%; padding: .6rem; border: 1px solid var(--line); border-radius: 6px; }
+.panel button { margin-top: 1rem; }
+.panel svg { display: block; width: 100%; border-radius: 6px; }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel td, .panel th { border-bottom: 1px solid var(--line); text-align: left; padding: .45rem; }
+.panel mark { background: #ffe6a3; text-decoration: underline; }
+.bucket-product { fill: #12665c; }
+.bucket-service { fill: #3377aa; }
+.bucket-flagged { fill: #953c32; }
+.bucket-uncertain { fill: #b27921; }
+.bucket-context_mismatch { fill: #765281; }
