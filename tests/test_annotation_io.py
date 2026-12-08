@@ -374,3 +374,77 @@ def test_cli_subprocess_fails_closed_without_git_or_data(tmp_path):
     assert result.returncode == 1
     assert "SchemaError" in result.stderr
     assert not absent.exists()
+
+
+def test_live_facts_paths_match_live_items_sources():
+    for facts_name, expected_rel in (
+        ("LIVE_FACTS.json", "data/live/viettrust_live.json"),
+        ("LIVE_V3_FACTS.json", "data/live/v3/viettrust_live_v3.json"),
+    ):
+        facts = json.loads((REPO / "reproducibility" / facts_name).read_text(encoding="utf-8"))
+        assert facts["dataset_file"] == f"{expected_rel} (private)"
+
+
+def test_live_items_mixes_v1_v3_and_anchor_blindly(monkeypatch, tmp_path, config):
+    import pandas as pd
+
+    v1 = {
+        "products": [{"product_index": 0, "name": "SP Live 1", "model_category": "Khác"}],
+        "reviews": [{"live_id": "v1_0", "product_index": 0, "text": "Câu live v1."}],
+    }
+    v3 = {
+        "products": [{"product_index": 0, "name": "SP Live 3", "model_category": "Khác"}],
+        "reviews": [{"live_id": "v3_0", "product_index": 0, "text": "Câu live v3."}],
+    }
+    data_dir = tmp_path / "data"
+    v1_path = data_dir / "live/viettrust_live.json"
+    v3_path = data_dir / "live/v3/viettrust_live_v3.json"
+    v1_path.parent.mkdir(parents=True)
+    v3_path.parent.mkdir(parents=True)
+    v1_bytes = json.dumps(v1, ensure_ascii=False).encode("utf-8")
+    v3_bytes = json.dumps(v3, ensure_ascii=False).encode("utf-8")
+    v1_path.write_bytes(v1_bytes)
+    v3_path.write_bytes(v3_bytes)
+
+    import hashlib
+
+    digests = {
+        "LIVE_FACTS.json": hashlib.sha256(v1_bytes).hexdigest(),
+        "LIVE_V3_FACTS.json": hashlib.sha256(v3_bytes).hexdigest(),
+    }
+    real_read_text = Path.read_text
+
+    def fake_read_text(self: Path, *args, **kwargs) -> str:
+        if self.name in digests and self.parent.name == "reproducibility":
+            return json.dumps({"dataset_sha256": digests[self.name]})
+        return real_read_text(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", fake_read_text)
+    monkeypatch.setattr(
+        annotation_io,
+        "annotation_train",
+        lambda _data_dir: pd.DataFrame(
+            {
+                "row_id": ["train:0", "train:1"],
+                "comment": ["Câu anchor 0.", "Câu anchor 1."],
+                "product_name": ["SP A0", "SP A1"],
+                "category": ["Khác", "Khác"],
+            }
+        ),
+    )
+    monkeypatch.setattr(
+        annotation_io,
+        "load_anchor_manifest",
+        lambda _data_dir: [{"row_id": "train:0"}, {"row_id": "train:1"}],
+    )
+    items = annotation_io._live_items(data_dir, config)
+    assert len(items) == 4
+    tasks = to_tasks(items)
+    assert [task["data"]["item_id"] for task in tasks] == [1, 2, 3, 4]
+    for task in tasks:
+        assert set(task) == {"data"}
+        assert set(task["data"]) == {"item_id", "review", "product_name", "category"}
+    sources = [item.identity.get("source", "anchor") for item in items]
+    assert sources.count("LIVE_FACTS.json") == 1
+    assert sources.count("LIVE_V3_FACTS.json") == 1
+    assert sources.count("anchor") == 2

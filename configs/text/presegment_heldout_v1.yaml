@@ -1,0 +1,17 @@
+version: presegment_heldout_v1
+segmenter_config: configs/text/segmenter.yaml
+segmenter_config_sha256: 72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba
+d05_cache_path: data/interim/segmented_v2.parquet
+d05_cache_sha256: 26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518
+robustness_config: configs/robustness/robustness_v1.yaml
+robustness_config_sha256: c69aad3ab0bf7c08ebafb480ea7945949d306ab206c42b88dad3d1bf2bf64559
+output_cache_path: data/interim/segmented_heldout_v2.parquet
+live_v1_facts: reproducibility/LIVE_FACTS.json
+live_v3_facts: reproducibility/LIVE_V3_FACTS.json
+expected_counts:
+  vispam:dev: 1589
+  vispam:test: 3963
+  vispam_raw_only:test: 11
+  uit:test: 2225
+  live:v1: 178
+  live:v3: 37

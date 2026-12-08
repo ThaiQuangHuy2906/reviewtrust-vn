@@ -1,0 +1,61 @@
+version: refit_v1
+task: E01
+loss_id: L0
+batch_size: 16
+gradient_accumulation_steps: 1
+device: cuda
+local_files_only: false
+parity_sample_rows: 64
+backbones_config: configs/backbones.yaml
+backbones_config_sha256: f09bffe68cd4c66f7fd27c7e753cc3b0e175050b8573958de2ef81b4364c4a5a
+segmenter_config: configs/text/segmenter.yaml
+segmenter_config_sha256: 72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba
+d05_cache_sha256: 26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518
+classical_reference: reproducibility/metrics/classical_cv.json
+classical_reference_sha256: e418b708c4826b797ad38d905e60f17381c9ef00e97bfb93a7759d9f6ae236d7
+n03_reference_dir: artifacts/week7/n03
+n03_reference_summary_sha256: 00029689c68b34ce2f4f8a659750908f7aef1fb5f32ae2b1487c93a4487f5b41
+rq1_reference: reproducibility/metrics/rq1_cv.json
+rq1_reference_sha256: efb1df6c664719f70b90d87e13d9f79bd6c90b0868f9f4e36ea95e5bb2e114e7
+description_cache_dir: artifacts/n06
+description_cache_summary_sha256: c2a42c50cad3762c27daaa783eefb3f5c0af1255b5fd7cff5b2c92b8b815ec33
+r1_reference: reproducibility/metrics/r1_dev.json
+r1_reference_sha256: 6f95a00e0883618911c4ea8344bc247eaec4a1e67436003694c9c5f06fc9b80c
+r1_artifacts_dir: artifacts/n09
+classical:
+  M0: null
+  M1: 2.0
+  M1w: 2.0
+  M2: 2.0
+  M2w: 0.5
+  M3: null
+  M1c: 2.0
+neural:
+  M4:
+    backbone: phobert
+    architecture: M4
+    learning_rate: 0.00002
+    final_epochs: 2
+    seeds: [42, 13, 2026]
+    role: runtime_reviewguard_B_star_production_seed_42
+  M5:
+    backbone: phobert
+    architecture: M5
+    learning_rate: 0.00002
+    final_epochs: 2
+    seeds: [42, 13, 2026]
+    role: rq1_context_comparator_not_promoted_D116
+  M4-V:
+    backbone: visobert
+    architecture: M4
+    learning_rate: 0.00001
+    final_epochs: 2
+    seeds: [42]
+    role: exploratory_non_selected_backbone
+  M4-B:
+    backbone: bamibert
+    architecture: M4
+    learning_rate: 0.000005
+    final_epochs: 4
+    seeds: [42]
+    role: exploratory_non_selected_backbone

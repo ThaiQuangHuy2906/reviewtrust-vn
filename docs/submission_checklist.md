@@ -70,15 +70,15 @@ Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên đã hoàn t
 
 Chỉ sau tag `design-freeze` (**đã mở khóa**):
 
-- [ ] A06 — gán nhãn spam VietTrust-Live cùng VietTrust-Anchor · Huy + Minh · MT
+- [ ] A06 — gán nhãn spam VietTrust-Live cùng VietTrust-Anchor · Huy + Minh · MT (đã xuất gói mù SV1 `382` mục sau bản sửa D-118; chờ gán độc lập hai người và thống nhất)
 
 ### 2.3 G3–G4 — hiệu chỉnh và sự kiện Test duy nhất
 
 Làm theo [IMPLEMENTATION_PLAN §6.3](IMPLEMENTATION_PLAN.md#63-sự-kiện-test). Trước sự kiện
 Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
-- [ ] E01 — huấn luyện lại trên toàn Train với `final_epochs` · Huy · TT
-- [ ] E02 — chạy Dev một lần, fit nhiệt độ · Huy · MT
+- [x] E01 — huấn luyện lại trên toàn Train với `final_epochs` · Huy · TT (xong 09/12, D-118, [bảng tổng hợp](../reproducibility/e01_e02/README.md), [e01_refit.json](../reproducibility/metrics/e01_refit.json))
+- [x] E02 — chạy Dev một lần, fit nhiệt độ · Huy · MT (xong 09/12, D-118, `M4 T=1,212031`, `M5 T=1,342032`, [heldout_presegment.json](../reproducibility/metrics/heldout_presegment.json), [calibration.json](../reproducibility/metrics/calibration.json))
 - [ ] E03 — Test ReviewGuard một lần; VietTrust-Live · Huy · TT (Live: MT)
 - [ ] E07 — Test ReviewInsight một lần · Minh · TT
 - [ ] E04 — thống kê cuối, bootstrap, Holm · Huy · TT

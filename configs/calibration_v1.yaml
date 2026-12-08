@@ -1,0 +1,18 @@
+version: calibration_v1
+task: E02
+backbone: phobert
+seed: 42
+models: [M4, M5]
+license_fallback_required: false
+expected_dev_rows: 1589
+inference_batch_size: 32
+device: cuda
+local_files_only: false
+e01_artifacts_dir: artifacts/e01
+n06_description_cache_dir: artifacts/n06
+heldout_cache_path: data/interim/segmented_heldout_v2.parquet
+heldout_evidence_path: reproducibility/metrics/heldout_presegment.json
+backbones_config: configs/backbones.yaml
+backbones_config_sha256: f09bffe68cd4c66f7fd27c7e753cc3b0e175050b8573958de2ef81b4364c4a5a
+segmenter_config: configs/text/segmenter.yaml
+segmenter_config_sha256: 72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba

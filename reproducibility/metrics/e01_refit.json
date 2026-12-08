@@ -1,0 +1,835 @@
+{
+  "best_classical_from_cv": "M2w",
+  "classical": {
+    "M0": {
+      "C": null,
+      "artifact_relative_dir": "classical/M0",
+      "card_summary": {},
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "files_sha256": {
+        "card.json": "9382406307ef4a7b32a88c980e6115b2cd372420d25d2d7f95c275943048d8c7",
+        "class_prior.npy": "89664373c0e3f254f9b1d8dab094e9963afec239907fe715e51ee52606a35d47",
+        "classes.npy": "dc5de563b86c3210ee39b3adc9c39934ef72b87a5c20f475ccc78e336ea75a7e"
+      },
+      "fit_seconds": 0.06310700000176439,
+      "manifest_sha256": "a0e2f4b02213e2a70cf0fb15bc4e71bd0e2622c9cb6944cdf42648d553e3f482",
+      "model_id": "M0",
+      "parity_max_abs_error": 0.0,
+      "parity_sample_rows": 64,
+      "run_id": "E01.M0.full_train.seed42",
+      "seed": 42,
+      "supports_proba": true,
+      "train_rows": 14284
+    },
+    "M1": {
+      "C": 2.0,
+      "artifact_relative_dir": "classical/M1",
+      "card_summary": {
+        "char_vocab_size": 66456,
+        "word_vocab_size": 39097
+      },
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "files_sha256": {
+        "card.json": "6009a360e1dbab016c2f76448a17a7aae6921dd1b47e4746b2d9d19493eff7b8",
+        "char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+        "char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+        "classes.npy": "dc5de563b86c3210ee39b3adc9c39934ef72b87a5c20f475ccc78e336ea75a7e",
+        "coefficients.npy": "77c8dacbcad9fd5e04d0c3ab88986547c4c4ecca019392296030aa1b8db175e3",
+        "intercepts.npy": "42a5efb179ae9cb71b4a2b8b0049a87cf28ba4e5272b5a07e94551801753628c",
+        "word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+        "word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5"
+      },
+      "fit_seconds": 10.281493399997998,
+      "manifest_sha256": "0122d9b9b3075c910b1e7c05f9f30e06f83029dafbdbf92449bc6624db2836ec",
+      "model_id": "M1",
+      "parity_max_abs_error": 0.0,
+      "parity_sample_rows": 64,
+      "run_id": "E01.M1.full_train.seed42",
+      "seed": 42,
+      "supports_proba": true,
+      "train_rows": 14284
+    },
+    "M1c": {
+      "C": 2.0,
+      "artifact_relative_dir": "classical/M1c",
+      "card_summary": {
+        "category_count": 12,
+        "char_vocab_size": 66456,
+        "word_vocab_size": 39097
+      },
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "files_sha256": {
+        "card.json": "7a86ec30fa99131f47823b382a9fd193caf167c42f6f975514ad5e4ff2096f9c",
+        "category/categories.json": "619cfdd1b6e964e54d1dead9416d38b6eadb1275cae5dfbda86ef3a98b8113d9",
+        "char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+        "char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+        "classes.npy": "dc5de563b86c3210ee39b3adc9c39934ef72b87a5c20f475ccc78e336ea75a7e",
+        "coefficients.npy": "8f88bd5494e863f57dbcc1d54a1b8ac7d94ac1e73995eaef28b9c935d6b3afde",
+        "intercepts.npy": "be6a1ba91a8fb32d4554c33f6548b15674529afc5ef2f0445196b8115496dbc4",
+        "word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+        "word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5"
+      },
+      "fit_seconds": 11.84190839999792,
+      "manifest_sha256": "00644363f9a79cce0f25e5fb98726f2255dd7dbfa5b6c7eca58b7b79a4456ea8",
+      "model_id": "M1c",
+      "parity_max_abs_error": 0.0,
+      "parity_sample_rows": 64,
+      "run_id": "E01.M1c.full_train.seed42",
+      "seed": 42,
+      "supports_proba": true,
+      "train_rows": 14284
+    },
+    "M1w": {
+      "C": 2.0,
+      "artifact_relative_dir": "classical/M1w",
+      "card_summary": {
+        "char_vocab_size": 66456,
+        "word_vocab_size": 39097
+      },
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "files_sha256": {
+        "card.json": "bd72194149e8a46ad9b0c7e8a878f2810b81853740f7856ee38bdca80f7c24c7",
+        "char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+        "char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+        "classes.npy": "dc5de563b86c3210ee39b3adc9c39934ef72b87a5c20f475ccc78e336ea75a7e",
+        "coefficients.npy": "c1a13cb716b676212751e6c7a9eb6ec53ad841044b20007820a2db0088e82e1d",
+        "intercepts.npy": "5cc35f87cd348245f130df7e140acc02ddc8a86e3b9bea793333f41e81b85101",
+        "word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+        "word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5"
+      },
+      "fit_seconds": 9.796078999999736,
+      "manifest_sha256": "90b8314ea3b4ca352627d7bddc7e29a81b54410d0f1913691c46020fd2470ab3",
+      "model_id": "M1w",
+      "parity_max_abs_error": 0.0,
+      "parity_sample_rows": 64,
+      "run_id": "E01.M1w.full_train.seed42",
+      "seed": 42,
+      "supports_proba": true,
+      "train_rows": 14284
+    },
+    "M2": {
+      "C": 2.0,
+      "artifact_relative_dir": "classical/M2",
+      "card_summary": {
+        "char_vocab_size": 66456,
+        "word_vocab_size": 39097
+      },
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "files_sha256": {
+        "card.json": "9422b4a567f1cd77442b6f1ca71e247225aed54793cb6c937309e8ecdfeaa10a",
+        "char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+        "char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+        "classes.npy": "dc5de563b86c3210ee39b3adc9c39934ef72b87a5c20f475ccc78e336ea75a7e",
+        "coefficients.npy": "3ce0ce2bc43c55e57359626962e8d0273ddcca2f45873de15364df30bc85ded8",
+        "intercepts.npy": "d043ab1727199e3458f9241597ca9bbfcea2353189ae217ee0b19e30aa3b05ab",
+        "word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+        "word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5"
+      },
+      "fit_seconds": 4.6647655999986455,
+      "manifest_sha256": "f1094850eafb1ce7d76400db4f57f014b8911c9ec110f65e7f150f4ed1e898e6",
+      "model_id": "M2",
+      "parity_max_abs_error": 0.0,
+      "parity_sample_rows": 64,
+      "run_id": "E01.M2.full_train.seed42",
+      "seed": 42,
+      "supports_proba": false,
+      "train_rows": 14284
+    },
+    "M2w": {
+      "C": 0.5,
+      "artifact_relative_dir": "classical/M2w",
+      "card_summary": {
+        "char_vocab_size": 66456,
+        "word_vocab_size": 39097
+      },
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "files_sha256": {
+        "card.json": "be48068b3341a705d9d14a42c65e8d42add88914b79b9ef190b275c32e808a42",
+        "char/idf.npy": "9bdcb4596c9f3b004364823b297317f68b185a150cf9ffe8f2674edf0203d4b3",
+        "char/vocabulary.json": "286c55255c0b1e232f90443223e92b87b3292370831c6329719c05beb0ad7509",
+        "classes.npy": "dc5de563b86c3210ee39b3adc9c39934ef72b87a5c20f475ccc78e336ea75a7e",
+        "coefficients.npy": "b0845ed66f635c0735f464d19de5d06f09d57dba143c00796a390c88ec931307",
+        "intercepts.npy": "bd5af2e1197b9dc17047d7bb03ce67ed3d35fcb1acbdbb87d59de46059045800",
+        "word/idf.npy": "697723bb06c274e3ccfcc3283590051302fb6ee137bf341d7ac1709843ac1f06",
+        "word/vocabulary.json": "f5ede7debe9993a46a6a12c7bff9d307cc2adedf73b626575be11de172dc1ce5"
+      },
+      "fit_seconds": 5.036774400003196,
+      "manifest_sha256": "36527a5a4878a48ced927aa3a5d072e5338f73b370669ce2c8bedaad9728c44c",
+      "model_id": "M2w",
+      "parity_max_abs_error": 0.0,
+      "parity_sample_rows": 64,
+      "run_id": "E01.M2w.full_train.seed42",
+      "seed": 42,
+      "supports_proba": false,
+      "train_rows": 14284
+    },
+    "M3": {
+      "C": null,
+      "artifact_relative_dir": "classical/M3",
+      "card_summary": {
+        "num_features": 12,
+        "num_trees": 1200
+      },
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "files_sha256": {
+        "booster.txt": "03131cb4027433a220d2d179cee00b9973d34726f6eaa9be0e03adeb655bf85d",
+        "card.json": "2ab93f70e783d5a7d7460fcf579fd2db8c16eb91c7f4c482a29e118f0ba90dc5",
+        "classes.npy": "dc5de563b86c3210ee39b3adc9c39934ef72b87a5c20f475ccc78e336ea75a7e"
+      },
+      "fit_seconds": 10.048173900002439,
+      "manifest_sha256": "48681774afea4b0aa91bf422937b0d189377e880deb36c2480c4ba2596ae45b3",
+      "model_id": "M3",
+      "parity_max_abs_error": 0.0,
+      "parity_sample_rows": 64,
+      "run_id": "E01.M3.full_train.seed42",
+      "seed": 42,
+      "supports_proba": true,
+      "train_rows": 14284
+    }
+  },
+  "early_stopping": false,
+  "effective_batch_size": 16,
+  "execution": {
+    "code_identity": {
+      "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+      "code_dirty": false
+    },
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "versions": {
+      "huggingface_hub": "1.33.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.5",
+      "pyarrow": "26.0.1",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "sentencepiece": "0.2.2",
+      "threadpoolctl": "3.7.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.15.0+cu132",
+      "transformers": "5.5.0"
+    }
+  },
+  "final_epochs_derivation": {
+    "M4": {
+      "count": 9,
+      "final_epochs": 2,
+      "fold_best_epochs": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3
+      ],
+      "source": "N03 cv3_row"
+    },
+    "M4-B": {
+      "count": 3,
+      "final_epochs": 4,
+      "fold_best_epochs": [
+        3,
+        4,
+        4
+      ],
+      "source": "N03 seed 42"
+    },
+    "M4-V": {
+      "count": 3,
+      "final_epochs": 2,
+      "fold_best_epochs": [
+        3,
+        2,
+        2
+      ],
+      "source": "N03 seed 42"
+    },
+    "M5": {
+      "count": 9,
+      "final_epochs": 2,
+      "fold_best_epochs": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3
+      ],
+      "source": "N07 cv3_row"
+    }
+  },
+  "fold_epoch_steps_note": "Each full-Train epoch runs 893 optimizer steps on 14,284 rows, approx. 1.67x the ~536 steps per cv3_row inner-fit epoch (~60% of Train); reported as a limitation per ML_SPEC §7.3 step 5.",
+  "gate": "design-freeze",
+  "held_out_used": false,
+  "loss_id": "L0",
+  "m5_category_vocabulary": {
+    "categories": {
+      "Giày Dép": 1,
+      "Khác": 2,
+      "Máy Ảnh": 3,
+      "Nhà Cửa - Đời Sống": 4,
+      "Phương Tiện": 5,
+      "Sách": 6,
+      "Sắc Đẹp": 7,
+      "Thể Thao": 8,
+      "Thời Trang": 9,
+      "Điện Thoai - Máy Tính": 10,
+      "Điện Tử": 11,
+      "Đồ Chơi": 12
+    },
+    "path": "m5_category_vocabulary.json",
+    "sha256": "6708edb566efd133d0acbe5d4ea7d59aa859a02a05146b206a27789752f18f5d",
+    "size": 12,
+    "unknown_index": 0
+  },
+  "neural": {
+    "E01.M4-B.bamibert.lr5e-06.ep4.seed42": {
+      "architecture": "M4",
+      "backbone": "bamibert",
+      "backbone_hf_id": "Qualcomm-AI-Research/BamiBERT",
+      "backbone_licence": "BSD-3-Clause-Clear and Qualcomm responsible-AI license",
+      "backbone_revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "batch_size": 16,
+      "category_vocabulary_sha256": null,
+      "category_vocabulary_size": null,
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "description_cache_manifest_sha256": null,
+      "early_stopping": false,
+      "final_checkpoint_relative_path": "jobs/E01.M4-B.bamibert.lr5e-06.ep4.seed42/checkpoints/final.safetensors",
+      "final_checkpoint_sha256": "465eae7a14984c8f8687d65f147a94748f7c22086615ff1edd61e541ea7acad1",
+      "final_epochs": 4,
+      "gradient_accumulation_steps": 1,
+      "held_out_used": false,
+      "history": [
+        {
+          "epoch": 1,
+          "lr_end": 4.171332586786114e-06,
+          "optimizer_steps": 890,
+          "train_loss": 0.5320950601280187,
+          "train_seconds": 111.67983000000095
+        },
+        {
+          "epoch": 2,
+          "lr_end": 2.783999004603708e-06,
+          "optimizer_steps": 892,
+          "train_loss": 0.3033041461229792,
+          "train_seconds": 115.7758560000002
+        },
+        {
+          "epoch": 3,
+          "lr_end": 1.3951101157148189e-06,
+          "optimizer_steps": 893,
+          "train_loss": 0.25797314244603886,
+          "train_seconds": 116.49224890000187
+        },
+        {
+          "epoch": 4,
+          "lr_end": 6.2212268259300735e-09,
+          "optimizer_steps": 893,
+          "train_loss": 0.2273452375923943,
+          "train_seconds": 119.5738607999956
+        }
+      ],
+      "learning_rate": 5e-06,
+      "loss_id": "L0",
+      "model_id": "M4-B",
+      "parameter_count": 103149572,
+      "review_encoding": {
+        "pathological_word_reviews": 17,
+        "reviews": 14284,
+        "truncated_reviews": 45,
+        "truncation_rate": 0.0031503780453654437
+      },
+      "role": "exploratory_non_selected_backbone",
+      "run_id": "E01.M4-B.bamibert.lr5e-06.ep4.seed42",
+      "runtime_seconds": 472.4750004999951,
+      "saved_weights_dtype": "float32",
+      "seed": 42,
+      "tensor_count": 205,
+      "total_optimizer_steps": 3568,
+      "train_precision": "cuda_amp_fp16_with_fp32_master_weights",
+      "train_rows": 14284
+    },
+    "E01.M4-V.visobert.lr1e-05.ep2.seed42": {
+      "architecture": "M4",
+      "backbone": "visobert",
+      "backbone_hf_id": "uitnlp/visobert",
+      "backbone_licence": "research-only; public serving confirmation pending",
+      "backbone_revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+      "batch_size": 16,
+      "category_vocabulary_sha256": null,
+      "category_vocabulary_size": null,
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "description_cache_manifest_sha256": null,
+      "early_stopping": false,
+      "final_checkpoint_relative_path": "jobs/E01.M4-V.visobert.lr1e-05.ep2.seed42/checkpoints/final.safetensors",
+      "final_checkpoint_sha256": "ee6939c85a55fd0e2cdf18b8504a6802675bfe7dab02e4465e3d9d86de185317",
+      "final_epochs": 2,
+      "gradient_accumulation_steps": 1,
+      "held_out_used": false,
+      "history": [
+        {
+          "epoch": 1,
+          "lr_end": 5.561776782381486e-06,
+          "optimizer_steps": 892,
+          "train_loss": 0.45178663333368313,
+          "train_seconds": 118.27280430000246
+        },
+        {
+          "epoch": 2,
+          "lr_end": 6.2212268259300735e-09,
+          "optimizer_steps": 893,
+          "train_loss": 0.26070273713266373,
+          "train_seconds": 124.56588940000074
+        }
+      ],
+      "learning_rate": 1e-05,
+      "loss_id": "L0",
+      "model_id": "M4-V",
+      "parameter_count": 97764356,
+      "review_encoding": {
+        "pathological_word_reviews": 0,
+        "reviews": 14284,
+        "truncated_reviews": 29,
+        "truncation_rate": 0.0020302436292355085
+      },
+      "role": "exploratory_non_selected_backbone",
+      "run_id": "E01.M4-V.visobert.lr1e-05.ep2.seed42",
+      "runtime_seconds": 248.758694199998,
+      "saved_weights_dtype": "float32",
+      "seed": 42,
+      "tensor_count": 205,
+      "total_optimizer_steps": 1785,
+      "train_precision": "cuda_amp_fp16_with_fp32_master_weights",
+      "train_rows": 14284
+    },
+    "E01.M4.phobert.lr2e-05.ep2.seed13": {
+      "architecture": "M4",
+      "backbone": "phobert",
+      "backbone_hf_id": "vinai/phobert-base",
+      "backbone_licence": "MIT",
+      "backbone_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "batch_size": 16,
+      "category_vocabulary_sha256": null,
+      "category_vocabulary_size": null,
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "description_cache_manifest_sha256": null,
+      "early_stopping": false,
+      "final_checkpoint_relative_path": "jobs/E01.M4.phobert.lr2e-05.ep2.seed13/checkpoints/final.safetensors",
+      "final_checkpoint_sha256": "a97a6ad08156517187a116296d694fabda22709d43dabc280836530190407ab6",
+      "final_epochs": 2,
+      "gradient_accumulation_steps": 1,
+      "held_out_used": false,
+      "history": [
+        {
+          "epoch": 1,
+          "lr_end": 1.1173323379370414e-05,
+          "optimizer_steps": 888,
+          "train_loss": 0.4082755585639492,
+          "train_seconds": 114.02431449999858
+        },
+        {
+          "epoch": 2,
+          "lr_end": 6.221226825930073e-08,
+          "optimizer_steps": 893,
+          "train_loss": 0.24282503221523058,
+          "train_seconds": 116.25458240000444
+        }
+      ],
+      "learning_rate": 2e-05,
+      "loss_id": "L0",
+      "model_id": "M4",
+      "parameter_count": 135196676,
+      "review_encoding": {
+        "pathological_word_reviews": 2,
+        "reviews": 14284,
+        "truncated_reviews": 5,
+        "truncation_rate": 0.0003500420050406049
+      },
+      "role": "runtime_reviewguard_B_star_production_seed_42",
+      "run_id": "E01.M4.phobert.lr2e-05.ep2.seed13",
+      "runtime_seconds": 240.09987030000048,
+      "saved_weights_dtype": "float32",
+      "seed": 13,
+      "tensor_count": 205,
+      "total_optimizer_steps": 1781,
+      "train_precision": "cuda_amp_fp16_with_fp32_master_weights",
+      "train_rows": 14284
+    },
+    "E01.M4.phobert.lr2e-05.ep2.seed2026": {
+      "architecture": "M4",
+      "backbone": "phobert",
+      "backbone_hf_id": "vinai/phobert-base",
+      "backbone_licence": "MIT",
+      "backbone_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "batch_size": 16,
+      "category_vocabulary_sha256": null,
+      "category_vocabulary_size": null,
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "description_cache_manifest_sha256": null,
+      "early_stopping": false,
+      "final_checkpoint_relative_path": "jobs/E01.M4.phobert.lr2e-05.ep2.seed2026/checkpoints/final.safetensors",
+      "final_checkpoint_sha256": "0ed0a7efb3de10038c2af7f57e25db57230c559430afa2cd2f48eb0c3501bf11",
+      "final_epochs": 2,
+      "gradient_accumulation_steps": 1,
+      "held_out_used": false,
+      "history": [
+        {
+          "epoch": 1,
+          "lr_end": 1.1160880925718551e-05,
+          "optimizer_steps": 889,
+          "train_loss": 0.42471344336278966,
+          "train_seconds": 118.19619060000696
+        },
+        {
+          "epoch": 2,
+          "lr_end": 4.976981460744059e-08,
+          "optimizer_steps": 893,
+          "train_loss": 0.24672062621793303,
+          "train_seconds": 117.11006289999932
+        }
+      ],
+      "learning_rate": 2e-05,
+      "loss_id": "L0",
+      "model_id": "M4",
+      "parameter_count": 135196676,
+      "review_encoding": {
+        "pathological_word_reviews": 2,
+        "reviews": 14284,
+        "truncated_reviews": 5,
+        "truncation_rate": 0.0003500420050406049
+      },
+      "role": "runtime_reviewguard_B_star_production_seed_42",
+      "run_id": "E01.M4.phobert.lr2e-05.ep2.seed2026",
+      "runtime_seconds": 245.47490779999498,
+      "saved_weights_dtype": "float32",
+      "seed": 2026,
+      "tensor_count": 205,
+      "total_optimizer_steps": 1782,
+      "train_precision": "cuda_amp_fp16_with_fp32_master_weights",
+      "train_rows": 14284
+    },
+    "E01.M4.phobert.lr2e-05.ep2.seed42": {
+      "architecture": "M4",
+      "backbone": "phobert",
+      "backbone_hf_id": "vinai/phobert-base",
+      "backbone_licence": "MIT",
+      "backbone_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "batch_size": 16,
+      "category_vocabulary_sha256": null,
+      "category_vocabulary_size": null,
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "description_cache_manifest_sha256": null,
+      "early_stopping": false,
+      "final_checkpoint_relative_path": "jobs/E01.M4.phobert.lr2e-05.ep2.seed42/checkpoints/final.safetensors",
+      "final_checkpoint_sha256": "b0a325251fe38acc7f9db68eb0f6909ca8318983bc0eeada5941981b8dd4de8e",
+      "final_epochs": 2,
+      "gradient_accumulation_steps": 1,
+      "held_out_used": false,
+      "history": [
+        {
+          "epoch": 1,
+          "lr_end": 1.1148438472066692e-05,
+          "optimizer_steps": 890,
+          "train_loss": 0.41520470272289606,
+          "train_seconds": 107.49162509999587
+        },
+        {
+          "epoch": 2,
+          "lr_end": 3.732736095558044e-08,
+          "optimizer_steps": 893,
+          "train_loss": 0.24298098866961576,
+          "train_seconds": 112.67967219999991
+        }
+      ],
+      "learning_rate": 2e-05,
+      "loss_id": "L0",
+      "model_id": "M4",
+      "parameter_count": 135196676,
+      "review_encoding": {
+        "pathological_word_reviews": 2,
+        "reviews": 14284,
+        "truncated_reviews": 5,
+        "truncation_rate": 0.0003500420050406049
+      },
+      "role": "runtime_reviewguard_B_star_production_seed_42",
+      "run_id": "E01.M4.phobert.lr2e-05.ep2.seed42",
+      "runtime_seconds": 230.04546349999873,
+      "saved_weights_dtype": "float32",
+      "seed": 42,
+      "tensor_count": 205,
+      "total_optimizer_steps": 1783,
+      "train_precision": "cuda_amp_fp16_with_fp32_master_weights",
+      "train_rows": 14284
+    },
+    "E01.M5.phobert.lr2e-05.ep2.seed13": {
+      "architecture": "M5",
+      "backbone": "phobert",
+      "backbone_hf_id": "vinai/phobert-base",
+      "backbone_licence": "MIT",
+      "backbone_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "batch_size": 16,
+      "category_vocabulary_sha256": "6708edb566efd133d0acbe5d4ea7d59aa859a02a05146b206a27789752f18f5d",
+      "category_vocabulary_size": 12,
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "description_cache_manifest_sha256": "d51397c9bb8dd5840fb78b84459c61803f9d4029794587e74e54cccc0c0d8066",
+      "early_stopping": false,
+      "final_checkpoint_relative_path": "jobs/E01.M5.phobert.lr2e-05.ep2.seed13/checkpoints/final.safetensors",
+      "final_checkpoint_sha256": "dd31185328d8e0c7cccdc1337c6fcdfdb9bcb858dab6da1017b91c03d1ad450d",
+      "final_epochs": 2,
+      "gradient_accumulation_steps": 1,
+      "held_out_used": false,
+      "history": [
+        {
+          "epoch": 1,
+          "lr_end": 1.1148438472066692e-05,
+          "optimizer_steps": 890,
+          "train_loss": 0.4597536878687966,
+          "train_seconds": 121.63866659999621
+        },
+        {
+          "epoch": 2,
+          "lr_end": 4.976981460744059e-08,
+          "optimizer_steps": 892,
+          "train_loss": 0.2650108277986519,
+          "train_seconds": 124.62097179999546
+        }
+      ],
+      "learning_rate": 2e-05,
+      "loss_id": "L0",
+      "model_id": "M5",
+      "parameter_count": 135665828,
+      "review_encoding": {
+        "pathological_word_reviews": 2,
+        "reviews": 14284,
+        "truncated_reviews": 5,
+        "truncation_rate": 0.0003500420050406049
+      },
+      "role": "rq1_context_comparator_not_promoted_D116",
+      "run_id": "E01.M5.phobert.lr2e-05.ep2.seed13",
+      "runtime_seconds": 291.6144458999988,
+      "saved_weights_dtype": "float32",
+      "seed": 13,
+      "tensor_count": 214,
+      "total_optimizer_steps": 1782,
+      "train_precision": "cuda_amp_fp16_with_fp32_master_weights",
+      "train_rows": 14284
+    },
+    "E01.M5.phobert.lr2e-05.ep2.seed2026": {
+      "architecture": "M5",
+      "backbone": "phobert",
+      "backbone_hf_id": "vinai/phobert-base",
+      "backbone_licence": "MIT",
+      "backbone_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "batch_size": 16,
+      "category_vocabulary_sha256": "6708edb566efd133d0acbe5d4ea7d59aa859a02a05146b206a27789752f18f5d",
+      "category_vocabulary_size": 12,
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "description_cache_manifest_sha256": "d51397c9bb8dd5840fb78b84459c61803f9d4029794587e74e54cccc0c0d8066",
+      "early_stopping": false,
+      "final_checkpoint_relative_path": "jobs/E01.M5.phobert.lr2e-05.ep2.seed2026/checkpoints/final.safetensors",
+      "final_checkpoint_sha256": "02f266e1428d601e7371a6bada428b7afe44346c297c60dde55b89f48391bb13",
+      "final_epochs": 2,
+      "gradient_accumulation_steps": 1,
+      "held_out_used": false,
+      "history": [
+        {
+          "epoch": 1,
+          "lr_end": 1.1160880925718551e-05,
+          "optimizer_steps": 889,
+          "train_loss": 0.45972975786411274,
+          "train_seconds": 119.7655070999972
+        },
+        {
+          "epoch": 2,
+          "lr_end": 6.221226825930073e-08,
+          "optimizer_steps": 892,
+          "train_loss": 0.2685393371090639,
+          "train_seconds": 126.11756220000098
+        }
+      ],
+      "learning_rate": 2e-05,
+      "loss_id": "L0",
+      "model_id": "M5",
+      "parameter_count": 135665828,
+      "review_encoding": {
+        "pathological_word_reviews": 2,
+        "reviews": 14284,
+        "truncated_reviews": 5,
+        "truncation_rate": 0.0003500420050406049
+      },
+      "role": "rq1_context_comparator_not_promoted_D116",
+      "run_id": "E01.M5.phobert.lr2e-05.ep2.seed2026",
+      "runtime_seconds": 289.8999901999996,
+      "saved_weights_dtype": "float32",
+      "seed": 2026,
+      "tensor_count": 214,
+      "total_optimizer_steps": 1781,
+      "train_precision": "cuda_amp_fp16_with_fp32_master_weights",
+      "train_rows": 14284
+    },
+    "E01.M5.phobert.lr2e-05.ep2.seed42": {
+      "architecture": "M5",
+      "backbone": "phobert",
+      "backbone_hf_id": "vinai/phobert-base",
+      "backbone_licence": "MIT",
+      "backbone_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "batch_size": 16,
+      "category_vocabulary_sha256": "6708edb566efd133d0acbe5d4ea7d59aa859a02a05146b206a27789752f18f5d",
+      "category_vocabulary_size": 12,
+      "code_identity": {
+        "code_commit": "df7f9c2648b9e9a0cbe5a6dfffa5023206cdfd5b",
+        "code_dirty": false
+      },
+      "description_cache_manifest_sha256": "d51397c9bb8dd5840fb78b84459c61803f9d4029794587e74e54cccc0c0d8066",
+      "early_stopping": false,
+      "final_checkpoint_relative_path": "jobs/E01.M5.phobert.lr2e-05.ep2.seed42/checkpoints/final.safetensors",
+      "final_checkpoint_sha256": "3d7b3728dc9170480bc3874513405ead70fd3034c7cc6edb6106a728bd589cef",
+      "final_epochs": 2,
+      "gradient_accumulation_steps": 1,
+      "held_out_used": false,
+      "history": [
+        {
+          "epoch": 1,
+          "lr_end": 1.1173323379370414e-05,
+          "optimizer_steps": 888,
+          "train_loss": 0.462187920054679,
+          "train_seconds": 110.06413659999816
+        },
+        {
+          "epoch": 2,
+          "lr_end": 6.221226825930073e-08,
+          "optimizer_steps": 893,
+          "train_loss": 0.2600593721706371,
+          "train_seconds": 119.68610759999865
+        }
+      ],
+      "learning_rate": 2e-05,
+      "loss_id": "L0",
+      "model_id": "M5",
+      "parameter_count": 135665828,
+      "review_encoding": {
+        "pathological_word_reviews": 2,
+        "reviews": 14284,
+        "truncated_reviews": 5,
+        "truncation_rate": 0.0003500420050406049
+      },
+      "role": "rq1_context_comparator_not_promoted_D116",
+      "run_id": "E01.M5.phobert.lr2e-05.ep2.seed42",
+      "runtime_seconds": 238.9731582999957,
+      "saved_weights_dtype": "float32",
+      "seed": 42,
+      "tensor_count": 214,
+      "total_optimizer_steps": 1781,
+      "train_precision": "cuda_amp_fp16_with_fp32_master_weights",
+      "train_rows": 14284
+    }
+  },
+  "private_outputs": {
+    "config_sha256": "be4c8aa528f6e0c3df9f24353b2cd563eada869444d161329dffc7463030e42d",
+    "directory": "artifacts/e01 (ignored)",
+    "identity_sha256": "0ebb14b6cd0ae18085358e58a17fa684e72fdf632d390764ab96eaae3c9dd841",
+    "summary_sha256": "de0b256d79572a4cea2db8a2ddb57604ac8f3def262e907893eae2c36a784e1e"
+  },
+  "reference_hashes": {
+    "backbones_config": "f09bffe68cd4c66f7fd27c7e753cc3b0e175050b8573958de2ef81b4364c4a5a",
+    "classical_cv": "e418b708c4826b797ad38d905e60f17381c9ef00e97bfb93a7759d9f6ae236d7",
+    "d05_cache": "26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518",
+    "n03_summary": "00029689c68b34ce2f4f8a659750908f7aef1fb5f32ae2b1487c93a4487f5b41",
+    "n06_manifest": "d51397c9bb8dd5840fb78b84459c61803f9d4029794587e74e54cccc0c0d8066",
+    "n06_summary": "c2a42c50cad3762c27daaa783eefb3f5c0af1255b5fd7cff5b2c92b8b815ec33",
+    "r1_dev": "6f95a00e0883618911c4ea8344bc247eaec4a1e67436003694c9c5f06fc9b80c",
+    "rq1_cv": "efb1df6c664719f70b90d87e13d9f79bd6c90b0868f9f4e36ea95e5bb2e114e7",
+    "segmenter_config": "72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba"
+  },
+  "reused_r1_from_n09": {
+    "N09.R1.phobert.seed13": {
+      "best_epoch": 1,
+      "relative_path": "artifacts/n09/jobs/N09.R1.phobert.seed13/checkpoints/best.safetensors",
+      "sha256": "24e961019b0eb93aa5b8e729e056b4b3420fd10812d9327a3beb9adfafc79e88",
+      "verified": true
+    },
+    "N09.R1.phobert.seed2026": {
+      "best_epoch": 1,
+      "relative_path": "artifacts/n09/jobs/N09.R1.phobert.seed2026/checkpoints/best.safetensors",
+      "sha256": "1a7c126141083e0d807e022cb13550e3ad5e524b54cf81e2da1b1e01f37302fb",
+      "verified": true
+    },
+    "N09.R1.phobert.seed42": {
+      "best_epoch": 1,
+      "relative_path": "artifacts/n09/jobs/N09.R1.phobert.seed42/checkpoints/best.safetensors",
+      "sha256": "091472863edcc6b59df13da6de38c3d43fc5efd5cc34ae3930f8d728ff4ec2dc",
+      "verified": true
+    }
+  },
+  "scope": "Full-Train P_bench (14,284 rows) refit metadata, training losses, runtimes and artifact SHA-256 fingerprints only. No raw rows, row IDs, predictions, logits or weights.",
+  "task": "E01",
+  "totals": {
+    "classical_fits": 7,
+    "classical_runtime_seconds": 51.7323017000017,
+    "neural_epochs": 18,
+    "neural_fits": 8,
+    "neural_runtime_seconds": 2257.3415306999814,
+    "reused_r1_checkpoints": 3,
+    "total_runtime_hours": 0.6414093978888842,
+    "total_runtime_seconds": 2309.073832399983
+  },
+  "train_class_counts": {
+    "0": 10507,
+    "1": 211,
+    "2": 1103,
+    "3": 2463
+  },
+  "train_rows": 14284,
+  "version": "e01_refit_evidence_v1"
+}
