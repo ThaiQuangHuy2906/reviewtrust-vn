@@ -37,7 +37,8 @@ New checks use new evidence paths; they do not replace frozen reports.
 | `metrics/m1_lowercase_v1.json`, `experiments/m1_lowercase_review.md` | D-78: paired Train OOF aggregates, authored case probes and verification. No corpus examples or row-level predictions | `scripts/run_m1_lowercase.py`; [report and CMD commands](../docs/M1_LOWERCASE_EXPERIMENT_VI.md) |
 | `metrics/m1_lowercase_bootstrap_v1.json` | Exploratory B-minus-A percentile intervals from existing OOF, paired by product group. No model refit | `scripts/analyze_m1_lowercase.py`; D-78 |
 | `metrics/m1_case_position_v1.json`, `experiments/m1_case_position_review.md`, `experiments/m1_case_position_validation.json` | D-79: A/B/C Train OOF aggregates, mixed-case stress, C-minus-B cluster intervals and local verification. Private arrays stay ignored | `scripts/run_m1_case_position.py`; [shareable report](../docs/reports/M1_CASE_REPORT_VI.md) |
-| `freeze.md` (planned) | Design-freeze record (ML_SPEC §9) and its commit/tag | ROADMAP N11 |
+| [`g2a/`](g2a/README.md), `metrics/insight_evidence_dev_20261208.json` | Local product-report checks, I2 timing and UIT Dev evidence metrics | G2a work on Minh's feature branch |
+| [`freeze.md`](freeze.md) | G2a checklist. The main commit and tag are pending | ROADMAP N20. ROADMAP N11 records the later design freeze |
 | [`release.md`](release.md), `b11/` | B05 manual local acceptance, passing B11 Linux container checks and public Azure deployment under D-93 and passing real-model HTTP checks. Final G5 release measurements remain pending | ROADMAP B05/B11; R05 later |
 
 Archived: the file is in the Git tag `archive/pre-rollback-e13f25d` (cleanup of 2026-10-26 in `decisions.md`). It is not in the active tree.

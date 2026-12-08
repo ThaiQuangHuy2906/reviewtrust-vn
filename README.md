@@ -2,6 +2,7 @@
 
 > **Mới vào dự án:** đọc [hướng dẫn tiếng Việt](docs/PROJECT_GUIDE_VI.md).
 > Xem [trạng thái và bằng chứng hiện hành](docs/PROJECT_STATUS.md) trước khi chọn việc tiếp theo.
+> Chạy bản thử báo cáo sản phẩm và thí nghiệm G2a theo [hướng dẫn máy Minh](docs/G2A_MINH_VI.md).
 
 **Team:** Thái Quang Huy (24127177), Nguyễn Văn Minh (24127205) — 24KHMT2, FIT-HCMUS.
 **Instructor:** TS. Bùi Tiến Lên. **Repository:** `reviewtrust-vn`; package `reviewtrust`.

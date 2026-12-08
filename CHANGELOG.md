@@ -4,6 +4,9 @@
 
 - Added the I2 Train/Dev screen runner and tests for the registered Dev selection rule (N13).
   The timing and screen results are tracked separately from the implementation.
+- Added the product-report rules, endpoint and trial dashboard (B09 and B10).
+- Added end-to-end policy tests, evidence evaluation and Dev decision tools (B12, N14, N15 and N19).
+- Added the G2a runbook, local evidence and freeze checklist. Documented the pending A04 files, I2 results and shared approval.
 
 ## Unreleased — 2026-12-07 (N18 answers)
 

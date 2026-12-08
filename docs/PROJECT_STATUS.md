@@ -1,6 +1,6 @@
 # Trạng thái triển khai VietTrust
 
-**Hợp đồng:** 4.2.0 · **Đối chiếu:** 07/12/2026 · **Bàn giao Git:** mục 2.
+**Hợp đồng:** 4.2.0 · **Đối chiếu:** 08/12/2026 · **Bàn giao Git:** mục 2.
 
 Ngày 21/11, Huy báo nhóm đã nghiệm thu G1. N03 đã chạy đủ 39 fit trên laptop và
 chọn **B\* = PhoBERT-base, learning rate 2e-5, `SD_L0` = 0,011028** (D-101).
@@ -71,11 +71,11 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 | Việc | Người phụ trách | Điều kiện hoặc bước tiếp |
 |---|---|---|
 | G0 | Huy + Minh | **Đã nghiệm thu 21/11 (D-103).** Minh xác nhận trong chat nhóm; [bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) |
-| B11 và G1 | Minh; Huy + Minh nghiệm thu | Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; web Azure và `/readyz` trả 200 cùng ngày (D-101). Xác nhận riêng của Minh chưa lưu trong repo. Theo dõi tín dụng Azure theo [hồ sơ thử](../reproducibility/release.md) |
+| B11 và G1 | Minh; Huy + Minh nghiệm thu | Nhóm nghiệm thu G1 ngày 21/11 (D-101, D-103). Web Azure và `/readyz` trả 200 cùng ngày. Theo dõi tín dụng Azure theo [hồ sơ thử](../reproducibility/release.md) |
 | N10 | Huy + Minh | Đầu vào CV của ML_SPEC §7.4 đã có trong [số tổng hợp N07](../reproducibility/metrics/rq1_cv.json). So với M4, mức tăng macro-F1 trung bình ba seed của M5 là +0,0038 (`cv3_row`) và −0,0093 (`gcv3_product`), cả hai dưới ngưỡng 0,01. Nếu tính trên dự đoán trung bình hai hoặc ba seed, mức tăng trên `gcv3_product` là +0,0030 và −0,0086, cũng dưới 0,01. F1 SPAM-2 trên `gcv3_product` giảm 0,0331, vượt giới hạn 0,03 của điều kiện thứ hai. Còn lại: đo latency CPU p95 và bộ nhớ (cần I2 của Minh); Huy và Minh ghi quyết định vào `decisions.md` |
 | N18 | Huy | **Hoàn thành local 07/12 (D-111).** Huy xác nhận đã kiểm tay đủ 200 cặp gốc và biến đổi trước khi chốt đáp án. Huy đồng ý chung với 199 đề xuất `no` trong chat và chọn riêng `no` cho mục AI đánh dấu xem kỹ. Cả bốn phép đạt 50/50 mục Train và cấu hình `frozen`. Mẫu được tạo ngày 05/12 trong `artifacts/n18/`, loại VietTrust-Eval và VietTrust-Anchor. Mẫu lặp ký tự chỉ có `NO-SPAM`. Toàn bộ mẫu không có `SPAM-1`. Huy giữ cả 25 mục teencode theo D-109. [Bằng chứng tổng hợp](../reproducibility/metrics/robustness_spot_check.json) |
 | Trọng số N05 và N07 | Huy | Giữ ba mô hình fold seed 42 `gcv3_product` của M4 (`artifacts/n05/jobs/`) và M5 (`artifacts/n07/jobs/`) tới hết sự kiện Test (ML_SPEC §17.2, §17.7). Huy là người gán nhãn A05: không mở tệp dự đoán theo dòng trong `artifacts/n05/`, `artifacts/n07/` và `artifacts/n17/` trước khi A05 và A06 xong |
-| G2a: B09, B10, B12, N13, N14, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Chưa có bằng chứng xong ngày 05/12. D-104 giữ đủ phạm vi; hạn 27/11 và 05/12 của D-104 được thay bằng thứ tự gate (D-106). A05 xong trước sự kiện Test. B12 chờ `route_v1`/`aggregate_v1` của B09 |
+| G2a: B09, B10, B12, N13, N14, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Nhánh local của Minh có B09 qua 19 fixture, B10 qua smoke M1 + I0 thật và B12 có test dữ liệu giả. N13 đã đo timing CUDA và bắt đầu screen. N14 có bảng IB/I0. I1 có một trường hợp bằng điểm ở hai offset và cần quy tắc xử lý. N15 và N19 còn chờ bộ A04 adjudicated trên máy Minh. N19 có resource nháp đã kiểm nguồn Train. Xem [hồ sơ local 08/12](../reproducibility/g2a/README.md) và [hồ sơ freeze](../reproducibility/freeze.md). D-104 giữ đủ phạm vi. A05 bắt đầu sau tag và xong trước sự kiện Test |
 | B06 | Huy + Minh | **Đã nộp (D-105).** Data report `02-data-report.pdf` nộp Moodle 15/11/2026 16:54, đúng hạn; chưa chấm điểm |
 | N12 | Huy + Minh | Huy xác nhận môn học còn yêu cầu nộp báo cáo tiến độ 2 riêng hay đã gộp vào lần nộp cuối kỳ (D-106) |
 | Các việc sau G2a | Theo ROADMAP | Thực hiện theo thứ tự gate ở [checklist nộp bài](submission_checklist.md); nộp trước 12/12/2026 21:30 |

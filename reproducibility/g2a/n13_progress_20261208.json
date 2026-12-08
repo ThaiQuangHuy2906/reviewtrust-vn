@@ -1,0 +1,41 @@
+{
+  "snapshot_at": "2026-12-08T14:23:56+07:00",
+  "code_commit": "7bbd2529c26ae084267d82dda67ac9bf544a2da6",
+  "code_dirty": false,
+  "planned_fits": 11,
+  "completed_fits_at_snapshot": 1,
+  "source_partition": "UIT-ViSD4SA official Train/Dev",
+  "timing_sha256": "2f565d9c20f37836b533969a78342357268423c9e26512066157103d3d81e9e3",
+  "timing": {
+    "device": "cuda",
+    "effective_batch_size": 16,
+    "epoch_seconds": 67.90692619999754,
+    "fit_rows": 7785,
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "optimizer_steps": 487,
+    "setup_and_checkpoint_seconds": 20.221759800013388,
+    "stop_rows": 1112,
+    "stop_seconds": 3.2767383999889717,
+    "task": "insight",
+    "train_seconds": 64.63018780000857
+  },
+  "completed_jobs": [
+    {
+      "run_id": "i2-phobert-0-s42",
+      "backbone": "phobert",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "learning_rate": 2e-05,
+      "seed": 42,
+      "best_epoch": 10,
+      "best_dev_bce": 0.11564967037676621,
+      "pair_micro_f1_by_threshold": {
+        "0.3": 0.8043276661514683,
+        "0.4": 0.8077726031797013,
+        "0.5": 0.8009297692179976
+      },
+      "runtime_seconds": 683.5052918000147,
+      "weights_sha256": "42e062f7980734c5c53a11b3f307cb82afb598ac7c6604b8d256ad03dcb9112b"
+    }
+  ],
+  "selection": "pending"
+}

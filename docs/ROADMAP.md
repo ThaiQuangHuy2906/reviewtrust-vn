@@ -101,6 +101,9 @@ Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PR
 
 ## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a; D-104 giữ đủ phạm vi)
 
+[Hồ sơ G2a ngày 08/12](../reproducibility/g2a/README.md) ghi kiểm local trên
+nhánh Minh, các phép đo còn chờ và bước tiếp theo của mỗi việc.
+
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | B09 | `src/reviewtrust/aggregation/`: `routing_v1`, `relevance_v1` (MatchGate), `aggregate_v1`, cảnh báo báo cáo; test fixture G1–G14, A1–A5 và bất biến (SYSTEM_SPEC §4) | SV2 | TT (MatchGate: MT) | Test xanh |

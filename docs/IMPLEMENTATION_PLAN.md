@@ -7,8 +7,9 @@
 [ROADMAP](ROADMAP.md) giữ phân công và điều kiện xong; mục 9.2 giữ thứ tự việc theo người. Hạn nộp duy nhất và danh sách việc còn lại nằm ở [checklist nộp bài](submission_checklist.md) (D-106).
 [Hướng dẫn Week 7](WEEK7_HUY_VI.md) ghi cách dùng D07/N03 hiện có.
 Các bước bên dưới mô tả phạm vi triển khai, không chứng minh task đã hoàn thành.
+[Runbook G2a của Minh](G2A_MINH_VI.md) giữ lệnh thực chạy, cách tiếp tục I2 và cách kiểm demo.
 
-B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 có merge PR #94 trong checkout. Minh đã xác nhận QA B05 local; B11 có build/run Docker Linux qua smoke model thật. Azure Container Apps đã deploy theo D-93; HTTP/model thật qua theo [hồ sơ thử](../reproducibility/release.md). Xác nhận nộp B06 còn chờ. Giao thức khoa học giữ nguyên.
+B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 có merge PR #94 trong checkout. Minh đã xác nhận QA B05 local; B11 có build/run Docker Linux qua smoke model thật. Azure Container Apps đã deploy theo D-93; HTTP/model thật qua theo [hồ sơ thử](../reproducibility/release.md). Huy đã nộp B06 ngày 15/11 theo D-105.
 
 [README Data report](reports/data_report/README.md) giữ bảng đối chiếu đề
 `docs/course/ml-data.pdf`, truy vết bằng chứng, lệnh tạo thống kê Train và lệnh biên dịch báo cáo tiếng Anh. Không dùng lệnh

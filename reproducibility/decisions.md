@@ -1122,3 +1122,18 @@ A changed suggestion is an explicit AI `yes` or `no` that differs from Huy's ans
 | `teencode` | 50 | 0 | 0 | 50 | 0 | 0 |
 | `repeated_characters` | 50 | 0 | 0 | 50 | 0 | 0 |
 | `spacing_punctuation` | 50 | 0 | 0 | 50 | 0 | 0 |
+
+### G2a open items — 2026-12-08
+
+- N15 and N19 require the three private files in the A04 adjudication receipt.
+  The local SV2 exports have a different provenance. The Dev command stops
+  before it uses labels if an adjudicated file is missing.
+- B10 uses the approved trial pair M1 + I0. The N19 type list is a draft.
+  The trial shows `CONTEXT_NOT_CHECKED` until a reviewed list and policy are
+  available.
+- ML_SPEC §16.4 gives the highest clause score as the rule. It gives no
+  choice between clauses with the same maximum at different offsets. The
+  evidence command reports this condition and leaves that model's rate
+  pending when it occurs. I1 has one such review on UIT Dev. Minh and Huy
+  own the clarification.
+- N20 stays open. See the [local record](g2a/README.md).

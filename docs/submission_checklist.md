@@ -37,6 +37,9 @@ Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](D
 
 ### 2.1 G2a — chốt quy tắc và ReviewInsight (tag `insight-freeze`)
 
+Xem [bằng chứng local của Minh](../reproducibility/g2a/README.md) và
+[hồ sơ freeze](../reproducibility/freeze.md) để đối chiếu các ô còn mở.
+
 - [ ] B09 — định tuyến, MatchGate, tổng hợp; test fixture xanh · Minh · TT (MatchGate: MT)
 - [ ] B10 — `/api/v1/product/analyze` và trang Phân tích sản phẩm bản đầu · Minh · TT
 - [ ] B12 — code đánh giá end-to-end, test trên dữ liệu giả · Huy + Minh · TT (MatchGate: MT)
