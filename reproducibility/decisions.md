@@ -1316,3 +1316,21 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
   - `no_copy_signal`: đặt `copy_containment` bằng 0; giữ cửa sổ mô tả và nhánh danh mục.
 - Bằng chứng tổng hợp của hai đầu việc lưu tại [r1_dev.json](metrics/r1_dev.json) và [context_probe.json](metrics/context_probe.json). Không có dữ liệu thô, định danh dòng hay dự đoán theo dòng trong Git; không thay đổi lựa chọn mô hình hay trạng thái gate.
 
+### D-116 — Quyết định N10: chọn ReviewGuard runtime là M4 + I2, không promote M5
+
+- Ngày 09/12/2026, Huy chốt quyết định N10 theo quy tắc [ML_SPEC §7.4](../docs/ML_SPEC.md#74-m5-promotion-to-runtime) dựa trên bằng chứng CV đã khóa ([rq1_cv.json](metrics/rq1_cv.json)) và phép đo ngân sách CPU Linux 2 vCPU / 4 GiB của Minh ([insight_runtime_cpu_d113_20261208.json](metrics/insight_runtime_cpu_d113_20261208.json)).
+- **Kiểm tra hai điều kiện CV trước Dev (`ML_SPEC §7.4`):**
+  - Chênh lệch macro-F1 OOF gộp trung bình ba seed (`M5 − M4`): `+0,0038` (`+0,003788`) trên `cv3_row` và `−0,0093` (`−0,009322`) trên `gcv3_product`; cả hai đều dưới ngưỡng bắt buộc `+0,01` (**không đạt**).
+  - Biến thiên F1 lớp hiếm: trên `cv3_row`, `SPAM-1` `−0,0009` và `SPAM-2` `+0,0187`; trên `gcv3_product`, `SPAM-1` `+0,0025` nhưng `SPAM-2` giảm **`−0,0331`** (`−0,033093`), vượt giới hạn tối đa `−0,03` (**không đạt**).
+- **Kiểm tra độ trễ CPU và bộ nhớ (`SYSTEM_SPEC §7`):** phép đo độc lập trên container Linux 2 vCPU / 4,0 GiB (`torch==2.15.0+cpu`, `torch_threads=2`, `fp32`, áp dụng D-113, 2 warmup + 20 lượt đo × 50 review tự viết/lượt, dùng M4 fold 0 seed 42 trước calibration + I2 seed 42) đạt `p50 = 13,07 giây` và **`p95 = 13,60 giây <= 20 giây`**. Phép đo bộ nhớ khi nạp đồng thời cả bốn encoder (`m4`, `m5_review`, `m5_description`, `i2`) đạt **`peak_rss_gib = 2,73 GiB <= 3,6 GiB`**. Tổ hợp runtime hai encoder (`M4 + I2`) nằm trọn trong ngân sách và sẽ được đo kiểm cuối cùng trên bundle phát hành G5 ở R05.
+- **Quyết định đóng băng:**
+  - **Không promote M5** vào bundle ứng dụng; **ReviewGuard runtime là M4** trên `B* = vinai/phobert-base` (MIT, revision `01daacda68afe13d83023d16ec647239e344a1e6`, loss `L0`, `lr = 2e-5`, `final_epochs = 2`, production seed `42`), kết hợp **ReviewInsight runtime là I2** (`vinai/phobert-base`, MIT, seed `42`, đã chốt ở N15/G2a).
+  - **M5 vẫn nằm trong Test registry (`ML_SPEC §10.1`)** với đủ 3 seed (`42, 13, 2026`, `lr = 2e-5`, `final_epochs = 2`) và calibration seed 42 ở E02 để trả lời RQ1 trên Test (E03, E04).
+  - **Mô hình dự phòng giấy phép (`DATA_SPEC §11`):** không cần, vì `B* = vinai/phobert-base` mang giấy phép MIT.
+  - **End-to-end E08 (`ML_SPEC §17.2`):** dùng bộ logit OOF `gcv3_product` seed 42 của **M4** đã lưu riêng tư ở N17 ([eval_oof.json](metrics/eval_oof.json)), áp nhiệt độ `T` của M4 sau E02.
+
+### D-117 — Chốt N12 theo đề `docs/course/ml-model.pdf` và hạn nộp Moodle `12/12/2026 23:30`
+
+- Ngày 09/12/2026, Huy cung cấp đề môn học chính thức [docs/course/ml-model.pdf](../docs/course/ml-model.pdf) (SHA-256 `68939a1618c3a4263300f13d08cda9001a7c4bfdae1abc476a3ff2c21ca39a53`, 101.440 byte) cùng xác nhận từ trang nộp bài Moodle (`Model report`, tệp `02-model-report.pdf`, mở ngày 04/12/2026, **hạn nộp chính thức Thứ Bảy 12/12/2026 23:30** giờ Việt Nam).
+- **Giải quyết câu hỏi mở N12 của D-106:** đề `ml-model.pdf` ("Báo cáo về mô hình") yêu cầu biểu đồ Learning Curves (Train/Validation theo epoch), **đánh giá trên tập Test (Accuracy, Precision, Recall, F1-Score, Confusion Matrix)**, phân tích Overfitting/Underfitting giữa Train và Test và phân tích lỗi. Vì nội dung này đòi hỏi kết quả Test sau G3–G4 và trùng thời điểm nộp cuối kỳ, môn học **không có báo cáo tiến độ 2 tách riêng trước G2 (không có số Test)**.
+- **Kế hoạch triển khai:** đóng câu hỏi xác nhận N12 tại G2; soạn và nộp `02-model-report.pdf` sau sự kiện Test (E03–E06) trong khối hoàn thiện báo cáo và nộp cuối kỳ (W01/W04). Ghi nhận hạn cứng Moodle là **`12/12/2026 23:30`** và giữ mốc hoàn tất nội bộ trước **`21:30`** làm đệm an toàn 2 giờ.

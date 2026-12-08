@@ -1,8 +1,7 @@
 # Checklist nộp bài VietTrust
 
-**Hạn nộp duy nhất: 12/12/2026 21:30.** Đây là lần nộp cuối kỳ, gồm đủ năm sản phẩm
-của đề môn học. Huy báo hạn này ngày 05/12/2026 (D-106). Dự án không còn hạn theo
-tuần: nhóm làm lúc nào cũng được, miễn là đủ, đúng quy tắc và nộp trước hạn này.
+**Hạn nộp chính thức trên Moodle: 12/12/2026 23:30** (mục tiêu hoàn tất nội bộ: **21:30**; D-106, D-117). Đây là lần nộp cuối kỳ, gồm báo cáo mô hình `02-model-report.pdf` ([ml-model.pdf](course/ml-model.pdf)) và đủ năm sản phẩm
+của đề môn học. Dự án không còn hạn theo tuần: nhóm làm lúc nào cũng được, miễn là đủ, đúng quy tắc và nộp trước hạn này.
 
 ## Cách dùng
 
@@ -27,7 +26,7 @@ tuần: nhóm làm lúc nào cũng được, miễn là đủ, đúng quy tắc 
 
 Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](DELIVERABLES.md#1-năm-sản-phẩm-bắt-buộc).
 
-- [ ] **Báo cáo đồ án (PDF).** Đủ bảy bước của đề, mọi số lấy từ kết quả đã lưu. Cần: W01, và các bảng kết quả từ E03–E09.
+- [ ] **Báo cáo đồ án (PDF) và Model report (`02-model-report.pdf`).** Đủ bảy bước của đề cùng cấu trúc [ml-model.pdf](course/ml-model.pdf) (Learning Curves, kết quả Test, Confusion Matrix, phân tích lỗi), mọi số lấy từ kết quả đã lưu. Cần: W01, và các bảng kết quả từ E03–E09.
 - [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
 - [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
 - [ ] **Slide bảo vệ (PDF và PPTX).** Cần: W02.
@@ -53,9 +52,9 @@ Chỉ sau tag `insight-freeze` (**đã mở khóa**):
 
 - [ ] A05 — gán nhãn tập test VietTrust-Eval và VietTrust-Swap, hai người độc lập, tính κ, thống nhất · Huy + Minh · TT (khớp sản phẩm: MT)
 
-### 2.2 G2 — chốt thiết kế ReviewGuard (tag `design-freeze`)
+### 2.2 G2 — chốt thiết kế ReviewGuard (tag `design-freeze`, đã chốt 09/12)
 
-Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên làm song song với G2a được.
+Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên đã hoàn tất song song với G2a.
 
 - [x] N05 — M4 trên `gcv3_product`, ba seed; giữ trọng số fold seed 42 cho N17 · Huy · TT (xong 05/12, [số tổng hợp](../reproducibility/metrics/m4_group_cv.json))
 - [x] N06 — cache cửa sổ mô tả · Huy · TT (xong 05/12, [số tổng hợp](../reproducibility/metrics/description_cache.json))
@@ -65,15 +64,13 @@ Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên làm song so
 - [x] N18 — bốn phép biến đổi robustness, đóng băng cấu hình · Huy · MT (PR #153 `08df315`, [bằng chứng](../reproducibility/metrics/robustness_spot_check.json))
 - [x] N09 — R1 theo công thức tác giả · Huy · MR (PR #156 `133a5d4`, [số tổng hợp](../reproducibility/metrics/r1_dev.json))
 - [x] N16 — probe độ nhạy ngữ cảnh của M5 và ba đối chứng M5 còn lại · Huy · MR (PR #156 `133a5d4`, [bảng chẩn đoán](../reproducibility/metrics/context_probe.json))
-- [ ] N10 — quyết định promote M5; đo latency và bộ nhớ · Huy + Minh · TT
-- [ ] N11 — tạo tag `design-freeze` theo [IMPLEMENTATION_PLAN §6.2](IMPLEMENTATION_PLAN.md#62-chốt-g2-design-freeze--việc-n11) · Huy + Minh · TT
+- [x] N10 — quyết định promote M5; đo latency và bộ nhớ · Huy + Minh · TT (09/12, [D-116](../reproducibility/decisions.md#d-116--quyết-định-n10-chọn-reviewguard-runtime-là-m4--i2-không-promote-m5): chọn **M4 + I2**, không promote M5)
+- [x] N11 — tạo tag `design-freeze` theo [IMPLEMENTATION_PLAN §6.2](IMPLEMENTATION_PLAN.md#62-chốt-g2-design-freeze--việc-n11) · Huy + Minh · TT (09/12, [hồ sơ freeze](../reproducibility/freeze.md))
+- [x] N12 — xác nhận báo cáo tiến độ 2 · Huy + Minh · TT (09/12, [D-117](../reproducibility/decisions.md#d-117--chốt-n12-theo-đề-docscourseml-modelpdf-và-hạn-nộp-moodle-12122026-2330): không có báo cáo tiến độ 2 riêng trước G2; `02-model-report.pdf` theo [ml-model.pdf](course/ml-model.pdf) làm sau Test trước `12/12/2026 23:30`)
 
-Chỉ sau tag `design-freeze`:
+Chỉ sau tag `design-freeze` (**đã mở khóa**):
 
 - [ ] A06 — gán nhãn spam VietTrust-Live cùng VietTrust-Anchor · Huy + Minh · MT
-
-**Cần Huy xác nhận:** N12 (báo cáo tiến độ 2) còn phải nộp riêng lên Moodle hay đã gộp
-vào lần nộp cuối kỳ. Chưa có bằng chứng cho câu trả lời nào.
 
 ### 2.3 G3–G4 — hiệu chỉnh và sự kiện Test duy nhất
 
@@ -105,7 +102,7 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 - [ ] W01 — báo cáo cuối · Huy + Minh · TT
 - [ ] W02 — slide · Huy + Minh · TT
 - [ ] W03 — tập demo và câu hỏi phản biện · Huy + Minh · TT
-- [ ] W04 — đóng gói và nộp năm sản phẩm trước 12/12/2026 21:30 · Huy + Minh · TT
+- [ ] W04 — đóng gói và nộp `02-model-report.pdf` cùng năm sản phẩm trước hạn Moodle 12/12/2026 23:30 (mục tiêu nội bộ 21:30) · Huy + Minh · TT
 
 ## 3. Không được bỏ để kịp hạn
 
@@ -142,5 +139,5 @@ Các quy tắc dưới đây giữ nguyên dù thiếu thời gian ([AGENTS.md](
 - [ ] Hash của bundle mô hình khớp `card.json` và bảng Test trong báo cáo.
 - [ ] URL mở được từ một mạng khác; `/readyz` trả 200; `bundle_id` ở chân trang khớp báo cáo.
 - [ ] PDF báo cáo và slide mở được; không còn chữ "TBD" hoặc số chưa có nguồn.
-- [ ] Trang nộp bài trên Moodle hiện trạng thái đã nộp trước 12/12/2026 21:30.
+- [ ] Trang nộp bài trên Moodle hiện trạng thái đã nộp trước 12/12/2026 23:30 (mục tiêu nội bộ 21:30).
 - [ ] Ghi ngày giờ nộp và tên file vào decisions.md và PROJECT_STATUS.
