@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-08",
+  "checked_commit": "5a93d6a3c8830315812525c5beb01f317c3a4849",
+  "checked_branch": "feature/g2a-product-report",
+  "code_dirty": false,
+  "checks": {
+    "ruff check .": {"exit_code": 0},
+    "mypy src": {"exit_code": 0, "source_files": 102},
+    "pytest -q": {"exit_code": 0, "passed": 734, "warnings": 1, "seconds": 252.22},
+    "python -I scripts/validate_docs.py .": {"exit_code": 0, "passed": 1188},
+    "node --test tests/web/contract.test.mjs tests/web/controller.test.mjs tests/web/product.test.mjs": {
+      "exit_code": 0, "passed": 14, "failed": 0, "skipped": 0
+    },
+    "diff_check": {"exit_code": 0},
+    "private_path_audit": {"private_files_in_diff": 0}
+  },
+  "environment_notes": [
+    "Pytest reported a nonfatal Windows access violation during PyJNIus initialization and completed with exit code 0.",
+    "The in-app browser connector had no available browser. The product web tests used a DOM double."
+  ],
+  "real_bundle_smoke": {
+    "bundle_id": "e5ca048cedfb",
+    "guard_model_id": "M1_experimental",
+    "insight_model_id": "I0",
+    "readiness_http": 200,
+    "dashboard_http": 200,
+    "product_api_http": 200,
+    "authored_reviews": 8,
+    "strengths": 2,
+    "weaknesses": 1,
+    "evidence_items": 6,
+    "timing_ms": 69
+  },
+  "n13_at_validation": {"completed_fits": 2, "registered_fits": 11, "selection": "pending"},
+  "github": {"main_commit": "348ec4e78f3a599009082811aa0749c5cbc902a5", "branch_pushed": false},
+  "group_acceptance": "pending",
+  "freeze_status": "NOT READY"
+}

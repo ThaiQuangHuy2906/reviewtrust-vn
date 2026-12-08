@@ -39,8 +39,9 @@ $env:VIETTRUST_DATA = (Resolve-Path ../../data).Path
 ../../.venv-gpu/Scripts/python.exe scripts/run_i2_screen.py --execute --device cuda
 ```
 
-Nếu worktree đã có đúng commit và tệp số đo timing, chạy lại riêng lệnh
-`--execute` tại đó để tiếp tục. Giữ cùng môi trường, thư mục và dữ liệu.
+Nếu tiến trình trước đã dừng và worktree có đúng commit cùng tệp số đo timing,
+chạy lại riêng lệnh `--execute` tại đó để tiếp tục. Giữ cùng môi trường,
+thư mục và dữ liệu.
 Runner kiểm danh tính, bỏ qua lượt đã hoàn thành sau khi kiểm hash, rồi tải
 checkpoint của lượt dở. Thêm `--local-files-only` nếu đã có đủ ba backbone
 đúng revision trong cache. Nếu chạy trên máy khác, dùng output riêng cho phép

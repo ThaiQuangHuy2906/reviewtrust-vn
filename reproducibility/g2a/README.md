@@ -3,6 +3,7 @@
 Ngày 08/12/2026. Worktree triển khai `feature/g2a-product-report` bắt đầu từ
 `348ec4e`. Worktree thí nghiệm I2 tại `artifacts/i2-worktree` dùng commit
 `7bbd252`. [Runbook](../../docs/G2A_MINH_VI.md) giữ lệnh chạy và cách tiếp tục.
+[Hồ sơ QA](validation_20261208.json) ghi kiểm local trên commit sạch.
 
 | Việc | Bằng chứng local | Còn chờ |
 |---|---|---|
@@ -17,9 +18,10 @@ Ngày 08/12/2026. Worktree triển khai `feature/g2a-product-report` bắt đầ
 
 Timing I2 ở `artifacts/i2-worktree/artifacts/i2_screen_v1/timing/i2-phobert-0-s42/result.json`
 có SHA-256 `2f565d9c20f37836b533969a78342357268423c9e26512066157103d3d81e9e3`.
-Lượt đo timing không tham gia lựa chọn N13. Chương trình giữ logit, trọng số
-và mã dòng trong thư mục riêng. Hợp đồng chưa chọn giữa hai mệnh đề khác nhau
-cùng điểm. Nếu gặp trường hợp đó, phần evidence của mô hình chờ xác nhận.
+Lượt đo timing nằm ngoài phép chọn N13. Runner của lượt screen hiện giữ xác
+suất sigmoid, trọng số và mã dòng trong thư mục riêng. Phần xuất logit gốc
+còn chờ. Hợp đồng chưa chọn giữa hai mệnh đề cùng điểm ở các offset khác nhau.
+Nếu gặp trường hợp đó, phần evidence của mô hình chờ xác nhận.
 
 Minh gửi `A04.zip` ngày 08/12. SHA-256 trùng gói SV2 trong
 `data/annotations/handoff/`. Gói có ba tệp nhãn Dev của SV2. Bộ adjudicated
