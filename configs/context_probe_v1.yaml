@@ -1,0 +1,25 @@
+version: context_probe_v1
+backbone: phobert
+loss: L0
+learning_rate: 0.00002
+control_manifest: cv3_row
+control_seed: 42
+controls: [category_only, description_only, no_copy_signal]
+probe_manifest: gcv3_product
+probe_seed: 42
+probe_swap_seed: 42
+bootstrap_replicates: 2000
+bootstrap_seed: 2026
+row_reference_dir: artifacts/week7/n03
+row_reference_summary_sha256: 00029689c68b34ce2f4f8a659750908f7aef1fb5f32ae2b1487c93a4487f5b41
+description_cache_dir: artifacts/n06
+description_cache_summary_sha256: c2a42c50cad3762c27daaa783eefb3f5c0af1255b5fd7cff5b2c92b8b815ec33
+context_cv_dir: artifacts/n07
+context_cv_summary_sha256: 031d80cde3455b0803d3ce3836ed151eafbdf2899e1d5cb529349a0acc82092e
+max_epochs: 10
+batch_size: 16
+gradient_accumulation_steps: 1
+device: cuda
+backbones_config: configs/backbones.yaml
+segmenter_config: configs/text/segmenter.yaml
+local_files_only: false

@@ -1,0 +1,21 @@
+version: r1_reproduction_v1
+backbone: phobert
+input_column: clean_tokenized_comment
+max_length: 100
+padding: max_length
+truncation: true
+dropout: 0.3
+batch_size: 16
+learning_rate: 0.00002
+weight_decay: 0.01
+max_epochs: 20
+warmup_ratio: 0.0
+grad_clip_norm: 1.0
+class_weight: balanced
+early_stopping_patience: 3
+early_stopping_metric: dev_weighted_loss
+seeds: [42, 13, 2026]
+precision: fp32
+device: cuda
+backbones_config: configs/backbones.yaml
+local_files_only: false

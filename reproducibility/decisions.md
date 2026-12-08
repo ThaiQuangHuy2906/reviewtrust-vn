@@ -1302,3 +1302,17 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
   chỉ đọc review. Lý do chọn ReviewGuard và kết quả kiểm tra khớp sản phẩm
   là hai cảnh báo riêng.
 - Hai bản sửa kiểm bằng dữ liệu tự viết trước N20.
+
+### D-115 — Quy cách thực thi N09 (R1) và N16 (probe cùng ba đối chứng M5)
+
+- Ngày 08/12/2026, Huy chốt giữ đủ toàn bộ issue mức Mở rộng (N09, N16 ở G2 và R10 ở G5), không cắt đầu việc trước G2.
+- **N09 (R1, ML_SPEC §4.4):** dùng `vinai/phobert-base` ở revision đã ghim (`01daacda68afe13d83023d16ec647239e344a1e6`) với tokenizer chậm (`use_fast=False`), đầu vào `clean_tokenized_comment`, đệm tĩnh `max_length=100`, cắt phần vượt, batch 16 xáo trộn, `pooler_output → Dropout(0.3) → Linear(768, 4)`, `fp32`, `CrossEntropyLoss` có trọng số cân bằng tính từ Train (`N / (4·n_k)`), lịch tuyến tính không warmup trong 20 epoch, cắt chuẩn gradient 1,0 và ba seed `{42, 13, 2026}`.
+  - Vì `transformers.AdamW` trong notebook tác giả (`transformers==4.27.3`) đã bị gỡ ở bản ghim `transformers==5.5.0`, N09 dùng `torch.optim.AdamW(lr=2e-5)` với `weight_decay=0.01` mặc định của PyTorch và ghi rõ phiên bản thư viện cùng khác biệt này trong [r1_dev.json](metrics/r1_dev.json).
+  - Early stopping dùng patience 3 trên weighted Dev loss tính chính xác trên toàn tập Dev (`sum(w_y · nll) / sum(w_y)`), khôi phục checkpoint có weighted Dev loss thấp nhất (`best.safetensors`, lưu riêng tư kèm SHA-256 cho E03) theo ML_SPEC §4.4. R1 chỉ phục vụ nghiên cứu (AGENTS quy tắc 11), không chạm tập Test và không ảnh hưởng quyết định thiết kế.
+- **N16 Phần A (probe độ nhạy ngữ cảnh M5, ML_SPEC §17.5):** lập danh sách 1.684 sản phẩm Train duy nhất sắp theo `product_key` (kiểm nhận 0 sản phẩm có nhiều danh mục hoặc nhiều mô tả đã chuẩn hóa). Duyệt 10.507 dòng gold `NO-SPAM` của Train theo thứ tự tệp với một bộ sinh `numpy.random.default_rng(42)`; mỗi dòng chọn đều một sản phẩm thay thế có **cả** `product_category` khác và `product_group` khác, tính lại `copy_containment` theo mô tả thay thế, ánh xạ danh mục bằng từ vựng fold của phần fitting, và suy luận `fp32` (không autocast) bằng đúng ba checkpoint `gcv3_product` seed 42 đã giữ của N07 cùng cache mô tả N06. Số liệu chưa áp nhiệt độ (`T = 1`) và chỉ mang tính chẩn đoán.
+- **N16 Phần B (ba đối chứng M5 còn lại, ML_SPEC §7.5):** bổ sung tham số tùy chọn `context_mode` trên `M5Model` (mặc định `"full"` giữ nguyên hoàn toàn đồ thị, tên tham số và tương thích checkpoint của N07) để chạy 9 lượt fit trên `cv3_row`, seed 42, learning rate `2e-5`, loss `L0` với cùng phân tách nội bộ và kích thước vector ghép 1.057:
+  - `category_only`: đặt vector mô tả sau chiếu và `copy_containment` bằng 0; chỉ giữ nhánh danh mục.
+  - `description_only`: đặt vector danh mục bằng 0; giữ cửa sổ mô tả và `copy_containment`.
+  - `no_copy_signal`: đặt `copy_containment` bằng 0; giữ cửa sổ mô tả và nhánh danh mục.
+- Bằng chứng tổng hợp của hai đầu việc lưu tại [r1_dev.json](metrics/r1_dev.json) và [context_probe.json](metrics/context_probe.json). Không có dữ liệu thô, định danh dòng hay dự đoán theo dòng trong Git; không thay đổi lựa chọn mô hình hay trạng thái gate.
+

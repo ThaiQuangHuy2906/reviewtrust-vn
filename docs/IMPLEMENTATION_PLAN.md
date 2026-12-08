@@ -878,7 +878,17 @@ Một câu trả lời `yes` sẽ loại phép đó. Nếu không phép nào b�
 
 #### N09, N16 · Mức Mở rộng · SV1 · MR
 
-Chỉ làm khi mọi việc MT đã xong: R1 (công thức tác giả, 3 seed, ML_SPEC §4.4) và probe độ nhạy ngữ cảnh cùng ba đối chứng M5 còn lại (ML_SPEC §17.5).
+Chỉ làm khi mọi việc MT đã xong: R1 (công thức tác giả, 3 seed, ML_SPEC §4.4) và probe độ nhạy ngữ cảnh cùng ba đối chứng M5 còn lại (ML_SPEC §17.5, §7.5). Quy cách chi tiết ghi tại [D-115](../reproducibility/decisions.md#d-115--quy-cách-thực-thi-n09-r1-và-n16-probe-cùng-ba-đối-chứng-m5).
+
+- **Giao diện N09 (R1):** `models/neural.py` (`R1Model`), `training/r1.py`, `configs/r1_v1.yaml`, `scripts/run_r1.py`. Dùng ngoại lệ Dev của R1 qua `load_benchmark(..., splits=("train", "dev"), reproduction=True)`, không chạm Test; giữ ba checkpoint `best.safetensors` riêng tư trong `artifacts/n09/` cho E03.
+- **Giao diện N16 (probe và 3 đối chứng M5):** `models/neural.py` (`M5Model(..., context_mode=...)`), `training/context_controls.py`, `configs/context_probe_v1.yaml`, `scripts/run_context_probe.py`. Kiểm hash summary N03, N06, N07 và ba checkpoint giữ lại của N07 trước khi đọc dữ liệu; chạy Phần A (`fp32` trên `gcv3_product` seed 42) và Phần B (9 fit trên `cv3_row` seed 42).
+
+```powershell
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_r1.py --execute             # N09: 3 seed R1, fp32
+.venv-gpu\Scripts\python.exe -X utf8 scripts\run_context_probe.py --execute  # N16: probe + 9 fit đối chứng
+```
+
+**Hoàn tất local 08/12/2026 (D-115):** N09 xong 3 seed trong 0,83 giờ (Dev macro-F1 `0,6461 ± 0,0172`, `best_epoch = 1`; [r1_dev.json](../reproducibility/metrics/r1_dev.json)); N16 xong probe (`60/10.507 = 0,571%` đổi `decision_state`, `max_abs_diff = 1,35e-5` so với logit N07) và 9 fit đối chứng trong 1,25 giờ (`category_only` `0,7358`, `description_only` `0,7375`, `no_copy_signal` `0,7341` so với `M5_full` `0,7392`; [context_probe.json](../reproducibility/metrics/context_probe.json)).
 
 ### G2 — chốt thiết kế · báo cáo tiến độ 2
 

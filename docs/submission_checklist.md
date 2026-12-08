@@ -37,8 +37,8 @@ Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](D
 
 ### 2.1 G2a — chốt quy tắc và ReviewInsight (tag `insight-freeze`)
 
-Xem [bằng chứng local của Minh](../reproducibility/g2a/README.md) và
-[hồ sơ freeze](../reproducibility/freeze.md) để đối chiếu các ô còn mở.
+Xem [bằng chứng ngày 08/12](../reproducibility/g2a/README.md) (đã merge qua PR #155 tại `db9b433` với CI xanh) và
+[hồ sơ freeze](../reproducibility/freeze.md) để đối chiếu trước khi tạo tag `insight-freeze` ở N20.
 
 - [ ] B09 — định tuyến, MatchGate, tổng hợp; test fixture xanh · Minh · TT (MatchGate: MT)
 - [ ] B10 — `/api/v1/product/analyze` và trang Phân tích sản phẩm bản đầu · Minh · TT
@@ -63,8 +63,8 @@ Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên làm song so
 - [x] N08 — đối chứng mô tả xáo và bootstrap theo cặp · Huy · TT (xong 05/12, cùng file số tổng hợp)
 - [x] N17 — dự đoán OOF `gcv3_product` cho VietTrust-Eval và VietTrust-Anchor · Huy · TT (xong 05/12, [số đếm và hash](../reproducibility/metrics/eval_oof.json))
 - [x] N18 — bốn phép biến đổi robustness, đóng băng cấu hình · Huy · MT (xong local 07/12, [bằng chứng](../reproducibility/metrics/robustness_spot_check.json))
-- [ ] N09 — R1 theo công thức tác giả · Huy · MR
-- [ ] N16 — probe độ nhạy ngữ cảnh của M5 · Huy · MR
+- [x] N09 — R1 theo công thức tác giả · Huy · MR (xong local 08/12, [số tổng hợp](../reproducibility/metrics/r1_dev.json))
+- [x] N16 — probe độ nhạy ngữ cảnh của M5 và ba đối chứng M5 còn lại · Huy · MR (xong local 08/12, [bảng chẩn đoán](../reproducibility/metrics/context_probe.json))
 - [ ] N10 — quyết định promote M5; đo latency và bộ nhớ · Huy + Minh · TT
 - [ ] N11 — tạo tag `design-freeze` theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.2 · Huy + Minh · TT
 
