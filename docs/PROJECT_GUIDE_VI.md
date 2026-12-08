@@ -248,7 +248,7 @@ reviewtrust-vn/
 ├── reproducibility/        # DATA_FACTS, INSIGHT_DATA_FACTS, decisions, agreement, run index, hash fold, metric tổng hợp
 ├── docs/                   # đặc tả, hướng dẫn, hướng dẫn gán nhãn, đề cương, báo cáo
 ├── data/  models/          # bị git bỏ qua
-└── Dockerfile  pyproject.toml  requirements.lock
+└── Dockerfile  pyproject.toml  requirements.lock  requirements-cuda.lock
 ```
 
 Đây là bố cục đích. Chi tiết và phần đã có: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout). Notebook EDA và Kaggle Week 6 đã có; `web/` và Dockerfile phục vụ đã có; Azure công khai qua smoke model thật theo D-93. Phạm vi dữ liệu, đánh giá, kết quả CV và neural CPU/GPU được ghi riêng trong PROJECT_STATUS.
@@ -261,7 +261,7 @@ reviewtrust-vn/
 |---|---|
 | Code, baseline, API, I0/I1 | Python 3.11, máy cá nhân (CPU đủ) |
 | Tách từ | Java 17 + `py_vncorenlp` (tải jar/model một lần, kiểm hash) |
-| Ba xương sống, ContextTrust, I2 | CUDA trên Kaggle hoặc [GPU local đã kiểm](LOCAL_GPU_VI.md); ghi quota hoặc thời gian máy khả dụng, lưu checkpoint mỗi epoch |
+| Ba xương sống, ContextTrust, I2 | CUDA trên Kaggle hoặc [GPU local dùng chung](LOCAL_GPU_VI.md) (`requirements-cuda.lock`, `torch==2.15.0+cu132`, D-112); ghi quota hoặc thời gian máy khả dụng, lưu checkpoint mỗi epoch |
 | Gán nhãn VietTrust-Eval | Label Studio chạy trên máy, mỗi người một bản, che nhãn spam và dự đoán (A02) |
 | Lưu trọng số, nhãn | Kaggle Dataset **riêng tư** hoặc Google Drive giới hạn quyền |
 | Triển khai | Docker → Azure Container Apps (Azure for Students, giữ spending limit, đặt cảnh báo ngân sách) |

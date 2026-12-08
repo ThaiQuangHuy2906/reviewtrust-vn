@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-12-08 (shared local CUDA lock, D-112)
+
+- Added tracked `requirements-cuda.lock` (`torch==2.15.0+cu132`, CUDA 13.2) with the same package pins as `requirements.lock` so Huy (RTX 3070 Laptop) and Minh (RTX 4060, requires NVIDIA driver `>= 580`) use one local GPU environment (D-112).
+- Added `tests/test_cuda_lock.py` to keep `requirements-cuda.lock` synchronized with `requirements.lock`.
+- Kept `requirements.lock` (CPU) for GitHub Actions CI and kept Azure Container Apps CPU (2 vCPU, 4 GiB, D-93) for public web serving. Updated `docs/LOCAL_GPU_VI.md`, `docs/KAGGLE_SETUP_VI.md`, `docs/PROJECT_GUIDE_VI.md`, `docs/ROADMAP.md`, `CONTRIBUTING.md`, `README.md`, `docs/IMPLEMENTATION_PLAN.md` and `docs/PROJECT_STATUS.md`.
+
 ## Unreleased — 2026-12-07 (N18 answers)
 
 - Recorded 200 N18 answers from Huy's confirmations in chat (D-111). All four transforms passed the Train spot check. Froze `robustness_v1.yaml` and recorded the counts and configuration hashes.
