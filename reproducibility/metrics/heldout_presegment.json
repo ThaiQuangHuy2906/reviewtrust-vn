@@ -1,0 +1,88 @@
+{
+  "cache_path": "data/interim/segmented_heldout_v2.parquet",
+  "cache_rows": 23855,
+  "cache_sha256": "85d4f48c8819f5683028e11859e43261d384a133ec5d87c1dc3fa664e5de70db",
+  "cache_version": "segmented_v2",
+  "config_sha256": "b00008a8e76e8ea4cac33856345578b54aa9cb8c5b758040f64a281e73f38118",
+  "d05_cache_sha256": "26fe98281b0c560bcea626a4ce7b3e1e91f214001cb6c0de893269dfbed2e518",
+  "d05_cache_unchanged": true,
+  "empty_step3_fields": 0,
+  "empty_step3_fields_by_split": {},
+  "key_formats": {
+    "live:v1": "live:v1:{live_id}",
+    "live:v3": "live:v3:{live_id}",
+    "robustness": "robustness:{transform}:test:{index}",
+    "uit:test": "uit:test:{index}",
+    "vispam:dev": "dev:{index}",
+    "vispam:test": "test:{index}",
+    "vispam_raw_only:test": "raw_only:test:{raw_index}"
+  },
+  "labels_read": false,
+  "live_hashes": {
+    "v1": "3768cb000acb25c71bc18ff77d4be3545a64b248e45ebd56e2bc20cdb585684a",
+    "v3": "9aa6e75a248f4e93bb8f52fe44c942a29815090cfbdf081388cb122a7501893a"
+  },
+  "manifest_hashes": {
+    "cv3_row.json": "e2fb538e849790545ca677be3a57fc605182e9095d3d9d6a83442b85d1a173a1",
+    "cv5_row.json": "b8b06c320bcbdddc2385e26c5f920f3784e6fbea04043662032e8f6f3c945354",
+    "gcv3_product.json": "a09b875494ad574be0765d2f5781f03a7c9f25126da38c5bb5f1e6a877fdaaba",
+    "gcv5_product.json": "097255a9726a330111d29ef15ebb68c3199f49d0ef2f0ac6ace43200d88827dc",
+    "schema_map.json": "2a6e137a78704bc04eeba4e42be67b328b136372fb2cae780cbc9a2d7b1af560",
+    "viettrust_anchor.json": "4a509cbc2147c6d81075ca5e8c1f6f0f9aa5ddfa944c91b24776796dfb9e78b3",
+    "viettrust_eval.json": "bfb250743c884a8e18efb4f195510c6b473b0f9d5e0c079555037874d6002c8d",
+    "viettrust_swap.json": "48b279c0ec7e19e5819a410a7624424343b207490c5ad47e3a4f23236714db4f"
+  },
+  "manifest_hashes_unchanged": true,
+  "preprocess_version": "project_light_v2",
+  "review_clauses": 92979,
+  "robustness": {
+    "config_sha256": "c69aad3ab0bf7c08ebafb480ea7945949d306ab206c42b88dad3d1bf2bf64559",
+    "repeated_characters_note": "Pre-segmented for all 3,963 Test rows without reading labels; E05 scores only gold NO-SPAM rows per ML_SPEC §11.",
+    "seed": 2031,
+    "teencode_dictionary_sha256": "680287f28d909cdd8ac434564e4ec877d0747ad6b05001153414a793aebb069f",
+    "transforms": {
+      "no_diacritics": {
+        "changed_rows": 3779,
+        "total_rows": 3963,
+        "unchanged_rows": 184
+      },
+      "repeated_characters": {
+        "changed_rows": 3933,
+        "total_rows": 3963,
+        "unchanged_rows": 30
+      },
+      "spacing_punctuation": {
+        "changed_rows": 3159,
+        "total_rows": 3963,
+        "unchanged_rows": 804
+      },
+      "teencode": {
+        "changed_rows": 2521,
+        "total_rows": 3963,
+        "unchanged_rows": 1442
+      }
+    }
+  },
+  "round_trip_verified_fields": 29633,
+  "rows_by_split": {
+    "live:v1": 178,
+    "live:v3": 37,
+    "robustness:no_diacritics:test": 3963,
+    "robustness:repeated_characters:test": 3963,
+    "robustness:spacing_punctuation:test": 3963,
+    "robustness:teencode:test": 3963,
+    "uit:test": 2225,
+    "vispam:dev": 1589,
+    "vispam:test": 3963,
+    "vispam_raw_only:test": 11
+  },
+  "scope": "Label-free pre-segmentation counts and hashes only. No text, rows or labels.",
+  "segmented_fields": 29633,
+  "segmenter_config_sha256": "72e1746258fb6569d87fd0dbfdb397ea43090ff7d6d56f3b11b3bdddb4d5f2ba",
+  "segmenter_config_unchanged": true,
+  "source_hashes_verified": true,
+  "task": "E02",
+  "test_evaluated": false,
+  "unique_segmentation_inputs": 22874,
+  "version": "heldout_presegment_v1"
+}
