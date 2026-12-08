@@ -290,16 +290,16 @@ Rubric weights are not a predicted grade.
 
 ## 10. Milestones and gates
 
-The project has one fixed date: the final course submission of all five deliverables, by **12/12/2026 21:30** (D-106). There are no weekly deadlines. The team can do each task at any time, but the gate order in this table is mandatory. The [submission checklist](submission_checklist.md) lists the remaining work in this order.
+The project has one fixed date: the final course submission of all deliverables, by **12/12/2026 23:30** on Moodle (internal safety target: **21:30**; D-106, D-117). There are no weekly deadlines. The team can do each task at any time, but the gate order in this table is mandatory. The [submission checklist](submission_checklist.md) lists the remaining work in this order.
 
 | Order | Gate | Deliverable | Pass evidence |
 |---|---|---|---|
 | 1 | — | Proposal (2 pages to less than 10 pages, as the instructor said — D-19. Done: `docs/proposal/`) | Product, data sources, RQs, the two model ladders, evaluation tiers, plan ([DELIVERABLES §2](DELIVERABLES.md#2-đề-cương-tuần-3)) |
 | 2 | **G0 data**, **G1 baselines** | Progress report 1 (submitted as the Data report, D-105) | The two facts files regenerated, fold manifests frozen, Train EDA, M0–M3 and M1c CV tables, I0 on UIT-ViSD4SA Dev, VietTrust-Live terms check recorded, first backbone timings, API slice (single review with M1) deployed publicly as a smoke test |
 | 3 | **G2a rule and insight freeze** | — | VietTrust-Eval dev annotated. I1/I2 Dev results with the I2 backbone screen. Runtime ReviewInsight choice. Lexicon, clause rules, `relevance_v1` with its type list and mode, `routing_v1`, `aggregate_v1`, end-to-end policies and metrics frozen with a commit hash. Product report slice (M1 + I0) running |
-| 4 | **G2 design freeze** | Progress report 2, if the course still requires a separate submission (D-106) | Backbone screen, M4/M5 CV and group-CV tables, shuffled-description control, loss study, the selected best model, ReviewGuard freeze record with commit hash |
+| 4 | **G2 design freeze** | No separate pre-G2 progress report; Model report (`02-model-report.pdf`, `docs/course/ml-model.pdf`) uses Test results and moves to G4/G5 (D-117) | Backbone screen, M4/M5 CV and group-CV tables, shuffled-description control, loss study, runtime decision (D-116), ReviewGuard freeze record with commit hash |
 | 5 | **G3 calibration**, **G4 Test** | — | VietTrust-Eval test and VietTrust-Swap test annotated **after** G2a (no rule or ReviewInsight choice can use them, and ReviewGuard does not use VietTrust-Eval labels). VietTrust-Live and VietTrust-Anchor labeled in one pass. Dev temperatures after G2. One Test event for ViSpamReviews Test, UIT-ViSD4SA Test, VietTrust-Eval test and VietTrust-Live. Recorded predictions |
-| 6 | **G5 release** | Report, slides, code ZIP, model, URL, submitted by 12/12/2026 21:30 | Error analysis, deployment, load test, report draft. Deployed bundle hash = evaluated hash, rehearsed demo |
+| 6 | **G5 release** | Report (with Model report `02-model-report.pdf`), slides, code ZIP, model, URL, submitted by 12/12/2026 23:30 on Moodle (internal target 21:30; D-117) | Error analysis, deployment, load test, report draft. Deployed bundle hash = evaluated hash, rehearsed demo |
 
 If a gate fails, the next stage does not start. These rules apply:
 

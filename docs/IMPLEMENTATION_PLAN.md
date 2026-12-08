@@ -896,13 +896,19 @@ Chỉ làm khi mọi việc MT đã xong: R1 (công thức tác giả, 3 seed, M
 
 #### N10 · Quyết định promote M5 · SV1 + SV2 · TT
 
+**Hoàn tất 09/12/2026 ([D-116](../reproducibility/decisions.md#d-116--quyết-định-n10-chọn-reviewguard-runtime-là-m4--i2-không-promote-m5)):** Không promote M5 (trượt cả hai tiêu chí CV ML_SPEC §7.4 trong [rq1_cv.json](../reproducibility/metrics/rq1_cv.json)); chọn **M4 + I2** làm runtime (p95 CPU Linux `13,60 giây <= 20 giây`, peak RSS 4 encoder `2,73 GiB <= 3,6 GiB` theo [insight_runtime_cpu_d113_20261208.json](../reproducibility/metrics/insight_runtime_cpu_d113_20261208.json)); giữ M5 trong Test registry cho RQ1.
+
 Trước khi chạm Dev: M5 vào bundle chỉ khi macro-F1 OOF gộp trung bình seed hơn M4 ít nhất 0,01 ở **cả** `cv3_row` và `gcv3_product`, F1 `SPAM-1` và `SPAM-2` không thấp hơn M4 quá 0,03 ở cả hai, và p95 độ trễ CPU đạt SYSTEM_SPEC §7 (ML_SPEC §7.4). Đo độ trễ và bộ nhớ khi nạp M4 + M5 + I2 trên CPU 2 luồng. Ghi quyết định.
 
 #### N11 · Chốt G2 (`design-freeze`) · SV1 + SV2 · TT
 
-Làm đúng **quy trình chốt G2** ở mục 6.2.
+**Hoàn tất 09/12/2026 (tag `design-freeze`):** Đã hoàn thiện mục G2 với đầy đủ danh mục ML_SPEC §9, `final_epochs` (`M4=2`, `M5=2`, `M4-V=2`, `M4-B=4`), Test registry và bảng SHA-256 trên nền `eed9cf3` trong [hồ sơ freeze](../reproducibility/freeze.md); mở khóa A06, E01 và E02.
+
+Làm đúng **quy trình chốt G2** ở [mục 6.2](#62-chốt-g2-design-freeze--việc-n11).
 
 #### N12 · Báo cáo tiến độ 2 · SV1 + SV2 · TT
+
+**Hoàn tất xác nhận 09/12/2026 ([D-117](../reproducibility/decisions.md#d-117--chốt-n12-theo-đề-docscourseml-modelpdf-và-hạn-nộp-moodle-12122026-2330)):** Không có báo cáo tiến độ 2 tách riêng trước G2; đề Moodle `Model report` (`docs/course/ml-model.pdf` → `02-model-report.pdf`, hạn **12/12/2026 23:30**) yêu cầu Learning Curves và kết quả Test/Confusion Matrix nên thực hiện sau G4 trong khối W01/W04.
 
 Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). Không có số Test.
 
