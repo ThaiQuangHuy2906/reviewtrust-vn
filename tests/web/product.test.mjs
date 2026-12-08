@@ -42,11 +42,17 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
     createElementNS: (ns, tag) => new Element(tag, ns),
   };
   const literal = '<img src="x">';
+  const contextWarnings = {
+    CONTEXT_NOT_USED_M1: "M1 chỉ đọc review và bỏ qua ngữ cảnh sản phẩm.",
+    CONTEXT_MISSING: "Thiếu mô tả sản phẩm. ReviewGuard chỉ đọc review.",
+    CONTEXT_UNUSABLE_AFTER_PREPROCESSING: "Mô tả sản phẩm trống sau khi chuẩn hóa. ReviewGuard chỉ đọc review.",
+    CONTEXT_MODEL_NOT_DEPLOYED: "ReviewGuard chạy ở chế độ chỉ đọc review.",
+  };
   const report = {
     product: { name: literal, category: "UNK" },
     bundle_id: "test", versions: { guard_model_id: "M1", insight_model_id: "I0" },
     counts: { valid: 2, submitted: 2, product: 2, flagged: 0, service: 0, uncertain: 0, context_mismatch: 0 },
-    guard_classes: { "NO-SPAM": 2 }, warnings: [],
+    guard_classes: { "NO-SPAM": 2 }, warnings: Object.keys(contextWarnings),
     strengths: [{ aspect_vi: "Pin", count: 2, support: 2, polarity: "POSITIVE", warnings: [],
       evidence: [{ review_id: "r1", clause: literal }] }],
     weaknesses: [], aspects: [],
@@ -68,6 +74,10 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
     return [element, ...element.children.filter((child) => child instanceof Element).flatMap(walk)];
   }
   const rendered = walk(find("product-report"));
+  for (const [code, message] of Object.entries(contextWarnings)) {
+    assert.ok(rendered.some((element) => element.textContent === message), code);
+    assert.ok(rendered.every((element) => element.textContent !== code), code);
+  }
   assert.equal(rendered.find((element) => element.tag === "mark").textContent, literal);
   assert.equal(rendered.some((element) => element.tag === "img"), false);
   const select = rendered.find((element) => element.tag === "select");

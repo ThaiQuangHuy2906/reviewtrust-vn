@@ -140,3 +140,19 @@ Java và pytest hoàn tất với mã 0.
 - Lượt kiểm local đạt 778 test Python và 14 test web. Ruff, mypy, validator
   tài liệu và `git diff --check` đạt. PyJNIus in thông báo khi nạp Java
   trên Windows. Pytest hoàn tất với mã 0.
+
+## Sửa P1 và P2 của PR #155
+
+- B12 chấm nhận định dịch vụ với cặp vàng từ `NO-SPAM` và `SPAM-2`.
+  Test tự viết kiểm riêng tham chiếu dịch vụ, `C*_rel` theo nhãn `MATCH`,
+  bằng chứng sai sắc thái và bằng chứng từ `SPAM-1` hoặc `SPAM-3`.
+  Với hai review dịch vụ `SPAM-2`, precision của `P*-gold` đạt 1,0
+  và cả 2/2 bằng chứng đều đúng.
+- B10 kiểm các mã cảnh báo theo mô tả và model ID `M1`,
+  `M1_experimental`, `M4`. Test web kiểm lời hiển thị tiếng Việt.
+  Smoke dùng bundle M1 thật và kiểm cả cảnh báo của MatchGate.
+  Smoke trả HTTP 200 ở readiness, hai trang và API. Với mẫu tám review,
+  báo cáo có 2 điểm mạnh, 1 điểm yếu và 6 bằng chứng.
+- Bản sửa local đạt 808 test Python, 14 test web và 1.224 phép kiểm tài liệu.
+  Ruff, mypy và `git diff --check` đạt. Huy rà lại bản sửa trên PR
+  trước khi hai người nghiệm thu N20.

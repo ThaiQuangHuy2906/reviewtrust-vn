@@ -38,12 +38,17 @@ def main() -> None:
         assert response.status_code == 200, f"Product endpoint returned HTTP {response.status_code}."
         report = response.json()
         assert report["versions"]["relevance_mode"] == "display_only"
+        guard_warnings = {"M1_UNCALIBRATED_SMOKE", "CONTEXT_NOT_USED_M1"}
+        assert guard_warnings <= set(report["warnings"])
+        assert "CONTEXT_MODEL_NOT_DEPLOYED" not in report["warnings"]
         assert any(
             row["match"] is not None and row["match"]["status"] != "NOT_CHECKED" for row in report["reviews"]
         ), "The reviewed product type list must recognize the sample."
         assert report["counts"]["context_mismatch"] == 0
         unknown = client.post("/api/v1/product/analyze", json={"product": {}, "reviews": [{"text": texts[0]}]})
         assert unknown.status_code == 200 and "CONTEXT_NOT_CHECKED" in unknown.json()["warnings"]
+        assert "M1_UNCALIBRATED_SMOKE" in unknown.json()["warnings"]
+        assert "CONTEXT_NOT_USED_M1" not in unknown.json()["warnings"]
         evidence_count = 0
         for claim in report["strengths"] + report["weaknesses"]:
             for item in claim["evidence"]:

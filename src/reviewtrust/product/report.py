@@ -85,6 +85,18 @@ class ProductReportService:
             reviews, category=product.category, context_checked=target is not None,
             errors=[error["review_id"] for error in errors],
         )
+        guard_warnings = []
+        if self.model_id in ("M1", "M1_experimental"):
+            guard_warnings.append("M1_UNCALIBRATED_SMOKE")
+            if product.description is not None or product.category is not None:
+                guard_warnings.append("CONTEXT_NOT_USED_M1")
+        elif self.model_id == "M4":
+            if product.description is None:
+                guard_warnings.append("CONTEXT_MISSING")
+            elif not project_light_v2(product.description).strip():
+                guard_warnings.append("CONTEXT_UNUSABLE_AFTER_PREPROCESSING")
+            else:
+                guard_warnings.append("CONTEXT_MODEL_NOT_DEPLOYED")
         return {
             "request_id": request_id,
             "bundle_id": self.bundle_id,
@@ -119,7 +131,7 @@ class ProductReportService:
                 } for review in report.reviews
             ],
             "errors": errors,
-            "warnings": ["M1_UNCALIBRATED_SMOKE", "CONTEXT_MODEL_NOT_DEPLOYED", *report.warnings],
+            "warnings": [*guard_warnings, *report.warnings],
             "timing_ms": round((perf_counter() - started) * 1000),
         }
 

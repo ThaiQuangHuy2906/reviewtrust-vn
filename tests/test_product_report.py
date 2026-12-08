@@ -49,6 +49,39 @@ def test_product_report_endpoint(client):
     assert response.headers["cache-control"] == "no-store"
 
 
+@pytest.mark.parametrize("model_id", ["M1", "M1_experimental", "M4"])
+@pytest.mark.parametrize(("product", "m1_context", "m4_warning"), [
+    ({}, False, "CONTEXT_MISSING"),
+    ({"description": None, "category": None}, False, "CONTEXT_MISSING"),
+    ({"description": ""}, True, "CONTEXT_UNUSABLE_AFTER_PREPROCESSING"),
+    ({"description": " \t\n "}, True, "CONTEXT_UNUSABLE_AFTER_PREPROCESSING"),
+    ({"description": "&nbsp;"}, True, "CONTEXT_UNUSABLE_AFTER_PREPROCESSING"),
+    ({"description": "\x00 \x00"}, True, "CONTEXT_UNUSABLE_AFTER_PREPROCESSING"),
+    ({"description": "Điện thoại có màn hình lớn."}, True, "CONTEXT_MODEL_NOT_DEPLOYED"),
+    ({"category": "Điện Thoai - Máy Tính"}, True, "CONTEXT_MISSING"),
+])
+def test_product_report_context_warnings(client, model_id, product, m1_context, m4_warning):
+    client.app.state.product_reports.model_id = model_id
+    response = _post(client, [{"text": "Pin tốt."}], product)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["versions"]["guard_model_id"] == model_id
+    codes = data["warnings"]
+    context_codes = {
+        "M1_UNCALIBRATED_SMOKE", "CONTEXT_NOT_USED_M1", "CONTEXT_MISSING",
+        "CONTEXT_UNUSABLE_AFTER_PREPROCESSING", "CONTEXT_MODEL_NOT_DEPLOYED",
+    }
+    if model_id == "M4":
+        expected = {m4_warning}
+    else:
+        expected = {"M1_UNCALIBRATED_SMOKE"}
+        if m1_context:
+            expected.add("CONTEXT_NOT_USED_M1")
+    assert set(codes) & context_codes == expected
+    assert {"CONTEXT_NOT_CHECKED", "FEW_USABLE_REVIEWS"} <= set(codes)
+    assert len(codes) == len(set(codes))
+
+
 def test_product_request_openapi_references_resolve(client):
     spec = client.get("/openapi.json").json()
     body = spec["paths"]["/api/v1/product/analyze"]["post"]["requestBody"]

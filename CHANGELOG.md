@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Corrected B12 service references and evidence support for gold SPAM-2
+  reviews. Documented the metric in ML_SPEC §17.
+- Corrected product-report warnings for the M1 trial bundles and review-only
+  M4. Added API, dashboard and smoke coverage for these warnings.
+
 - Recorded D-114 and restricted the N19 audit exception to the two approved term and aspect pairs.
 - Paired end-to-end scores and references by product ID. Added regression tests
   for reordered products, invalid product IDs and unknown policy names.

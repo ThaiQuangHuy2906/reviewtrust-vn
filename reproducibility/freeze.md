@@ -17,5 +17,7 @@
 Xem [bằng chứng 08/12](g2a/README.md) và [runbook G2a](../docs/G2A_MINH_VI.md).
 Commit `main` sẽ gắn tag, hash tại commit đó và `insight-freeze` đều đang chờ.
 B12 và B10 đã qua [kiểm hồi quy local](g2a/README.md#kiểm-hồi-quy-trước-n20).
+Huy rà lại [bản sửa P1 và P2](g2a/README.md#sửa-p1-và-p2-của-pr-155) trên
+PR #155 trước N20.
 Sau khi merge qua PR, đối chiếu trên cây Git của đúng commit `main` sẽ gắn tag.
 Ghi ánh xạ commit/tag khi có phê duyệt chung theo IMPLEMENTATION_PLAN §6.1.

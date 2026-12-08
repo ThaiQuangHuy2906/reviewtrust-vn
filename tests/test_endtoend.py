@@ -52,6 +52,56 @@ def test_gold_reference_service_and_active_oracle():
         assert not report.strengths
 
 
+@pytest.mark.parametrize("second_label", ["SPAM-2", "NO-SPAM"])
+def test_service_gold_reference_and_evidence_support(second_label):
+    product_review, _, service_review = _samples()
+    first = replace(service_review, gold_pairs=(SERVICE, POSITIVE))
+    second_pairs = (SERVICE, POSITIVE) if second_label == "SPAM-2" else (SERVICE,)
+    second = replace(first, review_id="d", guard_gold=second_label, gold_pairs=second_pairs)
+    reviews = [product_review, first, second]
+    reference = reference_claims(reviews, product_id="phone")
+    score = score_product(
+        apply_policy(reviews, "P*-gold"), {row.review_id: row for row in reviews},
+        reference, product_id="phone", service=True,
+    )
+    assert not reference.product
+    assert reference.service == score.displayed == {"SER&ACC#POSITIVE"}
+    assert (score.supported, score.evidence) == (2, 2)
+    metrics = claim_metrics([score], service=True)
+    assert metrics["precision"] == 1.0
+    assert metrics["evidence_support"] == 1.0
+    assert "contamination" not in metrics
+
+
+@pytest.mark.parametrize("ineligible_label", ["SPAM-1", "SPAM-3"])
+def test_service_support_rejects_wrong_polarity_and_ineligible_gold(ineligible_label):
+    product_review, _, service_review = _samples()
+    correct = replace(service_review, gold_pairs=(SERVICE,))
+    wrong_polarity = replace(
+        product_review, predictions=(SERVICE,), gold_pairs=(replace(SERVICE, pair="SER&ACC#NEGATIVE"),),
+    )
+    ineligible = replace(correct, review_id="d", guard_gold=ineligible_label)
+    rows = [correct, wrong_polarity, ineligible]
+    reference = reference_claims(rows, product_id="phone")
+    score = score_product(
+        apply_policy(rows, "P0"), {row.review_id: row for row in rows},
+        reference, product_id="phone", service=True,
+    )
+    assert score.displayed == {"SER&ACC#POSITIVE"}
+    assert (score.supported, score.evidence) == (1, 3)
+
+
+def test_match_reference_selects_reviews_independently_of_guard_gold():
+    first, second, service_review = _samples()
+    rows = [first, second, replace(service_review, gold_pairs=(SERVICE, POSITIVE))]
+    assert reference_claims(rows, product_id="phone", by_match=True).product == {"BATTERY#POSITIVE"}
+    assert not reference_claims(rows, product_id="phone", by_match=True).service
+    rows.append(replace(rows[-1], review_id="d"))
+    reference = reference_claims(rows, product_id="phone", by_match=True)
+    assert reference.product == {"BATTERY#POSITIVE"}
+    assert reference.service == {"SER&ACC#POSITIVE"}
+
+
 def test_random_keeps_p1_product_count_and_is_deterministic():
     reviews = _samples()
     for seed in RANDOM_SEEDS:

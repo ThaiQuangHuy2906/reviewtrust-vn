@@ -1290,3 +1290,15 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
 - Khi làm E09, xem riêng các mục gold `MATCH` bị đánh dấu nhầm trên điện
   thoại và laptop do MatchGate bắt `ram` hoặc `bàn phím`. Báo cáo số đếm
   tổng hợp theo thuật ngữ và loại đích từ kết quả E09.
+
+### Làm rõ phép chấm dịch vụ và cảnh báo ngữ cảnh sau rà soát PR #155
+
+- Theo PROJECT_SPEC §6.2–§6.3, phép chấm dịch vụ B12 dùng cả review vàng
+  `NO-SPAM` và `SPAM-2` cho tham chiếu theo nhãn spam. Bằng chứng dịch vụ
+  phải thuộc một trong hai nhãn này và chứa đúng cặp vàng. ML_SPEC §17.3–§17.4
+  ghi rõ quy tắc này. Tham chiếu sản phẩm `C*` dùng `NO-SPAM` và
+  `C*_rel` chọn theo `MATCH`.
+- B10 dùng ngoại lệ D-88 cho M1 và bảng SYSTEM_SPEC §3.3 cho M4 ở chế độ
+  chỉ đọc review. Lý do chọn ReviewGuard và kết quả kiểm tra khớp sản phẩm
+  là hai cảnh báo riêng.
+- Hai bản sửa kiểm bằng dữ liệu tự viết trước N20.

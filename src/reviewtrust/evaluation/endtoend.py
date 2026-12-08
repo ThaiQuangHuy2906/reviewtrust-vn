@@ -85,12 +85,13 @@ class Reference:
 def reference_claims(
     reviews: Sequence[EvaluationReview], *, product_id: str, by_match: bool = False, m_min: int = 2
 ) -> Reference:
-    """Create C* from gold NO-SPAM or C*_rel from gold MATCH."""
+    """Build gold product and service references for one product."""
     _require_product_id(product_id)
-    selected = [
-        review for review in reviews if (review.match_gold == "MATCH" if by_match else review.guard_gold == "NO-SPAM")
-    ]
-    report = apply_policy(selected, "P0-gold", m_min=m_min)
+    if by_match:
+        matched = [review for review in reviews if review.match_gold == "MATCH"]
+        report = apply_policy(matched, "P0-gold", m_min=m_min)
+    else:
+        report = apply_policy(reviews, "P*-gold", m_min=m_min)
     return Reference(
         frozenset(claim.pair for claim in (*report.strengths, *report.weaknesses)),
         frozenset(claim.pair for claim in report.service_claims),
@@ -123,10 +124,11 @@ def score_product(
         raise ValueError("The reference belongs to a different product.")
     claims = report.service_claims if service else (*report.strengths, *report.weaknesses)
     evidence = [(gold[item.review_id], claim.pair) for claim in claims for item in claim.evidence]
+    supporting_labels = ("NO-SPAM", "SPAM-2") if service else ("NO-SPAM",)
     return ProductScore(
         frozenset(claim.pair for claim in claims), reference.service if service else reference.product,
         len(evidence), sum(
-            review.guard_gold == "NO-SPAM" and any(pair.pair == tag for pair in review.gold_pairs)
+            review.guard_gold in supporting_labels and any(pair.pair == tag for pair in review.gold_pairs)
             for review, tag in evidence
         ),
         sum(review.guard_gold in LABELS[1:] for review, _ in evidence) if not service else 0,
