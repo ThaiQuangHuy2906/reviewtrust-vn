@@ -2,7 +2,7 @@
 
 **Cập nhật Goal 4 ngày 14/11/2026:** B04 có merge PR #94 trong checkout. Minh xác nhận QA B05 local; B11 đã qua build/run Docker Linux với model thật. [Hồ sơ thử](../reproducibility/release.md) ghi Azure Container Apps đã deploy theo D-93; HTTP/model thật qua, spending limit bật và cảnh báo 10 USD/tháng đã xác minh; không đóng gate nhóm.
 
-**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 08/12/2026.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 09/12/2026.
 
 Tài liệu này giữ mã việc, phân công, mức và điều kiện hoàn thành. Trạng thái kèm
 bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm ở
@@ -102,19 +102,19 @@ Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PR
 ## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a; D-104 giữ đủ phạm vi)
 
 [Hồ sơ G2a ngày 08/12](../reproducibility/g2a/README.md) ghi bằng chứng của các đầu việc G2a (đã merge qua PR #155 vào `main` tại `db9b433` với CI xanh). [Hồ sơ freeze](../reproducibility/freeze.md)
-ghi các bước đối chiếu cuối cho N20 trước khi tạo tag `insight-freeze`.
+ghi bảng đối chiếu SHA-256 đầy đủ cho gate G2a đã chốt ngày 09/12/2026 qua tag `insight-freeze` (mở khóa A05).
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| B09 | `src/reviewtrust/aggregation/`: `routing_v1`, `relevance_v1` (MatchGate), `aggregate_v1`, cảnh báo báo cáo; test fixture G1–G14, A1–A5 và bất biến (SYSTEM_SPEC §4) | SV2 | TT (MatchGate: MT) | Test xanh |
-| B10 | `/api/v1/product/analyze` với M1 + I0 và trang **Phân tích sản phẩm** bản đầu (sản phẩm mẫu do nhóm tự viết) | SV2 | TT | Demo local: sản phẩm mẫu → báo cáo có điểm mạnh/yếu, bằng chứng |
-| N13 | I2: 3 xương sống (PhoBERT-base, ViSoBERT, BamiBERT) × 3 learning rate (seed 42) + seed 13, 2026 cho cấu hình được chọn trên UIT-ViSD4SA; xương sống, rate và ngưỡng `τ` chọn cùng lúc trên Dev | SV2 | MT | Bảng Dev; trọng số lưu riêng tư |
-| N14 | Mệnh đề bằng chứng (ML_SPEC §16.4) cho IB, I0–I2, evidence hit trên UIT Dev theo số mệnh đề | SV2 | TT | Bảng hit rate |
-| N15 | Chọn ReviewInsight runtime trên VietTrust-Eval dev (ML_SPEC §16.6) | SV2 | TT | Ghi vào `decisions.md` |
-| N19 | Danh sách loại sản phẩm `configs/relevance/product_types_v1.yaml` (từ tên sản phẩm Train ngoài tập test, rà trên 5 sản phẩm dev đầu); quy tắc runtime của MatchGate trên 5 sản phẩm dev sau (ML_SPEC §17.7) | SV2 | MT | Đã ghi hash, `display_only` và ngoại lệ hai thuật ngữ trong [D-114](../reproducibility/decisions.md#d-114--ngoại-lệ-hai-thuật-ngữ-matchgate-của-n19) |
+| B09 | **Hoàn thành 08/12/2026 (PR #155, `db9b433`, CI xanh).** `src/reviewtrust/aggregation/`: `routing_v1`, `relevance_v1` (MatchGate), `aggregate_v1`, cảnh báo báo cáo; 19 fixture G1–G14, A1–A5 và bất biến (SYSTEM_SPEC §4) xanh | SV2 | TT (MatchGate: MT) | Test xanh |
+| B10 | **Hoàn thành 08/12/2026 (PR #155, `db9b433`, CI xanh).** `/api/v1/product/analyze` với M1 + I0 và trang **Phân tích sản phẩm** bản đầu (sản phẩm mẫu do nhóm tự viết; 14 test web và smoke Chrome/API đạt) | SV2 | TT | Demo local: sản phẩm mẫu → báo cáo có điểm mạnh/yếu, bằng chứng |
+| N13 | **Hoàn thành 08/12/2026 (PR #155, `db9b433`).** I2 đủ 11 lượt trên UIT-ViSD4SA; chọn PhoBERT-base, `lr=5e-5`, `τ=0,5` (Dev pair micro-F1 `0,8337` seed 42; `0,8243` / `0,8313` seed 13/2026); trọng số lưu riêng tư kèm SHA-256. [Bảng Dev](../reproducibility/metrics/insight_i2_uit_dev_20261208.json) | SV2 | MT | Bảng Dev; trọng số lưu riêng tư |
+| N14 | **Hoàn thành 08/12/2026 (PR #155, `db9b433`, D-113).** Mệnh đề bằng chứng (ML_SPEC §16.4) cho IB, I0–I2, evidence hit trên UIT Dev theo số mệnh đề. [Bảng hit rate](../reproducibility/metrics/insight_evidence_dev_d113_20261208.json) | SV2 | TT | Bảng hit rate |
+| N15 | **Hoàn thành 08/12/2026 (PR #155, `db9b433`, D-113).** Chọn **I2** trên VietTrust-Eval dev (`+0,1142` pair micro-F1 trên I1, 95% CI `[0,0660; 0,1573]`); benchmark CPU Linux 2 vCPU / 4 GiB đạt p95 `13,60 giây` và peak RSS `2,73 GiB`. [Quyết định](../reproducibility/metrics/insight_runtime_decision_20261208.json) · [CPU](../reproducibility/metrics/insight_runtime_cpu_d113_20261208.json) | SV2 | TT | Ghi vào `decisions.md` |
+| N19 | **Hoàn thành 08/12/2026 (PR #155, `db9b433`, D-114).** Danh sách loại `configs/relevance/product_types_v1.yaml` (32 thuật ngữ Train ngoài 30 sản phẩm test) và `matchgate_v1.yaml` ở chế độ `display_only` (loại nhầm 3/54 = `5,56%`; swap recall 5/13 = `38,46%`); checker đạt với hai ngoại lệ [D-114](../reproducibility/decisions.md#d-114--ngoại-lệ-hai-thuật-ngữ-matchgate-của-n19). [Bảng Dev](../reproducibility/metrics/matchgate_dev_d113_20261208.json) | SV2 | MT | Đã ghi hash, `display_only` và ngoại lệ hai thuật ngữ trong [D-114](../reproducibility/decisions.md#d-114--ngoại-lệ-hai-thuật-ngữ-matchgate-của-n19) |
 | D11 | **Đã xong 23/10/2026: 16 sản phẩm Tiki, 178 review (DATA_SPEC §15.6); bổ sung 24/10/2026: v2 rỗng theo luật, v3 4 sản phẩm, 37 review (DATA_SPEC §15.7, D-33, D-34).** Nếu được phép: script thu thập VietTrust-Live (20 sản phẩm × tối đa 15 review mới nhất), bỏ dữ liệu cá nhân ngay khi nhận, che số điện thoại/email/link, ghi `reproducibility/LIVE_FACTS.json` (chỉ số đếm và hash) | SV2 | MT | Tệp riêng tư + hash; không có văn bản trong Git |
-| B12 | `src/reviewtrust/evaluation/endtoend.py`: chính sách P0, P_rand, P1, P*, P1+R, P1+R* và biến thể gold, tham chiếu `C*`, `C*_rel`, metric nhận định và MatchGate (ML_SPEC §17); test trên dữ liệu giả — phải xong **trước** G2a vì G2a chốt cả phần này | SV1+SV2 | TT (MatchGate: MT) | Test xanh; có trong danh sách chốt G2a |
-| N20 | **Chốt G2a**: ReviewInsight, lexicon, mệnh đề, `routing_v1`, `relevance_v1` + danh sách loại, `aggregate_v1`, chính sách và độ đo end-to-end (ML_SPEC §9); commit hash | SV1+SV2 | TT | Tag `insight-freeze` trên Git |
+| B12 | **Hoàn thành 08/12/2026 (PR #155, `db9b433`, CI xanh).** `src/reviewtrust/evaluation/endtoend.py`: chính sách P0, P_rand, P1, P*, P1+R, P1+R* và biến thể gold, tham chiếu `C*`, `C*_rel` (sản phẩm và dịch vụ gồm `SPAM-2` theo ML_SPEC §17.3–§17.4), metric nhận định và MatchGate; test hồi quy xanh | SV1+SV2 | TT (MatchGate: MT) | Test xanh; có trong danh sách chốt G2a |
+| N20 | **Hoàn thành 09/12/2026 (tag `insight-freeze`).** Đã đối chiếu đầy đủ SHA-256 trên `main` (`133a5d4`), hoàn thiện [hồ sơ freeze](../reproducibility/freeze.md) và tạo tag `insight-freeze` mở khóa A05 | SV1+SV2 | TT | Tag `insight-freeze` trên Git |
 
 ## Mốc 3 — Mô hình neural ReviewGuard (G2)
 
