@@ -157,6 +157,52 @@ def test_models_shapes_context_mask_and_unknown_category():
         model(**inputs, **{**context, "copy_containment": torch.tensor([-0.1, 0.5])})
 
 
+def test_m5_context_modes_isolate_ablation_branches():
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    from reviewtrust.models.neural import M5Model
+
+    torch.set_num_threads(1)
+    inputs = {
+        "input_ids": torch.tensor([[0, 4, 5, 2, 1], [0, 6, 7, 8, 2]]),
+        "attention_mask": torch.tensor([[1, 1, 1, 1, 0], [1, 1, 1, 1, 1]]),
+        "special_tokens_mask": torch.tensor([[1, 0, 0, 1, 1], [1, 0, 0, 0, 1]]),
+    }
+    base_context = {
+        "description_embeddings": torch.randn(2, 2, 768),
+        "description_mask": torch.tensor([[1, 1], [1, 0]]),
+        "category_ids": torch.tensor([1, 2]),
+        "copy_containment": torch.tensor([0.2, 0.8]),
+    }
+
+    cat_only = M5Model(tiny_encoder(), category_count=2, context_mode="category_only").eval()
+    out_a = cat_only(**inputs, **base_context)
+    out_b = cat_only(
+        **inputs,
+        **{
+            **base_context,
+            "description_embeddings": torch.randn(2, 2, 768) * 5.0,
+            "copy_containment": torch.tensor([0.9, 0.0]),
+        },
+    )
+    assert torch.equal(out_a, out_b)
+
+    desc_only = M5Model(tiny_encoder(), category_count=2, context_mode="description_only").eval()
+    assert torch.equal(
+        desc_only(**inputs, **base_context),
+        desc_only(**inputs, **{**base_context, "category_ids": torch.tensor([0, 0])}),
+    )
+
+    no_copy = M5Model(tiny_encoder(), category_count=2, context_mode="no_copy_signal").eval()
+    assert torch.equal(
+        no_copy(**inputs, **base_context),
+        no_copy(**inputs, **{**base_context, "copy_containment": torch.tensor([0.0, 0.0])}),
+    )
+
+    with pytest.raises(ValueError, match="context mode"):
+        M5Model(tiny_encoder(), category_count=2, context_mode="invalid")  # type: ignore[arg-type]
+
+
 def test_losses_are_fitting_local_and_logit_adjustment_is_loss_only():
     torch = pytest.importorskip("torch")
     from reviewtrust.models.losses import make_loss

@@ -1,10 +1,15 @@
 """ReviewGuard and ReviewInsight heads from the registered neural contracts."""
 
 from collections.abc import Mapping
-from typing import Any, cast
+from typing import Any, Literal, cast
 
 import torch
 from torch import Tensor, nn
+
+M5ContextMode = Literal["full", "category_only", "description_only", "no_copy_signal"]
+M5_CONTEXT_MODES: tuple[M5ContextMode, ...] = (
+    "full", "category_only", "description_only", "no_copy_signal",
+)
 
 
 def masked_mean(hidden: Tensor, mask: Tensor) -> Tensor:
@@ -70,12 +75,17 @@ class M5Model(nn.Module):
     as detached, frozen-encoder embeddings; no second trainable encoder exists.
     """
 
-    def __init__(self, encoder: nn.Module, category_count: int) -> None:
+    def __init__(
+        self, encoder: nn.Module, category_count: int, *, context_mode: M5ContextMode = "full",
+    ) -> None:
         super().__init__()
         _check_encoder(encoder)
         if type(category_count) is not int or category_count < 0:
             raise ValueError("Category count must be a nonnegative integer.")
+        if context_mode not in M5_CONTEXT_MODES:
+            raise ValueError("Unknown M5 context mode.")
         self.encoder = encoder
+        self.context_mode: M5ContextMode = context_mode
         self.review_projection = _projection()
         self.description_projection = _projection()
         self.category_embedding = nn.Embedding(category_count + 1, 32, padding_idx=0)
@@ -109,17 +119,50 @@ class M5Model(nn.Module):
             raise ValueError("Copy containment must be a finite scalar in [0, 1] per review.")
         pooled = _pooled(self.encoder, input_ids, attention_mask, special_tokens_mask)
         review = self.review_projection(pooled)
-        windows = self.description_projection(description_embeddings)
-        scores = torch.einsum("bd,bkd->bk", review, windows) / 16.0
-        attention = scores.masked_fill(~description_mask.bool(), float("-inf")).softmax(dim=1)
-        description = torch.einsum("bk,bkd->bd", attention, windows)
+        if self.context_mode == "category_only":
+            description = torch.zeros_like(review)
+        else:
+            windows = self.description_projection(description_embeddings)
+            scores = torch.einsum("bd,bkd->bk", review, windows) / 16.0
+            attention = scores.masked_fill(~description_mask.bool(), float("-inf")).softmax(dim=1)
+            description = torch.einsum("bk,bkd->bd", attention, windows)
         category = self.category_embedding(category_ids)
         category = category.masked_fill((category_ids == 0).unsqueeze(-1), 0)
+        if self.context_mode == "description_only":
+            category = torch.zeros_like(category)
+        copy_signal = copy_containment.reshape(batch, 1).to(review.dtype)
+        if self.context_mode in {"category_only", "no_copy_signal"}:
+            copy_signal = torch.zeros_like(copy_signal)
         fused = torch.cat((
             review, description, (review - description).abs(), review * description,
-            category, copy_containment.reshape(batch, 1).to(review.dtype),
+            category, copy_signal,
         ), dim=-1)
         return cast(Tensor, self.fusion(fused))
+
+
+class R1Model(nn.Module):
+    """Authors' PhoBERT reproduction head: pooler_output -> Dropout(0.3) -> Linear(768, 4)."""
+
+    def __init__(self, encoder: nn.Module) -> None:
+        super().__init__()
+        _check_encoder(encoder)
+        self.encoder = encoder
+        self.dropout = nn.Dropout(0.3)
+        self.classifier = nn.Linear(768, 4)
+
+    def forward(self, input_ids: Tensor, attention_mask: Tensor) -> Tensor:
+        """Return four raw logits from the backbone pooler_output (ML_SPEC 4.4)."""
+        if input_ids.ndim != 2 or not 1 <= input_ids.shape[1] <= 256:
+            raise ValueError("Input sequences must contain 1 to 256 tokens.")
+        if input_ids.dtype != torch.long or (input_ids < 0).any():
+            raise ValueError("Input token IDs must be nonnegative int64 values.")
+        if attention_mask.shape != input_ids.shape or not ((attention_mask == 0) | (attention_mask == 1)).all():
+            raise ValueError("Attention mask must align with input IDs and contain only zero or one.")
+        output = self.encoder(input_ids=input_ids, attention_mask=attention_mask, return_dict=True)
+        pooled = getattr(output, "pooler_output", None)
+        if not isinstance(pooled, Tensor) or pooled.shape != (input_ids.shape[0], 768):
+            raise ValueError("R1 requires a 768-dimensional pooler_output from the backbone.")
+        return cast(Tensor, self.classifier(self.dropout(pooled)))
 
 
 class InsightModel(nn.Module):

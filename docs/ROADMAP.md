@@ -101,9 +101,8 @@ Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PR
 
 ## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a; D-104 giữ đủ phạm vi)
 
-[Hồ sơ G2a ngày 08/12](../reproducibility/g2a/README.md) ghi kết quả local trên
-nhánh Minh, gồm test hồi quy B12 và phép kiểm thuật ngữ N19. [Hồ sơ freeze](../reproducibility/freeze.md)
-ghi các bước nghiệm thu còn mở.
+[Hồ sơ G2a ngày 08/12](../reproducibility/g2a/README.md) ghi bằng chứng của các đầu việc G2a (đã merge qua PR #155 vào `main` tại `db9b433` với CI xanh). [Hồ sơ freeze](../reproducibility/freeze.md)
+ghi các bước đối chiếu cuối cho N20 trước khi tạo tag `insight-freeze`.
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
@@ -132,8 +131,8 @@ ghi các bước nghiệm thu còn mở.
 | N10 | Quyết định promote M5 (ML_SPEC §7.4), đo latency CPU và bộ nhớ khi nạp M4 + M5 + I2 | SV1+SV2 | TT | Ghi vào `decisions.md` |
 | N17 | **Hoàn tất 05/12/2026.** 386 dòng VietTrust-Eval và 167 dòng VietTrust-Anchor, M4 và M5. [Số đếm và hash](../reproducibility/metrics/eval_oof.json). Lưu dự đoán OOF `gcv3_product` của công thức ReviewGuard runtime cho các review VietTrust-Eval và VietTrust-Anchor (ML_SPEC §17.2) | SV1 | TT | File riêng tư + hash |
 | N18 | **Hoàn thành local 07/12/2026.** Huy xác nhận 200 đáp án Train, 50 mục mỗi phép. Cả bốn phép đạt. Từ điển teencode và seed đã đóng băng cùng cấu hình (ML_SPEC §11, D-111). [Bằng chứng](../reproducibility/metrics/robustness_spot_check.json) | SV1 | MT | Bảng kiểm đã tổng hợp. Cấu hình `frozen` |
-| N09 | R1: công thức tác giả, 3 seed | SV1 | MR | Cấu hình và log sẵn sàng cho Test |
-| N16 | Probe độ nhạy ngữ cảnh của M5 (ML_SPEC §17.5); ba đối chứng M5 còn lại | SV1 | MR | Bảng chẩn đoán |
+| N09 | **Hoàn thành local 08/12/2026 (D-115).** R1: công thức tác giả, 3 seed (`42`, `13`, `2026`), Dev macro-F1 `0,6461 ± 0,0172` (`best_epoch = 1`); 3 checkpoint `best.safetensors` lưu riêng tư kèm SHA-256 cho E03. [Số tổng hợp](../reproducibility/metrics/r1_dev.json) | SV1 | MR | Cấu hình và log sẵn sàng cho Test |
+| N16 | **Hoàn thành local 08/12/2026 (D-115).** Probe độ nhạy ngữ cảnh M5 (`60/10.507 = 0,571%` đổi `decision_state`, `Δp_S3 = +0,000055`, `Δq = −0,000621`); 3 đối chứng M5 trên `cv3_row` seed 42 (`category_only` `0,7358`, `description_only` `0,7375`, `no_copy_signal` `0,7341` so với `M5_full` `0,7392`). [Bảng chẩn đoán](../reproducibility/metrics/context_probe.json) | SV1 | MR | Bảng chẩn đoán |
 | N11 | **Chốt thiết kế G2**: danh sách ReviewGuard của ML_SPEC §9, commit hash | SV1+SV2 | TT | Tag `design-freeze` trên Git |
 | N12 | Báo cáo tiến độ 2. Huy xác nhận môn học còn yêu cầu nộp riêng hay đã gộp vào lần nộp cuối kỳ (D-106) | SV1+SV2 | TT | Đã nộp, hoặc đã ghi rõ không cần nộp riêng |
 
