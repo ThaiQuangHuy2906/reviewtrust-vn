@@ -1,8 +1,12 @@
 # Chạy và kiểm tra G2a trên máy Minh
 
+**Trạng thái 09/12/2026:** Toàn bộ G2a đã merge vào `main` qua PR #155 (`db9b433`) và
+chốt đóng băng qua PR #157 (`9464533`, annotated tag `insight-freeze` `8391b836`).
+Các lệnh dưới đây là hướng dẫn tái lập và kiểm chứng; không sửa tệp đóng băng sau tag.
+
 [PROJECT_STATUS](PROJECT_STATUS.md) ghi trạng thái. [ROADMAP](ROADMAP.md) giữ
 điều kiện nghiệm thu. [Hồ sơ G2a](../reproducibility/g2a/README.md) giữ số liệu
-và giới hạn của lần kiểm.
+và giới hạn của lần kiểm. [Hồ sơ freeze](../reproducibility/freeze.md) giữ bảng đối chiếu SHA-256.
 
 ## 1. Kiểm API, dashboard và các quy tắc
 
@@ -149,5 +153,5 @@ Lệnh sau đã chấm nhóm có đích thuộc năm sản phẩm Dev cuối v�
 node --test tests/web/contract.test.mjs tests/web/controller.test.mjs tests/web/product.test.mjs
 ```
 
-Đối chiếu [hồ sơ freeze](../reproducibility/freeze.md). N20 cần Huy và Minh
-xác nhận đủ điều kiện trên commit `main` thực tế theo IMPLEMENTATION_PLAN §6.1.
+Đối chiếu [hồ sơ freeze](../reproducibility/freeze.md). N20 đã chốt tag `insight-freeze`
+ngày 09/12/2026 trên `main` (`9464533`) theo [IMPLEMENTATION_PLAN §6.1](IMPLEMENTATION_PLAN.md#61-chốt-g2a-insight-freeze--việc-n20).

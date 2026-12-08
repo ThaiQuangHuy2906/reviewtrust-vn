@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -19,9 +20,14 @@ from reviewtrust.data.errors import DataError
 from reviewtrust.paths import data_root
 
 
-def main() -> int:
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    has_gate: Callable[[str], bool] | None = None,
+) -> int:
     """Validate the gate, then write a private, write-once annotation bundle."""
     repository = Path(__file__).resolve().parents[1]
+    gate_check = (lambda tag: git_gate(repository, tag)) if has_gate is None else has_gate
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", required=True, choices=("aspect", "match", "type", "spam"))
     parser.add_argument("--subset", required=True, choices=("calib", "dev", "test", "live"))
@@ -38,9 +44,9 @@ def main() -> int:
     parser.add_argument(
         "--smoke", action="store_true", help="Use five self-written sentences; aspect/calib only."
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
-        require_gate(args.task, args.subset, lambda tag: git_gate(repository, tag))
+        require_gate(args.task, args.subset, gate_check)
         if args.smoke and (args.task, args.subset) != ("aspect", "calib"):
             raise DataError("Synthetic checks use aspect/calib only.")
         config = load_annotation_config(args.config)

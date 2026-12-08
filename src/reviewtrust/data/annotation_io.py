@@ -82,11 +82,14 @@ def label_config(task: str, *, aspect_interface: str = "pairs_v1") -> str:
 
 def git_gate(repository: Path, tag: str) -> bool:
     """Require the freeze tag to resolve to an ancestor of the current checkout."""
-    result = subprocess.run(
-        ["git", "-C", str(repository), "merge-base", "--is-ancestor", f"refs/tags/{tag}", "HEAD"],
-        capture_output=True,
-        check=False,
-    )
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repository), "merge-base", "--is-ancestor", f"refs/tags/{tag}", "HEAD"],
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        return False
     return result.returncode == 0
 
 
@@ -101,7 +104,7 @@ def require_gate(task: str, subset: str, has_gate: Callable[[str], bool]) -> Non
     if task not in valid or subset not in valid[task]:
         raise SchemaError("Invalid task and subset combination.")
     tag = "design-freeze" if task == "spam" else "insight-freeze" if subset == "test" else None
-    if tag is not None and not has_gate(tag):
+    if tag is not None and has_gate(tag) is not True:
         raise SchemaError(f"Subset is locked until {tag}.")
 
 

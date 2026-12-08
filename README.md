@@ -140,10 +140,12 @@ reviewtrust-vn/
 ├── scripts/                 # facts, backbone checks, make_folds, annotation export/import, docs checks, Live-v1 rule
 ├── reproducibility/         # facts, audit, fold hashes, decisions.md (public, aggregate only)
 ├── data/  models/           # git-ignored working areas (README only in Git)
-├── src/reviewtrust/         # data, text, evaluation, classical/neural models and training utilities
-├── tests/                  # synthetic tests and private-data checks for implemented modules
-├── pyproject.toml  requirements.lock  requirements-cuda.lock  requirements-kaggle.txt
-└── (to be created)          # web/, production bundles — see SYSTEM_SPEC §1.1
+├── src/reviewtrust/         # data, text, evaluation, classical/neural models, aggregation, insight, serving
+├── web/                     # static Vietnamese dashboard, single-review page and ES modules (no build step)
+├── notebooks/               # Train EDA and Kaggle training notebooks (outputs cleared)
+├── tests/                   # synthetic, web and private-data checks for implemented modules
+├── Dockerfile  pyproject.toml  requirements.lock  requirements-cuda.lock  requirements-kaggle.txt
+└── (to be created in G5)    # release model bundles — see SYSTEM_SPEC §1.1, §2
 ```
 
 ## Quick start
@@ -163,7 +165,8 @@ python -I scripts/validate_docs.py .                                            
 
 Refer to [the current status](docs/PROJECT_STATUS.md) for pending tasks and owners.
 The fold manifests are frozen. On a new machine, follow step 4 of [data/README.md](data/README.md).
-Huy's current operating guide is [Week 7](docs/WEEK7_HUY_VI.md).
+Use the [submission checklist](docs/submission_checklist.md) for the active gate sequence and remaining tasks (D-106).
+The [Week-7 guide](docs/WEEK7_HUY_VI.md) remains as reference for D07 and N03.
 
 For the course milestones, refer to PROJECT_SPEC §10.
 

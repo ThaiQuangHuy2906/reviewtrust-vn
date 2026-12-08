@@ -20,6 +20,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(sys.argv[1]).resolve()
 ARGS = sys.argv[2:]
 COURSE_PDF = Path(ARGS[ARGS.index("--course-pdf") + 1]) if "--course-pdf" in ARGS else None
@@ -57,6 +60,7 @@ ignored_directories = {
     ".git",
     ".cache",
     ".venv",
+    ".venv-gpu",
     ".venv-ls",
     "venv",
     "node_modules",
@@ -69,27 +73,59 @@ ignored_directories = {
     "build",
     "dist",
 }
+
+
+def is_ignored_dir(name: str) -> bool:
+    """Ignore virtual environments, caches, build trees and private artifact folders."""
+    return name in ignored_directories or name.startswith(".venv")
+
+
+_FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
+
+
+def parse_fences(text: str) -> tuple[bool, str]:
+    """Strip CommonMark fenced code blocks line-by-line and report whether all fences close."""
+    outside: list[str] = []
+    open_fence: tuple[str, int] | None = None
+    for line in text.splitlines(keepends=True):
+        match = _FENCE_RE.match(line)
+        if match:
+            marker, rest = match.group(1), match.group(2)
+            char, length = marker[0], len(marker)
+            if open_fence is None:
+                if char != "`" or "`" not in rest:
+                    open_fence = (char, length)
+                    continue
+            elif open_fence[0] == char and length >= open_fence[1] and not rest.strip():
+                open_fence = None
+                continue
+        if open_fence is None:
+            outside.append(line)
+    return open_fence is None, "".join(outside)
+
+
 md_files = []
 for folder, directories, filenames in os.walk(ROOT):
     current = Path(folder)
-    directories[:] = [name for name in directories if name not in ignored_directories]
+    directories[:] = [name for name in directories if not is_ignored_dir(name)]
     if current in (ROOT / "data", ROOT / "models"):
         directories.clear()
         filenames = [name for name in filenames if name == "README.md"]
     md_files.extend(current / name for name in filenames if name.endswith(".md"))
 md_files.sort()
 anchors: dict[Path, set[str]] = {}
+stripped_bodies: dict[Path, str] = {}
 for p in md_files:
     text = p.read_text(encoding="utf-8")
     rel = p.relative_to(ROOT).as_posix()
     check(f"utf8_no_replacement:{rel}", "�" not in text)
-    fences = [l for l in text.splitlines() if l.lstrip().startswith("```")]
-    check(f"balanced_fences:{rel}", len(fences) % 2 == 0, len(fences))
-    body = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    balanced, body = parse_fences(text)
+    check(f"balanced_fences:{rel}", balanced)
+    stripped_bodies[p] = body
     anchors[p] = {slug(m.group(2)) for m in re.finditer(r"^(#{1,6})\s+(.*)$", body, flags=re.MULTILINE)}
 
 for p in md_files:
-    text = re.sub(r"```.*?```", "", p.read_text(encoding="utf-8"), flags=re.DOTALL)
+    text = stripped_bodies[p]
     rel = p.relative_to(ROOT).as_posix()
     for target in re.findall(r"\]\(([^)\s]+)\)", text):
         if target.startswith(("http://", "https://", "mailto:")):

@@ -717,7 +717,7 @@ mệnh đề (0, 1, 2–3, ≥ 4) trên UIT Dev, cạnh IB.
 
 **Câu lệnh cho AI:**
 
-```text
+````text
 Việc B09. Đọc PROJECT_SPEC §6.2–§6.3 và SYSTEM_SPEC §3.8, §4 thật kỹ; AGENTS quy tắc 21.
 Viết aggregation/{routing,relevance,aggregate}.py theo bảng 4.2 của docs/IMPLEMENTATION_PLAN.md.
 Test: tests/test_fixtures_spec.py đọc hai khối JSON "aggregation_fixtures" và "relevance_fixtures"
@@ -725,7 +725,7 @@ trực tiếp từ docs/SYSTEM_SPEC.md (tìm khối ```json chứa khóa đó) v
 Thêm test display_only (MISMATCH vẫn ở bucket product), m_min=1 so với 2, phần trăm chỉ khi support>=10,
 bất biến báo cáo vi phạm -> ném lỗi để API trả 500 INFERENCE_FAILED.
 Không có điểm số sản phẩm, không câu sinh tự do; câu nhận định theo mẫu cố định.
-```
+````
 
 #### B12 · Code đánh giá end-to-end · SV1 + SV2 · TT (MatchGate: MT)
 
@@ -778,7 +778,9 @@ Trên VietTrust-Eval **dev** (review vàng `NO-SPAM`): tính `F` = pair micro-F1
 
 #### N20 · Chốt G2a (`insight-freeze`) · SV1 + SV2 · TT
 
-Làm đúng **quy trình chốt G2a** ở mục 6.1. Sau tag này mới được gán nhãn tập test VietTrust-Eval/Swap.
+**Hoàn tất 09/12/2026 (PR #157, `9464533`, tag `insight-freeze` — đối tượng `8391b836`).** Bảng đối chiếu SHA-256 ghi tại [hồ sơ freeze](../reproducibility/freeze.md); các issue G2a (`#113–#120`) đã đóng và mở khóa A05.
+
+Làm đúng **quy trình chốt G2a** ở [mục 6.1](#61-chốt-g2a-insight-freeze--việc-n20). Sau tag này mới được gán nhãn tập test VietTrust-Eval/Swap.
 
 #### N04 · Loss study · SV1 · MT
 
@@ -888,7 +890,7 @@ Chỉ làm khi mọi việc MT đã xong: R1 (công thức tác giả, 3 seed, M
 .venv-gpu\Scripts\python.exe -X utf8 scripts\run_context_probe.py --execute  # N16: probe + 9 fit đối chứng
 ```
 
-**Hoàn tất local 08/12/2026 (D-115):** N09 xong 3 seed trong 0,83 giờ (Dev macro-F1 `0,6461 ± 0,0172`, `best_epoch = 1`; [r1_dev.json](../reproducibility/metrics/r1_dev.json)); N16 xong probe (`60/10.507 = 0,571%` đổi `decision_state`, `max_abs_diff = 1,35e-5` so với logit N07) và 9 fit đối chứng trong 1,25 giờ (`category_only` `0,7358`, `description_only` `0,7375`, `no_copy_signal` `0,7341` so với `M5_full` `0,7392`; [context_probe.json](../reproducibility/metrics/context_probe.json)).
+**Hoàn tất 08/12/2026 và đã merge qua [PR #156](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/156) (`133a5d4`, 4/4 CI xanh, D-115):** N09 xong 3 seed trong 0,83 giờ (Dev macro-F1 `0,6461 ± 0,0172`, `best_epoch = 1`; [r1_dev.json](../reproducibility/metrics/r1_dev.json)); N16 xong probe (`60/10.507 = 0,571%` đổi `decision_state`, `max_abs_diff = 1,35e-5` so với logit N07) và 9 fit đối chứng trong 1,25 giờ (`category_only` `0,7358`, `description_only` `0,7375`, `no_copy_signal` `0,7341` so với `M5_full` `0,7392`; [context_probe.json](../reproducibility/metrics/context_probe.json)). Hai issue `#126` và `#127` đã đóng.
 
 ### G2 — chốt thiết kế · báo cáo tiến độ 2
 
@@ -1088,7 +1090,8 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 ```bash
 pip install -r requirements.lock -e ".[ml,serve,dev]" --only-binary=:all: --no-binary=py-vncorenlp  # D02 CPU/CI; ngoại lệ nguồn duy nhất D-53
 pip install -r requirements-cuda.lock                                                               # D-112 CUDA chung (torch==2.15.0+cu132) trong .venv-gpu
-ruff check . && mypy src && pytest -q -m "not data and not java and not slow and not network"   # trước khi mở PR (sau D02; CI chạy lệnh này khi D02 tạo lại ci.yml)
+ruff check . && mypy src && pytest -q -m "not data and not java and not slow and not network"   # trước khi mở PR (CI chạy lệnh này cùng kiểm web bên dưới)
+node --test tests/web/contract.test.mjs tests/web/controller.test.mjs tests/web/product.test.mjs  # test hành vi giao diện web (chạy trong CI)
 pytest -q -m data                           # test trên dữ liệu thật (chỉ máy có data/)
 pytest -q -m java                           # test tách từ thật (cần Java 17)
 python -X utf8 -I scripts/validate_docs.py .     # kiểm tài liệu

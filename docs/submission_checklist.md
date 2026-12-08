@@ -47,7 +47,7 @@ Xem [bằng chứng ngày 08/12](../reproducibility/g2a/README.md) (PR #155 tạ
 - [x] N14 — mệnh đề bằng chứng và evidence hit · Minh · TT (PR #155, [bảng hit rate](../reproducibility/metrics/insight_evidence_dev_d113_20261208.json))
 - [x] N15 — chọn ReviewInsight runtime · Minh · TT (PR #155, chọn I2, [quyết định](../reproducibility/metrics/insight_runtime_decision_20261208.json))
 - [x] N19 — danh sách loại sản phẩm và chế độ MatchGate · Minh · MT (PR #155, `display_only`, D-114, [bảng Dev](../reproducibility/metrics/matchgate_dev_d113_20261208.json))
-- [x] N20 — tạo tag `insight-freeze` theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.1 · Huy + Minh · TT (09/12, [hồ sơ freeze](../reproducibility/freeze.md))
+- [x] N20 — tạo tag `insight-freeze` theo [IMPLEMENTATION_PLAN §6.1](IMPLEMENTATION_PLAN.md#61-chốt-g2a-insight-freeze--việc-n20) · Huy + Minh · TT (09/12, PR #157 `9464533`, tag `8391b836`, [hồ sơ freeze](../reproducibility/freeze.md))
 
 Chỉ sau tag `insight-freeze` (**đã mở khóa**):
 
@@ -62,11 +62,11 @@ Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên làm song so
 - [x] N07 — M5 trên `B*`, hai chế độ CV · Huy · TT (xong 05/12, [số tổng hợp](../reproducibility/metrics/rq1_cv.json))
 - [x] N08 — đối chứng mô tả xáo và bootstrap theo cặp · Huy · TT (xong 05/12, cùng file số tổng hợp)
 - [x] N17 — dự đoán OOF `gcv3_product` cho VietTrust-Eval và VietTrust-Anchor · Huy · TT (xong 05/12, [số đếm và hash](../reproducibility/metrics/eval_oof.json))
-- [x] N18 — bốn phép biến đổi robustness, đóng băng cấu hình · Huy · MT (xong local 07/12, [bằng chứng](../reproducibility/metrics/robustness_spot_check.json))
-- [x] N09 — R1 theo công thức tác giả · Huy · MR (xong local 08/12, [số tổng hợp](../reproducibility/metrics/r1_dev.json))
-- [x] N16 — probe độ nhạy ngữ cảnh của M5 và ba đối chứng M5 còn lại · Huy · MR (xong local 08/12, [bảng chẩn đoán](../reproducibility/metrics/context_probe.json))
+- [x] N18 — bốn phép biến đổi robustness, đóng băng cấu hình · Huy · MT (PR #153 `08df315`, [bằng chứng](../reproducibility/metrics/robustness_spot_check.json))
+- [x] N09 — R1 theo công thức tác giả · Huy · MR (PR #156 `133a5d4`, [số tổng hợp](../reproducibility/metrics/r1_dev.json))
+- [x] N16 — probe độ nhạy ngữ cảnh của M5 và ba đối chứng M5 còn lại · Huy · MR (PR #156 `133a5d4`, [bảng chẩn đoán](../reproducibility/metrics/context_probe.json))
 - [ ] N10 — quyết định promote M5; đo latency và bộ nhớ · Huy + Minh · TT
-- [ ] N11 — tạo tag `design-freeze` theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.2 · Huy + Minh · TT
+- [ ] N11 — tạo tag `design-freeze` theo [IMPLEMENTATION_PLAN §6.2](IMPLEMENTATION_PLAN.md#62-chốt-g2-design-freeze--việc-n11) · Huy + Minh · TT
 
 Chỉ sau tag `design-freeze`:
 
@@ -77,7 +77,7 @@ vào lần nộp cuối kỳ. Chưa có bằng chứng cho câu trả lời nào
 
 ### 2.3 G3–G4 — hiệu chỉnh và sự kiện Test duy nhất
 
-Làm theo [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 6.3. Trước sự kiện
+Làm theo [IMPLEMENTATION_PLAN §6.3](IMPLEMENTATION_PLAN.md#63-sự-kiện-test). Trước sự kiện
 Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 - [ ] E01 — huấn luyện lại trên toàn Train với `final_epochs` · Huy · TT
@@ -136,7 +136,7 @@ Các quy tắc dưới đây giữ nguyên dù thiếu thời gian ([AGENTS.md](
 
 ## 5. Kiểm tra cuối trước khi bấm nộp
 
-- [ ] Tick hết [DELIVERABLES §7](DELIVERABLES.md#7-checklist-theo-rubric) và [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) mục 8.
+- [ ] Tick hết [DELIVERABLES §7](DELIVERABLES.md#7-checklist-theo-rubric) và [IMPLEMENTATION_PLAN §8](IMPLEMENTATION_PLAN.md#8-kiểm-tra-cuối-trước-khi-nộp).
 - [ ] Trên commit nộp, chạy local `ruff check .`, `mypy src`, `pytest` và `python -I scripts/validate_docs.py .`; ghi lệnh và kết quả vào PROJECT_STATUS. Bài nộp không cần CI xanh (D-107).
 - [ ] ZIP mã nguồn tạo bằng `git archive` từ commit đã nộp; mở thử, không có `data/`, `artifacts/`, trọng số hoặc `.env`.
 - [ ] Hash của bundle mô hình khớp `card.json` và bảng Test trong báo cáo.
