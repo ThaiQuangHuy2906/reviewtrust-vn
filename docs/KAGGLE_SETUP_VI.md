@@ -8,10 +8,11 @@ VietTrust 4.2.0 · Hướng dẫn lập 30/10/2026; trạng thái đối chiếu
 
 **Cập nhật 10/11/2026:** N01/N02 đã có kết quả CUDA và ngân sách ghi trong [hồ sơ Week 6](../reproducibility/week6/README.md). [Hướng dẫn N01/N02](WEEK6_HUY_VI.md#4-chạy-n01n02-trên-kaggle) và `notebooks/kaggle_reviewguard_cv.ipynb` phục vụ tái lập khi cần; không yêu cầu chạy lại để đóng việc đã có bằng chứng. Phần bên dưới giữ kiểm chuẩn bị Week 5 theo ngày. N03 dùng [hướng dẫn Week 7](WEEK7_HUY_VI.md), chờ G1 và ngân sách GPU hiện hành.
 
-**GPU local — D-85:** [LOCAL_GPU_VI](LOCAL_GPU_VI.md) hướng dẫn môi trường riêng
-trên laptop Huy. N03 cần G1 và ngân sách trên GPU sẽ chạy; dùng Kaggle thì kiểm
-quota, dùng laptop thì ghi thời gian máy khả dụng. Các số N01/N02 ở trên vẫn là
-bằng chứng Tesla T4, không phải số đo của laptop.
+**GPU local — D-85 / D-112:** [LOCAL_GPU_VI](LOCAL_GPU_VI.md) hướng dẫn môi trường CUDA
+dùng chung (`requirements-cuda.lock`, `torch==2.15.0+cu132`, D-112) cho hai máy và giữ
+hồ sơ đo D-85/D-86 trên laptop Huy. Khi chạy trên Kaggle thì kiểm quota; khi chạy trên
+laptop thì ghi thời gian máy khả dụng. Các số N01/N02 ở trên vẫn là bằng chứng Tesla T4,
+không phải số đo của laptop.
 
 ## 1. Đăng nhập và xác minh
 

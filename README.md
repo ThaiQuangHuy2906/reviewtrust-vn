@@ -10,7 +10,7 @@
 The [Week-7 guide](docs/WEEK7_HUY_VI.md) records D07 and the N03 screen procedure.
 On 2026-11-21, N03 selected `B*` = PhoBERT-base at learning rate 2e-5 after Huy reported G1 acceptance (D-101).
 The [C_none handoff](docs/MINH_C_NONE_HANDOFF_VI.md) provides a local M1 checker.
-The [local GPU guide](docs/LOCAL_GPU_VI.md) covers Huy's separate CUDA environment, measured N02 corpus timings and the N03 budget estimate.
+The [local GPU guide](docs/LOCAL_GPU_VI.md) covers the shared local CUDA lock (`requirements-cuda.lock`, `torch==2.15.0+cu132`, D-112), measured N02 corpus timings and the N03 budget estimate.
 Current results, user confirmations, Git delivery and pending gates are recorded separately in PROJECT_STATUS.
 
 Use the [roadmap](docs/ROADMAP.md) for ownership and completion criteria.
@@ -126,7 +126,7 @@ Reading order for humans: PROJECT_GUIDE_VI → PROJECT → DATA → ML → SYSTE
 
 ## Technology decisions
 
-Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM · `vinai/phobert-base` (MIT), `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` (research and educational use) · VnCoreNLP RDRSegmenter through `py_vncorenlp` (Java, used by PhoBERT and the TF-IDF word branch) · FastAPI + static HTML/CSS/JS (no build step) · one Docker image · training on Kaggle GPU notebooks · deployment on Azure Container Apps under D-93 (hosting options in SYSTEM_SPEC §9).
+Python 3.11 · PyTorch · Hugging Face Transformers · scikit-learn · LightGBM · `vinai/phobert-base` (MIT), `uitnlp/visobert`, `Qualcomm-AI-Research/BamiBERT` (research and educational use) · VnCoreNLP RDRSegmenter through `py_vncorenlp` (Java, used by PhoBERT and the TF-IDF word branch) · FastAPI + static HTML/CSS/JS (no build step) · one Docker image · training on local CUDA GPUs (`requirements-cuda.lock`, D-112) or Kaggle GPU notebooks · deployment on Azure Container Apps under D-93 (hosting options in SYSTEM_SPEC §9).
 
 ## Repository layout
 
@@ -141,7 +141,7 @@ reviewtrust-vn/
 ├── data/  models/           # git-ignored working areas (README only in Git)
 ├── src/reviewtrust/         # data, text, evaluation, classical/neural models and training utilities
 ├── tests/                  # synthetic tests and private-data checks for implemented modules
-├── pyproject.toml  requirements.lock  requirements-kaggle.txt
+├── pyproject.toml  requirements.lock  requirements-cuda.lock  requirements-kaggle.txt
 └── (to be created)          # web/, production bundles — see SYSTEM_SPEC §1.1
 ```
 

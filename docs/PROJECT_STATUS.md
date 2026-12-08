@@ -1,13 +1,13 @@
 # Trạng thái triển khai VietTrust
 
-**Hợp đồng:** 4.2.0 · **Đối chiếu:** 07/12/2026 · **Bàn giao Git:** mục 2.
+**Hợp đồng:** 4.2.0 · **Đối chiếu:** 08/12/2026 · **Bàn giao Git:** mục 2.
 
 Ngày 21/11, Huy báo nhóm đã nghiệm thu G1. N03 đã chạy đủ 39 fit trên laptop và
 chọn **B\* = PhoBERT-base, learning rate 2e-5, `SD_L0` = 0,011028** (D-101).
 N04 giữ L0 (D-103); Minh xác nhận G0/G1 ngày 21/11. G2a giữ đủ phạm vi (D-104).
 **Hạn nộp cuối kỳ: 12/12/2026 21:30, đủ năm sản phẩm.** Dự án không còn hạn theo tuần (D-106);
 việc còn lại theo thứ tự gate ở [checklist nộp bài](submission_checklist.md).
-Từ 21/11 tới 05/12 repo không ghi thêm kết quả mới. Ngày 05/12, Huy chạy xong N05 (M4 trên `gcv3_product`), N06 (cache mô tả), N07/N08 (M5, đối chứng mô tả xáo và bootstrap RQ1) và N17 (OOF cho VietTrust-Eval và VietTrust-Anchor). Ngày 07/12, Huy xác nhận đã kiểm tay 200 mục N18. Cấu hình đã `frozen` (D-111). Việc tiếp theo của ReviewGuard là N10 cùng Minh theo [ROADMAP](ROADMAP.md).
+Từ 21/11 tới 05/12 repo không ghi thêm kết quả mới. Ngày 05/12, Huy chạy xong N05 (M4 trên `gcv3_product`), N06 (cache mô tả), N07/N08 (M5, đối chứng mô tả xáo và bootstrap RQ1) và N17 (OOF cho VietTrust-Eval và VietTrust-Anchor). Ngày 07/12, Huy xác nhận đã kiểm tay 200 mục N18. Cấu hình đã `frozen` (D-111). Ngày 08/12, D-112 chốt tệp `requirements-cuda.lock` (`torch==2.15.0+cu132`) dùng chung cho GPU local của Huy và Minh, đồng thời giữ CPU cho CI và web Azure 2 vCPU/4 GiB (D-93). Việc tiếp theo của ReviewGuard là N10 cùng Minh theo [ROADMAP](ROADMAP.md).
 Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMAP giữ phân công và
 điều kiện hoàn thành, hồ sơ có ngày giữ bằng chứng tại thời điểm kiểm.
 
@@ -37,6 +37,7 @@ Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMA
 | N08 — mô tả xáo và bootstrap RQ1 | **Xong 05/12.** Bootstrap theo cụm nhóm sản phẩm, 2.000 lần, seed 2026, trên dự đoán trung bình seed 13 và 2026 (khoảng 95%): M5 − M4 trên `cv3_row` +0,0126 [0,0048; 0,0201]; trên `gcv3_product` +0,0030 [−0,0108; 0,0171]; mức tăng row − mức tăng group +0,0096 [−0,0054; 0,0245]; M5 − M5 xáo trên `cv3_row` +0,0092 [0,0009; 0,0170]. Mô tả xáo: 1.637 nhóm trong 12 danh mục, không danh mục nào chỉ có một nhóm; 95 dòng nhận mô tả ngoài danh mục của mình vì thuộc 3 nhóm nhiều danh mục (D-108) | Cùng file số tổng hợp. Diễn giải RQ1 và claim ngữ cảnh để cho E04 và báo cáo (AGENTS quy tắc 14; ML_SPEC §7.4, §7.6) |
 | N17 — OOF cho VietTrust-Eval và VietTrust-Anchor | **Xong 05/12.** Logit OOF `gcv3_product` seed 42 của M4 và M5, chưa áp nhiệt độ: 386 dòng VietTrust-Eval (84 dev, 302 test; theo fold 120/185/81) và 167 dòng VietTrust-Anchor (69/55/43). Mỗi nhóm sản phẩm nằm trọn trong một fold; không đọc nhãn | [Số đếm và hash](../reproducibility/metrics/eval_oof.json). Tệp dự đoán riêng tư trong `artifacts/n17/`; commit `9af9dc9`, `code_dirty: false` |
 | D-86 — N02 trên laptop | Đủ năm job, một epoch mỗi job; tổng 22,41 phút. N03 42 fit × 10 epoch dự toán 10,33 giờ gồm 25% dự phòng | [Số đo](../reproducibility/week7/local_timing.json), [kiểm bảo toàn](../reproducibility/week7/local_timing_validation.json), [cách đọc](LOCAL_GPU_VI.md#5-n02-trên-corpus-và-dự-toán-n03--d-86). Ngày 21/11, Huy xác nhận 11 giờ máy và N03 đã chạy trên laptop (D-101). Ngân sách toàn bộ Target trên laptop vẫn chưa lập lại |
+| D-112 — CUDA local dùng chung | Chốt `requirements-cuda.lock` (`torch==2.15.0+cu132`, CUDA 13.2) trùng mọi pin còn lại của `requirements.lock`. Máy Huy (RTX 3070, driver `621.01`) đã xác minh; máy Minh (RTX 4060, cần driver `>= 580`) chờ Minh kiểm local. Giữ CPU cho CI và web Azure 2 vCPU/4 GiB (D-93) | [Hướng dẫn](LOCAL_GPU_VI.md), [quyết định](../reproducibility/decisions.md#d-112--unify-the-local-cuda-environment-on-torch-2150cu132-and-keep-cpu-serving-and-ci), `tests/test_cuda_lock.py`. Không đổi hợp đồng ML/System, dữ liệu hoặc trạng thái gate |
 | A03 | Hai người đạt ngưỡng; Huy xác nhận đã thảo luận khác biệt. Export SV2 nhận 14/11 khớp đủ 50 nhãn và agreement cũ | [Agreement](../reproducibility/agreement.md), [kiểm tệp SV2](../reproducibility/agreement/calib_sv2_receipt_20261114.json). Đây là calib, không phải A04 dev |
 | A04 — hoàn tất 14/11 | Huy xác nhận hai người thống nhất dùng bộ SV1. Đã lưu riêng và kiểm đủ 84 aspect, 168 match, 10 type adjudicated | [Hồ sơ adjudication](../reproducibility/agreement/dev_adjudication_20261114.json), D-95. Giữ hai bộ độc lập và agreement trước thống nhất (κ match = 0,555351). `completed.eval_dev=true`; test và Live/Anchor còn chờ |
 
@@ -72,10 +73,10 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 |---|---|---|
 | G0 | Huy + Minh | **Đã nghiệm thu 21/11 (D-103).** Minh xác nhận trong chat nhóm; [bằng chứng kỹ thuật local](../reproducibility/week6/g0_evidence.json) |
 | B11 và G1 | Minh; Huy + Minh nghiệm thu | Ngày 21/11, Huy báo nhóm đã nghiệm thu G1; web Azure và `/readyz` trả 200 cùng ngày (D-101). Xác nhận riêng của Minh chưa lưu trong repo. Theo dõi tín dụng Azure theo [hồ sơ thử](../reproducibility/release.md) |
-| N10 | Huy + Minh | Đầu vào CV của ML_SPEC §7.4 đã có trong [số tổng hợp N07](../reproducibility/metrics/rq1_cv.json). So với M4, mức tăng macro-F1 trung bình ba seed của M5 là +0,0038 (`cv3_row`) và −0,0093 (`gcv3_product`), cả hai dưới ngưỡng 0,01. Nếu tính trên dự đoán trung bình hai hoặc ba seed, mức tăng trên `gcv3_product` là +0,0030 và −0,0086, cũng dưới 0,01. F1 SPAM-2 trên `gcv3_product` giảm 0,0331, vượt giới hạn 0,03 của điều kiện thứ hai. Còn lại: đo latency CPU p95 và bộ nhớ (cần I2 của Minh); Huy và Minh ghi quyết định vào `decisions.md` |
+| N10 | Huy + Minh | Đầu vào CV của ML_SPEC §7.4 đã có trong [số tổng hợp N07](../reproducibility/metrics/rq1_cv.json). So với M4, mức tăng macro-F1 trung bình ba seed của M5 là +0,0038 (`cv3_row`) và −0,0093 (`gcv3_product`), cả hai dưới ngưỡng 0,01. Nếu tính trên dự đoán trung bình hai hoặc ba seed, mức tăng trên `gcv3_product` là +0,0030 và −0,0086, cũng dưới 0,01. F1 SPAM-2 trên `gcv3_product` giảm 0,0331, vượt giới hạn 0,03 của điều kiện thứ hai. Vì M5 đã trượt điều kiện CV, runtime chỉ đóng gói M4 (tối đa hai encoder `M4 + I2`, hoặc `M4 + I1`, không cần nạp bốn encoder). Còn lại: đo latency CPU p95 và bộ nhớ (cần I2 của Minh); Huy và Minh ghi quyết định vào `decisions.md` |
 | N18 | Huy | **Hoàn thành local 07/12 (D-111).** Huy xác nhận đã kiểm tay đủ 200 cặp gốc và biến đổi trước khi chốt đáp án. Huy đồng ý chung với 199 đề xuất `no` trong chat và chọn riêng `no` cho mục AI đánh dấu xem kỹ. Cả bốn phép đạt 50/50 mục Train và cấu hình `frozen`. Mẫu được tạo ngày 05/12 trong `artifacts/n18/`, loại VietTrust-Eval và VietTrust-Anchor. Mẫu lặp ký tự chỉ có `NO-SPAM`. Toàn bộ mẫu không có `SPAM-1`. Huy giữ cả 25 mục teencode theo D-109. [Bằng chứng tổng hợp](../reproducibility/metrics/robustness_spot_check.json) |
 | Trọng số N05 và N07 | Huy | Giữ ba mô hình fold seed 42 `gcv3_product` của M4 (`artifacts/n05/jobs/`) và M5 (`artifacts/n07/jobs/`) tới hết sự kiện Test (ML_SPEC §17.2, §17.7). Huy là người gán nhãn A05: không mở tệp dự đoán theo dòng trong `artifacts/n05/`, `artifacts/n07/` và `artifacts/n17/` trước khi A05 và A06 xong |
-| G2a: B09, B10, B12, N13, N14, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Chưa có bằng chứng xong ngày 05/12. D-104 giữ đủ phạm vi; hạn 27/11 và 05/12 của D-104 được thay bằng thứ tự gate (D-106). A05 xong trước sự kiện Test. B12 chờ `route_v1`/`aggregate_v1` của B09 |
+| G2a: B09, B10, B12, N13, N14, N15, N19, N20, rồi A05 | Minh; B12, N20, A05 làm chung | Chưa có bằng chứng xong đến ngày 08/12. D-104 giữ đủ phạm vi; hạn 27/11 và 05/12 của D-104 được thay bằng thứ tự gate (D-106). A05 xong trước sự kiện Test. B12 chờ `route_v1`/`aggregate_v1` của B09 |
 | B06 | Huy + Minh | **Đã nộp (D-105).** Data report `02-data-report.pdf` nộp Moodle 15/11/2026 16:54, đúng hạn; chưa chấm điểm |
 | N12 | Huy + Minh | Huy xác nhận môn học còn yêu cầu nộp báo cáo tiến độ 2 riêng hay đã gộp vào lần nộp cuối kỳ (D-106) |
 | Các việc sau G2a | Theo ROADMAP | Thực hiện theo thứ tự gate ở [checklist nộp bài](submission_checklist.md); nộp trước 12/12/2026 21:30 |
@@ -88,7 +89,7 @@ Train/Dev cho N02 theo hợp đồng; D-101 chỉ dùng ViSpamReviews Train. Ch�
 
 - [Week 7 của Huy: D07 và N03](WEEK7_HUY_VI.md); [kết quả N03](../reproducibility/metrics/backbone_screen.json).
 - [Chạy checker C_none trên máy cá nhân](MINH_C_NONE_HANDOFF_VI.md#2-minh-kiểm-local-trước).
-- [Tiền xử lý và cache](PREPROCESSING_VI.md); [Kaggle](KAGGLE_SETUP_VI.md); [GPU laptop](LOCAL_GPU_VI.md).
+- [Tiền xử lý và cache](PREPROCESSING_VI.md); [Kaggle](KAGGLE_SETUP_VI.md); [GPU local (CUDA chung)](LOCAL_GPU_VI.md).
 - [Label Studio](annotation/CHAY_LABEL_STUDIO_VI.md), [export/import](annotation/CONG_CU_GAN_NHAN.md), [quy tắc gán nhãn](annotation/HUONG_DAN_GAN_NHAN.md).
 - [Checklist nộp bài](submission_checklist.md), [phân công](ROADMAP.md), [thứ tự việc theo người](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần), [quy trình cộng tác](../CONTRIBUTING.md#2-nhánh-và-commit).
 - [Chỉ mục bằng chứng](../reproducibility/README.md) và [sổ quyết định](../reproducibility/decisions.md).
