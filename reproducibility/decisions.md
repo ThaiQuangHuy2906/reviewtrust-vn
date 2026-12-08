@@ -1123,6 +1123,22 @@ A changed suggestion is an explicit AI `yes` or `no` that differs from Huy's ans
 | `repeated_characters` | 50 | 0 | 0 | 50 | 0 | 0 |
 | `spacing_punctuation` | 50 | 0 | 0 | 50 | 0 | 0 |
 
+### D-112 — Unify the local CUDA environment on torch 2.15.0+cu132 and keep CPU serving and CI
+
+- Date / owner: 2026-12-08 / Huy. Huy selected Option A in the session after reviewing cloud GPU pricing and quota limits and PyTorch 2.15.0 CUDA wheel availability.
+- Context: Minh asked for CPU N15/N10 measurements on 2 vCPU and 4 GiB RAM and for private M4/M5 checkpoints. Huy requested a single shared CUDA version for local GPU runs across both team laptops: Huy's RTX 3070 Laptop (driver 621.01) and Minh's RTX 4060 (Huy expects driver `>= 580`, direct check on Minh's machine pending).
+- Verified facts:
+  1. On the official PyTorch wheel index (`download.pytorch.org/whl/`), `torch==2.15.0` publishes CUDA wheels only for `cu132` and `cu134` (no `cu124`, `cu126`, `cu128`, `cu129` or `cu130`). `torch==2.15.0+cu132` already passed D-85, D-86, N03–N08 and N17 on Huy's RTX 3070 Laptop. Its compiled architecture list (`sm_75`, `sm_80`, `sm_86`, `sm_90`, `sm_100`, `sm_120`) supports Minh's RTX 4060 (compute capability 8.9) through `sm_86` binary compatibility. NVIDIA documents display driver `>= 580` as the minimum for CUDA 13.x (R595 branch for CUDA 13.2).
+  2. Public deployment stays on Azure Container Apps CPU (2 vCPU, 4 GiB, `malaysiawest`, `AzureForStudents`, `spendingLimit: On`) under D-93. Microsoft Learn lists `malaysiawest` outside the serverless GPU regions and states that Azure for Students subscriptions are not eligible for quota increases. Moving serving to cloud GPU four days before the 2026-12-12 21:30 deadline carries high quota, cold-start and cost risk.
+  3. Under N07 CV results (`reproducibility/metrics/rq1_cv.json`), M5 did not meet the promotion criteria of ML_SPEC §7.4 (`cv3_row` macro-F1 +0.0038, `gcv3_product` macro-F1 −0.0093, `SPAM-2` F1 −0.0331 on `gcv3_product`). As a result, the runtime bundle ships M4 alone (at most two encoders `M4 + I2`, or `M4 + I1`), not four encoders.
+- Decision:
+  1. Add a tracked root lock file `requirements-cuda.lock` derived from `requirements.lock`. Keep every package pin identical to `requirements.lock` except `--extra-index-url https://download.pytorch.org/whl/cu132` and `torch==2.15.0+cu132`. Keep the D-53 source-distribution exception for `py_vncorenlp==0.1.4` only.
+  2. Both team members use `.venv-gpu` installed from `requirements-cuda.lock` (Python 3.11) for local neural training, OOF extraction and evaluation. No system CUDA Toolkit installation is necessary. Minh verifies `driver_version >= 580` and `torch.cuda.is_available() == True` on his RTX 4060 before his local GPU runs (verification stays pending until Minh runs it).
+  3. Keep `requirements.lock` (CPU) for `.github/workflows/ci.yml` (`ubuntu-latest`, no GPU) and CPU checks. Keep `requirements-serving.lock`, `Dockerfile`, Azure Container Apps CPU (2 vCPU, 4 GiB, D-93), `SYSTEM_SPEC §7`, `ML_SPEC §7.4` and `ML_SPEC §16.6` unchanged.
+  4. Add `tests/test_cuda_lock.py` to keep `requirements-cuda.lock` synchronized with `requirements.lock`.
+- Alternatives rejected: replacing `requirements.lock` with `+cu132` (forces multi-gigabyte CUDA wheels on GPU-less CI runners), and migrating public web serving and `SYSTEM_SPEC §7` to cloud GPU without verified Azure student GPU quota and four days before the final submission.
+- Affects: `requirements-cuda.lock`, `tests/test_cuda_lock.py`, `docs/LOCAL_GPU_VI.md`, `docs/KAGGLE_SETUP_VI.md`, `docs/PROJECT_GUIDE_VI.md`, `docs/ROADMAP.md`, `CONTRIBUTING.md`, `README.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/PROJECT_STATUS.md`, `CHANGELOG.md`. No scientific protocol, data hash, model selection or gate status changes. English text: `STE-INSPIRED`.
+
 ### G2a open items — 2026-12-08
 
 - N15 and N19 require the three private files in the A04 adjudication receipt.

@@ -15,8 +15,10 @@ pip install pandas==3.0.5 numpy==2.4.6 scikit-learn==1.9.1 scipy==1.17.1   # Pyt
 
 **Lưu ý Windows (D-35):** môi trường từng báo `UnicodeEncodeError` khi cài editable trong đường dẫn có chữ tiếng Việt. Checkout hiện hành có `pythonpath = ["src"]` cho pytest; các script thêm `src/` vào `sys.path`. Các kiểm local Week 5 dùng cách này. Không coi kết quả đó là bằng chứng cài editable thành công trên mọi môi trường. `.gitattributes` giữ LF cho JSON/YAML/Python để kiểm hash trên Windows. Terminal CMD và PowerShell có cú pháp khác nhau; dùng [hướng dẫn CMD riêng](docs/annotation/CHAY_LABEL_STUDIO_VI.md) để mở Label Studio trên máy Huy.
 
-Máy Huy có [môi trường GPU riêng](docs/LOCAL_GPU_VI.md) theo D-85. Lock mặc định
-ở trên tiếp tục dùng CPU; gọi đúng Python của môi trường cần kiểm hoặc chạy.
+Cho các lượt huấn luyện và đánh giá neural local trên GPU NVIDIA, hai thành viên dùng
+chung `requirements-cuda.lock` (`torch==2.15.0+cu132`, D-112) trong môi trường `.venv-gpu`
+theo [hướng dẫn GPU local](docs/LOCAL_GPU_VI.md). `requirements.lock` tiếp tục dùng CPU
+cho CI GitHub Actions và kiểm hồi quy CPU; gọi đúng Python của môi trường cần chạy.
 
 ## 2. Nhánh và commit
 

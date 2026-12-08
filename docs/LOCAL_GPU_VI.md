@@ -1,14 +1,27 @@
-# GPU laptop — môi trường và số đo N02
+# GPU laptop — môi trường CUDA chung và số đo N02
 
-Đối chiếu 13/11/2026. Trang này hướng dẫn môi trường GPU riêng của Huy.
+Đối chiếu 08/12/2026. Trang này hướng dẫn môi trường CUDA dùng chung của nhóm theo
+[D-112](../reproducibility/decisions.md#d-112--unify-the-local-cuda-environment-on-torch-2150cu132-and-keep-cpu-serving-and-ci)
+và giữ hồ sơ đo laptop của Huy theo D-85/D-86.
 [PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái nhóm;
 [Week 7](WEEK7_HUY_VI.md) giữ điều kiện chạy N03.
 
 ## 1. Mục đích và phạm vi
 
-Laptop có Ryzen 7 6800H và NVIDIA RTX 3070 Laptop GPU, VRAM 8.192 MiB.
-Môi trường `.venv` cũ dùng PyTorch CPU. Việc môi trường đó báo không có CUDA
-không có nghĩa máy thiếu GPU NVIDIA.
+Từ D-112 (08/12/2026), nhóm thống nhất một phiên bản PyTorch CUDA duy nhất cho các
+lượt huấn luyện và đánh giá neural local trên hai máy:
+`torch==2.15.0+cu132` (CUDA 13.2) qua tệp `requirements-cuda.lock` ở thư mục gốc repo.
+
+- Máy Huy: Ryzen 7 6800H, NVIDIA RTX 3070 Laptop GPU (VRAM 8.192 MiB), driver `621.01`,
+  đã xác minh chạy qua D-85, D-86, N03–N08 và N17.
+- Máy Minh: NVIDIA RTX 4060 (compute capability 8.9, tương thích nhị phân với `sm_86`
+  trong wheel `cu132`), cần NVIDIA display driver `>= 580`. Huy dự đoán máy Minh đã có
+  driver `>= 580`; kiểm tra trực tiếp driver và CUDA trên máy Minh vẫn chờ Minh chạy.
+
+Môi trường `.venv` mặc định và `requirements.lock` tiếp tục dùng PyTorch CPU cho CI
+GitHub Actions (`ubuntu-latest`) và kiểm hồi quy CPU. Web công khai trên Azure Container
+Apps giữ cấu hình CPU 2 vCPU / 4 GiB theo D-93. Việc `.venv` báo không có CUDA không có
+nghĩa máy thiếu GPU NVIDIA.
 
 D-85 tạo `.venv-gpu` riêng và kiểm bằng đầu vào tổng hợp, với trọng số pretrained
 đúng revision trong `configs/backbones.yaml`. Phép kiểm không đọc corpus hoặc
@@ -16,26 +29,40 @@ chọn backbone. Nó không đóng G1, không thay N03 và không chứng minh m
 đều chạy được trên laptop. Kaggle vẫn là lựa chọn cho các lượt cần máy riêng
 hoặc bộ nhớ lớn hơn; phải ghi phần cứng và runtime thực tế của từng lượt.
 
-## 2. Dùng môi trường riêng
+## 2. Cài và kiểm môi trường CUDA chung
 
-Gọi Python bằng đường dẫn để tránh chạy nhầm môi trường:
+Tạo `.venv-gpu` bằng Python 3.11 và cài từ tệp lock CUDA dùng chung ở thư mục gốc repo
+(`requirements-cuda.lock`, giống mọi pin của `requirements.lock` trừ index `cu132` và
+`torch==2.15.0+cu132`, giữ ngoại lệ nguồn D-53 cho `py_vncorenlp==0.1.4`):
 
 ```powershell
-.venv-gpu\Scripts\python.exe -c "import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+python -m venv .venv-gpu
+.venv-gpu\Scripts\python.exe -m pip install -r requirements-cuda.lock
+```
+
+Nếu trên Windows đường dẫn thư mục có chữ tiếng Việt và `pip install -e .` báo
+`UnicodeEncodeError` (D-35), không cần cài editable; pytest dùng `pythonpath = ["src"]`
+và các script tự thêm `src/` vào `sys.path`.
+
+Kiểm tra driver NVIDIA (`>= 580` theo tài liệu CUDA 13.x của NVIDIA), PyTorch CUDA và
+tính nhất quán gói bằng đường dẫn tường minh để tránh gọi nhầm `.venv`:
+
+```powershell
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
+.venv-gpu\Scripts\python.exe -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)"
 .venv-gpu\Scripts\python.exe -m pip check
 ```
 
-Phiên cài dùng Python 3.11.9 và bản PyTorch CUDA 2.15.0+cu132 từ
-[kho wheel chính thức](https://download.pytorch.org/whl/cu132/torch/).
-Giữ nguyên NVIDIA driver 621.01. Không cần thay `.venv` hoặc `requirements.lock`.
-CUDA runtime đi kèm wheel; D-85 không cài CUDA Toolkit hệ thống.
+CUDA runtime đi kèm wheel `torch==2.15.0+cu132` từ
+[kho wheel chính thức](https://download.pytorch.org/whl/cu132/torch/); không cần cài
+CUDA Toolkit hệ thống. Nếu `driver_version` dưới `580` hoặc `torch.cuda.is_available()`
+trả `False`, cập nhật NVIDIA display driver trên máy rồi kiểm tra lại lệnh trên. Không
+chạy lệnh nâng cấp CUDA vào môi trường `.venv` CPU và không sửa `requirements.lock`.
 
-Tệp cài riêng nằm ở `artifacts/local_gpu_d85/requirements-gpu.lock`. Nó được tạo
-từ `requirements.lock`, chỉ thay URL index `cpu` thành `cu132` và dòng
-`torch==2.15.0+cpu` thành `torch==2.15.0+cu132`. Các pin khác giữ nguyên.
-Khi cần tái tạo trên cùng loại máy, tạo môi trường mới rồi cài tệp đó; không
-chạy lệnh nâng cấp vào môi trường CPU. Kiểm driver và wheel trên máy khác trước
-khi dùng lại lựa chọn CUDA này.
+Bản chụp lịch sử của D-85 giữ nguyên tại `artifacts/local_gpu_d85/requirements-gpu.lock`
+(cùng bộ pin với `requirements-cuda.lock`). Kiểm tra tự động trong
+`tests/test_cuda_lock.py` giữ `requirements-cuda.lock` khớp mọi pin còn lại của
+`requirements.lock`.
 
 ## 3. Phép đo và cách đọc
 

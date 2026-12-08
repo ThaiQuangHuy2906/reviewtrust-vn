@@ -139,10 +139,12 @@ Quy tắc bắt buộc:
 3. Kiểm tra `java -version` in ra 17. Nếu dùng WSL thì cài Java trong WSL; không trộn Python Windows với Java WSL.
 4. Đặt biến môi trường `VIETTRUST_DATA` trỏ tới thư mục `data/` của repo (mặc định là `data/` nếu không đặt).
 
-Máy có GPU NVIDIA có thể dùng môi trường CUDA riêng theo [LOCAL_GPU_VI](LOCAL_GPU_VI.md).
-Giữ môi trường CPU để kiểm hồi quy. Trước vòng chọn N03, đo N02 trên GPU sẽ chạy
-và ghi thời gian máy khả dụng theo ML_SPEC §7.5. N02 cố định chuẩn bị bằng chứng
-G1; N03 vẫn chờ G1, theo PROJECT_SPEC §10.
+Hai máy có GPU NVIDIA dùng chung môi trường CUDA `.venv-gpu` cài từ
+`requirements-cuda.lock` (`torch==2.15.0+cu132`, D-112) theo [LOCAL_GPU_VI](LOCAL_GPU_VI.md).
+Giữ môi trường `.venv` CPU (`requirements.lock`) cho CI và kiểm hồi quy CPU. Azure
+Container Apps tiếp tục dùng cấu hình CPU 2 vCPU / 4 GiB (D-93). Trước vòng chọn N03, đo
+N02 trên GPU sẽ chạy và ghi thời gian máy khả dụng theo ML_SPEC §7.5. N02 cố định chuẩn bị
+bằng chứng G1; N03 vẫn chờ G1, theo PROJECT_SPEC §10.
 
 ### 3.2 Kaggle (GPU)
 
@@ -1074,7 +1076,8 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 ### 9.1 Lệnh hay dùng
 
 ```bash
-pip install -r requirements.lock -e ".[ml,serve,dev]" --only-binary=:all: --no-binary=py-vncorenlp  # D02; ngoại lệ nguồn duy nhất D-53
+pip install -r requirements.lock -e ".[ml,serve,dev]" --only-binary=:all: --no-binary=py-vncorenlp  # D02 CPU/CI; ngoại lệ nguồn duy nhất D-53
+pip install -r requirements-cuda.lock                                                               # D-112 CUDA chung (torch==2.15.0+cu132) trong .venv-gpu
 ruff check . && mypy src && pytest -q -m "not data and not java and not slow and not network"   # trước khi mở PR (sau D02; CI chạy lệnh này khi D02 tạo lại ci.yml)
 pytest -q -m data                           # test trên dữ liệu thật (chỉ máy có data/)
 pytest -q -m java                           # test tách từ thật (cần Java 17)
