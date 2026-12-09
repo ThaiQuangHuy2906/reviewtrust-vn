@@ -29,6 +29,7 @@ from reviewtrust.insight.run import load_reviewed_lexicon
 from reviewtrust.product.report import ASPECT_NAMES, ProductReportService
 from reviewtrust.serving.bundle import LoadedBundle, default_bundle_path, load_bundle
 from reviewtrust.serving.errors import ApiError, ReviewInputError, error_response
+from reviewtrust.serving.importer import TikiProductImporter, is_product_import_enabled
 from reviewtrust.serving.inference import (
     LABELS_VI,
     InferenceService,
@@ -58,6 +59,8 @@ from reviewtrust.serving.schemas import (
     ExplainResponse,
     Explanation,
     ModelInfo,
+    ProductImportRequest,
+    ProductImportResponse,
     ProductRequest,
     ProductResponse,
 )
@@ -194,7 +197,7 @@ def _build_analyze_response(request_id: str, info: ModelInfo, result: dict[str, 
     )
 
 
-def _model_info(bundle: LoadedBundle, segmenter: Segmenter) -> ModelInfo:
+def _model_info(bundle: LoadedBundle, segmenter: Segmenter, *, product_import: bool = False) -> ModelInfo:
     segmenter_version = str(segmenter.config["version"])
     return ModelInfo(
         bundle_id=bundle.bundle_id,
@@ -220,9 +223,10 @@ def _model_info(bundle: LoadedBundle, segmenter: Segmenter) -> ModelInfo:
         rate_limits={
             "analyze": "20 requests/minute/direct peer",
             "explain": "4 requests/minute/direct peer",
+            "product_import": "1 request/10 seconds/direct peer",
         },
         warnings=["M1_UNCALIBRATED_SMOKE", "NOT_A_G5_RELEASE_BUNDLE"],
-        capabilities={"explain": False, "product_import": False, "batch": False},
+        capabilities={"explain": False, "product_import": product_import, "batch": False},
         limitations=list(LIMITATIONS_VI),
         model_card={
             "status": "legacy_smoke",
@@ -232,7 +236,13 @@ def _model_info(bundle: LoadedBundle, segmenter: Segmenter) -> ModelInfo:
     )
 
 
-def _neural_model_info(bundle: NeuralBundle, segmenter: Segmenter, *, threshold: float) -> ModelInfo:
+def _neural_model_info(
+    bundle: NeuralBundle,
+    segmenter: Segmenter,
+    *,
+    threshold: float,
+    product_import: bool = False,
+) -> ModelInfo:
     released = bundle.card["stage"] == RELEASE_STAGE
     preprocess = read_json(bundle.root / "preprocess.json")
     return ModelInfo(
@@ -262,14 +272,16 @@ def _neural_model_info(bundle: NeuralBundle, segmenter: Segmenter, *, threshold:
             "review_codepoints": 3_000, "description_codepoints": 20_000, "category_codepoints": 100,
             "body_bytes": MAX_ANALYZE_BODY, "explain_max_words": 128, "product_reviews": 100,
             "product_total_review_codepoints": 100_000, "product_body_bytes": MAX_PRODUCT_BODY,
+            "product_import_reviews": 50,
         },
         rate_limits={
             "analyze": "20 requests/minute/direct peer",
             "explain": "4 requests/minute/direct peer",
             "product": "3 requests/minute/direct peer",
+            "product_import": "1 request/10 seconds/direct peer",
         },
         warnings=[] if released else ["NOT_A_G5_RELEASE_BUNDLE"],
-        capabilities={"explain": True, "product_import": False, "batch": False},
+        capabilities={"explain": True, "product_import": product_import, "batch": False},
         limitations=list(LIMITATIONS_VI),
         model_card=build_neural_model_card(bundle),
     )
@@ -300,10 +312,18 @@ def _load_neural(app: FastAPI, path: Path, *, candidate: bool) -> None:
     app.state.product_reports = reports
     app.state.bundle = bundle
     app.state.inference = inference
-    app.state.model_info = _neural_model_info(bundle, segmenter, threshold=inference.threshold)
+    app.state.model_info = _neural_model_info(
+        bundle, segmenter, threshold=inference.threshold,
+        product_import=bool(getattr(app.state, "product_import_enabled", False)),
+    )
 
 
-def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None = None) -> FastAPI:
+def create_app(
+    bundle_dir: str | Path | None = None,
+    *,
+    bundle_mode: str | None = None,
+    enable_product_import: bool | None = None,
+) -> FastAPI:
     """Select the startup profile and bundle independently of requests."""
     configured = Path(bundle_dir) if bundle_dir is not None else None
 
@@ -379,7 +399,9 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
         app.state.bundle = bundle
         app.state.segmenter = segmenter
         app.state.inference = inference
-        app.state.model_info = _model_info(bundle, segmenter)
+        app.state.model_info = _model_info(
+            bundle, segmenter, product_import=bool(getattr(app.state, "product_import_enabled", False)),
+        )
 
     app = FastAPI(
         title="VietTrust API",
@@ -388,9 +410,14 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
         docs_url=None,
         redoc_url=None,
     )
+    app.state.product_import_enabled = (
+        enable_product_import if enable_product_import is not None else is_product_import_enabled()
+    )
     app.state.rate_limiter = RateLimiter()
     app.state.explain_rate_limiter = RateLimiter(limit=4, window_seconds=60.0)
     app.state.product_rate_limiter = RateLimiter(limit=3)
+    app.state.import_rate_limiter = RateLimiter(limit=1, window_seconds=10.0)
+    app.state.product_importer = TikiProductImporter()
     app.state.inference_gate = InferenceGate()
 
     @app.middleware("http")
@@ -653,6 +680,35 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
             return ProductResponse.model_validate(result)
         except TimeoutError:
             raise ApiError("TIMEOUT", retryable=True) from None
+
+    @app.post(
+        "/api/v1/product/import",
+        response_model=ProductImportResponse,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": ProductImportRequest.model_json_schema()}},
+            }
+        },
+    )
+    async def import_product(request: Request) -> ProductImportResponse:
+        if not app.state.product_import_enabled:
+            raise ApiError("FEATURE_DISABLED")
+        _require_json(request)
+        await app.state.import_rate_limiter.check(_peer_key(request))
+        value = _parse_json(await _read_limited_body(request, MAX_ANALYZE_BODY))
+        try:
+            payload = ProductImportRequest.model_validate(value)
+        except ValidationError as exc:
+            errors = exc.errors(include_input=False, include_url=False)
+            if any(error["type"] == "extra_forbidden" for error in errors):
+                raise ApiError("UNKNOWN_FIELD") from None
+            if any(error["type"] == "string_too_long" for error in errors):
+                raise ApiError("UNSUPPORTED_URL") from None
+            raise ApiError("INVALID_TYPE") from None
+        importer: TikiProductImporter = app.state.product_importer
+        data = await importer.import_product(payload.product_url)
+        return ProductImportResponse.model_validate(data)
 
     @app.get("/", include_in_schema=False)
     async def trial_home() -> FileResponse:

@@ -21,10 +21,14 @@ MESSAGES = {
     "RATE_LIMITED": "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.",
     "TIMEOUT": "Yêu cầu đã hết thời gian xử lý.",
     "INFERENCE_FAILED": "Không thể hoàn tất suy luận.",
+    "UNSUPPORTED_URL": "Liên kết sản phẩm không được hỗ trợ. Hiện chỉ hỗ trợ liên kết sản phẩm Tiki (https://tiki.vn/...).",
+    "LOOKUP_FAILED": "Không thể lấy dữ liệu từ trang sản phẩm. Bạn vẫn có thể dán review hoặc tải tệp CSV.",
+    "FEATURE_DISABLED": "Tính năng nhập từ link sản phẩm hiện đang tắt.",
 }
 
 STATUS_BY_CODE = {
     "MALFORMED_JSON": 400,
+    "UNSUPPORTED_URL": 400,
     "UNKNOWN_FIELD": 422,
     "INVALID_TYPE": 422,
     "EMPTY_REVIEW": 422,
@@ -35,8 +39,10 @@ STATUS_BY_CODE = {
     "DUPLICATE_REVIEW_ID": 422,
     "NO_VALID_REVIEW": 422,
     "UNSUPPORTED_MEDIA_TYPE": 415,
+    "FEATURE_DISABLED": 404,
     "NOT_READY": 503,
     "RATE_LIMITED": 429,
+    "LOOKUP_FAILED": 502,
     "TIMEOUT": 504,
     "INFERENCE_FAILED": 500,
 }

@@ -61,6 +61,28 @@ class ProductRequest(StrictModel):
     reviews: list[ProductReview] = Field(min_length=1)
 
 
+class ProductImportRequest(StrictModel):
+    """Single marketplace URL submitted to the feature-flagged importer."""
+
+    product_url: StrictStr = Field(min_length=1, max_length=2048)
+
+
+class ImportedReviewItem(StrictModel):
+    """One sanitized review ready for POST /api/v1/product/analyze."""
+
+    review_id: str
+    text: str
+
+
+class ProductImportResponse(StrictModel):
+    """Product and up to 50 newest text reviews in §3.8 request shape plus source notice."""
+
+    product: ProductContext
+    reviews: list[ImportedReviewItem]
+    source: Literal["tiki"]
+    notice: str
+
+
 class ProductVersions(StrictModel):
     """Published identity of the guard, insight and rule components."""
 
