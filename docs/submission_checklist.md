@@ -81,7 +81,7 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 - [x] E02 — chạy Dev một lần, fit nhiệt độ · Huy · MT (xong 09/12, D-118, `M4 T=1,212031`, `M5 T=1,342032`, [heldout_presegment.json](../reproducibility/metrics/heldout_presegment.json), [calibration.json](../reproducibility/metrics/calibration.json))
 - [ ] E03 — Test ReviewGuard và VietTrust-Live một lần · Huy · TT (Live: MT). Bộ chạy đã qua lượt giả. [Trạng thái G4](PROJECT_STATUS.md#chuẩn-bị-sự-kiện-test)
 - [ ] E07 — Test ReviewInsight một lần · Minh · TT. Bộ chạy đã qua lượt giả. Cần ba checkpoint I2 đã đăng ký. [Trạng thái G4](PROJECT_STATUS.md#chuẩn-bị-sự-kiện-test)
-- [ ] E04 — thống kê cuối, bootstrap, Holm · Huy · TT
+- [ ] E04 — thống kê cuối, bootstrap, Holm · Huy · TT. Đã có `scripts/export_test_metrics.py` (kiểm trên dữ liệu giả). [Trạng thái G4](PROJECT_STATUS.md#chuẩn-bị-sự-kiện-test)
 - [ ] E08 — end-to-end trên VietTrust-Eval test · Huy + Minh · TT
 - [ ] E09 — MatchGate trên VietTrust-Eval test và VietTrust-Swap test · Minh · MT
 - [ ] E05 — robustness trên Test · Huy · MT

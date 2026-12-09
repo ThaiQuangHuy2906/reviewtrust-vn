@@ -959,7 +959,7 @@ Tái dùng bộ chọn bằng chứng N14 theo [D-113](../reproducibility/decisi
 
 #### E04 · Thống kê cuối · SV1 · TT
 
-Bootstrap cụm sản phẩm cho C1, C2; p-value bootstrap hai phía, α = 0,05, Holm–Bonferroni qua C1–C2; Wilson cho recall từng lớp; mean ± SD qua seed (phụ); C3 đã có từ CV (ML_SPEC §12.1). Chỉ dùng từ "có ý nghĩa thống kê" và "tốt hơn" theo đúng quy tắc này.
+Bootstrap cụm sản phẩm cho C1, C2; p-value bootstrap hai phía, α = 0,05, Holm–Bonferroni qua C1–C2; Wilson cho recall từng lớp; mean ± SD qua seed (`ddof=1` cho M4, M5, R1, phụ); C3 đã có từ CV (ML_SPEC §12.1). Chỉ dùng từ "có ý nghĩa thống kê" và "tốt hơn" theo đúng quy tắc này. Đã có `src/reviewtrust/evaluation/test_event_stats.py` và `scripts/export_test_metrics.py` (mặc định chỉ in kế hoạch; `--execute` kiểm `event_receipt.json`, tính E04 và ghi một lần 6 tệp JSON tổng hợp đã kiểm chống rò rỉ vào `reproducibility/metrics/`, loại trừ mọi tệp `.jsonl` theo dòng).
 
 #### E08 · End-to-end · SV1 + SV2 · TT
 
@@ -1074,6 +1074,11 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
   sự kiện và dự đoán theo dòng phải nằm ngoài Git.
 - Dùng `--score-saved` để tính lại metric E03/E07 khi cần. Lệnh chỉ đọc
   dự đoán đã lưu, kiểm SHA-256 và lưu bảng tính lại trong thư mục sự kiện.
+- Sau khi `--finalize` ghi `event_receipt.json`, chạy
+  `python scripts/export_test_metrics.py --execute` để kiểm checksum toàn
+  bộ biên nhận, tính E04 từ dự đoán đã lưu và ghi một lần 6 tệp JSON tổng
+  hợp công khai sang `reproducibility/metrics/` (loại trừ toàn bộ `.jsonl`
+  theo dòng và từ chối xuất nếu phát hiện khóa hoặc định danh riêng tư).
 - Mỗi lượt ghi receipt bắt đầu trước khi gọi bộ dự đoán. Nếu lượt nào
   dừng giữa chừng, giữ thư mục và receipt, rồi xử lý theo bước 4. Không tạo
   một thư mục sự kiện khác để chạy lại.

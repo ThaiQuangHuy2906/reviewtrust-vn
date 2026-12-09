@@ -120,6 +120,13 @@ Ngày 09/12/2026, đã kiểm `scripts/run_test_event.py` và
 Script lưu lượt classical, notebook lưu lượt neural, rồi script đọc
 kết quả đã lưu. Lượt giả kiểm số tệp và quy trình ghi receipt.
 Các test riêng kiểm bộ chuyển đổi dự đoán và cách tính metric.
+`src/reviewtrust/evaluation/test_event_stats.py` và
+`scripts/export_test_metrics.py` chuẩn bị phần thống kê cuối E04 (C1/C2
+bootstrap cụm sản phẩm `n=2.000`, `seed=2026`, p-value hai phía,
+Holm–Bonferroni, mean ± SD `ddof=1` cho M4/M5/R1, khoảng Wilson recall)
+và bước xuất 6 tệp JSON tổng hợp công khai có kiểm checksum
+`event_receipt.json` cùng bộ lọc chống rò rỉ; mới kiểm trên dữ liệu giả,
+chưa chạm tập Test.
 
 Preflight tại máy Huy đã kiểm hai tag freeze, các hash trong hồ sơ
 freeze, bốn tệp nhãn theo D-120, trọng số ReviewGuard, nhiệt độ E02, cache
