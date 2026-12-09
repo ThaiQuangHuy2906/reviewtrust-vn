@@ -1,0 +1,207 @@
+{
+  "code_commit": "70ff9b5f32ab1757b1ea769e232030955064c13f",
+  "event_mode": "test",
+  "event_receipt_sha256": "60f5d02ee38f6339b297f2a91170387f63121a11653f73c8a2bdf699f6ee3735",
+  "metrics": {
+    "active_filter_counterfactual": true,
+    "d114_gold_match_rejections": {
+      "natural": {
+        "laptop, máy tính để bàn": {
+          "bàn phím": 1,
+          "ram": 0
+        },
+        "điện thoại": {
+          "bàn phím": 0,
+          "ram": 0
+        }
+      },
+      "swap": {
+        "laptop, máy tính để bàn": {
+          "bàn phím": 0,
+          "ram": 0
+        },
+        "điện thoại": {
+          "bàn phím": 0,
+          "ram": 0
+        }
+      }
+    },
+    "detection": {
+      "natural": {
+        "coverage": 0.9304635761589404,
+        "false_rejection": 0.012145748987854251,
+        "gold_match": 247,
+        "gold_mismatch": 2,
+        "gold_mismatch_share": 0.006622516556291391,
+        "gold_none": 53,
+        "gold_none_MATCH_count": 2,
+        "gold_none_MATCH_share": 0.03773584905660377,
+        "gold_none_MISMATCH_count": 1,
+        "gold_none_MISMATCH_share": 0.018867924528301886,
+        "gold_none_NOT_CHECKED_count": 0,
+        "gold_none_NOT_CHECKED_share": 0.0,
+        "gold_none_UNCERTAIN_count": 50,
+        "gold_none_UNCERTAIN_share": 0.9433962264150944,
+        "gold_none_share": 0.17549668874172186,
+        "items": 302,
+        "precision": null,
+        "recall": null
+      },
+      "swap": {
+        "coverage": 0.9105960264900662,
+        "different_type_recall": 0.25287356321839083,
+        "false_rejection": 0.0,
+        "gold_match": 152,
+        "gold_mismatch": 89,
+        "gold_mismatch_share": 0.2947019867549669,
+        "gold_none": 61,
+        "gold_none_MATCH_count": 1,
+        "gold_none_MATCH_share": 0.01639344262295082,
+        "gold_none_MISMATCH_count": 4,
+        "gold_none_MISMATCH_share": 0.06557377049180328,
+        "gold_none_NOT_CHECKED_count": 3,
+        "gold_none_NOT_CHECKED_share": 0.04918032786885246,
+        "gold_none_UNCERTAIN_count": 53,
+        "gold_none_UNCERTAIN_share": 0.8688524590163934,
+        "gold_none_share": 0.20198675496688742,
+        "items": 302,
+        "p1_outside_product": 0.02247191011235955,
+        "p1r_outside_product": 0.2696629213483146,
+        "precision": 0.8518518518518519,
+        "recall": 0.25842696629213485,
+        "same_type_recall": 0.5
+      }
+    },
+    "frozen_runtime_mode": "display_only",
+    "guard_source": "N17.M4.gcv3_product.seed42.eval",
+    "injected_items": 89,
+    "insertion": {
+      "P0": {
+        "NEGATIVE_displayed": 10,
+        "NEGATIVE_precision": 0.3,
+        "NEGATIVE_recall": null,
+        "NEGATIVE_reference": 5,
+        "POSITIVE_displayed": 97,
+        "POSITIVE_precision": 0.6907216494845361,
+        "POSITIVE_recall": 0.8375,
+        "POSITIVE_reference": 80,
+        "abstention": 0.0,
+        "contamination": 0.10309278350515463,
+        "coverage": 1.0,
+        "displayed": 107,
+        "evidence": 291,
+        "evidence_support": 0.6804123711340206,
+        "f1": 0.7291666666666666,
+        "precision": 0.6542056074766355,
+        "product_mean_precision": 0.6707936507936509,
+        "recall": 0.8235294117647058,
+        "reference": 85,
+        "wrong_product_evidence_share": 0.281786941580756
+      },
+      "P1": {
+        "NEGATIVE_displayed": 9,
+        "NEGATIVE_precision": null,
+        "NEGATIVE_recall": null,
+        "NEGATIVE_reference": 5,
+        "POSITIVE_displayed": 95,
+        "POSITIVE_precision": 0.7052631578947368,
+        "POSITIVE_recall": 0.8375,
+        "POSITIVE_reference": 80,
+        "abstention": 0.0,
+        "contamination": 0.036231884057971016,
+        "coverage": 0.8056265984654731,
+        "displayed": 104,
+        "evidence": 276,
+        "evidence_support": 0.7282608695652174,
+        "f1": 0.7407407407407407,
+        "precision": 0.6730769230769231,
+        "product_mean_precision": 0.6874603174603175,
+        "recall": 0.8235294117647058,
+        "reference": 85,
+        "wrong_product_evidence_share": 0.2971014492753623
+      },
+      "P1+R": {
+        "NEGATIVE_displayed": 6,
+        "NEGATIVE_precision": null,
+        "NEGATIVE_recall": null,
+        "NEGATIVE_reference": 5,
+        "POSITIVE_displayed": 86,
+        "POSITIVE_precision": 0.7674418604651163,
+        "POSITIVE_recall": 0.825,
+        "POSITIVE_reference": 80,
+        "abstention": 0.0,
+        "contamination": 0.04048582995951417,
+        "coverage": 0.7416879795396419,
+        "displayed": 92,
+        "evidence": 247,
+        "evidence_support": 0.7165991902834008,
+        "f1": 0.768361581920904,
+        "precision": 0.7391304347826086,
+        "product_mean_precision": 0.7261111111111112,
+        "recall": 0.8,
+        "reference": 85,
+        "wrong_product_evidence_share": 0.22672064777327935
+      },
+      "P1+R*": {
+        "NEGATIVE_displayed": 5,
+        "NEGATIVE_precision": null,
+        "NEGATIVE_recall": null,
+        "NEGATIVE_reference": 5,
+        "POSITIVE_displayed": 71,
+        "POSITIVE_precision": 0.8732394366197183,
+        "POSITIVE_recall": 0.775,
+        "POSITIVE_reference": 80,
+        "abstention": 0.03333333333333333,
+        "contamination": 0.046153846153846156,
+        "coverage": 0.5805626598465473,
+        "displayed": 76,
+        "evidence": 195,
+        "evidence_support": 0.7538461538461538,
+        "f1": 0.7950310559006211,
+        "precision": 0.8421052631578947,
+        "product_mean_precision": 0.856896551724138,
+        "recall": 0.7529411764705882,
+        "reference": 85,
+        "wrong_product_evidence_share": 0.0
+      }
+    },
+    "insertion_intervals_P1+R-P1": {
+      "precision": {
+        "estimate": 0.06605351170568552,
+        "left_abstention": 0.0,
+        "lower": 0.022603163348312517,
+        "products": 30,
+        "right_abstention": 0.0,
+        "upper": 0.11117703172937726,
+        "valid_replicates": 2000
+      },
+      "wrong_product_evidence_share": {
+        "estimate": -0.07038080150208295,
+        "left_abstention": 0.0,
+        "lower": -0.1074285571107149,
+        "products": 30,
+        "right_abstention": 0.0,
+        "upper": -0.034665562615700196,
+        "valid_replicates": 2000
+      }
+    },
+    "swap_interpretation": "Controlled stress test",
+    "target_types": {
+      "accuracy": 0.8,
+      "checked": 38,
+      "correct": 32,
+      "coverage": 0.95,
+      "products": 40
+    },
+    "target_types_test": {
+      "accuracy": 0.7333333333333333,
+      "checked": 28,
+      "correct": 22,
+      "coverage": 0.9333333333333333,
+      "products": 30
+    }
+  },
+  "source_file": "e09_matchgate_metrics.json",
+  "source_sha256": "dc609696ab040edfc4ccf2dea4d338adfa2edcf31e3421a2617d2a0b1fe4673b",
+  "version": "test_event_public_report_v1"
+}

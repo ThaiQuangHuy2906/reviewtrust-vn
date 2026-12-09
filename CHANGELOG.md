@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Executed the single coordinated Gate G4 Test event (`E03`, `E04`, `E05`,
+  `E07`, `E08`, `E09`) once on clean `main` (`70ff9b5`) in pure `fp32`
+  after verifying all three N13 I2 checkpoints from Minh (`PREFLIGHT_EXIT = 0`),
+  exported six leak-checked public aggregate JSON files to
+  `reproducibility/metrics/`, appended the 72 private phase SHA-256 hashes
+  and 6 public export hashes to `reproducibility/freeze.md`, and updated
+  project status documents (`E06` error analysis and G5 remain open).
 - Added `src/reviewtrust/evaluation/test_event_stats.py`,
   `scripts/export_test_metrics.py`, and synthetic tests in
   `tests/test_test_event_stats.py` to compute E04 statistics (C1/C2 paired
