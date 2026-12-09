@@ -89,7 +89,7 @@ def client(bundle_dir: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestCl
     FakeSegmenter.calls = 0
     FakeSegmenter.seen = []
     monkeypatch.setattr(app_module, "Segmenter", FakeSegmenter)
-    with TestClient(create_app(bundle_dir)) as test_client:
+    with TestClient(create_app(bundle_dir, bundle_mode="legacy")) as test_client:
         yield test_client
 
 
@@ -228,7 +228,7 @@ def test_health_ready_model_and_docs_publish_only_implemented_state(client: Test
 
 
 def test_invalid_bundle_keeps_process_alive_but_not_ready(tmp_path: Path):
-    with TestClient(create_app(tmp_path / "missing")) as client:
+    with TestClient(create_app(tmp_path / "missing", bundle_mode="legacy")) as client:
         assert client.get("/healthz").status_code == 200
         for path in ("/readyz", "/api/v1/model"):
             response = client.get(path)
@@ -250,7 +250,7 @@ def test_bundle_and_segmenter_load_once_for_multiple_requests(client: TestClient
 
 def test_rate_limit_returns_retry_after(bundle_dir: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(app_module, "Segmenter", FakeSegmenter)
-    with TestClient(create_app(bundle_dir)) as client:
+    with TestClient(create_app(bundle_dir, bundle_mode="legacy")) as client:
         for _ in range(20):
             assert post(client, {"review_text": "tốt"}).status_code == 200
         response = post(client, {"review_text": "tốt"})
@@ -340,8 +340,9 @@ def test_unmatched_url_and_query_are_not_logged(client: TestClient, caplog):
 
 def test_cancelled_analyze_holds_capacity_until_native_worker_finishes():
     async def exercise():
-        app = create_app()
+        app = create_app(bundle_mode="legacy")
         app.state.ready = True
+        app.state.model_info = SimpleNamespace(model_id="M1")
         gate = InferenceGate(wait_seconds=0.01)
         app.state.inference_gate = gate
         started, finished = threading.Event(), threading.Event()
@@ -399,7 +400,7 @@ def test_failed_warmup_remains_unready_and_cleans_up(bundle_dir, monkeypatch, ti
     monkeypatch.setattr(app_module, "Segmenter", ClosableSegmenter)
     monkeypatch.setattr(app_module.InferenceService, "warm_up", warmup)
     monkeypatch.setattr(app_module, "ANALYZE_TIMEOUT_SECONDS", 0.01)
-    with TestClient(create_app(bundle_dir)) as client:
+    with TestClient(create_app(bundle_dir, bundle_mode="legacy")) as client:
         try:
             assert client.get("/readyz").status_code == 503
             assert not closed.is_set()

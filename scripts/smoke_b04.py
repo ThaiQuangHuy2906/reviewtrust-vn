@@ -33,7 +33,7 @@ def main() -> int:
     case_pairs = 0
     case_max_error = 0.0
     probes_max_error = 0.0
-    with TestClient(create_app(args.bundle)) as client:
+    with TestClient(create_app(args.bundle, bundle_mode="legacy")) as client:
         health = client.get("/healthz")
         ready = client.get("/readyz")
         model = client.get("/api/v1/model")

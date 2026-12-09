@@ -13,6 +13,7 @@ Nếu chạy từ source mà chưa cài editable, thêm `--app-dir src` vào l�
 Sau khi merge B10 (PR #155, `db9b433`), mở dashboard tại `http://127.0.0.1:8000/`.
 Trang kiểm từng review ở `/review.html` và trang giới thiệu ở `/about.html`.
 Xem [runbook G2a](G2A_MINH_VI.md) để thử sản phẩm mẫu với M1 và I0.
+Xem [hướng dẫn R01/R08](R01_R08_LOCAL_VI.md) để build bundle phát hành M4 + I2, kiểm parity CPU bằng `scripts/smoke_test.py` và kiểm dashboard bằng Playwright.
 
 Minh đã xác nhận tự kiểm giao diện local thấy ổn và cho tiếp tục B11. Xác nhận này
 khác với kiểm browser tự động; chưa ghi thiết bị/browser cụ thể.

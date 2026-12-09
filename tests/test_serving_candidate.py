@@ -115,7 +115,7 @@ def test_default_candidate_api_identity_case_and_override(candidate_bundle, monk
     monkeypatch.delenv("VIETTRUST_BUNDLE", raising=False)
     monkeypatch.setattr(app_module, "default_bundle_path", lambda: path)
     monkeypatch.setattr(app_module, "Segmenter", RecordingSegmenter)
-    with TestClient(app_module.create_app()) as client:
+    with TestClient(app_module.create_app(bundle_mode="legacy")) as client:
         assert client.get("/readyz").status_code == 200
         info = client.get("/api/v1/model").json()
         assert info["model_id"] == "M1_experimental"
@@ -129,9 +129,9 @@ def test_default_candidate_api_identity_case_and_override(candidate_bundle, monk
         assert outputs[0]["bundle_id"] == info["bundle_id"]
     # A broken explicit selection must not fall back to the healthy default.
     monkeypatch.setenv("VIETTRUST_BUNDLE", str(tmp_path / "missing"))
-    with TestClient(app_module.create_app()) as client:
+    with TestClient(app_module.create_app(bundle_mode="legacy")) as client:
         assert client.get("/readyz").status_code == 503
-    with TestClient(app_module.create_app(path)) as client:
+    with TestClient(app_module.create_app(path, bundle_mode="legacy")) as client:
         assert client.get("/readyz").status_code == 200
 
 

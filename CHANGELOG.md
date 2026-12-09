@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Completed R01 and R08 on the merged G4/E06 baseline (`108cbd7`):
+  - Added `scripts/build_bundle.py`, `src/reviewtrust/serving/release_bundle.py`,
+    `src/reviewtrust/serving/neural.py`, and `scripts/smoke_test.py` to build,
+    verify, and smoke-test the immutable M4 + I2 release bundle (`bundle_id`
+    `a94fecde69ca`, deterministic across rebuilds, CPU `fp32` parity
+    `2.41e-8 <= 1e-4` against sealed G4 Test predictions).
+  - Updated `src/reviewtrust/serving/app.py`, `src/reviewtrust/serving/schemas.py`,
+    `web/index.html`, and `web/js/product.js` so `/api/v1/model` exposes
+    `backbone`, `window_policy`, and the bundle `insight_threshold`, zero-content-token
+    reviews return `EMPTY_REVIEW`, `aggregation.json` lists only the validated
+    category under `supported_categories`, and the dashboard uses the pinned
+    category selector, shows `bundle_id` in the footer, links to `/about.html`,
+    validates product responses, and passes offline Playwright checks on the
+    release bundle.
 - Added `src/reviewtrust/evaluation/error_analysis.py`,
   `scripts/run_error_analysis.py`, and synthetic unit tests in
   `tests/test_error_analysis.py` to compute E06 (`#137`) post-Test error

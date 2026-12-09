@@ -1,4 +1,20 @@
-# B11 smoke — bản thử Goal 4
+# Hồ sơ chuẩn bị phát hành
+
+## Chuẩn bị R01 và R08
+
+Ngày 09/12/2026, Minh hoàn thiện R01 và R08 trên nhánh `feature/neural-release-dashboard` sau khi đồng bộ `origin/main` tại `108cbd7` (PR #164 G4 và PR #165 E06) và nhận đủ bàn giao riêng tư Đợt 1 + 2B từ Huy.
+[Hướng dẫn local](../docs/R01_R08_LOCAL_VI.md) ghi lệnh build, `scripts/smoke_test.py` và provenance đầu vào.
+
+| Phần | Trạng thái và bằng chứng |
+|---|---|
+| Audit | Khớp 25 mục ở hồ sơ tag `insight-freeze` và 61 mục ở `design-freeze` (59 tệp duy nhất). Khớp SHA-256 checkpoint `M4` E01 (`b0a32525...`), `M4.calibration.json` E02 (`T = 1,2120311692266492`), checkpoint `I2` N13 (`90e26e5e...`), `event_receipt.json` (`60f5d02e...`) và 6 JSON công khai PR #164 (`ef3649e`). |
+| R01 — Bundle phát hành thật | Build hai lần độc lập bằng `scripts/build_bundle.py --out models/bundles/release-20261209` cho `manifest.json` khớp từng byte (`SHA-256`: `a94fecde69ca0ee172c592a9557d15fab398d80c9d8fd31a78e9c7b2778d650d`, **`bundle_id = a94fecde69ca`**, `stage = release_bundle_verified_g4`, `test_evaluated = true`). `aggregation.json` chỉ liệt kê danh mục đã kiểm định `Điện Thoai - Máy Tính` dưới `supported_categories`; `NeuralInference` đọc `threshold` từ `insight/insight.json`, chuyển 0 token nội dung sang `EMPTY_REVIEW`, và `/api/v1/model` xuất đủ `backbone`, `window_policy` cùng `insight_threshold`. |
+| R01 — Parity CPU vs G4 (`scripts/smoke_test.py --offline`) | Chạy offline (chặn socket ngoài loopback) trên `models/bundles/release-20261209` (`a94fecde69ca`) đối chiếu với dự đoán G4 đã niêm phong: **M4** `5/5` mẫu khớp argmax, **`max_abs_probability_difference = 2,41e-8 <= 1e-4`**; **I2 UIT** `5/5` mẫu khớp tập cặp và span (`18` cặp); **I2 VietTrust-Eval** `5/5` mẫu khớp tập cặp và span (`7` cặp); sản phẩm tự viết `8/8` hợp lệ (`2` điểm mạnh, `1` điểm yếu, `2` review dịch vụ). |
+| R08 — Dashboard & Playwright thật | Dashboard `/` có `<select>` 12 danh mục chuẩn, liên kết `/about.html`, chân trang hiển thị `bundle_id` từ `/api/v1/model`, kiểm tra cấu trúc phản hồi fail-closed và thông báo đúng đặc tả. **Playwright Edge headless offline trên bundle phát hành thật:** `/readyz` đạt 200 sau `16,98 giây`, sản phẩm mẫu 8 review trả HTTP 200 trong `2.331 ms` (`2` điểm mạnh, `2` điểm yếu, bật "Xem bằng chứng" có `<mark>` highlight, khớp `bundle_id` trên footer và báo cáo). Bộ `tests/test_product_browser.py` synthetic: `3/3` ca đạt. |
+| Hồi quy local | Pytest theo marker CI đạt 942 ca, bỏ qua 1 ca symlink Windows và loại 14 ca theo marker (gồm E06 và ca `RELEASE_STAGE` mới). Node đạt 14 ca. Playwright đạt 3 ca. Ruff, mypy (123 tệp), kiểm tài liệu (1.372/1.372) và diff đều đạt. |
+| Bước tiếp theo (G5) | R01 và R08 đã hoàn tất kiểm chứng local trên bundle thật; chưa đóng G5. Vì `card.json` ghi `base_commit` và `source_sha256`, cần build lại bundle từ commit sạch có tag (ví dụ `release-1`) và chạy lại `scripts/smoke_test.py` trước khi chạy R03/R04 để lấy đúng `bundle_id` triển khai cuối. Tiếp theo: R02 (`/explain`, trang Mô hình), R09 (nhập link Tiki), R03–R05 (Dockerfile `M4 + I2`, deploy Azure, load test) và R06–R07/W01–W04. |
+
+## B11 smoke — bản thử Goal 4
 
 **Ngày:** 14/11/2026 · **Phụ trách:** Minh (SV2) · **Quyết định:** D-92, D-93.
 Đây là hồ sơ thử M1, chưa phải phát hành G5.

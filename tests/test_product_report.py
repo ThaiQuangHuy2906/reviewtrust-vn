@@ -21,7 +21,7 @@ def _prediction(text):
 
 @pytest.fixture
 def client():
-    app = create_app()
+    app = create_app(bundle_mode="legacy")
     app.state.ready = True
     app.state.bundle = None
     app.state.product_reports = ProductReportService(

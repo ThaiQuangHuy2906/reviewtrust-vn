@@ -237,7 +237,7 @@ class AnalyzeResponse(StrictModel):
 
     request_id: str
     bundle_id: str
-    model_id: Literal["M1", "M1_experimental"]
+    model_id: Literal["M1", "M1_experimental", "M4"]
     inference_mode: Literal["review_only"]
     calibration: CalibrationInfo
     prediction: Prediction
@@ -259,10 +259,10 @@ class ModelInfo(StrictModel):
     """Truthful public metadata for the B04 M1 handoff."""
 
     bundle_id: str
-    model_id: Literal["M1", "M1_experimental"]
-    stage: Literal["G1 smoke only", "experiment_only_not_promoted"]
-    case_policy: Literal["A", "C"]
-    tfidf_lowercase: bool
+    model_id: Literal["M1", "M1_experimental", "M4"]
+    stage: Literal["G1 smoke only", "experiment_only_not_promoted", "candidate_pending_g4", "release_bundle_verified_g4"]
+    case_policy: Literal["A", "C"] | None
+    tfidf_lowercase: bool | None
     inference_mode: Literal["review_only"]
     labels: list[str]
     label_definitions_vi: dict[str, str]
@@ -275,6 +275,20 @@ class ModelInfo(StrictModel):
     limits: dict[str, int]
     rate_limits: dict[str, str]
     warnings: list[str]
+    insight_model_id: Literal["I2"] | None = None
+    insight_threshold: float | None = None
+    backbone: dict[str, str] | None = None
+    window_policy: dict[str, JsonValue] | None = None
+    label_definitions_en: dict[str, str] | None = None
+    aspect_definitions_vi: dict[str, str] | None = None
+    aspect_definitions_en: dict[str, str] | None = None
+    routing: Literal["routing_v1"] | None = None
+    relevance: Literal["relevance_v1"] | None = None
+    relevance_mode: Literal["display_only"] | None = None
+    aggregation: Literal["aggregate_v1"] | None = None
+    m_min: Literal[2] | None = None
+    test_status: Literal["pending_g4", "evaluated"] | None = None
+    test_metrics: dict[str, JsonValue] | None = None
 
 
 def probability_mapping(values: list[float]) -> dict[str, float]:
