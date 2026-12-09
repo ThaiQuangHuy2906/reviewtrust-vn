@@ -1,0 +1,24 @@
+\section{Problem Introduction}
+\label{sec:intro}
+
+VietTrust turns Vietnamese product reviews into a report with evidence. The main machine-learning component is \textbf{ReviewGuard}, a four-class text classifier on the ViSpamReviews label set~\cite{vispam_v1,vispam_v2}. For each review, the model returns a probability distribution over four classes:
+
+\begin{itemize}
+  \item \nospam{}: a normal review about the product (quality, size, taste\ldots).
+  \item \spamA{}: a review written to mislead buyers, for example template praise or text copied from the product page.
+  \item \spamB{}: a review only about the brand, the manufacturer, the seller or the delivery.
+  \item \spamC{}: not a review of the product, for example random characters, emoji floods, promotions or filler words.
+\end{itemize}
+
+The main input is the review text. The context model M5 also uses the product description and the product category. The task is \textbf{multi-class classification with a strong class imbalance}: \spamA{} is only \vtTrainSpamOneShare\% of the training data. Thus the primary metric is four-class macro-F1, not accuracy. The model predicts the label set of the corpus. It does not detect fake reviews in a legal sense.
+
+The report answers two questions that the team registered before it opened the Test set:
+
+\begin{itemize}
+  \item \textbf{C1:} Is the neural model M4 better than the best classical model (M2w) under the same protocol?
+  \item \textbf{C2:} Is the product-context model M5 better than the review-only model M4?
+\end{itemize}
+
+The system also has ReviewInsight (aspect and sentiment detection), MatchGate (a check that a review is about the correct product) and an aggregation step. Section~\ref{sec:system} summarizes the results of these components. The focus of this report is ReviewGuard.
+
+A script generates all tables, figures and numbers in this report from the public result files of the project. No result number is typed by hand, except the two published scores of the original paper in Table~\ref{tab:literature}. The report contains no verbatim review text, no row identifiers and no product keys.

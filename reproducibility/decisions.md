@@ -1455,3 +1455,18 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
   parity CPU cùng Playwright offline tại local; đến R03/R04 sẽ build lại từ
   commit sạch có tag để chốt `bundle_id` triển khai cuối.
   [Hồ sơ kiểm R01/R08](release.md#chuẩn-bị-r01-và-r08).
+
+### D-122 — Công bố learning curve theo fold cho báo cáo mô hình
+
+- Ngày 10/12/2026, đề `docs/course/ml-model.pdf` yêu cầu learning curve
+  Train/Validation theo epoch. Bản ghi fold của N03, N05 và N07 nằm trong
+  `artifacts/` riêng tư.
+- `scripts/export_learning_curves.py` chỉ chép `epoch`, `train_loss` và
+  `stop_nll` của 27 lần chạy vào `reproducibility/metrics/learning_curves.json`.
+  Lệnh kiểm SHA-256 của từng bản ghi và đối chiếu epoch tốt nhất, số epoch
+  và macro-F1 từng fold với tệp CV công khai. Tệp không có dòng dữ liệu,
+  nhãn hay dự đoán.
+- Tệp này không thay đổi kết quả, lựa chọn hay mục đã đóng băng. Bản ghi
+  fold không lưu accuracy hay macro-F1 theo epoch, nên báo cáo không có
+  các đường cong đó cho M4 và M5.
+  [Báo cáo mô hình](../docs/reports/model_report/README.md)

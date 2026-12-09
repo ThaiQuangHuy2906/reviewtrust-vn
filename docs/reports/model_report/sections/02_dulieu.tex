@@ -1,0 +1,34 @@
+\section{Input Data Overview}
+\label{sec:data}
+
+\subsection{Training, Validation and Test Sets}
+
+ReviewGuard uses the \bench{} population of ViSpamReviews v2~\cite{vispam_v2,vispam_repo}: \vtAllRows{} reviews from Shopee and Tiki, each with exactly one label. The team keeps the official split of the authors. The Train/Dev/Test ratio is \vtTrainShare/\vtDevShare/\vtTestShare{} (Table~\ref{tab:split}).
+
+\input{tables/split}
+
+The team keeps this ratio for three reasons:
+
+\begin{enumerate}
+  \item The official Test set permits a direct comparison with published scores on the same \vtTestRows{} reviews.
+  \item Dev has only \vtDevSpamOne{} \spamA{} reviews. Such a small set is not stable enough to select hyperparameters. Thus all model selection uses \textbf{cross-validation (CV) on Train}. Dev is used one time, to fit the calibration temperature.
+  \item The Test set is used exactly \textbf{one time}, after the design freeze, for all models together. Test results do not change any choice.
+\end{enumerate}
+
+On Train, the team uses frozen fold manifests. \code{cv5_row} and \code{cv3_row} split by row with label stratification. \code{gcv5_product} and \code{gcv3_product} split by \textbf{product group}: reviews that share a product description are always in the same fold. Product-group CV shows whether a model memorizes products. In CV, each neural training run keeps 10\% of its training part as an \textbf{early-stopping set} (\vtMFourCvThreeRowStopRows{} reviews per fold). This set is the validation set for the learning curves in Section~\ref{sec:curves}.
+
+On Train, \nospam{} has \vtImbalanceRatio{} times more reviews than \spamA{}. A model that always predicts \nospam{} (M0) gets \vtMZeroTestAccuracy\% accuracy on Test, but its macro-F1 is only \vtMZeroTestMacroFOne\%. This example shows why accuracy is not a good primary metric.
+
+\subsection{Preprocessing}
+
+All models read the three raw columns \code{comment}, \code{description} and \code{category}. The CSV files are read with \code{keep_default_na=False}, so no value is wrongly read as missing. The team does not delete, relabel or deduplicate any corpus row. The preprocessing steps are:
+
+\begin{itemize}
+  \item \textbf{Normalization} (\code{project_light_v2}, the same in training and in serving): decode HTML entities one time, apply Unicode NFC, change each run of whitespace to one space and remove control characters. Upper case, emoji, punctuation, repeated characters, teencode, URLs and numbers stay. Stopwords are not removed. These signs carry the \spamC{} signal.
+  \item \textbf{Word segmentation:} PhoBERT needs segmented text. Thus the team normalizes tone marks and uses the pinned RDRSegmenter of VnCoreNLP~\cite{vncorenlp}. ViSoBERT and BamiBERT use the normalized text without segmentation.
+  \item \textbf{Encoding:} the classical models use word (1--2 gram) and character (3--5 gram) TF-IDF, fitted in each fold. The neural models use the tokenizer of the backbone, with at most 256 tokens and whole-word truncation.
+  \item \textbf{Missing data:} the required text has no missing values. If the product description is missing or empty, the system uses M4 and shows a warning. A missing category uses index 0.
+  \item \textbf{Data augmentation:} not used. Diacritic removal, teencode and repeated characters are used only to \textit{test} robustness on Test (Section~\ref{sec:robust}).
+\end{itemize}
+
+The team handles class imbalance in the loss and in the model (class weights for M1w and M2w, and the loss study in Section~\ref{sec:loss}), not by resampling.

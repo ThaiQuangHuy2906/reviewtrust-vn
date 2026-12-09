@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added the English model report `docs/reports/model_report/` (`02-model-report.pdf`, D-117) on the
+  data-report template. `scripts/model_report_assets.py` and
+  `src/reviewtrust/evaluation/model_report.py` generate all tables, figures and number macros from
+  `reproducibility/metrics/*.json`. `scripts/export_learning_curves.py` and
+  `src/reviewtrust/evaluation/learning_curves.py` export the verified per-epoch fold histories to
+  `reproducibility/metrics/learning_curves.json` (D-122). `tests/test_model_report.py` covers
+  formatting, registered claims, privacy and drift of the committed LaTeX tables.
 - Completed R02, R09, and R10 locally on top of merged R01/R08 (`7b7e987`) without modifying any frozen G2a or G2 file:
   - Added whole-word mask occlusion (`src/reviewtrust/explain/occlusion.py`), `POST /api/v1/explain` (4 requests/minute/peer, 30 s deadline that keeps the baseline prediction on timeout), verified G4 model-card extraction (`src/reviewtrust/serving/model_card.py`), review explanation highlights in `web/review.html` and `web/js/review.js`, and the live model page `web/model.html` and `web/js/model.js` (R02).
   - Added the feature-flagged Tiki product importer (`src/reviewtrust/serving/importer.py`, `POST /api/v1/product/import`, default OFF via `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`, strict URL allow-list, ID-only upstream calls, 1 request/10 s peer limit, 1 request/s upstream pacing, PII masking, and zero persistence) and the dashboard import panel in `web/index.html` and `web/js/product.js` (R09). Re-checked `tiki.vn/robots.txt` on 2026-12-10 and verified one live Tiki product demo (23 sanitized reviews, aggregate metrics only).
