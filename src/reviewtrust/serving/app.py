@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, TypeVar, cast
 from uuid import uuid4
 
+import numpy as np
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
@@ -19,6 +20,11 @@ from pydantic import ValidationError
 
 from reviewtrust.aggregation.resources import load_matchgate_policy
 from reviewtrust.constants import LABELS
+from reviewtrust.explain.occlusion import (
+    PreparedReview,
+    explanation_target,
+    unavailable_explanation,
+)
 from reviewtrust.insight.run import load_reviewed_lexicon
 from reviewtrust.product.report import ASPECT_NAMES, ProductReportService
 from reviewtrust.serving.bundle import LoadedBundle, default_bundle_path, load_bundle
@@ -26,6 +32,12 @@ from reviewtrust.serving.errors import ApiError, ReviewInputError, error_respons
 from reviewtrust.serving.inference import (
     LABELS_VI,
     InferenceService,
+)
+from reviewtrust.serving.model_card import (
+    DATASETS_METADATA,
+    LIMITATIONS_VI,
+    METRIC_DEFINITIONS_VI,
+    build_neural_model_card,
 )
 from reviewtrust.serving.openapi_docs import DOCS_CSS, DOCS_HTML, DOCS_JS
 from reviewtrust.serving.ratelimit import InferenceGate, RateLimiter
@@ -43,6 +55,8 @@ from reviewtrust.serving.schemas import (
     AnalyzeResponse,
     CalibrationInfo,
     Diagnostics,
+    ExplainResponse,
+    Explanation,
     ModelInfo,
     ProductRequest,
     ProductResponse,
@@ -51,6 +65,7 @@ from reviewtrust.text.segment import Segmenter
 
 MAX_ANALYZE_BODY = 256 * 1024
 ANALYZE_TIMEOUT_SECONDS = 30.0
+EXPLAIN_TIMEOUT_SECONDS = 30.0
 PRODUCT_TIMEOUT_SECONDS = 90.0
 NEURAL_STARTUP_TIMEOUT_SECONDS = 120.0
 MAX_PRODUCT_BODY = 1024 * 1024
@@ -155,6 +170,30 @@ def _peer_key(request: Request) -> str:
     return request.client.host if request.client is not None else "unknown-peer"
 
 
+def _build_analyze_response(request_id: str, info: ModelInfo, result: dict[str, object]) -> AnalyzeResponse:
+    prediction = {
+        key: result[key]
+        for key in ("label", "label_vi", "decision_state", "probabilities", "spam_probability")
+    }
+    return AnalyzeResponse(
+        request_id=request_id,
+        bundle_id=info.bundle_id,
+        model_id=info.model_id,
+        inference_mode="review_only",
+        calibration=info.calibration,
+        prediction=prediction,  # type: ignore[arg-type]
+        diagnostics=Diagnostics(
+            review_tokens=result.get("review_tokens"),  # type: ignore[arg-type]
+            review_truncated=result.get("review_truncated", False),  # type: ignore[arg-type]
+            description_windows_total=None,
+            description_windows_used=None,
+            description_token_coverage=None,
+        ),
+        warnings=result["warnings"],  # type: ignore[arg-type]
+        timing_ms=result["timing_ms"],  # type: ignore[arg-type]
+    )
+
+
 def _model_info(bundle: LoadedBundle, segmenter: Segmenter) -> ModelInfo:
     segmenter_version = str(segmenter.config["version"])
     return ModelInfo(
@@ -178,8 +217,18 @@ def _model_info(bundle: LoadedBundle, segmenter: Segmenter) -> ModelInfo:
             "category_codepoints": 100,
             "body_bytes": MAX_ANALYZE_BODY,
         },
-        rate_limits={"analyze": "20 requests/minute/direct peer"},
+        rate_limits={
+            "analyze": "20 requests/minute/direct peer",
+            "explain": "4 requests/minute/direct peer",
+        },
         warnings=["M1_UNCALIBRATED_SMOKE", "NOT_A_G5_RELEASE_BUNDLE"],
+        capabilities={"explain": False, "product_import": False, "batch": False},
+        limitations=list(LIMITATIONS_VI),
+        model_card={
+            "status": "legacy_smoke",
+            "datasets": DATASETS_METADATA,
+            "metric_definitions_vi": METRIC_DEFINITIONS_VI,
+        },
     )
 
 
@@ -211,11 +260,18 @@ def _neural_model_info(bundle: NeuralBundle, segmenter: Segmenter, *, threshold:
         test_metrics=bundle.card["test_metrics"],
         limits={
             "review_codepoints": 3_000, "description_codepoints": 20_000, "category_codepoints": 100,
-            "body_bytes": MAX_ANALYZE_BODY, "product_reviews": 100,
+            "body_bytes": MAX_ANALYZE_BODY, "explain_max_words": 128, "product_reviews": 100,
             "product_total_review_codepoints": 100_000, "product_body_bytes": MAX_PRODUCT_BODY,
         },
-        rate_limits={"analyze": "20 requests/minute/direct peer", "product": "3 requests/minute/direct peer"},
+        rate_limits={
+            "analyze": "20 requests/minute/direct peer",
+            "explain": "4 requests/minute/direct peer",
+            "product": "3 requests/minute/direct peer",
+        },
         warnings=[] if released else ["NOT_A_G5_RELEASE_BUNDLE"],
+        capabilities={"explain": True, "product_import": False, "batch": False},
+        limitations=list(LIMITATIONS_VI),
+        model_card=build_neural_model_card(bundle),
     )
 
 
@@ -333,6 +389,7 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
         redoc_url=None,
     )
     app.state.rate_limiter = RateLimiter()
+    app.state.explain_rate_limiter = RateLimiter(limit=4, window_seconds=60.0)
     app.state.product_rate_limiter = RateLimiter(limit=3)
     app.state.inference_gate = InferenceGate()
 
@@ -457,26 +514,95 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
             raise ApiError("TIMEOUT", retryable=True) from None
         except Exception:  # noqa: BLE001 -- model and Java errors can disclose input or paths.
             raise ApiError("INFERENCE_FAILED") from None
-        prediction = {
-            key: result[key]
-            for key in ("label", "label_vi", "decision_state", "probabilities", "spam_probability")
-        }
-        return AnalyzeResponse(
-            request_id=_request_id(request),
-            bundle_id=info.bundle_id,
-            model_id=info.model_id,
-            inference_mode="review_only",
-            calibration=info.calibration,
-            prediction=prediction,  # type: ignore[arg-type]
-            diagnostics=Diagnostics(
-                review_tokens=result.get("review_tokens"),  # type: ignore[arg-type]
-                review_truncated=result.get("review_truncated", False),  # type: ignore[arg-type]
-                description_windows_total=None,
-                description_windows_used=None,
-                description_token_coverage=None,
-            ),
-            warnings=result["warnings"],  # type: ignore[arg-type]
-            timing_ms=result["timing_ms"],  # type: ignore[arg-type]
+        return _build_analyze_response(_request_id(request), info, result)
+
+    @app.post(
+        "/api/v1/explain",
+        response_model=ExplainResponse,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": AnalyzeRequest.model_json_schema()}},
+            }
+        },
+    )
+    async def explain(request: Request) -> ExplainResponse:
+        _require_json(request)
+        await app.state.explain_rate_limiter.check(_peer_key(request))
+        body = await _read_limited_body(request)
+        payload = _parse_request(body)
+        if not app.state.ready:
+            raise ApiError("NOT_READY", retryable=True)
+        service = app.state.inference
+        info: ModelInfo = app.state.model_info
+        context_supplied = payload.product_description is not None or payload.product_category is not None
+        started = time.perf_counter()
+        deadline = time.monotonic() + EXPLAIN_TIMEOUT_SECONDS
+        baseline_holder: dict[str, Any] = {}
+
+        def _record_baseline(baseline: dict[str, object], prepared: PreparedReview, probs: Any) -> None:
+            baseline_holder["baseline"] = dict(baseline)
+            baseline_holder["prepared"] = prepared
+            baseline_holder["probabilities"] = probs
+
+        def run_explain() -> tuple[dict[str, object], dict[str, object]]:
+            if info.model_id == "M4":
+                return cast(
+                    tuple[dict[str, object], dict[str, object]],
+                    service.explain(
+                        payload.review_text,
+                        product_description=payload.product_description,
+                        deadline=deadline,
+                        on_baseline=_record_baseline,
+                    ),
+                )
+            legacy_result: dict[str, object] = service.predict(payload.review_text, context_supplied=context_supplied)
+            probs_map = cast(dict[str, float], legacy_result["probabilities"])
+            probs = np.array([probs_map[label] for label in LABELS], dtype=np.float64)
+            target, baseline_prob = explanation_target(
+                probs, str(legacy_result["label"]), str(legacy_result["decision_state"]),
+            )
+            explanation_obj = unavailable_explanation(
+                reason="UNSUPPORTED_MODEL",
+                target=target,
+                baseline_probability=baseline_prob,
+                display_text=None,
+                eligible_words=0,
+            )
+            return legacy_result, explanation_obj
+
+        try:
+            baseline_result, explanation_data = await _run_worker(
+                app.state.inference_gate, EXPLAIN_TIMEOUT_SECONDS, run_explain,
+            )
+        except ReviewInputError as exc:
+            raise ApiError(exc.code) from None
+        except ApiError:
+            raise
+        except TimeoutError:
+            if "baseline" not in baseline_holder:
+                raise ApiError("TIMEOUT", retryable=True) from None
+            baseline_result = dict(baseline_holder["baseline"])
+            baseline_result["timing_ms"] = round((time.perf_counter() - started) * 1000)
+            prepared: PreparedReview = baseline_holder["prepared"]
+            probs = baseline_holder["probabilities"]
+            target, baseline_prob = explanation_target(
+                probs, str(baseline_result["label"]), str(baseline_result["decision_state"]),
+            )
+            explanation_data = unavailable_explanation(
+                reason="TIMEOUT",
+                target=target,
+                baseline_probability=baseline_prob,
+                display_text=prepared.display_text,
+                eligible_words=len(prepared.eligible_word_indices),
+            )
+        except Exception:  # noqa: BLE001 -- model and Java errors can disclose input or paths.
+            raise ApiError("INFERENCE_FAILED") from None
+
+        base = _build_analyze_response(_request_id(request), info, baseline_result)
+        return ExplainResponse(
+            **base.model_dump(),
+            explanation=Explanation.model_validate(explanation_data),
         )
 
     product_schema = ProductRequest.model_json_schema(ref_template="#/components/schemas/{model}")

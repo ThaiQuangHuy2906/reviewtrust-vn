@@ -233,7 +233,7 @@ class Diagnostics(StrictModel):
 
 
 class AnalyzeResponse(StrictModel):
-    """B04 response for the temporary uncalibrated M1 service."""
+    """Single-review analysis response."""
 
     request_id: str
     bundle_id: str
@@ -244,6 +244,35 @@ class AnalyzeResponse(StrictModel):
     diagnostics: Diagnostics
     warnings: list[str]
     timing_ms: int
+
+
+class WordAttribution(StrictModel):
+    """One signed word-mask occlusion delta."""
+
+    word_index: int = Field(ge=0)
+    word: str
+    delta: float
+
+
+class Explanation(StrictModel):
+    """Whole-word mask occlusion explanation (ML_SPEC §14, SYSTEM_SPEC §3.2)."""
+
+    status: Literal["complete", "partial", "unavailable"]
+    method: Literal["word_mask_occlusion_v1"]
+    reason: str | None = None
+    target: Literal["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3", "ANY-SPAM"]
+    baseline_probability: float
+    display_text: str | None
+    evaluated_words: int = Field(ge=0)
+    eligible_words: int = Field(ge=0)
+    top_positive: list[WordAttribution]
+    top_negative: list[WordAttribution]
+
+
+class ExplainResponse(AnalyzeResponse):
+    """Single-review prediction paired with word-mask occlusion attributions."""
+
+    explanation: Explanation
 
 
 class ErrorResponse(StrictModel):
@@ -289,6 +318,9 @@ class ModelInfo(StrictModel):
     m_min: Literal[2] | None = None
     test_status: Literal["pending_g4", "evaluated"] | None = None
     test_metrics: dict[str, JsonValue] | None = None
+    capabilities: dict[str, bool] | None = None
+    limitations: list[str] | None = None
+    model_card: dict[str, JsonValue] | None = None
 
 
 def probability_mapping(values: list[float]) -> dict[str, float]:

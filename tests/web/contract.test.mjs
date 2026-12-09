@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LABELS, STATES, codepoints, validatePrediction, requestJson, errorMessage,
-  RequestError, RequestSlot, retrySeconds } from "../../web/js/contract.js";
+import { LABELS, STATES, codepoints, formatExplanationWord, signedDelta, validatePrediction,
+  validateExplanation, requestJson, errorMessage, RequestError, RequestSlot, retrySeconds } from "../../web/js/contract.js";
 
 function response(state = "NO_SPAM_TOP") {
   const probabilities = state === "SPAM_TOP"
@@ -81,4 +81,40 @@ test("duplicate submit blocked; editing supersedes a late response and its clean
   assert.equal(slot.current(second), true);
   slot.finish(second);
   assert.notEqual(slot.begin(), null);
+});
+test("explanation validation accepts complete/partial/unavailable and rejects bad shapes", () => {
+  const base = response("SPAM_TOP");
+  const valid = {
+    ...base,
+    explanation: {
+      status: "complete", method: "word_mask_occlusion_v1", reason: null, target: "SPAM-2",
+      baseline_probability: 0.6, display_text: "giao_hàng nhanh", evaluated_words: 2, eligible_words: 2,
+      top_positive: [{ word_index: 0, word: "giao_hàng", delta: 0.18 }],
+      top_negative: [{ word_index: 1, word: "nhanh", delta: -0.04 }],
+    },
+  };
+  assert.equal(validateExplanation(valid).explanation.status, "complete");
+  assert.equal(formatExplanationWord("giao_hàng"), "giao hàng");
+  assert.equal(signedDelta(0.18), "+0,180");
+  assert.equal(signedDelta(-0.04), "−0,040");
+  const unavailable = {
+    ...base,
+    explanation: {
+      status: "unavailable", method: "word_mask_occlusion_v1", reason: "TIMEOUT", target: "SPAM-2",
+      baseline_probability: 0.6, display_text: null, evaluated_words: 0, eligible_words: 0,
+      top_positive: [], top_negative: [],
+    },
+  };
+  assert.equal(validateExplanation(unavailable).explanation.reason, "TIMEOUT");
+  for (const edit of [
+    (e) => { e.status = "bad"; },
+    (e) => { e.method = "other"; },
+    (e) => { e.target = "INVALID"; },
+    (e) => { e.baseline_probability = 1.5; },
+    (e) => { e.top_positive = [{ word_index: -1, word: "x", delta: 0.1 }]; },
+  ]) {
+    const copy = structuredClone(valid);
+    edit(copy.explanation);
+    assert.throws(() => validateExplanation(copy), /INVALID_RESPONSE/);
+  }
 });
