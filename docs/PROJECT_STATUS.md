@@ -7,7 +7,7 @@ chọn **B\* = PhoBERT-base, learning rate 2e-5, `SD_L0` = 0,011028** (D-101).
 N04 giữ L0 (D-103); Minh xác nhận G0/G1 ngày 21/11. G2a giữ đủ phạm vi (D-104).
 **Hạn nộp cuối kỳ trên Moodle: 12/12/2026 23:30** (mục tiêu hoàn tất nội bộ: **21:30**; D-106, D-117), gồm báo cáo mô hình `02-model-report.pdf` (`docs/course/ml-model.pdf`) và đủ năm sản phẩm cuối kỳ. Dự án không còn hạn theo tuần (D-106);
 việc còn lại theo thứ tự gate ở [checklist nộp bài](submission_checklist.md).
-Từ 21/11 tới 05/12 repo không ghi thêm kết quả mới. Ngày 05/12, Huy chạy xong N05 (M4 trên `gcv3_product`), N06 (cache mô tả), N07/N08 (M5, đối chứng mô tả xáo và bootstrap RQ1) và N17 (OOF cho VietTrust-Eval và VietTrust-Anchor). Ngày 07/12, Huy xác nhận đã kiểm tay 200 mục N18; cấu hình đã `frozen` (D-111) và merge qua PR #153 (`08df315`, đóng `#122`). Ngày 08/12, D-112 chốt tệp `requirements-cuda.lock` (`torch==2.15.0+cu132`) dùng chung cho GPU local của Huy (RTX 3070) và Minh (RTX 4060, đã xác minh trong N13), đồng thời giữ CPU cho CI và web Azure 2 vCPU/4 GiB (D-93); [PR #155](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/155) tích hợp phần G2a của Minh vào `main` tại `db9b433` với CI xanh; và [PR #156](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/156) (`133a5d4`, 4/4 CI xanh, đóng `#126` và `#127`) hoàn tất hai đầu việc Mở rộng của G2 là N09 (`R1`) và N16 (probe độ nhạy ngữ cảnh M5 cùng ba đối chứng M5 còn lại, D-115). Ngày 09/12, nhóm chốt **G2a (N20)** qua [PR #157](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/157) (`9464533`) và annotated tag `insight-freeze` (`8391b836`), đóng `#113–#120` và mở khóa **A05**; tiếp theo [PR #158](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/158) (`eed9cf3`, CI xanh trên `main`) khắc phục triệt để test gate sau freeze và `scripts/validate_docs.py`. Cùng ngày 09/12, nhóm chốt **N10** (D-116: dùng **M4 + I2**, không promote M5), giải quyết **N12** (D-117: không có báo cáo tiến độ 2 riêng trước G2; `02-model-report.pdf` theo `docs/course/ml-model.pdf` làm sau Test trước 12/12 23:30) và chốt **G2 (N11)** qua [PR #159](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/159) (`717cb55`, annotated tag `design-freeze`), mở khóa **A06**, **E01** và **E02**. Sau tag `design-freeze`, Huy đã hoàn tất **E01** (`#129`, huấn luyện lại toàn Train `14.284` dòng: 7 cổ điển + 8 neural, `0,64 giờ` fit, `code_dirty: false`) và **E02** (`#130`, gate **G3**: tiền tách từ không nhãn `23.855` dòng vào cache riêng `segmented_heldout_v2.parquet` và chạy Dev ViSpamReviews `1.589` dòng đúng một lần ở `fp32`, `M4 T = 1,212031`, `M5 T = 1,342032`, đều `applied = true`, `test_used = false`; D-118), đồng thời sửa lỗi đường dẫn `live/v3/viettrust_live_v3.json` trong `annotation_io.py` và xuất gói gán nhãn mù **A06** (`382` mục) cho SV1. Việc tiếp theo là hoàn tất gán nhãn độc lập và thống nhất **A05** (`#121`) và **A06** (`#128`) trước khi chạy sự kiện Test duy nhất (`E03–E09`) theo [ROADMAP](ROADMAP.md).
+Từ 21/11 tới 05/12 repo không ghi thêm kết quả mới. Ngày 05/12, Huy chạy xong N05 (M4 trên `gcv3_product`), N06 (cache mô tả), N07/N08 (M5, đối chứng mô tả xáo và bootstrap RQ1) và N17 (OOF cho VietTrust-Eval và VietTrust-Anchor). Ngày 07/12, Huy xác nhận đã kiểm tay 200 mục N18; cấu hình đã `frozen` (D-111) và merge qua PR #153 (`08df315`, đóng `#122`). Ngày 08/12, D-112 chốt tệp `requirements-cuda.lock` (`torch==2.15.0+cu132`) dùng chung cho GPU local của Huy (RTX 3070) và Minh (RTX 4060, đã xác minh trong N13), đồng thời giữ CPU cho CI và web Azure 2 vCPU/4 GiB (D-93); [PR #155](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/155) tích hợp phần G2a của Minh vào `main` tại `db9b433` với CI xanh; và [PR #156](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/156) (`133a5d4`, 4/4 CI xanh, đóng `#126` và `#127`) hoàn tất hai đầu việc Mở rộng của G2 là N09 (`R1`) và N16 (probe độ nhạy ngữ cảnh M5 cùng ba đối chứng M5 còn lại, D-115). Ngày 09/12, nhóm chốt **G2a (N20)** qua [PR #157](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/157) (`9464533`) và annotated tag `insight-freeze` (`8391b836`), đóng `#113–#120` và mở khóa **A05**; tiếp theo [PR #158](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/158) (`eed9cf3`, CI xanh trên `main`) khắc phục triệt để test gate sau freeze và `scripts/validate_docs.py`. Cùng ngày 09/12, nhóm chốt **N10** (D-116: dùng **M4 + I2**, không promote M5), giải quyết **N12** (D-117: không có báo cáo tiến độ 2 riêng trước G2; `02-model-report.pdf` theo `docs/course/ml-model.pdf` làm sau Test trước 12/12 23:30) và chốt **G2 (N11)** qua [PR #159](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/159) (`717cb55`, annotated tag `design-freeze`), mở khóa **A06**, **E01** và **E02**. Sau tag `design-freeze`, Huy đã hoàn tất **E01** (`#129`, huấn luyện lại toàn Train `14.284` dòng: 7 cổ điển + 8 neural, `0,64 giờ` fit, `code_dirty: false`) và **E02** (`#130`, gate **G3**: tiền tách từ không nhãn `23.855` dòng vào cache riêng `segmented_heldout_v2.parquet` và chạy Dev ViSpamReviews `1.589` dòng đúng một lần ở `fp32`, `M4 T = 1,212031`, `M5 T = 1,342032`, đều `applied = true`, `test_used = false`; D-118), đồng thời sửa lỗi đường dẫn `live/v3/viettrust_live_v3.json` trong `annotation_io.py` và xuất gói gán nhãn mù **A06** (`382` mục) cho SV1. Nhóm đã khóa A05/A06 theo D-120. Bộ chạy E03/E07 đã qua lượt giả. G4 chờ ba checkpoint I2 đã đăng ký. [Trạng thái](#chuẩn-bị-sự-kiện-test)
 Trang này giữ trạng thái hiện hành; đặc tả giữ quy tắc, ROADMAP giữ phân công và
 điều kiện hoàn thành, hồ sơ có ngày giữ bằng chứng tại thời điểm kiểm.
 
@@ -83,14 +83,54 @@ ghi phát hiện trước sửa và phạm vi rà soát.
 | N18 | Huy | **Hoàn thành 07/12, đã merge PR #153 (`08df315`, CI xanh, đóng `#122`; D-111).** Huy xác nhận đã kiểm tay đủ 200 cặp gốc và biến đổi trước khi chốt đáp án. Huy đồng ý chung với 199 đề xuất `no` trong chat và chọn riêng `no` cho mục AI đánh dấu xem kỹ. Cả bốn phép đạt 50/50 mục Train và cấu hình `frozen`. Mẫu được tạo ngày 05/12 trong `artifacts/n18/`, loại VietTrust-Eval và VietTrust-Anchor. Mẫu lặp ký tự chỉ có `NO-SPAM`. Toàn bộ mẫu không có `SPAM-1`. Huy giữ cả 25 mục teencode theo D-109. [Bằng chứng tổng hợp](../reproducibility/metrics/robustness_spot_check.json) |
 | Trọng số N05 và N07 | Huy | Giữ ba mô hình fold seed 42 `gcv3_product` của M4 (`artifacts/n05/jobs/`) và M5 (`artifacts/n07/jobs/`) tới hết sự kiện Test (ML_SPEC §17.2, §17.7). Huy là người gán nhãn A05: không mở tệp dự đoán theo dòng trong `artifacts/n05/`, `artifacts/n07/` và `artifacts/n17/` trước khi A05 và A06 xong |
 | G2a: B09, B10, B12, N13, N14, N15, N19, N20 | Minh; B12, N20 làm chung | **Đã hoàn tất và chốt tag `insight-freeze` ngày 09/12 ([PR #157](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/157), `9464533`, đối tượng tag `8391b836`, đóng `#113–#120`).** Xem bảng hash đối chiếu tại [hồ sơ freeze](../reproducibility/freeze.md) và [bằng chứng G2a](../reproducibility/g2a/README.md) |
-| A05 | Huy + Minh | **Đã mở khóa sau tag `insight-freeze` (`#121`).** Minh duyệt hàng loạt 936 nhãn SV2 có AI hỗ trợ. [Gói bàn giao](annotation/A05_A06_PREFLIGHT_VI.md#bàn-giao-nhãn-sv2) đã qua importer local. Chờ xác nhận khóa nhãn SV1, thỏa thuận cách tính và báo cáo κ, rồi thống nhất nhãn cuối |
+| A05 | Huy + Minh | **Đã khóa 936/936 mục tại máy local (D-120, `#121`).** Đã áp dụng đề xuất được duyệt cho 476 mục khác nhau. [Biên nhận](../reproducibility/agreement.md#khóa-nhãn-a05a06) |
 | B06 | Huy + Minh | **Đã nộp (D-105).** Data report `02-data-report.pdf` nộp Moodle 15/11/2026 16:54, đúng hạn; chưa chấm điểm |
 | N12 | Huy + Minh | **Đã chốt 09/12 ([D-117](../reproducibility/decisions.md#d-117--chốt-n12-theo-đề-docscourseml-modelpdf-và-hạn-nộp-moodle-12122026-2330)).** Không có báo cáo tiến độ 2 riêng trước G2; hạng mục Moodle `Model report` (`02-model-report.pdf` theo `docs/course/ml-model.pdf`, hạn **12/12/2026 23:30**) yêu cầu kết quả Test và Confusion Matrix nên thực hiện sau G4 trong khối W01/W04 |
-| A06 | Huy + Minh | **Đã mở khóa sau `design-freeze` (`#128`).** Minh kiểm hash hai tệp Live và duyệt hàng loạt 382 nhãn SV2 có AI hỗ trợ. [Gói bàn giao](annotation/A05_A06_PREFLIGHT_VI.md#bàn-giao-nhãn-sv2) đã qua importer local. Chờ xác nhận khóa nhãn SV1, thỏa thuận cách tính và báo cáo κ, rồi thống nhất nhãn cuối |
+| A06 | Huy + Minh | **Đã khóa 382/382 mục tại máy local (D-120, `#128`).** Đã áp dụng đề xuất được duyệt cho 94 mục khác nhau. [Biên nhận](../reproducibility/agreement.md#khóa-nhãn-a05a06) |
 | E01–E02 (G3) | Huy | **Đã hoàn tất 09/12 (`#129`, `#130`, D-118).** Toàn bộ trọng số toàn Train lưu riêng tư trong `artifacts/e01/`; cache tách từ held-out ở `data/interim/segmented_heldout_v2.parquet`; logit và `M4/M5.calibration.json` ở `artifacts/e02/`. Bằng chứng công khai: [e01_e02/README.md](../reproducibility/e01_e02/README.md), [e01_refit.json](../reproducibility/metrics/e01_refit.json), [heldout_presegment.json](../reproducibility/metrics/heldout_presegment.json), [calibration.json](../reproducibility/metrics/calibration.json). Giữ nguyên toàn bộ `61/61` hash đóng băng G2a/G2 |
-| E03–E09 (G4) và G5 | Theo ROADMAP | **Chờ A05 và A06 hoàn tất** mới chạy **một** sự kiện Test duy nhất (`E03–E09`); sau đó đóng gói/triển khai/báo cáo (`R01–R10`, `W01–W04`) trước hạn Moodle **12/12/2026 23:30** (mục tiêu nội bộ **21:30**) |
+| E03–E09 (G4) và G5 | Theo ROADMAP | **Chưa chạy Test.** Script và notebook đã chạy bằng dữ liệu giả. Minh cần cung cấp ba checkpoint I2 đã đăng ký. Hai thành viên kiểm điều kiện theo mục 6.3 và điều phối lượt thật sau đó. Sau sự kiện duy nhất (`E03–E09`), nhóm đóng gói, triển khai và báo cáo (`R01–R10`, `W01–W04`) trước hạn Moodle **12/12/2026 23:30** (mục tiêu nội bộ **21:30**). [Quy trình Test](IMPLEMENTATION_PLAN.md#63-sự-kiện-test) |
 
 G4 và G5 chưa đóng (**G2a** tag `insight-freeze`, **G2** tag `design-freeze`, **G3** hiệu chỉnh E01/E02 hoàn tất ngày 09/12/2026). Chưa chạy sự kiện Test duy nhất hoặc đóng gói bundle phát hành.
+
+### Kiểm tiếp nhận SV1 A05/A06
+
+Ngày 09/12/2026, importer chính thức xác nhận 1.318/1.318 mục SV1 khớp dữ liệu,
+manifest và gói gán nhãn gốc. Kết quả gồm 302 mục khía cạnh, 30 mục loại
+sản phẩm, 604 mục khớp và 382 mục spam. Bốn JSON gốc và bốn JSONL được lưu
+riêng tư. Huy xác nhận tự gán từng mục trước khi xem nhãn SV2 hoặc dự đoán AI.
+Kiểm tra lại hai span được đánh dấu cho thấy ký tự `%` là đơn vị của số
+đứng trước. Giữ nguyên cả hai span theo bản SV1 đã nhập.
+
+[Gói SV2](annotation/A05_A06_PREFLIGHT_VI.md#bàn-giao-nhãn-sv2) (merge qua PR #161, `cc4a10d`) khớp checksum. Đã kiểm đủ 1.318 mục với dữ liệu nguồn và bộ nhãn
+SV1 đã khóa. Huy xác nhận hai người thống nhất dùng lượt SV2 có nháp AI
+và được Minh rà từng mục. Nhóm ghi [D-119](../reproducibility/decisions.md#d-119--dùng-lượt-sv2-có-ai-hỗ-trợ-cho-a05a06)
+trước khi tính agreement. Kết quả ghi nhận 570 mục khác nhau.
+[Agreement trước khi thống nhất](../reproducibility/agreement.md#kết-quả-a05a06-trước-khi-thống-nhất)
+
+Huy xác nhận qua chat rằng hai thành viên đã xem qua và đồng ý dùng trọn
+bộ đề xuất GPT-6.2 Sol cho 570 mục. Đã khóa bốn tệp JSONL riêng tư và đối
+chiếu đủ 1.318 mục. Hai bộ nhãn nguồn và số agreement được giữ nguyên.
+A05 và A06 hoàn tất trên bộ nhãn riêng tư tại máy local. Hai issue `#121` và `#128` đóng theo PR tích hợp hồ sơ này vào `main`.
+[Biên nhận khóa nhãn](../reproducibility/agreement.md#khóa-nhãn-a05a06)
+
+### Chuẩn bị sự kiện Test
+
+Ngày 09/12/2026, đã kiểm `scripts/run_test_event.py` và
+`notebooks/kaggle_test_event.ipynb` trên cùng thư mục sự kiện giả.
+Script lưu lượt classical, notebook lưu lượt neural, rồi script đọc
+kết quả đã lưu. Lượt giả kiểm số tệp và quy trình ghi receipt.
+Các test riêng kiểm bộ chuyển đổi dự đoán và cách tính metric.
+
+Preflight tại máy Huy đã kiểm hai tag freeze, các hash trong hồ sơ
+freeze, bốn tệp nhãn theo D-120, trọng số ReviewGuard, nhiệt độ E02, cache
+và các đầu vào N17 cần dùng. Kiểm sự hiện diện của corpus Test mà không
+mở corpus. Minh cần cung cấp các checkpoint I2 đã chọn cho seed 13, 42 và
+2026 để kiểm SHA-256. Đặt các tệp tại
+`artifacts/i2_screen_v1/jobs/i2-phobert-2-s{seed}/checkpoints/best.safetensors`
+hoặc giữ cấu trúc worktree N13 trong [runbook của Minh](G2A_MINH_VI.md).
+Lượt kiểm local chưa xác minh dữ liệu hoặc môi trường GPU trên Kaggle.
+G4 vẫn chờ.
+[Quy trình Test](IMPLEMENTATION_PLAN.md#kiểm-tra-và-điều-phối-hai-lượt)
 
 ## 4. Tài liệu thao tác và lịch sử
 

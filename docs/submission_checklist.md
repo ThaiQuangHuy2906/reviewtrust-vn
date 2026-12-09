@@ -50,7 +50,7 @@ Xem [bằng chứng ngày 08/12](../reproducibility/g2a/README.md) (PR #155 tạ
 
 Chỉ sau tag `insight-freeze` (**đã mở khóa**):
 
-- [ ] A05 — gán nhãn tập test VietTrust-Eval và VietTrust-Swap, hai người độc lập, tính κ, thống nhất · Huy + Minh · TT (khớp sản phẩm: MT)
+- [x] A05 — VietTrust-Eval và VietTrust-Swap · Huy + Minh · TT (khớp sản phẩm: MT). Đã tính agreement và khóa đủ 936 nhãn tại máy local theo D-120. [Biên nhận](../reproducibility/agreement.md#khóa-nhãn-a05a06)
 
 ### 2.2 G2 — chốt thiết kế ReviewGuard (tag `design-freeze`, đã chốt 09/12)
 
@@ -70,7 +70,7 @@ Các việc của Huy (N05–N09, N16–N18) chỉ dùng Train nên đã hoàn t
 
 Chỉ sau tag `design-freeze` (**đã mở khóa**):
 
-- [ ] A06 — gán nhãn spam VietTrust-Live cùng VietTrust-Anchor · Huy + Minh · MT (đã xuất gói mù SV1 `382` mục sau bản sửa D-118; chờ gán độc lập hai người và thống nhất)
+- [x] A06 — gán nhãn spam VietTrust-Live cùng VietTrust-Anchor · Huy + Minh · MT. Đã tính κ riêng cho hai tập và khóa đủ 382 nhãn tại máy local theo D-120. [Biên nhận](../reproducibility/agreement.md#khóa-nhãn-a05a06)
 
 ### 2.3 G3–G4 — hiệu chỉnh và sự kiện Test duy nhất
 
@@ -79,8 +79,8 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 - [x] E01 — huấn luyện lại trên toàn Train với `final_epochs` · Huy · TT (xong 09/12, D-118, [bảng tổng hợp](../reproducibility/e01_e02/README.md), [e01_refit.json](../reproducibility/metrics/e01_refit.json))
 - [x] E02 — chạy Dev một lần, fit nhiệt độ · Huy · MT (xong 09/12, D-118, `M4 T=1,212031`, `M5 T=1,342032`, [heldout_presegment.json](../reproducibility/metrics/heldout_presegment.json), [calibration.json](../reproducibility/metrics/calibration.json))
-- [ ] E03 — Test ReviewGuard một lần; VietTrust-Live · Huy · TT (Live: MT)
-- [ ] E07 — Test ReviewInsight một lần · Minh · TT
+- [ ] E03 — Test ReviewGuard và VietTrust-Live một lần · Huy · TT (Live: MT). Bộ chạy đã qua lượt giả. [Trạng thái G4](PROJECT_STATUS.md#chuẩn-bị-sự-kiện-test)
+- [ ] E07 — Test ReviewInsight một lần · Minh · TT. Bộ chạy đã qua lượt giả. Cần ba checkpoint I2 đã đăng ký. [Trạng thái G4](PROJECT_STATUS.md#chuẩn-bị-sự-kiện-test)
 - [ ] E04 — thống kê cuối, bootstrap, Holm · Huy · TT
 - [ ] E08 — end-to-end trên VietTrust-Eval test · Huy + Minh · TT
 - [ ] E09 — MatchGate trên VietTrust-Eval test và VietTrust-Swap test · Minh · MT

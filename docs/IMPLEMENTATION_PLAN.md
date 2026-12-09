@@ -914,9 +914,17 @@ Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). Kh
 
 #### A05 · (tiếp) xong tập test trước sự kiện Test
 
+Đã tính agreement trước khi thống nhất theo D-119. Theo D-120, nhóm đã
+duyệt đề xuất cho 476 mục khác nhau và khóa đủ 936 nhãn A05 tại máy local.
+Xem [biên nhận khóa nhãn](../reproducibility/agreement.md#khóa-nhãn-a05a06).
+
 #### A06 · Gán nhãn VietTrust-Live (sau tag `design-freeze`) · SV1 + SV2 · MT
 
 Bốn lớp spam theo hướng dẫn §11, mù với dự đoán; một lượt trộn VietTrust-Live với 167 dòng VietTrust-Anchor (seed cố định, công cụ không cho biết mục nào là dòng cũ); khoảng 1,6 giờ mỗi người (382 mục: 178 + 37 Live v1, v3 + 167 Anchor; DATA_SPEC §15.7); κ riêng cho mục Live và mục Anchor, rồi thống nhất; xong trước sự kiện Test.
+
+Đã tính κ riêng cho Live và Anchor theo D-119. Theo D-120, nhóm đã duyệt
+đề xuất cho 94 mục khác nhau và khóa đủ 382 nhãn A06 tại máy local.
+Xem [biên nhận khóa nhãn](../reproducibility/agreement.md#khóa-nhãn-a05a06).
 
 #### Chuẩn bị song song cho G3–G5 (SV2)
 
@@ -1044,6 +1052,31 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 2. **Chạy một lần:** một notebook duy nhất `notebooks/kaggle_test_event.ipynb` (mô hình neural) và một script duy nhất `scripts/run_test_event.py` (mô hình cổ điển, I0, I1, end-to-end) chạy mọi mô hình trên mọi tập Test, mô hình neural ở fp32 (không autocast), ghi xác suất/nhãn vào `artifacts/predictions/test_event/` và hash vào `reproducibility/freeze.md` (mục Test event: ngày giờ, commit, hash từng tệp).
 3. **Tính số từ dự đoán đã lưu:** mọi metric, bảng, hình tính lại từ tệp dự đoán; được vẽ lại, **không** được huấn luyện lại, chỉnh ngưỡng hay chọn lại mô hình.
 4. **Nếu có lỗi code sau khi đã chạy Test:** sửa lỗi tính toán (ví dụ sai công thức metric) thì được tính lại từ dự đoán đã lưu; lỗi làm thay đổi dự đoán thì phải ghi `decisions.md`, coi Test đã bị dùng và mô tả trung thực trong báo cáo.
+
+#### Kiểm tra và điều phối hai lượt
+
+- Chạy `python scripts/run_test_event.py --preflight` tại thư mục repo.
+  Lệnh kiểm các tag, SHA-256 và sự hiện diện của tệp nguồn. Lệnh chỉ kiểm
+  đường dẫn của corpus Test và không mở nội dung corpus.
+- Kiểm thử chung bằng dữ liệu giả. Chọn thư mục mới ngoài đường dẫn
+  sự kiện thật. Chạy `python scripts/run_test_event.py --synthetic DIR`.
+  Đặt `VIETTRUST_SYNTHETIC_EVENT` trỏ tới cùng thư mục và chạy toàn bộ
+  notebook ở chế độ mặc định. Chạy `python scripts/run_test_event.py --synthetic-finalize DIR`
+  để kiểm chuỗi lưu dự đoán và tổng hợp.
+- Khi hai thành viên đã thống nhất bắt đầu Test và đủ điều kiện ở bước 1,
+  chạy script với `--execute` cho lượt classical. Chạy notebook với
+  `VIETTRUST_NOTEBOOK_MODE=execute` cho lượt neural trên cùng checkout và
+  cùng thư mục riêng tư có quyền ghi. Dùng `VIETTRUST_ROOT` để chỉ tới
+  checkout. Notebook chạy CUDA theo mặc định.
+- Sau lượt neural, chạy script với `--finalize`. Script kiểm checksum
+  của hai lượt trước khi tính kết quả từ dự đoán đã lưu. Ghi ngày giờ,
+  commit và SHA-256 từ `event_receipt.json` vào hồ sơ freeze. Thư mục
+  sự kiện và dự đoán theo dòng phải nằm ngoài Git.
+- Dùng `--score-saved` để tính lại metric E03/E07 khi cần. Lệnh chỉ đọc
+  dự đoán đã lưu, kiểm SHA-256 và lưu bảng tính lại trong thư mục sự kiện.
+- Mỗi lượt ghi receipt bắt đầu trước khi gọi bộ dự đoán. Nếu lượt nào
+  dừng giữa chừng, giữ thư mục và receipt, rồi xử lý theo bước 4. Không tạo
+  một thư mục sự kiện khác để chạy lại.
 
 ### 6.4 Đóng gói và triển khai (chuẩn bị G5)
 
