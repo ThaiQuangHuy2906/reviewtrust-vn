@@ -169,13 +169,37 @@ def _require_json(request: Request) -> None:
         raise ApiError("UNSUPPORTED_MEDIA_TYPE")
 
 
+def _accept_quality(accept_header: str, media_type: str) -> float | None:
+    """Return the highest RFC 9110 q-value for a specific media_type, or None if absent."""
+    best: float | None = None
+    for item in accept_header.split(","):
+        parts = [part.strip().lower() for part in item.split(";") if part.strip()]
+        if not parts or parts[0] != media_type:
+            continue
+        quality = 1.0
+        for param in parts[1:]:
+            if param.startswith("q="):
+                try:
+                    quality = float(param[2:])
+                except ValueError:
+                    quality = 0.0
+        if best is None or quality > best:
+            best = quality
+    return best
+
+
 def _wants_csv(request: Request) -> bool:
-    accept = request.headers.get("accept", "").lower()
-    if "text/csv" not in accept:
+    accept = request.headers.get("accept", "")
+    csv_q = _accept_quality(accept, "text/csv")
+    if csv_q is None or csv_q <= 0.0:
         return False
-    if "application/json" not in accept:
+    json_q = _accept_quality(accept, "application/json")
+    if json_q is None or json_q <= 0.0:
         return True
-    return accept.index("text/csv") < accept.index("application/json")
+    if csv_q != json_q:
+        return csv_q > json_q
+    lowered = accept.lower()
+    return lowered.index("text/csv") < lowered.index("application/json")
 
 
 async def _read_batch_upload(request: Request) -> bytes:
@@ -196,7 +220,9 @@ async def _read_batch_upload(request: Request) -> bytes:
     )
     try:
         form = await parser.parse()
-    except MultiPartException:
+    except MultiPartException as exc:
+        if "too many fields" in str(exc).lower():
+            raise ApiError("UNKNOWN_FIELD") from None
         raise ApiError("MALFORMED_CSV") from None
     try:
         items = form.multi_items()
@@ -631,9 +657,7 @@ def create_app(
         baseline_holder: dict[str, Any] = {}
 
         def _record_baseline(baseline: dict[str, object], prepared: PreparedReview, probs: Any) -> None:
-            baseline_holder["baseline"] = dict(baseline)
-            baseline_holder["prepared"] = prepared
-            baseline_holder["probabilities"] = probs
+            baseline_holder["snapshot"] = (dict(baseline), prepared, probs)
 
         def run_explain() -> tuple[dict[str, object], dict[str, object]]:
             if info.model_id == "M4":
@@ -670,12 +694,12 @@ def create_app(
         except ApiError:
             raise
         except TimeoutError:
-            if "baseline" not in baseline_holder:
+            snapshot = baseline_holder.get("snapshot")
+            if snapshot is None:
                 raise ApiError("TIMEOUT", retryable=True) from None
-            baseline_result = dict(baseline_holder["baseline"])
+            snap_baseline, prepared, probs = snapshot
+            baseline_result = dict(snap_baseline)
             baseline_result["timing_ms"] = round((time.perf_counter() - started) * 1000)
-            prepared: PreparedReview = baseline_holder["prepared"]
-            probs = baseline_holder["probabilities"]
             target, baseline_prob = explanation_target(
                 probs, str(baseline_result["label"]), str(baseline_result["decision_state"]),
             )
@@ -770,8 +794,13 @@ def create_app(
                 raise ApiError("UNSUPPORTED_URL") from None
             raise ApiError("INVALID_TYPE") from None
         importer: TikiProductImporter = app.state.product_importer
-        data = await importer.import_product(payload.product_url)
-        return ProductImportResponse.model_validate(data)
+        try:
+            data = await importer.import_product(payload.product_url)
+            return ProductImportResponse.model_validate(data)
+        except ApiError:
+            raise
+        except Exception:  # noqa: BLE001 -- upstream payloads must never leak details.
+            raise ApiError("LOOKUP_FAILED") from None
 
     @app.post(
         "/api/v1/batch",

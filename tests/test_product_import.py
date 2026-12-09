@@ -266,3 +266,38 @@ def test_import_api_flag_off_default_404_and_flag_on_rate_limit_and_safe_logs(
         for secret in ("secret-slug", "SECRET_TITLE", "SECRET_BODY", "p555"):
             assert secret not in caplog.text
     assert set(tmp_path.rglob("*")) == before_files
+
+
+def test_importer_caps_total_review_codepoints_unescapes_name_and_maps_unexpected_errors(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def long_reviews_handler(request: httpx.Request) -> httpx.Response:
+        if "/api/v2/products/777" in str(request.url):
+            return httpx.Response(200, json={"name": "Tai nghe &amp; Sạc", "description": "Mô tả"})
+        # 20 reviews x 2,500 chars per page -> 3 pages = 60 reviews; 100,000 cap stops at 40 reviews!
+        page = int(request.url.params["page"])
+        rows = [{"content": ("a" * 2490) + f" p{page}-{i}", "created_at": 1000 - page * 50 - i} for i in range(20)]
+        return httpx.Response(200, json={"data": rows, "paging": {"last_page": 3}})
+
+    importer = TikiProductImporter(
+        throttle=UpstreamThrottle(min_interval=0.0),
+        transport=_mock_transport(long_reviews_handler),
+    )
+    res = asyncio.run(importer.import_product("https://tiki.vn/tai-nghe-p777.html"))
+    assert res["product"]["name"] == "Tai nghe & Sạc"
+    assert len(res["reviews"]) == 40
+    assert sum(len(item["text"]) for item in res["reviews"]) <= 100_000
+
+    # Unexpected error inside importer maps safely to 502 LOOKUP_FAILED
+    monkeypatch.setattr(app_module, "Segmenter", FakeSegmenter)
+    on_app = app_module.create_app(default_bundle_path(), bundle_mode="legacy", enable_product_import=True)
+
+    async def boom(_url: str):
+        raise RuntimeError("SECRET_UPSTREAM_DUMP")
+
+    monkeypatch.setattr(on_app.state.product_importer, "import_product", boom)
+    with TestClient(on_app) as client:
+        err = client.post("/api/v1/product/import", json={"product_url": "https://tiki.vn/p777.html"})
+        assert err.status_code == 502
+        assert err.json()["code"] == "LOOKUP_FAILED"
+        assert "SECRET_UPSTREAM_DUMP" not in err.text

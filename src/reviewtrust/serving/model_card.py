@@ -32,7 +32,7 @@ DATASETS_METADATA: dict[str, Any] = {
     },
     "viettrust_eval": {
         "name": "VietTrust-Eval",
-        "splits": {"dev": 150, "test": 302, "test_products": 30},
+        "splits": {"dev": 84, "dev_products": 10, "test": 302, "test_products": 30},
         "task_vi": "Đánh giá end-to-end báo cáo sản phẩm và MatchGate (lấy từ Train ViSpamReviews; ReviewGuard dùng dự đoán OOF theo nhóm sản phẩm N17).",
     },
     "viettrust_live": {
@@ -267,7 +267,10 @@ def _extract_end_to_end_section(e08: dict[str, Any]) -> dict[str, Any]:
             "displayed": entry["displayed"],
             "reference": entry["reference"],
         })
-    paired = metrics.get("paired_intervals", {})
+    paired_root = metrics.get("paired_intervals", {})
+    paired = paired_root.get("spam", {}).get("product", {}) if isinstance(paired_root, dict) else {}
+    if not paired and isinstance(paired_root, dict):
+        paired = paired_root
     comparisons: dict[str, Any] = {}
     for key in ("P1-P0", "P1-P_rand"):
         entry = paired.get(key)

@@ -24,8 +24,10 @@ TIKI_REVIEWS_ENDPOINT: Final = (
     "https://tiki.vn/api/v2/reviews?product_id={product_id}&limit=20&page={page}&sort=id|desc"
 )
 UPSTREAM_TIMEOUT_SECONDS: Final = 5.0
+TOTAL_IMPORT_DEADLINE_SECONDS: Final = 25.0
 MAX_UPSTREAM_BYTES: Final = 2 * 1024 * 1024
 MAX_IMPORTED_REVIEWS: Final = 50
+MAX_IMPORTED_TOTAL_CODEPOINTS: Final = 100_000
 MAX_REVIEW_PAGES: Final = 5
 UPSTREAM_MIN_INTERVAL_SECONDS: Final = 1.0
 MAX_OUTBOUND_CONCURRENCY: Final = 2
@@ -181,21 +183,32 @@ class TikiProductImporter:
         throttle: UpstreamThrottle | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
         timeout_seconds: float = UPSTREAM_TIMEOUT_SECONDS,
+        total_deadline_seconds: float = TOTAL_IMPORT_DEADLINE_SECONDS,
         max_bytes: int = MAX_UPSTREAM_BYTES,
         max_reviews: int = MAX_IMPORTED_REVIEWS,
+        max_total_codepoints: int = MAX_IMPORTED_TOTAL_CODEPOINTS,
         max_pages: int = MAX_REVIEW_PAGES,
     ) -> None:
         self.throttle = throttle or UpstreamThrottle()
         self._transport = transport
         self._timeout = timeout_seconds
+        self._total_deadline_seconds = total_deadline_seconds
         self._max_bytes = max_bytes
         self._max_reviews = max_reviews
+        self._max_total_codepoints = max_total_codepoints
         self._max_pages = max_pages
         self._semaphore = asyncio.Semaphore(MAX_OUTBOUND_CONCURRENCY)
 
-    async def _fetch_json(self, client: httpx.AsyncClient, url: str) -> dict[str, Any]:
+    async def _fetch_json(self, client: httpx.AsyncClient, url: str, *, deadline: float) -> dict[str, Any]:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ApiError("TIMEOUT", retryable=True)
         await self.throttle.wait()
-        try:
+        call_timeout = min(self._timeout, deadline - time.monotonic())
+        if call_timeout <= 0:
+            raise ApiError("TIMEOUT", retryable=True)
+
+        async def _stream_once() -> bytes:
             async with client.stream("GET", url) as response:
                 if response.status_code != 200:
                     raise ApiError("LOOKUP_FAILED")
@@ -211,16 +224,20 @@ class TikiProductImporter:
                     buf.extend(chunk)
                     if len(buf) > self._max_bytes:
                         raise ApiError("LOOKUP_FAILED")
+                return bytes(buf)
+
+        try:
+            raw_body = await asyncio.wait_for(_stream_once(), timeout=call_timeout)
         except ApiError:
             raise
-        except httpx.TimeoutException:
+        except (TimeoutError, httpx.TimeoutException):
             raise ApiError("TIMEOUT", retryable=True) from None
         except httpx.HTTPError:
             raise ApiError("LOOKUP_FAILED") from None
 
         try:
-            parsed = json.loads(bytes(buf).decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
+            parsed = json.loads(raw_body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError):
             raise ApiError("LOOKUP_FAILED") from None
         if not isinstance(parsed, dict):
             raise ApiError("LOOKUP_FAILED")
@@ -229,6 +246,7 @@ class TikiProductImporter:
     async def import_product(self, product_url: str) -> dict[str, Any]:
         """Validate URL, fetch Tiki product metadata and up to 50 newest text reviews."""
         product_id = parse_tiki_product_id(product_url)
+        deadline = time.monotonic() + self._total_deadline_seconds
         headers = {
             "User-Agent": "VietTrust/4.2.0 (academic product review analyzer; +https://github.com)",
             "Accept": "application/json",
@@ -243,9 +261,15 @@ class TikiProductImporter:
             client_kwargs["transport"] = self._transport
 
         async with self._semaphore, httpx.AsyncClient(**client_kwargs) as client:
-            product_raw = await self._fetch_json(client, TIKI_PRODUCT_ENDPOINT.format(product_id=product_id))
+            product_raw = await self._fetch_json(
+                client, TIKI_PRODUCT_ENDPOINT.format(product_id=product_id), deadline=deadline,
+            )
             raw_name = product_raw.get("name")
-            name = mask_pii(raw_name)[:300] if isinstance(raw_name, str) and raw_name.strip() else None
+            name = (
+                mask_pii(html.unescape(raw_name))[:300]
+                if isinstance(raw_name, str) and raw_name.strip()
+                else None
+            )
             raw_desc = product_raw.get("description") or product_raw.get("short_description")
             description = (
                 mask_pii(html_to_text(raw_desc))[:20_000]
@@ -255,12 +279,13 @@ class TikiProductImporter:
             category = map_tiki_category(product_raw)
 
             collected: list[tuple[int, int, str]] = []
+            total_codepoints = 0
             seen_order = 0
             for page in range(1, self._max_pages + 1):
-                if len(collected) >= self._max_reviews:
+                if len(collected) >= self._max_reviews or total_codepoints >= self._max_total_codepoints:
                     break
                 reviews_raw = await self._fetch_json(
-                    client, TIKI_REVIEWS_ENDPOINT.format(product_id=product_id, page=page),
+                    client, TIKI_REVIEWS_ENDPOINT.format(product_id=product_id, page=page), deadline=deadline,
                 )
                 rows = reviews_raw.get("data")
                 if not isinstance(rows, list) or not rows:
@@ -277,9 +302,12 @@ class TikiProductImporter:
                         continue
                     if len(cleaned) > 3_000:
                         cleaned = cleaned[:3_000]
+                    if total_codepoints + len(cleaned) > self._max_total_codepoints:
+                        break
                     created_raw = row.get("created_at")
                     created_at = int(created_raw) if isinstance(created_raw, int) and not isinstance(created_raw, bool) else 0
                     collected.append((created_at, seen_order, cleaned))
+                    total_codepoints += len(cleaned)
                     seen_order += 1
                     if len(collected) >= self._max_reviews:
                         break

@@ -51,6 +51,8 @@ def build_prepared_review(units: Sequence[str], encoded: EncodedInput) -> Prepar
     if eligible[-1] >= len(unit_tuple):
         raise ValueError("Encoded word_ids exceed prepared word units.")
     display_units = unit_tuple[: eligible[-1] + 1]
+    if any(not unit or any(ch.isspace() for ch in unit) for unit in display_units):
+        raise ValueError("Display word units must be non-empty whitespace-free tokens.")
     return PreparedReview(
         units=unit_tuple,
         encoded=encoded,

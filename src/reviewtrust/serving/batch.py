@@ -15,6 +15,7 @@ from reviewtrust.serving.errors import ApiError, ReviewInputError
 MAX_BATCH_FILE_BYTES: Final = 1024 * 1024  # 1 MiB
 MAX_BATCH_MULTIPART_BODY: Final = MAX_BATCH_FILE_BYTES + 64 * 1024
 MAX_BATCH_ROWS: Final = 200
+MAX_BATCH_ROW_ID_CODEPOINTS: Final = 256
 BATCH_CHUNK_SIZE: Final = 16
 
 ALLOWED_BATCH_COLUMNS: Final = frozenset({"review_text", "product_description", "product_category", "row_id"})
@@ -215,10 +216,10 @@ def parse_batch_csv(raw_bytes: bytes) -> ParsedBatchCsv:
     return ParsedBatchCsv(rows=tuple(data_rows), blank_lines_ignored=blank_lines_ignored)
 
 
-def _error_row(row: ParsedBatchRow, code: str) -> dict[str, Any]:
+def _error_row(row: ParsedBatchRow, code: str, *, hide_row_id: bool = False) -> dict[str, Any]:
     return {
         "row_number": row.row_number,
-        "row_id": row.row_id,
+        "row_id": None if hide_row_id else row.row_id,
         "label": None,
         "decision_state": None,
         "p_no_spam": None,
@@ -291,6 +292,9 @@ def execute_batch(
         valid_items: list[tuple[int, ParsedBatchRow, PreparedReview, str]] = []
         for idx, row in enumerate(parsed.rows):
             _check_deadline()
+            if row.row_id is not None and len(row.row_id) > MAX_BATCH_ROW_ID_CODEPOINTS:
+                results[idx] = _error_row(row, "BAD_REVIEW_ID", hide_row_id=True)
+                continue
             if row.product_description is not None and len(row.product_description) > 20_000:
                 results[idx] = _error_row(row, "TEXT_TOO_LONG")
                 continue
@@ -318,6 +322,9 @@ def execute_batch(
     else:
         for idx, row in enumerate(parsed.rows):
             _check_deadline()
+            if row.row_id is not None and len(row.row_id) > MAX_BATCH_ROW_ID_CODEPOINTS:
+                results[idx] = _error_row(row, "BAD_REVIEW_ID", hide_row_id=True)
+                continue
             if row.product_description is not None and len(row.product_description) > 20_000:
                 results[idx] = _error_row(row, "TEXT_TOO_LONG")
                 continue

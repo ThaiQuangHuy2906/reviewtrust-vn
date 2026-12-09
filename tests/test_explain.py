@@ -62,13 +62,17 @@ def _make_encoded(
 
 
 def test_whole_word_masking_multi_subword_noncontiguous_and_truncated() -> None:
-    units = ("giao_hàng", "", "rất", "nhanh", "bị_cắt")
+    units = ("giao_hàng", "@@", "rất", "nhanh", "bị_cắt")
     # Word 0 has 2 subwords, word 1 dropped, word 2 has 1 subword, word 3 has 3 subwords; word 4 truncated.
     encoded = _make_encoded([(0, (10, 11)), (2, (12,)), (3, (13, 14, 15))], truncated=True)
     prepared = build_prepared_review(units, encoded)
     assert prepared.eligible_word_indices == (0, 2, 3)
-    assert prepared.display_units == ("giao_hàng", "", "rất", "nhanh")
-    assert prepared.display_text == "giao_hàng  rất nhanh"
+    assert prepared.display_units == ("giao_hàng", "@@", "rất", "nhanh")
+    assert prepared.display_text == "giao_hàng @@ rất nhanh"
+    assert prepared.display_text.split() == list(prepared.display_units)
+
+    with pytest.raises(ValueError, match="non-empty whitespace-free"):
+        build_prepared_review(("giao_hàng", "", "rất", "nhanh"), encoded)
 
     masked = build_masked_examples(encoded, [0, 3], mask_token_id=4)
     assert masked[0].input_ids == (2, 4, 4, 12, 13, 14, 15, 3)
@@ -357,6 +361,9 @@ def test_model_card_extracts_verified_g4_metrics() -> None:
     verified = bundle_mod.verify_neural_bundle(release_dir, allow_candidate=False)
     card = build_neural_model_card(verified)
     assert card["status"] == "evaluated"
+    assert card["datasets"]["viettrust_eval"]["splits"] == {
+        "dev": 84, "dev_products": 10, "test": 302, "test_products": 30,
+    }
     guard = card["reviewguard"]
     assert guard["rows"] == 3963
     assert len(guard["confusion_matrix"]["matrix"]) == 4
@@ -367,4 +374,8 @@ def test_model_card_extracts_verified_g4_metrics() -> None:
     assert len(card["reviewinsight"]["uit_visd4sa"]) == 3
     assert len(card["reviewinsight"]["viettrust_eval"]) == 3
     assert len(card["end_to_end"]["policies"]) == 4
+    assert set(card["end_to_end"]["paired_comparisons"]) == {"P1-P0", "P1-P_rand"}
+    assert card["end_to_end"]["paired_comparisons"]["P1-P0"]["contamination"]["estimate"] == pytest.approx(
+        -0.091522, abs=1e-4,
+    )
     assert card["matchgate"]["runtime_mode"] == "display_only"

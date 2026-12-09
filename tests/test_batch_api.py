@@ -249,3 +249,27 @@ def test_batch_api_errors_limits_ratelimit_not_ready_and_timeout(monkeypatch: py
         assert ok1.status_code == 200 and ok2.status_code == 200
         assert r429.status_code == 429 and r429.json()["code"] == "RATE_LIMITED"
         assert "Retry-After" in r429.headers
+
+        # Accept quality-weight negotiation and oversized row_id protection
+        app.state.batch_rate_limiter = app_module.RateLimiter(limit=10, window_seconds=300.0)
+        long_id = "x" * 300
+        csv_body = f"row_id,review_text\n{long_id},Pin tot\nr2,Pin tot\n".encode()
+        prefer_json = client.post(
+            "/api/v1/batch",
+            files={"file": ("a.csv", csv_body, "text/csv")},
+            headers={"Accept": "text/csv;q=0, application/json;q=1"},
+        )
+        assert prefer_json.status_code == 200
+        assert prefer_json.headers["content-type"].startswith("application/json")
+        rows = prefer_json.json()["rows"]
+        assert rows[0]["error_code"] == "BAD_REVIEW_ID" and rows[0]["row_id"] is None
+        assert long_id not in prefer_json.text
+        assert rows[1]["error_code"] is None
+
+        prefer_csv = client.post(
+            "/api/v1/batch",
+            files={"file": ("a.csv", csv_body, "text/csv")},
+            headers={"Accept": "application/json;q=0.5, text/csv;q=0.9"},
+        )
+        assert prefer_csv.status_code == 200
+        assert prefer_csv.headers["content-type"].startswith("text/csv")
