@@ -12,7 +12,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 import reviewtrust.serving.app as app_module
-from reviewtrust.serving.bundle import default_bundle_path
 from reviewtrust.serving.errors import ApiError
 from reviewtrust.serving.importer import (
     IMPORT_NOTICE_VI,
@@ -214,6 +213,7 @@ def test_importer_enforces_byte_cap_and_timeout() -> None:
 
 
 def test_import_api_flag_off_default_404_and_flag_on_rate_limit_and_safe_logs(
+    legacy_bundle: Path,
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
     tmp_path: Path,
@@ -222,7 +222,7 @@ def test_import_api_flag_off_default_404_and_flag_on_rate_limit_and_safe_logs(
     monkeypatch.setattr(app_module, "Segmenter", _FakeLegacySegmenter)
 
     # 1. Default OFF -> 404 without touching upstream
-    off_app = app_module.create_app(default_bundle_path(), bundle_mode="legacy")
+    off_app = app_module.create_app(legacy_bundle, bundle_mode="legacy")
     called = False
 
     def fail_if_called(_request: httpx.Request) -> httpx.Response:
@@ -244,7 +244,7 @@ def test_import_api_flag_off_default_404_and_flag_on_rate_limit_and_safe_logs(
 
     # 2. Flag ON -> works, enforces 1 req/10s peer rate limit, keeps logs clean, writes no files
     on_app = app_module.create_app(
-        default_bundle_path(), bundle_mode="legacy", enable_product_import=True,
+        legacy_bundle, bundle_mode="legacy", enable_product_import=True,
     )
 
     def ok_handler(request: httpx.Request) -> httpx.Response:
@@ -279,6 +279,7 @@ def test_import_api_flag_off_default_404_and_flag_on_rate_limit_and_safe_logs(
 
 
 def test_importer_caps_total_review_codepoints_unescapes_name_and_maps_unexpected_errors(
+    legacy_bundle: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     def long_reviews_handler(request: httpx.Request) -> httpx.Response:
@@ -300,7 +301,7 @@ def test_importer_caps_total_review_codepoints_unescapes_name_and_maps_unexpecte
 
     # Unexpected error inside importer maps safely to 502 LOOKUP_FAILED
     monkeypatch.setattr(app_module, "Segmenter", _FakeLegacySegmenter)
-    on_app = app_module.create_app(default_bundle_path(), bundle_mode="legacy", enable_product_import=True)
+    on_app = app_module.create_app(legacy_bundle, bundle_mode="legacy", enable_product_import=True)
 
     async def boom(_url: str):
         raise RuntimeError("SECRET_UPSTREAM_DUMP")

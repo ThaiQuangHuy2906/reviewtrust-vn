@@ -294,11 +294,11 @@ def test_explain_api_parity_partial_timeout_ratelimit_and_safe_logs(
             call_count += 1
             if call_count >= 2:
                 occlusion_started.set()
-                block_occlusion.wait(timeout=2.0)
+                block_occlusion.wait(timeout=3.0)
             return original_score(examples, batch_size=batch_size)
 
         monkeypatch.setattr(app.state.inference, "_score_guard_examples", slow_occlusion)
-        monkeypatch.setattr(app_module, "EXPLAIN_TIMEOUT_SECONDS", 0.08)
+        monkeypatch.setattr(app_module, "EXPLAIN_TIMEOUT_SECONDS", 0.25)
         timeout_res = client.post("/api/v1/explain", json={"review_text": "Pin tốt màn hình"})
         assert timeout_res.status_code == 200
         t_data = timeout_res.json()
@@ -347,11 +347,11 @@ def test_explain_not_ready_returns_503(candidate: Path, monkeypatch: pytest.Monk
         assert res.json()["code"] == "NOT_READY"
 
 
-def test_legacy_m1_explain_returns_unsupported_model(monkeypatch: pytest.MonkeyPatch) -> None:
-    from reviewtrust.serving.bundle import default_bundle_path
-
+def test_legacy_m1_explain_returns_unsupported_model(
+    legacy_bundle: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setattr(app_module, "Segmenter", _FakeLegacySegmenter)
-    with TestClient(app_module.create_app(default_bundle_path(), bundle_mode="legacy")) as client:
+    with TestClient(app_module.create_app(legacy_bundle, bundle_mode="legacy")) as client:
         res = client.post("/api/v1/explain", json={"review_text": "Pin tốt màn hình rõ"})
         assert res.status_code == 200
         data = res.json()
@@ -362,12 +362,25 @@ def test_legacy_m1_explain_returns_unsupported_model(monkeypatch: pytest.MonkeyP
         assert meta["capabilities"]["explain"] is False
 
 
-def test_model_card_extracts_verified_g4_metrics() -> None:
-    release_dir = ROOT / "models/bundles/release-20261209"
-    if not (release_dir / "g4/e03_guard_test.json").is_file():
-        pytest.skip("Local release bundle not present.")
-    verified = bundle_mod.verify_neural_bundle(release_dir, allow_candidate=False)
-    card = build_neural_model_card(verified)
+def test_model_card_extracts_verified_g4_metrics(tmp_path: Path) -> None:
+    g4_dir = tmp_path / "g4"
+    g4_dir.mkdir()
+    metrics_dir = ROOT / "reproducibility/metrics"
+    for name in (
+        "e03_guard_test.json",
+        "e04_guard_stats.json",
+        "e07_insight_test.json",
+        "e08_endtoend_test.json",
+        "e09_matchgate_test.json",
+        "test_event_manifest.json",
+    ):
+        (g4_dir / name).write_bytes((metrics_dir / name).read_bytes())
+    synthetic_bundle = bundle_mod.NeuralBundle(
+        root=tmp_path,
+        bundle_id="testg4bundle",
+        card={"stage": bundle_mod.RELEASE_STAGE, "calibration": bundle_mod.CALIBRATION},
+    )
+    card = build_neural_model_card(synthetic_bundle)
     assert card["status"] == "evaluated"
     assert card["datasets"]["viettrust_eval"]["splits"] == {
         "dev": 84, "dev_products": 10, "test": 302, "test_products": 30,

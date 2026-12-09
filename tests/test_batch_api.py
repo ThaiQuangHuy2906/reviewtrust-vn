@@ -21,7 +21,6 @@ from reviewtrust.serving.batch import (
     render_batch_csv,
     sanitize_csv_cell,
 )
-from reviewtrust.serving.bundle import default_bundle_path
 from reviewtrust.serving.errors import ApiError
 
 
@@ -204,9 +203,11 @@ def test_batch_api_neural_parity_memoization_csv_export_and_safe_logs(
         assert render_batch_csv(data["rows"]) == res_csv.text
 
 
-def test_batch_api_errors_limits_ratelimit_not_ready_and_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_batch_api_errors_limits_ratelimit_not_ready_and_timeout(
+    legacy_bundle: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setattr(app_module, "Segmenter", _FakeLegacySegmenter)
-    app = app_module.create_app(default_bundle_path(), bundle_mode="legacy")
+    app = app_module.create_app(legacy_bundle, bundle_mode="legacy")
 
     with TestClient(app) as client:
         # 415 on non-multipart

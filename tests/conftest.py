@@ -2,20 +2,57 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 from pathlib import Path
 
+import pandas as pd
 import pytest
 import torch
 import yaml
 from safetensors.torch import save_file
 from transformers import AutoModel, BertConfig, BertTokenizer
 
+from reviewtrust.models.classical import make_classical
+from reviewtrust.models.classical_bundle import export_m1
 from reviewtrust.models.neural import InsightModel, M4Model
 from reviewtrust.serving import release_bundle as bundle
 from reviewtrust.text.segment import sha256_file
 
 ROOT = Path(__file__).resolve().parents[1]
+_D05_FILES = (
+    "configs/text/segmenter.yaml",
+    "configs/text/tone_v1.yaml",
+    "src/reviewtrust/text/normalize.py",
+    "src/reviewtrust/text/segment.py",
+)
+
+
+@pytest.fixture
+def legacy_bundle(tmp_path: Path) -> Path:
+    """Build a self-contained synthetic M1 legacy bundle inside tmp_path (no local models/ needed)."""
+    frame = pd.DataFrame(
+        {
+            "light_text": [f"lop{k} pin tốt" for k in range(4)] * 3,
+            "segmented_text": [f"lop{k} pin tốt" for k in range(4)] * 3,
+        }
+    )
+    model = make_classical("M1", C=2.0).fit(frame, list(range(4)) * 3)
+    metadata = {
+        "C": 2.0,
+        "seed": 42,
+        "train_rows": 14_284,
+        "training_partition": "synthetic",
+        "execution_identity": {
+            "source_files": {
+                relative: hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+                for relative in _D05_FILES
+            }
+        },
+    }
+    path = tmp_path / "legacy-m1-bundle"
+    export_m1(model, path, metadata)
+    return path
 
 
 @pytest.fixture
