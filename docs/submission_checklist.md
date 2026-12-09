@@ -85,7 +85,7 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 - [x] E08 — end-to-end trên VietTrust-Eval test · Huy + Minh · TT (xong 09/12, `70ff9b5`, `P1 − P0 contamination −0,0915`, [e08_endtoend_test.json](../reproducibility/metrics/e08_endtoend_test.json))
 - [x] E09 — MatchGate trên VietTrust-Eval test và VietTrust-Swap test · Minh · MT (xong 09/12, `70ff9b5`, stress test `display_only`, [e09_matchgate_test.json](../reproducibility/metrics/e09_matchgate_test.json))
 - [x] E05 — robustness trên Test · Huy · MT (xong 09/12, `70ff9b5`, [e03_guard_test.json](../reproducibility/metrics/e03_guard_test.json))
-- [ ] E06 — phân tích lỗi · Huy + Minh · TT
+- [x] E06 — phân tích lỗi · Huy + Minh · TT (xong 09/12, đọc từ dự đoán G4 đã niêm phong, [e06_error_analysis.json](../reproducibility/metrics/e06_error_analysis.json), [Báo cáo E06](reports/E06_ERROR_ANALYSIS_VI.md))
 
 ### 2.4 G5 — đóng gói, triển khai, báo cáo và nộp
 
