@@ -1,0 +1,83 @@
+\section{Discussion and Error Analysis}
+\label{sec:discussion}
+
+\subsection{Overfitting or Underfitting?}
+
+Table~\ref{tab:overfit} compares the loss on the training data with the loss on unseen data. The final M4 model ends training with a training loss of \vtMFourTrainLossFinal. Its NLL on Test is \vtMFourTestNll. In CV, at the selected epoch, the gap is similar: the mean training loss is slightly lower than the validation NLL. The training loss is measured with dropout on, so only its trend is comparable. But this small and stable gap shows that the model does \textbf{not overfit strongly} at the selected number of epochs.
+
+\input{tables/overfit}
+
+Three pieces of evidence support this conclusion:
+\begin{enumerate}
+  \item \textbf{Learning curves} (Figure~\ref{fig:curves}): the validation NLL increases after epoch \vtMFourCvThreeRowStopArgmin. More training would overfit the model. The final model stops at epoch \vtMFourFinalEpochs.
+  \item \textbf{CV compared with Test} (Table~\ref{tab:cvtest}): the Test macro-F1 of M4 (\vtMFourSeedMean\%, mean of 3 seeds) is not lower than the row-CV value (\vtMFourCvRowMean\%). Test is higher partly because the final model learns on the full Train split, while a fold model learns on two thirds of it. The classical models have small CV--Test gaps, both negative and positive.
+  \item \textbf{Row CV compared with product-group CV:} M4 gets \vtMFourCvRowMean\% and \vtMFourCvGroupMean\%. The two values are close, so M4 does not depend on memorized products.
+\end{enumerate}
+
+The model also does \textbf{not underfit} in the usual sense: the training loss decreases far, and M4 is significantly better than all classical baselines (C1). But the Recall of \spamA{} (\vtMFourTestSpamOneRecall\%) and \spamB{} (\vtMFourTestSpamTwoRecall\%) is still low. The main cause is the data. These two classes are rare, and the \spamB{}/\nospam{} boundary has label noise (the original corpus agreement is only $\kappa \approx 0.68$, as reported in the original paper~\cite{vispam_v1}). More epochs cannot fix this problem, because the validation loss already increases.
+
+\textbf{Measures against overfitting:} early stopping on the validation NLL (patience 2, best weights restored), a fixed number of epochs for the final refit, dropout of 0.2--0.3 in the classification head, weight decay 0.01, warmup and linear learning-rate decay, and gradient clipping. In M5, a frozen encoder encodes the product description, to decrease the memorization of single products. In contrast, R1 uses very large class weights for \spamA{} and stops only on the weighted loss. Its learning curves (Figure~\ref{fig:r1}) overfit immediately after epoch \vtROneBestEpochs.
+
+\subsection{Analysis of Incorrect Predictions}
+
+M4 makes \vtMFourErrors{} errors on the \vtTestRows{} Test reviews (\vtMFourErrorRate\%). M5 makes \vtMFiveErrors{} and M2w makes \vtMTwoWErrors. Table~\ref{tab:errorpairs} lists the confusion pairs. The first five pairs contain most errors: \spamB{} → \nospam{} (\vtMFourPairSpamTwoTonoSpamShare\% of the errors), \spamC{} → \nospam{} (\vtMFourPairSpamThreeTonoSpamShare\%), \nospam{} → \spamB{} (\vtMFourPairNoSpamtospamTwoShare\%), \nospam{} → \spamC{} (\vtMFourPairNoSpamtospamThreeShare\%) and \spamA{} → \nospam{} (\vtMFourPairSpamOneTonoSpamShare\%).
+
+\input{tables/error_pairs}
+
+The team read the high-confidence errors after the Test event. The examples below are \textbf{de-identified and paraphrased}. They are not verbatim quotes. Each error group has a hypothesis about its cause.
+
+\begin{itemize}
+  \item \textbf{Unclear \spamB{}/\nospam{} boundary (label noise).} A review praises fast delivery and careful packing and says ``not used yet, so quality unknown''. Its gold label is \nospam{}, but M4 predicts \spamB{}, which agrees with the class definition. In the other direction, a review praises the material and the low price and says that the buyer bought many times. Its label is \spamB{}, but the model predicts \nospam{}. \textit{Hypothesis:} the corpus annotators are not consistent at the boundary, and the model learns the average rule.
+  \item \textbf{Review for a different product.} A review praises a nice watch, but it is on the page of a case or a battery. A review asks why the battery drains quickly, but it is on the page of a phone top-up service. The text is natural, so M4 predicts \nospam{}, but the label is \spamC{}. \textit{Hypothesis:} the review text alone cannot show that the review is about a different product. This is the motivation for M5, but M5 does not fix this error group on Test either.
+  \item \textbf{Real content with filler characters.} A buyer writes one real sentence and then adds random characters or stretched words to reach the length for a coin reward. The corpus labels this \spamC{}. M4 sometimes follows the real sentence and predicts \nospam{}, and sometimes follows the filler. \textit{Hypothesis:} the corpus labeling convention for this mixed case is not clear.
+  \item \textbf{Out-of-distribution text.} A review written fully in English, or with many wrong diacritics, is predicted as \spamC{} although it is a real opinion. \textit{Hypothesis:} Train contains almost only standard Vietnamese, and unusual text looks like nonsense strings to the model.
+  \item \textbf{Natural-looking \spamA{}.} Template praise that asks others to buy, without links or clear promotion signs, is predicted as \nospam{} with high confidence. \textit{Hypothesis:} the signal of \spamA{} is in behavior (many similar reviews), not in one single sentence.
+\end{itemize}
+
+\input{tables/slices}
+
+By slice (Table~\ref{tab:slices}), macro-F1 on Tiki is lower than on Shopee although the raw error rates are similar, because the spam classes are rare on Tiki. Very short reviews ($\leq 5$ words) are the most difficult for M4. M4 is correct where M5 is wrong on \vtDisMFourVsMFiveACorrectBWrong{} reviews, and M5 is correct where M4 is wrong on \vtDisMFourVsMFiveBCorrectAWrong{} reviews. For M2w, the corresponding numbers are \vtDisMFourVsMTwoWACorrectBWrong{} and \vtDisMFourVsMTwoWBCorrectAWrong.
+
+\subsection{Model Comparison}
+
+Tables~\ref{tab:testmain}, \ref{tab:perclassf1} and \ref{tab:cvtest} compare all models under the same protocol. The main points are:
+
+\input{tables/cv_vs_test}
+
+\begin{itemize}
+  \item The three review-only Transformer models (M4, M4-B, M4-V) are all better than every classical model. M4 (PhoBERT) is the best. This order agrees with the backbone screen in CV.
+  \item Among the classical models on Test, balanced class weights help LinearSVC (M2w > M2) but not Logistic Regression (M1w < M1), although both improve in CV. M3, with surface features only, gets \vtMThreeTestMacroFOne\%. Thus surface signals are not sufficient.
+  \item Cheap context (M1c) gives only a small increase over M1. Deep context (M5) gives no increase over M4 (C2).
+\end{itemize}
+
+\input{tables/per_class_f1}
+
+\textbf{Role of context on Train.} Table~\ref{tab:contextcv} shows that in row CV, M5 is better than M4 by \vtRqMFiveMinusMFourCvThreeRowEstimate{} points ($p = \vtRqMFiveMinusMFourCvThreeRowP$). It is also better than itself with shuffled descriptions by \vtRqMFiveMinusMFiveShuffledCvThreeRowEstimate{} points. But when the products of the test fold were never seen (group CV), the gain is only \vtRqMFiveMinusMFourGcvThreeProductEstimate{} points, with CI \vtRqMFiveMinusMFourGcvThreeProductCi{} ($p = \vtRqMFiveMinusMFourGcvThreeProductP$). The difference between the two gains is not significant ($p = \vtRqRowGainMinusGroupGainP$), so the team does not claim that M5 memorizes products. The result only shows that the gain from context is not stable on new products. This agrees with C2 on Test. Thus the deployed system uses M4.
+
+\input{tables/context_cv}
+
+\textbf{Comparison with the original paper.} Table~\ref{tab:literature} puts the results next to the published scores on the same Test set with the same metric. The R1 reproduction of the authors' notebook gets \vtROneSeedMean\% ± \vtROneSeedSd\%, which is lower than the published single-seed score. M4 is higher than both published scores. But the protocol differs (length 256 instead of 100, mean pooling, no selection on Dev), so this is not a controlled comparison.
+
+\input{tables/literature}
+
+\subsection{Other System Components}
+\label{sec:system}
+
+ReviewGuard is one stage of VietTrust. This part summarizes the Test results of the later stages from the same single Test event.
+
+\textbf{ReviewInsight} detects 30 aspect--polarity pairs. The model I2 (PhoBERT, multi-label classification) gets a pair micro-F1 of \vtInsITwoUit\% on UIT-ViSD4SA Test~\cite{visd4sa}, but only \vtInsITwoEval\% on VietTrust-Eval, a set of e-commerce reviews of many product types labeled by the team (Table~\ref{tab:insight}). The error analysis shows that precision stays fairly good. Recall decreases strongly, because I2 learned only on phones and misses aspects of accessories, storage devices and displays.
+
+\input{tables/insight}
+
+\textbf{End to end.} On the \vtEvalProducts{} test products, the report that filters spam with M4 (P1) decreases the share of spam-contaminated evidence from \vtPolPZeroContamination\% (no filter, P0) to \vtPolPOneContamination\%, with a claim precision of \vtPolPOnePrecision\% (Tables~\ref{tab:endtoend} and \ref{tab:endtoendpaired}). Random removal of the same number of reviews (P\_rand) decreases recall, so the benefit of P1 does not come only from fewer reviews. This is a descriptive comparison on 30 products, and the confidence intervals are wide.
+
+\input{tables/endtoend}
+\input{tables/endtoend_paired}
+
+\textbf{MatchGate} is a deterministic rule set, not a learned model. Table~\ref{tab:matchgate} is a \textbf{controlled stress test}: the team pairs reviews with other products to make artificial product mismatches. The share of mismatched pairs in this test does not show the real-world frequency. MatchGate has a precision of \vtMgSwapPrecision\% but a recall of only \vtMgSwapRecall\%, and it wrongly removes \vtMgNaturalFalseRejection\% of the reviews of the correct product.
+
+\input{tables/matchgate}
+
+\textbf{New reviews (RQ3c).} Table~\ref{tab:rqthreec} is \textbf{descriptive only}. On Tiki reviews from 2025--2026, the macro-F1 of M4 against the team labels is only \vtLiveMacro\%. A large part of this decrease comes from a difference in labeling standards: on the same Anchor set, M4 gets \vtAnchorCorpusMacro\% against the corpus labels but \vtAnchorTeamMacro\% against the team labels. The agreement between the two team annotators is also low. Thus the team makes no conclusion about a decrease over time.
+
+\input{tables/rq3c}

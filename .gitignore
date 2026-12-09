@@ -82,6 +82,7 @@ outputs/
 /output/pdf/
 !docs/reports/data_report/VietTrust_Data_Report_LaTeX.zip
 docs/reports/data_report/main.pdf
+docs/reports/model_report/main.pdf
 
 # ---------- Caches ----------
 .cache/

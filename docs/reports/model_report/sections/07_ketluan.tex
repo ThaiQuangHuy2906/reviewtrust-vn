@@ -1,0 +1,22 @@
+\section{Conclusions and Limitations}
+\label{sec:conclusion}
+
+\textbf{Conclusions.}
+\begin{itemize}
+  \item The deployed model \textbf{M4} (PhoBERT-base, masked mean pooling, MLP head, cross-entropy, \vtMFourFinalEpochs{} epochs) gets a macro-F1 of \vtMFourTestMacroFOne\% and an accuracy of \vtMFourTestAccuracy\% on \vtTestRows{} Test reviews, after one single evaluation.
+  \item \textbf{C1:} M4 is better than the best classical model M2w by \vtCOneEstimate{} macro-F1 points. The difference is statistically significant ($p_{Holm} = \vtCOnePHolm$).
+  \item \textbf{C2:} product context (M5) gives no significant improvement ($p_{Holm} = \vtCTwoPHolm$, not lower than 0.05). In product-group CV, the gain from context is also not stable.
+  \item The learning curves show that overfitting starts after epoch \vtMFourCvThreeRowStopArgmin. Early stopping and a fixed number of epochs keep the model balanced. The gap between the training loss and the Test loss is small.
+  \item Temperature scaling decreases the Test ECE from \vtMFourTestEceRaw{} to \vtMFourTestEceCalibrated{} and does not change the predicted labels.
+\end{itemize}
+
+\textbf{Limitations.}
+\begin{itemize}
+  \item \spamA{} has only \vtTestSpamOne{} Test reviews. The Recall of this class has a very wide confidence interval (\vtMFourTestSpamOneRecallCi).
+  \item The main errors are at the \spamB{}/\nospam{} and \spamC{}/\nospam{} boundaries, where the corpus labels are noisy. A larger model is unlikely to improve this area if the labels are not consistent.
+  \item M4 is very sensitive to text without diacritics (\vtRobNoDiacriticsMFour{} macro-F1 points).
+  \item The learning curves of M4 and M5 have only the loss for each epoch. Accuracy for each epoch was not recorded during training. The number of epochs of the final model is transferred from folds with two thirds of the data.
+  \item The results on new reviews (RQ3c), ReviewInsight outside the phone domain and MatchGate are descriptive results or controlled tests. They are not estimates of real-world performance.
+\end{itemize}
+
+\textbf{Future work.} Agree on labeling guidelines for the boundary cases (very short reviews, real opinions with filler characters). Use controlled diacritic-removal augmentation. Label aspects for products other than phones. Try behavioral signals (many similar reviews) for \spamA{}. Each of these changes needs a new development cycle and a new Test set, because the current Test set has been used.

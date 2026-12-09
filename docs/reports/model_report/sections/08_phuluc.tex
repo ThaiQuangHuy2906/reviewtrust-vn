@@ -1,0 +1,23 @@
+\section{Reproduction of Tables, Figures and Numbers}
+\label{app:repro}
+
+\code{scripts/model_report_assets.py} generates all tables (folder \code{tables/}), figures (\code{figures/}) and numbers in the text (\code{generated/numbers.tex}) from the public aggregate files in \code{reproducibility/metrics/}. The file \code{generated/provenance.json} records the SHA-256 of each input and output file. An automated test generates the LaTeX files again and compares them with the files in the repository. Thus a table cannot drift from the source numbers without detection.
+
+The learning curves of M4 and M5 come from \code{reproducibility/metrics/learning_curves.json}. \code{scripts/export_learning_curves.py} exports this file from the fold records of the CV runs. The exporter checks the SHA-256 of each record and compares the best epoch and the fold macro-F1 with the published result files. It keeps only the values for each epoch (no data rows, labels or predictions).
+
+Command order from the repository root:
+\begin{verbatim}
+python scripts/model_report_assets.py
+cd docs/reports/model_report
+xelatex main.tex && bibtex main
+xelatex main.tex && xelatex main.tex
+\end{verbatim}
+
+The single Test event ran on commit \code{70ff9b5} with the frozen models. The Test numbers in this report come from the E03--E09 files of that event. The report quotes no review text, row identifiers or product keys.
+
+\section{Use of AI Tools}
+\label{app:ai}
+
+The team used an AI coding assistant (Claude Code) to help write the code that generates the tables and figures, and to draft the text of this report. All numbers are generated automatically from the team's result files. The AI tool did not create them. The team is responsible for checking the content and the conclusions before submission.
+
+The team labels of VietTrust-Eval, VietTrust-Live and VietTrust-Anchor used in Section~\ref{sec:system} also had AI support. For items where the two annotators disagreed, a large language model proposed a consensus label. Both team members reviewed these proposals before the labels were locked. The agreement between the two annotators was computed before this consensus step.

@@ -1,0 +1,105 @@
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Learning Curves}
+\label{sec:curves}
+
+\textbf{M4 and M5 (early stopping in CV).} Figure~\ref{fig:curves} shows the training loss and the NLL on the early-stopping (validation) set for each epoch. It has \vtMFourCvThreeRowRuns{} runs for each configuration (3 seeds × 3 folds). Each fold trains on \vtMFourCvThreeRowFitRows{} reviews and validates on \vtMFourCvThreeRowStopRows{} reviews. Thin lines are single runs, thick lines are means, and dots mark the epoch with the lowest validation NLL.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/curves_reviewguard.pdf}
+\caption{Learning curves of M4 and M5: cross-entropy on the training set and on the early-stopping (validation) set for each epoch, \vtMFourCvThreeRowRuns{} runs per configuration.}
+\label{fig:curves}
+\end{figure}
+
+Observations:
+\begin{itemize}
+  \item \textbf{Convergence.} The training loss of M4 (row CV) decreases steadily from \vtMFourCvThreeRowTrainEOne{} (epoch 1) to \vtMFourCvThreeRowTrainETwo{} (epoch 2) and \vtMFourCvThreeRowTrainEFour{} (epoch 4), without oscillation. The nine runs almost overlap.
+  \item \textbf{Validation.} The mean validation NLL is lowest at epoch \vtMFourCvThreeRowStopArgmin{} (\vtMFourCvThreeRowStopETwo). It then increases at epoch 3 (\vtMFourCvThreeRowStopEThree) and epoch 4 (\vtMFourCvThreeRowStopEFour), while the training loss continues to decrease. This shows the start of overfitting after epoch \vtMFourCvThreeRowStopArgmin. \vtMFourCvThreeRowBestAtArgmin{} of \vtMFourCvThreeRowRuns{} runs select epoch \vtMFourCvThreeRowStopArgmin. Thus the final model trains for \vtMFourFinalEpochs{} epochs.
+  \item \textbf{Variation.} The validation NLL varies more between folds than the training loss. Each stopping set has only \vtMFourCvThreeRowStopRows{} reviews, with very few \spamA{} reviews. The mean trend is still clear.
+  \item M4 with product-group CV and M5 have the same shape. The mean validation NLL is lowest at epoch \vtMFourGcvThreeProductStopArgmin{} (M4, product groups) and epoch \vtMFiveCvThreeRowStopArgmin{} (M5: \vtMFiveCvThreeRowStopETwo), and then increases.
+\end{itemize}
+
+The CV runs recorded only the loss for each epoch. They did not record accuracy or macro-F1 for each epoch. The team did not run them again, because that needs new training after the design freeze. Figure~\ref{fig:r1} adds learning curves with metrics from the R1 reproduction. R1 recorded loss, macro-F1 and accuracy on Train and Dev for each epoch.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/curves_r1.pdf}
+\caption{Learning curves of R1 (authors' recipe, 3 seeds). Left: class-weighted cross-entropy on Train and Dev. Right: Train macro-F1, Dev macro-F1 and Dev accuracy.}
+\label{fig:r1}
+\end{figure}
+
+For R1, the Dev loss is lowest at epoch \vtROneBestEpochs{} and then increases continuously (seed 42: \vtROneDevLossFirst{} → \vtROneDevLossLast{} after \vtROneEpochsRun{} epochs). In the same period, the Train macro-F1 increases to \vtROneTrainFOneLast\%, but the Dev macro-F1 stays in the range \vtROneDevFOneMin--\vtROneDevFOneMax\% for all seeds and epochs. The Train--Dev gap grows with each epoch: R1 overfits quickly. Early stopping (patience \vtROnePatience) keeps the checkpoint of epoch \vtROneBestEpochs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/curves_i2.pdf}
+\caption{Learning curves of the aspect model I2 (PhoBERT, 3 seeds): binary cross-entropy on UIT-ViSD4SA Train and Dev.}
+\label{fig:i2curves}
+\end{figure}
+
+The aspect model I2 (Figure~\ref{fig:i2curves}) learns more slowly. The Dev loss decreases steadily and becomes almost flat in the last epochs, while the training loss continues to decrease. The gap grows, but the Dev loss does not increase strongly in 10 epochs. Thus its overfitting is smaller than that of ReviewGuard.
+
+\subsection{Evaluation on the Test Set}
+
+Table~\ref{tab:testmain} gives the Accuracy, Precision, Recall, macro-F1 and weighted-F1 of all models on the \vtTestRows{} Test reviews. The deployed model M4 gets macro-F1 \textbf{\vtMFourTestMacroFOne\%} (95\% product bootstrap CI \vtMFourTestMacroCi) and accuracy \vtMFourTestAccuracy\%. The best classical model, M2w, gets \vtMTwoWTestMacroFOne\%.
+
+\input{tables/test_main}
+
+\input{tables/m4_per_class}
+
+Table~\ref{tab:m4perclass} shows that the two rare spam classes are the weak points. \spamA{} has a Recall of \vtMFourTestSpamOneRecall\% with a very wide confidence interval \vtMFourTestSpamOneRecallCi, because Test has only \vtTestSpamOne{} \spamA{} reviews. \spamB{} has a Recall of \vtMFourTestSpamTwoRecall\%. In contrast, the Recall of \nospam{} is \vtMFourTestNoSpamRecall\% and the Recall of \spamC{} is \vtMFourTestSpamThreeRecall\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/test_f1.pdf}
+\caption{Per-class F1 and macro-F1 on Test for the six main models (seed 42).}
+\label{fig:testf1}
+\end{figure}
+
+\textbf{Confusion matrix.} Figure~\ref{fig:confusion} compares M2w, M4 and M5. The largest confusion of all three models is \textbf{spam predicted as \nospam{}}. For M4, \vtMFourPairSpamTwoTonoSpam{} \spamB{} reviews (\vtMFourPairSpamTwoTonoSpamGold\% of this class) and \vtMFourPairSpamOneTonoSpam{} \spamA{} reviews (\vtMFourPairSpamOneTonoSpamGold\%) are predicted as \nospam{}. The opposite direction is less frequent: only \vtMFourPairNoSpamtospamTwoGold\% of \nospam{} reviews are predicted as \spamB{}. Compared with M2w, M4 strongly decreases the errors \nospam{} → \spamB{}/\spamC{} and \spamC{} → \nospam{}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/confusion_test.pdf}
+\caption{Confusion matrices on Test (review counts and row-normalized shares of the gold label). NO = \nospam{}, S-$k$ = SPAM-$k$.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Statistical Tests and Seed Variation}
+
+Table~\ref{tab:hypothesis} answers the two preregistered questions. The confidence intervals use a paired product-cluster bootstrap~\cite{efron} (\vtBootstrapReplicates{} replicates, \vtCOneClusters{} products). The $p$-values have a Holm correction~\cite{holm} for the family of two comparisons.
+
+\input{tables/hypothesis}
+
+\begin{itemize}
+  \item \textbf{C1 is statistically significant:} M4 is better than M2w by \vtCOneEstimate{} macro-F1 points, 95\% CI \vtCOneCi, $p_{Holm} = \vtCOnePHolm < 0.05$.
+  \item \textbf{C2 is not statistically significant:} M5 is lower than M4 by \vtCTwoEstimate{} points, 95\% CI \vtCTwoCi, $p_{Holm} = \vtCTwoPHolm$. Under the registered rule ($p_{Holm} < 0.05$), this result is \textbf{not} sufficient to conclude that M5 differs from M4. The upper bound of the interval is very near 0, so the team does not conclude that M5 is worse than M4. The correct conclusion is: \textbf{there is no evidence that product context improves ReviewGuard on Test}.
+\end{itemize}
+
+\input{tables/seeds}
+
+The seed variation of M4 is small (standard deviation \vtMFourSeedSd{} points). It is larger for M5 (\vtMFiveSeedSd{} points). The macro-F1 of M4 with seed 42 is in the range of the three seeds (\vtMFourSeedMin--\vtMFourSeedMax\%).
+
+\subsection{Probability Calibration}
+
+The system routes reviews with probabilities, so the probabilities must be reliable. The team uses temperature scaling~\cite{guo2017}: the logits are divided by a temperature $T$ that is fitted on Dev by minimizing the NLL. This division does not change the order of the logits. Thus the predicted labels and all classification metrics stay the same. Only the probability metrics change.
+
+\input{tables/calibration}
+
+For M4, $T = \vtMFourTemperature > 1$: the raw model is slightly overconfident. On Test, which was not used to fit $T$, ECE decreases from \vtMFourTestEceRaw{} to \vtMFourTestEceCalibrated{} and NLL decreases from \vtMFourTestNllRaw{} to \vtMFourTestNllCalibrated. Figure~\ref{fig:reliability} is the reliability diagram on Dev after calibration. $T$ was fitted on this same Dev set, so the figure is an in-sample evaluation and only an illustration.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/reliability_dev.pdf}
+\caption{Reliability diagram (15 bins, predicted class) on Dev after temperature scaling, in-sample. The number next to each point is the number of reviews in the bin. The diagonal is perfect calibration.}
+\label{fig:reliability}
+\end{figure}
+
+\subsection{Robustness to Text Noise}
+\label{sec:robust}
+
+Table~\ref{tab:robustness} applies four transformations to the Test text and measures the change of macro-F1. Teencode, repeated characters and spacing changes move macro-F1 by at most \vtRobMinorMax{} points for every model. \textbf{Removal of Vietnamese diacritics} causes a large decrease for all models. M4 decreases the most (\vtRobNoDiacriticsMFour{} points), because PhoBERT and the word segmenter learned on text with diacritics. ViSoBERT, which learned on social-media text, decreases the least (\vtRobNoDiacriticsMFourV{} points).
+
+\input{tables/robustness}

@@ -1,0 +1,119 @@
+% FIT-HCMUS template commit d1705c3da2405fa530c34c5e6355623c9bddf763 (fit_hcmus.sty byte-identical).
+% XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX. Tables, figures and numbers come from
+% scripts/model_report_assets.py; do not type result numbers by hand.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fix-cm}
+\usepackage{scrextend}
+\changefontsizes{13pt}
+\usepackage{fit_hcmus}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{array,longtable,needspace,etoolbox,xurl,float,enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}
+  {\fontsize{15pt}{18pt}\bfseries\color{HCMUSBlue}}
+  {\thesection.}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\AtBeginEnvironment{table}{\setstretch{1.05}}
+\AtBeginEnvironment{figure}{\setstretch{1.0}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\urlstyle{same}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\raggedleft\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\newcommand{\tablenote}[1]{\par\vspace{3pt}{\footnotesize\setstretch{1.1}\raggedright\noindent\textit{Note:} #1\par}}
+\DeclareRobustCommand{\code}[1]{{\urlstyle{tt}\def\UrlBreaks{\do\_\do\/\do\.\do\-\do\=}\expandafter\nolinkurl\expandafter{\detokenize{#1}}}}
+\newcommand{\bench}{\(P_{\mathrm{bench}}\)}
+\newcommand{\nospam}{\texttt{NO-SPAM}}
+\newcommand{\spamA}{\texttt{SPAM-1}}
+\newcommand{\spamB}{\texttt{SPAM-2}}
+\newcommand{\spamC}{\texttt{SPAM-3}}
+\hyphenation{ReviewGuard ReviewInsight ContextTrust VietTrust MatchGate ViSoBERT BamiBERT PhoBERT}
+\input{generated/numbers}
+
+\courseid{}
+\coursename{MACHINE LEARNING}
+\reportsubtitle{MODEL REPORT}
+\title{VietTrust: Vietnamese Product Review Analysis\\and Summarization with a\\Product-Context-Aware Spam Filter\par}
+\instructor{Dr. Bùi Tiến Lên}
+\classid{24KHMT2}
+\academicyear{Semester 1, 2026 -- 2027}
+\author{%
+  \begin{tabular}{ll}
+  \textbf{Student ID} & \textbf{Full name and email}\\
+  24127177 & Thái Quang Huy\\
+           & tqhuy2435@clc.fitus.edu.vn\\[4pt]
+  24127205 & Nguyễn Văn Minh\\
+           & nvminh2428@clc.fitus.edu.vn
+  \end{tabular}}
+\newif\ifisprojectreport
+\isprojectreporttrue
+% No course code is recorded. Suppress its empty separator locally;
+% the official style file stays byte-identical.
+\makeatletter
+\patchcmd{\makecoverpage}{\@courseid\ - \@coursename}{\@coursename}{}{\errmessage{Cover patch failed}}
+% Local English labels, as in the data report; the official style file stays unchanged.
+\patchcmd{\makecoverpage}{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}{VIETNAM NATIONAL UNIVERSITY, HO CHI MINH CITY}{}{\errmessage{University label patch failed}}
+\patchcmd{\makecoverpage}{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}{UNIVERSITY OF SCIENCE}{}{\errmessage{School label patch failed}}
+\patchcmd{\makecoverpage}{KHOA CÔNG NGHỆ THÔNG TIN}{FACULTY OF INFORMATION TECHNOLOGY}{}{\errmessage{Faculty label patch failed}}
+\patchcmd{\makecoverpage}{MÔN HỌC:}{COURSE:}{}{\errmessage{Course label patch failed}}
+\patchcmd{\makecoverpage}{Giảng viên hướng dẫn:}{Instructor:}{}{\errmessage{Instructor label patch failed}}
+\patchcmd{\makecoverpage}{Lớp:}{Class:}{}{\errmessage{Class label patch failed}}
+\patchcmd{\makecoverpage}{Năm học:}{Academic year:}{}{\errmessage{Year label patch failed}}
+\patchcmd{\makecoverpage}{Sinh viên thực hiện:}{Students:}{}{\errmessage{Student label patch failed}}
+\fancypagestyle{plain}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[R]{\small\color{DarkNavy}\textbf{Page \thepage}}}
+\newcommand{\reportheader}{%
+  \fancyhead[L]{\parbox[b]{0.65\textwidth}{\raggedright\small\color{DarkNavy}\textbf{\@coursename}}}%
+  \fancyhead[R]{\parbox[b]{0.32\textwidth}{\raggedleft\small\color{HCMUSBlue}\textbf{Faculty of IT -- HCMUS}}}%
+  \fancyfoot[R]{\parbox[t]{0.32\textwidth}{\raggedleft\small\color{DarkNavy}\textbf{Page \thepage/\pageref{LastPage}}}}}
+\makeatother
+\AtBeginDocument{%
+  \renewcommand{\figurename}{Figure}\renewcommand{\tablename}{Table}%
+  \renewcommand{\contentsname}{Contents}\renewcommand{\refname}{References}%
+  \renewcommand{\listfigurename}{List of Figures}\renewcommand{\listtablename}{List of Tables}%
+  \renewcommand{\appendixname}{Appendix}}
+\hypersetup{pdftitle={VietTrust - Model Report},
+  pdfauthor={Thái Quang Huy; Nguyễn Văn Minh},
+  pdfsubject={Model report - Machine Learning - 24KHMT2},pdflang={en}}
+
+\begin{document}
+\ifisprojectreport
+  \makecoverpage
+  \pagestyle{plain}
+  \pagenumbering{roman}
+  \tableofcontents
+  \clearpage
+  \pagestyle{fancy}
+  \reportheader
+  \pagenumbering{arabic}
+\else
+  \pagestyle{fancy}
+  \makeassignmentheader
+  \pagenumbering{arabic}
+\fi
+\input{sections/01_gioithieu}
+\input{sections/02_dulieu}
+\input{sections/03_mohinh}
+\input{sections/04_huanluyen}
+\input{sections/05_ketqua}
+\input{sections/06_thaoluan}
+\input{sections/07_ketluan}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+{\setstretch{1.0}\small
+\bibliographystyle{unsrt}
+\bibliography{references}}
+\appendix
+\input{sections/08_phuluc}
+\end{document}

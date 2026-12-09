@@ -1,0 +1,39 @@
+\section{Training Configuration}
+\label{sec:training}
+
+\subsection{Loss Function}
+\label{sec:loss}
+
+The task is single-label multi-class classification. Thus M4 and M5 use \textbf{cross-entropy} on the four logits (named L0). Cross-entropy directly optimizes the log-likelihood of the probability distribution. This is necessary, because the system routes reviews with calibrated probabilities, not only with the argmax label. Logistic Regression uses multi-class log-loss. LinearSVC uses squared hinge loss. LightGBM uses multi-class log-loss.
+
+Because the data is imbalanced, the team tested two alternative losses on the same \code{cv3_row} folds with seed 42 (Table~\ref{tab:loss}):
+\begin{itemize}
+  \item \textbf{L1:} cross-entropy with class weights $w_k = N/(4n_k)$, the formula of the authors.
+  \item \textbf{L2:} logit adjustment~\cite{logitadj}. It adds $\tau \log \pi_k$ to the logits during training ($\tau=1$) and predicts with the original logits.
+\end{itemize}
+The preregistered rule is: a candidate replaces L0 only when its macro-F1 is higher than L0 by more than $\max(0.005, SD_{L0}) = \vtLossMargin$ percentage points. Both L1 (\vtLossLOne\%) and L2 (\vtLossLTwo\%) are \textbf{lower} than L0 (\vtLossLZero\%), so the team keeps L0.
+
+\input{tables/loss_study}
+
+\subsection{Optimizer and Learning-Rate Schedule}
+
+The neural models use \textbf{AdamW}~\cite{adamw} ($\beta_1=0.9$, $\beta_2=0.999$, $\varepsilon=10^{-8}$, weight decay 0.01, no weight decay on bias and LayerNorm). The learning rate has a \textbf{scheduler}: a linear increase during the first 10\% of the steps (warmup), then a linear decrease to 0. Other settings: batch size 16, gradient-norm clipping at 1.0 and mixed-precision training on GPU. The learning rate is selected for each backbone (Table~\ref{tab:screen}). For PhoBERT, it is $2\cdot10^{-5}$.
+
+\textbf{Early stopping.} In CV, each training run has at most 10 epochs and monitors the NLL on the early-stopping set. Training stops when the NLL does not decrease for 2 consecutive epochs (patience 2), and the model returns to the weights of the best epoch. The final model is refitted on all \vtTrainRows{} Train reviews with a fixed number of epochs $=\vtMFourFinalEpochs$. This is the rounded median of the best epochs of the 9 CV runs (3 seeds × 3 folds, Section~\ref{sec:curves}). The final model learns on the full Train split instead of two thirds of it. Thus each epoch has about \vtMFourRefitStepRatio{} times the optimizer steps of an epoch in a fold. This is a limitation of the epoch transfer. The M4 refit (seed 42) has \vtMFourRefitSteps{} optimizer steps and takes about \vtMFourRefitMinutes{} minutes on an RTX 3070 Laptop GPU.
+
+\subsection{Hyperparameters and Tuning Method}
+
+Table~\ref{tab:params} lists the main hyperparameters of each model. The team tunes with a \textbf{grid search} and a preregistered selection rule. The criterion is pooled OOF macro-F1 on Train:
+
+\begin{itemize}
+  \item \textbf{Linear models:} the L2 regularization constant $C \in \{0.5, 1, 2\}$ on \code{cv5_row} (Table~\ref{tab:classicalc}). On a tie, the smaller $C$ is selected.
+  \item \textbf{M3:} a fixed LightGBM recipe (300 trees per class, learning rate 0.05, 31 leaves, $\lambda_{L2}=1$), without tuning.
+  \item \textbf{Backbone and learning rate:} three backbones × the grid $\{10^{-5}, 2\cdot10^{-5}, 3\cdot10^{-5}\}$ on \code{cv3_row} with seed 42. If the best rate is at the edge of the grid, one more value outside the edge is run. In total there are \vtScreenFits{} training runs and \vtScreenHours{} GPU hours. PhoBERT is the default. Another backbone replaces PhoBERT only when its macro-F1 is higher by more than 0.005. Result: PhoBERT-base with $2\cdot10^{-5}$.
+  \item \textbf{M5:} its learning rate is selected separately on the same grid. The result is also $2\cdot10^{-5}$.
+  \item \textbf{Seed:} the deployed seed is 42, fixed in advance. Seeds 13 and 2026 only measure variation. The team does not select the best seed.
+\end{itemize}
+
+\input{tables/classical_c}
+\input{tables/backbone_screen}
+
+These CV estimates have a selection bias, because the hyperparameters are selected on the same folds. The Test set, unused during selection, gives an unbiased estimate in Section~\ref{sec:results}.

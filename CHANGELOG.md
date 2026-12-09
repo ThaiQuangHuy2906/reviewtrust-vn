@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added the English model report `docs/reports/model_report/` (`02-model-report.pdf`, D-117) on the
+  data-report template. `scripts/model_report_assets.py` and
+  `src/reviewtrust/evaluation/model_report.py` generate all tables, figures and number macros from
+  `reproducibility/metrics/*.json`. `scripts/export_learning_curves.py` and
+  `src/reviewtrust/evaluation/learning_curves.py` export the verified per-epoch fold histories to
+  `reproducibility/metrics/learning_curves.json` (D-122). `tests/test_model_report.py` covers
+  formatting, registered claims, privacy and drift of the committed LaTeX tables.
 - Added `src/reviewtrust/evaluation/error_analysis.py`,
   `scripts/run_error_analysis.py`, and synthetic unit tests in
   `tests/test_error_analysis.py` to compute E06 (`#137`) post-Test error

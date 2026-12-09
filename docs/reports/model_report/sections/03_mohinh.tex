@@ -1,0 +1,77 @@
+\section{Model Selection and Architecture}
+\label{sec:models}
+
+\subsection{Models and Reasons for Selection}
+
+The team builds a ``model ladder'' from simple to complex models. Each step answers one specific question. All models are trained and evaluated on the same data and the same folds.
+
+\begin{itemize}
+  \item \textbf{M0 -- majority class.} The floor. It shows that high accuracy can come with low macro-F1.
+  \item \textbf{M1 -- TF-IDF + Logistic Regression}~\cite{sklearn}. A strong text baseline that is easy to explain: the coefficients show which n-grams signal each class. The output is a probability.
+  \item \textbf{M2 -- TF-IDF + LinearSVC}~\cite{svm,sklearn}. A linear classifier that is usually the strongest on sparse n-gram features (hinge loss).
+  \item \textbf{M1w, M2w} -- M1 and M2 with balanced class weights. Thus the classical side also handles class imbalance, as the neural side does. Comparison C1 then does not mix the architecture with the treatment of imbalance.
+  \item \textbf{M1c} -- M1 plus the description-copy ratio and a one-hot category. This is a cheap, explainable context control for question C2.
+  \item \textbf{M3 -- 12 hand-crafted features + LightGBM}~\cite{lightgbm}: length, emoji count, exclamation marks, upper-case ratio, longest run of a repeated character\ldots{} The model tests whether surface signals alone are sufficient to find spam.
+  \item \textbf{M4 -- review-only Transformer.} A BERT backbone~\cite{bert} pretrained for Vietnamese, plus an MLP classification head. The team compares three backbones on the same folds and selects by CV macro-F1: PhoBERT-base~\cite{phobert} (the backbone of the original paper), ViSoBERT~\cite{visobert} (pretrained on social-media text, near to teencode and text without diacritics) and BamiBERT~\cite{bamibert} (the newest). The screen selects PhoBERT-base ($B^*$). The report gives the two other models as M4-V and M4-B.
+  \item \textbf{M5 -- ContextTrust.} M4 plus a branch for the product description, the category and the description-copy ratio. The model tests the hypothesis that product context helps to find off-topic reviews and reviews copied from the description.
+  \item \textbf{R1 -- reproduction of the authors' recipe} (extension): PhoBERT with the pooler output, balanced class weights, a maximum length of \vtROneMaxLength{} tokens and early stopping on Dev. It runs with 3 seeds to check the published score.
+\end{itemize}
+
+The team does not use PhoBERT-large, XLM-R-large or large language models. They are many times slower on the 2-vCPU server, and the task has only four classes and about 14 thousand labeled reviews. The team also does not use ensembles, so that the deployed model is exactly the evaluated model.
+
+\subsection{Detailed Architecture of M4 and M5}
+
+Figure~\ref{fig:arch} shows the two neural architectures. In M4, the review goes through a 12-layer Transformer backbone (hidden size 768). The team applies masked mean pooling over the content tokens and then an MLP head:
+\[
+\text{Linear}(768,256) \rightarrow \text{LayerNorm} \rightarrow \text{GELU} \rightarrow \text{Dropout}(0.2) \rightarrow \text{Linear}(256,4).
+\]
+The output is four logits. Softmax gives the four-class distribution, and $p_{\text{spam}} = 1 - p_{\texttt{NO-SPAM}}$.
+
+M5 uses the same review branch (initialized again from the original PhoBERT). The product description is split into at most 4 windows of 254 tokens. A \textbf{frozen} PhoBERT encodes the windows, and the window vectors are cached. The review attends to the description windows:
+\[
+a_j = \operatorname{softmax}_j\!\left(\frac{r \cdot d_j}{\sqrt{256}}\right),\qquad d = \sum_j a_j d_j .
+\]
+The fused vector $z = [r;\ d;\ |r-d|;\ r\odot d;\ c;\ s] \in \mathbb{R}^{1057}$ contains the review $r$, the description $d$, the category embedding $c$ (32 dimensions) and the description-copy ratio $s$. The classification head is $\text{Linear}(1057,256) \rightarrow \text{LayerNorm} \rightarrow \text{GELU} \rightarrow \text{Dropout}(0.3) \rightarrow \text{Linear}(256,4)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    box/.style={draw=HCMUSBlue, rounded corners=2pt, fill=LightBlueBg, align=center, minimum height=0.8cm, inner sep=3pt},
+    frozen/.style={box, fill=gray!12, draw=gray!70},
+    io/.style={box, fill=white, draw=gray!70},
+    arr/.style={-{Stealth[length=1.6mm]}, thick, color=DarkNavy},
+    node distance=0.45cm]
+  % M4
+  \node[io] (rv) {Review\\(segmented)};
+  \node[box, right=of rv] (enc) {PhoBERT-base\\12 layers, 768};
+  \node[box, right=of enc] (pool) {Masked\\mean pooling};
+  \node[box, right=of pool] (head) {Linear 768→256\\LayerNorm, GELU\\Dropout 0.2};
+  \node[box, right=of head] (out) {Linear 256→4\\softmax};
+  \draw[arr] (rv) -- (enc); \draw[arr] (enc) -- (pool); \draw[arr] (pool) -- (head); \draw[arr] (head) -- (out);
+  \node[above=0.1cm of enc.north west, anchor=south west, font=\small\bfseries, color=HCMUSBlue] {M4};
+  % M5
+  \node[io, below=1.25cm of rv] (rv2) {Review};
+  \node[box, right=of rv2] (enc2) {PhoBERT\\(trained)};
+  \node[box, right=of enc2] (pr) {Projection 768→256\\$r$};
+  \node[io, below=0.55cm of rv2] (desc) {Description\\≤ 4 windows};
+  \node[frozen, right=of desc] (enc3) {PhoBERT\\(frozen)};
+  \node[box, right=of enc3] (pd) {Projection 768→256\\$d_j$};
+  \node[box, right=0.6cm of pr, yshift=-0.7cm] (att) {Attention\\$d=\sum_j a_j d_j$};
+  \node[io, below=0.55cm of desc] (cat) {Category, copy ratio};
+  \node[box, right=of att] (fuse) {$[r; d; |r-d|; r\odot d; c; s]$\\Linear 1057→256\\LN, GELU, Dropout 0.3\\Linear 256→4};
+  \draw[arr] (rv2) -- (enc2); \draw[arr] (enc2) -- (pr); \draw[arr] (desc) -- (enc3); \draw[arr] (enc3) -- (pd);
+  \draw[arr] (pr) -- (att); \draw[arr] (pd) -- (att); \draw[arr] (att) -- (fuse);
+  \draw[arr] (pr.north) |- ([yshift=0.25cm]fuse.north) -- (fuse.north);
+  \draw[arr] (cat.east) -| (fuse.south);
+  \node[above=0.1cm of enc2.north west, anchor=south west, font=\small\bfseries, color=HCMUSBlue] {M5 (ContextTrust)};
+\end{tikzpicture}
+\caption{Architecture of M4 (top) and M5 (bottom). The gray block is the frozen encoder. The description vectors are computed one time and cached.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{Activation functions.} Inside the backbone, the Transformer uses GELU~\cite{gelu} and softmax in attention. The MLP heads of M4 and M5 use GELU after LayerNorm~\cite{layernorm}. The output uses a four-class softmax. Dropout~\cite{dropout} of 0.2 (M4) and 0.3 (M5) regularizes the classification head.
+
+\textbf{Number of parameters.} M4 has \vtMFourParams{} trainable parameters. M5 has \vtMFiveParams{}. This count excludes the frozen PhoBERT of the description branch, which runs only one time to build the cache. Almost all parameters are in the backbone. Table~\ref{tab:params} compares the size of the models refitted on the full Train split.
+
+\input{tables/params}
