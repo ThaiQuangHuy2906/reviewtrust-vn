@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added `src/reviewtrust/evaluation/test_event_stats.py`,
+  `scripts/export_test_metrics.py`, and synthetic tests in
+  `tests/test_test_event_stats.py` to compute E04 statistics (C1/C2 paired
+  product-cluster bootstrap, two-sided p-values, Holm-Bonferroni adjustment,
+  three-seed mean/SD for M4/M5/R1, and Wilson recall intervals) and export
+  six write-once, leak-checked public aggregate JSON files after verifying
+  `event_receipt.json` checksums. G4 remains pending.
 - Added the E03/E07 script and notebook, local prerequisite checks, and
   saved-prediction replay for the single Test event. Synthetic runs use a separate directory.
 - Locked all 1,318 A05/A06 labels in four private JSONL files. D-120 records
