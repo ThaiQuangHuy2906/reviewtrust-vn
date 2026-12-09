@@ -30,9 +30,18 @@ from reviewtrust.serving.model_card import build_neural_model_card
 from reviewtrust.training.calibration_run import predict_logits_fp32
 from reviewtrust.training.neural import NeuralExample
 
-pytest_plugins = ["tests.test_neural_release_bundle"]
-
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class _FakeLegacySegmenter:
+    def __init__(self) -> None:
+        self.config = {"version": "segmenter_v2"}
+
+    def normalize_tone(self, text: str) -> str:
+        return text
+
+    def segment(self, text: str) -> str:
+        return text
 
 
 def _make_encoded(
@@ -340,9 +349,8 @@ def test_explain_not_ready_returns_503(candidate: Path, monkeypatch: pytest.Monk
 
 def test_legacy_m1_explain_returns_unsupported_model(monkeypatch: pytest.MonkeyPatch) -> None:
     from reviewtrust.serving.bundle import default_bundle_path
-    from tests.test_serving_api import FakeSegmenter
 
-    monkeypatch.setattr(app_module, "Segmenter", FakeSegmenter)
+    monkeypatch.setattr(app_module, "Segmenter", _FakeLegacySegmenter)
     with TestClient(app_module.create_app(default_bundle_path(), bundle_mode="legacy")) as client:
         res = client.post("/api/v1/explain", json={"review_text": "Pin tốt màn hình rõ"})
         assert res.status_code == 200

@@ -21,7 +21,17 @@ from reviewtrust.serving.importer import (
     mask_pii,
     parse_tiki_product_id,
 )
-from tests.test_serving_api import FakeSegmenter
+
+
+class _FakeLegacySegmenter:
+    def __init__(self) -> None:
+        self.config = {"version": "segmenter_v2"}
+
+    def normalize_tone(self, text: str) -> str:
+        return text
+
+    def segment(self, text: str) -> str:
+        return text
 
 
 @pytest.mark.parametrize(
@@ -209,7 +219,7 @@ def test_import_api_flag_off_default_404_and_flag_on_rate_limit_and_safe_logs(
     tmp_path: Path,
 ) -> None:
     monkeypatch.delenv("VIETTRUST_ENABLE_PRODUCT_IMPORT", raising=False)
-    monkeypatch.setattr(app_module, "Segmenter", FakeSegmenter)
+    monkeypatch.setattr(app_module, "Segmenter", _FakeLegacySegmenter)
 
     # 1. Default OFF -> 404 without touching upstream
     off_app = app_module.create_app(default_bundle_path(), bundle_mode="legacy")
@@ -289,7 +299,7 @@ def test_importer_caps_total_review_codepoints_unescapes_name_and_maps_unexpecte
     assert sum(len(item["text"]) for item in res["reviews"]) <= 100_000
 
     # Unexpected error inside importer maps safely to 502 LOOKUP_FAILED
-    monkeypatch.setattr(app_module, "Segmenter", FakeSegmenter)
+    monkeypatch.setattr(app_module, "Segmenter", _FakeLegacySegmenter)
     on_app = app_module.create_app(default_bundle_path(), bundle_mode="legacy", enable_product_import=True)
 
     async def boom(_url: str):

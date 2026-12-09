@@ -23,9 +23,17 @@ from reviewtrust.serving.batch import (
 )
 from reviewtrust.serving.bundle import default_bundle_path
 from reviewtrust.serving.errors import ApiError
-from tests.test_serving_api import FakeSegmenter
 
-pytest_plugins = ["tests.test_neural_release_bundle"]
+
+class _FakeLegacySegmenter:
+    def __init__(self) -> None:
+        self.config = {"version": "segmenter_v2"}
+
+    def normalize_tone(self, text: str) -> str:
+        return text
+
+    def segment(self, text: str) -> str:
+        return text
 
 
 class _StubNeuralSegmenter:
@@ -197,7 +205,7 @@ def test_batch_api_neural_parity_memoization_csv_export_and_safe_logs(
 
 
 def test_batch_api_errors_limits_ratelimit_not_ready_and_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(app_module, "Segmenter", FakeSegmenter)
+    monkeypatch.setattr(app_module, "Segmenter", _FakeLegacySegmenter)
     app = app_module.create_app(default_bundle_path(), bundle_mode="legacy")
 
     with TestClient(app) as client:
