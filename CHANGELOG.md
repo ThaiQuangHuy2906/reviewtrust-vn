@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added synthetic checks for A05/A06 draft conversion and agreement.
+  Prepared four private SV2 task bundles and local Label Studio projects.
+  Recorded the bulk acceptance of the SV2 AI-assisted labels and the
+  validated private handoff.
 - Completed **E01** (`#129`) and **E02** (`#130`, gate **G3**) after `design-freeze` (`717cb55`), recorded **D-118**, and preserved all 61 frozen G2a/G2 SHA-256 files byte-for-byte:
   - Fixed `src/reviewtrust/data/annotation_io.py` (`live/v3/viettrust_live_v3.json` matching `reproducibility/LIVE_V3_FACTS.json`) with regression tests in `tests/test_annotation_io.py`, and exported SV1's blind A06 package (`382` items: `178` Live v1 + `37` Live v3 + `167` Anchor) privately to `data/annotations/labelstudio/spam_live.SV1`.
   - Added pickle-free classical registry export/load (`src/reviewtrust/models/classical_registry.py`, `.npy` with `allow_pickle=False`, UTF-8 LightGBM `booster.txt`), full-Train neural refit (`src/reviewtrust/training/refit.py`, `configs/refit_v1.yaml`, `scripts/run_refit.py`), label-free held-out pre-segmentation (`src/reviewtrust/text/presegment_heldout.py`, `configs/text/presegment_heldout_v1.yaml`, `scripts/presegment_heldout.py`), one-time `fp32` Dev calibration (`src/reviewtrust/training/calibration_run.py`, `configs/calibration_v1.yaml`, `scripts/run_calibration.py`), and synthetic CPU test suites (`tests/test_classical_registry.py`, `tests/test_refit.py`, `tests/test_presegment_heldout.py`, `tests/test_calibration_run.py`).

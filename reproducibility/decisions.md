@@ -1343,3 +1343,43 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
   3. **Suy luận `fp32` thuần cho E02:** bên cạnh tắt `autocast`, `predict_logits_fp32` và `encode_dev_descriptions_fp32` tắt tường minh `allow_tf32` trên cả `matmul` và `cudnn` để bảo đảm chuẩn IEEE `float32` và tương thích CPU serving (`SYSTEM_SPEC §8`); `975` mô tả Dev trùng với cache Train N06 đạt `max_abs_diff = 0,0`.
   4. **Sửa lỗi tên tệp VietTrust-Live v3 trong `annotation_io.py`:** sửa dòng 213 của `src/reviewtrust/data/annotation_io.py` từ `data/live/v3/viettrust_live.json` thành `data/live/v3/viettrust_live_v3.json` cho khớp `dataset_file` và `dataset_sha256` đã đóng băng trong [LIVE_V3_FACTS.json](LIVE_V3_FACTS.json) (tệp này không nằm trong 61 tệp đóng băng), kèm regression test trong `tests/test_annotation_io.py`.
 - Bằng chứng công khai: [e01_e02/README.md](e01_e02/README.md), [e01_refit.json](metrics/e01_refit.json), [heldout_presegment.json](metrics/heldout_presegment.json) và [calibration.json](metrics/calibration.json). Chưa chạm nhãn bất kỳ tập Test nào (`test_used = false`).
+
+### 09/12/2026 — Kiểm kỹ thuật đề xuất dùng AI cho A05/A06
+
+- Issue #121 và #128 tiếp tục ghi hai lượt gán nhãn độc lập. Ngày 09/12,
+  Minh báo Huy đồng ý cho Minh tham khảo đánh giá của AI và Minh sẽ rà lại.
+  Quy trình chính thức còn chờ xác nhận về yêu cầu môn học, điều khoản dữ
+  liệu và quyền đưa review riêng tư vào đúng môi trường AI dự kiến.
+- Hai tag freeze khớp remote. Hai tệp VietTrust-Live Minh gửi khớp SHA-256.
+  Bốn gói mù của SV2 đã xuất bằng công cụ hiện hành và nhập vào bốn project
+  Label Studio local. Có 1.318 task và 0 nhãn tại thời điểm kiểm tra.
+- Công cụ chuyển nháp và tính agreement chỉ kiểm bằng mẫu tự viết.
+  [Hướng dẫn kiểm](../docs/annotation/A05_A06_PREFLIGHT_VI.md)
+
+### 09/12/2026 — Cách thực hiện bản nháp tham khảo local
+
+- Minh xác nhận cho phép thực hiện bản nháp để tự rà. Ba đề môn học trong
+  `docs/course/` yêu cầu mô tả quy trình gán nhãn và nêu quy định liêm chính.
+  Các đề này không quy định riêng việc dùng AI để tạo bản nháp.
+- Dữ liệu ViSpamReviews và Tiki tiếp tục dùng trong nghiên cứu nội bộ.
+  Codex điều phối Ollama qua địa chỉ loopback với cloud bị tắt và chỉ
+  dùng một model tải về máy. Review và kết quả theo từng dòng nằm ở local.
+- Hai lượt của cùng model phục vụ rà bản nháp. Minh kiểm từng mục trong
+  project SV2. Hồ sơ agreement và báo cáo phải ghi rõ hỗ trợ AI nếu Minh
+  dùng nháp. Lượt này chưa xác lập một quy trình gán nhãn Test mới.
+- Đối chiếu ngày 09/12 xác nhận đủ 1.318 gợi ý trong bốn project SV2,
+  trong đó 456 mục ưu tiên rà. Tại thời điểm kiểm có 0 lượt Submit.
+  [Số đếm và project local](../docs/annotation/A05_A06_PREFLIGHT_VI.md#bản-nháp-tham-khảo-bằng-ollama-local)
+
+### 09/12/2026 — Minh duyệt hàng loạt nhãn SV2 cho A05/A06
+
+- Minh xác nhận chấp nhận bản nháp A05/A06 và yêu cầu chốt cả bốn project.
+  Label Studio tạo 1.318 annotation từ phiên bản gợi ý đã kiểm. Importer
+  xác minh bốn tệp JSONL theo bundle gốc. Gói riêng có biên nhận nguồn
+  model và hash từng tệp.
+- Biên nhận ghi việc Minh duyệt hàng loạt nhãn AI hỗ trợ. Lượt thực hiện
+  này xác minh số mục, định dạng và offset. Hồ sơ chưa có bằng chứng Minh
+  đã kiểm thủ công từng mục.
+- Huy khóa lượt SV1 trước khi mở nhãn SV2. Nhóm xác nhận cách sử dụng lượt
+  AI hỗ trợ trong protocol, rồi tính agreement và thống nhất nhãn cuối.
+  [Hướng dẫn bàn giao](../docs/annotation/A05_A06_PREFLIGHT_VI.md#bàn-giao-nhãn-sv2)
