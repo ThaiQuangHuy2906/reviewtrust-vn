@@ -79,12 +79,12 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 - [x] E01 — huấn luyện lại trên toàn Train với `final_epochs` · Huy · TT (xong 09/12, D-118, [bảng tổng hợp](../reproducibility/e01_e02/README.md), [e01_refit.json](../reproducibility/metrics/e01_refit.json))
 - [x] E02 — chạy Dev một lần, fit nhiệt độ · Huy · MT (xong 09/12, D-118, `M4 T=1,212031`, `M5 T=1,342032`, [heldout_presegment.json](../reproducibility/metrics/heldout_presegment.json), [calibration.json](../reproducibility/metrics/calibration.json))
-- [ ] E03 — Test ReviewGuard và VietTrust-Live một lần · Huy · TT (Live: MT). Bộ chạy đã qua lượt giả. [Trạng thái G4](PROJECT_STATUS.md#chuẩn-bị-sự-kiện-test)
-- [ ] E07 — Test ReviewInsight một lần · Minh · TT. Bộ chạy đã qua lượt giả. Cần ba checkpoint I2 đã đăng ký. [Trạng thái G4](PROJECT_STATUS.md#chuẩn-bị-sự-kiện-test)
-- [ ] E04 — thống kê cuối, bootstrap, Holm · Huy · TT. Đã có `scripts/export_test_metrics.py` (kiểm trên dữ liệu giả). [Trạng thái G4](PROJECT_STATUS.md#chuẩn-bị-sự-kiện-test)
-- [ ] E08 — end-to-end trên VietTrust-Eval test · Huy + Minh · TT
-- [ ] E09 — MatchGate trên VietTrust-Eval test và VietTrust-Swap test · Minh · MT
-- [ ] E05 — robustness trên Test · Huy · MT
+- [x] E03 — Test ReviewGuard và VietTrust-Live một lần · Huy · TT (Live: MT) (xong 09/12, `70ff9b5`, [e03_guard_test.json](../reproducibility/metrics/e03_guard_test.json), [Hồ sơ G4](../reproducibility/freeze.md#g4--sự-kiện-test-duy-nhất-09122026))
+- [x] E07 — Test ReviewInsight một lần · Minh · TT (xong 09/12, `70ff9b5`, [e07_insight_test.json](../reproducibility/metrics/e07_insight_test.json))
+- [x] E04 — thống kê cuối, bootstrap, Holm · Huy · TT (xong 09/12, `70ff9b5`, `C1 p_holm=0,0020`, `C2 p_holm=0,0500`, [e04_guard_stats.json](../reproducibility/metrics/e04_guard_stats.json))
+- [x] E08 — end-to-end trên VietTrust-Eval test · Huy + Minh · TT (xong 09/12, `70ff9b5`, `P1 − P0 contamination −0,0915`, [e08_endtoend_test.json](../reproducibility/metrics/e08_endtoend_test.json))
+- [x] E09 — MatchGate trên VietTrust-Eval test và VietTrust-Swap test · Minh · MT (xong 09/12, `70ff9b5`, stress test `display_only`, [e09_matchgate_test.json](../reproducibility/metrics/e09_matchgate_test.json))
+- [x] E05 — robustness trên Test · Huy · MT (xong 09/12, `70ff9b5`, [e03_guard_test.json](../reproducibility/metrics/e03_guard_test.json))
 - [ ] E06 — phân tích lỗi · Huy + Minh · TT
 
 ### 2.4 G5 — đóng gói, triển khai, báo cáo và nộp
