@@ -18,3 +18,7 @@
 .bucket-flagged { fill: #953c32; }
 .bucket-uncertain { fill: #b27921; }
 .bucket-context_mismatch { fill: #765281; }
+
+.import-row { display: flex; gap: .6rem; align-items: stretch; flex-wrap: wrap; margin-top: .4rem; }
+.import-row input { flex: 1 1 240px; }
+.import-row button { margin-top: 0; white-space: nowrap; }

@@ -91,3 +91,46 @@ test("loading disables duplicate submissions; editing prevents late response ove
   assert.equal(byId("headline").dataset.state, "MIXED_EVIDENCE");
   assert.equal(byId("analyze").disabled, false);
 });
+test("explain button renders word highlights, preserves card on unavailable/error, and ignores stale edits", async () => {
+  byId("review").value = "Shop giao hàng nhanh";
+  edit();
+  api = async (url) => {
+    if (url === "/api/v1/analyze") return Response.json(prediction("SPAM_TOP", "SPAM-2"));
+    return Response.json({
+      ...prediction("SPAM_TOP", "SPAM-2"),
+      explanation: {
+        status: "complete", method: "word_mask_occlusion_v1", reason: null, target: "SPAM-2",
+        baseline_probability: 0.6, display_text: "Shop giao_hàng nhanh", evaluated_words: 3, eligible_words: 3,
+        top_positive: [{ word_index: 1, word: "giao_hàng", delta: 0.21 }],
+        top_negative: [{ word_index: 2, word: "nhanh", delta: -0.05 }],
+      },
+    });
+  };
+  await submit();
+  await byId("explain-btn").events.click();
+  assert.equal(byId("explain-body").hidden, false);
+  assert.equal(byId("explain-visual").hidden, false);
+  assert.equal(byId("explain-pos").children.length, 1);
+  assert.equal(byId("explain-neg").children.length, 1);
+
+  // Unavailable preserves result card
+  api = async () => Response.json({
+    ...prediction("SPAM_TOP", "SPAM-2"),
+    explanation: {
+      status: "unavailable", method: "word_mask_occlusion_v1", reason: "TIMEOUT", target: "SPAM-2",
+      baseline_probability: 0.6, display_text: "Shop giao_hàng nhanh", evaluated_words: 0, eligible_words: 3,
+      top_positive: [], top_negative: [],
+    },
+  });
+  await byId("explain-btn").events.click();
+  assert.equal(byId("result").hidden, false);
+  assert.equal(byId("explain-banner").hidden, false);
+  assert.match(byId("explain-banner").textContent, /30 giây/);
+
+  // Explain HTTP error keeps result card intact
+  api = async () => Response.json({ message: "Quá giới hạn" }, { status: 429, headers: { "Retry-After": "15" } });
+  await byId("explain-btn").events.click();
+  assert.equal(byId("result").hidden, false);
+  assert.equal(byId("explain-status").dataset.kind, "error");
+  assert.match(byId("explain-status").textContent, /15 giây/);
+});

@@ -8,7 +8,14 @@ const status = get("product-status");
 const modelStatus = get("model-status");
 const modelStatusElement = get("model-status");
 const button = form.querySelector("button[type=submit]");
+const importPanel = get("import-panel");
+const importForm = get("import-form");
+const importUrl = get("import-url");
+const importBtn = get("import-btn");
+const importStatus = get("import-status");
+const importNotice = get("import-notice");
 const slot = new RequestSlot();
+const importSlot = new RequestSlot();
 let modelGeneration = 0;
 const warningText = {
   M1_UNCALIBRATED_SMOKE: "Bản thử nghiệm dùng M1, xác suất chưa hiệu chỉnh.",
@@ -87,9 +94,15 @@ async function loadModel() {
   const timeout = setTimeout(() => controller.abort(), 10_000);
   try {
     const model = validateIdentity(await requestJson("/api/v1/model", { signal: controller.signal }));
-    if (generation === modelGeneration) setFooterStatus(modelFooterText(model));
+    if (generation === modelGeneration) {
+      setFooterStatus(modelFooterText(model));
+      if (importPanel) importPanel.hidden = model.capabilities?.product_import !== true;
+    }
   } catch (error) {
-    if (generation === modelGeneration) setFooterStatus(`Metadata mô hình: ${errorMessage(error)}`);
+    if (generation === modelGeneration) {
+      setFooterStatus(`Metadata mô hình: ${errorMessage(error)}`);
+      if (importPanel) importPanel.hidden = true;
+    }
   } finally {
     clearTimeout(timeout);
   }
@@ -289,19 +302,26 @@ function render(data, rows) {
   all.append(filters, list);
 }
 
-if (modelStatus) {
-  const initialText = modelStatus.textContent;
-  requestJson("/api/v1/model").then((model) => {
-    if (modelStatus.textContent !== initialText) return;
-    const models = model.insight_model_id ? `${model.model_id} + ${model.insight_model_id}` : model.model_id;
-    modelStatus.textContent = `${models} · bundle ${model.bundle_id}`;
-  }).catch(() => {
-    if (modelStatus.textContent === initialText) modelStatus.textContent = "Chưa xác định được bundle.";
-  });
+function validateImportResponse(data) {
+  if (
+    !isRecord(data)
+    || !isRecord(data.product)
+    || !Array.isArray(data.reviews) || !data.reviews.length
+    || !data.reviews.every((item) => isRecord(item) && typeof item.text === "string")
+    || typeof data.notice !== "string"
+  ) {
+    throw new Error("INVALID_RESPONSE");
+  }
+  return data;
 }
 
 function edited() {
   slot.invalidate();
+  importSlot.invalidate();
+  if (importBtn) {
+    importBtn.disabled = false;
+    importBtn.textContent = "Nhập từ Tiki";
+  }
   button.disabled = false;
   report.replaceChildren();
   report.hidden = true;
@@ -310,6 +330,58 @@ function edited() {
 }
 
 form.addEventListener("input", edited);
+
+if (importForm && importUrl && importBtn && importStatus && importNotice) {
+  importForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const rawUrl = importUrl.value.trim();
+    if (!rawUrl) {
+      importStatus.textContent = "Hãy dán liên kết sản phẩm Tiki (https://tiki.vn/...).";
+      return;
+    }
+    const ticket = importSlot.begin();
+    if (!ticket) return;
+    importBtn.disabled = true;
+    importBtn.textContent = "Đang nhập…";
+    importStatus.textContent = "Đang lấy thông tin sản phẩm và review từ Tiki…";
+    importNotice.hidden = true;
+    const timeout = setTimeout(() => { if (importSlot.current(ticket)) importSlot.controller?.abort(); }, 30_000);
+    try {
+      const data = validateImportResponse(await requestJson("/api/v1/product/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product_url: rawUrl }),
+        signal: ticket.signal,
+      }));
+      if (!importSlot.current(ticket)) return;
+      slot.invalidate();
+      report.replaceChildren();
+      report.hidden = true;
+      get("name").value = typeof data.product.name === "string" ? data.product.name : "";
+      get("description").value = typeof data.product.description === "string" ? data.product.description : "";
+      const categorySelect = get("category");
+      const targetCat = typeof data.product.category === "string" ? data.product.category : "";
+      const options = Array.from(categorySelect.options || []);
+      categorySelect.value = options.some((opt) => opt.value === targetCat || opt.textContent === targetCat) ? targetCat : "";
+      get("reviews").value = data.reviews.map((item) => item.text.replace(/\r?\n/g, " ")).join("\n");
+      get("csv").value = "";
+      importNotice.textContent = data.notice;
+      importNotice.hidden = false;
+      importStatus.textContent = `Đã nhập ${data.reviews.length} review mới nhất từ Tiki. Hãy kiểm tra rồi nhấn Phân tích.`;
+    } catch (error) {
+      if (!importSlot.current(ticket)) return;
+      importNotice.hidden = true;
+      importStatus.textContent = `Không thể nhập từ link: ${errorMessage(error)} Bạn vẫn có thể dán review hoặc chọn tệp CSV.`;
+    } finally {
+      clearTimeout(timeout);
+      if (importSlot.current(ticket)) {
+        importSlot.finish(ticket);
+        importBtn.disabled = false;
+        importBtn.textContent = "Nhập từ Tiki";
+      }
+    }
+  });
+}
 
 for (const [index, sample] of samples.entries()) {
   const option = node("option", sample.name);

@@ -1,8 +1,21 @@
 # Hồ sơ chuẩn bị phát hành
 
+## Chuẩn bị R02, R09 và R10
+
+Ngày 10/12/2026, Minh triển khai và kiểm chứng local trọn vẹn R02 (`#140`), R09 (`#141`) và R10 (`#142`) trên nhánh `feature/g5-explain-import-batch` (tách từ `main` sạch tại `7b7e987`, sau PR #166 đã merge R01/R08), giữ nguyên toàn bộ 61 mục đóng băng G2a/G2 (`59` tệp duy nhất, `0` sai khác).
+
+| Phần | Trạng thái và bằng chứng |
+|---|---|
+| R02 — `/api/v1/explain`, `/review.html`, `/model.html` | Triển khai `word_mask_occlusion_v1` (`src/reviewtrust/explain/occlusion.py`), `POST /api/v1/explain` (4 yêu cầu/phút/peer, deadline 30 giây giữ nguyên dự đoán nền khi hết giờ và trì hoãn giải phóng `InferenceGate`), thẻ mô hình đọc từ `bundle/g4/` (`src/reviewtrust/serving/model_card.py`), tô màu độ nhạy từ trên `/review.html` (hai màu + dấu `+/−`, không phụ thuộc màu đơn thuần, ghi rõ không phải nguyên nhân) và trang `/model.html` đọc trực tiếp `/api/v1/model` (kèm ma trận nhầm lẫn 4×4 và số liệu G4). |
+| R09 — `/api/v1/product/import` và UI trên `/` | Triển khai `src/reviewtrust/serving/importer.py` theo D10 (chỉ Tiki, mặc định tắt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0` → 404, strict host/URL allow-list, chỉ gọi `/api/v2/products/{id}` và `/api/v2/reviews` bằng ID số, tắt redirect/cookie/env proxy, timeout 5 giây, giới hạn kích thước streaming, 1 yêu cầu/10 giây/peer và giãn cách 1 giây/lượt toàn tiến trình, bỏ thông tin người dùng và che `<PHONE>`/`<EMAIL>`/`<URL>`, không lưu dữ liệu). Kiểm lại `https://tiki.vn/robots.txt` ngày 10/12/2026 (HTTP 200, không chặn `/api/v2/products` và `/api/v2/reviews`) và chạy thử 1 sản phẩm Tiki thật (`23` review hợp lệ, danh mục `Điện Thoai - Máy Tính`, `4.429 ms`, chỉ ghi số tổng hợp). |
+| R10 — `/api/v1/batch` và `/batch.html` | Triển khai `src/reviewtrust/serving/batch.py` (`multipart/form-data`, trường `file`, UTF-8 BOM tùy chọn, RFC 4180 nghiêm ngặt, ≤ 1 MiB, ≤ 200 dòng dữ liệu, bỏ và đếm dòng trống, 2 yêu cầu/5 phút/peer, deadline 120 giây, `Accept: application/json` và `Accept: text/csv` với tiền tố `'` chống công thức Excel cho `row_id`, không trả lại văn bản review) cùng `/batch.html` (tải mẫu, biểu đồ SVG theo `inference_mode`, sắp xếp theo `P(spam)`, lọc trạng thái/chế độ, tải JSON/CSV không chạy lại mô hình). Đồng bộ thanh điều hướng 5 trang và thêm `tests/web/batch.test.mjs` vào `.github/workflows/ci.yml`. |
+| Smoke trên bundle phát hành thật (`a94fecde69ca`) | Chạy trực tiếp trên `models/bundles/release-20261209` (`release_bundle_verified_g4`, tổng ma trận nhầm lẫn = `3.963`): `/api/v1/explain` đạt `complete` (`9` từ, `532 ms`, khớp tuyệt đối dự đoán với `/api/v1/analyze`); `/api/v1/batch` đạt `201 ms` với sai số tối đa so với `/analyze` là `4,71e-8 <= 1e-4`, `row_id` công thức được thêm tiền tố `'` trong CSV và không lọt văn bản review. |
+| Kiểm tự động local | Đạt: `61/61` hash đóng băng (`59` tệp, `0` lỗi), `ruff check .`, `mypy src` (`127` tệp), `pytest` theo marker CI (`1.010` passed, `1` skipped symlink Windows, `19` deselected), Node web (`20/20` gồm `batch.test.mjs`), Playwright Edge (`8/8` gồm `test_product_browser.py`, `test_r02_browser.py`, `test_r09_browser.py`, `test_r10_browser.py`), kiểm tài liệu `scripts/validate_docs.py` (`1.378/1.378`) và kiểm DOM không có `innerHTML`. |
+| Bước tiếp theo (G5) | Mở PR và merge nhánh `feature/g5-explain-import-batch` vào `main`; sau đó gắn tag phát hành sạch (ví dụ `release-1`), build lại bundle phát hành `M4 + I2` từ commit có tag rồi thực hiện **R03** (Dockerfile `M4 + I2`), **R04** (Azure Container Apps), **R05** (load test) và **R06–R07 / W01–W04**. |
+
 ## Chuẩn bị R01 và R08
 
-Ngày 09/12/2026, Minh hoàn thiện R01 và R08 trên nhánh `feature/neural-release-dashboard` sau khi đồng bộ `origin/main` tại `108cbd7` (PR #164 G4 và PR #165 E06) và nhận đủ bàn giao riêng tư Đợt 1 + 2B từ Huy.
+Ngày 09/12/2026, Minh hoàn thiện R01 và R08 trên nhánh `feature/neural-release-dashboard` (đã merge qua PR #166 tại `7b7e987`) sau khi đồng bộ `origin/main` tại `108cbd7` (PR #164 G4 và PR #165 E06) và nhận đủ bàn giao riêng tư Đợt 1 + 2B từ Huy.
 [Hướng dẫn local](../docs/R01_R08_LOCAL_VI.md) ghi lệnh build, `scripts/smoke_test.py` và provenance đầu vào.
 
 | Phần | Trạng thái và bằng chứng |

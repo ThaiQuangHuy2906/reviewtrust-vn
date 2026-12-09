@@ -1,5 +1,6 @@
-import { LABELS, STATES, WARNINGS, EXAMPLES, codepoints, percent, validateIdentity,
-  validatePrediction, requestJson, errorMessage, RequestSlot } from "./contract.js";
+import { LABELS, STATES, WARNINGS, EXAMPLES, EXPLANATION_TARGETS, EXPLANATION_REASONS,
+  codepoints, percent, formatExplanationWord, signedDelta, validateIdentity, validatePrediction,
+  validateExplanation, requestJson, errorMessage, RequestSlot } from "./contract.js";
 
 const byId = (id) => document.getElementById(id);
 const productTab = globalThis.window?.opener;
@@ -22,13 +23,35 @@ const category = byId("category");
 const result = byId("result");
 const status = byId("status");
 const button = byId("analyze");
+const explainBtn = byId("explain-btn");
 const slot = new RequestSlot();
+const explainSlot = new RequestSlot();
 let modelGeneration = 0;
 
 function busy(value) {
   button.disabled = value;
   button.textContent = value ? "Đang phân tích…" : "Phân tích review →";
+  explainBtn.disabled = value;
   byId("output").setAttribute("aria-busy", String(value));
+}
+function explainBusy(value) {
+  explainBtn.disabled = value;
+  explainBtn.textContent = value ? "Đang giải thích…" : "Giải thích dự đoán";
+  byId("output").setAttribute("aria-busy", String(value));
+}
+function resetExplanation() {
+  explainSlot.invalidate();
+  explainBusy(false);
+  byId("explain-body").hidden = true;
+  byId("explain-banner").hidden = true;
+  byId("explain-banner").textContent = "";
+  byId("explain-visual").hidden = true;
+  byId("explain-meta").textContent = "";
+  byId("explain-text").replaceChildren();
+  byId("explain-pos").replaceChildren();
+  byId("explain-neg").replaceChildren();
+  byId("explain-status").textContent = "Nhấn «Giải thích dự đoán» để xem độ nhạy của từng từ tới xác suất mô hình (tối đa 128 từ).";
+  byId("explain-status").dataset.kind = "idle";
 }
 function message(text, kind = "idle") {
   status.textContent = text;
@@ -37,6 +60,7 @@ function message(text, kind = "idle") {
 function edited() {
   slot.invalidate();
   busy(false);
+  resetExplanation();
   result.hidden = true;
   review.removeAttribute("aria-invalid");
   byId("review-error").textContent = "";
@@ -116,24 +140,152 @@ function render(value) {
   result.hidden = false;
 }
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (slot.controller) return;
-  result.hidden = true;
+function renderAttributionList(targetEl, items, emptyText) {
+  targetEl.replaceChildren();
+  if (!items.length) {
+    const empty = document.createElement("li");
+    empty.className = "hint";
+    empty.textContent = emptyText;
+    targetEl.append(empty);
+    return;
+  }
+  for (const item of items) {
+    const row = document.createElement("li");
+    const word = document.createElement("span");
+    word.className = "attr-word";
+    word.textContent = formatExplanationWord(item.word);
+    const delta = document.createElement("strong");
+    delta.className = item.delta >= 0 ? "delta-pos" : "delta-neg";
+    delta.textContent = signedDelta(item.delta);
+    row.append(word, " ", delta);
+    targetEl.append(row);
+  }
+}
+
+function renderExplanation(exp) {
+  const targetName = EXPLANATION_TARGETS[exp.target] || exp.target;
+  byId("explain-meta").textContent =
+    `Mục tiêu: ${targetName} · Xác suất nền: ${percent(exp.baseline_probability)} · Đã đánh giá ${exp.evaluated_words}/${exp.eligible_words} từ.`;
+  const banner = byId("explain-banner");
+  const visual = byId("explain-visual");
+  if (exp.status === "unavailable") {
+    banner.textContent = EXPLANATION_REASONS[exp.reason]
+      || `Giải thích tạm thời không khả dụng (${exp.reason || "không rõ lý do"}). Kết quả dự đoán phía trên vẫn hợp lệ.`;
+    banner.hidden = false;
+    visual.hidden = true;
+    byId("explain-body").hidden = false;
+    byId("explain-status").textContent = "Giải thích không khả dụng cho lượt này; kết quả dự đoán vẫn giữ nguyên.";
+    byId("explain-status").dataset.kind = "idle";
+    return;
+  }
+  if (exp.status === "partial") {
+    banner.textContent = `Review dài hơn giới hạn 128 từ. Chỉ ${exp.evaluated_words}/${exp.eligible_words} từ đầu tiên được đánh giá.`;
+    banner.hidden = false;
+  } else {
+    banner.hidden = true;
+    banner.textContent = "";
+  }
+
+  const byIndex = new Map();
+  let maxAbs = 0;
+  for (const item of [...exp.top_positive, ...exp.top_negative]) {
+    byIndex.set(item.word_index, item);
+    if (Math.abs(item.delta) > maxAbs) maxAbs = Math.abs(item.delta);
+  }
+  const textEl = byId("explain-text");
+  textEl.replaceChildren();
+  const units = exp.display_text ? exp.display_text.split(/\s+/).filter(Boolean) : [];
+  for (let i = 0; i < units.length; i += 1) {
+    if (i > 0) textEl.append(" ");
+    const span = document.createElement("span");
+    const displayWord = formatExplanationWord(units[i]);
+    const hit = byIndex.get(i);
+    if (hit) {
+      const positive = hit.delta >= 0;
+      const ratio = maxAbs > 0 ? Math.abs(hit.delta) / maxAbs : 0;
+      const level = ratio >= 0.67 ? "3" : ratio >= 0.34 ? "2" : "1";
+      span.className = positive ? "tok tok-pos" : "tok tok-neg";
+      span.dataset.level = level;
+      const sign = document.createElement("span");
+      sign.className = "tok-sign";
+      sign.setAttribute("aria-hidden", "true");
+      sign.textContent = positive ? "+" : "−";
+      const label = document.createElement("span");
+      label.textContent = displayWord;
+      span.append(sign, label);
+      span.setAttribute("title", `${displayWord}: ${signedDelta(hit.delta)}`);
+      span.setAttribute("aria-label", `${displayWord}, ảnh hưởng ${signedDelta(hit.delta)}`);
+    } else {
+      span.className = "tok";
+      span.textContent = displayWord;
+    }
+    textEl.append(span);
+  }
+  renderAttributionList(byId("explain-pos"), exp.top_positive, "Không có từ làm tăng xác suất mục tiêu.");
+  renderAttributionList(byId("explain-neg"), exp.top_negative, "Không có từ làm giảm xác suất mục tiêu.");
+  visual.hidden = false;
+  byId("explain-body").hidden = false;
+  byId("explain-status").textContent = exp.status === "partial"
+    ? "Đã hoàn tất giải thích một phần (128 từ đầu)."
+    : "Đã hoàn tất giải thích theo từng từ.";
+  byId("explain-status").dataset.kind = "success";
+}
+
+function buildPayload() {
   if (!review.value.trim()) {
     review.setAttribute("aria-invalid", "true");
     byId("review-error").textContent = "Hãy nhập nội dung review.";
     message("Chưa có nội dung để phân tích.", "error");
     review.focus();
-    return;
+    return null;
   }
   if (codepoints(description.value) > 20000) {
     message("Mô tả vượt quá 20.000 Unicode code point. Hãy rút ngắn mô tả.", "error");
     description.focus();
-    return;
+    return null;
   }
+  return {
+    review_text: review.value,
+    product_description: description.value || null,
+    product_category: category.value || null,
+  };
+}
+
+explainBtn.addEventListener("click", async () => {
+  if (explainSlot.controller || slot.controller) return;
+  const payload = buildPayload();
+  if (!payload) return;
+  const ticket = explainSlot.begin();
+  explainBusy(true);
+  byId("explain-status").textContent = "Đang tính giải thích theo từng từ (có thể mất vài giây)…";
+  byId("explain-status").dataset.kind = "loading";
+  const timeout = setTimeout(() => { if (explainSlot.current(ticket)) explainSlot.controller?.abort(); }, 35000);
+  try {
+    const value = validateExplanation(await requestJson("/api/v1/explain", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ticket.signal,
+    }));
+    if (!explainSlot.current(ticket)) return;
+    render(value);
+    renderExplanation(value.explanation);
+  } catch (error) {
+    if (!explainSlot.current(ticket)) return;
+    byId("explain-status").textContent = `Không thể tạo giải thích: ${errorMessage(error)}`;
+    byId("explain-status").dataset.kind = "error";
+    if (error.status === 503) void loadModel();
+  } finally {
+    clearTimeout(timeout);
+    if (explainSlot.current(ticket)) { explainSlot.finish(ticket); explainBusy(false); }
+  }
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (slot.controller) return;
+  resetExplanation();
+  result.hidden = true;
+  const payload = buildPayload();
+  if (!payload) return;
   // Do not normalize or decode entities in the browser. API enforces the post-normalization review limit.
-  const payload = { review_text: review.value, product_description: description.value || null, product_category: category.value || null };
   const ticket = slot.begin();
   busy(true);
   message("Đang phân tích bằng mô hình. Vui lòng chờ…", "loading");

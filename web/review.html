@@ -10,7 +10,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
-  <header class="site-header"><a class="brand" href="/review.html" aria-label="VietTrust — trang kiểm tra review"><span class="brand-mark" aria-hidden="true">V</span>VietTrust</a><nav aria-label="Điều hướng chính"><a href="/index.html">Phân tích sản phẩm</a><a href="/review.html" aria-current="page">Kiểm tra review</a><a href="/about.html">Giới thiệu</a></nav></header>
+  <header class="site-header"><a class="brand" href="/index.html" aria-label="VietTrust — trang chủ"><span class="brand-mark" aria-hidden="true">V</span>VietTrust</a><nav aria-label="Điều hướng chính"><a href="/index.html">Phân tích sản phẩm</a><a href="/review.html" aria-current="page">Kiểm tra một review</a><a href="/batch.html">Hàng loạt</a><a href="/model.html">Mô hình &amp; Nghiên cứu</a><a href="/about.html">Giới thiệu</a></nav></header>
   <main id="main">
     <div class="intro"><p class="eyebrow">REVIEWGUARD · BẢN THỬ NGHIỆM</p><h1>Đọc review.<br>Thêm một góc nhìn.</h1><p class="lead">Xem mô hình phân loại nội dung theo bốn nhãn ViSpamReviews. Bạn giữ quyền đánh giá kết quả.</p></div>
     <div class="workspace">
@@ -40,7 +40,30 @@
           <div class="spam-total"><span>Tổng xác suất nhóm spam · P(spam)</span><strong id="spam-probability"></strong></div>
           <p class="hint">P(spam) = 1 − P(NO-SPAM), cộng ba lớp SPAM-1, SPAM-2 và SPAM-3. Đây không phải xác suất người viết gian lận hay review khớp sản phẩm.</p>
           <p id="inference-mode"></p><p id="calibration" class="notice"></p><ul id="warnings" class="warnings"></ul>
-          <p class="hint">Giải thích theo từng từ chưa có trên trang này.</p>
+          <section id="explain-section" class="explain-box" aria-labelledby="explain-heading">
+            <div class="explain-header">
+              <h4 id="explain-heading">Giải thích theo từng từ</h4>
+              <button id="explain-btn" type="button">Giải thích dự đoán</button>
+            </div>
+            <p id="explain-status" class="hint" role="status" aria-live="polite">Nhấn «Giải thích dự đoán» để xem độ nhạy của từng từ tới xác suất mô hình (tối đa 128 từ).</p>
+            <div id="explain-body" hidden>
+              <p id="explain-meta" class="hint"></p>
+              <p id="explain-banner" class="notice" hidden></p>
+              <div id="explain-visual" hidden>
+                <div class="explain-legend" aria-label="Chú giải mức ảnh hưởng">
+                  <span class="legend-item legend-pos"><span aria-hidden="true">+</span> Đẩy xác suất mục tiêu tăng</span>
+                  <span class="legend-item legend-neg"><span aria-hidden="true">−</span> Đẩy xác suất mục tiêu giảm</span>
+                </div>
+                <div id="explain-text" class="explain-text" aria-label="Văn bản được tô màu theo mức ảnh hưởng từng từ"></div>
+                <div class="explain-lists">
+                  <div><h5>Từ đẩy xác suất tăng (tối đa 5)</h5><ul id="explain-pos" class="explain-list"></ul></div>
+                  <div><h5>Từ đẩy xác suất giảm (tối đa 5)</h5><ul id="explain-neg" class="explain-list"></ul></div>
+                </div>
+                <p class="hint">Với PhoBERT, dấu gạch dưới tách từ được hiển thị như khoảng trắng nên không phân biệt dấu gạch dưới do người viết gõ.</p>
+              </div>
+              <p class="explain-note">Mức ảnh hưởng của từng từ tới xác suất mô hình, không phải nguyên nhân.</p>
+            </div>
+          </section>
           <details class="version"><summary>Phiên bản của kết quả</summary><p id="result-version"></p></details>
         </div>
         <p class="disclaimer">Kết quả là dự đoán của mô hình học máy theo bộ nhãn ViSpamReviews, chỉ dùng để hỗ trợ xem xét. Không phải kết luận về việc người viết nói dối hay gian lận.</p>
