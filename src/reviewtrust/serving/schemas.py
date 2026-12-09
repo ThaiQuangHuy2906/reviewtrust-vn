@@ -297,6 +297,53 @@ class ExplainResponse(AnalyzeResponse):
     explanation: Explanation
 
 
+class BatchRowResult(StrictModel):
+    """One row prediction or per-row error; never contains review text."""
+
+    row_number: int = Field(ge=1)
+    row_id: str | None
+    label: Literal["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3"] | None
+    decision_state: Literal["NO_SPAM_TOP", "SPAM_TOP", "MIXED_EVIDENCE"] | None
+    p_no_spam: float | None
+    p_spam_1: float | None
+    p_spam_2: float | None
+    p_spam_3: float | None
+    spam_probability: float | None
+    inference_mode: Literal["review_only"] | None
+    warnings: list[str]
+    error_code: str | None
+
+
+class BatchModeSummary(StrictModel):
+    """Facet counts for one inference_mode."""
+
+    total: int = Field(ge=0)
+    decision_states: dict[str, int]
+    labels: dict[str, int]
+
+
+class BatchSummary(StrictModel):
+    """Batch summary faceted by inference_mode."""
+
+    by_inference_mode: dict[str, BatchModeSummary]
+
+
+class BatchResponse(StrictModel):
+    """Synchronous CSV batch JSON response (SYSTEM_SPEC §3.4)."""
+
+    request_id: str
+    bundle_id: str
+    model_id: Literal["M1", "M1_experimental", "M4"]
+    calibration: CalibrationInfo
+    total_rows: int = Field(ge=0)
+    succeeded_rows: int = Field(ge=0)
+    failed_rows: int = Field(ge=0)
+    blank_lines_ignored: int = Field(ge=0)
+    summary: BatchSummary
+    rows: list[BatchRowResult]
+    timing_ms: int = Field(ge=0)
+
+
 class ErrorResponse(StrictModel):
     """Safe public error body."""
 

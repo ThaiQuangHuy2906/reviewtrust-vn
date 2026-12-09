@@ -28,4 +28,4 @@ jobs:
         with:
           node-version: "24"
       - name: Frontend behavior tests (no build)
-        run: node --test tests/web/contract.test.mjs tests/web/controller.test.mjs tests/web/product.test.mjs
+        run: node --test tests/web/contract.test.mjs tests/web/controller.test.mjs tests/web/product.test.mjs tests/web/batch.test.mjs

@@ -41,3 +41,12 @@
 .confusion-table td,.confusion-table th{text-align:right;font-variant-numeric:tabular-nums}
 .confusion-table th:first-child{text-align:left}
 @media(max-width:760px){.explain-lists{grid-template-columns:1fr}.site-header{height:auto;padding-top:.8rem;padding-bottom:.8rem;flex-wrap:wrap}nav{flex-wrap:wrap}}
+
+.batch-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+.batch-actions .primary{width:auto;margin-top:0;gap:.6rem}
+.batch-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin:1.2rem 0 .8rem}
+.batch-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;flex:1 1 360px}
+.batch-filters label{margin-top:0;font-size:.82rem}
+.batch-downloads{display:flex;gap:.5rem;flex-wrap:wrap}
+.batch-facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem;margin:1rem 0}
+.facet-bar{display:block;width:100%;height:14px;border-radius:6px;background:#e6eeea;margin:.45rem 0}

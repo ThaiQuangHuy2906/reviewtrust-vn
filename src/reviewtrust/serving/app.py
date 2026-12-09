@@ -5,7 +5,7 @@ import json
 import logging
 import os
 import time
-from collections.abc import AsyncIterator, Awaitable, Callable
+from collections.abc import AsyncGenerator, AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, TypeVar, cast
@@ -17,6 +17,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
+from starlette.datastructures import UploadFile
+from starlette.formparsers import MultiPartException, MultiPartParser
 
 from reviewtrust.aggregation.resources import load_matchgate_policy
 from reviewtrust.constants import LABELS
@@ -27,6 +29,14 @@ from reviewtrust.explain.occlusion import (
 )
 from reviewtrust.insight.run import load_reviewed_lexicon
 from reviewtrust.product.report import ASPECT_NAMES, ProductReportService
+from reviewtrust.serving.batch import (
+    MAX_BATCH_FILE_BYTES,
+    MAX_BATCH_MULTIPART_BODY,
+    MAX_BATCH_ROWS,
+    execute_batch,
+    parse_batch_csv,
+    render_batch_csv,
+)
 from reviewtrust.serving.bundle import LoadedBundle, default_bundle_path, load_bundle
 from reviewtrust.serving.errors import ApiError, ReviewInputError, error_response
 from reviewtrust.serving.importer import TikiProductImporter, is_product_import_enabled
@@ -54,6 +64,7 @@ from reviewtrust.serving.release_bundle import (
 from reviewtrust.serving.schemas import (
     AnalyzeRequest,
     AnalyzeResponse,
+    BatchResponse,
     CalibrationInfo,
     Diagnostics,
     ExplainResponse,
@@ -69,6 +80,7 @@ from reviewtrust.text.segment import Segmenter
 MAX_ANALYZE_BODY = 256 * 1024
 ANALYZE_TIMEOUT_SECONDS = 30.0
 EXPLAIN_TIMEOUT_SECONDS = 30.0
+BATCH_TIMEOUT_SECONDS = 120.0
 PRODUCT_TIMEOUT_SECONDS = 90.0
 NEURAL_STARTUP_TIMEOUT_SECONDS = 120.0
 MAX_PRODUCT_BODY = 1024 * 1024
@@ -157,6 +169,51 @@ def _require_json(request: Request) -> None:
         raise ApiError("UNSUPPORTED_MEDIA_TYPE")
 
 
+def _wants_csv(request: Request) -> bool:
+    accept = request.headers.get("accept", "").lower()
+    if "text/csv" not in accept:
+        return False
+    if "application/json" not in accept:
+        return True
+    return accept.index("text/csv") < accept.index("application/json")
+
+
+async def _read_batch_upload(request: Request) -> bytes:
+    content_type = request.headers.get("content-type", "")
+    if content_type.split(";", 1)[0].strip().lower() != "multipart/form-data":
+        raise ApiError("UNSUPPORTED_MEDIA_TYPE")
+    body = await _read_limited_body(request, MAX_BATCH_MULTIPART_BODY)
+
+    async def _body_stream() -> AsyncGenerator[bytes, None]:
+        yield body
+
+    parser = MultiPartParser(
+        request.headers,
+        _body_stream(),
+        max_files=2,
+        max_fields=4,
+        max_part_size=MAX_BATCH_FILE_BYTES + 1,
+    )
+    try:
+        form = await parser.parse()
+    except MultiPartException:
+        raise ApiError("MALFORMED_CSV") from None
+    try:
+        items = form.multi_items()
+        unknown = [name for name, _ in items if name != "file"]
+        if unknown:
+            raise ApiError("UNKNOWN_FIELD")
+        file_items = [val for name, val in items if name == "file"]
+        if len(file_items) != 1 or not isinstance(file_items[0], UploadFile):
+            raise ApiError("INVALID_TYPE")
+        raw = await file_items[0].read(MAX_BATCH_FILE_BYTES + 1)
+        if len(raw) > MAX_BATCH_FILE_BYTES:
+            raise ApiError("PAYLOAD_TOO_LARGE")
+        return raw
+    finally:
+        await form.close()
+
+
 async def _run_worker(gate: InferenceGate, timeout: float, work: Callable[[], T]) -> T:
     async with gate.slot() as lease:
         worker = asyncio.create_task(asyncio.to_thread(work))
@@ -219,14 +276,17 @@ def _model_info(bundle: LoadedBundle, segmenter: Segmenter, *, product_import: b
             "description_codepoints": 20_000,
             "category_codepoints": 100,
             "body_bytes": MAX_ANALYZE_BODY,
+            "batch_file_bytes": MAX_BATCH_FILE_BYTES,
+            "batch_max_rows": MAX_BATCH_ROWS,
         },
         rate_limits={
             "analyze": "20 requests/minute/direct peer",
             "explain": "4 requests/minute/direct peer",
+            "batch": "2 requests/5 minutes/direct peer",
             "product_import": "1 request/10 seconds/direct peer",
         },
         warnings=["M1_UNCALIBRATED_SMOKE", "NOT_A_G5_RELEASE_BUNDLE"],
-        capabilities={"explain": False, "product_import": product_import, "batch": False},
+        capabilities={"explain": False, "product_import": product_import, "batch": True},
         limitations=list(LIMITATIONS_VI),
         model_card={
             "status": "legacy_smoke",
@@ -272,16 +332,18 @@ def _neural_model_info(
             "review_codepoints": 3_000, "description_codepoints": 20_000, "category_codepoints": 100,
             "body_bytes": MAX_ANALYZE_BODY, "explain_max_words": 128, "product_reviews": 100,
             "product_total_review_codepoints": 100_000, "product_body_bytes": MAX_PRODUCT_BODY,
-            "product_import_reviews": 50,
+            "product_import_reviews": 50, "batch_file_bytes": MAX_BATCH_FILE_BYTES,
+            "batch_max_rows": MAX_BATCH_ROWS,
         },
         rate_limits={
             "analyze": "20 requests/minute/direct peer",
             "explain": "4 requests/minute/direct peer",
+            "batch": "2 requests/5 minutes/direct peer",
             "product": "3 requests/minute/direct peer",
             "product_import": "1 request/10 seconds/direct peer",
         },
         warnings=[] if released else ["NOT_A_G5_RELEASE_BUNDLE"],
-        capabilities={"explain": True, "product_import": product_import, "batch": False},
+        capabilities={"explain": True, "product_import": product_import, "batch": True},
         limitations=list(LIMITATIONS_VI),
         model_card=build_neural_model_card(bundle),
     )
@@ -415,6 +477,7 @@ def create_app(
     )
     app.state.rate_limiter = RateLimiter()
     app.state.explain_rate_limiter = RateLimiter(limit=4, window_seconds=60.0)
+    app.state.batch_rate_limiter = RateLimiter(limit=2, window_seconds=300.0)
     app.state.product_rate_limiter = RateLimiter(limit=3)
     app.state.import_rate_limiter = RateLimiter(limit=1, window_seconds=10.0)
     app.state.product_importer = TikiProductImporter()
@@ -709,6 +772,73 @@ def create_app(
         importer: TikiProductImporter = app.state.product_importer
         data = await importer.import_product(payload.product_url)
         return ProductImportResponse.model_validate(data)
+
+    @app.post(
+        "/api/v1/batch",
+        response_model=BatchResponse,
+        responses={
+            200: {
+                "content": {
+                    "application/json": {"schema": BatchResponse.model_json_schema()},
+                    "text/csv": {"schema": {"type": "string"}},
+                }
+            }
+        },
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": ["file"],
+                            "properties": {"file": {"type": "string", "format": "binary"}},
+                        }
+                    }
+                },
+            }
+        },
+    )
+    async def batch_analyze(request: Request) -> Response:
+        content_type = request.headers.get("content-type", "")
+        if content_type.split(";", 1)[0].strip().lower() != "multipart/form-data":
+            raise ApiError("UNSUPPORTED_MEDIA_TYPE")
+        await app.state.batch_rate_limiter.check(_peer_key(request))
+        raw_bytes = await _read_batch_upload(request)
+        parsed = parse_batch_csv(raw_bytes)
+        if not app.state.ready:
+            raise ApiError("NOT_READY", retryable=True)
+        service = app.state.inference
+        info: ModelInfo = app.state.model_info
+        deadline = time.monotonic() + BATCH_TIMEOUT_SECONDS
+        try:
+            computed = await _run_worker(
+                app.state.inference_gate,
+                BATCH_TIMEOUT_SECONDS,
+                lambda: execute_batch(parsed, service, model_id=info.model_id, deadline=deadline),
+            )
+        except ApiError:
+            raise
+        except TimeoutError:
+            raise ApiError("TIMEOUT", retryable=True) from None
+        except Exception:  # noqa: BLE001 -- model and Java errors can disclose input or paths.
+            raise ApiError("INFERENCE_FAILED") from None
+
+        validated = BatchResponse.model_validate({
+            "request_id": _request_id(request),
+            "bundle_id": info.bundle_id,
+            "model_id": info.model_id,
+            "calibration": info.calibration.model_dump(),
+            **computed,
+        })
+        if _wants_csv(request):
+            csv_body = render_batch_csv(computed["rows"])
+            return Response(
+                content=csv_body,
+                media_type="text/csv; charset=utf-8",
+                headers={"Content-Disposition": 'attachment; filename="viettrust-batch.csv"'},
+            )
+        return JSONResponse(content=validated.model_dump())
 
     @app.get("/", include_in_schema=False)
     async def trial_home() -> FileResponse:
