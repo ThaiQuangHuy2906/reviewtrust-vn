@@ -67,6 +67,14 @@ class ProductImportRequest(StrictModel):
     product_url: StrictStr = Field(min_length=1, max_length=2048)
 
 
+class ImportedProductContext(StrictModel):
+    """Sanitized product metadata returned by POST /api/v1/product/import."""
+
+    name: str | None = Field(default=None, max_length=300)
+    category: str | None = Field(default=None, max_length=100)
+    description: str | None = Field(default=None, max_length=20_000)
+
+
 class ImportedReviewItem(StrictModel):
     """One sanitized review ready for POST /api/v1/product/analyze."""
 
@@ -77,7 +85,7 @@ class ImportedReviewItem(StrictModel):
 class ProductImportResponse(StrictModel):
     """Product and up to 50 newest text reviews in §3.8 request shape plus source notice."""
 
-    product: ProductContext
+    product: ImportedProductContext
     reviews: list[ImportedReviewItem]
     source: Literal["tiki"]
     notice: str
