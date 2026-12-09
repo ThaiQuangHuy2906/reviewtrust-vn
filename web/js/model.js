@@ -56,7 +56,9 @@ function renderRuntime(model) {
   details.replaceChildren();
   const rows = [
     ["Tiền xử lý & tách từ", `${model.preprocessing} · ${model.segmenter}`],
-    ["Backbone", model.backbone ? `${model.backbone.id} (rev ${model.backbone.revision || "pinned"})` : "TF-IDF cổ điển (M1)"],
+    ["Backbone", model.backbone
+      ? `${model.backbone.hf_id || model.backbone.id || "—"} (${model.backbone.license ? `${model.backbone.license}, ` : ""}rev ${model.backbone.revision || "pinned"})`
+      : "TF-IDF cổ điển (M1)"],
     ["Định tuyến / MatchGate / Tổng hợp", model.routing
       ? `${model.routing} · ${model.relevance} (${model.relevance_mode}) · ${model.aggregation} (m_min = ${model.m_min})`
       : "Bản thử nghiệm M1"],

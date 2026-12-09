@@ -175,7 +175,7 @@ def r02_app(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
             calibration=CalibrationInfo(applied=True, temperature=1.212031),
             test_evaluated=True, production_release=False, context_used=False,
             insight_model_id="I2", insight_threshold=0.5,
-            backbone={"id": "vinai/phobert-base", "revision": "pinned"},
+            backbone={"hf_id": "vinai/phobert-base", "license": "MIT", "revision": "01daacda68afe13d83023d16ec647239e344a1e6"},
             aspect_definitions_vi=ASPECT_NAMES,
             routing="routing_v1", relevance="relevance_v1", relevance_mode="display_only",
             aggregation="aggregate_v1", m_min=2, test_status="evaluated", test_metrics={},
@@ -253,6 +253,9 @@ def test_model_page_renders_live_card_not_ready_and_mobile(r02_app, browser) -> 
     page.goto(f"{url}/model.html")
     page.locator("#model-content").wait_for(state="visible")
     assert page.get_by_text("a94fecde69ca", exact=False).first.is_visible()
+    assert page.get_by_text("vinai/phobert-base", exact=False).first.is_visible()
+    assert "undefined" not in page.locator("#model-content").inner_text()
+    assert "NaN" not in page.locator("#model-content").inner_text()
     assert page.locator("#confusion-body tr").count() == 4
     assert page.get_by_text("2.796", exact=False).is_visible()
     assert page.get_by_text("display_only", exact=False).first.is_visible()
