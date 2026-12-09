@@ -105,3 +105,37 @@ scikit-learn, and the unchanged `_binary_agreement` implementation on synthetic
 cell reconstructions. No private rows were read. The calculation and aggregate
 counts are in [the verification record](data_report/kappa_verification_20261115.json).
 The formula is also documented in [scikit-learn's official reference](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html).
+
+## Kết quả A05/A06 trước khi thống nhất
+
+Ngày 09/12/2026, nhóm đối chiếu lượt SV1 của Huy với lượt SV2 có nháp AI và
+được Minh rà từng mục. [D-119](decisions.md#d-119--dùng-lượt-sv2-có-ai-hỗ-trợ-cho-a05a06)
+ghi quyết định về nguồn nhãn trước khi tính. Các số bên dưới đo mức đồng
+thuận giữa hai lượt đó. Chúng dùng cho bước thống nhất nhãn trước Test.
+
+| Lượt | Số mục | Agreement | Mục cần thống nhất |
+|---|---:|---|---:|
+| A05 · Khía cạnh | 302 | Trùng tập cặp 88/302. Trùng cả tập cặp và span 41/302 | 261 |
+| A05 · Loại sản phẩm | 30 | κ = 0,7423 | 7 |
+| A05 · Khớp sản phẩm | 604 | κ chung = 0,2993. Tự nhiên = 0,4191. Ghép chéo = 0,2151 | 208 |
+| A06 · Spam | 382 | κ Live (215 mục) = 0,2197. κ Anchor (167 mục) = 0,3563 | 94 |
+
+Trong 261 mục khía cạnh, 214 mục khác tập cặp và 47 mục có cùng tập cặp
+nhưng khác span. Danh sách riêng tư chứa 570 mục khác nhau, mỗi mục có
+`task` và `item_id` để đối chiếu với hai bộ nhãn nguồn.
+
+[Bảng κ theo khía cạnh và cặp, số đếm và thông tin tái lập](agreement/a05_a06_pre_adjudication_20261209.json).
+
+## Khóa nhãn A05/A06
+
+Ngày 09/12/2026, Huy xác nhận rằng Huy và Minh đã xem qua và đồng ý dùng
+trọn bộ đề xuất GPT-6.2 Sol cho 570 mục khác nhau. Bảng duyệt giữ nguyên
+các ô quyết định để trống. Nhóm lưu xác nhận chung theo
+[D-120](decisions.md#d-120--chốt-nhãn-a05a06-sau-khi-duyệt-đề-xuất-codex).
+
+Bộ nhãn cuối có 1.318 mục, gồm 748 mục đã trùng và 570 mục theo đề xuất
+đã duyệt. Trong 570 mục, đề xuất chọn nhãn SV1 ở 390 mục, nhãn SV2 ở
+44 mục và phương án chỉnh ở 136 mục. Cả 47 mục chỉ khác span đều giữ
+tập cặp khía cạnh và sắc thái đã trùng. Các số agreement ở phần trước
+vẫn đo hai lượt nguồn. Bốn tệp JSONL cuối lưu riêng tư.
+[Biên nhận tổng hợp](agreement/a05_a06_adjudication_20261209.json).

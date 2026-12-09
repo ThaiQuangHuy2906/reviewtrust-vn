@@ -677,3 +677,15 @@ Phân biệt giá trị không được báo cáo theo quy tắc với giá tr�
 ## D-100 — Trình bày cuối Data report, 15/11/2026
 
 Giữ quy tắc κ và số trường hợp bị loại trong phần chính; chuyển giải thích và ba tên nhãn xuống chú thích. Rút câu chữ trong phần n-gram, giữ số liệu, phương pháp, bộ lọc và giới hạn diễn giải. Rút câu chữ trong kết luận và bỏ ngắt trang bắt buộc trước phần này, giữ nguyên nhận định khoa học. Tài liệu tham khảo vẫn bắt đầu ở trang riêng. Giữ cỡ chữ thân bài, kích thước hình và toàn bộ nội dung số của bảng. Rà Markdown hiện hành và giữ receipt lịch sử. Tiếng Anh mới là STE-INSPIRED; tiếng Việt theo mục 10.
+
+## D-120 — Chốt nhãn A05/A06, 09/12/2026
+
+Ghi xác nhận chung qua chat, số agreement trước khi thống nhất và số
+nhãn đã khóa. Dẫn biên nhận tổng hợp và điều kiện chạy Test. Tiếng Việt
+theo mục 10. Tiếng Anh mới trong CHANGELOG mang nhãn `STE-INSPIRED`.
+
+## D-121 — Chuẩn bị sự kiện Test, 09/12/2026
+
+Ghi lệnh preflight, cách chạy kiểm thử với dữ liệu giả và điều kiện còn
+thiếu trước G4. Phân biệt lượt giả với đánh giá thật. Tiếng Việt theo
+mục 10. Tiếng Anh mới trong CHANGELOG mang nhãn `STE-INSPIRED`.

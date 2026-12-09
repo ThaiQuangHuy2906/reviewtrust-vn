@@ -1383,3 +1383,67 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
 - Huy khóa lượt SV1 trước khi mở nhãn SV2. Nhóm xác nhận cách sử dụng lượt
   AI hỗ trợ trong protocol, rồi tính agreement và thống nhất nhãn cuối.
   [Hướng dẫn bàn giao](../docs/annotation/A05_A06_PREFLIGHT_VI.md#bàn-giao-nhãn-sv2)
+
+### 09/12/2026 — Kiểm tiếp nhận nhãn A05/A06
+
+- Huy xác nhận tự gán từng mục trước khi xem nhãn SV2 hoặc dự đoán AI. Bốn
+  JSON SV1 thiếu metadata người gán và thời điểm Submit. Importer chính thức
+  xác nhận 1.318/1.318 mục khớp bốn gói gốc và nguồn đã đăng ký. Kiểm tra lại
+  hai cảnh báo rìa span cho thấy ký tự `%` là đơn vị của số đứng trước.
+  Dùng bản SV1 đã nhập và giữ nguyên JSON gốc, nhãn và offset.
+- Gói SV2 có đủ số dòng và khớp checksum do bên gửi cung cấp. Biên nhận ghi
+  `sv2_bulk_accepted` cho thao tác Submit hàng loạt từ gợi ý AI. Huy bổ sung
+  rằng Minh đã đọc và duyệt lại toàn bộ 1.318 nhãn. Lượt SV2 vì vậy có nguồn
+  nháp AI và có người rà từng mục. Việc đã xem gợi ý AI xung đột với yêu cầu gán
+  mù tại [DATA_SPEC §14.3](../docs/DATA_SPEC.md#143-annotation-protocol),
+  [§15.3](../docs/DATA_SPEC.md#153-labels) và [§16.3](../docs/DATA_SPEC.md#163-labels).
+- Tại thời điểm tiếp nhận, hai bộ chưa được dùng để tính agreement. Nhóm
+  xử lý sai khác về nguồn nhãn theo D-119. [Trạng thái](../docs/PROJECT_STATUS.md#kiểm-tiếp-nhận-sv1-a05a06)
+
+### D-119 — Dùng lượt SV2 có AI hỗ trợ cho A05/A06
+
+- Ngày 09/12/2026, trước khi tính agreement hoặc chạy Test, Huy xác nhận
+  Huy và Minh thống nhất dùng bộ SV2 hiện tại. Huy gán từng mục độc lập.
+  AI tạo nháp cho SV2 và Minh đọc, duyệt lại toàn bộ 1.318 mục. Đây là sai
+  khác đã được nhóm chấp nhận so với điều kiện gán mù ở DATA_SPEC §14.3,
+  §15.3 và §16.3. Biên nhận kỹ thuật, nhãn gốc và các tag freeze là bằng
+  chứng lịch sử của quy trình ban đầu.
+- Chỉ áp dụng quyết định này cho nguồn nhãn của lượt SV2 trong A05 và A06.
+  Giữ nguyên mẫu, rubric, ontology, cách tính và báo cáo κ, mô hình, ngưỡng,
+  registry và thứ tự gate. Ghi trong báo cáo rằng κ đo mức đồng thuận
+  giữa SV1 và lượt SV2 có AI hỗ trợ và được Minh rà từng mục.
+- Hai bộ nhãn nguồn được giữ cố định trước khi tính κ. Sau đó Huy và
+  Minh thống nhất từng bất đồng, gồm ranh giới evidence khi khác nhau,
+  và khóa bộ nhãn cuối. A05 và A06 vẫn mở đến khi hoàn tất bước này.
+  G4 chỉ bắt đầu khi nhãn cuối và các điều kiện chạy Test còn lại đã đủ.
+- Đã kiểm đủ 1.318 mục SV2 và tính agreement theo quyết định này. Xem
+  [kết quả tổng hợp](agreement.md#kết-quả-a05a06-trước-khi-thống-nhất).
+
+### D-120 — Chốt nhãn A05/A06 sau khi duyệt đề xuất Codex
+
+- Ngày 09/12/2026, Huy xác nhận qua chat rằng Huy và Minh đã xem qua và
+  đồng ý dùng đề xuất GPT-6.2 Sol ở mức Extra High cho 570 bất đồng.
+  Biên nhận ghi xác nhận chung của hai thành viên. Bảng Excel được giữ
+  nguyên với các ô quyết định để trống.
+- Dùng đúng bản nháp có SHA-256
+  `7e237630c6f7b2b3d31eec0304928ce1b2d56554f1119f07051136033dcff90e`.
+  Giữ nhãn đã trùng cho 748 mục. Với 570 bất đồng, áp dụng đề xuất đã
+  duyệt gồm 390 lượt chọn SV1, 44 lượt chọn SV2 và 136 phương án chỉnh.
+  Ghi nguồn hỗ trợ AI và cách duyệt trong báo cáo. Giữ nguyên hai lượt
+  nguồn và các số agreement trước khi thống nhất.
+- Quyết định này chốt bộ nhãn cuối A05/A06. G4 tiếp tục theo các điều
+  kiện chạy Test đã đăng ký trong [IMPLEMENTATION_PLAN §6.3](../docs/IMPLEMENTATION_PLAN.md#63-sự-kiện-test).
+  [Biên nhận tổng hợp](agreement/a05_a06_adjudication_20261209.json) ghi
+  số đếm và SHA-256 của các tệp JSONL riêng tư đã khóa.
+
+### D-121 — Điều phối script và notebook cho một sự kiện Test
+
+- Script mở lượt classical. Notebook dùng cùng danh tính sự kiện cho
+  lượt neural. Lệnh tổng hợp kiểm receipt và SHA-256 của hai lượt rồi
+  đọc dự đoán đã lưu. Mỗi lần thử dùng một receipt bắt đầu cố định.
+- Script mặc định chỉ in kế hoạch. Notebook mặc định chạy dữ liệu giả.
+  Lệnh preflight chỉ kiểm sự hiện diện của corpus Test. Các lượt thật
+  kiểm hash corpus sau khi đã đủ điều kiện trước Test.
+- Dùng cùng checkout và cùng thư mục sự kiện riêng tư có quyền ghi.
+  Giữ registry, checkpoint, tham số, chỉ số và thứ tự gate đã đăng ký.
+  [Quy trình](../docs/IMPLEMENTATION_PLAN.md#kiểm-tra-và-điều-phối-hai-lượt)

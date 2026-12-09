@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added the E03/E07 script and notebook, local prerequisite checks, and
+  saved-prediction replay for the single Test event. Synthetic runs use a separate directory.
+- Locked all 1,318 A05/A06 labels in four private JSONL files. D-120 records
+  the team's approval of the 570 GPT-6.2 Sol proposals. G4 is still pending.
+- Recorded local A05/A06 intake. The official importer accepted all 1,318
+  SV1 items. A manual check confirmed that the percent sign belongs in
+  both flagged evidence spans. D-119 records the team's decision to use
+  the AI-assisted SV2 labels that Minh reviewed. The pre-adjudication
+  comparison found 570 differences.
 - Added synthetic checks for A05/A06 draft conversion and agreement.
   Prepared four private SV2 task bundles and local Label Studio projects.
   Recorded the bulk acceptance of the SV2 AI-assisted labels and the

@@ -1,0 +1,110 @@
+{
+  "annotation_config_sha256": "cc73b8f93577c27476a2869f749cc3788c83691e276dccf0ea25a159bb2ff7f4",
+  "completed_labels": {
+    "A05": 936,
+    "A06": 382,
+    "already_agreed": 748,
+    "resolved": 570,
+    "total": 1318
+  },
+  "date_vietnam": "2026-12-09",
+  "decision": "D-120",
+  "frozen_entries_verified": 61,
+  "guideline_version": "3.3.0",
+  "human_confirmation": {
+    "interpretation": "The shared chat approval applies to the full, unchanged 570-item draft.",
+    "participants": [
+      "Huy",
+      "Minh"
+    ],
+    "per_item_votes_recorded_in_workbook": false,
+    "reported_scope": "They looked over and agreed with the GPT-6.2 Sol proposal set.",
+    "source": "Huy's joint confirmation in this conversation"
+  },
+  "note_policy": "Retain the corresponding original note for an agreed or source-selected label. Keep draft rationale in the separate draft for custom labels.",
+  "outputs": {
+    "aspect": {
+      "output": "data/annotations/test.adjudicated.jsonl",
+      "output_sha256": "54fa06c37bf785655ecdba8431c2469d5c7bb8a1fba4ff2ba2a1c3b446aa32d7",
+      "records": 302,
+      "review_breakdown": {
+        "CUSTOM": 127,
+        "SV1": 126,
+        "SV2": 8,
+        "agreed": 41,
+        "span_only_preserved": 47
+      },
+      "source_groups": {},
+      "source_sha256": {
+        "SV1": "abe9a60fe24bc4d7fa64bd461a040a502594a275e4e53d6867f10ff8b16cc627",
+        "SV2": "10606448f972b73c5436fd7c2196ff632951e36d2f835efd04537e617abca08f"
+      }
+    },
+    "match": {
+      "output": "data/annotations/match_test.adjudicated.jsonl",
+      "output_sha256": "7c70a341fa224dc6e2e9a026b3d83a9e3470ef85ede621c77d86fb144d734658",
+      "records": 604,
+      "review_breakdown": {
+        "CUSTOM": 6,
+        "SV1": 173,
+        "SV2": 29,
+        "agreed": 396
+      },
+      "source_groups": {
+        "own": 302,
+        "swap": 302
+      },
+      "source_sha256": {
+        "SV1": "0f4ee76584f1e5af37846fabb253d2bdaba55a2a3ac49b86b39a0185cefbfeb7",
+        "SV2": "690a37c899c6e2954cf530370f3022f3a562f265b9d7f9e4b82bda4cac3169fd"
+      }
+    },
+    "spam": {
+      "output": "data/annotations/live.adjudicated.jsonl",
+      "output_sha256": "208786f0653edee24db9c638c6b86040edeb3278bc47dafc4c2be4e4bc1b2e04",
+      "records": 382,
+      "review_breakdown": {
+        "CUSTOM": 3,
+        "SV1": 85,
+        "SV2": 6,
+        "agreed": 288
+      },
+      "source_groups": {
+        "LIVE_FACTS.json": 178,
+        "LIVE_V3_FACTS.json": 37,
+        "anchor": 167
+      },
+      "source_sha256": {
+        "SV1": "e65aef1bf7e2d4776d8b31745f5204783739f1cb8011fdc8ff7d7830ef28a26e",
+        "SV2": "aeaf27bec5c4e9e7de7548897cc46f0686371e3939d054340d03bd3f72b94a6d"
+      }
+    },
+    "type": {
+      "output": "data/annotations/products_test.adjudicated.jsonl",
+      "output_sha256": "3af6321babfb09ec99366271e5c9c774d68ae49d3b9efe73b8e4944a800517bd",
+      "records": 30,
+      "review_breakdown": {
+        "SV1": 6,
+        "SV2": 1,
+        "agreed": 23
+      },
+      "source_groups": {},
+      "source_sha256": {
+        "SV1": "8426a52cbb67131d4a44ad7e44035a0a1c9a78c75ca05dd59902ce1a5d3cf642",
+        "SV2": "e820ab37525289e1927c4d30997df6761d4a56051fa2b60a0470f8624d66cdeb"
+      }
+    }
+  },
+  "pre_adjudication_agreement_sha256": "75a5f973d3bb638b0026bd51d0c00dee34e5bba6ca5db90bc29cf7a20362c065",
+  "proposal_provenance": {
+    "draft_sha256": "7e237630c6f7b2b3d31eec0304928ce1b2d56554f1119f07051136033dcff90e",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "xhigh",
+    "used_earlier_qwen_draft": false,
+    "workbook_sha256": "3ff97a8a8396d6d3b7794e56770adfb14e192ff9695d85068488c2d358a7ba80"
+  },
+  "queue_sha256": "8f78db8585a73c8c0febe72fb8d67ed41e68f2961b38b175786c0e297660ddd9",
+  "repository_head": "1b5c6e769aba209edab9db9e95f7ce87cf0fd0c2",
+  "status": "jointly_approved_and_validated",
+  "test_event_started": false
+}
