@@ -1,4 +1,4 @@
-"""FastAPI application factory for the temporary B04 M1 review service."""
+"""FastAPI application factory for VietTrust review and product reports."""
 
 import asyncio
 import json
@@ -8,7 +8,7 @@ import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -20,7 +20,7 @@ from pydantic import ValidationError
 from reviewtrust.aggregation.resources import load_matchgate_policy
 from reviewtrust.constants import LABELS
 from reviewtrust.insight.run import load_reviewed_lexicon
-from reviewtrust.product.report import ProductReportService
+from reviewtrust.product.report import ASPECT_NAMES, ProductReportService
 from reviewtrust.serving.bundle import LoadedBundle, default_bundle_path, load_bundle
 from reviewtrust.serving.errors import ApiError, ReviewInputError, error_response
 from reviewtrust.serving.inference import (
@@ -29,6 +29,15 @@ from reviewtrust.serving.inference import (
 )
 from reviewtrust.serving.openapi_docs import DOCS_CSS, DOCS_HTML, DOCS_JS
 from reviewtrust.serving.ratelimit import InferenceGate, RateLimiter
+from reviewtrust.serving.release_bundle import (
+    CANDIDATE_STAGE,
+    RELEASE_STAGE,
+    SEGMENTER_CONFIG,
+    SEGMENTER_DIR,
+    NeuralBundle,
+    read_json,
+    verify_neural_bundle,
+)
 from reviewtrust.serving.schemas import (
     AnalyzeRequest,
     AnalyzeResponse,
@@ -43,6 +52,7 @@ from reviewtrust.text.segment import Segmenter
 MAX_ANALYZE_BODY = 256 * 1024
 ANALYZE_TIMEOUT_SECONDS = 30.0
 PRODUCT_TIMEOUT_SECONDS = 90.0
+NEURAL_STARTUP_TIMEOUT_SECONDS = 120.0
 MAX_PRODUCT_BODY = 1024 * 1024
 _ROOT = Path(__file__).resolve().parents[3]
 SECURITY_HEADERS = {
@@ -173,8 +183,72 @@ def _model_info(bundle: LoadedBundle, segmenter: Segmenter) -> ModelInfo:
     )
 
 
-def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
-    """Create the B04 app; choose its only bundle from startup configuration."""
+def _neural_model_info(bundle: NeuralBundle, segmenter: Segmenter, *, threshold: float) -> ModelInfo:
+    released = bundle.card["stage"] == RELEASE_STAGE
+    preprocess = read_json(bundle.root / "preprocess.json")
+    return ModelInfo(
+        bundle_id=bundle.bundle_id, model_id="M4", stage=RELEASE_STAGE if released else CANDIDATE_STAGE, case_policy=None,
+        tfidf_lowercase=None, inference_mode="review_only", labels=list(LABELS),
+        label_definitions_vi=LABELS_VI, preprocessing="project_light_v2",
+        segmenter=str(segmenter.config["version"]), calibration=CalibrationInfo(
+            applied=True, temperature=bundle.card["calibration"]["M4"]["T"],
+        ),
+        test_evaluated=released, production_release=False, context_used=False,
+        insight_model_id="I2", insight_threshold=threshold,
+        backbone=bundle.card["backbone"], window_policy=preprocess["windows"],
+        aspect_definitions_vi=ASPECT_NAMES,
+        label_definitions_en={
+            "NO-SPAM": "Product review", "SPAM-1": "Misleading or promotional content",
+            "SPAM-2": "Brand, seller or delivery only", "SPAM-3": "No meaningful review content",
+        },
+        aspect_definitions_en={
+            "SCREEN": "Screen", "CAMERA": "Camera", "FEATURES": "Features", "BATTERY": "Battery",
+            "PERFORMANCE": "Performance", "STORAGE": "Storage", "DESIGN": "Design", "PRICE": "Price",
+            "GENERAL": "General", "SER&ACC": "Service and accessories",
+        },
+        routing="routing_v1", relevance="relevance_v1", relevance_mode="display_only",
+        aggregation="aggregate_v1", m_min=2, test_status="evaluated" if released else "pending_g4",
+        test_metrics=bundle.card["test_metrics"],
+        limits={
+            "review_codepoints": 3_000, "description_codepoints": 20_000, "category_codepoints": 100,
+            "body_bytes": MAX_ANALYZE_BODY, "product_reviews": 100,
+            "product_total_review_codepoints": 100_000, "product_body_bytes": MAX_PRODUCT_BODY,
+        },
+        rate_limits={"analyze": "20 requests/minute/direct peer", "product": "3 requests/minute/direct peer"},
+        warnings=[] if released else ["NOT_A_G5_RELEASE_BUNDLE"],
+    )
+
+
+def _load_neural(app: FastAPI, path: Path, *, candidate: bool) -> None:
+    from reviewtrust.serving.neural import NeuralInference
+
+    bundle = verify_neural_bundle(path, allow_candidate=candidate)
+    segmenter = Segmenter(bundle.root / SEGMENTER_CONFIG, resource_dir=bundle.root / SEGMENTER_DIR)
+    app.state.segmenter = segmenter
+    inference = NeuralInference.load(bundle, segmenter)
+    lexicon = load_reviewed_lexicon(bundle.root / "lexicon_v1.yaml")
+    types, mode = load_matchgate_policy(bundle.root)
+    if lexicon is None or mode != "display_only":
+        raise ValueError("Invalid bundled MatchGate resources.")
+    reports = ProductReportService(
+        inference.predict, lambda text: segmenter.segment(segmenter.normalize_tone(text)),
+        lexicon, bundle_id=bundle.bundle_id, model_id="M4", types=types, mode=mode,
+        insight=inference.evidence, insight_model_id="I2", context_warning=inference.context_warning,
+    )
+    warm_text = "Pin dùng tốt, nhưng màn hình hơi tối."
+    inference.predict(warm_text)
+    inference.evidence(warm_text)
+    reports.build(ProductRequest.model_validate({
+        "product": {"name": "Điện thoại mẫu"}, "reviews": [{"text": warm_text}],
+    }), "startup")
+    app.state.product_reports = reports
+    app.state.bundle = bundle
+    app.state.inference = inference
+    app.state.model_info = _neural_model_info(bundle, segmenter, threshold=inference.threshold)
+
+
+def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None = None) -> FastAPI:
+    """Select the startup profile and bundle independently of requests."""
     configured = Path(bundle_dir) if bundle_dir is not None else None
 
     @asynccontextmanager
@@ -184,32 +258,23 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
         app.state.inference = None
         app.state.product_reports = None
         app.state.segmenter = None
+        app.state.model_info = None
         selected = configured
         try:
+            mode = bundle_mode if bundle_mode is not None else os.environ.get("VIETTRUST_BUNDLE_MODE", "release")
             if selected is None:
                 environment_path = os.environ.get("VIETTRUST_BUNDLE")
-                selected = Path(environment_path) if environment_path else default_bundle_path()
-            bundle = await asyncio.to_thread(load_bundle, selected)
-            segmenter = await asyncio.to_thread(Segmenter)
-            app.state.segmenter = segmenter
-            inference = InferenceService(bundle, segmenter)
-            warmup = asyncio.create_task(asyncio.to_thread(inference.warm_up))
-            app.state.inference_gate.track(warmup)
-            await asyncio.wait_for(
-                asyncio.shield(warmup), timeout=ANALYZE_TIMEOUT_SECONDS
-            )
-            lexicon = await asyncio.to_thread(load_reviewed_lexicon, _ROOT / "configs/insight/lexicon_v1.yaml")
-            if lexicon is None:
-                raise ValueError("Product reports require a reviewed I0 lexicon.")
-            product_types, match_mode = await asyncio.to_thread(load_matchgate_policy, _ROOT / "configs/relevance")
-            app.state.product_reports = ProductReportService(
-                inference.predict, lambda text: segmenter.segment(segmenter.normalize_tone(text)),
-                lexicon, bundle_id=bundle.bundle_id, model_id=bundle.card["model_id"],
-                types=product_types, mode=match_mode,
-            )
-            app.state.bundle = bundle
-            app.state.segmenter = segmenter
-            app.state.inference = inference
+                selected = Path(environment_path) if environment_path else None
+            if mode in {"candidate", "release"}:
+                if selected is None:
+                    raise ValueError("A neural bundle path is required.")
+                startup = asyncio.create_task(asyncio.to_thread(_load_neural, app, selected, candidate=mode == "candidate"))
+                app.state.inference_gate.track(startup)
+                await asyncio.wait_for(asyncio.shield(startup), timeout=NEURAL_STARTUP_TIMEOUT_SECONDS)
+            elif mode == "legacy":
+                await _load_legacy(app, selected or default_bundle_path())
+            else:
+                raise ValueError("Unknown bundle startup profile.")
             app.state.ready = True
         except Exception:  # noqa: BLE001 -- startup errors can contain internal paths.
             logger.error(
@@ -234,9 +299,34 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
             app.state.product_reports = None
             app.state.segmenter = None
             app.state.bundle = None
+            app.state.model_info = None
+
+    async def _load_legacy(app: FastAPI, selected: Path) -> None:
+        bundle = await asyncio.to_thread(load_bundle, selected)
+        segmenter = await asyncio.to_thread(Segmenter)
+        app.state.segmenter = segmenter
+        inference = InferenceService(bundle, segmenter)
+        warmup = asyncio.create_task(asyncio.to_thread(inference.warm_up))
+        app.state.inference_gate.track(warmup)
+        await asyncio.wait_for(
+            asyncio.shield(warmup), timeout=ANALYZE_TIMEOUT_SECONDS
+        )
+        lexicon = await asyncio.to_thread(load_reviewed_lexicon, _ROOT / "configs/insight/lexicon_v1.yaml")
+        if lexicon is None:
+            raise ValueError("Product reports require a reviewed I0 lexicon.")
+        product_types, match_mode = await asyncio.to_thread(load_matchgate_policy, _ROOT / "configs/relevance")
+        app.state.product_reports = ProductReportService(
+            inference.predict, lambda text: segmenter.segment(segmenter.normalize_tone(text)),
+            lexicon, bundle_id=bundle.bundle_id, model_id=bundle.card["model_id"],
+            types=product_types, mode=match_mode,
+        )
+        app.state.bundle = bundle
+        app.state.segmenter = segmenter
+        app.state.inference = inference
+        app.state.model_info = _model_info(bundle, segmenter)
 
     app = FastAPI(
-        title="VietTrust B04 M1 API",
+        title="VietTrust API",
         version="4.2.0",
         lifespan=lifespan,
         docs_url=None,
@@ -313,16 +403,15 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
     async def readiness() -> dict[str, str]:
         if not app.state.ready:
             raise ApiError("NOT_READY", retryable=True)
-        bundle: LoadedBundle = app.state.bundle
+        bundle: LoadedBundle | NeuralBundle = app.state.bundle
         return {"status": "ready", "bundle_id": bundle.bundle_id}
 
-    @app.get("/api/v1/model", response_model=ModelInfo)
-    async def model_info(request: Request) -> ModelInfo:
+    @app.get("/api/v1/model", response_model=ModelInfo, response_model_exclude_unset=True)
+    async def model_info() -> ModelInfo:
         if not app.state.ready:
             raise ApiError("NOT_READY", retryable=True)
-        bundle: LoadedBundle = app.state.bundle
-        segmenter: Segmenter = app.state.segmenter
-        return _model_info(bundle, segmenter)
+        info: ModelInfo = app.state.model_info
+        return info
 
     @app.post(
         "/api/v1/analyze",
@@ -341,12 +430,24 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
         payload = _parse_request(body)
         if not app.state.ready:
             raise ApiError("NOT_READY", retryable=True)
-        service: InferenceService = app.state.inference
+        service = app.state.inference
+        info: ModelInfo = app.state.model_info
         context_supplied = payload.product_description is not None or payload.product_category is not None
+
+        def predict() -> dict[str, object]:
+            if info.model_id == "M4":
+                result: dict[str, object] = service.predict(payload.review_text)
+                result["warnings"] = [
+                    service.context_warning(payload.product_description), *cast(list[str], result["warnings"]),
+                ]
+                return result
+            legacy_result: dict[str, object] = service.predict(payload.review_text, context_supplied=context_supplied)
+            return legacy_result
+
         try:
             result = await _run_worker(
                 app.state.inference_gate, ANALYZE_TIMEOUT_SECONDS,
-                lambda: service.predict(payload.review_text, context_supplied=context_supplied),
+                predict,
             )
         except ReviewInputError as exc:
             raise ApiError(exc.code) from None
@@ -360,17 +461,16 @@ def create_app(bundle_dir: str | Path | None = None) -> FastAPI:
             key: result[key]
             for key in ("label", "label_vi", "decision_state", "probabilities", "spam_probability")
         }
-        bundle: LoadedBundle = app.state.bundle
         return AnalyzeResponse(
             request_id=_request_id(request),
-            bundle_id=bundle.bundle_id,
-            model_id=bundle.card["model_id"],
+            bundle_id=info.bundle_id,
+            model_id=info.model_id,
             inference_mode="review_only",
-            calibration=CalibrationInfo(applied=False, temperature=1.0),
+            calibration=info.calibration,
             prediction=prediction,  # type: ignore[arg-type]
             diagnostics=Diagnostics(
-                review_tokens=None,
-                review_truncated=False,
+                review_tokens=result.get("review_tokens"),  # type: ignore[arg-type]
+                review_truncated=result.get("review_truncated", False),  # type: ignore[arg-type]
                 description_windows_total=None,
                 description_windows_used=None,
                 description_token_coverage=None,

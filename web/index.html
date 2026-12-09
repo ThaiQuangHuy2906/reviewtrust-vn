@@ -14,6 +14,7 @@
     <nav aria-label="Điều hướng chính">
       <a href="/index.html" aria-current="page">Phân tích sản phẩm</a>
       <a href="/review.html">Kiểm tra một review</a>
+      <a href="/about.html">Giới thiệu</a>
     </nav>
   </header>
   <main class="shell">
@@ -22,7 +23,21 @@
       <label for="name">Tên sản phẩm</label>
       <input id="name" maxlength="300">
       <label for="category">Danh mục</label>
-      <input id="category" maxlength="100">
+      <select id="category">
+        <option value="">Không rõ</option>
+        <option>Thời Trang</option>
+        <option>Điện Tử</option>
+        <option>Khác</option>
+        <option>Điện Thoai - Máy Tính</option>
+        <option>Sắc Đẹp</option>
+        <option>Nhà Cửa - Đời Sống</option>
+        <option>Đồ Chơi</option>
+        <option>Thể Thao</option>
+        <option>Máy Ảnh</option>
+        <option>Phương Tiện</option>
+        <option>Giày Dép</option>
+        <option>Sách</option>
+      </select>
       <label for="description">Mô tả</label>
       <textarea id="description" rows="3" maxlength="20000"></textarea>
       <label for="reviews">Review, mỗi review trên một dòng</label>
@@ -36,5 +51,9 @@
     <p id="product-status" role="status" aria-live="polite"></p>
     <article id="product-report" hidden></article>
   </main>
+  <footer>
+    <span id="model-status" role="status">Đang kiểm tra phiên bản mô hình…</span>
+    <a href="/docs">Tài liệu API</a>
+  </footer>
 </body>
 </html>

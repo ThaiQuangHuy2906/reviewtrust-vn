@@ -154,8 +154,8 @@ ghi bảng đối chiếu SHA-256 đầy đủ cho gate G2a đã chốt ngày 09
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| R01 | `scripts/build_bundle.py`: bundle (ReviewGuard, ReviewInsight, `aggregation.json`) + `manifest.json` + `card.json` | SV2 | TT | `bundle_id` ổn định |
-| R08 | Hoàn thiện dashboard sản phẩm (SYSTEM_SPEC §5.4) với mô hình runtime; trạng thái rỗng, cảnh báo, danh sách "có thể nói về sản phẩm khác" | SV2 | TT | Playwright: sản phẩm mẫu → báo cáo, bằng chứng, `NO_CLAIMS` |
+| R01 | **Hoàn thành kiểm local 09/12/2026 (chưa merge).** `scripts/build_bundle.py` và `scripts/smoke_test.py`: bundle `M4 + I2` phát hành `bundle_id = a94fecde69ca` (build lặp khớp byte; build lại từ commit sạch có tag trước R03), parity CPU `2,41e-8 <= 1e-4` so với G4. [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08) | SV2 | TT | `bundle_id` ổn định |
+| R08 | **Hoàn thành kiểm local 09/12/2026 (chưa merge).** Dashboard sản phẩm với bundle `M4 + I2` thật, dropdown 12 danh mục, footer `bundle_id`, bộ lọc, kiểm phản hồi fail-closed; Playwright offline trên bundle thật và 3 ca `test_product_browser.py` đều xanh. [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08) | SV2 | TT | Playwright: sản phẩm mẫu → báo cáo, bằng chứng, `NO_CLAIMS` |
 | R09 | Nhập từ link sản phẩm `/api/v1/product/import` (SYSTEM_SPEC §3.6), chỉ bật khi D10 cho phép | SV2 | MT | Test API với phản hồi giả lập; demo nhập một sản phẩm thật |
 | R02 | Hoàn thiện `/explain` và trang Mô hình | SV2 | MT | Test API + E2E xanh |
 | R10 | `/batch` và trang Hàng loạt | SV2 | MR | Test API xanh |

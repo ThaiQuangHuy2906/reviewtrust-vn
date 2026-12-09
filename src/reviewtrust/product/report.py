@@ -48,6 +48,7 @@ class ProductReportService:
         types: Mapping[str, ProductType], mode: MatchMode,
         insight: Callable[[str], Sequence[InsightPair]] | None = None,
         insight_model_id: str = "I0",
+        context_warning: Callable[[str | None], str] | None = None,
     ) -> None:
         self.guard = guard
         self.segment = segment
@@ -58,6 +59,7 @@ class ProductReportService:
         self.mode = mode
         self.insight = insight
         self.insight_model_id = insight_model_id
+        self.context_warning = context_warning
 
     def build(self, payload: ProductRequest, request_id: str) -> dict[str, Any]:
         """Return a spec-shaped report or raise a safe API error."""
@@ -71,12 +73,15 @@ class ProductReportService:
         target = target_type(product.name, product.description, self.types)
         reviews = []
         errors = []
+        truncated = False
         for review_id, row in zip(ids, payload.reviews, strict=True):
             if not isinstance(row.text, str):
                 errors.append({"review_id": review_id, "code": "INVALID_TYPE"})
                 continue
             try:
-                reviews.append(self._review(review_id, row.text, target))
+                review, review_truncated = self._review(review_id, row.text, target)
+                reviews.append(review)
+                truncated |= review_truncated
             except ReviewInputError as exc:
                 errors.append({"review_id": review_id, "code": exc.code})
         if not reviews:
@@ -90,6 +95,8 @@ class ProductReportService:
             guard_warnings.append("M1_UNCALIBRATED_SMOKE")
             if product.description is not None or product.category is not None:
                 guard_warnings.append("CONTEXT_NOT_USED_M1")
+        elif self.context_warning is not None:
+            guard_warnings.append(self.context_warning(product.description))
         elif self.model_id == "M4":
             if product.description is None:
                 guard_warnings.append("CONTEXT_MISSING")
@@ -97,6 +104,8 @@ class ProductReportService:
                 guard_warnings.append("CONTEXT_UNUSABLE_AFTER_PREPROCESSING")
             else:
                 guard_warnings.append("CONTEXT_MODEL_NOT_DEPLOYED")
+        if truncated:
+            guard_warnings.append("REVIEW_TRUNCATED")
         return {
             "request_id": request_id,
             "bundle_id": self.bundle_id,
@@ -135,7 +144,7 @@ class ProductReportService:
             "timing_ms": round((perf_counter() - started) * 1000),
         }
 
-    def _review(self, review_id: str, text: str, target: str | None) -> RoutedReview:
+    def _review(self, review_id: str, text: str, target: str | None) -> tuple[RoutedReview, bool]:
         light = project_light_v2(text)
         if not light:
             raise ReviewInputError("EMPTY_REVIEW")
@@ -166,4 +175,4 @@ class ProductReportService:
             signals = aspect_signals(text, pairs, self.lexicon, self.segment) if target is not None else []
             match = relevance_v1(target, text, signals, self.types)
             route = route_v1(values, match.status, mode=self.mode)
-        return RoutedReview(review_id, text, route, tuple(pairs), match)
+        return RoutedReview(review_id, text, route, tuple(pairs), match), prediction.get("review_truncated") is True

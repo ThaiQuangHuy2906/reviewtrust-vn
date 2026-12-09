@@ -24,7 +24,7 @@ def main() -> None:
         "Màn hình không đẹp, màu bị nhạt khi nhìn nghiêng.",
         "Màn hình xấu và bị nhòe khi đọc chữ.",
     ]
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(bundle_mode="legacy")) as client:
         readiness = client.get("/readyz")
         assert readiness.status_code == 200, "The real M1 bundle and segmenter must be ready."
         page = client.get("/", follow_redirects=False)

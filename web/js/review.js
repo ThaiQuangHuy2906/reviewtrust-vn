@@ -59,11 +59,16 @@ async function loadModel() {
   try {
     const model = validateIdentity(await requestJson("/api/v1/model", { signal: controller.signal }));
     if (generation === modelGeneration) {
-      byId("model-status").textContent = `${model.model_id} · bundle ${model.bundle_id} · chỉ dùng review · chưa hiệu chỉnh`;
+      byId("model-status").textContent = modelStatus(model);
     }
   } catch (error) {
     if (generation === modelGeneration) byId("model-status").textContent = `Metadata mô hình: ${errorMessage(error)}`;
   } finally { clearTimeout(timeout); }
+}
+
+function modelStatus(value) {
+  const calibration = value.calibration.applied ? "đã hiệu chỉnh" : "chưa hiệu chỉnh";
+  return `${value.model_id} · bundle ${value.bundle_id} · chỉ dùng review · ${calibration}`;
 }
 
 function render(value) {
@@ -95,7 +100,9 @@ function render(value) {
   }
   byId("spam-probability").textContent = percent(p.spam_probability);
   byId("inference-mode").textContent = "Chế độ suy luận: chỉ dùng nội dung review.";
-  byId("calibration").textContent = "Chưa hiệu chỉnh xác suất · M1 thử nghiệm · chưa đánh giá Test.";
+  byId("calibration").textContent = value.calibration.applied
+    ? `Đã hiệu chỉnh xác suất trên Dev (T = ${value.calibration.temperature.toFixed(6)}).`
+    : "Chưa hiệu chỉnh xác suất · M1 thử nghiệm · chưa đánh giá Test.";
   byId("warnings").replaceChildren();
   for (const warning of value.warnings) {
     const item = document.createElement("li");
@@ -105,7 +112,7 @@ function render(value) {
   byId("result-version").textContent = `${value.model_id} · bundle ${value.bundle_id} · request ${value.request_id}`;
   // Use response identity here; a model metadata request may have crossed a rollout.
   modelGeneration += 1;
-  byId("model-status").textContent = `${value.model_id} · bundle ${value.bundle_id} · chỉ dùng review · chưa hiệu chỉnh`;
+  byId("model-status").textContent = modelStatus(value);
   result.hidden = false;
 }
 

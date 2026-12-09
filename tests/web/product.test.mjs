@@ -26,9 +26,11 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
     addEventListener(event, action) { this.events[event] = action; }
     querySelector() { return button; }
     setAttribute(key, value) { this.attributes[key] = value; }
+    removeAttribute(key) { delete this.attributes[key]; }
     append(...children) { this.children.push(...children); }
     replaceChildren() { this.children = []; }
     get firstChild() { return this.children[0]; }
+    get childElementCount() { return this.children.length; }
   }
   const button = new Element("button");
   const elements = new Map();
@@ -47,6 +49,7 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
     CONTEXT_MISSING: "Thiếu mô tả sản phẩm. ReviewGuard chỉ đọc review.",
     CONTEXT_UNUSABLE_AFTER_PREPROCESSING: "Mô tả sản phẩm trống sau khi chuẩn hóa. ReviewGuard chỉ đọc review.",
     CONTEXT_MODEL_NOT_DEPLOYED: "ReviewGuard chạy ở chế độ chỉ đọc review.",
+    ASPECT_MODEL_UNVALIDATED_CATEGORY: "Mô hình khía cạnh chưa được kiểm định cho danh mục này",
   };
   const report = {
     product: { name: literal, category: "UNK" },
@@ -60,16 +63,24 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
     reviews: [{ review_id: "r1", label: "NO-SPAM", bucket: "product", decision_state: "NO_SPAM_TOP", pairs: [] }],
     errors: [],
   };
+  const modelMeta = {
+    bundle_id: "initialbundle", model_id: "M4", insight_model_id: "I2",
+    inference_mode: "review_only", calibration: { applied: true, temperature: 1.21 },
+  };
   globalThis.fetch = async (url, init) => {
+    if (url === "/api/v1/model") return Response.json(modelMeta);
     assert.equal(url, "/api/v1/product/analyze");
     assert.deepEqual(JSON.parse(init.body).reviews, [{ text: literal }, { text: "Pin tốt" }]);
     return Response.json(report);
   };
   await import("../../web/js/product.js");
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.ok(find("model-status").textContent.includes("initialbundle"));
   find("reviews").value = `${literal}\nPin tốt`;
   const submit = () => find("product-form").events.submit({ preventDefault() {} });
   await submit();
   assert.equal(find("product-report").hidden, false);
+  assert.ok(find("model-status").textContent.includes("bundle test"));
   function walk(element) {
     return [element, ...element.children.filter((child) => child instanceof Element).flatMap(walk)];
   }
@@ -82,13 +93,30 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
   assert.equal(rendered.some((element) => element.tag === "img"), false);
   const select = rendered.find((element) => element.tag === "select");
   select.value = "uncertain";
-  select.events.change();
+  rendered.find((element) => element.className === "product-filters").events.change();
   assert.equal(walk(find("product-report")).some(
     (element) => element.tag === "summary" && element.textContent.startsWith("r1 ·"),
   ), false);
   globalThis.fetch = async () => Response.json({ message: literal }, { status: 422 });
   await submit();
   assert.equal(find("product-report").hidden, true);
-  assert.equal(find("product-status").textContent, literal);
+  assert.equal(find("product-status").textContent, `Hãy kiểm tra lại nội dung nhập. ${literal}`);
   assert.equal(button.disabled, false);
+  globalThis.fetch = async () => Response.json({ ...report, counts: { ...report.counts, valid: 0 } });
+  await submit();
+  assert.equal(find("product-report").hidden, true);
+  assert.ok(find("product-status").textContent.includes("Phản hồi API không hợp lệ"));
+  assert.equal(button.disabled, false);
+  let settleOld;
+  globalThis.fetch = async () => new Promise((resolve) => { settleOld = resolve; });
+  const old = submit();
+  assert.equal(button.disabled, true);
+  find("product-form").events.input();
+  globalThis.fetch = async () => Response.json({ ...report, bundle_id: "newer" });
+  await submit();
+  settleOld(Response.json({ ...report, bundle_id: "stale" }));
+  await old;
+  const parts = walk(find("product-report"));
+  assert.ok(parts.some((element) => element.textContent.includes("newer")));
+  assert.ok(parts.every((element) => !element.textContent.includes("stale")));
 });

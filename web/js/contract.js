@@ -14,6 +14,10 @@ export const WARNINGS = Object.freeze({
   M1_UNCALIBRATED_SMOKE: "M1 đang ở bản thử nghiệm, chưa hiệu chỉnh xác suất và chưa đánh giá Test.",
   CONTEXT_NOT_USED_M1: "Thông tin sản phẩm đã gửi kèm không được M1 sử dụng.",
   NOT_A_G5_RELEASE_BUNDLE: "Đây chưa phải bundle phát hành G5.",
+  CONTEXT_MISSING: "Thiếu mô tả sản phẩm.",
+  CONTEXT_UNUSABLE_AFTER_PREPROCESSING: "Mô tả sản phẩm không có token dùng được sau tiền xử lý.",
+  CONTEXT_MODEL_NOT_DEPLOYED: "ReviewGuard chỉ dùng nội dung review.",
+  REVIEW_TRUNCATED: "Review vượt giới hạn token. Mô hình chỉ đọc phần đầu.",
 });
 export const EXAMPLES = Object.freeze([
   "Tôi dùng tai nghe để học trực tuyến, giọng nói nghe rõ nhưng đeo lâu hơi đau tai.",
@@ -29,9 +33,13 @@ const record = (value) => value !== null && typeof value === "object" && !Array.
 const identifier = (value) => typeof value === "string" && value.length > 0 && value.length <= 200;
 
 export function validateIdentity(value) {
-  if (!record(value) || !identifier(value.bundle_id) || !["M1", "M1_experimental"].includes(value.model_id)
-      || value.inference_mode !== "review_only" || !record(value.calibration)
-      || value.calibration.applied !== false || value.calibration.temperature !== 1) {
+  if (!record(value) || !identifier(value.bundle_id) || value.inference_mode !== "review_only"
+      || !record(value.calibration)) throw new Error("INVALID_RESPONSE");
+  const { applied, temperature } = value.calibration;
+  const calibrated = value.model_id === "M4" && applied === true
+    && typeof temperature === "number" && temperature >= 0.05 && temperature <= 20;
+  const smoke = ["M1", "M1_experimental"].includes(value.model_id) && applied === false && temperature === 1;
+  if (!calibrated && !smoke) {
     throw new Error("INVALID_RESPONSE");
   }
   return value;
@@ -92,6 +100,7 @@ export function errorMessage(error) {
     422: "Hãy kiểm tra lại nội dung nhập.",
     429: "Đã đạt giới hạn yêu cầu.",
     503: "Dịch vụ chưa sẵn sàng. Hãy thử lại sau.",
+    504: "Yêu cầu đã hết thời gian. Hãy thử lại.",
   })[error.status] || "Chưa thể hoàn tất phân tích.";
   const retry = error.status === 429 && error.retryAfter !== null
     ? ` Thử lại sau ${error.retryAfter} giây.` : "";
