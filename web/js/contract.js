@@ -19,6 +19,19 @@ export const WARNINGS = Object.freeze({
   CONTEXT_MODEL_NOT_DEPLOYED: "ReviewGuard chỉ dùng nội dung review.",
   REVIEW_TRUNCATED: "Review vượt giới hạn token. Mô hình chỉ đọc phần đầu.",
 });
+export const EXPLANATION_TARGETS = Object.freeze({
+  "NO-SPAM": "NO-SPAM (Review bình thường)",
+  "SPAM-1": "SPAM-1 (Quảng cáo / gây hiểu nhầm)",
+  "SPAM-2": "SPAM-2 (Thương hiệu / người bán / giao hàng)",
+  "SPAM-3": "SPAM-3 (Không phải review có nghĩa)",
+  "ANY-SPAM": "ANY-SPAM (Tổng xác suất nhóm spam)",
+});
+export const EXPLANATION_REASONS = Object.freeze({
+  TIMEOUT: "Giải thích quá thời gian xử lý (30 giây). Kết quả dự đoán phía trên vẫn giữ nguyên giá trị.",
+  UNSUPPORTED_MODEL: "Mô hình hiện tại chưa hỗ trợ giải thích theo từng từ. Kết quả dự đoán phía trên vẫn hợp lệ.",
+});
+export const formatExplanationWord = (word) => String(word).replaceAll("_", " ");
+export const signedDelta = (delta) => `${delta >= 0 ? "+" : "−"}${Math.abs(delta).toFixed(3).replace(".", ",")}`;
 export const EXAMPLES = Object.freeze([
   "Tôi dùng tai nghe để học trực tuyến, giọng nói nghe rõ nhưng đeo lâu hơi đau tai.",
   "Bưu kiện đến vào chiều nay, hộp được bọc kỹ và nhân viên giao hàng lịch sự.",
@@ -54,6 +67,30 @@ export function validatePrediction(value) {
       || Math.abs(Object.values(p.probabilities).reduce((a, b) => a + b, 0) - 1) > 1e-6
       || !probability(p.spam_probability) || Math.abs(p.spam_probability - (1 - p.probabilities["NO-SPAM"])) > 1e-6
       || !Array.isArray(value.warnings) || !value.warnings.every((item) => typeof item === "string")) {
+    throw new Error("INVALID_RESPONSE");
+  }
+  return value;
+}
+
+const VALID_EXPLANATION_STATUS = new Set(["complete", "partial", "unavailable"]);
+const validAttribution = (item) => record(item)
+  && Number.isInteger(item.word_index) && item.word_index >= 0
+  && typeof item.word === "string"
+  && typeof item.delta === "number" && Number.isFinite(item.delta);
+
+export function validateExplanation(value) {
+  validatePrediction(value);
+  const exp = value.explanation;
+  if (!record(exp) || !VALID_EXPLANATION_STATUS.has(exp.status)
+      || exp.method !== "word_mask_occlusion_v1"
+      || !Object.hasOwn(EXPLANATION_TARGETS, exp.target)
+      || !probability(exp.baseline_probability)
+      || (exp.display_text !== null && typeof exp.display_text !== "string")
+      || (exp.reason !== null && exp.reason !== undefined && typeof exp.reason !== "string")
+      || !Number.isInteger(exp.evaluated_words) || exp.evaluated_words < 0
+      || !Number.isInteger(exp.eligible_words) || exp.eligible_words < 0
+      || !Array.isArray(exp.top_positive) || !exp.top_positive.every(validAttribution)
+      || !Array.isArray(exp.top_negative) || !exp.top_negative.every(validAttribution)) {
     throw new Error("INVALID_RESPONSE");
   }
   return value;

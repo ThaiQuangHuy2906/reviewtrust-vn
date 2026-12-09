@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Completed R02, R09, and R10 locally on top of merged R01/R08 (`7b7e987`) without modifying any frozen G2a or G2 file:
+  - Added whole-word mask occlusion (`src/reviewtrust/explain/occlusion.py`), `POST /api/v1/explain` (4 requests/minute/peer, 30 s deadline that keeps the baseline prediction on timeout), verified G4 model-card extraction (`src/reviewtrust/serving/model_card.py`), review explanation highlights in `web/review.html` and `web/js/review.js`, and the live model page `web/model.html` and `web/js/model.js` (R02).
+  - Added the feature-flagged Tiki product importer (`src/reviewtrust/serving/importer.py`, `POST /api/v1/product/import`, default OFF via `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`, strict URL allow-list, ID-only upstream calls, 1 request/10 s peer limit, 1 request/s upstream pacing, PII masking, and zero persistence) and the dashboard import panel in `web/index.html` and `web/js/product.js` (R09). Re-checked `tiki.vn/robots.txt` on 2026-12-10 and verified one live Tiki product demo (23 sanitized reviews, aggregate metrics only).
+  - Added synchronous CSV batch scoring (`src/reviewtrust/serving/batch.py`, `POST /api/v1/batch`, `multipart/form-data`, 1 MiB and 200-row caps, 2 requests/5 minutes/peer, 120 s deadline, JSON and formula-safe CSV output with zero review text echoed), the batch page (`web/batch.html`, `web/js/batch.js`, `web/js/batch-contract.mjs`), consistent 5-page navigation, unit/API/Node/Playwright tests, and `.github/workflows/ci.yml` coverage for `tests/web/batch.test.mjs` (R10).
 - Completed R01 and R08 on the merged G4/E06 baseline (`108cbd7`):
   - Added `scripts/build_bundle.py`, `src/reviewtrust/serving/release_bundle.py`,
     `src/reviewtrust/serving/neural.py`, and `scripts/smoke_test.py` to build,

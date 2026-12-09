@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thẻ mô hình và kết quả đánh giá G4 của VietTrust từ /api/v1/model.">
+  <title>Mô hình &amp; Nghiên cứu · VietTrust</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/model.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <a class="brand" href="/index.html" aria-label="VietTrust — trang chủ"><span class="brand-mark" aria-hidden="true">V</span>VietTrust</a>
+    <nav aria-label="Điều hướng chính">
+      <a href="/index.html">Phân tích sản phẩm</a>
+      <a href="/review.html">Kiểm tra một review</a>
+      <a href="/batch.html">Hàng loạt</a>
+      <a href="/model.html" aria-current="page">Mô hình &amp; Nghiên cứu</a>
+      <a href="/about.html">Giới thiệu</a>
+    </nav>
+  </header>
+  <main id="main" class="model-page">
+    <div class="intro">
+      <p class="eyebrow">THẺ MÔ HÌNH &amp; KẾT QUẢ KIỂM ĐỊNH</p>
+      <h1>Mô hình &amp; Nghiên cứu</h1>
+      <p class="lead">Toàn bộ thông số, kết quả Test và giới hạn dưới đây được đọc trực tiếp từ <code>/api/v1/model</code> của bundle đang phục vụ.</p>
+    </div>
+
+    <div class="model-status-bar">
+      <p id="model-load-status" role="status" aria-live="polite">Đang tải metadata mô hình từ /api/v1/model…</p>
+      <button id="reload-model" type="button" hidden>Tải lại</button>
+    </div>
+
+    <div id="model-content" hidden>
+      <p id="stage-banner" class="notice" hidden></p>
+
+      <section class="model-section" aria-labelledby="sec-runtime">
+        <h2 id="sec-runtime">1. Nhận diện bundle &amp; cấu hình suy luận</h2>
+        <div id="runtime-grid" class="stat-grid"></div>
+        <div id="runtime-details" class="kv-list"></div>
+      </section>
+
+      <section class="model-section" aria-labelledby="sec-datasets">
+        <h2 id="sec-datasets">2. Bộ dữ liệu &amp; định nghĩa chỉ số</h2>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Bộ dữ liệu</th><th>Quy mô chia tách</th><th>Vai trò</th></tr></thead><tbody id="datasets-body"></tbody></table></div>
+        <dl id="metrics-def" class="definitions"></dl>
+      </section>
+
+      <section id="sec-guard-wrap" class="model-section" aria-labelledby="sec-guard" hidden>
+        <h2 id="sec-guard">3. ReviewGuard trên ViSpamReviews Test</h2>
+        <div id="guard-stats" class="stat-grid"></div>
+
+        <h3>Hiệu năng từng lớp (M4 seed 42, đã hiệu chỉnh)</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Nhãn</th><th>Precision</th><th>Recall</th><th>F1</th><th>Số mẫu (Support)</th></tr></thead><tbody id="guard-per-class"></tbody></table></div>
+
+        <h3>Ma trận nhầm lẫn 4×4 (hàng: nhãn thật · cột: dự đoán)</h3>
+        <div class="table-wrap"><table class="data-table confusion-table"><thead id="confusion-head"></thead><tbody id="confusion-body"></tbody></table></div>
+
+        <h3>Hiệu chỉnh xác suất (Temperature Scaling trên Dev)</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Trạng thái</th><th>ECE-15 (Top)</th><th>ECE-15 (q = 1 − p_NO)</th><th>Multiclass NLL</th><th>Multiclass Brier</th></tr></thead><tbody id="calibration-body"></tbody></table></div>
+
+        <h3>So sánh các mô hình, kiểm định C1/C2 &amp; độ ổn định 3 seed</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình</th><th>Vai trò</th><th>Macro-F1</th><th>Accuracy</th><th>Số dòng</th></tr></thead><tbody id="comparators-body"></tbody></table></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>So sánh</th><th>Chênh lệch Macro-F1</th><th>CI 95%</th><th>p-value</th><th>Holm p</th><th>Kết luận</th></tr></thead><tbody id="comparisons-body"></tbody></table></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình (3 seed)</th><th>Trung bình Macro-F1</th><th>Độ lệch chuẩn (SD)</th><th>Min – Max</th></tr></thead><tbody id="seeds-body"></tbody></table></div>
+
+        <h3>So sánh tham khảo với bài báo gốc</h3>
+        <p id="paper-summary"></p>
+        <p id="paper-note" class="hint"></p>
+
+        <h3>Độ vững trước nhiễu văn bản (E05, M4 seed 42)</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Phép nhiễu</th><th>Chỉ số</th><th>Gốc</th><th>Sau nhiễu</th><th>Chênh lệch</th><th>Số dòng</th></tr></thead><tbody id="robustness-body"></tbody></table></div>
+
+        <h3>Dịch chuyển miền thực tế &amp; người gán nhãn (RQ3c · chỉ mô tả)</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Tập đánh giá</th><th>Macro-F1</th><th>Chênh lệch tham chiếu</th><th>Số mẫu</th></tr></thead><tbody id="rq3c-body"></tbody></table></div>
+        <p id="rq3c-note" class="hint"></p>
+      </section>
+
+      <section id="sec-insight-wrap" class="model-section" aria-labelledby="sec-insight" hidden>
+        <h2 id="sec-insight">4. ReviewInsight trên UIT-ViSD4SA &amp; VietTrust-Eval</h2>
+        <h3>UIT-ViSD4SA Test (miền smartphone)</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình</th><th>Số review</th><th>Pair Micro-F1</th><th>Pair Macro-F1</th><th>Aspect Micro-F1</th><th>Aspect Macro-F1</th></tr></thead><tbody id="insight-uit-body"></tbody></table></div>
+        <h3>VietTrust-Eval Test (Điện Thoại - Máy Tính)</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình</th><th>Số review</th><th>Pair Micro-F1</th><th>Pair Macro-F1</th><th>Aspect Micro-F1</th><th>Aspect Macro-F1</th></tr></thead><tbody id="insight-eval-body"></tbody></table></div>
+      </section>
+
+      <section id="sec-e2e-wrap" class="model-section" aria-labelledby="sec-e2e" hidden>
+        <h2 id="sec-e2e">5. Đánh giá End-to-End báo cáo sản phẩm (VietTrust-Eval Test)</h2>
+        <p id="e2e-note" class="hint"></p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Chính sách</th><th>Precision</th><th>Recall</th><th>F1</th><th>Nhiễm spam (Contam.)</th><th>Hỗ trợ bằng chứng</th><th>Độ phủ</th><th>Nhận định hiển thị</th></tr></thead><tbody id="e2e-body"></tbody></table></div>
+        <ul id="e2e-paired" class="warnings"></ul>
+      </section>
+
+      <section id="sec-matchgate-wrap" class="model-section" aria-labelledby="sec-matchgate" hidden>
+        <h2 id="sec-matchgate">6. MatchGate (kiểm tra khớp sản phẩm)</h2>
+        <p id="matchgate-mode" class="notice"></p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Tập kiểm thử</th><th>Số mục</th><th>Độ phủ</th><th>Tỷ lệ loại nhầm / Precision</th><th>Recall (swap / khác loại)</th></tr></thead><tbody id="matchgate-body"></tbody></table></div>
+      </section>
+
+      <section class="model-section" aria-labelledby="sec-limits">
+        <h2 id="sec-limits">7. Giới hạn của hệ thống</h2>
+        <ul id="limitations-list" class="warnings"></ul>
+      </section>
+    </div>
+
+    <p class="disclaimer">Kết quả đánh giá phản ánh hiệu năng đo trên các bộ dữ liệu kiểm định cố định, không đảm bảo hiệu năng tương đương trên mọi sàn thương mại điện tử hay danh mục sản phẩm mới.</p>
+  </main>
+  <footer>
+    <span>VietTrust · Thẻ mô hình &amp; nghiên cứu</span>
+    <a href="/docs">Tài liệu API</a>
+  </footer>
+</body>
+</html>

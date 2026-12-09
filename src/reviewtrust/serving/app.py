@@ -5,27 +5,50 @@ import json
 import logging
 import os
 import time
-from collections.abc import AsyncIterator, Awaitable, Callable
+from collections.abc import AsyncGenerator, AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, TypeVar, cast
 from uuid import uuid4
 
+import numpy as np
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
+from starlette.datastructures import UploadFile
+from starlette.formparsers import MultiPartException, MultiPartParser
 
 from reviewtrust.aggregation.resources import load_matchgate_policy
 from reviewtrust.constants import LABELS
+from reviewtrust.explain.occlusion import (
+    PreparedReview,
+    explanation_target,
+    unavailable_explanation,
+)
 from reviewtrust.insight.run import load_reviewed_lexicon
 from reviewtrust.product.report import ASPECT_NAMES, ProductReportService
+from reviewtrust.serving.batch import (
+    MAX_BATCH_FILE_BYTES,
+    MAX_BATCH_MULTIPART_BODY,
+    MAX_BATCH_ROWS,
+    execute_batch,
+    parse_batch_csv,
+    render_batch_csv,
+)
 from reviewtrust.serving.bundle import LoadedBundle, default_bundle_path, load_bundle
 from reviewtrust.serving.errors import ApiError, ReviewInputError, error_response
+from reviewtrust.serving.importer import TikiProductImporter, is_product_import_enabled
 from reviewtrust.serving.inference import (
     LABELS_VI,
     InferenceService,
+)
+from reviewtrust.serving.model_card import (
+    DATASETS_METADATA,
+    LIMITATIONS_VI,
+    METRIC_DEFINITIONS_VI,
+    build_neural_model_card,
 )
 from reviewtrust.serving.openapi_docs import DOCS_CSS, DOCS_HTML, DOCS_JS
 from reviewtrust.serving.ratelimit import InferenceGate, RateLimiter
@@ -41,9 +64,14 @@ from reviewtrust.serving.release_bundle import (
 from reviewtrust.serving.schemas import (
     AnalyzeRequest,
     AnalyzeResponse,
+    BatchResponse,
     CalibrationInfo,
     Diagnostics,
+    ExplainResponse,
+    Explanation,
     ModelInfo,
+    ProductImportRequest,
+    ProductImportResponse,
     ProductRequest,
     ProductResponse,
 )
@@ -51,6 +79,8 @@ from reviewtrust.text.segment import Segmenter
 
 MAX_ANALYZE_BODY = 256 * 1024
 ANALYZE_TIMEOUT_SECONDS = 30.0
+EXPLAIN_TIMEOUT_SECONDS = 30.0
+BATCH_TIMEOUT_SECONDS = 120.0
 PRODUCT_TIMEOUT_SECONDS = 90.0
 NEURAL_STARTUP_TIMEOUT_SECONDS = 120.0
 MAX_PRODUCT_BODY = 1024 * 1024
@@ -139,6 +169,77 @@ def _require_json(request: Request) -> None:
         raise ApiError("UNSUPPORTED_MEDIA_TYPE")
 
 
+def _accept_quality(accept_header: str, media_type: str) -> float | None:
+    """Return the highest RFC 9110 q-value for a specific media_type, or None if absent."""
+    best: float | None = None
+    for item in accept_header.split(","):
+        parts = [part.strip().lower() for part in item.split(";") if part.strip()]
+        if not parts or parts[0] != media_type:
+            continue
+        quality = 1.0
+        for param in parts[1:]:
+            if param.startswith("q="):
+                try:
+                    quality = float(param[2:])
+                except ValueError:
+                    quality = 0.0
+        if best is None or quality > best:
+            best = quality
+    return best
+
+
+def _wants_csv(request: Request) -> bool:
+    accept = request.headers.get("accept", "")
+    csv_q = _accept_quality(accept, "text/csv")
+    if csv_q is None or csv_q <= 0.0:
+        return False
+    json_q = _accept_quality(accept, "application/json")
+    if json_q is None or json_q <= 0.0:
+        return True
+    if csv_q != json_q:
+        return csv_q > json_q
+    lowered = accept.lower()
+    return lowered.index("text/csv") < lowered.index("application/json")
+
+
+async def _read_batch_upload(request: Request) -> bytes:
+    content_type = request.headers.get("content-type", "")
+    if content_type.split(";", 1)[0].strip().lower() != "multipart/form-data":
+        raise ApiError("UNSUPPORTED_MEDIA_TYPE")
+    body = await _read_limited_body(request, MAX_BATCH_MULTIPART_BODY)
+
+    async def _body_stream() -> AsyncGenerator[bytes, None]:
+        yield body
+
+    parser = MultiPartParser(
+        request.headers,
+        _body_stream(),
+        max_files=2,
+        max_fields=4,
+        max_part_size=MAX_BATCH_FILE_BYTES + 1,
+    )
+    try:
+        form = await parser.parse()
+    except MultiPartException as exc:
+        if "too many fields" in str(exc).lower():
+            raise ApiError("UNKNOWN_FIELD") from None
+        raise ApiError("MALFORMED_CSV") from None
+    try:
+        items = form.multi_items()
+        unknown = [name for name, _ in items if name != "file"]
+        if unknown:
+            raise ApiError("UNKNOWN_FIELD")
+        file_items = [val for name, val in items if name == "file"]
+        if len(file_items) != 1 or not isinstance(file_items[0], UploadFile):
+            raise ApiError("INVALID_TYPE")
+        raw = await file_items[0].read(MAX_BATCH_FILE_BYTES + 1)
+        if len(raw) > MAX_BATCH_FILE_BYTES:
+            raise ApiError("PAYLOAD_TOO_LARGE")
+        return raw
+    finally:
+        await form.close()
+
+
 async def _run_worker(gate: InferenceGate, timeout: float, work: Callable[[], T]) -> T:
     async with gate.slot() as lease:
         worker = asyncio.create_task(asyncio.to_thread(work))
@@ -155,7 +256,31 @@ def _peer_key(request: Request) -> str:
     return request.client.host if request.client is not None else "unknown-peer"
 
 
-def _model_info(bundle: LoadedBundle, segmenter: Segmenter) -> ModelInfo:
+def _build_analyze_response(request_id: str, info: ModelInfo, result: dict[str, object]) -> AnalyzeResponse:
+    prediction = {
+        key: result[key]
+        for key in ("label", "label_vi", "decision_state", "probabilities", "spam_probability")
+    }
+    return AnalyzeResponse(
+        request_id=request_id,
+        bundle_id=info.bundle_id,
+        model_id=info.model_id,
+        inference_mode="review_only",
+        calibration=info.calibration,
+        prediction=prediction,  # type: ignore[arg-type]
+        diagnostics=Diagnostics(
+            review_tokens=result.get("review_tokens"),  # type: ignore[arg-type]
+            review_truncated=result.get("review_truncated", False),  # type: ignore[arg-type]
+            description_windows_total=None,
+            description_windows_used=None,
+            description_token_coverage=None,
+        ),
+        warnings=result["warnings"],  # type: ignore[arg-type]
+        timing_ms=result["timing_ms"],  # type: ignore[arg-type]
+    )
+
+
+def _model_info(bundle: LoadedBundle, segmenter: Segmenter, *, product_import: bool = False) -> ModelInfo:
     segmenter_version = str(segmenter.config["version"])
     return ModelInfo(
         bundle_id=bundle.bundle_id,
@@ -177,13 +302,33 @@ def _model_info(bundle: LoadedBundle, segmenter: Segmenter) -> ModelInfo:
             "description_codepoints": 20_000,
             "category_codepoints": 100,
             "body_bytes": MAX_ANALYZE_BODY,
+            "batch_file_bytes": MAX_BATCH_FILE_BYTES,
+            "batch_max_rows": MAX_BATCH_ROWS,
         },
-        rate_limits={"analyze": "20 requests/minute/direct peer"},
+        rate_limits={
+            "analyze": "20 requests/minute/direct peer",
+            "explain": "4 requests/minute/direct peer",
+            "batch": "2 requests/5 minutes/direct peer",
+            "product_import": "1 request/10 seconds/direct peer",
+        },
         warnings=["M1_UNCALIBRATED_SMOKE", "NOT_A_G5_RELEASE_BUNDLE"],
+        capabilities={"explain": False, "product_import": product_import, "batch": True},
+        limitations=list(LIMITATIONS_VI),
+        model_card={
+            "status": "legacy_smoke",
+            "datasets": DATASETS_METADATA,
+            "metric_definitions_vi": METRIC_DEFINITIONS_VI,
+        },
     )
 
 
-def _neural_model_info(bundle: NeuralBundle, segmenter: Segmenter, *, threshold: float) -> ModelInfo:
+def _neural_model_info(
+    bundle: NeuralBundle,
+    segmenter: Segmenter,
+    *,
+    threshold: float,
+    product_import: bool = False,
+) -> ModelInfo:
     released = bundle.card["stage"] == RELEASE_STAGE
     preprocess = read_json(bundle.root / "preprocess.json")
     return ModelInfo(
@@ -211,11 +356,22 @@ def _neural_model_info(bundle: NeuralBundle, segmenter: Segmenter, *, threshold:
         test_metrics=bundle.card["test_metrics"],
         limits={
             "review_codepoints": 3_000, "description_codepoints": 20_000, "category_codepoints": 100,
-            "body_bytes": MAX_ANALYZE_BODY, "product_reviews": 100,
+            "body_bytes": MAX_ANALYZE_BODY, "explain_max_words": 128, "product_reviews": 100,
             "product_total_review_codepoints": 100_000, "product_body_bytes": MAX_PRODUCT_BODY,
+            "product_import_reviews": 50, "batch_file_bytes": MAX_BATCH_FILE_BYTES,
+            "batch_max_rows": MAX_BATCH_ROWS,
         },
-        rate_limits={"analyze": "20 requests/minute/direct peer", "product": "3 requests/minute/direct peer"},
+        rate_limits={
+            "analyze": "20 requests/minute/direct peer",
+            "explain": "4 requests/minute/direct peer",
+            "batch": "2 requests/5 minutes/direct peer",
+            "product": "3 requests/minute/direct peer",
+            "product_import": "1 request/10 seconds/direct peer",
+        },
         warnings=[] if released else ["NOT_A_G5_RELEASE_BUNDLE"],
+        capabilities={"explain": True, "product_import": product_import, "batch": True},
+        limitations=list(LIMITATIONS_VI),
+        model_card=build_neural_model_card(bundle),
     )
 
 
@@ -244,10 +400,18 @@ def _load_neural(app: FastAPI, path: Path, *, candidate: bool) -> None:
     app.state.product_reports = reports
     app.state.bundle = bundle
     app.state.inference = inference
-    app.state.model_info = _neural_model_info(bundle, segmenter, threshold=inference.threshold)
+    app.state.model_info = _neural_model_info(
+        bundle, segmenter, threshold=inference.threshold,
+        product_import=bool(getattr(app.state, "product_import_enabled", False)),
+    )
 
 
-def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None = None) -> FastAPI:
+def create_app(
+    bundle_dir: str | Path | None = None,
+    *,
+    bundle_mode: str | None = None,
+    enable_product_import: bool | None = None,
+) -> FastAPI:
     """Select the startup profile and bundle independently of requests."""
     configured = Path(bundle_dir) if bundle_dir is not None else None
 
@@ -323,7 +487,9 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
         app.state.bundle = bundle
         app.state.segmenter = segmenter
         app.state.inference = inference
-        app.state.model_info = _model_info(bundle, segmenter)
+        app.state.model_info = _model_info(
+            bundle, segmenter, product_import=bool(getattr(app.state, "product_import_enabled", False)),
+        )
 
     app = FastAPI(
         title="VietTrust API",
@@ -332,8 +498,15 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
         docs_url=None,
         redoc_url=None,
     )
+    app.state.product_import_enabled = (
+        enable_product_import if enable_product_import is not None else is_product_import_enabled()
+    )
     app.state.rate_limiter = RateLimiter()
+    app.state.explain_rate_limiter = RateLimiter(limit=4, window_seconds=60.0)
+    app.state.batch_rate_limiter = RateLimiter(limit=2, window_seconds=300.0)
     app.state.product_rate_limiter = RateLimiter(limit=3)
+    app.state.import_rate_limiter = RateLimiter(limit=1, window_seconds=10.0)
+    app.state.product_importer = TikiProductImporter()
     app.state.inference_gate = InferenceGate()
 
     @app.middleware("http")
@@ -457,26 +630,93 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
             raise ApiError("TIMEOUT", retryable=True) from None
         except Exception:  # noqa: BLE001 -- model and Java errors can disclose input or paths.
             raise ApiError("INFERENCE_FAILED") from None
-        prediction = {
-            key: result[key]
-            for key in ("label", "label_vi", "decision_state", "probabilities", "spam_probability")
-        }
-        return AnalyzeResponse(
-            request_id=_request_id(request),
-            bundle_id=info.bundle_id,
-            model_id=info.model_id,
-            inference_mode="review_only",
-            calibration=info.calibration,
-            prediction=prediction,  # type: ignore[arg-type]
-            diagnostics=Diagnostics(
-                review_tokens=result.get("review_tokens"),  # type: ignore[arg-type]
-                review_truncated=result.get("review_truncated", False),  # type: ignore[arg-type]
-                description_windows_total=None,
-                description_windows_used=None,
-                description_token_coverage=None,
-            ),
-            warnings=result["warnings"],  # type: ignore[arg-type]
-            timing_ms=result["timing_ms"],  # type: ignore[arg-type]
+        return _build_analyze_response(_request_id(request), info, result)
+
+    @app.post(
+        "/api/v1/explain",
+        response_model=ExplainResponse,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": AnalyzeRequest.model_json_schema()}},
+            }
+        },
+    )
+    async def explain(request: Request) -> ExplainResponse:
+        _require_json(request)
+        await app.state.explain_rate_limiter.check(_peer_key(request))
+        body = await _read_limited_body(request)
+        payload = _parse_request(body)
+        if not app.state.ready:
+            raise ApiError("NOT_READY", retryable=True)
+        service = app.state.inference
+        info: ModelInfo = app.state.model_info
+        context_supplied = payload.product_description is not None or payload.product_category is not None
+        started = time.perf_counter()
+        deadline = time.monotonic() + EXPLAIN_TIMEOUT_SECONDS
+        baseline_holder: dict[str, Any] = {}
+
+        def _record_baseline(baseline: dict[str, object], prepared: PreparedReview, probs: Any) -> None:
+            baseline_holder["snapshot"] = (dict(baseline), prepared, probs)
+
+        def run_explain() -> tuple[dict[str, object], dict[str, object]]:
+            if info.model_id == "M4":
+                return cast(
+                    tuple[dict[str, object], dict[str, object]],
+                    service.explain(
+                        payload.review_text,
+                        product_description=payload.product_description,
+                        deadline=deadline,
+                        on_baseline=_record_baseline,
+                    ),
+                )
+            legacy_result: dict[str, object] = service.predict(payload.review_text, context_supplied=context_supplied)
+            probs_map = cast(dict[str, float], legacy_result["probabilities"])
+            probs = np.array([probs_map[label] for label in LABELS], dtype=np.float64)
+            target, baseline_prob = explanation_target(
+                probs, str(legacy_result["label"]), str(legacy_result["decision_state"]),
+            )
+            explanation_obj = unavailable_explanation(
+                reason="UNSUPPORTED_MODEL",
+                target=target,
+                baseline_probability=baseline_prob,
+                display_text=None,
+                eligible_words=0,
+            )
+            return legacy_result, explanation_obj
+
+        try:
+            baseline_result, explanation_data = await _run_worker(
+                app.state.inference_gate, EXPLAIN_TIMEOUT_SECONDS, run_explain,
+            )
+        except ReviewInputError as exc:
+            raise ApiError(exc.code) from None
+        except ApiError:
+            raise
+        except TimeoutError:
+            snapshot = baseline_holder.get("snapshot")
+            if snapshot is None:
+                raise ApiError("TIMEOUT", retryable=True) from None
+            snap_baseline, prepared, probs = snapshot
+            baseline_result = dict(snap_baseline)
+            baseline_result["timing_ms"] = round((time.perf_counter() - started) * 1000)
+            target, baseline_prob = explanation_target(
+                probs, str(baseline_result["label"]), str(baseline_result["decision_state"]),
+            )
+            explanation_data = unavailable_explanation(
+                reason="TIMEOUT",
+                target=target,
+                baseline_probability=baseline_prob,
+                display_text=prepared.display_text,
+                eligible_words=len(prepared.eligible_word_indices),
+            )
+        except Exception:  # noqa: BLE001 -- model and Java errors can disclose input or paths.
+            raise ApiError("INFERENCE_FAILED") from None
+
+        base = _build_analyze_response(_request_id(request), info, baseline_result)
+        return ExplainResponse(
+            **base.model_dump(),
+            explanation=Explanation.model_validate(explanation_data),
         )
 
     product_schema = ProductRequest.model_json_schema(ref_template="#/components/schemas/{model}")
@@ -527,6 +767,107 @@ def create_app(bundle_dir: str | Path | None = None, *, bundle_mode: str | None 
             return ProductResponse.model_validate(result)
         except TimeoutError:
             raise ApiError("TIMEOUT", retryable=True) from None
+
+    @app.post(
+        "/api/v1/product/import",
+        response_model=ProductImportResponse,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": ProductImportRequest.model_json_schema()}},
+            }
+        },
+    )
+    async def import_product(request: Request) -> ProductImportResponse:
+        if not app.state.product_import_enabled:
+            raise ApiError("FEATURE_DISABLED")
+        _require_json(request)
+        await app.state.import_rate_limiter.check(_peer_key(request))
+        value = _parse_json(await _read_limited_body(request, MAX_ANALYZE_BODY))
+        try:
+            payload = ProductImportRequest.model_validate(value)
+        except ValidationError as exc:
+            errors = exc.errors(include_input=False, include_url=False)
+            if any(error["type"] == "extra_forbidden" for error in errors):
+                raise ApiError("UNKNOWN_FIELD") from None
+            if any(error["type"] == "string_too_long" for error in errors):
+                raise ApiError("UNSUPPORTED_URL") from None
+            raise ApiError("INVALID_TYPE") from None
+        importer: TikiProductImporter = app.state.product_importer
+        try:
+            data = await importer.import_product(payload.product_url)
+            return ProductImportResponse.model_validate(data)
+        except ApiError:
+            raise
+        except Exception:  # noqa: BLE001 -- upstream payloads must never leak details.
+            raise ApiError("LOOKUP_FAILED") from None
+
+    @app.post(
+        "/api/v1/batch",
+        response_model=BatchResponse,
+        responses={
+            200: {
+                "content": {
+                    "application/json": {"schema": BatchResponse.model_json_schema()},
+                    "text/csv": {"schema": {"type": "string"}},
+                }
+            }
+        },
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": ["file"],
+                            "properties": {"file": {"type": "string", "format": "binary"}},
+                        }
+                    }
+                },
+            }
+        },
+    )
+    async def batch_analyze(request: Request) -> Response:
+        content_type = request.headers.get("content-type", "")
+        if content_type.split(";", 1)[0].strip().lower() != "multipart/form-data":
+            raise ApiError("UNSUPPORTED_MEDIA_TYPE")
+        await app.state.batch_rate_limiter.check(_peer_key(request))
+        raw_bytes = await _read_batch_upload(request)
+        parsed = parse_batch_csv(raw_bytes)
+        if not app.state.ready:
+            raise ApiError("NOT_READY", retryable=True)
+        service = app.state.inference
+        info: ModelInfo = app.state.model_info
+        deadline = time.monotonic() + BATCH_TIMEOUT_SECONDS
+        try:
+            computed = await _run_worker(
+                app.state.inference_gate,
+                BATCH_TIMEOUT_SECONDS,
+                lambda: execute_batch(parsed, service, model_id=info.model_id, deadline=deadline),
+            )
+        except ApiError:
+            raise
+        except TimeoutError:
+            raise ApiError("TIMEOUT", retryable=True) from None
+        except Exception:  # noqa: BLE001 -- model and Java errors can disclose input or paths.
+            raise ApiError("INFERENCE_FAILED") from None
+
+        validated = BatchResponse.model_validate({
+            "request_id": _request_id(request),
+            "bundle_id": info.bundle_id,
+            "model_id": info.model_id,
+            "calibration": info.calibration.model_dump(),
+            **computed,
+        })
+        if _wants_csv(request):
+            csv_body = render_batch_csv(computed["rows"])
+            return Response(
+                content=csv_body,
+                media_type="text/csv; charset=utf-8",
+                headers={"Content-Disposition": 'attachment; filename="viettrust-batch.csv"'},
+            )
+        return JSONResponse(content=validated.model_dump())
 
     @app.get("/", include_in_schema=False)
     async def trial_home() -> FileResponse:

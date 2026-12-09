@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Phân loại hàng loạt review tiếng Việt bằng tệp CSV trên VietTrust.">
+  <title>Phân tích hàng loạt · VietTrust</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/batch.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <a class="brand" href="/index.html" aria-label="VietTrust — trang chủ"><span class="brand-mark" aria-hidden="true">V</span>VietTrust</a>
+    <nav aria-label="Điều hướng chính">
+      <a href="/index.html">Phân tích sản phẩm</a>
+      <a href="/review.html">Kiểm tra một review</a>
+      <a href="/batch.html" aria-current="page">Hàng loạt</a>
+      <a href="/model.html">Mô hình &amp; Nghiên cứu</a>
+      <a href="/about.html">Giới thiệu</a>
+    </nav>
+  </header>
+  <main id="main" class="model-page">
+    <div class="intro">
+      <p class="eyebrow">PHÂN TÍCH HÀNG LOẠT · ĐỒNG BỘ (TỐI ĐA 200 DÒNG)</p>
+      <h1>Phân loại lô CSV</h1>
+      <p class="lead">Tải lên tệp CSV UTF-8 (≤ 1 MiB, ≤ 200 dòng dữ liệu) với cột bắt buộc <code>review_text</code> và tùy chọn <code>row_id</code>, <code>product_description</code>, <code>product_category</code>. Hệ thống không lưu nội dung và không trả lại văn bản review.</p>
+    </div>
+
+    <section class="output-panel" aria-labelledby="batch-upload-heading">
+      <h2 id="batch-upload-heading">1. Tải tệp CSV</h2>
+      <form id="batch-form" novalidate>
+        <label for="batch-file">Chọn tệp CSV (UTF-8, phân tách dấu phẩy)</label>
+        <input id="batch-file" name="file" type="file" accept=".csv,text/csv">
+        <p class="hint">Giới hạn: ≤ 1 MiB, ≤ 200 dòng dữ liệu, tối đa 2 yêu cầu mỗi 5 phút. Chế độ hàng loạt không tính giải thích theo từng từ.</p>
+        <div class="batch-actions">
+          <button id="batch-submit" class="primary" type="submit">Phân tích lô CSV <span aria-hidden="true">→</span></button>
+          <button id="download-template" type="button">Tải tệp CSV mẫu</button>
+        </div>
+      </form>
+      <p id="batch-status" role="status" aria-live="polite">Chọn tệp CSV để bắt đầu.</p>
+      <p id="model-status" class="hint" role="status">Đang kiểm tra phiên bản mô hình…</p>
+    </section>
+
+    <section id="batch-results" class="model-section" aria-labelledby="batch-results-heading" hidden>
+      <h2 id="batch-results-heading">2. Tóm tắt theo chế độ suy luận</h2>
+      <div id="batch-stats" class="stat-grid"></div>
+      <div id="batch-facets" class="batch-facets"></div>
+
+      <div class="batch-toolbar">
+        <div class="batch-filters">
+          <label for="filter-state">Trạng thái</label>
+          <select id="filter-state">
+            <option value="">Tất cả trạng thái</option>
+            <option value="NO_SPAM_TOP">NO_SPAM_TOP</option>
+            <option value="MIXED_EVIDENCE">MIXED_EVIDENCE</option>
+            <option value="SPAM_TOP">SPAM_TOP</option>
+            <option value="ERROR">Lỗi theo dòng</option>
+          </select>
+          <label for="filter-mode">Chế độ suy luận</label>
+          <select id="filter-mode">
+            <option value="">Tất cả chế độ</option>
+          </select>
+          <label for="sort-rows">Sắp xếp</label>
+          <select id="sort-rows">
+            <option value="row_asc">Thứ tự dòng (tăng dần)</option>
+            <option value="spam_desc">P(spam) giảm dần</option>
+            <option value="spam_asc">P(spam) tăng dần</option>
+          </select>
+        </div>
+        <div class="batch-downloads">
+          <button id="download-csv" type="button">Tải kết quả CSV</button>
+          <button id="download-json" type="button">Tải kết quả JSON</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>row_id</th>
+              <th>Nhãn</th>
+              <th>Trạng thái</th>
+              <th>P(spam)</th>
+              <th>NO / S1 / S2 / S3</th>
+              <th>Chế độ</th>
+              <th>Cảnh báo / Lỗi</th>
+            </tr>
+          </thead>
+          <tbody id="batch-table-body"></tbody>
+        </table>
+      </div>
+      <p id="batch-version" class="hint"></p>
+    </section>
+
+    <p class="disclaimer">Kết quả là dự đoán của mô hình học máy theo bộ nhãn ViSpamReviews, chỉ dùng để hỗ trợ xem xét. Không phải kết luận về việc người viết nói dối hay gian lận.</p>
+  </main>
+  <footer>
+    <span>VietTrust · Phân tích hàng loạt</span>
+    <a href="/docs">Tài liệu API</a>
+  </footer>
+</body>
+</html>

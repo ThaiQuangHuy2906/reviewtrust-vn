@@ -2,7 +2,7 @@
 
 **Cập nhật Goal 4 ngày 14/11/2026:** B04 có merge PR #94 trong checkout. Minh xác nhận QA B05 local; B11 đã qua build/run Docker Linux với model thật. [Hồ sơ thử](../reproducibility/release.md) ghi Azure Container Apps đã deploy theo D-93; HTTP/model thật qua, spending limit bật và cảnh báo 10 USD/tháng đã xác minh; không đóng gate nhóm.
 
-**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 09/12/2026.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 10/12/2026.
 
 Tài liệu này giữ mã việc, phân công, mức và điều kiện hoàn thành. Trạng thái kèm
 bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm ở
@@ -154,11 +154,11 @@ ghi bảng đối chiếu SHA-256 đầy đủ cho gate G2a đã chốt ngày 09
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| R01 | **Hoàn thành kiểm local 09/12/2026 (chưa merge).** `scripts/build_bundle.py` và `scripts/smoke_test.py`: bundle `M4 + I2` phát hành `bundle_id = a94fecde69ca` (build lặp khớp byte; build lại từ commit sạch có tag trước R03), parity CPU `2,41e-8 <= 1e-4` so với G4. [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08) | SV2 | TT | `bundle_id` ổn định |
-| R08 | **Hoàn thành kiểm local 09/12/2026 (chưa merge).** Dashboard sản phẩm với bundle `M4 + I2` thật, dropdown 12 danh mục, footer `bundle_id`, bộ lọc, kiểm phản hồi fail-closed; Playwright offline trên bundle thật và 3 ca `test_product_browser.py` đều xanh. [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08) | SV2 | TT | Playwright: sản phẩm mẫu → báo cáo, bằng chứng, `NO_CLAIMS` |
-| R09 | Nhập từ link sản phẩm `/api/v1/product/import` (SYSTEM_SPEC §3.6), chỉ bật khi D10 cho phép | SV2 | MT | Test API với phản hồi giả lập; demo nhập một sản phẩm thật |
-| R02 | Hoàn thiện `/explain` và trang Mô hình | SV2 | MT | Test API + E2E xanh |
-| R10 | `/batch` và trang Hàng loạt | SV2 | MR | Test API xanh |
+| R01 | **Hoàn thành (đã merge PR #166, `7b7e987`).** `scripts/build_bundle.py` và `scripts/smoke_test.py`: bundle `M4 + I2` phát hành `bundle_id = a94fecde69ca` (build lặp khớp byte; build lại từ commit sạch có tag trước R03), parity CPU `2,41e-8 <= 1e-4` so với G4. [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08) | SV2 | TT | `bundle_id` ổn định |
+| R08 | **Hoàn thành (đã merge PR #166, `7b7e987`).** Dashboard sản phẩm với bundle `M4 + I2` thật, dropdown 12 danh mục, footer `bundle_id`, bộ lọc, kiểm phản hồi fail-closed; Playwright offline trên bundle thật và 3 ca `test_product_browser.py` đều xanh. [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08) | SV2 | TT | Playwright: sản phẩm mẫu → báo cáo, bằng chứng, `NO_CLAIMS` |
+| R09 | **Hoàn thành kiểm local 10/12/2026 (chưa merge).** `/api/v1/product/import` (Tiki-only theo D10, mặc định tắt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0` → 404, strict allow-list, lấy ID-only, ẩn PII, không lưu dữ liệu) và giao diện nhập link trên `/`; kiểm lại `tiki.vn/robots.txt` 10/12/2026 và chạy thử 1 sản phẩm Tiki thật (`23` review, `4.429 ms`, chỉ ghi số tổng hợp). [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10) | SV2 | MT | Test API với phản hồi giả lập; demo nhập một sản phẩm thật |
+| R02 | **Hoàn thành kiểm local 10/12/2026 (chưa merge).** `/api/v1/explain` (`word_mask_occlusion_v1`, 4 req/phút, deadline 30 giây giữ nguyên dự đoán khi timeout), giao diện giải thích trên `/review.html` và trang `/model.html` đọc trực tiếp `/api/v1/model` (kèm ma trận nhầm lẫn 4×4 và số liệu G4). [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10) | SV2 | MT | Test API + E2E xanh |
+| R10 | **Hoàn thành kiểm local 10/12/2026 (chưa merge).** `/api/v1/batch` (đồng bộ `multipart/form-data`, ≤ 1 MiB, ≤ 200 dòng, 2 req/5 phút, deadline 120 giây, JSON và CSV chống công thức Excel, không trả lại văn bản review) cùng trang `/batch.html` và kiểm Playwright. [Hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10) | SV2 | MR | Test API xanh |
 | R03 | Dockerfile (Python 3.11, JRE 17, VnCoreNLP đã kiểm hash, chạy non-root) | SV2 | TT | `docker run` local, `/readyz` = 200 |
 | R04 | Deploy Azure Container Apps theo D-93 và SYSTEM_SPEC §9.2; 2 vCPU, 4 GiB, tối đa 2 replica, cảnh báo ngân sách và giữ spending limit; kiểm riêng giới hạn ingress | SV2 | TT | URL công khai chạy |
 | R05 | Load test (cả `/product/analyze` 50 review), đo p50/p95, cold start, bộ nhớ | SV2 | TT | `reproducibility/release.md` |

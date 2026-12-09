@@ -61,6 +61,36 @@ class ProductRequest(StrictModel):
     reviews: list[ProductReview] = Field(min_length=1)
 
 
+class ProductImportRequest(StrictModel):
+    """Single marketplace URL submitted to the feature-flagged importer."""
+
+    product_url: StrictStr = Field(min_length=1, max_length=2048)
+
+
+class ImportedProductContext(StrictModel):
+    """Sanitized product metadata returned by POST /api/v1/product/import."""
+
+    name: str | None = Field(default=None, max_length=300)
+    category: str | None = Field(default=None, max_length=100)
+    description: str | None = Field(default=None, max_length=20_000)
+
+
+class ImportedReviewItem(StrictModel):
+    """One sanitized review ready for POST /api/v1/product/analyze."""
+
+    review_id: str
+    text: str
+
+
+class ProductImportResponse(StrictModel):
+    """Product and up to 50 newest text reviews in §3.8 request shape plus source notice."""
+
+    product: ImportedProductContext
+    reviews: list[ImportedReviewItem]
+    source: Literal["tiki"]
+    notice: str
+
+
 class ProductVersions(StrictModel):
     """Published identity of the guard, insight and rule components."""
 
@@ -233,7 +263,7 @@ class Diagnostics(StrictModel):
 
 
 class AnalyzeResponse(StrictModel):
-    """B04 response for the temporary uncalibrated M1 service."""
+    """Single-review analysis response."""
 
     request_id: str
     bundle_id: str
@@ -244,6 +274,82 @@ class AnalyzeResponse(StrictModel):
     diagnostics: Diagnostics
     warnings: list[str]
     timing_ms: int
+
+
+class WordAttribution(StrictModel):
+    """One signed word-mask occlusion delta."""
+
+    word_index: int = Field(ge=0)
+    word: str
+    delta: float
+
+
+class Explanation(StrictModel):
+    """Whole-word mask occlusion explanation (ML_SPEC §14, SYSTEM_SPEC §3.2)."""
+
+    status: Literal["complete", "partial", "unavailable"]
+    method: Literal["word_mask_occlusion_v1"]
+    reason: str | None = None
+    target: Literal["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3", "ANY-SPAM"]
+    baseline_probability: float
+    display_text: str | None
+    evaluated_words: int = Field(ge=0)
+    eligible_words: int = Field(ge=0)
+    top_positive: list[WordAttribution]
+    top_negative: list[WordAttribution]
+
+
+class ExplainResponse(AnalyzeResponse):
+    """Single-review prediction paired with word-mask occlusion attributions."""
+
+    explanation: Explanation
+
+
+class BatchRowResult(StrictModel):
+    """One row prediction or per-row error; never contains review text."""
+
+    row_number: int = Field(ge=1)
+    row_id: str | None
+    label: Literal["NO-SPAM", "SPAM-1", "SPAM-2", "SPAM-3"] | None
+    decision_state: Literal["NO_SPAM_TOP", "SPAM_TOP", "MIXED_EVIDENCE"] | None
+    p_no_spam: float | None
+    p_spam_1: float | None
+    p_spam_2: float | None
+    p_spam_3: float | None
+    spam_probability: float | None
+    inference_mode: Literal["review_only"] | None
+    warnings: list[str]
+    error_code: str | None
+
+
+class BatchModeSummary(StrictModel):
+    """Facet counts for one inference_mode."""
+
+    total: int = Field(ge=0)
+    decision_states: dict[str, int]
+    labels: dict[str, int]
+
+
+class BatchSummary(StrictModel):
+    """Batch summary faceted by inference_mode."""
+
+    by_inference_mode: dict[str, BatchModeSummary]
+
+
+class BatchResponse(StrictModel):
+    """Synchronous CSV batch JSON response (SYSTEM_SPEC §3.4)."""
+
+    request_id: str
+    bundle_id: str
+    model_id: Literal["M1", "M1_experimental", "M4"]
+    calibration: CalibrationInfo
+    total_rows: int = Field(ge=0)
+    succeeded_rows: int = Field(ge=0)
+    failed_rows: int = Field(ge=0)
+    blank_lines_ignored: int = Field(ge=0)
+    summary: BatchSummary
+    rows: list[BatchRowResult]
+    timing_ms: int = Field(ge=0)
 
 
 class ErrorResponse(StrictModel):
@@ -289,6 +395,9 @@ class ModelInfo(StrictModel):
     m_min: Literal[2] | None = None
     test_status: Literal["pending_g4", "evaluated"] | None = None
     test_metrics: dict[str, JsonValue] | None = None
+    capabilities: dict[str, bool] | None = None
+    limitations: list[str] | None = None
+    model_card: dict[str, JsonValue] | None = None
 
 
 def probability_mapping(values: list[float]) -> dict[str, float]:

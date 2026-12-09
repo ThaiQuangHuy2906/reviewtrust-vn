@@ -14,11 +14,26 @@
     <nav aria-label="Điều hướng chính">
       <a href="/index.html" aria-current="page">Phân tích sản phẩm</a>
       <a href="/review.html">Kiểm tra một review</a>
+      <a href="/batch.html">Hàng loạt</a>
+      <a href="/model.html">Mô hình &amp; Nghiên cứu</a>
       <a href="/about.html">Giới thiệu</a>
     </nav>
   </header>
   <main class="shell">
     <h1>Phân tích sản phẩm</h1>
+    <section id="import-panel" class="panel import-panel" aria-labelledby="import-heading" hidden>
+      <h2 id="import-heading">Nhập từ link sản phẩm (Tiki)</h2>
+      <form id="import-form" novalidate>
+        <label for="import-url">Liên kết sản phẩm Tiki</label>
+        <div class="import-row">
+          <input id="import-url" type="url" maxlength="2048" placeholder="https://tiki.vn/...-p12345678.html" autocomplete="off">
+          <button id="import-btn" type="submit">Nhập từ Tiki</button>
+        </div>
+        <p class="hint">Hệ thống lấy tên, danh mục, mô tả và tối đa 50 review mới nhất (đã ẩn số điện thoại, email, liên kết và thông tin người dùng). Không lưu dữ liệu.</p>
+      </form>
+      <p id="import-status" class="hint" role="status" aria-live="polite"></p>
+      <p id="import-notice" class="notice" hidden></p>
+    </section>
     <form id="product-form" class="panel">
       <label for="name">Tên sản phẩm</label>
       <input id="name" maxlength="300">
