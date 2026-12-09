@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added `src/reviewtrust/evaluation/error_analysis.py`,
+  `scripts/run_error_analysis.py`, and synthetic unit tests in
+  `tests/test_error_analysis.py` to compute E06 (`#137`) post-Test error
+  analysis strictly from sealed Test-event predictions without re-running
+  any model. Exported leak-checked aggregates to
+  `reproducibility/metrics/e06_error_analysis.json`, authored the redacted
+  and paraphrased report `docs/reports/E06_ERROR_ANALYSIS_VI.md`, and
+  synchronized project status documents.
 - Executed the single coordinated Gate G4 Test event (`E03`, `E04`, `E05`,
   `E07`, `E08`, `E09`) once on clean `main` (`70ff9b5`) in pure `fp32`
   after verifying all three N13 I2 checkpoints from Minh (`PREFLIGHT_EXIT = 0`),
