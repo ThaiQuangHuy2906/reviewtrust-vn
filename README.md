@@ -175,6 +175,8 @@ Before you close a task or start another task or week, follow the [documentation
 ## Run the local B04 M1 API on PowerShell
 
 The B10 trial opens the product dashboard at `/`. The B05 pages are at `/review.html` and `/about.html`.
+For the M4 + I2 release bundle, CPU parity smoke, and Playwright checks, refer to the
+[R01/R08 local guide](docs/R01_R08_LOCAL_VI.md).
 Use the [web and deployment guide](docs/WEB_DEPLOYMENT_VI.md)
 for the private Docker context and Azure deployment preparation. [Trial evidence](reproducibility/release.md)
 records Minh's manual local-UI acceptance and the passing Linux container smoke.
@@ -184,6 +186,7 @@ Install the `serve` dependencies and keep the private M1 handoff outside Git. Fr
 
 ```powershell
 $env:VIETTRUST_BUNDLE = (Resolve-Path "models/m1_c_none_d82").Path
+$env:VIETTRUST_BUNDLE_MODE = "legacy"
 .venv\Scripts\python.exe -m uvicorn --app-dir src --factory reviewtrust.serving.app:create_app --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers --log-config configs/serving/logging_v1.yaml
 ```
 

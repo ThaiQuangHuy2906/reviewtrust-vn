@@ -172,7 +172,7 @@ def main() -> None:
         level = i2.probabilities([segment(project_light_v2(text))])[0]
         return scored_evidence(text, level, i2.selection.threshold, score)
 
-    app = create_app()
+    app = create_app(bundle_mode="legacy")
     app.state.ready = True
     app.state.bundle = None
     app.state.product_rate_limiter = RateLimiter(limit=args.warmup + args.requests + 1)

@@ -52,6 +52,7 @@ def main() -> None:
         return
     # A container accepts no external bundle override.
     os.environ["VIETTRUST_BUNDLE"] = str(ROOT / "models/runtime")
+    os.environ["VIETTRUST_BUNDLE_MODE"] = "legacy"
     uvicorn.run(
         "reviewtrust.serving.app:create_app", factory=True, host="0.0.0.0", port=port,
         workers=1, access_log=False, proxy_headers=False,

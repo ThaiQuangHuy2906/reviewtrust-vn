@@ -6,6 +6,13 @@
 .panel table { width: 100%; border-collapse: collapse; }
 .panel td, .panel th { border-bottom: 1px solid var(--line); text-align: left; padding: .45rem; }
 .panel mark { background: #ffe6a3; text-decoration: underline; }
+.panel summary { cursor: pointer; }
+.product-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .5rem; }
+.product-filters select { width: 100%; min-width: 0; }
+.aspect-table { overflow-x: auto; }
+.claim-card { border-top: 1px solid var(--line); padding-block: .6rem; }
+.claim-card p { margin-block: .35rem; }
+.claim-badge { display: inline-block; padding: .1rem .4rem; margin: 0 .35rem .35rem 0; border: 1px solid var(--line); border-radius: .35rem; }
 .bucket-product { fill: #12665c; }
 .bucket-service { fill: #3377aa; }
 .bucket-flagged { fill: #953c32; }

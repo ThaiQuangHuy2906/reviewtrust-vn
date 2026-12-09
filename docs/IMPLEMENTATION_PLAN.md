@@ -932,6 +932,10 @@ Xem [biên nhận khóa nhãn](../reproducibility/agreement.md#khóa-nhãn-a05a0
 - R01: viết `scripts/build_bundle.py` và chạy thử với **bundle giả** (trọng số ngẫu nhiên) để kiểm cấu trúc, hash, `bundle_id`.
 - R02, R08: hoàn thiện `/explain`, trang Mô hình và dashboard với mô hình tạm.
 
+Lệnh build bundle phát hành R01, kiểm parity bằng `scripts/smoke_test.py` và chạy Playwright R08 nằm trong [hướng dẫn local](R01_R08_LOCAL_VI.md).
+Khi chạy lại bản thử B04/B10 bằng Uvicorn, đặt `VIETTRUST_BUNDLE_MODE=legacy`.
+Trước khi chạy R03/R04, build lại bundle từ commit sạch có tag phát hành để `bundle_id` khớp đúng mã đóng gói.
+
 ### G3, G4 — hiệu chỉnh và sự kiện Test duy nhất
 
 Toàn bộ giai đoạn theo **quy trình sự kiện Test** ở mục 6.3. Thứ tự: E01 → E02 → (A06 xong) → E03, E07 → E04, E08, E09, E05.

@@ -23,7 +23,7 @@
           <div class="input-meta"><span id="review-error" class="field-error"></span><span id="count">0 ký tự</span></div>
           <p class="hint">Giới hạn API: 3.000 ký tự sau tiền xử lý. Bộ đếm hiển thị số Unicode code point của văn bản gốc.</p>
           <div class="examples"><span>Thử câu tự viết:</span><button type="button" data-example="0">Về sản phẩm</button><button type="button" data-example="1">Về giao hàng</button><button type="button" data-example="2">Ý kiến trái chiều</button></div>
-          <details class="context"><summary>Thêm thông tin sản phẩm <span class="hint">· tùy chọn</span></summary><p class="hint">M1 hiện tại chỉ dùng nội dung review. Mô tả và danh mục gửi kèm không ảnh hưởng dự đoán.</p><label for="category">Danh mục</label><select id="category"><option value="">Không rõ</option><option>Thời Trang</option><option>Điện Tử</option><option>Khác</option><option>Điện Thoai - Máy Tính</option><option>Sắc Đẹp</option><option>Nhà Cửa - Đời Sống</option><option>Đồ Chơi</option><option>Thể Thao</option><option>Máy Ảnh</option><option>Phương Tiện</option><option>Giày Dép</option><option>Sách</option></select><label for="description">Mô tả sản phẩm</label><textarea id="description" rows="3" aria-describedby="description-help"></textarea><p id="description-help" class="hint">Tối đa 20.000 Unicode code point.</p></details>
+          <details class="context"><summary>Thêm thông tin sản phẩm <span class="hint">· tùy chọn</span></summary><p class="hint">ReviewGuard hiện chỉ dùng nội dung review.</p><label for="category">Danh mục</label><select id="category"><option value="">Không rõ</option><option>Thời Trang</option><option>Điện Tử</option><option>Khác</option><option>Điện Thoai - Máy Tính</option><option>Sắc Đẹp</option><option>Nhà Cửa - Đời Sống</option><option>Đồ Chơi</option><option>Thể Thao</option><option>Máy Ảnh</option><option>Phương Tiện</option><option>Giày Dép</option><option>Sách</option></select><label for="description">Mô tả sản phẩm</label><textarea id="description" rows="3" aria-describedby="description-help"></textarea><p id="description-help" class="hint">Tối đa 20.000 Unicode code point.</p></details>
           <button id="analyze" class="primary" type="submit">Phân tích review <span aria-hidden="true">→</span></button>
           <p class="privacy">Không lưu văn bản review trong ứng dụng.</p>
         </form>
@@ -40,6 +40,7 @@
           <div class="spam-total"><span>Tổng xác suất nhóm spam · P(spam)</span><strong id="spam-probability"></strong></div>
           <p class="hint">P(spam) = 1 − P(NO-SPAM), cộng ba lớp SPAM-1, SPAM-2 và SPAM-3. Đây không phải xác suất người viết gian lận hay review khớp sản phẩm.</p>
           <p id="inference-mode"></p><p id="calibration" class="notice"></p><ul id="warnings" class="warnings"></ul>
+          <p class="hint">Giải thích theo từng từ chưa có trên trang này.</p>
           <details class="version"><summary>Phiên bản của kết quả</summary><p id="result-version"></p></details>
         </div>
         <p class="disclaimer">Kết quả là dự đoán của mô hình học máy theo bộ nhãn ViSpamReviews, chỉ dùng để hỗ trợ xem xét. Không phải kết luận về việc người viết nói dối hay gian lận.</p>

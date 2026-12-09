@@ -1447,3 +1447,11 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
 - Dùng cùng checkout và cùng thư mục sự kiện riêng tư có quyền ghi.
   Giữ registry, checkpoint, tham số, chỉ số và thứ tự gate đã đăng ký.
   [Quy trình](../docs/IMPLEMENTATION_PLAN.md#kiểm-tra-và-điều-phối-hai-lượt)
+- Khi chuẩn bị R01/R08 ngày 09/12/2026, nhánh ghi nhận còn chờ biên nhận G4.
+  Tiếp tục kiểm bằng trọng số nhỏ và review tự viết theo kế hoạch.
+  Giữ bước chốt card, bundle chính thức và nghiệm thu sau G4.
+  Sau khi G4 (PR #164) và E06 (PR #165) hoàn tất cùng ngày, nhánh đã đồng bộ
+  `origin/main` (`108cbd7`), build bundle phát hành thật `M4 + I2` và kiểm
+  parity CPU cùng Playwright offline tại local; đến R03/R04 sẽ build lại từ
+  commit sạch có tag để chốt `bundle_id` triển khai cuối.
+  [Hồ sơ kiểm R01/R08](release.md#chuẩn-bị-r01-và-r08).

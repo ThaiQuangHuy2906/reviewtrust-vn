@@ -89,8 +89,8 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 ### 2.4 G5 — đóng gói, triển khai, báo cáo và nộp
 
-- [ ] R01 — bundle phát hành và `card.json` · Minh · TT
-- [ ] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT
+- [x] R01 — bundle phát hành và `card.json` · Minh · TT (xong kiểm local 09/12, `bundle_id = a94fecde69ca`, parity CPU `2,41e-8 <= 1e-4`, build lại từ commit có tag trước R03, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
+- [x] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT (xong kiểm local 09/12, Playwright offline trên bundle thật và 3 ca `test_product_browser.py` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
 - [ ] R02 — `/explain` và trang Mô hình · Minh · MT
 - [ ] R09 — nhập từ link sản phẩm · Minh · MT
 - [ ] R10 — `/batch` và trang Hàng loạt · Minh · MR
