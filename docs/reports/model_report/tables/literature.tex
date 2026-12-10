@@ -8,8 +8,8 @@
 \toprule
 Source & Model & Macro-F1 & Protocol\\
 \midrule
-ViSpamReviews v2 paper & PhoBERT, review only & 71.56 & 1 seed, early stopping theo Dev, max length 100\\
-ViSpamReviews v2 paper & PhoBERT + description (SBERT) & 73.49 & 1 seed, early stopping theo Dev, max length 100\\
+ViSpamReviews v2 paper & PhoBERT, review only & 71.56 & 1 seed, early stopping on Dev, max length 100\\
+ViSpamReviews v2 paper & PhoBERT + description (SBERT) & 73.49 & 1 seed, early stopping on Dev, max length 100\\
 Team (R1, extension) & Authors' recipe, 3 seeds & 68.35 ± 0.55 & authors' notebook\\
 Team (M4) & PhoBERT + MLP head, seed 42 & 77.18 & CV on Train, Dev for calibration only\\
 Team (M5) & ContextTrust, seed 42 & 75.58 & as M4, plus description and category\\

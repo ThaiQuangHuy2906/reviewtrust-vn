@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fixed content errors in the model report and rebuilt `02-model-report.pdf`: Table 11 now names
+  the `NO-SPAM` recall metric of the repeated-characters row (2,911 gold `NO-SPAM` reviews, ML_SPEC
+  §11) instead of calling it macro-F1; Tables 18 and 19 lose two Vietnamese words; Section 2.1 and
+  Table 1 state the R1 Dev exception; Section 6.1 limits the C1 claim to M2w; the RQ3c text and
+  Table 23 describe κ as first pass versus AI-assisted second pass (Live v1); Section 5.1 reports
+  the minimum validation NLL of each curve. `tests/test_model_report.py` adds three regression tests.
 - Corrected Appendix B (Use of AI Tools) of the model report: it now states the N18 suggestions
   (D-110), the AI-drafted second annotation pass and the meaning of its agreement values (D-119),
   and the GPT-6.2 Sol consensus proposals (D-120). Rebuilt `02-model-report.pdf`.

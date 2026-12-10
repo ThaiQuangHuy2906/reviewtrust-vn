@@ -11,7 +11,7 @@ The team keeps this ratio for three reasons:
 
 \begin{enumerate}
   \item The official Test set permits a direct comparison with published scores on the same \vtTestRows{} reviews.
-  \item Dev has only \vtDevSpamOne{} \spamA{} reviews. Such a small set is not stable enough to select hyperparameters. Thus all model selection uses \textbf{cross-validation (CV) on Train}. Dev is used one time, to fit the calibration temperature.
+  \item Dev has only \vtDevSpamOne{} \spamA{} reviews. Such a small set is not stable enough to select hyperparameters. Thus all model selection uses \textbf{cross-validation (CV) on Train}. Dev is used one time, to fit the calibration temperature. The only exception is R1 (Section~\ref{sec:models}): it reproduces the early stopping on Dev of the authors and makes no design choice.
   \item The Test set is used exactly \textbf{one time}, after the design freeze, for all models together. Test results do not change any choice.
 \end{enumerate}
 

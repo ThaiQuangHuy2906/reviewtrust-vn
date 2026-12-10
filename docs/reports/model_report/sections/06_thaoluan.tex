@@ -14,7 +14,7 @@ Three pieces of evidence support this conclusion:
   \item \textbf{Row CV compared with product-group CV:} M4 gets \vtMFourCvRowMean\% and \vtMFourCvGroupMean\%. The two values are close, so M4 does not depend on memorized products.
 \end{enumerate}
 
-The model also does \textbf{not underfit} in the usual sense: the training loss decreases far, and M4 is significantly better than all classical baselines (C1). But the Recall of \spamA{} (\vtMFourTestSpamOneRecall\%) and \spamB{} (\vtMFourTestSpamTwoRecall\%) is still low. The main cause is the data. These two classes are rare, and the \spamB{}/\nospam{} boundary has label noise (the original corpus agreement is only $\kappa \approx 0.68$, as reported in the original paper~\cite{vispam_v1}). More epochs cannot fix this problem, because the validation loss already increases.
+The model also does \textbf{not underfit} in the usual sense: the training loss decreases far, and M4 is significantly better than the best classical model M2w (C1). But the Recall of \spamA{} (\vtMFourTestSpamOneRecall\%) and \spamB{} (\vtMFourTestSpamTwoRecall\%) is still low. The main cause is the data. These two classes are rare, and the \spamB{}/\nospam{} boundary has label noise (the original corpus agreement is only $\kappa \approx 0.68$, as reported in the original paper~\cite{vispam_v1}). More epochs cannot fix this problem, because the validation loss already increases.
 
 \textbf{Measures against overfitting:} early stopping on the validation NLL (patience 2, best weights restored), a fixed number of epochs for the final refit, dropout of 0.2--0.3 in the classification head, weight decay 0.01, warmup and linear learning-rate decay, and gradient clipping. In M5, a frozen encoder encodes the product description, to decrease the memorization of single products. In contrast, R1 uses very large class weights for \spamA{} and stops only on the weighted loss. Its learning curves (Figure~\ref{fig:r1}) overfit immediately after epoch \vtROneBestEpochs.
 
@@ -78,6 +78,6 @@ ReviewGuard is one stage of VietTrust. This part summarizes the Test results of 
 
 \input{tables/matchgate}
 
-\textbf{New reviews (RQ3c).} Table~\ref{tab:rqthreec} is \textbf{descriptive only}. On Tiki reviews from 2025--2026, the macro-F1 of M4 against the team labels is only \vtLiveMacro\%. A large part of this decrease comes from a difference in labeling standards: on the same Anchor set, M4 gets \vtAnchorCorpusMacro\% against the corpus labels but \vtAnchorTeamMacro\% against the team labels. The agreement between the two team annotators is also low. Thus the team makes no conclusion about a decrease over time.
+\textbf{New reviews (RQ3c).} Table~\ref{tab:rqthreec} is \textbf{descriptive only}. On Tiki reviews from 2025--2026, the macro-F1 of M4 against the team labels is only \vtLiveMacro\%. A large part of this decrease comes from a difference in labeling standards: on the same Anchor set, M4 gets \vtAnchorCorpusMacro\% against the corpus labels but \vtAnchorTeamMacro\% against the team labels. The agreement between the independent first pass and the AI-assisted second pass of the team labels is also low (Appendix~\ref{app:ai}). Thus the team makes no conclusion about a decrease over time.
 
 \input{tables/rq3c}
