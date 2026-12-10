@@ -26,7 +26,7 @@ của đề môn học. Dự án không còn hạn theo tuần: nhóm làm lúc 
 
 Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](DELIVERABLES.md#1-năm-sản-phẩm-bắt-buộc).
 
-- [ ] **Báo cáo đồ án (PDF) và Model report (`02-model-report.pdf`).** Đủ bảy bước của đề cùng cấu trúc [ml-model.pdf](course/ml-model.pdf) (Learning Curves, kết quả Test, Confusion Matrix, phân tích lỗi), mọi số lấy từ kết quả đã lưu. Cần: W01, và các bảng kết quả từ E03–E09. Model report: [docs/reports/model_report](reports/model_report/README.md) (đã merge 10/12 qua [PR #167](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/167), `b27e8b8`; chưa nộp: nhóm cần duyệt Phụ lục B trước khi nộp).
+- [ ] **Báo cáo đồ án (PDF) và Model report (`02-model-report.pdf`).** Đủ bảy bước của đề cùng cấu trúc [ml-model.pdf](course/ml-model.pdf) (Learning Curves, kết quả Test, Confusion Matrix, phân tích lỗi), mọi số lấy từ kết quả đã lưu. Cần: W01, và các bảng kết quả từ E03–E09. Model report: [docs/reports/model_report](reports/model_report/README.md) (đã merge 10/12 qua [PR #167](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/167), `b27e8b8`; Huy và Minh duyệt Phụ lục B bản sửa ngày 10/12; chưa nộp).
 - [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
 - [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
 - [ ] **Slide bảo vệ (PDF và PPTX).** Cần: W02.

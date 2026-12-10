@@ -56,4 +56,4 @@ Then rename `main.pdf` to `02-model-report.pdf`. The build of 10 December 2026 w
 
 - Tables and figures contain no verbatim review text, row-level labels, `row_id` values or product keys. The error examples in Section 6.2 are de-identified and paraphrased from the E06 report.
 - C1 is significant (`p_holm = 0.0020`). C2 is not significant (`p_holm = 0.0500`). RQ3c is descriptive only. MatchGate on VietTrust-Swap (E09) is a controlled stress test, not a real-world performance estimate.
-- Appendix B states the use of AI tools. The team must review it before submission.
+- Appendix B states the use of AI tools (Claude Code, Codex, Antigravity; D-110, D-119, D-120). Huy and Minh reviewed it on 10 December 2026.

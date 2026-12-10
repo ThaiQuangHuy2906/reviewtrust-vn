@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Corrected Appendix B (Use of AI Tools) of the model report: it now states the N18 suggestions
+  (D-110), the AI-drafted second annotation pass and the meaning of its agreement values (D-119),
+  and the GPT-6.2 Sol consensus proposals (D-120). Rebuilt `02-model-report.pdf`.
 - Updated the R02, R09 and R10 rows in `docs/ROADMAP.md`, `docs/PROJECT_STATUS.md`,
   `docs/submission_checklist.md` and `reproducibility/release.md`: PR #168 merged them at `15b8bfd`
   on 2026-12-10 (issues `#140–#142` closed).
