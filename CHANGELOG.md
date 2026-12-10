@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Updated the R02, R09 and R10 rows in `docs/ROADMAP.md`, `docs/PROJECT_STATUS.md`,
+  `docs/submission_checklist.md` and `reproducibility/release.md`: PR #168 merged them at `15b8bfd`
+  on 2026-12-10 (issues `#140–#142` closed).
 - Added the English model report `docs/reports/model_report/` (`02-model-report.pdf`, D-117) on the
   data-report template. `scripts/model_report_assets.py` and
   `src/reviewtrust/evaluation/model_report.py` generate all tables, figures and number macros from

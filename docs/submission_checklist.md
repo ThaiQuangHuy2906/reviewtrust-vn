@@ -91,9 +91,9 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 - [x] R01 — bundle phát hành và `card.json` · Minh · TT (đã merge PR #166 `7b7e987`, `bundle_id = a94fecde69ca`, parity CPU `2,41e-8 <= 1e-4`, build lại từ commit có tag trước R03, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
 - [x] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT (đã merge PR #166 `7b7e987`, Playwright offline trên bundle thật và 3 ca `test_product_browser.py` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
-- [x] R02 — `/explain` và trang Mô hình · Minh · MT (xong kiểm local 10/12, chưa merge, test unit/API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
-- [x] R09 — nhập từ link sản phẩm · Minh · MT (xong kiểm local 10/12, chưa merge, mặc định tắt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`, kiểm lại `tiki.vn/robots.txt` và demo 1 sản phẩm Tiki thật `23` review, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
-- [x] R10 — `/batch` và trang Hàng loạt · Minh · MR (xong kiểm local 10/12, chưa merge, test API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
+- [x] R02 — `/explain` và trang Mô hình · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, test unit/API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
+- [x] R09 — nhập từ link sản phẩm · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, mặc định tắt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`, kiểm lại `tiki.vn/robots.txt` và demo 1 sản phẩm Tiki thật `23` review, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
+- [x] R10 — `/batch` và trang Hàng loạt · Minh · MR (xong 10/12, merge qua PR #168 tại `15b8bfd`, test API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
 - [ ] R03 — Dockerfile với bundle phát hành · Minh · TT
 - [ ] R04 — deploy Azure đúng bundle đã đánh giá · Minh · TT
 - [ ] R05 — load test · Minh · TT
