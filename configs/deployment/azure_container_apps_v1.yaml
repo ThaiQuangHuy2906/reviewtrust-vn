@@ -1,16 +1,20 @@
-version: b11_azure_container_apps_v1
-status: deployed_http_verified
+version: g5_release_1_azure_container_apps_v1
+status: deployed_release_1_verified
 decision: D-93
 provider: azure
 service: container_apps
-# Verified with Azure CLI 2.92.0; details in reproducibility/b11/azure_deployment.json.
+# Verified with Azure CLI; details in reproducibility/release/r04_azure_deployment.json and r05_load_test.json.
+release_tag: release-1
+release_commit: 4cab208899815c3597bf053b95d0fb900d2dbd28
+bundle_id: 8d0004773519
 subscription_id: cf34d9af-681d-49aa-97a2-022b0720bd89
 resource_group: rg-viettrust-demo
 region: malaysiawest
 environment_name: env-viettrust-demo
 app_name: viettrust-demo
 registry_name: viettrustminhcf34d9af
-image_digest: sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec
+image_digest: sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc
+rollback_image_digest_b11: sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec
 budget_amount: 10
 budget_currency: USD
 plan: Consumption
@@ -22,6 +26,7 @@ max_replicas: 2
 http_scaling_threshold: 2
 port: 8080
 public: true
+enable_product_import: true
 readiness_path: /readyz
 liveness_path: /healthz
 proxy_headers: false

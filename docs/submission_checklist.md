@@ -30,7 +30,7 @@ Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](D
 - [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
 - [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
 - [ ] **Slide bảo vệ (PDF và PPTX).** Cần: W02.
-- [ ] **URL ứng dụng web công khai.** Chạy đúng bundle đã đánh giá; `/readyz` trả 200. Cần: R03, R04, R05, R08.
+- [ ] **URL ứng dụng web công khai.** Chạy đúng bundle đã đánh giá; `/readyz` trả 200. Cần: R03, R04, R05, R08 (đã triển khai bản `release-1` `bundle_id = 8d0004773519` trên Azure, sẵn sàng nộp nhưng chưa nộp).
 
 ## 2. Việc còn lại theo thứ tự gate
 
@@ -94,9 +94,9 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 - [x] R02 — `/explain` và trang Mô hình · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, test unit/API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
 - [x] R09 — nhập từ link sản phẩm · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, mặc định tắt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`, kiểm lại `tiki.vn/robots.txt` và demo 1 sản phẩm Tiki thật `23` review, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
 - [x] R10 — `/batch` và trang Hàng loạt · Minh · MR (xong 10/12, merge qua PR #168 tại `15b8bfd`, test API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
-- [ ] R03 — Dockerfile với bundle phát hành · Minh · TT
-- [ ] R04 — deploy Azure đúng bundle đã đánh giá · Minh · TT
-- [ ] R05 — load test · Minh · TT
+- [x] R03 — Dockerfile với bundle phát hành · Minh · TT (xong 10/12 trên tag `release-1` `4cab208`, `bundle_id = 8d0004773519`, `190/190` tệp khớp manifest, non-root `10001`, warm-up `--network none` `14,47 s`, sửa 1 byte fail-closed, Playwright Edge local xanh, [r03_docker_checks.json](../reproducibility/release/r03_docker_checks.json))
+- [x] R04 — deploy Azure đúng bundle đã đánh giá · Minh · TT (xong 10/12, digest `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `2 vCPU / 4 GiB`, `min 0 / max 2`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`, `spendingLimit = On`, HTTP + Playwright Edge xanh, cold start từ 0 replica `26,37 s <= 120 s`, [r04_azure_deployment.json](../reproducibility/release/r04_azure_deployment.json))
+- [x] R05 — load test · Minh · TT (xong 10/12, 5 phút 2 người dùng trên Azure: `analyze p95 = 0,89 s`, `explain p95 = 1,87 s`, `product 50 p95 = 6,70 s`, `batch 200 max = 2,97 s`, peak RSS `2,70 GiB` — đạt đủ `SYSTEM_SPEC §7`, [r05_load_test.json](../reproducibility/release/r05_load_test.json))
 - [ ] R06 — quét secret và dữ liệu trên repo và image · Huy · TT
 - [ ] R07 — video demo dự phòng · Huy + Minh · TT
 - [x] W01 — báo cáo cuối · Huy + Minh · TT (xong 10/12 theo [D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01): báo cáo tiếng Anh `02-model-report.pdf`, nhóm đã duyệt)
