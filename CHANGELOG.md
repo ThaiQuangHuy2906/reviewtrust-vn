@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Updated the Model report rows in `docs/PROJECT_STATUS.md` and `docs/submission_checklist.md`:
+  PR #167 merged the report at `b27e8b8` on 2026-12-10. Submission is still open (Appendix B
+  review, W01 `#148`, W04 `#151`).
 - Added the English model report `docs/reports/model_report/` (`02-model-report.pdf`, D-117) on the
   data-report template. `scripts/model_report_assets.py` and
   `src/reviewtrust/evaluation/model_report.py` generate all tables, figures and number macros from
