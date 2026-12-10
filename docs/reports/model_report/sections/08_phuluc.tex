@@ -18,6 +18,14 @@ The single Test event ran on commit \code{70ff9b5} with the frozen models. The T
 \section{Use of AI Tools}
 \label{app:ai}
 
-The team used an AI coding assistant (Claude Code) to help write the code that generates the tables and figures, and to draft the text of this report. All numbers are generated automatically from the team's result files. The AI tool did not create them. The team is responsible for checking the content and the conclusions before submission.
+AI coding agents (Claude Code, Codex and Antigravity) helped write the project code, including the scripts that generate the tables, figures and number macros of this report, and helped draft the text of this report. No result number is typed by hand: the scripts read the saved result files in \code{reproducibility/metrics/}, and an automated test regenerates the outputs and compares them with the committed files. The team is responsible for the content and the conclusions.
 
-The team labels of VietTrust-Eval, VietTrust-Live and VietTrust-Anchor used in Section~\ref{sec:system} also had AI support. For items where the two annotators disagreed, a large language model proposed a consensus label. Both team members reviewed these proposals before the labels were locked. The agreement between the two annotators was computed before this consensus step.
+AI also supported three data steps. The project decision log (\code{reproducibility/decisions.md}, D-110, D-119 and D-120) records each step.
+
+\begin{enumerate}
+  \item \textbf{Robustness spot check.} A coding agent proposed an answer for each of the 200 spot-check items of the text transforms. One team member checked each pair of original and transformed reviews and gave the final answer.
+  \item \textbf{Second annotation pass.} For the VietTrust-Eval test subset, VietTrust-Live and VietTrust-Anchor (1,318 items), a local language model (Qwen2.5 7B through Ollama, with no cloud access) produced draft labels for the second annotator. The second annotator reviewed all items. The first annotator labeled each item independently and locked the labels before seeing the second pass. Thus the agreement values measure agreement between an independent pass and an AI-assisted, human-reviewed pass. This differs from the blind-annotation protocol of the data specification. The VietTrust-Eval development labels had no AI support.
+  \item \textbf{Consensus labels.} For the 570 items where the two passes disagreed, a large language model (GPT-6.2 Sol) proposed a final label: the first pass for 390 items, the second pass for 44 items and a corrected label for 136 items. Both team members looked over the proposals and accepted the full set. The record is a joint confirmation, not a decision for each item.
+\end{enumerate}
+
+The team labels of Section~\ref{sec:system}, including the RQ3c labels, come from this process. Part of the measured annotator shift can therefore come from the AI support.
