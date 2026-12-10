@@ -8,7 +8,8 @@ ENV PYTHONPATH=/app/src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
     HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
     OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \
-    VIETTRUST_BUNDLE=/app/models/runtime PORT=8080
+    VIETTRUST_BUNDLE=/app/models/runtime VIETTRUST_BUNDLE_MODE=release \
+    VIETTRUST_ENABLE_PRODUCT_IMPORT=0 PORT=8080
 COPY requirements-serving.lock Dockerfile .dockerignore ./
 RUN python -m pip install --no-cache-dir --only-binary=:all: setuptools==84.2.1 wheel==0.48.0 \
     && python -m pip install --no-cache-dir --no-build-isolation -r requirements-serving.lock \
@@ -16,8 +17,7 @@ RUN python -m pip install --no-cache-dir --only-binary=:all: setuptools==84.2.1 
 COPY src/ ./src/
 COPY configs/ ./configs/
 COPY web/ ./web/
-COPY models/runtime/ ./models/runtime/
-COPY models/vncorenlp/ ./models/vncorenlp/
+COPY models/ ./models/
 COPY runtime-manifest.json ./runtime-manifest.json
 USER 10001:10001
 # Verify staged bytes at build time as well as model/resource checks at readiness.
