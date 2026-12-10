@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Completed R03, R04, and R05 on the tagged `release-1` commit (`4cab208`, PR #175). All 61 frozen G2a and G2 entries stayed unchanged:
+  - Rebuilt the deterministic M4 + I2 release bundle (`bundle_id` `8d0004773519`) and built the `linux/amd64` image `viettrust:release-1`.
+  - Verified the local 2 vCPU / 4 GiB container: 190/190 manifest files, UID/GID `10001`, clean `pip check`, 14.47 s offline warm-up, fail-closed tamper refusal, HTTP 200 checks, and Playwright Edge checks (`reproducibility/release/r03_docker_checks.json`).
+  - Pushed `viettrust:release-1` to the private ACR (`adminUserEnabled = false`). Updated Azure Container App `viettrust-demo` by digest `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc` with `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`, `spendingLimit = On`, `log_destination = null`, 2 vCPU, 4 GiB RAM, and scale 0 to 2.
+  - Verified cloud HTTP smoke, Playwright Edge checks, and zero-replica cold start (26.37 s <= 120 s) on the Azure URL (`reproducibility/release/r04_azure_deployment.json`).
+  - Ran the 5-minute, 2-user load test (`scripts/load_test.py`) on Azure with authored text only. Every endpoint met `SYSTEM_SPEC §7`: `analyze` p95 0.8903 s, `explain` p95 1.8655 s, `product/analyze` (50 reviews) p95 6.7032 s, `batch` (200 rows) max 2.9692 s, and local container cgroup peak memory 2.7049 GiB (`reproducibility/release/r05_load_test.json`).
+  - Updated `reproducibility/release.md`, `reproducibility/README.md`, `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md`, `docs/submission_checklist.md`, `docs/WEB_DEPLOYMENT_VI.md`, and `configs/deployment/azure_container_apps_v1.yaml`. R06, R07, and W02–W04 remain open.
 - Added D-123: the team writes no Vietnamese final report; the reviewed English model report
   `02-model-report.pdf` covers W01 (#148). Updated `docs/ROADMAP.md`, `docs/DELIVERABLES.md` (§1, §4 kept as
   history), `docs/IMPLEMENTATION_PLAN.md`, `docs/submission_checklist.md` and `docs/PROJECT_STATUS.md`.

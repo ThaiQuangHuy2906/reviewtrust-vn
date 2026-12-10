@@ -1,0 +1,161 @@
+{
+  "version": "r04_azure_deployment_v1",
+  "recorded_at_utc": "2026-12-10T14:31:38.717032+00:00",
+  "release_tag": "release-1",
+  "release_commit": "4cab208899815c3597bf053b95d0fb900d2dbd28",
+  "bundle_id": "8d0004773519",
+  "model_id": "M4",
+  "insight_model_id": "I2",
+  "stage": "release_bundle_verified_g4",
+  "subscription": {
+    "name": "Azure for Students",
+    "id": "cf34d9af-681d-49aa-97a2-022b0720bd89",
+    "quotaId": "AzureForStudents_2018-01-01",
+    "spendingLimit": "On",
+    "state": "Enabled"
+  },
+  "resource_group": "rg-viettrust-demo",
+  "region": "malaysiawest",
+  "environment": {
+    "name": "env-viettrust-demo",
+    "provisioningState": "Succeeded",
+    "appLogsConfiguration_destination": null,
+    "logAnalyticsConfiguration": null
+  },
+  "registry": {
+    "name": "viettrustminhcf34d9af",
+    "loginServer": "viettrustminhcf34d9af.azurecr.io",
+    "sku": "Basic",
+    "adminUserEnabled": false,
+    "pull_identity": "/subscriptions/cf34d9af-681d-49aa-97a2-022b0720bd89/resourceGroups/rg-viettrust-demo/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-viettrust-pull"
+  },
+  "budget": {
+    "name": "viettrust-demo-monthly",
+    "amount_usd": 10.0,
+    "timeGrain": "Monthly",
+    "current_spend_usd_at_deploy": 1.5410623284
+  },
+  "deployment": {
+    "app_name": "viettrust-demo",
+    "revision": "viettrust-demo--latest",
+    "provisioningState": "Succeeded",
+    "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+    "image_tag_pushed": "viettrustminhcf34d9af.azurecr.io/viettrust:release-1",
+    "image_pinned_by_digest": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc",
+    "registry_digest": "sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc",
+    "matches_local_verified_image": true,
+    "rollback_image_b11_digest": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec",
+    "resources": {
+      "cpu": 2,
+      "memory": "4Gi",
+      "ephemeralStorage": "8Gi"
+    },
+    "scale": {
+      "minReplicas": 0,
+      "maxReplicas": 2,
+      "http_concurrentRequests": 2
+    },
+    "env": {
+      "PORT": "8080",
+      "VIETTRUST_ENABLE_PRODUCT_IMPORT": "1"
+    },
+    "probes": {
+      "startup": {
+        "path": "/readyz",
+        "port": 8080,
+        "periodSeconds": 10,
+        "timeoutSeconds": 3,
+        "failureThreshold": 12
+      },
+      "readiness": {
+        "path": "/readyz",
+        "port": 8080,
+        "periodSeconds": 5,
+        "timeoutSeconds": 3,
+        "failureThreshold": 3
+      },
+      "liveness": {
+        "path": "/healthz",
+        "port": 8080,
+        "periodSeconds": 30,
+        "timeoutSeconds": 3,
+        "failureThreshold": 3
+      }
+    }
+  },
+  "cold_start_from_zero_replicas": {
+    "zero_replicas_confirmed_utc": "2026-12-10T14:31:12.345480+00:00",
+    "response_received_utc": "2026-12-10T14:31:38.717032+00:00",
+    "http_status": 200,
+    "cold_start_seconds": 26.371256,
+    "within_120s_budget": true,
+    "bundle_id": "8d0004773519",
+    "replicas_after": 1,
+    "scope": "Single external HTTPS GET /readyz after control plane reported 0 replicas (ScaledToZero); includes Azure platform activation, container startup, hash verification, PhoBERT/I2/VnCoreNLP warm-up, and network round-trip."
+  },
+  "http_smoke": {
+    "recorded_at_utc": "2026-12-10T14:19:19.745200+00:00",
+    "healthz": 200,
+    "readyz": 200,
+    "readyz_bundle_id": "8d0004773519",
+    "model_bundle_id": "8d0004773519",
+    "capabilities_product_import": true,
+    "pages": {
+      "/": 200,
+      "/review.html": 200,
+      "/batch.html": 200,
+      "/model.html": 200,
+      "/about.html": 200,
+      "/docs": 200
+    },
+    "analyze_authored": {
+      "status": 200,
+      "latency_ms": 106.59,
+      "bundle_id": "8d0004773519"
+    },
+    "explain_authored": {
+      "status": 200,
+      "latency_ms": 288.67,
+      "explanation_status": "complete"
+    },
+    "product_analyze_8_authored": {
+      "status": 200,
+      "latency_ms": 1191.43,
+      "submitted": 8,
+      "valid": 8
+    },
+    "batch_10_csv_authored": {
+      "status": 200,
+      "latency_ms": 215.75,
+      "rows": 10,
+      "formula_prefix_verified": true
+    },
+    "product_import_enabled_validation": {
+      "non_tiki_status": 400,
+      "error_code": "UNSUPPORTED_URL"
+    },
+    "product_import_live_tiki_diagnostic": {
+      "azure_malaysiawest_status": 502,
+      "azure_malaysiawest_error_code": "LOOKUP_FAILED",
+      "azure_malaysiawest_latency_ms": 890.6,
+      "same_image_local_docker_status": 200,
+      "same_image_local_docker_reviews_count": 23,
+      "same_image_local_docker_category": "Điện Thoai - Máy Tính",
+      "note": "Same release-1 Docker image imports live Tiki reviews cleanly from a local Vietnam IP, while Tiki upstream rejects egress from Azure Malaysia West datacenter IPs (502 LOOKUP_FAILED). Flag kept at 1 on Azure per user decision; no WAF bypass applied."
+    }
+  },
+  "playwright_edge_cloud": {
+    "browser": "msedge-headless",
+    "dashboard_footer_bundle_match": true,
+    "dashboard_import_panel_visible": true,
+    "model_page_bundle_id_shown": true,
+    "model_page_confusion_matrix_rows": 4,
+    "review_page_status_bundle_match": true,
+    "batch_page_status_bundle_match": true,
+    "about_page_loaded": true,
+    "page_errors": [],
+    "non_favicon_4xx_responses": []
+  },
+  "predictions_saved": false,
+  "corpus_used": false
+}

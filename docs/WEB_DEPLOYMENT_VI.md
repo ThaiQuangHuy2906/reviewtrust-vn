@@ -1,10 +1,41 @@
-# Chạy web B05 và chuẩn bị Azure B11
+# Triển khai web và Azure Container Apps (B11 và phát hành G5 `release-1`)
+
+**Cập nhật phát hành G5 (`release-1`, 10/12/2026) — Phụ trách:** Minh (SV2).
+URL công khai hiện đang chạy bản phát hành **M4 + I2** từ tag `release-1` (`4cab2088`, `bundle_id = 8d0004773519`, digest cố định `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`): [Mở VietTrust trên Azure](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/).
+Xem bằng chứng R03–R05 đầy đủ tại [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1).
+
+### Lệnh phát hành G5 (`release-1`, `M4 + I2`)
+
+```powershell
+# 1. Build bundle phát hành từ commit sạch có tag release-1
+.venv\Scripts\python.exe -X utf8 scripts/build_bundle.py --out models/bundles/release-1 `
+  --tokenizer-snapshot artifacts/n15_docker_20261208/hub/models--vinai--phobert-base/snapshots/01daacda68afe13d83023d16ec647239e344a1e6
+
+# 2. Đóng gói context riêng tư chế độ release và build Docker linux/amd64
+.venv\Scripts\python.exe -X utf8 -I scripts/prepare_container.py --mode release `
+  --bundle models/bundles/release-1 --output build/r03-release-1
+docker build --platform linux/amd64 -t viettrust:release-1 build/r03-release-1
+
+# 3. Chạy thử local đúng tài nguyên Azure (mặc định tắt import Tiki; truyền -e VIETTRUST_ENABLE_PRODUCT_IMPORT=1 để bật)
+docker run --rm --name viettrust-release-1 --cpus=2 --memory=4g -p 127.0.0.1:8080:8080 viettrust:release-1
+
+# 4. Đẩy ACR và chạy load test 5 phút (R05) trên URL công khai
+az acr login --name viettrustminhcf34d9af
+docker tag viettrust:release-1 viettrustminhcf34d9af.azurecr.io/viettrust:release-1
+docker push viettrustminhcf34d9af.azurecr.io/viettrust:release-1
+.venv\Scripts\python.exe -X utf8 scripts/load_test.py https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io --duration 300 --users 2
+```
+
+*Lưu ý nhập link Tiki trên Azure:* trên vùng `malaysiawest`, Tiki trả `502 LOOKUP_FAILED` cho dải IP cloud Azure (`890,6 ms`), trong khi cùng image `viettrust:release-1` chạy local (IP Việt Nam) nhập thành công `23` review. Khi demo tính năng nhập link Tiki thật, chạy container local với `-e VIETTRUST_ENABLE_PRODUCT_IMPORT=1`.
+
+*Rollback:* giữ digest ảnh B11 trước đó (`sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec`) trong ACR; khi cần hoàn nguyên, PATCH container app `viettrust-demo` về digest cũ và đặt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`.
+
+---
+
+## Hồ sơ lịch sử B05/B11 (14/11/2026 — bản thử M1)
 
 **Ngày:** 14/11/2026 · **Phụ trách:** Minh (SV2).
-Phạm vi hiện hành theo [D-92](../reproducibility/decisions.md#d-92--serve-the-b05-review-pages-and-prepare-the-b11-trial-container).
-[Hồ sơ smoke](../reproducibility/release.md) phân biệt local, browser, Docker và cloud.
-Theo [D-93](../reproducibility/decisions.md#d-93--select-azure-for-the-project-demo), Minh chọn Azure Container Apps thay Cloud Run.
-Đây là bản thử M1, không phải nghiệm thu G1 hoặc phát hành G5.
+Phạm vi lịch sử theo [D-92](../reproducibility/decisions.md#d-92--serve-the-b05-review-pages-and-prepare-the-b11-trial-container) và [D-93](../reproducibility/decisions.md#d-93--select-azure-for-the-project-demo). Phần bên dưới giữ quy trình vận hành ban đầu của bản thử M1 để đối chiếu.
 
 ## 1. Mở hai trang local
 

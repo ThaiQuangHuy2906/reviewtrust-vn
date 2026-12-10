@@ -1,5 +1,38 @@
 # Hồ sơ chuẩn bị phát hành
 
+## Phát hành G5 — R03, R04 và R05 (`release-1`)
+
+Ngày 10/12/2026, Minh hoàn tất **R03** (`#143`), **R04** (`#144`) và **R05** (`#145`) trên nền mã sạch có annotated tag `release-1` (`4cab208899815c3597bf053b95d0fb900d2dbd28`, sau [PR #175](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/175)), giữ nguyên toàn bộ 61 mục đóng băng G2a/G2 (`59` tệp duy nhất, `0` sai khác). Không chạy lại sự kiện Test G4 và không sửa bất kỳ tệp nào trong `reproducibility/metrics/`.
+
+### Tổng hợp R03 (Docker `M4 + I2`) và R04 (Azure Container Apps)
+
+| Hạng mục | Bằng chứng thực đo |
+|---|---|
+| Tag / Commit phát hành | Annotated tag `release-1` → `4cab208899815c3597bf053b95d0fb900d2dbd28` |
+| Bundle phát hành (`M4 + I2`) | Build hai lần độc lập bằng `scripts/build_bundle.py --out models/bundles/release-1` khớp từng byte `manifest.json` (`SHA-256`: `8d000477351912ff0c798bc33a7358572d1d1510c08874be238cad2d06d8d5b8`, **`bundle_id = 8d0004773519`**, `stage = release_bundle_verified_g4`). Dùng cùng bộ trọng số E01 `M4` (`b0a32525...`), nhiệt độ E02 (`T = 1,2120311692266492`) và N13 `I2` s42 (`90e26e5e...`) đã kiểm parity `2,41e-8 <= 1e-4` ở R01 (`a94fecde69ca`); gói handoff zip riêng tư không còn trên máy local nên lượt chạy lại từ tag kiểm bằng bộ kiểm container/API/Playwright offline tự viết. |
+| Image Docker (`linux/amd64`) | `viettrust:release-1`, base `python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e3b39`, `4.781.042.040` byte giải nén, Docker Engine `29.9.3|linux`. Danh sách `/app` khớp tuyệt đối `190/190` tệp với `runtime-manifest.json` (`0` tệp thừa/thiếu, `0` tệp cấm), `uid=10001(viettrust) gid=10001(viettrust)`, `pip check` trả `No broken requirements found.`, `--verify-only` mã `0`, `VIETTRUST_BUNDLE_MODE=release`, mặc định `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`. |
+| Kiểm container local (`2 CPU / 4 GiB`) | [r03_docker_checks.json](release/r03_docker_checks.json): warm-up **không mạng** (`--network none`) đạt `/readyz = 200` sau **`14,466 giây`** (`<= 120 giây`); khởi động local loopback **`13,192 giây`**; bản sao `card.json` sửa 1 byte fail-closed (`--verify-only` mã `1`, container thoát mã `1`, không fallback); đủ 6 trang + 5 nhóm API trả `200` (`/product/import` trả `404` khi cờ mặc định `0`; `batch` 200 dòng giữ tiền tố `'` chống công thức); Playwright Edge headless xanh (`0` page error, chân trang khớp `8d0004773519`). |
+| Registry & Digest cố định | ACR Basic riêng tư `viettrustminhcf34d9af.azurecr.io` (`adminUserEnabled = false`, managed identity `id-viettrust-pull` chỉ có `AcrPull`). Ảnh đẩy lên `viettrustminhcf34d9af.azurecr.io/viettrust:release-1` có immutable digest **`sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`**, trùng khớp từng byte với image đã kiểm local. |
+| Đích Azure Container Apps | [r04_azure_deployment.json](release/r04_azure_deployment.json): `Azure for Students` (`Enabled`, `spendingLimit = On`), RG `rg-viettrust-demo`, vùng `malaysiawest`, môi trường `env-viettrust-demo` (`appLogsConfiguration.destination = null`, không tạo Log Analytics workspace), budget `viettrust-demo-monthly` (`10 USD/tháng`, đã dùng `1,54 USD` tại lúc deploy), app `viettrust-demo` (revision `viettrust-demo--latest`, `2 vCPU`, `4 GiB RAM`, `minReplicas = 0`, `maxReplicas = 2`, cổng `8080`, `Startup`/`Readiness` `/readyz`, `Liveness` `/healthz`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1` theo xác nhận D10). |
+| URL công khai & Smoke cloud | [https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io). HTTP smoke qua đủ `/healthz`, `/readyz` (`8d0004773519`), `/api/v1/model` (`capabilities.product_import = true`), `/api/v1/analyze` (`106,59 ms`), `/api/v1/explain` (`288,67 ms`, `complete`), `/api/v1/product/analyze` (8 review, `1.191,43 ms`), `/api/v1/batch` (10 dòng CSV có tiền tố `'`, `215,75 ms`), `/api/v1/product/import` (URL ngoài Tiki trả `400 UNSUPPORTED_URL`) và 6 trang web/docs. Playwright Edge trên URL Azure xác nhận chân trang `8d0004773519`, `#import-panel` hiển thị, `/model.html` có ma trận nhầm lẫn 4×4, `0` page error. *Giới hạn thực tế ghi nhận:* với cùng một sản phẩm Tiki đang hoạt động, container `viettrust:release-1` trên máy local (IP Việt Nam) nhập thành công `23` review (`Điện Thoai - Máy Tính`), nhưng cùng image đó khi gọi từ Azure Malaysia West nhận `502 LOOKUP_FAILED` (`890,6 ms`) do phía Tiki từ chối dải IP cloud ngoài Việt Nam; nhóm giữ cờ `= 1` trên Azure theo quyết định chủ động và không lách chặn upstream. |
+| Cold start từ 0 replica (Azure) | Control plane xác nhận `replicas = 0` (`ScaledToZero`) lúc `2026-12-10T14:31:12Z`; một yêu cầu `GET /readyz` ngoài mạng trả HTTP `200` (`bundle_id = 8d0004773519`, `replicas_after = 1`) sau **`26,371 giây`** (`<= 120 giây`). Số đo gồm thời gian kích hoạt nền tảng Azure, tải/khởi động container, kiểm hash, warm-up M4/I2/VnCoreNLP và vòng mạng. |
+| Rollback (SYSTEM_SPEC §9.3) | Digest ảnh B11 trước đó được giữ trong ACR: `viettrustminhcf34d9af.azurecr.io/viettrust@sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec`. Khi cần rollback, PATCH trường `properties.template.containers[0].image` của `viettrust-demo` về digest cũ và đặt lại `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`. |
+
+### Kết quả Load Test 5 phút, 2 người dùng đồng thời (R05)
+
+Chạy bằng `scripts/load_test.py` trực tiếp lên URL Azure công khai (`2026-12-10T14:19:56Z` – `14:24:58Z`, thời lượng `301,703 giây`, `2` người dùng đồng thời, chỉ dùng văn bản tự viết, không lưu dự đoán). Tổng `125` yêu cầu: **`102` HTTP 200**, **`23` HTTP 429** (từ hàng đợi có giới hạn của `InferenceGate` một worker và direct-peer rate limit khi 2 luồng cùng IP chồng lấn tác vụ nặng), **`0` lỗi 5xx/timeout**; thông lượng tổng `0,4143 req/s` (`0,3381 req/s` HTTP 200). Chi tiết tại [r05_load_test.json](release/r05_load_test.json):
+
+| Hạng mục đo | Yêu cầu (200 / 429) | p50 | p95 | Max | Ngân sách `SYSTEM_SPEC §7` | Kết quả |
+|---|---:|---:|---:|---:|---:|---|
+| `POST /api/v1/analyze` (M4) | 89 (71 / 18) | `0,1170 s` | **`0,8903 s`** | `1,7446 s` | `p95 <= 1,5 s` | **Đạt** |
+| `POST /api/v1/explain` (≤ 128 từ) | 19 (16 / 3) | `0,4535 s` | **`1,8655 s`** | `2,4375 s` | `p95 <= 10 s` | **Đạt** |
+| `POST /api/v1/product/analyze` (50 review, M4 + I2) | 15 (14 / 1) | `6,3789 s` | **`6,7032 s`** | `6,7637 s` | `p95 <= 20 s` | **Đạt** |
+| `POST /api/v1/batch` (200 dòng, M4) | 2 (1 / 1) | `2,9692 s` | `2,9692 s` | **`2,9692 s`** | `<= 60 s` | **Đạt** |
+| Cold start Azure (từ 0 replica → `/readyz` 200) | 1 (1 / 0) | — | — | **`26,371 s`** | `<= 120 s` | **Đạt** |
+| Peak memory / RSS (`2 vCPU / 4 GiB`) | Container Linux cùng digest dưới tải 2 người dùng `load_test.py` (60 giây) | — | — | **`2,7049 GiB`** (`cgroup v2 memory.peak`, `2.769,84 MiB`; tổng `VmHWM` = `2,1221 GiB`) | `<= 3,6 GiB` | **Đạt** |
+
+*Ghi chú về RAM trên Azure:* Azure Monitor không xuất chuỗi `WorkingSetBytes` / `MemoryPercentage` trên môi trường `env-viettrust-demo` (`appLogsConfiguration.destination = null`); `RestartCount` giữ nguyên `0` và không có lỗi `5xx`/OOM suốt lượt chạy 5 phút. Số peak RSS `2,7049 GiB` đo trực tiếp từ `cgroup v2 memory.peak` của container Linux `linux/amd64` cùng digest (`2 vCPU / 4 GiB`) dưới cùng tải 2 người dùng `scripts/load_test.py`.
+
 ## Chuẩn bị R02, R09 và R10
 
 Ngày 10/12/2026, Minh triển khai và kiểm chứng local trọn vẹn R02 (`#140`), R09 (`#141`) và R10 (`#142`) trên nhánh `feature/g5-explain-import-batch` (tách từ `main` sạch tại `7b7e987`, sau PR #166 đã merge R01/R08), giữ nguyên toàn bộ 61 mục đóng băng G2a/G2 (`59` tệp duy nhất, `0` sai khác).

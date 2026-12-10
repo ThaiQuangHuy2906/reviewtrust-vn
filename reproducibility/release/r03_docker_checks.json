@@ -1,0 +1,130 @@
+{
+  "version": "r03_docker_checks_v1",
+  "recorded_at_utc": "2026-12-10T14:12:38.052942+00:00",
+  "release_tag": "release-1",
+  "release_commit": "4cab208899815c3597bf053b95d0fb900d2dbd28",
+  "bundle": {
+    "bundle_id": "8d0004773519",
+    "manifest_sha256": "8d000477351912ff0c798bc33a7358572d1d1510c08874be238cad2d06d8d5b8",
+    "stage": "release_bundle_verified_g4",
+    "model_id": "M4",
+    "insight_model_id": "I2",
+    "deterministic_rebuild_byte_identical": true,
+    "cpu_parity_provenance": {
+      "same_weights_and_calibration_sha256_verified_on_r01": true,
+      "r01_bundle_id": "a94fecde69ca",
+      "r01_m4_max_abs_diff": 2.41e-08,
+      "r01_handoff_zip_present_on_machine_for_release_1_rerun": false,
+      "note": "Exact same E01 M4 (b0a32525...), E02 T (1.2120311692266492), and N13 I2 s42 (90e26e5e...) weights; manifest hash changed only because card.json records tagged commit 4cab2088."
+    }
+  },
+  "image": {
+    "tag": "viettrust:release-1",
+    "base_image_pinned": "python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e3b39",
+    "local_image_id": "sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc",
+    "unpacked_size_bytes": 4781042040,
+    "architecture": "amd64",
+    "os": "linux",
+    "docker_engine": "29.9.3|linux",
+    "staged_files_count": 189,
+    "app_files_expected_with_manifest": 190,
+    "app_files_actual": 190,
+    "extra_files": [],
+    "missing_files": [],
+    "forbidden_files_found": [],
+    "uid": 10001,
+    "gid": 10001,
+    "id_output": "uid=10001(viettrust) gid=10001(viettrust) groups=10001(viettrust)",
+    "bundle_mode_env": "release",
+    "import_flag_default_env": "0",
+    "verify_only_exit_code": 0,
+    "pip_check_exit_code": 0,
+    "pip_check_output": "No broken requirements found."
+  },
+  "offline_warmup": {
+    "network_mode": "none",
+    "cpus": 2,
+    "memory_limit": "4g",
+    "readyz_seconds": 14.466,
+    "within_120s_budget": true,
+    "container_id_output": "uid=10001(viettrust) gid=10001(viettrust) groups=10001(viettrust)"
+  },
+  "tampered_bundle_negative_test": {
+    "tampered_target": "/app/models/runtime/card.json (1 byte modified, mounted read-only)",
+    "verify_only_exit_code": 1,
+    "runtime_container_state": "exited|1",
+    "failed_closed": true,
+    "fallback_occurred": false
+  },
+  "local_runtime_checks": {
+    "cpus": 2,
+    "memory_limit": "4g",
+    "startup_to_readyz_seconds": 13.192,
+    "readyz_bundle_id": "8d0004773519",
+    "model_bundle_id": "8d0004773519",
+    "capabilities_product_import_default": false,
+    "pages": {
+      "/": 200,
+      "/review.html": 200,
+      "/batch.html": 200,
+      "/model.html": 200,
+      "/about.html": 200,
+      "/docs": 200
+    },
+    "endpoints": {
+      "healthz": 200,
+      "readyz": 200,
+      "model": 200,
+      "product_import_disabled": 404,
+      "analyze_authored": {
+        "status": 200,
+        "latency_ms": 66.29,
+        "inference_mode": "review_only",
+        "bundle_id": "8d0004773519"
+      },
+      "explain_authored": {
+        "status": 200,
+        "latency_ms": 364.7,
+        "explanation_status": "complete"
+      },
+      "product_analyze_50_authored": {
+        "status": 200,
+        "latency_ms": 10541.32,
+        "submitted_reviews": 50,
+        "valid_reviews": 50,
+        "strength_claims": 7,
+        "weakness_claims": 3
+      },
+      "batch_200_csv_authored": {
+        "status": 200,
+        "latency_ms": 4053.53,
+        "rows": 200,
+        "formula_prefix_verified": true
+      }
+    },
+    "playwright_edge": {
+      "browser": "msedge-headless",
+      "dashboard_footer_bundle_match": true,
+      "dashboard_report_visible": true,
+      "dashboard_import_panel_hidden_by_default": true,
+      "review_result_and_explain_visible": true,
+      "batch_results_rendered_rows": 2,
+      "model_page_bundle_id_shown": true,
+      "model_page_confusion_matrix_rows": 4,
+      "about_page_loaded": true,
+      "page_errors": [],
+      "non_favicon_4xx_responses": []
+    },
+    "memory_after_50_review_and_200_batch": {
+      "cgroup_v2_peak_bytes": 1364340736,
+      "cgroup_v2_peak_mib": 1301.14,
+      "cgroup_v2_peak_gib": 1.2706,
+      "proc_sum_vmhwm_kib": 2228984,
+      "proc_sum_vmhwm_gib": 2.1257,
+      "docker_stats_snapshot": "836.8MiB / 4GiB (20.43%)",
+      "within_3_6_gib_budget": true
+    }
+  },
+  "predictions_saved": false,
+  "corpus_used": false
+}
