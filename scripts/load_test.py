@@ -142,12 +142,14 @@ async def run_load_test(
     duration_seconds: int = 300,
     users: int = 2,
     respect_rate_limits: bool = True,
+    endpoints: tuple[str, ...] = ("analyze", "explain", "product_50", "batch_200"),
 ) -> dict[str, Any]:
-    """Run a 2-user, 5-minute scripted load test across all warm serving endpoints."""
-    stats: dict[str, EndpointStats] = {
-        name: EndpointStats([], Counter())
-        for name in ("analyze", "explain", "product_50", "batch_200")
-    }
+    """Run a 2-user, 5-minute scripted load test across selected warm serving endpoints."""
+    valid_order = ("batch_200", "product_50", "explain", "analyze")
+    selected = tuple(ep for ep in valid_order if ep in set(endpoints))
+    if not selected:
+        raise ValueError("At least one valid endpoint must be selected.")
+    stats: dict[str, EndpointStats] = {name: EndpointStats([], Counter()) for name in selected}
     started_utc = datetime.now(UTC).isoformat()
 
     # Minimum spacing per endpoint across the shared peer IP to measure clean inference
@@ -178,12 +180,12 @@ async def run_load_test(
                     return None
                 if not respect_rate_limits:
                     nonlocal counter
-                    choice = ("analyze", "analyze", "analyze", "explain", "product_50")[counter % 5]
+                    choice = selected[counter % len(selected)]
                     counter += 1
                     return choice
                 # Prefer heavier endpoints whenever their rate-limit slot is open so we get
-                # multi-sample warm p50/p95 for all four budgets within the 5-minute window.
-                for candidate in ("batch_200", "product_50", "explain", "analyze"):
+                # multi-sample warm p50/p95 for all selected budgets within the window.
+                for candidate in selected:
                     if now >= next_allowed[candidate]:
                         next_allowed[candidate] = now + min_spacing[candidate]
                         return candidate
@@ -249,15 +251,22 @@ def main() -> None:
     parser.add_argument("url", help="Base URL of the deployed service, e.g. https://...")
     parser.add_argument("--duration", type=int, default=300, help="Test duration in seconds (default 300).")
     parser.add_argument("--users", type=int, default=2, help="Concurrent users (default 2).")
+    parser.add_argument(
+        "--endpoints",
+        default="analyze,explain,product_50,batch_200",
+        help="Comma-separated endpoint subset from analyze,explain,product_50,batch_200.",
+    )
     parser.add_argument("--ignore-rate-limits", action="store_true", help="Do not pace calls to peer rate limits.")
     parser.add_argument("--output", type=Path, help="Optional JSON output path for aggregate results.")
     args = parser.parse_args()
+    selected_endpoints = tuple(part.strip() for part in args.endpoints.split(",") if part.strip())
     result = asyncio.run(
         run_load_test(
             args.url,
             duration_seconds=args.duration,
             users=args.users,
             respect_rate_limits=not args.ignore_rate_limits,
+            endpoints=selected_endpoints,
         )
     )
     rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
