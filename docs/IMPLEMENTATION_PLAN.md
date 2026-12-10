@@ -1015,7 +1015,7 @@ Làm đúng **quy trình đóng gói và triển khai** ở mục 6.4.
 
 #### W01 · Báo cáo cuối · SV1 + SV2 · TT
 
-Theo dàn ý [DELIVERABLES §4](DELIVERABLES.md#4-dàn-ý-báo-cáo-cuối-kỳ), dùng lại mẫu LaTeX trong `docs/proposal/`. Mọi bảng sinh từ `reproducibility/metrics/` bằng script, không gõ tay số. Trả lời đủ RQ1–RQ5, kể cả câu trả lời "không". Phụ lục khai báo công cụ AI.
+**Xong 10/12/2026 ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)).** Nhóm không viết báo cáo tiếng Việt theo dàn ý [DELIVERABLES §4](DELIVERABLES.md#4-dàn-ý-báo-cáo-cuối-kỳ). Báo cáo tiếng Anh [`02-model-report.pdf`](reports/model_report/README.md) đáp ứng W01. Quy tắc cũ của W01 được giữ làm hồ sơ: mọi bảng sinh từ `reproducibility/metrics/` bằng script, không gõ tay số. Trả lời đủ RQ1–RQ5, kể cả câu trả lời "không". Phụ lục khai báo công cụ AI.
 
 #### W02 · Slide · SV1 + SV2 · TT
 

@@ -11,7 +11,7 @@ Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.
 
 | # | Sản phẩm | Định dạng | Nội dung tối thiểu | Kiểm tra trước khi nộp |
 |---|---|---|---|---|
-| 1 | Báo cáo đồ án | PDF | Đủ 7 bước theo §4, trích dẫn đầy đủ | Mọi bảng/hình có nguồn là run ID; không có số "TBD" |
+| 1 | Báo cáo đồ án | PDF | Báo cáo tiếng Anh `02-model-report.pdf` theo đề `docs/course/ml-model.pdf` ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)), trích dẫn đầy đủ | Mọi bảng/hình có nguồn là run ID; không có số "TBD" |
 | 2 | Mã nguồn | ZIP | `src/`, `web/`, `configs/`, `notebooks/`, `scripts/`, `tests/`, `docs/annotation/`, `Dockerfile`, README hướng dẫn chạy | Không chứa dữ liệu thô, nhãn VietTrust-Eval, trọng số, token; `pytest` chạy được trên máy sạch |
 | 3 | Mô hình đã huấn luyện | Bundle `safetensors` + `manifest.json` | Đúng bundle đã đánh giá ở Test (ReviewGuard seed 42, ReviewInsight runtime, `aggregation.json`) | SHA-256 khớp `card.json`; gửi qua kênh riêng (Kaggle dataset riêng tư hoặc Drive giới hạn quyền) vì dữ liệu chỉ dùng cho nghiên cứu |
 | 4 | Slide bảo vệ | PDF và PPTX | Theo §5 | Có số liệu thật, có ảnh chụp ứng dụng đã che thông tin cá nhân |
@@ -46,6 +46,8 @@ hạn đề cương hoặc gợi ý độ dài báo cáo cuối kỳ. Có artifa
 **Phạm vi nội bộ mốc G2 (đã đóng băng trong `reproducibility/freeze.md`):** bảng vòng chọn xương sống (ba xương sống × learning rate) và `B*`, bảng loss study, M4/M5 trên `cv3_row` và `gcv3_product` với 3 seed, đối chứng mô tả xáo, quyết định runtime N10 (D-116: dùng M4 + I2, không promote M5), I2 trên UIT Dev, chế độ MatchGate `display_only` (G2a), trang Phân tích sản phẩm bản đầu và bản ghi hai tag đóng băng (`insight-freeze`, `design-freeze`).
 
 ## 4. Dàn ý báo cáo cuối kỳ
+
+**Không còn áp dụng ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)).** Nhóm không viết báo cáo tiếng Việt này. Báo cáo tiếng Anh `02-model-report.pdf` đáp ứng W01. Dàn ý bên dưới là hồ sơ lịch sử.
 
 Gợi ý 30–45 trang nội dung chính, tiếng Việt, có mục lục, danh mục hình/bảng, tài liệu tham khảo.
 

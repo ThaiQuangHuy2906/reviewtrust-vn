@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added D-123: the team writes no Vietnamese final report; the reviewed English model report
+  `02-model-report.pdf` covers W01 (#148). Updated `docs/ROADMAP.md`, `docs/DELIVERABLES.md` (§1, §4 kept as
+  history), `docs/IMPLEMENTATION_PLAN.md`, `docs/submission_checklist.md` and `docs/PROJECT_STATUS.md`.
 - Recorded in `docs/PROJECT_STATUS.md` and `docs/submission_checklist.md` that PR #172 fixed the
   model report and that the team reviewed its main content on 2026-12-10. Submission (W04 `#151`) and
   the final report (W01 `#148`) stay open.

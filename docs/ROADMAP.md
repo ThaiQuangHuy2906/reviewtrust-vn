@@ -169,7 +169,7 @@ ghi bảng đối chiếu SHA-256 đầy đủ cho gate G2a đã chốt ngày 09
 
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
-| W01 | Báo cáo cuối theo DELIVERABLES §4 (dùng lại mẫu LaTeX trong `docs/proposal/`), kèm phụ lục khai báo công cụ AI | SV1+SV2 | TT | PDF, mọi số có nguồn |
+| W01 | **Xong 10/12/2026 ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)).** Nhóm không viết báo cáo tiếng Việt. Báo cáo tiếng Anh [`02-model-report.pdf`](reports/model_report/README.md) đáp ứng W01, có phụ lục khai báo công cụ AI; Huy và Minh đã duyệt (PR #171–#173). Nộp bài thuộc W04 | SV1+SV2 | TT | PDF, mọi số có nguồn |
 | W02 | Slide theo DELIVERABLES §5 | SV1+SV2 | TT | PDF + PPTX |
 | W03 | Tập demo, tập trả lời câu hỏi phản biện (DELIVERABLES §9) | SV1+SV2 | TT | Tập ít nhất 2 lần |
 | W04 | Đóng gói nộp: báo cáo, mã nguồn ZIP (không dữ liệu), mô hình (kênh riêng), slide, URL | SV1+SV2 | TT | [Checklist nộp bài](submission_checklist.md) tick hết; đã nộp trước hạn |
