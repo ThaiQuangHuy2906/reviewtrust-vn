@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Recorded in `docs/PROJECT_STATUS.md` and `docs/submission_checklist.md` that PR #172 fixed the
+  model report and that the team reviewed its main content on 2026-12-10. Submission (W04 `#151`) and
+  the final report (W01 `#148`) stay open.
 - Fixed content errors in the model report and rebuilt `02-model-report.pdf`: Table 11 now names
   the `NO-SPAM` recall metric of the repeated-characters row (2,911 gold `NO-SPAM` reviews, ML_SPEC
   §11) instead of calling it macro-F1; Tables 18 and 19 lose two Vietnamese words; Section 2.1 and
