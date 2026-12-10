@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 import uvicorn
+import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -33,8 +34,19 @@ def verify_context(root: Path = ROOT) -> None:
         raise ValueError("Unexpected runtime files.")
 
 
+def baked_bundle_mode(root: Path = ROOT) -> str:
+    """Read the baked startup profile; reject unknown or missing container modes."""
+    config = yaml.safe_load((root / "configs/serving/model_v1.yaml").read_text(encoding="utf-8"))
+    if not isinstance(config, dict):
+        raise TypeError("Invalid baked serving configuration.")
+    mode = config.get("bundle_mode", "legacy")
+    if mode not in {"release", "legacy"}:
+        raise ValueError("Unsupported baked bundle mode.")
+    return str(mode)
+
+
 def main() -> None:
-    """Use a single worker, PORT and the B04 metadata-only logging config."""
+    """Use a single worker, PORT and the metadata-only logging config."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--healthcheck", action="store_true")
@@ -48,14 +60,20 @@ def main() -> None:
                 raise RuntimeError("Service is not ready.")
         return
     verify_context()
+    mode = baked_bundle_mode()
     if args.verify_only:
         return
-    # A container accepts no external bundle override.
+    # A container accepts no external bundle or mode override.
     os.environ["VIETTRUST_BUNDLE"] = str(ROOT / "models/runtime")
-    os.environ["VIETTRUST_BUNDLE_MODE"] = "legacy"
+    os.environ["VIETTRUST_BUNDLE_MODE"] = mode
     uvicorn.run(
-        "reviewtrust.serving.app:create_app", factory=True, host="0.0.0.0", port=port,
-        workers=1, access_log=False, proxy_headers=False,
+        "reviewtrust.serving.app:create_app",
+        factory=True,
+        host="0.0.0.0",
+        port=port,
+        workers=1,
+        access_log=False,
+        proxy_headers=False,
         log_config=str(ROOT / "configs/serving/logging_v1.yaml"),
     )
 
