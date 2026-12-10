@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Updated the R02, R09 and R10 rows in `docs/ROADMAP.md`, `docs/PROJECT_STATUS.md`,
+  `docs/submission_checklist.md` and `reproducibility/release.md`: PR #168 merged them at `15b8bfd`
+  on 2026-12-10 (issues `#140–#142` closed).
 - Updated the Model report rows in `docs/PROJECT_STATUS.md` and `docs/submission_checklist.md`:
   PR #167 merged the report at `b27e8b8` on 2026-12-10. Submission is still open (Appendix B
   review, W01 `#148`, W04 `#151`).
