@@ -138,6 +138,20 @@ def load_metrics(metrics_dir: Path) -> tuple[dict[str, Any], dict[str, str]]:
     return documents, hashes
 
 
+def _robustness_metric(robustness: Mapping[str, Any], transform: str) -> tuple[str, int]:
+    """Return the metric name and scored row count that all models share for one robustness transform.
+
+    Raises:
+        ValueError: If the models of the transform use different metrics or row counts.
+    """
+    found = {(str(entry["metric"]), int(entry["rows"]))
+             for model in ROBUST_MODELS
+             for entry in [robustness[f"guard-robustness-{transform}.{model}.seed42.jsonl"]]}
+    if len(found) != 1:
+        raise ValueError(f"robustness transform {transform} mixes metrics or row counts: {sorted(found)}")
+    return found.pop()
+
+
 def _registry(m: Mapping[str, Any], model: str, seed: int = 42, view: str = "raw",
               population: str = "benchmark") -> dict[str, Any]:
     entry = m["e03_guard_test.json"]["metrics"]["registry"][f"guard-{population}.{model}.seed{seed}.jsonl"]
@@ -308,6 +322,7 @@ def build_macros(m: Mapping[str, Any]) -> dict[str, str]:
         best = [run["best_epoch"] for run in runs]
         argmin = min(stop_means, key=lambda item: item[1])[0]
         put(str(argmin), key, "stop", "argmin")
+        put(dec(min(value for _, value, _ in stop_means)), key, "stop", "min")
         put(str(sum(1 for value in best if value == argmin)), key, "best", "at", "argmin")
         put(str(max(len(run["history"]) for run in runs)), key, "max", "epochs")
     r1 = m["r1_dev.json"]
@@ -361,8 +376,13 @@ def build_macros(m: Mapping[str, Any]) -> dict[str, str]:
             put(pct(entry["delta"], signed=True), "rob", transform, model)
 
     minor = [abs(robustness[f"guard-robustness-{transform}.{model}.seed42.jsonl"]["delta"])
-             for transform, _ in ROBUSTNESS if transform != "no_diacritics" for model in ROBUST_MODELS]
+             for transform, _ in ROBUSTNESS
+             if transform != "no_diacritics" and _robustness_metric(robustness, transform)[0] == "macro_f1"
+             for model in ROBUST_MODELS]
     put(pct(max(minor)), "rob", "minor", "max")
+    put(count(_robustness_metric(robustness, "repeated_characters")[1]), "rob", "repeated", "rows")
+    put(pct(max(abs(robustness[f"guard-robustness-repeated_characters.{model}.seed42.jsonl"]["delta"])
+                for model in ROBUST_MODELS)), "rob", "repeated", "max")
 
     # Error analysis aggregates.
     bench = m["e06_error_analysis.json"]["guard"]["benchmark"]
@@ -432,7 +452,8 @@ def build_tables(m: Mapping[str, Any]) -> dict[str, str]:
         "ViSpamReviews splits (\\bench{}) and class distribution. Unit: reviews; percentages of the split in parentheses.",
         "tab:split", "Yrr" + "r" * 4,
         ["Split", "Reviews", "\\%"] + labels_tex, rows,
-        "Roles: Train is used for 3- and 5-fold CV and for the final refit. Dev is used only for temperature scaling. "
+        "Roles: Train is used for 3- and 5-fold CV and for the final refit. Dev is used for temperature scaling, and "
+        "R1 alone uses it for early stopping, as in the authors' recipe. "
         "Test is evaluated once. Train counts come from the M0 OOF record on \\code{cv5_row}, Dev counts from the "
         "calibration record and Test counts from the Test event.")
 
@@ -642,7 +663,7 @@ def build_tables(m: Mapping[str, Any]) -> dict[str, str]:
         "These are development estimates on Train, not conclusions on Test.")
 
     # Literature comparison.
-    rows = [[source, model, pct(score), "1 seed, early stopping theo Dev, max length 100"]
+    rows = [[source, model, pct(score), "1 seed, early stopping on Dev, max length 100"]
             for source, model, score in LITERATURE_MACRO_F1]
     r1_stats = stats["R1"]["macro_f1"]
     rows.append(["Team (R1, extension)", "Authors' recipe, 3 seeds",
@@ -679,12 +700,24 @@ def build_tables(m: Mapping[str, Any]) -> dict[str, str]:
     # Robustness.
     robustness = m["e03_guard_test.json"]["metrics"]["robustness"]
     rows = []
+    macro_rows = set()
     for transform, text in ROBUSTNESS:
-        rows.append([text] + [pct(robustness[f"guard-robustness-{transform}.{model}.seed42.jsonl"]["delta"],
-                                  signed=True) for model in ROBUST_MODELS])
+        metric, rows_scored = _robustness_metric(robustness, transform)
+        if metric == "macro_f1":
+            macro_rows.add(rows_scored)
+        label = text if metric == "macro_f1" else f"{text} ({metric})"
+        rows.append([label] + [pct(robustness[f"guard-robustness-{transform}.{model}.seed42.jsonl"]["delta"],
+                                   signed=True) for model in ROBUST_MODELS])
+    if len(macro_rows) != 1:
+        raise ValueError(f"macro-F1 robustness transforms must share one row count: {sorted(macro_rows)}")
+    repeated_metric, repeated_rows = _robustness_metric(robustness, "repeated_characters")
     tables["robustness"] = latex_table(
-        "Robustness to text noise on Test: macro-F1 after the transformation minus the original macro-F1 (percentage points, seed 42).",
-        "tab:robustness", "Y" + "r" * len(ROBUST_MODELS), ["Transformation"] + list(ROBUST_MODELS), rows)
+        "Robustness to text noise on Test: metric after the transformation minus the original metric "
+        "(percentage points, seed 42).",
+        "tab:robustness", "Y" + "r" * len(ROBUST_MODELS), ["Transformation"] + list(ROBUST_MODELS), rows,
+        f"Macro-F1 rows use all {count(macro_rows.pop())} Test reviews. The repeated-characters transformation is "
+        f"applied only to the {count(repeated_rows)} gold NO-SPAM reviews, and its row gives the change of "
+        f"{repeated_metric}, because long character runs are a SPAM-3 signal (ML\\_SPEC §11).")
 
     # Overfitting evidence.
     rows = []
@@ -762,7 +795,7 @@ def build_tables(m: Mapping[str, Any]) -> dict[str, str]:
         "ReviewInsight: pair micro-F1 on the 30 aspect\\#polarity labels (\\%), with 95\\% bootstrap CIs.",
         "tab:insight", "lrYrY",
         ["Model", f"UIT Test ({count(int(uit_comments))})", "95\\% CI",
-         f"VietTrust-Eval ({count(int(eval_comments))})", "KTC 95\\%"], rows,
+         f"VietTrust-Eval ({count(int(eval_comments))})", "95\\% CI"], rows,
         "VietTrust-Eval: the reviews with gold label NO-SPAM in the team's test split. I2 is seed 42.")
 
     # End-to-end.
@@ -825,7 +858,8 @@ def build_tables(m: Mapping[str, Any]) -> dict[str, str]:
     tables["rq3c"] = latex_table(
         "M4 on new reviews (RQ3c, descriptive only): macro-F1 (\\%) with 95\\% product bootstrap CIs.",
         "tab:rqthreec", "Yrrrr", ["Set and label source", "Reviews", "Products", "Macro-F1", "95\\% CI"], rows,
-        f"κ between the two annotators: Anchor {dec(rq3c['annotation_kappa']['anchor']['kappa'], 2)}, Live "
+        f"κ between the independent first pass and the AI-assisted second pass (Appendix~\\ref{{app:ai}}): "
+        f"Anchor {dec(rq3c['annotation_kappa']['anchor']['kappa'], 2)}, Live v1 "
         f"{dec(rq3c['annotation_kappa']['live_primary_v1']['kappa'], 2)}. No hypothesis test.")
     return tables
 

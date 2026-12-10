@@ -9,6 +9,7 @@ import pytest
 
 from reviewtrust.evaluation.learning_curves import CurveSource, collect_source, read_fold_record
 from reviewtrust.evaluation.model_report import (
+    _robustness_metric,
     build_macros,
     check_public_output,
     count,
@@ -87,6 +88,33 @@ def test_registered_claims_are_reported_as_registered() -> None:
     assert hypothesis.count("& yes\\\\") == 1 and hypothesis.count("& no\\\\") == 1
     test_main = (REPORT / "tables" / "test_main.tex").read_text(encoding="utf-8")
     assert r"\textbf{77.18}" in test_main
+
+
+def test_robustness_table_names_the_metric_of_each_transform() -> None:
+    """A transform scored with another metric than macro-F1 must say so in the table."""
+    metrics, _ = load_metrics(METRICS)
+    robustness = metrics["e03_guard_test.json"]["metrics"]["robustness"]
+    table = (REPORT / "tables" / "robustness.tex").read_text(encoding="utf-8")
+    for key, entry in robustness.items():
+        if entry["metric"] != "macro_f1":
+            assert f"({entry['metric']})" in table, key
+            assert count(int(entry["rows"])) in table, key
+
+
+def test_robustness_metric_rejects_mixed_metrics() -> None:
+    metrics, _ = load_metrics(METRICS)
+    robustness = dict(metrics["e03_guard_test.json"]["metrics"]["robustness"])
+    key = "guard-robustness-teencode.M4.seed42.jsonl"
+    robustness[key] = {**robustness[key], "metric": "NO-SPAM recall"}
+    with pytest.raises(ValueError, match="mixes metrics"):
+        _robustness_metric(robustness, "teencode")
+
+
+def test_english_report_tables_hold_no_vietnamese_words() -> None:
+    for path in (REPORT / "tables").glob("*.tex"):
+        text = path.read_text(encoding="utf-8")
+        for word in (" theo ", "KTC"):
+            assert word not in text, f"{path.name} contains {word!r}"
 
 
 def test_generated_outputs_hold_no_row_level_fields() -> None:

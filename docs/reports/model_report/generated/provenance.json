@@ -8,7 +8,7 @@
     "test_f1.pdf": "c1298d0c4ac9525624778d7ea3532f9711579138f1022771319fc8ad5a5cbc1b"
   },
   "font_family": "Times New Roman",
-  "generator_sha256": "ee72a79922a51cb09bb3e999e07c25c8b29c14fa6570bd3e95de47ae8261d457",
+  "generator_sha256": "49350c8ac85e1b4fdd29d16dcffa2f03a808e0452a7f15077d4921a6e25d5e90",
   "inputs_sha256": {
     "reproducibility/metrics/backbone_screen.json": "4c29fff201aa5872356ea6824ced65b64911ee5b552ad7bf1e477cdc0aba220d",
     "reproducibility/metrics/calibration.json": "4a469cebe93ba4048c8a04a3a1f05e06a45d7f832e37e41f2444d614e90455b5",
@@ -30,7 +30,7 @@
   },
   "matplotlib_version": "3.11.2",
   "text_outputs_sha256": {
-    "generated/numbers.tex": "77be904259352e877a9d49d17111d91024b9674533fe1176ee0b9bb44038d0af",
+    "generated/numbers.tex": "d1328e92bcc7d2d034cf97bbfde1dcbcaa9484b19a6edd6a7f991f6725580771",
     "tables/backbone_screen.tex": "21a94d74a631588834c212211120b6f3100e6eb344cfb930f22a90444a1a5a3a",
     "tables/calibration.tex": "94c5fe307fc8cc385adcddb4e94af11f883e14078af084490e1e06b49a46f8e0",
     "tables/classical_c.tex": "90e4cf081cd3aa0c0aac26dc5918a8dd72c02ee5eecc0ce2ef097841bcd8498c",
@@ -40,19 +40,19 @@
     "tables/endtoend_paired.tex": "f53e656eb88f4ec3eb918b7f610c4166712f3fe1160081a7e49765a27c730799",
     "tables/error_pairs.tex": "d147fd4cc1f8dea826f07f1aa35ad197b6a7c993d634b5e5e85dca61e34c33ba",
     "tables/hypothesis.tex": "f3bee9113e8e15ebc1dcf48f0f6048fe8d5ca26772c56774dc2cdc4e156dc6fb",
-    "tables/insight.tex": "022d1f1b387399695a92179784e0150853450db0fbaa03e5773399c768d86a5c",
-    "tables/literature.tex": "ab9118c4ff177a62f06999d9fa1a54e1dd1879bd246169536f8ae865b9366cbf",
+    "tables/insight.tex": "eb6a60f7e940ff75de59411d23fde8ebe2373437706c270fefcd18cda5d78215",
+    "tables/literature.tex": "a53e65617a28f402bd98e47ebe1421e06f647fb3f393568743220a3667ef396d",
     "tables/loss_study.tex": "dcd40e1c9dde131e882d643936a806fb444d86f0a39755b27d5743714b2f084d",
     "tables/m4_per_class.tex": "66de60c9c4c63d85dc2bb09e8c98a6c4af94e1fc7f18d97c4e6307bca3bdf277",
     "tables/matchgate.tex": "143a4026a43b78dd7d4ec0dea951aa04d48f89ae91eac6bcba9cc53438a88522",
     "tables/overfit.tex": "86818646f5d90c90fde0ac820c147ea7f9e6b007069e72cff53b8d9755654978",
     "tables/params.tex": "d27ed727d18d47f4a5448891d1912eacfcbf9d7647c76c4449535cc623a8b533",
     "tables/per_class_f1.tex": "1553995f07d922062d6c541bff236e0b540f30aff5efb6e725cd4a8512eaf275",
-    "tables/robustness.tex": "621f1653ed3de2e3fd6e4ccbad05f408eee62bb219e8eb513fb4e73de71c0f1f",
-    "tables/rq3c.tex": "9832d1574ba54bbcc78e67c8b90c9bc81fe231d453c79d40f5f7e999a2d62eb9",
+    "tables/robustness.tex": "f1cd4dc722e63bae9d4f1f3f4a699e9d67633c5b86eea5983451f49e5efe870f",
+    "tables/rq3c.tex": "026a8299441cdd88df8dfd943f640a9b236a918c5f358a5ab13379df29188eab",
     "tables/seeds.tex": "cacf9dbc60b152d922dcdc749717160c82c7e9bf5464cfc8e149da85940da467",
     "tables/slices.tex": "1295f65a07fa08d22da1b99050acd0dd081eaaeb4b89d42d3ac34ce14c293aa4",
-    "tables/split.tex": "80b550ccf22a11e583d77157b162d008d1477b274387bd3be2dc89c20fd069c1",
+    "tables/split.tex": "8ecdfc8e615343051ac07a3359af11815bd45e0351c20843df8aaa425b1bf6c5",
     "tables/test_main.tex": "f805ad405ab7af3335008e648bcbf7e6be38243e8c6c5806fe7915871e008260"
   },
   "version": "model_report_assets_v1"
