@@ -26,7 +26,7 @@ của đề môn học. Dự án không còn hạn theo tuần: nhóm làm lúc 
 
 Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](DELIVERABLES.md#1-năm-sản-phẩm-bắt-buộc).
 
-- [ ] **Báo cáo đồ án (PDF) và Model report (`02-model-report.pdf`).** Đủ bảy bước của đề cùng cấu trúc [ml-model.pdf](course/ml-model.pdf) (Learning Curves, kết quả Test, Confusion Matrix, phân tích lỗi), mọi số lấy từ kết quả đã lưu. Cần: W01, và các bảng kết quả từ E03–E09. Model report: [docs/reports/model_report](reports/model_report/README.md) (đã merge 10/12 qua [PR #167](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/167), `b27e8b8`; sửa lỗi nội dung qua [PR #172](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/172); ngày 10/12 nhóm đã duyệt Phụ lục B và nội dung chính; sẵn sàng nộp nhưng chưa nộp). Báo cáo đồ án W01 còn mở.
+- [ ] **Báo cáo (`02-model-report.pdf`, tiếng Anh).** Đủ bảy bước của đề cùng cấu trúc [ml-model.pdf](course/ml-model.pdf) (Learning Curves, kết quả Test, Confusion Matrix, phân tích lỗi), mọi số lấy từ kết quả đã lưu. Không có báo cáo tiếng Việt riêng ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)). Model report: [docs/reports/model_report](reports/model_report/README.md) (đã merge 10/12 qua [PR #167](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/167), `b27e8b8`; sửa lỗi nội dung qua [PR #172](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/172); ngày 10/12 nhóm đã duyệt Phụ lục B và nội dung chính; sẵn sàng nộp nhưng chưa nộp).
 - [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
 - [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
 - [ ] **Slide bảo vệ (PDF và PPTX).** Cần: W02.
@@ -99,7 +99,7 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 - [ ] R05 — load test · Minh · TT
 - [ ] R06 — quét secret và dữ liệu trên repo và image · Huy · TT
 - [ ] R07 — video demo dự phòng · Huy + Minh · TT
-- [ ] W01 — báo cáo cuối · Huy + Minh · TT
+- [x] W01 — báo cáo cuối · Huy + Minh · TT (xong 10/12 theo [D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01): báo cáo tiếng Anh `02-model-report.pdf`, nhóm đã duyệt)
 - [ ] W02 — slide · Huy + Minh · TT
 - [ ] W03 — tập demo và câu hỏi phản biện · Huy + Minh · TT
 - [ ] W04 — đóng gói và nộp `02-model-report.pdf` cùng năm sản phẩm trước hạn Moodle 12/12/2026 23:30 (mục tiêu nội bộ 21:30) · Huy + Minh · TT

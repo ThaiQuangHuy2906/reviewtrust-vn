@@ -1470,3 +1470,16 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
   fold không lưu accuracy hay macro-F1 theo epoch, nên báo cáo không có
   các đường cong đó cho M4 và M5.
   [Báo cáo mô hình](../docs/reports/model_report/README.md)
+
+### D-123 — Chỉ nộp báo cáo tiếng Anh cho W01
+
+- Ngày 10/12/2026, Huy xác nhận qua chat rằng nhóm không viết báo cáo cuối
+  tiếng Việt theo dàn ý DELIVERABLES §4. Nhóm chỉ nộp báo cáo tiếng Anh.
+- Báo cáo mô hình `docs/reports/model_report/02-model-report.pdf` (D-117)
+  đáp ứng W01 (issue #148). PR #172 đã sửa lỗi nội dung. Huy và Minh đã duyệt
+  Phụ lục B và nội dung chính ngày 10/12/2026 (PR #171 và PR #173).
+- Báo cáo này theo cấu trúc của đề `docs/course/ml-model.pdf`, không theo
+  dàn ý DELIVERABLES §4. Dàn ý §4 được giữ làm hồ sơ lịch sử và không còn
+  áp dụng.
+- Quyết định này không đổi W02, W03 và W04. Việc nộp bài vẫn thuộc W04
+  (issue #151).
