@@ -26,7 +26,7 @@ của đề môn học. Dự án không còn hạn theo tuần: nhóm làm lúc 
 
 Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](DELIVERABLES.md#1-năm-sản-phẩm-bắt-buộc).
 
-- [ ] **Báo cáo (`02-model-report.pdf`, tiếng Anh).** Đủ bảy bước của đề cùng cấu trúc [ml-model.pdf](course/ml-model.pdf) (Learning Curves, kết quả Test, Confusion Matrix, phân tích lỗi), mọi số lấy từ kết quả đã lưu. Không có báo cáo tiếng Việt riêng ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)). Model report: [docs/reports/model_report](reports/model_report/README.md) (đã merge 10/12 qua [PR #167](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/167), `b27e8b8`; sửa lỗi nội dung qua [PR #172](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/172); ngày 10/12 nhóm đã duyệt Phụ lục B và nội dung chính; sẵn sàng nộp nhưng chưa nộp).
+- [ ] **Báo cáo (`02-model-report.pdf`, tiếng Anh).** Nhóm duyệt báo cáo W01 theo [đề ml-model.pdf](course/ml-model.pdf) ngày 10/12 ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)). [Hướng dẫn báo cáo](reports/model_report/README.md) liên kết bằng chứng phần API và triển khai. Khi làm W04, đối chiếu bảy bước của đề và gắn đúng bằng chứng phát hành vào gói nộp.
 - [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
 - [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
 - [ ] **Slide bảo vệ (PDF và PPTX).** Cần: W02.
@@ -89,6 +89,8 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 ### 2.4 G5 — đóng gói, triển khai, báo cáo và nộp
 
+Các ô R03–R05 dưới đây ghi kết quả của `release-1`. Nếu nhóm phê duyệt `release-2`, nghiệm thu lại R03–R06 và R08 theo digest mới trước khi dùng bản đó làm bằng chứng W04. [Kế hoạch phát hành](WEB_DEPLOYMENT_VI.md#kế-hoạch-release-2-chờ-phê-duyệt)
+
 - [x] R01 — bundle phát hành và `card.json` · Minh · TT (đã merge PR #166 `7b7e987`, `bundle_id = a94fecde69ca`, parity CPU `2,41e-8 <= 1e-4`, build lại từ commit có tag trước R03, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
 - [x] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT (đã merge PR #166 `7b7e987`, Playwright offline trên bundle thật và 3 ca `test_product_browser.py` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
 - [x] R02 — `/explain` và trang Mô hình · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, test unit/API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
@@ -97,7 +99,7 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 - [x] R03 — Dockerfile với bundle phát hành · Minh · TT (xong 10/12 trên tag `release-1` `4cab208`, `bundle_id = 8d0004773519`, `190/190` tệp khớp manifest, non-root `10001`, warm-up `--network none` `14,47 s`, sửa 1 byte fail-closed, Playwright Edge local xanh, [r03_docker_checks.json](../reproducibility/release/r03_docker_checks.json))
 - [x] R04 — deploy Azure đúng bundle đã đánh giá · Minh · TT (xong 10/12, digest `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `2 vCPU / 4 GiB`, `min 0 / max 2`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`, `spendingLimit = On`, HTTP + Playwright Edge xanh, cold start từ 0 replica `26,37 s <= 120 s`, [r04_azure_deployment.json](../reproducibility/release/r04_azure_deployment.json))
 - [x] R05 — load test · Minh · TT (xong 10/12, 5 phút 2 người dùng trên Azure: `analyze p95 = 0,89 s`, `explain p95 = 1,87 s`, `product 50 p95 = 6,70 s`, `batch 200 max = 2,97 s`, peak RSS `2,70 GiB` — đạt đủ `SYSTEM_SPEC §7`, [r05_load_test.json](../reproducibility/release/r05_load_test.json))
-- [ ] R06 — quét secret và dữ liệu trên repo và image · Huy · TT
+- [ ] R06 — **BLOCKED** · Huy, Minh hỗ trợ truy cập · TT. Cần quyền đọc đúng OCI image theo digest của `release-1` hoặc bản xuất OCI tương ứng qua kênh riêng. [Bằng chứng và điều kiện mở chặn](../reproducibility/reviews/workspace_audit_20261210.md#r06-và-bundle-phát-hành)
 - [ ] R07 — video demo dự phòng · Huy + Minh · TT
 - [x] W01 — báo cáo cuối · Huy + Minh · TT (xong 10/12 theo [D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01): báo cáo tiếng Anh `02-model-report.pdf`, nhóm đã duyệt)
 - [ ] W02 — slide · Huy + Minh · TT
@@ -135,9 +137,18 @@ Các quy tắc dưới đây giữ nguyên dù thiếu thời gian ([AGENTS.md](
 
 - [ ] Tick hết [DELIVERABLES §7](DELIVERABLES.md#7-checklist-theo-rubric) và [IMPLEMENTATION_PLAN §8](IMPLEMENTATION_PLAN.md#8-kiểm-tra-cuối-trước-khi-nộp).
 - [ ] Trên commit nộp, chạy local `ruff check .`, `mypy src`, `pytest` và `python -I scripts/validate_docs.py .`; ghi lệnh và kết quả vào PROJECT_STATUS. Bài nộp không cần CI xanh (D-107).
-- [ ] ZIP mã nguồn tạo bằng `git archive` từ commit đã nộp; mở thử, không có `data/`, `artifacts/`, trọng số hoặc `.env`.
+- [ ] Tạo ZIP mã nguồn từ commit được chọn để nộp theo lệnh dưới đây. Kiểm danh sách tệp. `data/` và `models/` chỉ chứa hai tệp `README.md` công khai tương ứng. ZIP không chứa `artifacts/`, dữ liệu thô, nhãn, trọng số hoặc `.env`.
 - [ ] Hash của bundle mô hình khớp `card.json` và bảng Test trong báo cáo.
 - [ ] URL mở được từ một mạng khác; `/readyz` trả 200; `bundle_id` ở chân trang khớp báo cáo.
 - [ ] PDF báo cáo và slide mở được; không còn chữ "TBD" hoặc số chưa có nguồn.
 - [ ] Trang nộp bài trên Moodle hiện trạng thái đã nộp trước 12/12/2026 23:30 (mục tiêu nội bộ 21:30).
 - [ ] Ghi ngày giờ nộp và tên file vào decisions.md và PROJECT_STATUS.
+
+Trong Command Prompt tại gốc repo, thay `COMMIT_NOP` bằng SHA của commit đã kiểm.
+
+```bat
+if not exist output mkdir output
+git archive --format=zip --output=output/VietTrust-source.zip COMMIT_NOP -- . ":(exclude)artifacts"
+python -m zipfile -t output\VietTrust-source.zip
+python -m zipfile -l output\VietTrust-source.zip
+```

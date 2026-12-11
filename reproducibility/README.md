@@ -8,6 +8,13 @@ logits and secrets in private ignored directories (DATA_SPEC §12).
 Dated snapshots keep the state observed at their original checks.
 New checks use new evidence paths; they do not replace frozen reports.
 
+The [workspace audit](reviews/workspace_audit_20261210.md) records the original
+findings, the independent recheck and the evidence required for R06. The
+description of the M4 head in the historical
+[freeze record](freeze.md) has a transcription error. M4 maps 768 to 256
+after pooling, with LayerNorm, GELU and dropout 0.2. It then maps 256 to 4.
+[ML_SPEC §6.1](../docs/ML_SPEC.md#61-m4--review-only-encoder)
+
 | File | Content | Created by |
 |---|---|---|
 | `DATA_FACTS.json` | ViSpamReviews fingerprints and aggregate facts | `scripts/data_facts.py` (present) |

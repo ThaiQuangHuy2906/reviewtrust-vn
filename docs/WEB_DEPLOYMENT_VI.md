@@ -1,34 +1,58 @@
-# Triển khai web và Azure Container Apps (B11 và phát hành G5 `release-1`)
+# Triển khai web và Azure Container Apps
 
 **Cập nhật phát hành G5 (`release-1`, 10/12/2026) — Phụ trách:** Minh (SV2).
 URL công khai hiện đang chạy bản phát hành **M4 + I2** từ tag `release-1` (`4cab2088`, `bundle_id = 8d0004773519`, digest cố định `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`): [Mở VietTrust trên Azure](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/).
 Xem bằng chứng R03–R05 đầy đủ tại [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1).
 
-### Lệnh phát hành G5 (`release-1`, `M4 + I2`)
+### Kiểm lại `release-1`
 
-```powershell
-# 1. Build bundle phát hành từ commit sạch có tag release-1
-.venv\Scripts\python.exe -X utf8 scripts/build_bundle.py --out models/bundles/release-1 `
-  --tokenizer-snapshot artifacts/n15_docker_20261208/hub/models--vinai--phobert-base/snapshots/01daacda68afe13d83023d16ec647239e344a1e6
+GET hiện xác nhận `bundle_id = 8d0004773519`. R06 cần quyền đọc Azure và image để kiểm revision hiện hành cùng digest ghi ở trên. [Issue #146](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/issues/146)
 
-# 2. Đóng gói context riêng tư chế độ release và build Docker linux/amd64
-.venv\Scripts\python.exe -X utf8 -I scripts/prepare_container.py --mode release `
-  --bundle models/bundles/release-1 --output build/r03-release-1
-docker build --platform linux/amd64 -t viettrust:release-1 build/r03-release-1
+Khi đã được phê duyệt đo tải lại, chạy công cụ từ checkout có tham số `--expected-bundle`. Sau khi xác nhận đích là `release-1`, dùng Command Prompt tại gốc checkout.
 
-# 3. Chạy thử local đúng tài nguyên Azure (mặc định tắt import Tiki; truyền -e VIETTRUST_ENABLE_PRODUCT_IMPORT=1 để bật)
-docker run --rm --name viettrust-release-1 --cpus=2 --memory=4g -p 127.0.0.1:8080:8080 viettrust:release-1
-
-# 4. Đẩy ACR và chạy load test 5 phút (R05) trên URL công khai
-az acr login --name viettrustminhcf34d9af
-docker tag viettrust:release-1 viettrustminhcf34d9af.azurecr.io/viettrust:release-1
-docker push viettrustminhcf34d9af.azurecr.io/viettrust:release-1
-.venv\Scripts\python.exe -X utf8 scripts/load_test.py https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io --duration 300 --users 2
+```bat
+.venv\Scripts\python.exe -X utf8 scripts/load_test.py https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io --duration 300 --users 2 --expected-bundle 8d0004773519
 ```
 
-*Lưu ý nhập link Tiki trên Azure:* trên vùng `malaysiawest`, Tiki trả `502 LOOKUP_FAILED` cho dải IP cloud Azure (`890,6 ms`), trong khi cùng image `viettrust:release-1` chạy local (IP Việt Nam) nhập thành công `23` review. Khi demo tính năng nhập link Tiki thật, chạy container local với `-e VIETTRUST_ENABLE_PRODUCT_IMPORT=1`.
+### Kế hoạch `release-2` chờ phê duyệt
 
-*Rollback:* giữ digest ảnh B11 trước đó (`sha256:ab0059a2dafa570971fd0c31d1d8b213342f0dbe3cc6cf3a32f17b08b25edfec`) trong ACR; khi cần hoàn nguyên, PATCH container app `viettrust-demo` về digest cũ và đặt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`.
+Sau khi mã và đặc tả đã tích hợp, dùng checkout sạch ở commit có tag `release-2` đã được phê duyệt. Kiểm `HEAD` trùng commit của tag. Build lại từ trọng số M4 + I2, tokenizer, calibration và bằng chứng G4 đã khóa. Ghi `bundle_id`, SHA-256 của bundle manifest, commit và digest của image. Mỗi lần build gắn với đúng checkout nên bundle ID chính thức có thể khác ID lúc kiểm local.
+
+Trước khi build, đối chiếu dung lượng trống của ổ chứa bundle, context và VHD Docker. Trên máy kiểm Windows, `TEMP`, `TMP`, context mặc định và VHD cùng nằm ở D:. Ước lượng khoảng 14 GB trống trên D: cho bundle và context khoảng 2,24 GB, hai bản layer theo kích thước image 4,79 GB và khoảng dự phòng. Đo lại các ổ nếu đổi đường dẫn hoặc không có cache. Xem [kiểm kê dung lượng](../reproducibility/reviews/workspace_audit_20261210.md#dung-lượng-và-artifact-tạm).
+
+Chạy từ gốc checkout trong Command Prompt. Lấy đường dẫn tokenizer từ snapshot PhoBERT đã ghim trên máy build.
+
+```bat
+git status --porcelain
+git rev-parse HEAD
+git rev-parse "release-2^{commit}"
+.venv\Scripts\python.exe -X utf8 scripts/build_bundle.py --out models/bundles/release-2 ^
+  --tokenizer-snapshot artifacts/n15_docker_20261208/hub/models--vinai--phobert-base/snapshots/01daacda68afe13d83023d16ec647239e344a1e6
+.venv\Scripts\python.exe -X utf8 -I scripts/prepare_container.py --mode release ^
+  --bundle models/bundles/release-2 --output build/release-2
+docker build --platform linux/amd64 -t viettrust:release-2 build/release-2
+docker run --rm --network none --cpus=2 --memory=4g --entrypoint python viettrust:release-2 -m reviewtrust.serving.container --verify-only
+```
+
+| Mục | Bằng chứng cần ghi lại cho `release-2` |
+|---|---|
+| R03 · Image | Kiểm toàn bộ file theo manifest, `pip check`, UID non-root và `--verify-only`. Kiểm từ chối bundle lỗi, cold start ngoại tuyến và các API đã đăng ký trên Linux/amd64 với 2 vCPU và 4 GiB. |
+| R08 · Dashboard | Chạy Playwright với đúng bundle M4 + I2. Kiểm báo cáo mẫu, dẫn chứng, trạng thái lỗi, CSV, và ID trong UI, `/readyz` và `/api/v1/model`. Dùng review tự viết và bằng chứng parity gắn với cùng payload G4. |
+| R06 · Secret, dữ liệu và phụ thuộc | Quét repo, các layer, runtime filesystem và package của đúng image candidate. Chỉ cho trọng số runtime đã duyệt vào image. Ghi phạm vi scanner, kể cả wheel Torch `+cpu` và phần native ngoài phạm vi tra PyPI. Sau khi phát hành vào ACR, xác minh lại digest registry trước khi dùng kết quả cho revision phục vụ. |
+| R04 · Azure | Khi đã được phê duyệt triển khai, xác minh revision hiện hành, cấu hình và digest rollback. Dùng ACR hiện có và cập nhật `viettrust-demo` theo digest mới. Kiểm digest của revision đang nhận traffic, bundle ID, startup từ 0 replica và smoke qua URL công khai. |
+| R05 · Tải | Sau R04, chạy `scripts/load_test.py` trong 300 giây với 2 người dùng đồng thời và `--expected-bundle` của `release-2`. Ghi p50, p95, throughput, mã lỗi, bộ nhớ và cold start. Áp dụng [ngưỡng SYSTEM_SPEC §7](SYSTEM_SPEC.md#7-performance-budget). |
+
+Trước R04, kiểm đúng subscription Azure for Students và các giới hạn của [D-93](../reproducibility/decisions.md#d-93--select-azure-for-the-project-demo). Giữ spending limit `On`, cảnh báo ngân sách 10 USD, Consumption, ACR Basic, 2 vCPU, 4 GiB, 0–2 replica, ngưỡng HTTP 2 và chính sách log hiện hành. Cảnh báo ngân sách báo mức chi. Spending limit của subscription kiểm soát mức dùng tín dụng. Kiểm hạn và số dư tín dụng với người quản lý subscription. Quy trình này dùng tài nguyên hiện có và không yêu cầu chạy hai revision để chia traffic. [Ngân sách Azure](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) · [Spending limit](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit)
+
+Sau khi R03, R08 và phần kiểm candidate của R06 đạt, Minh dùng tag registry `release-2` khi được phép push. Đối chiếu digest registry. Nếu registry trả OCI index, ghi cả digest index và manifest Linux/amd64. Kiểm revision mode thực tế. Cấu hình đã chốt dùng `Single`. Nếu khác, đối chiếu lại traffic và chi phí trước khi cập nhật. Khi đã quyết định triển khai, gán `VIETTRUST_RELEASE_IMAGE` cho đường dẫn image đầy đủ dạng `registry/viettrust@sha256:…` đã xác minh và chỉ cập nhật trường image của app đã có. [Azure Container Apps revisions](https://learn.microsoft.com/en-us/azure/container-apps/revisions)
+
+```bat
+az containerapp update --resource-group rg-viettrust-demo --name viettrust-demo --image "%VIETTRUST_RELEASE_IMAGE%"
+```
+
+Rollback khi digest, bundle ID hoặc readiness sai, smoke lỗi, hoặc R05 vượt ngưỡng. Dùng digest và cấu hình đã ghi ngay trước khi đổi revision. Nếu nguồn là `release-1`, dùng digest cố định ghi ở đầu tài liệu. Kiểm lại `/readyz`, bundle ID, traffic và cấu hình trước khi hết lượt xử lý.
+
+*Lưu ý nhập link Tiki trên Azure:* trên vùng `malaysiawest`, Tiki trả `502 LOOKUP_FAILED` cho dải IP cloud Azure (`890,6 ms`), trong khi cùng image `viettrust:release-1` chạy local (IP Việt Nam) nhập thành công `23` review. Khi demo tính năng nhập link Tiki thật, chạy container local với `-e VIETTRUST_ENABLE_PRODUCT_IMPORT=1`.
 
 ---
 

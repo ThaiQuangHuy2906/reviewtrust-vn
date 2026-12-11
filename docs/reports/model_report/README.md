@@ -26,7 +26,7 @@ The M4 and M5 learning curves have only the loss for each epoch. The fold record
 
 ## 2. Generated numbers
 
-No result number is typed by hand in the LaTeX source. Two commands generate all tables, figures and number macros:
+No result number is typed by hand in the LaTeX source. Two commands generate the W01 tables, figures and number macros:
 
 ```bash
 python scripts/export_learning_curves.py      # needs the private artifacts/; run again only when the fold records change
@@ -50,10 +50,42 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-Then rename `main.pdf` to `02-model-report.pdf`. The build of 10 December 2026 with MiKTeX had no errors, no undefined references and no overfull boxes.
+Inspect the new build in `main.pdf`. Keep the approved `02-model-report.pdf` for W04. The build of 10 December 2026 with MiKTeX had no errors, no undefined references and no overfull boxes.
 
 ## 4. Privacy and scientific integrity
 
 - Tables and figures contain no verbatim review text, row-level labels, `row_id` values or product keys. The error examples in Section 6.2 are de-identified and paraphrased from the E06 report.
 - C1 is significant (`p_holm = 0.0020`). C2 is not significant (`p_holm = 0.0500`). RQ3c is descriptive only. MatchGate on VietTrust-Swap (E09) is a controlled stress test, not a real-world performance estimate.
 - Appendix B states the use of AI tools (Claude Code, Codex, Antigravity; D-110, D-119, D-120). Huy and Minh reviewed it on 10 December 2026.
+
+## 5. Release evidence and supplement
+
+The approved PDF covers the model-report assignment. For W04, include the
+release record with the report. It identifies the evaluated M4 and I2 bundle
+`8d0004773519`, the Azure revision and the image digest. The API contract
+and the release record cover the API integration and deployment rubric items.
+[API contract](../../SYSTEM_SPEC.md#3-api) ·
+[Release record](../../../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1)
+
+The [Test reliability diagram](figures/reliability_test_g4.pdf) supplements
+Figure 7 of the reviewed PDF. It uses the recorded G4 predictions of M4 and M5
+at seed 42. It shows top-class accuracy and the probability of any spam before
+and after temperature scaling. Each chart has 15 equal-width bins. The command
+uses the published E03 support and ECE as checks.
+[D-126](../../../reproducibility/decisions.md#d-126--bổ-sung-biểu-đồ-reliability-từ-dự-đoán-g4-đã-niêm-phong)
+
+The audit gives the row-normalized confusion matrices for all 18 ReviewGuard
+benchmark runs. It calculates them from the public counts in E03.
+[Normalized matrices](../../../reproducibility/reviews/workspace_audit_20261210.md#ma-trận-nhầm-lẫn-chuẩn-hóa-theo-hàng)
+
+To regenerate the supplement in a new file, run these commands from the repository root in Command Prompt.
+
+```bat
+if not exist tmp mkdir tmp
+python scripts/export_test_metrics.py --reliability-figure tmp\reliability_test_g4.pdf
+```
+
+Temperature scaling preserves the highest-probability class. It can change the
+decision state. The Dev record shows two state changes per model. This
+qualifies the wording in Section 5.3 of the reviewed PDF.
+[Dev calibration record](../../../reproducibility/metrics/calibration.json)

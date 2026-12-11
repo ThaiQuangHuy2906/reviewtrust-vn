@@ -123,7 +123,7 @@ Dùng cùng mục 5 của [checklist nộp bài](submission_checklist.md) trư�
 - [ ] Phân tích kết quả có độ bất định, phân tích lỗi, trả lời từng RQ, nêu hạn chế.
 
 **Mã nguồn và mô hình (30%)**
-- [ ] Code sạch, có type hint, docstring, test. Trên commit nộp, `ruff check .`, `mypy src`, `pytest` và `python -I scripts/validate_docs.py .` qua khi chạy local; ghi lệnh và kết quả (D-107: GitHub Actions không chạy vì tài khoản hết hạn mức, bài nộp không cần CI xanh).
+- [ ] Code sạch, có type hint, docstring, test. Trên commit nộp, chạy `ruff check .`, `mypy src`, `pytest` và `python -I scripts/validate_docs.py .` ở local. Ghi lệnh và kết quả theo [D-107](../reproducibility/decisions.md#d-107--remove-the-green-ci-item-from-the-submission-keep-local-checks).
 - [ ] Đầu tư dữ liệu: kiểm hash, audit chồng lấn, EDA, fold theo sản phẩm, 386 review gán nhãn hai người có κ.
 - [ ] Mô hình cuối vượt baseline cổ điển theo cùng giao thức (hoặc báo cáo trung thực nếu không); so thêm với hai xương sống còn lại và với số công bố 71,56/73,49 (nêu rõ khác giao thức).
 - [ ] Bundle mô hình nộp kèm, khớp hash.

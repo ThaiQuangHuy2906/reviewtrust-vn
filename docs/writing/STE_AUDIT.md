@@ -689,3 +689,10 @@ theo mục 10. Tiếng Anh mới trong CHANGELOG mang nhãn `STE-INSPIRED`.
 Ghi lệnh preflight, cách chạy kiểm thử với dữ liệu giả và điều kiện còn
 thiếu trước G4. Phân biệt lượt giả với đánh giá thật. Tiếng Việt theo
 mục 10. Tiếng Anh mới trong CHANGELOG mang nhãn `STE-INSPIRED`.
+
+## D-124–D-126 — Kiểm toán workspace, 10–11/12/2026
+
+Ghi phạm vi kiểm local và các bằng chứng phát hành từ đúng phiên bản.
+Hình reliability Test bổ sung dùng số đếm theo bin từ hồ sơ G4.
+Tiếng Việt theo mục 10. Văn bản tiếng Anh mới trong CHANGELOG, chỉ mục
+reproducibility và chỉ mục Model report mang nhãn `STE-INSPIRED`.

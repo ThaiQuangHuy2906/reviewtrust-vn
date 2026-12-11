@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+- Prepared integration and the `release-2` runbook. The runbook identifies which
+  checks must be repeated, preserves the rollback digest and records the
+  storage and Azure limits. [Integration evidence](reproducibility/reviews/workspace_audit_20261210.md#nghiệm-thu-trước-tích-hợp)
+
+- Fixed inference slot cancellation, expired executor work and startup cleanup.
+  The release context now verifies the copied payload against the verified bundle manifest.
+- Bounded Tiki import wait time, removed repeated upstream reviews and fixed
+  source notices and independent cancellation on the product page.
+- Restricted E06 replay replacement, moved private candidate preparation before
+  publication and made E06 CLI output use UTF-8. Strengthened the reliability
+  bin test and aligned the release and submission procedures. R06 remains blocked
+  on access to the deployed image. [Independent audit](reproducibility/reviews/workspace_audit_20261210.md#tái-xác-minh-độc-lập-ngày-11122026)
+- Fixed the product and CSV pages on Windows. The server sets JavaScript MIME
+  for module files. A new input clears stale results.
+- Fixed batch OpenAPI references, made Tiki requests stateless, and stopped
+  product-report work between model calls after its deadline.
+- Made annotation and Test metric CLI output use UTF-8 on Windows.
+- Bound load measurements and staged release sources to their bundle identity.
+  Updated the serving pins for `filelock` and `transformers` under D-124.
+  Standardized hashed text to LF.
+- Protected run registry writes, the one-time calibration receipt, and sealed
+  error-analysis inputs. Corrected model-card provenance and added the primary
+  ReviewInsight result and a supplemental G4 reliability figure.
+  [Workspace audit](reproducibility/reviews/workspace_audit_20261210.md)
 - Completed R03, R04, and R05 on the tagged `release-1` commit (`4cab208`, PR #175). All 61 frozen G2a and G2 entries stayed unchanged:
   - Rebuilt the deterministic M4 + I2 release bundle (`bundle_id` `8d0004773519`) and built the `linux/amd64` image `viettrust:release-1`.
   - Verified the local 2 vCPU / 4 GiB container: 190/190 manifest files, UID/GID `10001`, clean `pip check`, 14.47 s offline warm-up, fail-closed tamper refusal, HTTP 200 checks, and Playwright Edge checks (`reproducibility/release/r03_docker_checks.json`).
