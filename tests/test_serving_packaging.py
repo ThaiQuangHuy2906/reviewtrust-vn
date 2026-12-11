@@ -13,12 +13,16 @@ from packaging.utils import canonicalize_name
 from reviewtrust.serving import packaging
 from reviewtrust.serving.container import baked_bundle_mode, verify_context
 
+_TRACKED_APP_SOURCES = ("src/reviewtrust/__init__.py", "src/reviewtrust/py.typed", "web/review.html")
 
-def _make_source_tree(root: Path) -> None:
+
+def _make_source_tree(root: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, object]:
     files = {
         "Dockerfile": "FROM test",
         ".dockerignore": "**",
+        "requirements.lock": "",
         "requirements-serving.lock": "",
+        "scripts/build_bundle.py": "",
         "configs/serving/logging_v1.yaml": "{}",
         "configs/text/segmenter.yaml": "{}",
         "configs/text/tone_v1.yaml": "tone",
@@ -30,27 +34,35 @@ def _make_source_tree(root: Path) -> None:
         "configs/relevance/product_types_v1.yaml.sha256": "digest",
         "src/reviewtrust/py.typed": "",
         "web/review.html": "hello",
-        "models/private/manifest.json": json.dumps({"card.json": "unused-by-test-loader"}),
         "models/private/card.json": "{}",
         "models/private/extra-private-file.txt": "no",
         "models/vncorenlp/jar": "resource",
         "data/private.csv": "no",
         ".env": "no",
         "web/hidden.log": "no",
+        "web/scratch.js": "ignored source-like file",
         "models/research/weights.npy": "no",
     }
     for relative, text in files.items():
         target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
+    monkeypatch.setattr(packaging, "ROOT", root)
+    monkeypatch.setattr(packaging, "tracked_app_sources", lambda _: _TRACKED_APP_SOURCES)
+    card: dict[str, object] = {"code": {"source_sha256": packaging.bundle_source_fingerprints(root, _TRACKED_APP_SOURCES)}}
+    card_path = root / "models/private/card.json"
+    card_path.write_text(json.dumps(card), encoding="utf-8")
+    card_path.with_name("manifest.json").write_text(
+        json.dumps({"card.json": hashlib.sha256(card_path.read_bytes()).hexdigest()}), encoding="utf-8"
+    )
+    return card
 
 
 def test_staged_release_context_copies_only_runtime_inputs_and_rejects_candidate(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     source = tmp_path / "source"
-    _make_source_tree(source)
-    monkeypatch.setattr(packaging, "ROOT", source)
+    card = _make_source_tree(source, monkeypatch)
 
     calls: list[bool] = []
 
@@ -58,7 +70,8 @@ def test_staged_release_context_copies_only_runtime_inputs_and_rejects_candidate
         calls.append(allow_candidate)
         if allow_candidate:
             raise AssertionError("Release staging must never allow candidate bundles.")
-        return SimpleNamespace(bundle_id="release12345")
+        manifest_sha = hashlib.sha256((path / "manifest.json").read_bytes()).hexdigest()
+        return SimpleNamespace(bundle_id="release12345", card=card, manifest_sha256=manifest_sha)
 
     monkeypatch.setattr(packaging, "verify_neural_bundle", fake_verify)
     context = tmp_path / "release-context"
@@ -67,12 +80,13 @@ def test_staged_release_context_copies_only_runtime_inputs_and_rejects_candidate
     assert evidence["bundle_id"] == "release12345"
     assert evidence["bundle_mode"] == "release"
     assert baked_bundle_mode(context) == "release"
-    assert (context / "models/runtime/card.json").read_text(encoding="utf-8") == "{}"
+    assert json.loads((context / "models/runtime/card.json").read_text(encoding="utf-8")) == card
     assert not (context / "models/runtime/extra-private-file.txt").exists()
     assert not (context / "models/vncorenlp").exists()
     assert not (context / "data").exists()
     assert not (context / ".env").exists()
     assert not (context / "web/hidden.log").exists()
+    assert not (context / "web/scratch.js").exists()
     verify_context(context)
 
     with pytest.raises(FileExistsError):
@@ -98,8 +112,7 @@ def test_staged_legacy_context_retains_b11_compatibility_and_detects_corruption(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     source = tmp_path / "source"
-    _make_source_tree(source)
-    monkeypatch.setattr(packaging, "ROOT", source)
+    _make_source_tree(source, monkeypatch)
     monkeypatch.setattr(packaging, "load_bundle", lambda _: SimpleNamespace(bundle_id="fixture"))
     config = {
         "resource_dir": "models/vncorenlp",
@@ -121,12 +134,64 @@ def test_staged_legacy_context_retains_b11_compatibility_and_detects_corruption(
     assert not (tmp_path / "not-created").exists()
 
 
+def test_release_context_rejects_app_source_from_another_build(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    source = tmp_path / "source"
+    card = _make_source_tree(source, monkeypatch)
+    bundle = source / "models/private"
+    manifest_sha = hashlib.sha256((bundle / "manifest.json").read_bytes()).hexdigest()
+    monkeypatch.setattr(
+        packaging, "verify_neural_bundle",
+        lambda *_, **__: SimpleNamespace(bundle_id="release12345", card=card, manifest_sha256=manifest_sha),
+    )
+    (source / "web/review.html").write_text("page from a later checkout", encoding="utf-8")
+
+    context = tmp_path / "wrong-release-context"
+    with pytest.raises(ValueError, match="source fingerprint"):
+        packaging.stage_context(context, source / "models/private")
+    assert not context.exists()
+
+
+@pytest.mark.parametrize("changed", ["manifest", "payload"])
+def test_release_context_rejects_bundle_changes_after_verification(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, changed: str,
+) -> None:
+    source = tmp_path / "source"
+    card = _make_source_tree(source, monkeypatch)
+    bundle = source / "models/private"
+    manifest = bundle / "manifest.json"
+    manifest_sha = hashlib.sha256(manifest.read_bytes()).hexdigest()
+
+    def verify_then_change(_path: Path, *, allow_candidate: bool):
+        assert not allow_candidate
+        if changed == "manifest":
+            payloads = json.loads(manifest.read_bytes())
+            extra_sha = hashlib.sha256((bundle / "extra-private-file.txt").read_bytes()).hexdigest()
+            manifest.write_text(json.dumps({**payloads, "extra-private-file.txt": extra_sha}), encoding="utf-8")
+        else:
+            (bundle / "card.json").write_text("changed between verification and staging", encoding="utf-8")
+        return SimpleNamespace(bundle_id=manifest_sha[:12], manifest_sha256=manifest_sha, card=card)
+
+    monkeypatch.setattr(packaging, "verify_neural_bundle", verify_then_change)
+    context = tmp_path / "rejected-context"
+    with pytest.raises(ValueError, match="Bundle .* changed"):
+        packaging.stage_context(context, bundle)
+    assert not (context / "models/runtime/extra-private-file.txt").exists()
+    assert not (context / "runtime-manifest.json").exists()
+
+
 def test_serving_lock_uses_only_registered_pins() -> None:
     root = Path(__file__).resolve().parents[1]
     full = {line for line in (root / "requirements.lock").read_text(encoding="utf-8").splitlines() if "==" in line}
-    for line in (root / "requirements-serving.lock").read_text(encoding="utf-8").splitlines():
-        if line and not line.startswith(("#", "--")):
-            assert line in full
+    serving = {
+        line for line in (root / "requirements-serving.lock").read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith(("#", "--"))
+    }
+    research_pins = {"filelock==4.2.4", "transformers==5.5.0"}
+    assert research_pins <= full
+    assert serving - full == {"filelock==4.3.0", "transformers==5.10.2"}  # D-124: serving-only pins
+    assert serving.isdisjoint(research_pins)
 
 
 def test_serving_lock_pins_transitive_runtime_dependencies() -> None:
