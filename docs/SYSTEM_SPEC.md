@@ -219,10 +219,12 @@ Enable it only after the team records the terms-of-use and robots check of DATA_
 - Parsed product ID only (no arbitrary URL fetch)
 - HTTPS
 - 5-second timeout for each call
+- 25-second total deadline that includes the wait for an import slot
 - Response size cap
 - No cookies or credentials
 - A maximum of 1 import per IP per 10 seconds and 1 upstream request per second
 - Reviewer names, IDs, avatars and images dropped on arrival
+- Count each upstream review ID once across the response pages. Discard these IDs after the request.
 - Phone numbers, emails and URLs in review text masked
 - No data kept after the response
 - Clear UI notice that the reviews come from the marketplace and that VietTrust did not do a check of them.
@@ -600,6 +602,7 @@ Settings:
 
 - `torch.set_num_threads(2)`
 - One inference at a time for each worker, behind an `asyncio` semaphore with a bounded wait queue (excess → 429)
+- The inference deadline starts when the request gets its slot. An expired or cancelled request cannot start queued inference. A native call already running keeps its slot until it ends.
 - CPU work runs in a thread pool, so that the event loop stays responsive.
 - The segmenter JVM is shared behind a lock (the thread safety of VnCoreNLP is not known).
 
