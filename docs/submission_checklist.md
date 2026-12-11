@@ -91,6 +91,8 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 Các ô R03–R05 dưới đây ghi kết quả của `release-1`. Nếu nhóm phê duyệt `release-2`, nghiệm thu lại R03–R06 và R08 theo digest mới trước khi dùng bản đó làm bằng chứng W04. [Kế hoạch phát hành](WEB_DEPLOYMENT_VI.md#kế-hoạch-release-2-chờ-phê-duyệt)
 
+Bản local gốc `4a0bd24`, bundle `ddebc590d348`, đã đạt R03 và R08 trên Linux/amd64. Bản vá phụ thuộc D-128 dùng một image local riêng. Bước chặn phụ thuộc của `release-2` còn **BLOCKED**. R04 và R05 cần revision và digest được duyệt. [Security Remediation Checklist](../reproducibility/reviews/workspace_audit_20261210.md#security-remediation-checklist)
+
 - [x] R01 — bundle phát hành và `card.json` · Minh · TT (đã merge PR #166 `7b7e987`, `bundle_id = a94fecde69ca`, parity CPU `2,41e-8 <= 1e-4`, build lại từ commit có tag trước R03, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
 - [x] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT (đã merge PR #166 `7b7e987`, Playwright offline trên bundle thật và 3 ca `test_product_browser.py` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
 - [x] R02 — `/explain` và trang Mô hình · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, test unit/API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
@@ -99,7 +101,7 @@ Các ô R03–R05 dưới đây ghi kết quả của `release-1`. Nếu nhóm p
 - [x] R03 — Dockerfile với bundle phát hành · Minh · TT (xong 10/12 trên tag `release-1` `4cab208`, `bundle_id = 8d0004773519`, `190/190` tệp khớp manifest, non-root `10001`, warm-up `--network none` `14,47 s`, sửa 1 byte fail-closed, Playwright Edge local xanh, [r03_docker_checks.json](../reproducibility/release/r03_docker_checks.json))
 - [x] R04 — deploy Azure đúng bundle đã đánh giá · Minh · TT (xong 10/12, digest `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `2 vCPU / 4 GiB`, `min 0 / max 2`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`, `spendingLimit = On`, HTTP + Playwright Edge xanh, cold start từ 0 replica `26,37 s <= 120 s`, [r04_azure_deployment.json](../reproducibility/release/r04_azure_deployment.json))
 - [x] R05 — load test · Minh · TT (xong 10/12, 5 phút 2 người dùng trên Azure: `analyze p95 = 0,89 s`, `explain p95 = 1,87 s`, `product 50 p95 = 6,70 s`, `batch 200 max = 2,97 s`, peak RSS `2,70 GiB` — đạt đủ `SYSTEM_SPEC §7`, [r05_load_test.json](../reproducibility/release/r05_load_test.json))
-- [ ] R06 — **BLOCKED** · Huy, Minh hỗ trợ truy cập · TT. Cần quyền đọc đúng OCI image theo digest của `release-1` hoặc bản xuất OCI tương ứng qua kênh riêng. [Bằng chứng và điều kiện mở chặn](../reproducibility/reviews/workspace_audit_20261210.md#r06-và-bundle-phát-hành)
+- [ ] R06 · Huy, Minh · TT. Credential **FAIL** trên `release-1`, privacy và integrity **PASS** trong phạm vi kiểm, dependency security **BLOCKED**. Candidate `release-2` bundle `0063c4380092` qua credential/privacy và integrity local. Duyệt rủi ro, xác minh đúng digest mới trên registry và revision nhận traffic trước khi đóng Issue #146. [Hồ sơ duyệt rủi ro](../reproducibility/reviews/workspace_audit_20261210.md#duyệt-rủi-ro-release-2)
 - [ ] R07 — video demo dự phòng · Huy + Minh · TT
 - [x] W01 — báo cáo cuối · Huy + Minh · TT (xong 10/12 theo [D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01): báo cáo tiếng Anh `02-model-report.pdf`, nhóm đã duyệt)
 - [ ] W02 — slide · Huy + Minh · TT

@@ -1,12 +1,12 @@
 # Triển khai web và Azure Container Apps
 
 **Cập nhật phát hành G5 (`release-1`, 10/12/2026) — Phụ trách:** Minh (SV2).
-URL công khai hiện đang chạy bản phát hành **M4 + I2** từ tag `release-1` (`4cab2088`, `bundle_id = 8d0004773519`, digest cố định `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`): [Mở VietTrust trên Azure](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/).
+Hồ sơ triển khai ghi URL công khai chạy bản phát hành **M4 + I2** từ tag `release-1` (`4cab2088`, `bundle_id = 8d0004773519`, digest cố định `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`): [Mở VietTrust trên Azure](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/).
 Xem bằng chứng R03–R05 đầy đủ tại [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1).
 
 ### Kiểm lại `release-1`
 
-GET hiện xác nhận `bundle_id = 8d0004773519`. R06 cần quyền đọc Azure và image để kiểm revision hiện hành cùng digest ghi ở trên. [Issue #146](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/issues/146)
+Lượt R06 ngày 11/12 xác nhận quyền pull ACR, revision `viettrust-demo--latest` nhận 100% traffic và `bundle_id = 8d0004773519`. Image có credential CI sandbox trong package Transformers. R06 credential **FAIL**, privacy **PASS** trong phạm vi kiểm, integrity **PASS**, dependency security **BLOCKED**. [Audit Ledger](../reproducibility/reviews/workspace_audit_20261210.md#r06-production-release-1-ngày-11122026)
 
 Khi đã được phê duyệt đo tải lại, chạy công cụ từ checkout có tham số `--expected-bundle`. Sau khi xác nhận đích là `release-1`, dùng Command Prompt tại gốc checkout.
 
@@ -16,21 +16,32 @@ Khi đã được phê duyệt đo tải lại, chạy công cụ từ checkout 
 
 ### Kế hoạch `release-2` chờ phê duyệt
 
-Sau khi mã và đặc tả đã tích hợp, dùng checkout sạch ở commit có tag `release-2` đã được phê duyệt. Kiểm `HEAD` trùng commit của tag. Build lại từ trọng số M4 + I2, tokenizer, calibration và bằng chứng G4 đã khóa. Ghi `bundle_id`, SHA-256 của bundle manifest, commit và digest của image. Mỗi lần build gắn với đúng checkout nên bundle ID chính thức có thể khác ID lúc kiểm local.
+Candidate local từ `4a0bd24` có `bundle_id = ddebc590d348`. R03 và R08 đã đạt local. Nghiệm thu phụ thuộc còn mở trước khi đưa image lên ACR. [Bằng chứng candidate](../reproducibility/reviews/workspace_audit_20261210.md#nghiệm-thu-candidate-release-2-ngày-11122026)
+
+Bản vá D-128 tạo image local riêng trên cùng baseline và bundle. Giữ image
+gốc để đối chiếu. Bước chặn phụ thuộc của `release-2` còn **BLOCKED**. Dùng
+checklist để theo dõi bản vá, phạm vi quét, thư viện Java đã freeze và
+quyết định rủi ro còn lại. [Security Remediation Checklist](../reproducibility/reviews/workspace_audit_20261210.md#security-remediation-checklist)
+
+Khi đã xử lý kết quả quét và có phê duyệt phát hành, chốt SHA sạch trên `main` với CI đã đạt. Gắn tag `release-2` vào đúng SHA được duyệt. Dùng kết quả quét và smoke gắn với chính image sẽ đưa lên ACR. Nếu SHA, payload hoặc image digest khác lần nghiệm thu, chạy lại các kiểm tra local trên bản mới. Kiểm `HEAD` trùng commit của tag. Build lại từ trọng số M4 + I2, tokenizer, calibration và bằng chứng G4 đã khóa. Ghi `bundle_id`, SHA-256 của bundle manifest, commit và digest của image. Mỗi lần build gắn với đúng checkout nên bundle ID chính thức có thể khác ID lúc kiểm local.
 
 Trước khi build, đối chiếu dung lượng trống của ổ chứa bundle, context và VHD Docker. Trên máy kiểm Windows, `TEMP`, `TMP`, context mặc định và VHD cùng nằm ở D:. Ước lượng khoảng 14 GB trống trên D: cho bundle và context khoảng 2,24 GB, hai bản layer theo kích thước image 4,79 GB và khoảng dự phòng. Đo lại các ổ nếu đổi đường dẫn hoặc không có cache. Xem [kiểm kê dung lượng](../reproducibility/reviews/workspace_audit_20261210.md#dung-lượng-và-artifact-tạm).
 
-Chạy từ gốc checkout trong Command Prompt. Lấy đường dẫn tokenizer từ snapshot PhoBERT đã ghim trên máy build.
+Chạy từ gốc checkout trong Command Prompt. Gán `VIETTRUST_RESEARCH_JAR` và `VIETTRUST_JAVA_DEPS` cho JAR nghiên cứu và thư mục chứa các JAR phụ thuộc theo hồ sơ artifact. Gán `VIETTRUST_TOKENIZER_SNAPSHOT` cho thư mục tokenizer nội bộ mang tên revision PhoBERT đã ghim. Dừng nếu checkout có thay đổi, tag trỏ khác `HEAD` hoặc một lệnh kiểm thất bại.
 
 ```bat
 git status --porcelain
 git rev-parse HEAD
 git rev-parse "release-2^{commit}"
+.venv\Scripts\python.exe -X utf8 scripts/build_serving_segmenter.py ^
+  "%VIETTRUST_RESEARCH_JAR%" "%VIETTRUST_JAVA_DEPS%" build/vncorenlp-serving-v1
 .venv\Scripts\python.exe -X utf8 scripts/build_bundle.py --out models/bundles/release-2 ^
-  --tokenizer-snapshot artifacts/n15_docker_20261208/hub/models--vinai--phobert-base/snapshots/01daacda68afe13d83023d16ec647239e344a1e6
+  --tokenizer-snapshot "%VIETTRUST_TOKENIZER_SNAPSHOT%" ^
+  --serving-segmenter build/vncorenlp-serving-v1
 .venv\Scripts\python.exe -X utf8 -I scripts/prepare_container.py --mode release ^
   --bundle models/bundles/release-2 --output build/release-2
-docker build --platform linux/amd64 -t viettrust:release-2 build/release-2
+docker buildx build --platform linux/amd64 --load --metadata-file build/release-2-build.json ^
+  -t viettrust:release-2 build/release-2
 docker run --rm --network none --cpus=2 --memory=4g --entrypoint python viettrust:release-2 -m reviewtrust.serving.container --verify-only
 ```
 
@@ -38,19 +49,36 @@ docker run --rm --network none --cpus=2 --memory=4g --entrypoint python viettrus
 |---|---|
 | R03 · Image | Kiểm toàn bộ file theo manifest, `pip check`, UID non-root và `--verify-only`. Kiểm từ chối bundle lỗi, cold start ngoại tuyến và các API đã đăng ký trên Linux/amd64 với 2 vCPU và 4 GiB. |
 | R08 · Dashboard | Chạy Playwright với đúng bundle M4 + I2. Kiểm báo cáo mẫu, dẫn chứng, trạng thái lỗi, CSV, và ID trong UI, `/readyz` và `/api/v1/model`. Dùng review tự viết và bằng chứng parity gắn với cùng payload G4. |
-| R06 · Secret, dữ liệu và phụ thuộc | Quét repo, các layer, runtime filesystem và package của đúng image candidate. Chỉ cho trọng số runtime đã duyệt vào image. Ghi phạm vi scanner, kể cả wheel Torch `+cpu` và phần native ngoài phạm vi tra PyPI. Sau khi phát hành vào ACR, xác minh lại digest registry trước khi dùng kết quả cho revision phục vụ. |
+| R06 · Secret, dữ liệu và phụ thuộc | Quét repo, các layer, filesystem cuối và package của đúng candidate. Ghi phiên bản scanner, thời điểm DB và SBOM nếu có. Kiểm riêng wheel Torch `+cpu` và phạm vi native. Đối chiếu kết quả với advisory và đường chạy trước khi quyết định rủi ro. Sau khi push, đối chiếu digest tại ACR trước khi nghiệm thu revision. |
 | R04 · Azure | Khi đã được phê duyệt triển khai, xác minh revision hiện hành, cấu hình và digest rollback. Dùng ACR hiện có và cập nhật `viettrust-demo` theo digest mới. Kiểm digest của revision đang nhận traffic, bundle ID, startup từ 0 replica và smoke qua URL công khai. |
 | R05 · Tải | Sau R04, chạy `scripts/load_test.py` trong 300 giây với 2 người dùng đồng thời và `--expected-bundle` của `release-2`. Ghi p50, p95, throughput, mã lỗi, bộ nhớ và cold start. Áp dụng [ngưỡng SYSTEM_SPEC §7](SYSTEM_SPEC.md#7-performance-budget). |
 
+Nếu chạy container local với `--read-only`, cấp `/tmp` ghi được bằng tmpfs. Cả baseline và candidate trả 503 lúc khởi động khi thiếu thư mục tạm ghi được. [Kết quả smoke](../reproducibility/reviews/workspace_audit_20261210.md#giới-hạn-scanner-và-kết-quả-nghiệm-thu)
+
 Trước R04, kiểm đúng subscription Azure for Students và các giới hạn của [D-93](../reproducibility/decisions.md#d-93--select-azure-for-the-project-demo). Giữ spending limit `On`, cảnh báo ngân sách 10 USD, Consumption, ACR Basic, 2 vCPU, 4 GiB, 0–2 replica, ngưỡng HTTP 2 và chính sách log hiện hành. Cảnh báo ngân sách báo mức chi. Spending limit của subscription kiểm soát mức dùng tín dụng. Kiểm hạn và số dư tín dụng với người quản lý subscription. Quy trình này dùng tài nguyên hiện có và không yêu cầu chạy hai revision để chia traffic. [Ngân sách Azure](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) · [Spending limit](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit)
 
-Sau khi R03, R08 và phần kiểm candidate của R06 đạt, Minh dùng tag registry `release-2` khi được phép push. Đối chiếu digest registry. Nếu registry trả OCI index, ghi cả digest index và manifest Linux/amd64. Kiểm revision mode thực tế. Cấu hình đã chốt dùng `Single`. Nếu khác, đối chiếu lại traffic và chi phí trước khi cập nhật. Khi đã quyết định triển khai, gán `VIETTRUST_RELEASE_IMAGE` cho đường dẫn image đầy đủ dạng `registry/viettrust@sha256:…` đã xác minh và chỉ cập nhật trường image của app đã có. [Azure Container Apps revisions](https://learn.microsoft.com/en-us/azure/container-apps/revisions)
+Sau khi R03, R08 và phần kiểm candidate của R06 đạt, Minh dùng tag registry `release-2` khi được phép push. Giữ một bản ghi ánh xạ SHA Git, bundle manifest, OCI index và manifest Linux/amd64 của image local. Lấy đúng digest từ ACR sau push để đối chiếu với bản ghi. Kiểm image lấy theo digest đó trước khi cập nhật revision. Nếu registry trả OCI index, ghi cả digest index và manifest Linux/amd64. Kiểm revision mode thực tế. Cấu hình đã chốt dùng `Single`. Nếu khác, đối chiếu lại traffic và chi phí trước khi cập nhật. Khi đã quyết định triển khai, gán `VIETTRUST_RELEASE_IMAGE` cho đường dẫn image đầy đủ dạng `registry/viettrust@sha256:…` đã xác minh và chỉ cập nhật trường image của app đã có. [Azure Container Apps revisions](https://learn.microsoft.com/en-us/azure/container-apps/revisions)
 
 ```bat
 az containerapp update --resource-group rg-viettrust-demo --name viettrust-demo --image "%VIETTRUST_RELEASE_IMAGE%"
 ```
 
-Rollback khi digest, bundle ID hoặc readiness sai, smoke lỗi, hoặc R05 vượt ngưỡng. Dùng digest và cấu hình đã ghi ngay trước khi đổi revision. Nếu nguồn là `release-1`, dùng digest cố định ghi ở đầu tài liệu. Kiểm lại `/readyz`, bundle ID, traffic và cấu hình trước khi hết lượt xử lý.
+Trước khi triển khai, Minh chốt digest phục hồi đã qua security gate hoặc phương án tạm hạn chế ingress công khai, cùng người phê duyệt. `release-1` đã FAIL credential và còn advisory chưa xử lý. Ở mode Single, Azure tiếp tục gửi traffic tới revision cũ nếu revision mới chưa ready. Khi đó, kiểm revision, bundle ID và phạm vi phơi nhiễm của revision còn phục vụ. Dừng rollout nếu digest, bundle ID, readiness, smoke hoặc R05 không đạt. Nếu sự cố xảy ra sau chuyển traffic, áp dụng phương án phục hồi đã được duyệt. Kiểm lại `/readyz`, bundle ID, traffic và cấu hình. Chỉ dùng kết quả R05 từ URL đang nhận traffic của đúng revision. [Azure revision mode](https://learn.microsoft.com/en-us/azure/container-apps/revisions)
+
+#### Bàn giao digest và điều kiện R04
+
+1. Minh nhận OCI archive qua kênh riêng có kiểm soát truy cập nếu cần bàn giao giữa hai máy. Gửi kèm SHA-256 của archive, SHA Git, tag, ID và hai SHA-256 manifest của bundle/runtime, OCI index và manifest Linux/amd64. Minh kiểm checksum archive và các digest trong OCI layout trước khi nhập hoặc push. Chỉ chuyển image từ bản build đã nghiệm thu. Gửi corresponding source và thông tin license theo hồ sơ VnCoreNLP khi phân phối.
+2. Sau khi được phép push, kiểm digest ACR theo OCI media type. So sánh digest index và digest Linux/amd64 với bản ghi build. Pull theo digest từ ACR để kiểm lại bundle và platform. Nếu chuỗi digest khác, dừng và nghiệm thu R03, R06, R08, parity và integrity trên đúng image sẽ dùng. Ghi link bằng chứng cho từng digest.
+3. Khi được phép triển khai, xác minh revision mode, revision active và trọng số traffic. Kiểm digest image của từng revision nhận traffic. Kiểm TLS, cổng 8080, cấu hình probe, UID/GID của image, offline bundle, cờ product import và egress tương ứng, cùng mount, sidecar và đường xác thực theo hồ sơ rủi ro. Sau đó ghi cold start thật từ 0 replica, `/healthz`, `/readyz`, bundle ID ở API và UI, smoke hợp đồng và R05 trên revision đích.
+4. Trước cửa sổ triển khai, xác nhận quota, mức dùng và số dư tín dụng với Minh. Azure ARM ngày 11/12 trả subscription `Enabled` và spending limit `On`. Mức 10 USD/tháng là giá trị ghi trong hồ sơ R04. Quyền hiện tại không đọc được budget ở subscription. Giữ cấu hình tài nguyên đã duyệt và dừng nếu giới hạn chi phí chưa được xác nhận. [Hồ sơ R04](../reproducibility/release/r04_azure_deployment.json) · [Azure Container Apps billing](https://learn.microsoft.com/en-us/azure/container-apps/billing)
+
+Nếu chưa có image phục hồi đạt security gate, Minh chuẩn bị danh sách IPv4 CIDR của nhóm để giới hạn ingress khi nhóm phê duyệt. Cấu hình ingress áp dụng cho toàn app. Lưu cấu hình ingress trước thay đổi và kiểm quyền truy cập ở cả một IP được phép và một IP ngoài danh sách. Chỉ mở lại public sau khi đúng digest và revision qua các bước nghiệm thu. [Azure ingress](https://learn.microsoft.com/en-us/azure/container-apps/ingress-how-to) · [Azure IP restrictions](https://learn.microsoft.com/en-us/azure/container-apps/ip-restrictions)
+
+### Artifact VnCoreNLP cho release-2
+
+Dùng JAR nghiên cứu đúng hash và các JAR Maven Central đúng pin trong [hồ sơ artifact](../reproducibility/release/serving_segmenter_v1.json). Gọi `scripts/build_serving_segmenter.py` với JAR nghiên cứu, thư mục dependency và thư mục đầu ra mới. Truyền đầu ra với `--serving-segmenter` cho `scripts/build_bundle.py`. Dùng `scripts/prepare_container.py` với bundle mới. Đối chiếu SHA-256 của artifact, manifest bundle và OCI index. Khi phân phối artifact, cung cấp corresponding source, script đóng gói, license và NOTICE theo hồ sơ.
+
+Trong R06, xác minh OCI digest đã chọn, rồi truyền luồng `docker image save` của đúng image vào `scripts/check_serving_credential.py --sha256`. Dùng fingerprint từ bằng chứng local, giữ token ngoài command và hồ sơ. Kiểm trả exit 1 nếu tìm thấy fingerprint ở layer hoặc metadata. Kiểm trả exit 2 nếu archive không đọc được. Giữ bước này cùng quét secret chung vì Trivy từng bỏ sót credential upstream.
 
 *Lưu ý nhập link Tiki trên Azure:* trên vùng `malaysiawest`, Tiki trả `502 LOOKUP_FAILED` cho dải IP cloud Azure (`890,6 ms`), trong khi cùng image `viettrust:release-1` chạy local (IP Việt Nam) nhập thành công `23` review. Khi demo tính năng nhập link Tiki thật, chạy container local với `-e VIETTRUST_ENABLE_PRODUCT_IMPORT=1`.
 

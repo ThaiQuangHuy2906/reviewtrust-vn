@@ -1540,3 +1540,25 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
 - E06 chỉ cho thay thế aggregate replay cùng sự kiện và chuẩn bị đầu ra
   riêng tư được yêu cầu trước khi xuất bản. Các tệp G4, E06 đã công bố
   và PDF W01 giữ nguyên hash.
+
+### D-128 — Vá phụ thuộc của candidate release-2
+
+- Giữ base Python 3.11 trên Debian Bookworm theo digest đã ghim. So sánh
+  kho package ký của Debian với image và ghim các bản vá Bookworm hiện
+  có của util-linux, glibc, PAM, libzstd và zlib. Ghim bản Java 17 đã xác
+  minh tương thích.
+- Ghim wheel pip và setuptools từ PyPI bằng SHA-256. Setuptools tự build
+  được `py_vncorenlp` theo pin hiện tại. Bỏ gói `wheel` và thư mục
+  bootstrap `ensurepip` khỏi filesystem cuối. Kiểm cả nội dung trong các
+  layer base với scan filesystem cuối.
+- Giữ lock phục vụ, M4 + I2 và JAR đã freeze. Điều kiện chấp nhận rủi ro
+  và bằng chứng gắn với từng image nằm trong
+  [Security Remediation Checklist](reviews/workspace_audit_20261210.md#security-remediation-checklist).
+  R06 của `release-1` vẫn cần đúng OCI digest đã triển khai.
+
+### D-129 — VnCoreNLP riêng cho serving và điều kiện bảo mật release-2
+
+- Phạm vi được Huy phê duyệt ngày 11/12/2026. Bản phát hành serving có thể dùng `vncorenlp-serving-v1` sau khi qua kiểm parity. Giữ nguyên JAR, cấu hình, mã tiền xử lý và các hash của nghiên cứu.
+- Artifact serving giữ mã tách từ VnCoreNLP 1.2 và hai tài nguyên wseg theo D05. Đóng gói JAR riêng với Log4j 2 qua bridge và Guava đã vá. Ghim hash của JAR và từng dependency. Chỉ nạp trên đường serving qua bundle đã xác minh. [Nguồn và license](release/serving_segmenter_v1.json)
+- Loại module test của Transformers và bytecode chứa credential ngay trong layer cài package. Giữ các bản vá D-128. Nghiệm thu theo digest local, gồm từng layer, filesystem cuối, dependency, parity và integrity. Nhóm duyệt rủi ro tồn dư và triển khai trong quyết định riêng.
+- Ghim trường hệ tạo ZIP theo byte của JAR serving đã nghiệm thu. Giá trị mặc định của Python khác giữa Windows và Linux. Cố định trường này để tái lập đúng JAR trên hai nền tảng.
