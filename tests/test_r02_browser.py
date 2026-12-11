@@ -98,6 +98,10 @@ def _sample_model_card() -> dict[str, object]:
             "deployed_model": "I2",
             "seed": 42,
             "uit_visd4sa": [{"model": "I2", "comments": 2225, "pair_micro_f1": 0.8411, "pair_macro_f1": 0.62, "aspect_micro_f1": 0.8925, "aspect_macro_f1": 0.85}],
+            "viettrust_eval_gold_no_spam": [
+                {"model": "I2", "comments": 214, "pair_micro_f1": 0.6578, "pair_macro_f1": 0.45,
+                 "aspect_micro_f1": 0.74, "aspect_macro_f1": 0.69}
+            ],
             "viettrust_eval": [{"model": "I2", "comments": 302, "pair_micro_f1": 0.66, "pair_macro_f1": 0.45, "aspect_micro_f1": 0.7469, "aspect_macro_f1": 0.69}],
         },
         "end_to_end": {
@@ -259,6 +263,8 @@ def test_model_page_renders_live_card_not_ready_and_mobile(r02_app, browser) -> 
     assert page.locator("#confusion-body tr").count() == 4
     assert page.get_by_text("2.796", exact=False).is_visible()
     assert page.get_by_text("display_only", exact=False).first.is_visible()
+    assert page.locator("#insight-eval-primary-body").get_by_text("214", exact=True).is_visible()
+    assert page.locator("#insight-eval-body").get_by_text("302", exact=True).is_visible()
     assert page.evaluate("document.documentElement.scrollWidth") <= 360
 
     # 503 NOT_READY recovery with reload button

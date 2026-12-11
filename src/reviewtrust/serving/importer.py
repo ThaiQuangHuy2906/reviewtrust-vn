@@ -200,11 +200,11 @@ class TikiProductImporter:
         self._semaphore = asyncio.Semaphore(MAX_OUTBOUND_CONCURRENCY)
 
     async def _fetch_json(self, client: httpx.AsyncClient, url: str, *, deadline: float) -> dict[str, Any]:
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
+        loop = asyncio.get_running_loop()
+        if deadline <= loop.time():
             raise ApiError("TIMEOUT", retryable=True)
         await self.throttle.wait()
-        call_timeout = min(self._timeout, deadline - time.monotonic())
+        call_timeout = min(self._timeout, deadline - loop.time())
         if call_timeout <= 0:
             raise ApiError("TIMEOUT", retryable=True)
 
@@ -227,13 +227,17 @@ class TikiProductImporter:
                 return bytes(buf)
 
         try:
-            raw_body = await asyncio.wait_for(_stream_once(), timeout=call_timeout)
+            async with asyncio.timeout(call_timeout):
+                raw_body = await _stream_once()
         except ApiError:
             raise
         except (TimeoutError, httpx.TimeoutException):
             raise ApiError("TIMEOUT", retryable=True) from None
         except httpx.HTTPError:
             raise ApiError("LOOKUP_FAILED") from None
+        finally:
+            # Each import reuses its client for sequential calls. Do not replay upstream cookies.
+            client.cookies.clear()
 
         try:
             parsed = json.loads(raw_body.decode("utf-8"))
@@ -246,7 +250,14 @@ class TikiProductImporter:
     async def import_product(self, product_url: str) -> dict[str, Any]:
         """Validate URL, fetch Tiki product metadata and up to 50 newest text reviews."""
         product_id = parse_tiki_product_id(product_url)
-        deadline = time.monotonic() + self._total_deadline_seconds
+        deadline = asyncio.get_running_loop().time() + self._total_deadline_seconds
+        try:
+            async with asyncio.timeout_at(deadline):
+                return await self._import_product(product_id, deadline=deadline)
+        except TimeoutError:
+            raise ApiError("TIMEOUT", retryable=True) from None
+
+    async def _import_product(self, product_id: str, *, deadline: float) -> dict[str, Any]:
         headers = {
             "User-Agent": "VietTrust/4.2.0 (academic product review analyzer; +https://github.com)",
             "Accept": "application/json",
@@ -279,6 +290,8 @@ class TikiProductImporter:
             category = map_tiki_category(product_raw)
 
             collected: list[tuple[int, int, str]] = []
+            # New reviews can shift the offsets between consecutive pages.
+            seen_review_ids: set[int] = set()
             total_codepoints = 0
             seen_order = 0
             for page in range(1, self._max_pages + 1):
@@ -292,6 +305,10 @@ class TikiProductImporter:
                     break
                 for row in rows:
                     if not isinstance(row, dict):
+                        continue
+                    raw_id = row.get("id")
+                    review_id = raw_id if type(raw_id) is int and raw_id > 0 else None
+                    if review_id is not None and review_id in seen_review_ids:
                         continue
                     # Drop reviewer names, IDs, avatars, images, and seller replies on arrival.
                     content = row.get("content")
@@ -307,6 +324,8 @@ class TikiProductImporter:
                     created_raw = row.get("created_at")
                     created_at = int(created_raw) if isinstance(created_raw, int) and not isinstance(created_raw, bool) else 0
                     collected.append((created_at, seen_order, cleaned))
+                    if review_id is not None:
+                        seen_review_ids.add(review_id)
                     total_codepoints += len(cleaned)
                     seen_order += 1
                     if len(collected) >= self._max_reviews:

@@ -3,7 +3,7 @@
 import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict
-from time import perf_counter
+from time import monotonic, perf_counter
 from typing import Any
 
 from reviewtrust.aggregation.aggregate import SERVICE, Claim, RoutedReview, aggregate_v1
@@ -39,6 +39,11 @@ def _claim(claim: Claim) -> dict[str, Any]:
     return {**asdict(claim), "aspect_vi": ASPECT_NAMES[claim.aspect]}
 
 
+def _check_deadline(deadline: float | None) -> None:
+    if deadline is not None and monotonic() >= deadline:
+        raise ApiError("TIMEOUT", retryable=True)
+
+
 class ProductReportService:
     """Run a single review-only guard, then I0 and the configured MatchGate."""
 
@@ -61,9 +66,10 @@ class ProductReportService:
         self.insight_model_id = insight_model_id
         self.context_warning = context_warning
 
-    def build(self, payload: ProductRequest, request_id: str) -> dict[str, Any]:
+    def build(self, payload: ProductRequest, request_id: str, *, deadline: float | None = None) -> dict[str, Any]:
         """Return a spec-shaped report or raise a safe API error."""
         started = perf_counter()
+        _check_deadline(deadline)
         if len(payload.reviews) > 100:
             raise ApiError("TOO_MANY_REVIEWS")
         if sum(len(row.text) for row in payload.reviews if isinstance(row.text, str)) > 100_000:
@@ -75,15 +81,17 @@ class ProductReportService:
         errors = []
         truncated = False
         for review_id, row in zip(ids, payload.reviews, strict=True):
+            _check_deadline(deadline)
             if not isinstance(row.text, str):
                 errors.append({"review_id": review_id, "code": "INVALID_TYPE"})
                 continue
             try:
-                review, review_truncated = self._review(review_id, row.text, target)
+                review, review_truncated = self._review(review_id, row.text, target, deadline=deadline)
                 reviews.append(review)
                 truncated |= review_truncated
             except ReviewInputError as exc:
                 errors.append({"review_id": review_id, "code": exc.code})
+        _check_deadline(deadline)
         if not reviews:
             raise ApiError("NO_VALID_REVIEW")
         report = aggregate_v1(
@@ -106,6 +114,7 @@ class ProductReportService:
                 guard_warnings.append("CONTEXT_MODEL_NOT_DEPLOYED")
         if truncated:
             guard_warnings.append("REVIEW_TRUNCATED")
+        _check_deadline(deadline)
         return {
             "request_id": request_id,
             "bundle_id": self.bundle_id,
@@ -144,13 +153,16 @@ class ProductReportService:
             "timing_ms": round((perf_counter() - started) * 1000),
         }
 
-    def _review(self, review_id: str, text: str, target: str | None) -> tuple[RoutedReview, bool]:
+    def _review(
+        self, review_id: str, text: str, target: str | None, *, deadline: float | None,
+    ) -> tuple[RoutedReview, bool]:
         light = project_light_v2(text)
         if not light:
             raise ReviewInputError("EMPTY_REVIEW")
         if len(light) > 3_000:
             raise ReviewInputError("TEXT_TOO_LONG")
         prediction = self.guard(text)
+        _check_deadline(deadline)
         probabilities = prediction["probabilities"]
         if not isinstance(probabilities, Mapping) or set(probabilities) != set(LABELS):
             raise ValueError("Invalid guard labels.")
@@ -169,6 +181,7 @@ class ProductReportService:
             pairs = list(self.insight(text)) if self.insight else apply_i0(
                 self.lexicon, text, segment_clause=self.segment,
             )
+        _check_deadline(deadline)
         if route.bucket == "service":
             pairs = [pair for pair in pairs if pair.pair.startswith(SERVICE + "#")]
         if route.bucket == "product":

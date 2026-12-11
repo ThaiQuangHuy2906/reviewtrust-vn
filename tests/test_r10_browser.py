@@ -150,7 +150,18 @@ def test_batch_page_upload_sort_filter_downloads_and_mobile(batch_app, browser, 
     parsed = json.loads(out_json.read_text(encoding="utf-8"))
     assert parsed["total_rows"] == 3 and parsed["failed_rows"] == 1
 
-    # 6. 503 NOT_READY state
+    page.locator("#batch-file").set_input_files({
+        "name": "replacement.csv",
+        "mimeType": "text/csv",
+        "buffer": "review_text\nMàn hình rõ.\n".encode(),
+    })
+    assert page.locator("#batch-results").is_hidden()
+    assert page.locator("#download-csv").is_hidden()
+    assert page.locator("#download-json").is_hidden()
+    assert page.locator("#batch-submit").is_enabled()
+    assert page.locator("#batch-status").get_attribute("data-kind") == "idle"
+
+    # 6. 503 NOT_READY state for the replacement input
     app.state.ready = False
     page.locator("#batch-submit").click()
     page.locator("#batch-status").filter(has_text="chưa sẵn sàng").wait_for()

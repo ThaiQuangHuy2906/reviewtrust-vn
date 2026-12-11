@@ -18,10 +18,10 @@ test("rejects missing headers, incomplete rows and malformed escaping", () => {
   }
 });
 
-test("dashboard shows claims, evidence and case-safe errors at the DOM boundary", async () => {
+test("dashboard shows claims, evidence and case-safe errors at the DOM boundary", async (t) => {
   class Element {
     value = ""; textContent = ""; hidden = false; disabled = false;
-    children = []; events = {}; attributes = {}; files = [];
+    children = []; events = {}; attributes = {}; files = []; options = [];
     constructor(tag = "", namespaceURI = null) { this.tag = tag; this.namespaceURI = namespaceURI; }
     addEventListener(event, action) { this.events[event] = action; }
     querySelector() { return button; }
@@ -78,6 +78,8 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
   assert.ok(find("model-status").textContent.includes("initialbundle"));
   find("reviews").value = `${literal}\nPin tốt`;
   const submit = () => find("product-form").events.submit({ preventDefault() {} });
+  const importSubmit = () => find("import-form").events.submit({ preventDefault() {} });
+  const edit = (id) => find("product-form").events.input({ target: find(id) });
   await submit();
   assert.equal(find("product-report").hidden, false);
   assert.ok(find("model-status").textContent.includes("bundle test"));
@@ -111,7 +113,7 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
   globalThis.fetch = async () => new Promise((resolve) => { settleOld = resolve; });
   const old = submit();
   assert.equal(button.disabled, true);
-  find("product-form").events.input();
+  edit("reviews");
   globalThis.fetch = async () => Response.json({ ...report, bundle_id: "newer" });
   await submit();
   settleOld(Response.json({ ...report, bundle_id: "stale" }));
@@ -119,4 +121,131 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
   const parts = walk(find("product-report"));
   assert.ok(parts.some((element) => element.textContent.includes("newer")));
   assert.ok(parts.every((element) => !element.textContent.includes("stale")));
+
+  // An import that completes during analysis supersedes the form and its running report.
+  let resolveImport;
+  let resolveAnalysis;
+  let importSignal;
+  globalThis.fetch = (url, { signal }) => new Promise((resolve) => {
+    if (url === "/api/v1/product/import") {
+      resolveImport = resolve;
+      importSignal = signal;
+    } else if (url === "/api/v1/product/analyze") resolveAnalysis = resolve;
+    else throw new Error("Unexpected request");
+  });
+  const importResponse = () => Response.json({
+    product: { name: "Sản phẩm mẫu" },
+    reviews: [{ text: "Pin dùng ổn." }],
+    notice: "Review được nhập từ Tiki.",
+  });
+  find("import-url").value = "https://tiki.vn/p123.html";
+  const importing = importSubmit();
+  const analyzing = submit();
+  assert.equal(button.disabled, true);
+  resolveImport(importResponse());
+  await importing;
+  resolveAnalysis(Response.json({ ...report, bundle_id: "superseded" }));
+  await analyzing;
+  assert.equal(find("reviews").value, "Pin dùng ổn.");
+  assert.equal(find("product-report").hidden, true);
+  assert.equal(button.disabled, false);
+  assert.equal(Object.hasOwn(find("product-report").attributes, "aria-busy"), false);
+  assert.equal(find("product-status").textContent, "");
+
+  await t.test("retains Tiki source while imported reviews remain after a failed retry", async () => {
+    const retry = importSubmit();
+    const shownDuringRetry = !find("import-notice").hidden;
+    resolveImport(Response.json({}, { status: 502 }));
+    await retry;
+    assert.equal(shownDuringRetry, true);
+    assert.equal(find("import-notice").hidden, false);
+    assert.equal(find("reviews").value, "Pin dùng ổn.");
+    find("import-url").value = "https://tiki.vn/p124.html";
+    find("import-url").events.input();
+    assert.equal(find("import-status").textContent, "");
+    assert.equal(find("import-notice").hidden, false);
+  });
+
+  for (const [name, replace] of [
+    ["manual text", () => { find("reviews").value = "Review viết tay."; edit("reviews"); }],
+    ["a sample product", () => find("sample").events.change({ target: { value: "0" } })],
+  ]) {
+    await t.test(`clears Tiki source when ${name} replaces imported reviews`, async () => {
+      const pending = importSubmit();
+      resolveImport(importResponse());
+      await pending;
+      assert.equal(find("import-notice").hidden, false);
+      replace();
+      assert.equal(find("import-notice").hidden, true);
+      assert.equal(find("import-status").textContent, "");
+    });
+  }
+
+  await t.test("shows Tiki source only when imported text is selected instead of a CSV", async () => {
+    const pending = importSubmit();
+    resolveImport(importResponse());
+    await pending;
+    const csv = find("csv");
+    csv.files = [new File(["review_text\nMàn hình rõ.\n"], "reviews.csv")];
+    edit("csv");
+    const hiddenDuringCsv = find("import-notice").hidden;
+    const statusDuringCsv = find("import-status").textContent;
+    csv.files = [];
+    edit("csv");
+    assert.equal(hiddenDuringCsv, true);
+    assert.equal(statusDuringCsv, "");
+    assert.equal(find("import-notice").hidden, false);
+    assert.equal(find("reviews").value, "Pin dùng ổn.");
+  });
+
+  // Editing the form cancels an outstanding import and its loading status.
+  const canceledImport = importSubmit();
+  assert.equal(find("import-btn").disabled, true);
+  find("reviews").value = "Review viết tay.";
+  edit("reviews");
+  assert.equal(importSignal.aborted, true);
+  resolveImport(Response.json({
+    product: { name: "Sản phẩm cũ" },
+    reviews: [{ text: "Review đến muộn." }],
+    notice: "Review được nhập từ Tiki.",
+  }));
+  await canceledImport;
+  assert.equal(find("reviews").value, "Review viết tay.");
+  assert.equal(find("import-btn").disabled, false);
+  assert.equal(find("import-status").textContent, "");
+
+  const canceledByUrl = importSubmit();
+  find("import-url").value = "https://tiki.vn/p125.html";
+  find("import-url").events.input();
+  assert.equal(importSignal.aborted, true);
+  resolveImport(Response.json({
+    product: { name: "Sản phẩm cũ" },
+    reviews: [{ text: "Review đến muộn." }],
+    notice: "Review được nhập từ Tiki.",
+  }));
+  await canceledByUrl;
+  assert.equal(find("reviews").value, "Review viết tay.");
+  assert.equal(find("import-btn").disabled, false);
+  assert.equal(find("import-status").textContent, "");
+
+  await t.test("report timeout leaves a newer import active", async (probe) => {
+    let expire;
+    const nativeSetTimeout = globalThis.setTimeout;
+    probe.mock.method(globalThis, "setTimeout", (callback, delay) => {
+      if (delay !== 100_000) return nativeSetTimeout(callback, delay);
+      expire = callback;
+      return null;
+    });
+    const reportPending = submit();
+    const importPending = importSubmit();
+    expire();
+    const importAborted = importSignal.aborted;
+    const reportCanRetry = !button.disabled && !Object.hasOwn(find("product-report").attributes, "aria-busy");
+    resolveAnalysis(Response.json(report));
+    resolveImport(importResponse());
+    await Promise.all([reportPending, importPending]);
+    assert.equal(importAborted, false);
+    assert.equal(reportCanRetry, true);
+    assert.equal(find("reviews").value, "Pin dùng ổn.");
+  });
 });

@@ -75,8 +75,8 @@ class InferenceGate:
         if task.cancelled():
             return
         error = task.exception()
-        # The request handler records expected input errors as 422.
-        if error is not None and not isinstance(error, (ReviewInputError, ApiError)):
+        # The request handler records validation errors and inference timeouts.
+        if error is not None and not isinstance(error, (ReviewInputError, ApiError, TimeoutError)):
             logger.error(
                 "request_id=background route=inference status=500 duration_ms=0 "
                 "bundle_id=none code=INFERENCE_FAILED"
@@ -98,7 +98,8 @@ class InferenceGate:
             self._waiting += 1
         try:
             try:
-                await asyncio.wait_for(self._semaphore.acquire(), timeout=self._wait_seconds)
+                async with asyncio.timeout(self._wait_seconds):
+                    await self._semaphore.acquire()
             except TimeoutError:
                 raise ApiError("RATE_LIMITED", retryable=True, retry_after=1) from None
         finally:

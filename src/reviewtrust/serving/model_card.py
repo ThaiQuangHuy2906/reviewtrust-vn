@@ -9,7 +9,7 @@ from reviewtrust.constants import LABELS
 from reviewtrust.serving.release_bundle import RELEASE_STAGE, NeuralBundle, read_json
 
 LIMITATIONS_VI: tuple[str, ...] = (
-    "M4 chỉ sử dụng nội dung review; M5 dùng mô tả sản phẩm không được triển khai vì không vượt chuẩn thăng hạng ở G4 (C2).",
+    "M4 chỉ sử dụng nội dung review. D-116 chọn M4 trước G2 vì M5 chưa đạt ngưỡng trên CV của tập Train.",
     "Lớp SPAM-1 có số mẫu kiểm thử nhỏ (54/3.963 review trên ViSpamReviews Test), nên khoảng tin cậy rộng.",
     "Hiệu năng ReviewGuard giảm mạnh khi văn bản mất toàn bộ dấu tiếng Việt (E05: −32,31 điểm macro-F1).",
     "RQ3c ghi nhận sụt giảm trên review Tiki 2026 (VietTrust-Live) và khác biệt giữa người gán nhãn (VietTrust-Anchor); chỉ mang tính mô tả.",
@@ -213,14 +213,14 @@ def _extract_guard_section(e03: dict[str, Any], e04: dict[str, Any], temperature
 def _extract_insight_section(e07: dict[str, Any]) -> dict[str, Any]:
     metrics = e07["metrics"]
 
-    def _rows(suffix: str) -> list[dict[str, Any]]:
+    def _rows(suffix: str, population: str) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []
         for name, file_key in (
             ("I0", f"insight_I0_{suffix}.jsonl"),
             ("I1", f"insight_I1_{suffix}.jsonl"),
             ("I2", f"insight_I2_42_{suffix}.jsonl"),
         ):
-            entry = metrics.get(file_key, {}).get("all")
+            entry = metrics.get(file_key, {}).get(population)
             if not isinstance(entry, dict):
                 continue
             rows.append({
@@ -236,8 +236,9 @@ def _extract_insight_section(e07: dict[str, Any]) -> dict[str, Any]:
     return {
         "deployed_model": "I2",
         "seed": 42,
-        "uit_visd4sa": _rows("uit"),
-        "viettrust_eval": _rows("viettrust_eval"),
+        "uit_visd4sa": _rows("uit", "all"),
+        "viettrust_eval_gold_no_spam": _rows("viettrust_eval", "gold_no_spam"),
+        "viettrust_eval": _rows("viettrust_eval", "all"),
     }
 
 

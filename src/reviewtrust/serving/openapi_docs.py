@@ -1,17 +1,17 @@
-"""Small same-origin OpenAPI viewer for B04; it needs no runtime CDN."""
+"""Small same-origin OpenAPI viewer without a runtime CDN."""
 
 DOCS_HTML = """<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VietTrust B04 API</title>
+  <title>VietTrust API</title>
   <link rel="stylesheet" href="/docs/style.css">
 </head>
 <body>
   <main>
-    <h1>VietTrust B04 API</h1>
-    <p>Tài liệu OpenAPI cho API M1 local. <a href="/openapi.json">Xem schema JSON</a>.</p>
+    <h1>VietTrust API</h1>
+    <p><a href="/openapi.json">Xem schema OpenAPI (JSON)</a></p>
     <section aria-labelledby="routes-title"><h2 id="routes-title">Endpoint</h2><div id="routes"></div></section>
     <section aria-labelledby="try-title">
       <h2 id="try-title">Thử POST /api/v1/analyze</h2>
