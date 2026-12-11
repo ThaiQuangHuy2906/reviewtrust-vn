@@ -1,10 +1,12 @@
 """Plan or export E04 statistics and public aggregate reports from a verified Test event."""
 
 import argparse
+import io
 import json
 import os
 import sys
 from collections.abc import Sequence
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +14,8 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 sys.path.insert(0, str(ROOT / "src"))
 
 from reviewtrust.data.errors import FrozenArtifactError
-from reviewtrust.evaluation.test_event import EVENT_PATH, EventError
+from reviewtrust.evaluation.test_event import EVENT_PATH, EventError, fingerprint
+from reviewtrust.evaluation.test_event_guard_metrics import guard_saved_reliability
 from reviewtrust.evaluation.test_event_stats import (
     DEFAULT_ALPHA,
     DEFAULT_BEST_CLASSICAL,
@@ -21,13 +24,76 @@ from reviewtrust.evaluation.test_event_stats import (
     EXCLUDED_PRIVATE_OUTPUTS,
     PUBLIC_EXPORT_FILES,
     PUBLIC_OUTPUT_DIR,
+    assert_public_aggregate_safe,
     export_public_test_metrics,
+    verify_event_receipt,
 )
 
 
 def _overlaps(left: Path, right: Path) -> bool:
     a, b = left.resolve(), right.resolve()
     return a == b or a.is_relative_to(b) or b.is_relative_to(a)
+
+
+def _test_reliability_figure(root: Path, destination: Path) -> str:
+    event_dir = root / EVENT_PATH
+    public = root / PUBLIC_OUTPUT_DIR
+    if destination.suffix != ".pdf" or any(_overlaps(destination, p) for p in (event_dir, public)):
+        raise EventError("Write the reliability figure to a separate PDF outside the event and metric directories.")
+    if destination.exists():
+        raise EventError("The reliability figure destination already exists.")
+
+    receipt, receipt_hash = verify_event_receipt(event_dir)
+    manifest = json.loads((public / "test_event_manifest.json").read_bytes())
+    e03_path = public / "e03_guard_test.json"
+    if (
+        manifest["event_receipt_sha256"] != receipt_hash
+        or fingerprint(e03_path) != manifest["exported_files_sha256"][e03_path.name]
+    ):
+        raise EventError("The saved event or E03 aggregate differs from the approved public manifest.")
+
+    e03 = json.loads(e03_path.read_bytes())["metrics"]["registry"]
+    diagrams = {}
+    for model in ("M4", "M5"):
+        name = f"guard-benchmark.{model}.seed42.jsonl"
+        diagrams[model] = guard_saved_reliability(event_dir / name, e03[name])
+    assert_public_aggregate_safe(diagrams)
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    title = "ReviewGuard reliability on ViSpamReviews Test"
+    figure, axes = plt.subplots(2, 2, figsize=(8.5, 7), sharex=True, sharey=True, layout="constrained")
+    figure.suptitle(f"{title}\nG4 saved predictions, seed 42, 15 equal-width bins")
+    for row_axes, (model, data) in zip(axes, diagrams.items(), strict=True):
+        for ax, (field, metric, observed) in zip(row_axes, (
+            ("top_class", "ece15_top", "Observed class accuracy"),
+            ("any_spam_q", "ece15_q", "Observed spam frequency"),
+        ), strict=True):
+            ax.plot([0, 1], [0, 1], color="0.6", linestyle="--", linewidth=0.8)
+            for mode, label, color, marker in (
+                ("raw", "Raw", "#B45739", "s"), ("calibrated", "Calibrated", "#246C78", "o"),
+            ):
+                group = data[mode]
+                bins = [item for item in group[field] if item["count"] > 0]
+                ax.plot([item["mean_confidence"] for item in bins], [item["mean_observed"] for item in bins],
+                        color=color, marker=marker, markersize=3, label=f"{label} ECE {group[metric]:.4f}")
+            kind = "top class" if field == "top_class" else "any spam"
+            ax.set(title=f"{model} · {kind} (n = {data['raw']['scored_rows']:,})",
+                   xlabel="Mean predicted probability", ylabel=observed, xlim=(0, 1), ylim=(0, 1))
+            ax.grid(alpha=0.18)
+            ax.legend(loc="upper left", fontsize=8)
+    buffer = io.BytesIO()
+    figure.savefig(buffer, format="pdf", metadata={
+        "Title": title, "Subject": f"G4 event receipt SHA-256 {receipt_hash}",
+        "CreationDate": datetime.fromisoformat(receipt["completed_utc"]),
+    })
+    plt.close(figure)
+    with destination.open("xb") as stream:
+        stream.write(buffer.getvalue())
+    return receipt_hash
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -37,6 +103,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=None, help="Destination directory for aggregate JSON files.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--execute", action="store_true", help="Export verified production Test aggregates once.")
+    mode.add_argument(
+        "--reliability-figure", type=Path, metavar="PDF", help="Plot reliability from the sealed G4 predictions."
+    )
     mode.add_argument(
         "--synthetic-event",
         type=Path,
@@ -56,6 +125,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     prod_event = root / EVENT_PATH
     prod_output = root / PUBLIC_OUTPUT_DIR
     try:
+        if args.reliability_figure is not None:
+            if root != ROOT.resolve() or any(value is not None for value in (
+                args.out, args.replicates, args.seed, args.best_classical,
+            )):
+                raise EventError("The reliability figure uses the current checkout and the sealed Test settings.")
+            digest = _test_reliability_figure(root, args.reliability_figure)
+            print(json.dumps({"status": "plotted", "event_receipt_sha256": digest}))
+            return 0
         if args.execute:
             if root != ROOT.resolve():
                 raise EventError("Production export must run against the repository checkout supplying this script.")
@@ -132,4 +209,6 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     raise SystemExit(main())
