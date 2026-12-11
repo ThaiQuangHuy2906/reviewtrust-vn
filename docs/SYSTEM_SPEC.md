@@ -80,6 +80,7 @@ A bundle is an immutable directory. Its `manifest.json` lists the SHA-256 of eac
 - `aggregation.json`: `routing_v1`, `relevance_v1` with its mode (`active` or `display_only`, ML_SPEC §17.7) and the hash of `product_types_v1.yaml` (bundled), `aggregate_v1`, `m_min = 2`, supported category list
 - Tokenizer files and backbone revision ID
 - Segmenter jar and model files, with their hashes and the VnCoreNLP version
+  - D-129 permits a separate serving JAR and pinned Java dependencies after parity checks pass. The serving bundle verifies all Java payload hashes. Its segmenter config uses the frozen settings and the serving JAR hash. The research config, JAR and model files retain their frozen hashes.
 - `calibration.json` for each model: `T`, `applied`, Dev NLL before/after
 - `labels.json` (fixed order), `preprocess.json` (`project_light_v2`, window policy `L=254, K=4`)
 - `card.json`: dataset hashes, fold manifest hashes, seed 42, `final_epochs`, loss, Test metrics and limitations. It also gives the backbone of each shipped model, with its Hugging Face ID, revision and license.
@@ -650,6 +651,9 @@ CI (GitHub Actions) runs these checks on each push and each pull request:
 - Copy the model bundle from private storage at build time. Do not copy it from Git or at request time.
 - Tokenizer and backbone files of each shipped model come from the bundle. Thus, Hugging Face access is not necessary at runtime. The segmenter stays in the image, because the I1/M1 word branch (and PhoBERT, if selected) uses it.
 - Run as non-root, with a single uvicorn worker and the port from `$PORT`.
+- Apply compatible security updates to the base packages and Python package
+  installer. Record the base digest, installed versions and source checksums.
+  Check the final filesystem for inherited bootstrap and build tools.
 
 ### 9.2 Hosting options
 
@@ -668,12 +672,23 @@ In the Cloud Run allowance, 2 vCPU × 4 GiB instances can be active for approxim
 
 ### 9.3 Release procedure (gate G5)
 
-1. Build the image from a tagged commit. Record the image digest.
-2. Start a local container from the image. Make sure that `/readyz` passes. Then, run the smoke and E2E tests.
-3. Deploy the image. Run the load test. Record the results in `reproducibility/release.md`.
-4. Make sure that the `bundle_id` in the UI footer is the same as the ID of the evaluated bundle in the report.
-5. Run the secret/data scan on the repository and on the image file list.
-6. To roll back, deploy the previous image digest again. The bundle and the code are in the same image, so the two always change together.
+1. Build the image from a tagged commit. Record the source commit, the runtime
+   and bundle manifests, and the OCI index and platform manifest digests.
+2. Scan the repository, OCI layers and final filesystem for secrets and private
+   data. Audit the installed packages for the same image. Record the scanner
+   databases and package coverage. Resolve reachable Critical and High
+   findings before deployment. Document mitigations and obtain approval for
+   residual risk before public release.
+3. Start a local container from the verified image. Check `/readyz`, smoke and
+   E2E results and model parity on authored inputs.
+4. Approve a recovery image digest or an ingress restriction before deployment.
+   Use a recovery image that passed the security gate. Deploy the verified
+   registry digest. Check the revision and traffic, then run the load test.
+   Record the results in `reproducibility/release.md`.
+5. Make sure that the `bundle_id` in the UI footer is the same as the ID of the
+   evaluated bundle in the report.
+6. If a release check fails, apply the approved recovery. Verify the serving
+   revision, traffic, readiness and bundle ID after recovery.
 
 ## 10. Release checklist
 
