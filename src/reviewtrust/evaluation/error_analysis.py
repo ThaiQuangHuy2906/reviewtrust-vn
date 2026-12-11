@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import tempfile
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -16,6 +18,7 @@ from reviewtrust.aggregation.routing import route_v1
 from reviewtrust.constants import ASPECTS, LABELS, PAIRS
 from reviewtrust.data.annotation_io import load_annotation_config
 from reviewtrust.data.annotations import validate_annotation
+from reviewtrust.data.errors import FrozenArtifactError
 from reviewtrust.data.eval_sets import load_eval_manifest, load_swap_manifest, sample_product_order
 from reviewtrust.data.storage import json_bytes, write_once
 from reviewtrust.data.visd4sa import load_visd4sa
@@ -42,6 +45,7 @@ from reviewtrust.evaluation.test_event_policies import (
     policy_artifact_issues,
 )
 from reviewtrust.evaluation.test_event_stats import (
+    _paths_overlap,
     assert_public_aggregate_safe,
     verify_event_receipt,
 )
@@ -1153,6 +1157,74 @@ def _build_private_candidates(
     }
 
 
+def _e06_replay_receipt(path: Path) -> str:
+    message = "E06 overwrite requires an existing E06 replay aggregate."
+    try:
+        previous = json.loads(path.read_bytes())
+    except ValueError:
+        raise FrozenArtifactError(message) from None
+    sections = ("input_files_sha256", "guard", "insight", "endtoend")
+    if (
+        not isinstance(previous, dict)
+        or previous.keys() != {"version", "task", "event_mode", "code_commit", "event_receipt_sha256", *sections}
+        or previous["version"] != ERROR_ANALYSIS_VERSION
+        or previous["task"] != "E06"
+        or previous["event_mode"] not in ("test", "synthetic")
+        or any(not isinstance(previous[name], dict) for name in sections)
+    ):
+        raise FrozenArtifactError(message)
+    receipt: object = previous["event_receipt_sha256"]
+    if not isinstance(receipt, str) or re.fullmatch(r"[0-9a-f]{64}", receipt) is None:
+        raise FrozenArtifactError(message)
+    return receipt
+
+
+def _check_e06_outputs(
+    root: Path, event_dir: Path, output_path: Path, private_path: Path | None, *, overwrite: bool,
+) -> str | None:
+    """Check destinations before the reader opens the frozen event."""
+    if _paths_overlap(output_path, event_dir) or (
+        private_path is not None and (
+            _paths_overlap(private_path, event_dir) or _paths_overlap(private_path, output_path)
+        )
+    ):
+        raise EventError("E06 destinations must be separate from the sealed Test event and each other.")
+    if output_path.resolve() != output_path.absolute():
+        raise EventError("The E06 aggregate destination must not redirect via a symlink.")
+    if private_path is not None:
+        private = private_path.resolve()
+        if private != private_path.absolute() or not private.is_relative_to((root / "artifacts").resolve()):
+            raise EventError("Private E06 candidates must stay inside artifacts/ without symlinks.")
+        if private.exists():
+            raise FrozenArtifactError("The E06 private candidate file already exists.")
+
+    if not output_path.exists():
+        return None
+    published = (root / PUBLIC_OUTPUT_PATH.parent).resolve()
+    if not overwrite or output_path.resolve().is_relative_to(published) or output_path.stat().st_nlink > 1:
+        raise FrozenArtifactError("The protected E06 aggregate destination already exists.")
+    if not output_path.is_file():
+        raise EventError("The E06 aggregate destination must be a file.")
+    return _e06_replay_receipt(output_path)
+
+
+def _publish_e06_aggregate(target: Path, encoded: bytes, *, replace_replay: bool) -> None:
+    if not replace_replay or not target.exists():
+        write_once(target, encoded)
+        return
+    pending: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".e06-", suffix=".pending", delete=False) as stream:
+            pending = Path(stream.name)
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(pending, target)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
+
+
 def run_error_analysis(
     root: Path,
     event_dir: Path,
@@ -1163,7 +1235,11 @@ def run_error_analysis(
     overwrite: bool = False,
 ) -> dict[str, Any]:
     """Run full E06 error analysis from sealed Test-event artifacts and write public JSON."""
+    target = output_path or (root / PUBLIC_OUTPUT_PATH)
+    prior_receipt = _check_e06_outputs(root, event_dir, target, private_cases_path, overwrite=overwrite)
     receipt, receipt_sha = verify_event_receipt(event_dir, allow_synthetic=allow_synthetic)
+    if prior_receipt is not None and prior_receipt != receipt_sha:
+        raise FrozenArtifactError("The existing E06 replay refers to a different Test event.")
     identity = receipt["identity"]
 
     benchmark_by_model = {
@@ -1225,13 +1301,7 @@ def run_error_analysis(
     }
     assert_public_aggregate_safe(payload, forbidden_values=forbidden_ids)
 
-    target = output_path or (root / PUBLIC_OUTPUT_PATH)
-    encoded = json_bytes(payload)
-    if overwrite and target.exists() and not target.is_symlink():
-        target.write_bytes(encoded)
-    else:
-        write_once(target, encoded)
-
+    candidate_output: tuple[Path, bytes] | None = None
     if private_cases_path is not None:
         cases = _build_private_candidates(
             root,
@@ -1245,8 +1315,11 @@ def run_error_analysis(
             eval_texts,
             e2e_private,
         )
-        private_cases_path.parent.mkdir(parents=True, exist_ok=True)
-        private_cases_path.write_bytes(json_bytes(cases))
+        candidate_output = private_cases_path, json_bytes(cases)
+
+    _publish_e06_aggregate(target, json_bytes(payload), replace_replay=prior_receipt is not None)
+    if candidate_output is not None:
+        write_once(*candidate_output)
 
     return {
         "status": "exported",

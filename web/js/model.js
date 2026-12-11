@@ -212,7 +212,13 @@ function renderGuard(guard) {
 }
 
 function renderInsight(insight) {
-  for (const [id, rows] of [["insight-uit-body", insight.uit_visd4sa], ["insight-eval-body", insight.viettrust_eval]]) {
+  const primaryRows = insight.viettrust_eval_gold_no_spam || [];
+  byId("insight-eval-primary").hidden = primaryRows.length === 0;
+  for (const [id, rows] of [
+    ["insight-uit-body", insight.uit_visd4sa],
+    ["insight-eval-primary-body", primaryRows],
+    ["insight-eval-body", insight.viettrust_eval],
+  ]) {
     const tbody = byId(id);
     tbody.replaceChildren();
     for (const r of rows || []) {

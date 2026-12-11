@@ -7,6 +7,7 @@ import logging
 import threading
 import time
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
 from typing import ClassVar
@@ -220,6 +221,8 @@ def test_health_ready_model_and_docs_publish_only_implemented_state(client: Test
     assert model["segmenter"] == "segmenter_v2"
     docs = client.get("/docs")
     assert docs.status_code == 200
+    assert "<title>VietTrust API</title>" in docs.text
+    assert "<h1>VietTrust API</h1>" in docs.text
     assert "/openapi.json" in docs.text
     assert "cdn" not in docs.text.lower()
     assert client.get("/docs/app.js").status_code == 200
@@ -407,3 +410,83 @@ def test_failed_warmup_remains_unready_and_cleans_up(bundle_dir, monkeypatch, ti
         finally:
             finished.set()
     assert closed.is_set()
+
+
+@pytest.mark.parametrize("cancel", [False, True])
+def test_expired_inference_does_not_start_in_the_executor(cancel, caplog):
+    async def exercise():
+        release_executor, ran_inference = threading.Event(), threading.Event()
+        tracked = asyncio.Event()
+
+        class ProbedGate(InferenceGate):
+            def track(self, task):
+                super().track(task)
+                tracked.set()
+
+        def predict(_):
+            ran_inference.set()
+
+        loop = asyncio.get_running_loop()
+        loop.set_default_executor(ThreadPoolExecutor(max_workers=1))
+        occupied = loop.run_in_executor(None, release_executor.wait, 5)
+        gate = ProbedGate()
+        task = asyncio.create_task(app_module._run_worker(gate, 5 if cancel else 0.03, predict))
+        try:
+            await asyncio.wait_for(tracked.wait(), timeout=2)
+            if cancel:
+                task.cancel()
+            with pytest.raises(asyncio.CancelledError if cancel else TimeoutError):
+                await task
+        finally:
+            release_executor.set()
+            await occupied
+            await gate.drain()
+        assert not ran_inference.is_set()
+        async with gate.slot():
+            pass
+
+    asyncio.run(exercise())
+    assert "code=INFERENCE_FAILED" not in caplog.text
+
+
+@pytest.mark.parametrize("mode", ["legacy", "release"])
+def test_cancelled_startup_drains_worker_and_closes_segmenter(tmp_path, monkeypatch, mode):
+    async def exercise():
+        started, finished = threading.Event(), threading.Event()
+        closed = threading.Event()
+
+        class ClosableSegmenter:
+            def __init__(self):
+                started.set()
+                finished.wait(timeout=5)
+
+            def close(self):
+                closed.set()
+
+        def load_neural(app, *args, **kwargs):
+            app.state.segmenter = ClosableSegmenter()
+
+        def fail_warmup(_):
+            raise RuntimeError("Synthetic warmup stopped.")
+
+        monkeypatch.setattr(app_module, "_load_neural", load_neural)
+        monkeypatch.setattr(app_module, "load_bundle", lambda _: object())
+        monkeypatch.setattr(app_module, "Segmenter", ClosableSegmenter)
+        monkeypatch.setattr(app_module.InferenceService, "warm_up", fail_warmup)
+        app = create_app(tmp_path, bundle_mode=mode)
+        lifespan = app.router.lifespan_context(app)
+        task = asyncio.create_task(lifespan.__aenter__())
+        try:
+            assert await asyncio.to_thread(started.wait, 2)
+            task.cancel()
+            await asyncio.sleep(0)
+        finally:
+            finished.set()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        await app.state.inference_gate.drain()
+        assert closed.is_set()
+        assert app.state.segmenter is None
+        assert not app.state.ready
+
+    asyncio.run(exercise())

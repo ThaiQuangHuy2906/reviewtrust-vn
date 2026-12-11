@@ -15,6 +15,7 @@ import math
 import re
 from collections.abc import Callable, Sequence
 from contextlib import nullcontext
+from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
@@ -70,6 +71,11 @@ _STATES = ("NO_SPAM_TOP", "SPAM_TOP", "MIXED_EVIDENCE")
 _LOWER_BOUND_LOG = math.log(0.05)
 _UPPER_BOUND_LOG = math.log(20.0)
 _BOUND_MARGIN = 1e-4
+_E02_PRIVATE_DIRECTORY = Path("artifacts/e02")
+_E02_PUBLIC_RECEIPT = Path("reproducibility/metrics/calibration.json")
+_E02_ATTEMPT_EXISTS = (
+    "E02 Dev calibration output or reservation already exists; ViSpamReviews Dev may be scored only once (ML_SPEC §8)."
+)
 _CONFIG_FIELDS = {
     "version",
     "task",
@@ -90,14 +96,6 @@ _CONFIG_FIELDS = {
     "segmenter_config",
     "segmenter_config_sha256",
 }
-
-
-def _repo_root(config_path: Path) -> Path:
-    resolved = config_path.resolve()
-    for parent in resolved.parents:
-        if (parent / "configs").is_dir() and (parent / "reproducibility").is_dir():
-            return parent
-    return Path(__file__).resolve().parents[3]
 
 
 def _resolve(root: Path, reference: str) -> Path:
@@ -555,25 +553,25 @@ def run_calibration(
     progress: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     """Run ViSpamReviews Dev strictly ONE time in fp32 for M4 and M5 seed 42."""
-    root = (repo_root or _repo_root(config_path)).resolve()
+    root = (repo_root or Path(__file__).resolve().parents[3]).resolve()
     gate = (lambda tag: git_gate(root, tag)) if has_gate is None else has_gate
     if gate("design-freeze") is not True:
         raise SchemaError("E02 Dev calibration requires the design-freeze gate.")
 
     output = output_dir.resolve()
-    if (
-        (output / "summary.json").exists()
-        or (output / "summary.sha256").exists()
-        or (output / "predictions").exists()
+    canonical_directory = root / _E02_PRIVATE_DIRECTORY
+    attempt = canonical_directory / "calibration.started.json"
+    if attempt.exists() or any(
+        (directory / name).exists()
+        for directory in (canonical_directory, output)
+        for name in ("summary.json", "summary.sha256", "predictions", "dev-description-cache")
     ):
-        raise FrozenArtifactError(
-            "E02 Dev calibration output already exists; ViSpamReviews Dev may be scored only once (ML_SPEC §8)."
-        )
-    if public_output is not None and public_output.resolve().exists():
+        raise FrozenArtifactError(_E02_ATTEMPT_EXISTS)
+    if (root / _E02_PUBLIC_RECEIPT).exists() or (public_output is not None and public_output.resolve().exists()):
         raise FrozenArtifactError(
             "Public calibration.json already exists; refusing to overwrite the one-time Dev calibration."
         )
-    if output.is_symlink() or (output.exists() and (not output.is_dir() or any(output.iterdir()))):
+    if output_dir.is_symlink() or (output.exists() and (not output.is_dir() or any(output.iterdir()))):
         raise FrozenArtifactError("E02 output directory must be new and empty for the one-time Dev run.")
 
     cfg = load_calibration_config(config_path)
@@ -623,6 +621,18 @@ def run_calibration(
 
     data_resolved = data_dir.resolve()
     verify_corpora(data_resolved)
+    # Reserve the checkout's single attempt only after input preflight. Keep
+    # it even if labeled loading or inference fails so a retry needs review.
+    config_sha256 = sha256_file(config_path)
+    try:
+        write_once(attempt, json_bytes({
+            "task": "E02",
+            "split": "vispam:dev",
+            "config_sha256": config_sha256,
+            "started_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        }))
+    except FrozenArtifactError:
+        raise FrozenArtifactError(_E02_ATTEMPT_EXISTS) from None
     # Load strictly ViSpamReviews Dev only — NEVER Test.
     dev_frame = load_benchmark(
         data_resolved / "raw/vispamdetection",
@@ -904,7 +914,7 @@ def run_calibration(
         "dev_description_cache": dev_desc_meta,
         "models": model_reports,
         "provenance": {
-            "config_sha256": sha256_file(config_path),
+            "config_sha256": config_sha256,
             "backbones_config_sha256": cfg["backbones_config_sha256"],
             "segmenter_config_sha256": cfg["segmenter_config_sha256"],
             "heldout_evidence_sha256": sha256_file(heldout_evidence_path),

@@ -315,13 +315,8 @@ function validateImportResponse(data) {
   return data;
 }
 
-function edited() {
+function resetReport() {
   slot.invalidate();
-  importSlot.invalidate();
-  if (importBtn) {
-    importBtn.disabled = false;
-    importBtn.textContent = "Nhập từ Tiki";
-  }
   button.disabled = false;
   report.replaceChildren();
   report.hidden = true;
@@ -329,9 +324,40 @@ function edited() {
   status.textContent = "";
 }
 
-form.addEventListener("input", edited);
+function cancelImport() {
+  if (importSlot.controller && importStatus) importStatus.textContent = "";
+  importSlot.invalidate();
+  if (importBtn) {
+    importBtn.disabled = false;
+    importBtn.textContent = "Nhập từ Tiki";
+  }
+}
+
+function clearImportNotice() {
+  if (importNotice) {
+    importNotice.textContent = "";
+    importNotice.hidden = true;
+  }
+  if (importStatus) importStatus.textContent = "";
+}
+
+form.addEventListener("input", (event) => {
+  resetReport();
+  cancelImport();
+  const csv = get("csv");
+  if (event.target === get("reviews")) {
+    clearImportNotice();
+  } else if (event.target === csv && importNotice && importStatus) {
+    importNotice.hidden = csv.files.length > 0 || !importNotice.textContent;
+    importStatus.textContent = "";
+  }
+});
 
 if (importForm && importUrl && importBtn && importStatus && importNotice) {
+  importUrl.addEventListener("input", () => {
+    cancelImport();
+    importStatus.textContent = "";
+  });
   importForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const rawUrl = importUrl.value.trim();
@@ -344,7 +370,6 @@ if (importForm && importUrl && importBtn && importStatus && importNotice) {
     importBtn.disabled = true;
     importBtn.textContent = "Đang nhập…";
     importStatus.textContent = "Đang lấy thông tin sản phẩm và review từ Tiki…";
-    importNotice.hidden = true;
     const timeout = setTimeout(() => { if (importSlot.current(ticket)) importSlot.controller?.abort(); }, 30_000);
     try {
       const data = validateImportResponse(await requestJson("/api/v1/product/import", {
@@ -354,9 +379,7 @@ if (importForm && importUrl && importBtn && importStatus && importNotice) {
         signal: ticket.signal,
       }));
       if (!importSlot.current(ticket)) return;
-      slot.invalidate();
-      report.replaceChildren();
-      report.hidden = true;
+      resetReport();
       get("name").value = typeof data.product.name === "string" ? data.product.name : "";
       get("description").value = typeof data.product.description === "string" ? data.product.description : "";
       const categorySelect = get("category");
@@ -370,7 +393,6 @@ if (importForm && importUrl && importBtn && importStatus && importNotice) {
       importStatus.textContent = `Đã nhập ${data.reviews.length} review mới nhất từ Tiki. Hãy kiểm tra rồi nhấn Phân tích.`;
     } catch (error) {
       if (!importSlot.current(ticket)) return;
-      importNotice.hidden = true;
       importStatus.textContent = `Không thể nhập từ link: ${errorMessage(error)} Bạn vẫn có thể dán review hoặc chọn tệp CSV.`;
     } finally {
       clearTimeout(timeout);
@@ -396,6 +418,7 @@ get("sample").addEventListener("change", (event) => {
   get("category").value = "Điện Thoai - Máy Tính";
   get("reviews").value = sample.reviews.join("\n");
   get("csv").value = "";
+  clearImportNotice();
 });
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -408,7 +431,7 @@ form.addEventListener("submit", async (event) => {
   status.textContent = "Đang phân tích…";
   const timeout = setTimeout(() => {
     if (!slot.current(ticket)) return;
-    edited();
+    resetReport();
     status.textContent = "Yêu cầu đã hết thời gian. Hãy thử phân tích lại.";
   }, 100_000);
   let rows;

@@ -2,7 +2,10 @@
 
 import importlib.util
 import json
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 from pathlib import Path
+from threading import Event
 from types import SimpleNamespace
 
 import numpy as np
@@ -13,6 +16,7 @@ from torch import nn
 from reviewtrust.data.errors import FrozenArtifactError, SchemaError
 from reviewtrust.evaluation.metrics import ece15_q, ece15_top
 from reviewtrust.models.neural import M4Model
+from reviewtrust.training import calibration_run
 from reviewtrust.training.calibration_run import (
     calibration_plan,
     evaluate_dev_calibration,
@@ -143,8 +147,9 @@ def test_predict_logits_fp32_preserves_order_and_ignores_labels():
 
 def test_run_calibration_enforces_gate_and_write_once_lock(tmp_path: Path):
     cfg_path = REPO / "configs/calibration_v1.yaml"
+    repo_root = tmp_path / "checkout"
     with pytest.raises(SchemaError, match="design-freeze"):
-        run_calibration(cfg_path, tmp_path / "data", tmp_path / "e02", has_gate=lambda _: False)
+        run_calibration(cfg_path, tmp_path / "data", tmp_path / "e02", repo_root=repo_root, has_gate=lambda _: False)
 
     existing_out = tmp_path / "e02_done"
     (existing_out / "predictions").mkdir(parents=True)
@@ -153,6 +158,7 @@ def test_run_calibration_enforces_gate_and_write_once_lock(tmp_path: Path):
             cfg_path,
             tmp_path / "data",
             existing_out,
+            repo_root=repo_root,
             has_gate=lambda tag: tag == "design-freeze",
         )
 
@@ -164,8 +170,99 @@ def test_run_calibration_enforces_gate_and_write_once_lock(tmp_path: Path):
             tmp_path / "data",
             tmp_path / "e02_fresh",
             public_output=existing_pub,
+            repo_root=repo_root,
             has_gate=lambda tag: tag == "design-freeze",
         )
+
+
+def test_existing_canonical_calibration_blocks_alternate_outputs(tmp_path, monkeypatch):
+    root = tmp_path / "checkout"
+    canonical = root / "reproducibility/metrics/calibration.json"
+    canonical.parent.mkdir(parents=True)
+    canonical.write_bytes(b"{}\n")
+
+    def stop_before_input_access(_path):
+        pytest.fail("Existing calibration was ignored before input access.")
+
+    monkeypatch.setattr(calibration_run, "load_calibration_config", stop_before_input_access)
+    with pytest.raises(FrozenArtifactError, match="already exists"):
+        run_calibration(
+            root / "configs/calibration_v1.yaml", root / "data", root / "artifacts/new-output",
+            public_output=root / "new-calibration.json", repo_root=root, has_gate=lambda _: True,
+        )
+    assert canonical.read_bytes() == b"{}\n"
+
+
+def test_calibration_reserves_one_attempt_before_loading_dev_labels(tmp_path, monkeypatch):
+    cfg_path = REPO / "configs/calibration_v1.yaml"
+    cfg = load_calibration_config(cfg_path)
+    root = tmp_path / "checkout"
+    root.mkdir()
+    for key in ("backbones_config", "segmenter_config"):
+        cfg[key] = str(REPO / cfg[key])
+    cfg["device"] = "cpu"
+    heldout_cache = root / "synthetic-cache.parquet"
+    heldout_cache.touch()
+    heldout_evidence = root / "heldout.json"
+    heldout_evidence.write_text(json.dumps({"cache_sha256": "a" * 64}), encoding="utf-8")
+    cfg["heldout_cache_path"] = str(heldout_cache)
+    cfg["heldout_evidence_path"] = str(heldout_evidence)
+    e01 = root / cfg["e01_artifacts_dir"]
+    e01.mkdir(parents=True)
+    checkpoint = b"synthetic checkpoint bytes"
+    vocabulary = b'{"categories": {}}'
+    (e01 / "weights.safetensors").write_bytes(checkpoint)
+    (e01 / "categories.json").write_bytes(vocabulary)
+    vocabulary_hash = sha256(vocabulary).hexdigest()
+    summary = {
+        "status": "complete",
+        "held_out_used": False,
+        "m5_category_vocabulary": {"path": "categories.json", "sha256": vocabulary_hash},
+        "neural": {name: {
+            "model_id": name,
+            "seed": 42,
+            "final_checkpoint_relative_path": "weights.safetensors",
+            "final_checkpoint_sha256": sha256(checkpoint).hexdigest(),
+            "category_vocabulary_sha256": vocabulary_hash,
+        } for name in ("M4", "M5")},
+    }
+    summary_bytes = json.dumps(summary).encode("utf-8")
+    (e01 / "summary.json").write_bytes(summary_bytes)
+    (e01 / "summary.sha256").write_text(sha256(summary_bytes).hexdigest(), encoding="utf-8")
+
+    first_access = Event()
+    release_first = Event()
+
+    def interrupt_before_data(*_args, **_kwargs):
+        if not first_access.is_set():
+            first_access.set()
+            assert release_first.wait(timeout=10)
+        raise RuntimeError("Synthetic interruption before any Dev data.")
+
+    monkeypatch.setattr(calibration_run, "load_calibration_config", lambda _path: cfg)
+    monkeypatch.setattr(calibration_run, "CachedSegmenter", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(calibration_run, "verify_corpora", lambda _path: None)
+    monkeypatch.setattr(calibration_run, "load_benchmark", interrupt_before_data)
+
+    def attempt(name):
+        return run_calibration(
+            cfg_path, root / "data", root / "artifacts" / name,
+            public_output=root / f"{name}.json", repo_root=root, has_gate=lambda _: True,
+        )
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        first = pool.submit(attempt, "first")
+        try:
+            assert first_access.wait(timeout=10)
+            with pytest.raises(FrozenArtifactError, match="only once"):
+                attempt("second")
+        finally:
+            release_first.set()
+        with pytest.raises(RuntimeError, match="Synthetic interruption"):
+            first.result(timeout=10)
+
+    with pytest.raises(FrozenArtifactError, match="only once"):
+        attempt("retry-after-failure")
 
 
 def test_cli_plan_and_locked_execute(capsys, tmp_path: Path):

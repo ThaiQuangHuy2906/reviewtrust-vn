@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 
+from reviewtrust.evaluation import test_event_guard_metrics as guard_metrics
 from reviewtrust.evaluation.test_event_guard import GUARD_CLASSICAL_FILES, GUARD_NEURAL_FILES
 from reviewtrust.evaluation.test_event_guard_metrics import guard_saved_report
 
@@ -70,3 +71,41 @@ def test_saved_guard_report_rejects_missing_perturbation_rows(tmp_path: Path) ->
     _write(altered, records[:-1])
     with pytest.raises(ValueError, match="Robustness rows do not match"):
         guard_saved_report(tmp_path)
+
+
+def test_saved_reliability_matches_registered_ece_and_exports_only_bins(tmp_path: Path) -> None:
+    _synthetic_files(tmp_path)
+    name = "guard-benchmark.M4.seed42.jsonl"
+    registered = guard_saved_report(tmp_path)["registry"][name]
+
+    result = guard_metrics.guard_saved_reliability(tmp_path / name, registered)
+
+    expected_bins = {
+        "raw": {
+            "top_class": [(10, 4, 0.7, 1.0)],
+            "any_spam_q": [(4, 1, 0.3, 0.0), (13, 3, 0.9, 1.0)],
+        },
+        "calibrated": {
+            "top_class": [(6, 4, 0.4, 1.0)],
+            "any_spam_q": [(9, 1, 0.6, 0.0), (12, 3, 0.8, 1.0)],
+        },
+    }
+    for branch, top_ece, spam_ece in (("raw", 0.3, 0.15), ("calibrated", 0.6, 0.3)):
+        series = result[branch]
+        assert series["scored_rows"] == 4
+        assert series["ece15_top"] == pytest.approx(top_ece)
+        assert series["ece15_q"] == pytest.approx(spam_ece)
+        for field in ("top_class", "any_spam_q"):
+            bins = series[field]
+            assert len(bins) == 15
+            assert sum(item["count"] for item in bins) == 4
+            occupied = [item for item in bins if item["count"] > 0]
+            for item, (index, count, confidence, observed) in zip(occupied, expected_bins[branch][field], strict=True):
+                assert (item["bin_index"], item["count"]) == (index, count)
+                assert item["mean_confidence"] == pytest.approx(confidence)
+                assert item["mean_observed"] == pytest.approx(observed)
+    assert "review:0" not in json.dumps(result)
+
+    registered["raw"]["probability_metrics"]["ece15_top"] = 0.0
+    with pytest.raises(ValueError, match="registered ECE"):
+        guard_metrics.guard_saved_reliability(tmp_path / name, registered)

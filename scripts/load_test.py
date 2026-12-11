@@ -110,7 +110,20 @@ class EndpointStats:
     statuses: Counter[int | str]
 
 
-async def _timed_call(client: httpx.AsyncClient, endpoint: str, idx: int) -> tuple[int | str, float]:
+def _response_metadata(response: httpx.Response) -> dict[str, Any]:
+    """Require a JSON object that identifies the response's bundle."""
+    try:
+        value = response.json()
+    except ValueError:
+        value = None
+    if isinstance(value, dict) and isinstance(value.get("bundle_id"), str) and value["bundle_id"]:
+        return value
+    raise RuntimeError("Expected a JSON object with a bundle ID.")
+
+
+async def _timed_call(
+    client: httpx.AsyncClient, endpoint: str, idx: int, bundle_id: str,
+) -> tuple[int | str, float]:
     t0 = time.perf_counter()
     try:
         if endpoint == "analyze":
@@ -129,7 +142,10 @@ async def _timed_call(client: httpx.AsyncClient, endpoint: str, idx: int) -> tup
             )
         else:
             raise ValueError(f"Unknown endpoint: {endpoint}")
-        return res.status_code, time.perf_counter() - t0
+        elapsed = time.perf_counter() - t0
+        if res.status_code == 200 and _response_metadata(res)["bundle_id"] != bundle_id:
+            raise RuntimeError("An inference response used a different bundle ID.")
+        return res.status_code, elapsed
     except httpx.TimeoutException:
         return "client_timeout", time.perf_counter() - t0
     except httpx.HTTPError:
@@ -143,8 +159,9 @@ async def run_load_test(
     users: int = 2,
     respect_rate_limits: bool = True,
     endpoints: tuple[str, ...] = ("analyze", "explain", "product_50", "batch_200"),
+    expected_bundle: str | None = None,
 ) -> dict[str, Any]:
-    """Run a 2-user, 5-minute scripted load test across selected warm serving endpoints."""
+    """Measure warm serving latency for a single verified bundle."""
     valid_order = ("batch_200", "product_50", "explain", "analyze")
     selected = tuple(ep for ep in valid_order if ep in set(endpoints))
     if not selected:
@@ -165,9 +182,17 @@ async def run_load_test(
 
     async with httpx.AsyncClient(base_url=base_url.rstrip("/"), follow_redirects=False) as client:
         ready = await client.get("/readyz", timeout=30.0)
-        ready_json = ready.json() if ready.status_code == 200 else {}
+        if ready.status_code != 200:
+            raise RuntimeError(f"Target is not ready (HTTP {ready.status_code}).")
         model_res = await client.get("/api/v1/model", timeout=30.0)
-        model_json = model_res.json() if model_res.status_code == 200 else {}
+        if model_res.status_code != 200:
+            raise RuntimeError(f"Target model metadata is unavailable (HTTP {model_res.status_code}).")
+        bundle_id = _response_metadata(ready)["bundle_id"]
+        model_json = _response_metadata(model_res)
+        if model_json["bundle_id"] != bundle_id:
+            raise RuntimeError("Readiness and model metadata must identify the same bundle.")
+        if expected_bundle is not None and bundle_id != expected_bundle:
+            raise RuntimeError("Target bundle does not match --expected-bundle.")
 
         wall_start = time.monotonic()
         end_time = wall_start + duration_seconds
@@ -198,13 +223,20 @@ async def run_load_test(
                 if ep is None:
                     await asyncio.sleep(0.25)
                     continue
-                status, dt = await _timed_call(client, ep, local_idx)
+                status, dt = await _timed_call(client, ep, local_idx, bundle_id)
                 local_idx += 1
                 stats[ep].statuses[status] += 1
                 if status == 200:
                     stats[ep].latencies_s.append(dt)
 
-        await asyncio.gather(*(worker(i) for i in range(users)))
+        workers = [asyncio.create_task(worker(i)) for i in range(users)]
+        try:
+            await asyncio.gather(*workers)
+        except RuntimeError:
+            for task in workers:
+                task.cancel()
+            await asyncio.gather(*workers, return_exceptions=True)
+            raise
         elapsed_s = time.monotonic() - wall_start
 
     budgets = {
@@ -235,7 +267,7 @@ async def run_load_test(
         "duration_s": round(elapsed_s, 3),
         "concurrent_users": users,
         "respect_rate_limits": respect_rate_limits,
-        "bundle_id": ready_json.get("bundle_id") or model_json.get("bundle_id"),
+        "bundle_id": bundle_id,
         "model_id": model_json.get("model_id"),
         "insight_model_id": model_json.get("insight_model_id"),
         "stage": model_json.get("stage"),
@@ -249,6 +281,7 @@ async def run_load_test(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run VietTrust R05 load test against a deployed URL.")
     parser.add_argument("url", help="Base URL of the deployed service, e.g. https://...")
+    parser.add_argument("--expected-bundle", help="Bundle ID that must be active at the target URL.")
     parser.add_argument("--duration", type=int, default=300, help="Test duration in seconds (default 300).")
     parser.add_argument("--users", type=int, default=2, help="Concurrent users (default 2).")
     parser.add_argument(
@@ -267,6 +300,7 @@ def main() -> None:
             users=args.users,
             respect_rate_limits=not args.ignore_rate_limits,
             endpoints=selected_endpoints,
+            expected_bundle=args.expected_bundle,
         )
     )
     rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"

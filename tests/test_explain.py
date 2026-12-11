@@ -26,7 +26,7 @@ from reviewtrust.explain.occlusion import (
 from reviewtrust.models.backbones import EncodedInput, TokenizerAdapter
 from reviewtrust.models.neural import M4Model
 from reviewtrust.serving import release_bundle as bundle_mod
-from reviewtrust.serving.model_card import build_neural_model_card
+from reviewtrust.serving.model_card import LIMITATIONS_VI, build_neural_model_card
 from reviewtrust.training.calibration_run import predict_logits_fp32
 from reviewtrust.training.neural import NeuralExample
 
@@ -379,6 +379,7 @@ def test_model_card_extracts_verified_g4_metrics(tmp_path: Path) -> None:
         root=tmp_path,
         bundle_id="testg4bundle",
         card={"stage": bundle_mod.RELEASE_STAGE, "calibration": bundle_mod.CALIBRATION},
+        manifest_sha256="0" * 64,
     )
     card = build_neural_model_card(synthetic_bundle)
     assert card["status"] == "evaluated"
@@ -394,9 +395,19 @@ def test_model_card_extracts_verified_g4_metrics(tmp_path: Path) -> None:
     assert len(guard["robustness"]) == 4
     assert len(card["reviewinsight"]["uit_visd4sa"]) == 3
     assert len(card["reviewinsight"]["viettrust_eval"]) == 3
+    primary = {entry["model"]: entry for entry in card["reviewinsight"]["viettrust_eval_gold_no_spam"]}
+    assert set(primary) == {"I0", "I1", "I2"}
+    assert {entry["comments"] for entry in primary.values()} == {214}
+    assert primary["I2"]["pair_micro_f1"] == pytest.approx(0.657769304099142)
     assert len(card["end_to_end"]["policies"]) == 4
     assert set(card["end_to_end"]["paired_comparisons"]) == {"P1-P0", "P1-P_rand"}
     assert card["end_to_end"]["paired_comparisons"]["P1-P0"]["contamination"]["estimate"] == pytest.approx(
         -0.091522, abs=1e-4,
     )
     assert card["matchgate"]["runtime_mode"] == "display_only"
+
+
+def test_model_limitation_attributes_promotion_to_train_cv() -> None:
+    explanation = next(item for item in LIMITATIONS_VI if "M5" in item)
+    assert "D-116" in explanation and "Train" in explanation and "trước G2" in explanation
+    assert "C2" not in explanation

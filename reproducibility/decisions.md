@@ -1483,3 +1483,60 @@ sẽ vi phạm quy tắc tách hai nhóm Dev. N19 đang chờ quyết định ch
   áp dụng.
 - Quyết định này không đổi W02, W03 và W04. Việc nộp bài vẫn thuộc W04
   (issue #151).
+
+### D-124 — Sửa pin bảo mật cho image kế tiếp
+
+- Kiểm toán ngày 10/12/2026 xác nhận `filelock==4.2.4` có 30 advisory
+  trong lock phục vụ. Lock của image kế tiếp ghim `filelock==4.3.0`.
+  [Bản phát hành filelock 4.3.0](https://pypi.org/project/filelock/4.3.0/)
+- Các lock dùng cho nghiên cứu giữ bản đã ghi nhận. Hồ sơ của
+  `release-1` tiếp tục mô tả image đã triển khai từ tag đó.
+- Hai advisory áp dụng cho Transformers 5.5.0. Lock của image kế tiếp
+  ghim Transformers 5.10.2. PyPI đánh dấu bản thử 5.10.0 là yanked.
+  So sánh 5.5.0 và 5.10.2 trên CPU Windows và Linux/amd64 với cùng
+  checkpoint và tokenizer cho kết quả giống nhau trên 19 review tự viết.
+  Phép kiểm gồm token ID, logits M4 và I2, xác suất, trạng thái, bằng chứng
+  và báo cáo sản phẩm. Quét lock phục vụ mới không tìm thấy advisory đã biết
+  trong các gói được tra. Scanner bỏ qua wheel PyTorch `+cpu`.
+  [PYSEC-2026-3929](https://osv.dev/vulnerability/PYSEC-2026-3929) ·
+  [PYSEC-2026-4174](https://osv.dev/vulnerability/PYSEC-2026-4174) ·
+  [Transformers 5.10.2](https://pypi.org/project/transformers/5.10.2/)
+
+### D-125 — Bằng chứng phát hành gắn với đúng phiên bản
+
+- Lần build bundle kế tiếp ghi hash của mã và tài nguyên web do Git theo
+  dõi, script build và hai lock CPU. Lệnh stage xác minh tập hash trước khi
+  tạo context. Hãy build bundle và stage image từ cùng checkout.
+- Lệnh đo tải xác minh readiness, model card và bundle ID của các phản hồi
+  thành công. Khi đo một phiên bản cụ thể, truyền bundle ID kỳ vọng.
+- Runtime dùng một deadline cho worker và các bước xử lý của nó. Deadline
+  bắt đầu khi worker có slot. Hàng chờ giữ giới hạn chờ riêng.
+- Lượt E02 dùng biên nhận bắt đầu ghi một lần trước khi mở nhãn Dev.
+  Biên nhận ở đường dẫn chuẩn của checkout, kể cả khi người gọi chọn đường
+  dẫn xuất khác. Nếu lượt chạy gián đoạn, giữ lại biên nhận để đối chiếu.
+- Hồ sơ kiểm toán và phạm vi xác minh nằm trong
+  [Audit Ledger](reviews/workspace_audit_20261210.md).
+
+### D-126 — Bổ sung biểu đồ reliability từ dự đoán G4 đã niêm phong
+
+- ML_SPEC §8 yêu cầu biểu đồ Dev và Test. Báo cáo W01 đã duyệt có biểu đồ
+  Dev. Biểu đồ bổ sung dùng dự đoán đã lưu của M4 và M5 seed 42.
+- Lệnh đọc hai tệp dự đoán trong biên nhận G4 đã kiểm hash. Lệnh đối chiếu
+  ECE-15 và số review với E03 trước khi tạo biểu đồ. Đầu ra gồm thống kê
+  theo bin. Quy trình này không mở corpus, chạy mô hình hay ghi vào dữ
+  liệu G4. Bản PDF W01 đã duyệt là bản dùng để nộp. Tiến độ nộp bài
+  theo [checklist W04](../docs/submission_checklist.md#24-g5--đóng-gói-triển-khai-báo-cáo-và-nộp).
+
+### D-127 — Gia cố runtime và niêm phong sau kiểm toán độc lập
+
+- Khi hết hạn hoặc hủy yêu cầu, worker đang đợi executor không bắt đầu
+  suy luận. Worker đã vào lời gọi native giữ slot đến khi lời gọi kết thúc.
+  Khi startup bị hủy, ứng dụng đợi tác vụ đang chạy trước khi dọn tài nguyên.
+- Luồng Tiki tính thời gian chờ slot vào deadline 25 giây và giữ timeout
+  5 giây cho mỗi request upstream. Luồng này chỉ dùng ID review trong bộ nhớ
+  để loại dòng trùng qua nhiều trang.
+- Stage release đối chiếu manifest và byte bản sao với bundle vừa xác minh.
+  R06 dùng đúng digest của image triển khai theo [checklist](../docs/submission_checklist.md).
+- E06 chỉ cho thay thế aggregate replay cùng sự kiện và chuẩn bị đầu ra
+  riêng tư được yêu cầu trước khi xuất bản. Các tệp G4, E06 đã công bố
+  và PDF W01 giữ nguyên hash.

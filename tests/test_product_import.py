@@ -115,6 +115,7 @@ def test_importer_pagination_newest_first_pii_and_field_drop() -> None:
         if "/api/v2/products/12345" in str(request.url):
             return httpx.Response(
                 200,
+                headers={"Set-Cookie": "locale=vi; Path=/"},
                 json={
                     "id": 12345,
                     "name": "Điện thoại Mẫu 0901234567",
@@ -136,7 +137,11 @@ def test_importer_pagination_newest_first_pii_and_field_drop() -> None:
                 "images": [{"full_path": "https://img/b.jpg"}],
                 "comments": [{"content": "Shop cảm ơn"}],
             })
-        return httpx.Response(200, json={"data": rows, "paging": {"last_page": 4}})
+        return httpx.Response(
+            200,
+            headers={"Set-Cookie": "locale=vi; Path=/"},
+            json={"data": rows, "paging": {"last_page": 4}},
+        )
 
     importer = TikiProductImporter(
         throttle=UpstreamThrottle(min_interval=0.0),
@@ -158,6 +163,46 @@ def test_importer_pagination_newest_first_pii_and_field_drop() -> None:
     serialized = json.dumps(result, ensure_ascii=False)
     for forbidden in ("Secret Reviewer", "0912345678", "a@b.co", "https://x.vn", "Shop cảm ơn", "avatar_url"):
         assert forbidden not in serialized
+
+
+def test_importer_counts_each_upstream_review_once_across_pages() -> None:
+    shared_review = {"id": 303, "content": "Pin dùng ổn.", "created_at": 300}
+    other_review = {"id": 302, "content": "Pin dùng ổn.", "created_at": 200}
+    older_review = {"id": 301, "content": "Màn hình rõ.", "created_at": 100}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "/products/" in request.url.path:
+            return httpx.Response(200, json={"name": "Điện thoại mẫu"})
+        page = int(request.url.params["page"])
+        rows = [shared_review, other_review] if page == 1 else [other_review, older_review]
+        return httpx.Response(200, json={"data": rows, "paging": {"last_page": 2}})
+
+    importer = TikiProductImporter(
+        throttle=UpstreamThrottle(min_interval=0.0), transport=_mock_transport(handler), max_reviews=3,
+    )
+    result = asyncio.run(importer.import_product("https://tiki.vn/p12345.html"))
+    assert result["reviews"] == [
+        {"review_id": "r1", "text": "Pin dùng ổn."},
+        {"review_id": "r2", "text": "Pin dùng ổn."},
+        {"review_id": "r3", "text": "Màn hình rõ."},
+    ]
+
+
+def test_import_deadline_includes_waiting_for_upstream_slot() -> None:
+    def unexpected_request(_: httpx.Request) -> httpx.Response:
+        pytest.fail("A request without an upstream slot must not reach Tiki.")
+
+    async def run() -> None:
+        importer = TikiProductImporter(
+            transport=_mock_transport(unexpected_request), total_deadline_seconds=0.05,
+        )
+        async with importer._semaphore, importer._semaphore:
+            with pytest.raises(ApiError) as error:
+                await asyncio.wait_for(importer.import_product("https://tiki.vn/p12345.html"), timeout=1.0)
+        assert error.value.code == "TIMEOUT"
+        assert error.value.retryable
+
+    asyncio.run(run())
 
 
 @pytest.mark.parametrize(

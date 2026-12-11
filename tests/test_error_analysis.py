@@ -3,13 +3,19 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
+from textwrap import dedent
 from typing import Any
 
 import pytest
 
+from reviewtrust.data.errors import FrozenArtifactError
+from reviewtrust.evaluation import error_analysis
 from reviewtrust.evaluation.endtoend import EvaluationReview
 from reviewtrust.evaluation.error_analysis import (
+    PUBLIC_OUTPUT_PATH,
     copy_containment_bucket,
     endtoend_error_analysis,
     guard_error_analysis,
@@ -265,3 +271,202 @@ def test_run_error_analysis_rejects_missing_or_tampered_receipt(tmp_path: Path) 
     (fake_event / "event.json").write_text(json.dumps({"version": "bad"}), encoding="utf-8")
     with pytest.raises(EventError):
         run_error_analysis(tmp_path, fake_event, output_path=tmp_path / "out.json", allow_synthetic=True)
+
+
+@pytest.mark.parametrize("destination", ["public", "private", "ancestor", "alias"])
+def test_e06_rejects_overlapping_destinations_before_receipt_access(tmp_path, monkeypatch, destination):
+    root = tmp_path / "checkout"
+    event = root / "artifacts/predictions/test_event"
+    output = root / "replay.json"
+    private = root / "artifacts/e06/cases.json"
+    if destination == "public":
+        output = event / "report.json"
+    elif destination == "private":
+        private = event / "cases.json"
+    elif destination == "ancestor":
+        output = private.parent
+    else:
+        output = private
+
+    def forbid_receipt(*_args, **_kwargs):
+        pytest.fail("Overlapping E06 destinations reached the event receipt reader.")
+
+    monkeypatch.setattr(error_analysis, "verify_event_receipt", forbid_receipt)
+    with pytest.raises(EventError, match="separate"):
+        run_error_analysis(root, event, output_path=output, private_cases_path=private, overwrite=True)
+
+
+@pytest.mark.parametrize("destination", ["canonical", "published", "private", "hardlink"])
+def test_e06_rejects_existing_protected_outputs_before_receipt_access(tmp_path, monkeypatch, destination):
+    root = tmp_path / "checkout"
+    event = root / "artifacts/predictions/test_event"
+    output = root / "replay.json"
+    private = None
+    canonical = root / PUBLIC_OUTPUT_PATH
+    protected = {
+        "canonical": canonical,
+        "published": canonical.with_name("prior_aggregate.json"),
+        "private": root / "artifacts/e06/cases.json",
+        "hardlink": canonical,
+    }[destination]
+    protected.parent.mkdir(parents=True)
+    existing = b"synthetic preserved evidence\n"
+    protected.write_bytes(existing)
+    if destination == "private":
+        private = protected
+    elif destination == "hardlink":
+        output.hardlink_to(protected)
+    else:
+        output = protected
+
+    def forbid_receipt(*_args, **_kwargs):
+        pytest.fail("An existing protected output reached the event receipt reader.")
+
+    monkeypatch.setattr(error_analysis, "verify_event_receipt", forbid_receipt)
+    with pytest.raises(FrozenArtifactError, match="already exists"):
+        run_error_analysis(root, event, output_path=output, private_cases_path=private, overwrite=True)
+    assert protected.read_bytes() == existing
+
+
+@pytest.mark.parametrize(("relative", "existing"), [
+    ("docs/reports/E06_ERROR_ANALYSIS_VI.md", b"# Synthetic approved report\n"),
+    ("docs/reports/model_report/02-model-report.pdf", b"%PDF-1.7 synthetic\n"),
+    ("unrelated.json", b'{"task":"E06","version":"e06_error_analysis_v1"}\n'),
+])
+def test_e06_overwrite_rejects_existing_non_replay_files(tmp_path, monkeypatch, relative, existing):
+    root = tmp_path / "checkout"
+    output = root / relative
+    output.parent.mkdir(parents=True)
+    output.write_bytes(existing)
+
+    def forbid_receipt(*_args, **_kwargs):
+        pytest.fail("An existing non-replay file reached the event receipt reader.")
+
+    monkeypatch.setattr(error_analysis, "verify_event_receipt", forbid_receipt)
+    with pytest.raises(FrozenArtifactError, match="existing E06 replay"):
+        run_error_analysis(root, root / "event", output_path=output, allow_synthetic=True, overwrite=True)
+    assert output.read_bytes() == existing
+
+
+def _saved_replay(receipt_sha256: str) -> bytes:
+    return json.dumps({
+        "version": error_analysis.ERROR_ANALYSIS_VERSION,
+        "task": "E06",
+        "event_mode": "synthetic",
+        "code_commit": None,
+        "event_receipt_sha256": receipt_sha256,
+        "input_files_sha256": {"guard-benchmark.M4.seed42.jsonl": "b" * 64},
+        "guard": {},
+        "insight": {},
+        "endtoend": {},
+    }).encode("utf-8")
+
+
+def test_e06_overwrite_preserves_replay_for_another_event(tmp_path, monkeypatch):
+    root = tmp_path / "checkout"
+    output = tmp_path / "independent-replay.json"
+    prior = _saved_replay("a" * 64)
+    output.write_bytes(prior)
+    monkeypatch.setattr(error_analysis, "verify_event_receipt", lambda *_args, **_kwargs: ({"identity": {}}, "c" * 64))
+
+    def forbid_rows(*_args, **_kwargs):
+        pytest.fail("A replay assigned to another event reached the row reader.")
+
+    monkeypatch.setattr(error_analysis, "_read_rows", forbid_rows)
+    with pytest.raises(FrozenArtifactError, match="different Test event"):
+        run_error_analysis(root, root / "event", output_path=output, allow_synthetic=True, overwrite=True)
+    assert output.read_bytes() == prior
+
+
+def test_e06_allows_explicit_alternate_replay_destination(tmp_path, monkeypatch):
+    root = tmp_path / "checkout"
+    output = tmp_path / "independent-replay.json"
+    prior = _saved_replay("a" * 64)
+    output.write_bytes(prior)
+    event = root / "artifacts/predictions/test_event"
+
+    def verify_receipt(event_path, *, allow_synthetic):
+        assert event_path == event
+        assert allow_synthetic is True
+        return {"identity": {}}, "a" * 64
+
+    def stop_before_rows(*_args, **_kwargs):
+        raise RuntimeError("Synthetic replay stops before data access.")
+
+    monkeypatch.setattr(error_analysis, "verify_event_receipt", verify_receipt)
+    monkeypatch.setattr(error_analysis, "_read_rows", stop_before_rows)
+    with pytest.raises(RuntimeError, match="Synthetic replay stops"):
+        run_error_analysis(root, event, output_path=output, allow_synthetic=True, overwrite=True)
+    assert output.read_bytes() == prior
+
+
+@pytest.mark.parametrize("existing_output", [False, True])
+def test_e06_private_preparation_failure_preserves_outputs(tmp_path, monkeypatch, existing_output):
+    root = tmp_path / "checkout"
+    event = root / "event"
+    event.mkdir(parents=True)
+    for _, prefix in error_analysis.INSIGHT_MODELS:
+        for suffix in ("uit", "viettrust_eval"):
+            (event / f"{prefix}_{suffix}.jsonl").touch()
+    output = root / "independent-replay.json"
+    private = root / "artifacts/e06/cases.json"
+    receipt_hash = "a" * 64
+    prior = _saved_replay(receipt_hash)
+    if existing_output:
+        output.write_bytes(prior)
+
+    monkeypatch.setattr(error_analysis, "verify_event_receipt", lambda *_args, **_kwargs: (
+        {"identity": {"mode": "synthetic", "code_commit": None}}, receipt_hash,
+    ))
+    monkeypatch.setattr(error_analysis, "_read_rows", lambda _path: [])
+    monkeypatch.setattr(error_analysis, "guard_error_analysis", lambda *_args: {})
+    monkeypatch.setattr(error_analysis, "insight_error_analysis", lambda *_args: {})
+    monkeypatch.setattr(error_analysis, "_load_products_and_matchgate", lambda *_args: ({}, [], {}))
+    monkeypatch.setattr(error_analysis, "endtoend_error_analysis", lambda *_args: ({}, {}))
+    monkeypatch.setattr(error_analysis, "fingerprint", lambda _path: "b" * 64)
+
+    def missing_private_source(*_args):
+        raise FileNotFoundError("Synthetic private source is unavailable.")
+
+    monkeypatch.setattr(error_analysis, "_build_private_candidates", missing_private_source)
+    with pytest.raises(FileNotFoundError, match="Synthetic private source"):
+        run_error_analysis(
+            root, event, output_path=output, private_cases_path=private, allow_synthetic=True, overwrite=True,
+        )
+    assert not private.exists()
+    if existing_output:
+        assert output.read_bytes() == prior
+    else:
+        assert not output.exists()
+
+
+def test_e06_cli_reports_unicode_path_after_export(tmp_path):
+    script = Path(__file__).resolve().parents[1] / "scripts/run_error_analysis.py"
+    output = tmp_path / "kết quả.json"
+    bootstrap = dedent("""
+        import runpy
+        import sys
+        from pathlib import Path
+        from unittest.mock import patch
+
+        script, output = sys.argv[1:]
+        sys.path.insert(0, str(Path(script).parents[1] / "src"))
+        from reviewtrust.evaluation import error_analysis
+
+        def export_synthetic(*_args, output_path, **_kwargs):
+            output_path.write_bytes(b"{}")
+            return {"status": "exported", "output": str(output_path)}
+
+        sys.stdout.reconfigure(encoding="ascii")
+        sys.stderr.reconfigure(encoding="ascii")
+        sys.argv = [script, "--execute", "--out", output]
+        with patch.object(error_analysis, "run_error_analysis", export_synthetic):
+            runpy.run_path(script, run_name="__main__")
+    """)
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", bootstrap, str(script), str(output)],
+        capture_output=True, encoding="utf-8", check=False,
+    )
+    assert output.read_bytes() == b"{}"
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == {"status": "exported", "output": str(output)}

@@ -2,7 +2,9 @@
 
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
+from starlette import responses
 
 from reviewtrust.serving.app import create_app
 
@@ -28,6 +30,29 @@ def test_trial_pages_available_even_when_model_not_ready(tmp_path: Path) -> None
             assert reply.headers["x-content-type-options"] == "nosniff"
         assert client.get("/healthz").status_code == 200
         assert client.get("/docs").status_code == 200
+
+
+@pytest.mark.parametrize("asset", ["product-contract.mjs", "batch-contract.mjs"])
+def test_es_module_media_type_is_independent_of_platform(asset, monkeypatch):
+    platform_guess = responses.guess_type
+
+    def guess_type(path):
+        if Path(path).suffix == ".mjs":
+            return "text/plain", None
+        return platform_guess(path)
+
+    monkeypatch.setattr(responses, "guess_type", guess_type)
+    client = TestClient(create_app())
+    path = f"/js/{asset}"
+    response = client.get(path)
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "text/javascript; charset=utf-8"
+    assert response.headers["x-content-type-options"] == "nosniff"
+    head = client.head(path)
+    assert head.status_code == 200 and head.content == b""
+    assert head.headers["content-type"] == response.headers["content-type"]
+    cached = client.get(path, headers={"If-None-Match": response.headers["etag"]})
+    assert cached.status_code == 304 and cached.content == b""
 
 
 def test_static_files_do_not_expose_repository_or_symlink(tmp_path: Path) -> None:

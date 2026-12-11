@@ -10,6 +10,16 @@
 *.png   binary
 *.zip   binary
 
+# Release fingerprints and generated TeX files use the same bytes on Windows and Linux.
+requirements.lock text eol=lf
+requirements-serving.lock text eol=lf
+web/**/*.html text eol=lf
+web/**/*.css text eol=lf
+web/**/*.js text eol=lf
+web/**/*.mjs text eol=lf
+docs/reports/model_report/**/*.tex text eol=lf
+docs/reports/model_report/fit_hcmus.sty text eol=lf whitespace=cr-at-eol,-blank-at-eol
+
 # Preserve reviewed report artifacts byte-for-byte, including historical JSON snapshots.
 docs/reports/data_report/** -text whitespace=cr-at-eol
 reproducibility/data_report/*.json -text whitespace=cr-at-eol

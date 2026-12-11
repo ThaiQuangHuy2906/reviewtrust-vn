@@ -44,7 +44,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help="Allow replacing an existing e06_error_analysis.json output.",
+        help="Allow replacing an existing alternate aggregate outside reproducibility/metrics/.",
     )
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -56,11 +56,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 raise EventError("Production E06 analysis must run against the repository checkout supplying this script.")
             if event_dir.resolve() != event_dir:
                 raise EventError("The sealed Test event directory must not redirect via a symlink.")
-            if output.resolve() != output.absolute():
-                raise EventError("The E06 output destination must not redirect via a symlink.")
             private_path = (root / PRIVATE_CASES_DEFAULT) if args.private_cases else None
-            if private_path is not None and not private_path.resolve().is_relative_to((root / "artifacts").resolve()):
-                raise EventError("Private inspection candidates must stay inside artifacts/.")
             result = run_error_analysis(
                 root,
                 event_dir,
@@ -91,4 +87,6 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     raise SystemExit(main())

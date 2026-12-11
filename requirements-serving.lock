@@ -1,4 +1,4 @@
-# G5 M4 + I2 CPU serving subset of requirements.lock. Same pins; no training/dev dependencies.
+# G5 M4 + I2 CPU serving subset of requirements.lock with security pins from D-124.
 # D-53 permits only py_vncorenlp==0.1.4 as a source distribution.
 --extra-index-url https://download.pytorch.org/whl/cpu
 --only-binary=:all:
@@ -11,7 +11,7 @@ click==8.5.0
 cloudpickle==3.1.2
 colorama==0.4.6
 fastapi==0.162.0
-filelock==4.2.4
+filelock==4.3.0
 fsspec==2026.9.0
 h11==0.16.0
 hf-xet==1.7.1
@@ -56,7 +56,7 @@ threadpoolctl==3.7.0
 tokenizers==0.22.2
 torch==2.15.0+cpu
 tqdm==4.70.1
-transformers==5.5.0
+transformers==5.10.2
 typer==0.27.3
 typing_extensions==4.16.0
 typing-inspection==0.4.4

@@ -112,15 +112,19 @@ def _finite_float(value: str) -> float:
     return parsed
 
 
-def read_json(path: Path) -> dict[str, Any]:
-    """Reject duplicate keys and non-finite numbers throughout a JSON object."""
+def _decode_json(contents: str) -> dict[str, Any]:
     value = json.loads(
-        path.read_text(encoding="utf-8"), object_pairs_hook=_no_duplicates,
+        contents, object_pairs_hook=_no_duplicates,
         parse_float=_finite_float, parse_constant=_finite_float,
     )
     if not isinstance(value, dict):
         raise TypeError("Bundle metadata must be a JSON object.")
     return value
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    """Reject duplicate keys and non-finite numbers throughout a JSON object."""
+    return _decode_json(path.read_text(encoding="utf-8"))
 
 
 def g4_summary(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -196,6 +200,7 @@ class NeuralBundle:
     root: Path
     bundle_id: str
     card: dict[str, Any]
+    manifest_sha256: str
 
 
 def verify_neural_bundle(path: Path, *, allow_candidate: bool = False) -> NeuralBundle:
@@ -204,8 +209,9 @@ def verify_neural_bundle(path: Path, *, allow_candidate: bool = False) -> Neural
 
     root = Path(os.path.abspath(path))
     actual = _regular_tree(root)
-    manifest_path = root / "manifest.json"
-    manifest = read_json(manifest_path)
+    manifest_bytes = (root / "manifest.json").read_bytes()
+    manifest = _decode_json(manifest_bytes.decode("utf-8"))
+    manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
     metadata = bundle_metadata(ASPECT_NAMES)
     pins = {
         **FROZEN_RESOURCES, **WEIGHT_HASHES, **{f"tokenizer/{k}": v for k, v in TOKENIZER_FILES.items()},
@@ -253,4 +259,4 @@ def verify_neural_bundle(path: Path, *, allow_candidate: bool = False) -> Neural
             raise ValueError("Release card differs from the verified G4 result.")
     elif card.get("test_status") != "pending_g4" or card.get("test_metrics") is not None:
         raise ValueError("Candidate card must keep Test pending.")
-    return NeuralBundle(root, hashlib.sha256(manifest_path.read_bytes()).hexdigest()[:12], card)
+    return NeuralBundle(root, manifest_sha256[:12], card, manifest_sha256)

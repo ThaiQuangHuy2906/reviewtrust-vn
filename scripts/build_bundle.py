@@ -19,6 +19,7 @@ from reviewtrust.evaluation.test_event_guard import _refit_entries, _temperature
 from reviewtrust.evaluation.test_event_insight import _i2_checkpoints
 from reviewtrust.evaluation.test_event_preflight import _frozen_files
 from reviewtrust.product.report import ASPECT_NAMES
+from reviewtrust.serving.packaging import bundle_source_fingerprints, tracked_app_sources
 from reviewtrust.serving.release_bundle import (
     BACKBONE,
     CALIBRATION,
@@ -116,11 +117,6 @@ def _inputs(root: Path, snapshot: Path) -> tuple[dict[str, Path], dict[str, obje
     for name, digest in source_pins.items():
         if not files[name].is_file() or sha256_file(files[name]) != digest:
             raise ValueError(f"Missing or mismatched source payload: {name}.")
-    code_files = sorted(
-        [*root.glob("src/reviewtrust/**/*.py"),
-         *(p for p in (root / "web").rglob("*") if p.is_file()),
-         root / "scripts/build_bundle.py", root / "requirements.lock"]
-    )
     card = {
         "stage": CANDIDATE_STAGE, "test_status": "pending_g4", "test_metrics": None,
         "backbone": BACKBONE, "models": {"M4": GUARD_HEAD, "I2": INSIGHT_HEAD},
@@ -143,7 +139,7 @@ def _inputs(root: Path, snapshot: Path) -> tuple[dict[str, Path], dict[str, obje
         },
         "code": {
             "base_commit": _git(root, "rev-parse", "HEAD").decode().strip(),
-            "source_sha256": {p.relative_to(root).as_posix(): sha256_file(p) for p in code_files},
+            "source_sha256": bundle_source_fingerprints(root, tracked_app_sources(root)),
         },
     }
     return files, card

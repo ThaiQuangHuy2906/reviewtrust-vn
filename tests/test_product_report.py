@@ -1,8 +1,12 @@
 """Check the product endpoint through the existing FastAPI application."""
 
+import asyncio
 import shutil
+from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Event
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -82,7 +86,7 @@ def test_product_report_context_warnings(client, model_id, product, m1_context, 
     assert len(codes) == len(set(codes))
 
 
-def test_product_request_openapi_references_resolve(client):
+def test_openapi_references_resolve(client):
     spec = client.get("/openapi.json").json()
     body = spec["paths"]["/api/v1/product/analyze"]["post"]["requestBody"]
     assert body["required"] is True
@@ -108,6 +112,10 @@ def test_product_request_openapi_references_resolve(client):
     resolve(body["content"]["application/json"]["schema"])
     assert "#/components/schemas/ProductContext" in seen
     assert "#/components/schemas/ProductReview" in seen
+    resolve(spec)
+    batch_content = spec["paths"]["/api/v1/batch"]["post"]["responses"]["200"]["content"]
+    assert batch_content["application/json"]["schema"]["$ref"] == "#/components/schemas/BatchResponse"
+    assert batch_content["text/csv"]["schema"] == {"type": "string"}
 
 
 def test_reviewed_matchgate_reports_mismatch_without_filtering(client, tmp_path):
@@ -167,3 +175,67 @@ def test_product_worker_timeout_is_retryable(client, monkeypatch):
     monkeypatch.setattr("reviewtrust.serving.app._run_worker", timeout)
     response = _post(client, [{"text": "Pin tốt"}])
     assert response.status_code == 504 and response.json()["retryable"]
+
+
+def test_queued_product_report_has_its_own_inference_deadline(client, monkeypatch):
+    gate = client.app.state.inference_gate
+    slot = gate.slot
+    budget = 0.25
+    monkeypatch.setattr("reviewtrust.serving.app.PRODUCT_TIMEOUT_SECONDS", budget)
+
+    async def run():
+        queued = asyncio.Event()
+        release = asyncio.Event()
+
+        @asynccontextmanager
+        async def delayed_slot():
+            queued.set()
+            await release.wait()
+            async with slot() as lease:
+                yield lease
+
+        monkeypatch.setattr(gate, "slot", delayed_slot)
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=client.app), base_url="http://testserver",
+        ) as async_client:
+            pending = asyncio.create_task(_post(async_client, [{"text": "Pin tốt."}]))
+            try:
+                await asyncio.wait_for(queued.wait(), timeout=5)
+                await asyncio.sleep(2 * budget)
+            finally:
+                release.set()
+            response = await pending
+            assert response.status_code == 200, response.json()
+            assert response.json()["counts"]["valid"] == 1
+
+    asyncio.run(run())
+
+
+def test_product_worker_stops_between_reviews_after_timeout(client, monkeypatch):
+    release = Event()
+    reviews_seen = []
+
+    def guard(text):
+        reviews_seen.append(text)
+        if len(reviews_seen) == 1 and not release.wait(10):
+            raise RuntimeError("Timed-out test did not release the worker.")
+        return _prediction(text)
+
+    client.app.state.product_reports.guard = guard
+    monkeypatch.setattr("reviewtrust.serving.app.PRODUCT_TIMEOUT_SECONDS", 0.5)
+    reviews = [{"text": "Pin tốt."}, {"text": "Màn hình rõ."}]
+
+    async def run():
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=client.app), base_url="http://testserver",
+        ) as async_client:
+            try:
+                response = await _post(async_client, reviews)
+                assert response.status_code == 504 and response.json()["retryable"]
+                assert reviews_seen == [reviews[0]["text"]]
+            finally:
+                release.set()
+                await client.app.state.inference_gate.drain()
+        assert reviews_seen == [reviews[0]["text"]]
+
+    asyncio.run(run())

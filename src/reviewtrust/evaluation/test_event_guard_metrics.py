@@ -24,6 +24,7 @@ from reviewtrust.evaluation.metrics import (
 )
 from reviewtrust.evaluation.stats import wilson_interval
 from reviewtrust.evaluation.test_event_guard import GUARD_CLASSICAL_FILES, GUARD_NEURAL_FILES
+from reviewtrust.training.calibration_run import reliability_bins
 
 _REPLICATES = 2000
 _SEED = 2026
@@ -86,6 +87,35 @@ def _classification(rows: Sequence[dict[str, Any]], confidence: str = "probabili
             "roc_auc": roc_auc_any_spam(gold, probs),
         }
     return {**counts, **report, "probability_metrics": probability_metrics}
+
+
+def guard_saved_reliability(path: Path, registered: dict[str, Any]) -> dict[str, Any]:
+    """Build aggregate diagrams from saved E03 rows after checking the published scores."""
+    rows = _read_rows(path)
+    scored = [row for row in rows if row["predicted"] is not None]
+    gold = np.asarray([row["gold"] for row in scored], dtype=np.int64)
+    result: dict[str, Any] = {}
+    for branch, field in (("raw", "probabilities"), ("calibrated", "calibrated_probabilities")):
+        observed = _classification(rows, field)
+        recorded = registered[branch]
+        metrics = observed["probability_metrics"]
+        if (
+            metrics is None
+            or observed["rows"] != recorded["rows"]
+            or observed["scored_rows"] != recorded["scored_rows"]
+            or any(not np.isclose(metrics[key], recorded["probability_metrics"][key], rtol=0, atol=1e-12)
+                   for key in ("ece15_top", "ece15_q"))
+        ):
+            raise ValueError("Saved probability rows disagree with registered ECE or support.")
+        probabilities = np.asarray([row[field] for row in scored], dtype=np.float64)
+        result[branch] = {
+            "scored_rows": len(scored),
+            "ece15_top": metrics["ece15_top"],
+            "ece15_q": metrics["ece15_q"],
+            "top_class": reliability_bins(probabilities.max(axis=1), probabilities.argmax(axis=1) == gold),
+            "any_spam_q": reliability_bins(1 - probabilities[:, 0], gold != 0),
+        }
+    return result
 
 
 def _length_bucket(length: int) -> str:

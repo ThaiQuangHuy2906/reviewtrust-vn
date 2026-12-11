@@ -86,3 +86,32 @@ def test_gate_rejects_excess_waiters_and_recovers_after_cancellation():
             pass
 
     asyncio.run(exercise())
+
+
+def test_gate_preserves_cancellation_when_a_slot_becomes_available():
+    async def exercise():
+        queued = asyncio.Event()
+
+        class ProbedSemaphore(asyncio.Semaphore):
+            async def acquire(self):
+                if self.locked():
+                    queued.set()
+                return await super().acquire()
+
+        gate = InferenceGate()
+        gate._semaphore = ProbedSemaphore(1)
+
+        async def wait_for_slot():
+            async with gate.slot():
+                pytest.fail("The cancelled waiter entered the inference slot.")
+
+        async with gate.slot():
+            task = asyncio.create_task(wait_for_slot())
+            await queued.wait()
+            asyncio.get_running_loop().call_soon(task.cancel)
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        async with gate.slot():
+            pass
+
+    asyncio.run(exercise())

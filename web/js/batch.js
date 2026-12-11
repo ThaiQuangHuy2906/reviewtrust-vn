@@ -221,7 +221,10 @@ for (const ctrl of [filterState, filterMode, sortRows]) {
 
 fileInput.addEventListener("change", () => {
   slot.invalidate();
+  currentData = null;
+  resultsEl.hidden = true;
   setBusy(false);
+  setStatus(fileInput.files?.length ? "Đã chọn tệp CSV. Nhấn Phân tích lô CSV." : "Chọn tệp CSV để bắt đầu.");
 });
 
 form.addEventListener("submit", async (event) => {

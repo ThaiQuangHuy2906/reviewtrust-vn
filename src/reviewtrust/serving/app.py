@@ -8,6 +8,7 @@ import time
 from collections.abc import AsyncGenerator, AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Event
 from typing import Any, TypeVar, cast
 from uuid import uuid4
 
@@ -19,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
+from starlette.types import Scope
 
 from reviewtrust.aggregation.resources import load_matchgate_policy
 from reviewtrust.constants import LABELS
@@ -93,6 +95,19 @@ SECURITY_HEADERS = {
 }
 logger = logging.getLogger("reviewtrust.serving")
 T = TypeVar("T")
+
+
+class _WebStaticFiles(StaticFiles):
+    """Serve ES modules with a JavaScript media type on every platform."""
+
+    def file_response(
+        self, full_path: str | os.PathLike[str], stat_result: os.stat_result, scope: Scope,
+        status_code: int = 200,
+    ) -> Response:
+        response = super().file_response(full_path, stat_result, scope, status_code)
+        if isinstance(response, FileResponse) and Path(full_path).suffix.lower() == ".mjs":
+            response.headers["Content-Type"] = "text/javascript; charset=utf-8"
+        return response
 
 
 def _request_id(request: Request) -> str:
@@ -240,13 +255,27 @@ async def _read_batch_upload(request: Request) -> bytes:
         await form.close()
 
 
-async def _run_worker(gate: InferenceGate, timeout: float, work: Callable[[], T]) -> T:
+async def _run_worker(gate: InferenceGate, timeout: float, work: Callable[[float], T]) -> T:
+    """Start the inference budget after the request acquires a slot."""
     async with gate.slot() as lease:
-        worker = asyncio.create_task(asyncio.to_thread(work))
+        deadline = time.monotonic() + timeout
+        abandoned = Event()
+
+        def run() -> T:
+            if abandoned.is_set() or time.monotonic() >= deadline:
+                raise TimeoutError
+            result = work(deadline)
+            if time.monotonic() >= deadline:
+                raise TimeoutError
+            return result
+
+        worker = asyncio.create_task(asyncio.to_thread(run))
         gate.track(worker)
         try:
-            return await asyncio.wait_for(asyncio.shield(worker), timeout=timeout)
+            async with asyncio.timeout(max(0.0, deadline - time.monotonic())):
+                return await asyncio.shield(worker)
         except (TimeoutError, asyncio.CancelledError):
+            abandoned.set()
             lease.release_when_done(worker)
             raise
 
@@ -425,26 +454,31 @@ def create_app(
         app.state.model_info = None
         selected = configured
         try:
-            mode = bundle_mode if bundle_mode is not None else os.environ.get("VIETTRUST_BUNDLE_MODE", "release")
-            if selected is None:
-                environment_path = os.environ.get("VIETTRUST_BUNDLE")
-                selected = Path(environment_path) if environment_path else None
-            if mode in {"candidate", "release"}:
+            try:
+                mode = bundle_mode if bundle_mode is not None else os.environ.get("VIETTRUST_BUNDLE_MODE", "release")
                 if selected is None:
-                    raise ValueError("A neural bundle path is required.")
-                startup = asyncio.create_task(asyncio.to_thread(_load_neural, app, selected, candidate=mode == "candidate"))
-                app.state.inference_gate.track(startup)
-                await asyncio.wait_for(asyncio.shield(startup), timeout=NEURAL_STARTUP_TIMEOUT_SECONDS)
-            elif mode == "legacy":
-                await _load_legacy(app, selected or default_bundle_path())
-            else:
-                raise ValueError("Unknown bundle startup profile.")
-            app.state.ready = True
-        except Exception:  # noqa: BLE001 -- startup errors can contain internal paths.
-            logger.error(
-                "request_id=startup route=lifespan status=503 duration_ms=0 bundle_id=none code=NOT_READY"
-            )
-        try:
+                    environment_path = os.environ.get("VIETTRUST_BUNDLE")
+                    selected = Path(environment_path) if environment_path else None
+                if mode in {"candidate", "release"}:
+                    if selected is None:
+                        raise ValueError("A neural bundle path is required.")
+                    startup = asyncio.create_task(
+                        asyncio.to_thread(_load_neural, app, selected, candidate=mode == "candidate")
+                    )
+                    app.state.inference_gate.track(startup)
+                    async with asyncio.timeout(NEURAL_STARTUP_TIMEOUT_SECONDS):
+                        await asyncio.shield(startup)
+                elif mode == "legacy":
+                    startup = asyncio.create_task(_load_legacy(app, selected or default_bundle_path()))
+                    app.state.inference_gate.track(startup)
+                    await asyncio.shield(startup)
+                else:
+                    raise ValueError("Unknown bundle startup profile.")
+                app.state.ready = True
+            except Exception:  # noqa: BLE001 -- startup errors can contain internal paths.
+                logger.error(
+                    "request_id=startup route=lifespan status=503 duration_ms=0 bundle_id=none code=NOT_READY"
+                )
             yield
         finally:
             app.state.ready = False
@@ -472,9 +506,8 @@ def create_app(
         inference = InferenceService(bundle, segmenter)
         warmup = asyncio.create_task(asyncio.to_thread(inference.warm_up))
         app.state.inference_gate.track(warmup)
-        await asyncio.wait_for(
-            asyncio.shield(warmup), timeout=ANALYZE_TIMEOUT_SECONDS
-        )
+        async with asyncio.timeout(ANALYZE_TIMEOUT_SECONDS):
+            await asyncio.shield(warmup)
         lexicon = await asyncio.to_thread(load_reviewed_lexicon, _ROOT / "configs/insight/lexicon_v1.yaml")
         if lexicon is None:
             raise ValueError("Product reports require a reviewed I0 lexicon.")
@@ -607,7 +640,7 @@ def create_app(
         info: ModelInfo = app.state.model_info
         context_supplied = payload.product_description is not None or payload.product_category is not None
 
-        def predict() -> dict[str, object]:
+        def predict(_deadline: float) -> dict[str, object]:
             if info.model_id == "M4":
                 result: dict[str, object] = service.predict(payload.review_text)
                 result["warnings"] = [
@@ -653,13 +686,12 @@ def create_app(
         info: ModelInfo = app.state.model_info
         context_supplied = payload.product_description is not None or payload.product_category is not None
         started = time.perf_counter()
-        deadline = time.monotonic() + EXPLAIN_TIMEOUT_SECONDS
         baseline_holder: dict[str, Any] = {}
 
         def _record_baseline(baseline: dict[str, object], prepared: PreparedReview, probs: Any) -> None:
             baseline_holder["snapshot"] = (dict(baseline), prepared, probs)
 
-        def run_explain() -> tuple[dict[str, object], dict[str, object]]:
+        def run_explain(deadline: float) -> tuple[dict[str, object], dict[str, object]]:
             if info.model_id == "M4":
                 return cast(
                     tuple[dict[str, object], dict[str, object]],
@@ -762,7 +794,7 @@ def create_app(
         try:
             result = await _run_worker(
                 app.state.inference_gate, PRODUCT_TIMEOUT_SECONDS,
-                lambda: service.build(payload, _request_id(request)),
+                lambda deadline: service.build(payload, _request_id(request), deadline=deadline),
             )
             return ProductResponse.model_validate(result)
         except TimeoutError:
@@ -805,14 +837,7 @@ def create_app(
     @app.post(
         "/api/v1/batch",
         response_model=BatchResponse,
-        responses={
-            200: {
-                "content": {
-                    "application/json": {"schema": BatchResponse.model_json_schema()},
-                    "text/csv": {"schema": {"type": "string"}},
-                }
-            }
-        },
+        responses={200: {"content": {"text/csv": {"schema": {"type": "string"}}}}},
         openapi_extra={
             "requestBody": {
                 "required": True,
@@ -839,12 +864,11 @@ def create_app(
             raise ApiError("NOT_READY", retryable=True)
         service = app.state.inference
         info: ModelInfo = app.state.model_info
-        deadline = time.monotonic() + BATCH_TIMEOUT_SECONDS
         try:
             computed = await _run_worker(
                 app.state.inference_gate,
                 BATCH_TIMEOUT_SECONDS,
-                lambda: execute_batch(parsed, service, model_id=info.model_id, deadline=deadline),
+                lambda deadline: execute_batch(parsed, service, model_id=info.model_id, deadline=deadline),
             )
         except ApiError:
             raise
@@ -875,5 +899,5 @@ def create_app(
 
     # Mount last: API routes retain their error handling and lifecycle.
     web_root = Path(__file__).resolve().parents[3] / "web"
-    app.mount("/", StaticFiles(directory=web_root, html=False, follow_symlink=False), name="web")
+    app.mount("/", _WebStaticFiles(directory=web_root, html=False, follow_symlink=False), name="web")
     return app

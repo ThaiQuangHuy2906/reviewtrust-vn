@@ -72,10 +72,16 @@ def test_committed_report_assets_match_the_public_metrics() -> None:
     files, _ = generate_text_assets(METRICS)
     assert files, "The generator produced no files."
     for relative, content in files.items():
-        committed = (REPORT / relative).read_text(encoding="utf-8")
-        assert committed == content, f"{relative} is stale; run scripts/model_report_assets.py."
+        committed = (REPORT / relative).read_bytes()
+        assert committed == content.encode("utf-8"), f"{relative} differs from the generated UTF-8/LF bytes."
     generated = {path.relative_to(REPORT).as_posix() for path in (REPORT / "tables").glob("*.tex")}
     assert generated == {name for name in files if name.startswith("tables/")}
+
+
+def test_model_report_uses_pinned_template_bytes() -> None:
+    data_report = REPORT.parent / "data_report"
+    for relative in ("fit_hcmus.sty", "figures/hcmus_logo.png"):
+        assert (REPORT / relative).read_bytes() == (data_report / relative).read_bytes()
 
 
 def test_registered_claims_are_reported_as_registered() -> None:

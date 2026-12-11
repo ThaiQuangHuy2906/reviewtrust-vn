@@ -950,7 +950,10 @@ M4 và M5 với ba seed, số epoch `final_epochs` riêng của từng mô hình
 
 **Hoàn tất 09/12/2026 ([D-118](../reproducibility/decisions.md#d-118--quy-cách-lưu-trữ-e01-tách-cache-held-out-e02-và-sửa-đường-dẫn-live-v3-cho-a06)):** `scripts/presegment_heldout.py` xuất riêng `data/interim/segmented_heldout_v2.parquet` (`23.855` dòng không nhãn, giữ nguyên byte-by-byte D05 và `segmenter.yaml`, [heldout_presegment.json](../reproducibility/metrics/heldout_presegment.json)); `scripts/run_calibration.py` chạy Dev (`1.589` dòng) đúng một lần ở `fp32` thuần (`M4` s42 `T = 1,212031`, `M5` s42 `T = 1,342032`, đều `applied = true`, `test_used = false`, [calibration.json](../reproducibility/metrics/calibration.json)).
 
-Trước đó: chạy `scripts/presegment.py` cho Dev/Test, VietTrust-Live và phép biến đổi độ bền trên Test (D05 bước 5), tải cache lên `viettrust-data`. Với M4, M5 seed 42 và (nếu đã ghi ở G2) mô hình dự phòng giấy phép của DATA_SPEC §11: chạy Dev **một lần** ở fp32, lưu logit và metric chưa hiệu chỉnh, fit nhiệt độ bằng `fit_temperature`, kiểm điều kiện hợp lệ (ML_SPEC §8). Ghi `calibration.json` (`T`, `applied`, NLL trước/sau).
+D-118 giữ cache D05 và dùng `scripts/presegment_heldout.py` cho cache held-out riêng.
+Trong một chu kỳ được phép hiệu chỉnh, runner E02 xác minh đầu vào rồi ghi
+biên nhận bắt đầu trước khi mở nhãn Dev. Giữ lại biên nhận nếu lượt chạy
+gián đoạn. [Quy cách D-125](../reproducibility/decisions.md#d-125--bằng-chứng-phát-hành-gắn-với-đúng-phiên-bản)
 
 #### E03 · Test ReviewGuard một lần · SV1 · TT (VietTrust-Live: MT)
 
@@ -1078,6 +1081,8 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
   sự kiện và dự đoán theo dòng phải nằm ngoài Git.
 - Dùng `--score-saved` để tính lại metric E03/E07 khi cần. Lệnh chỉ đọc
   dự đoán đã lưu, kiểm SHA-256 và lưu bảng tính lại trong thư mục sự kiện.
+- [Bổ sung biểu đồ reliability Test](reports/model_report/README.md#5-release-evidence-and-supplement)
+  từ dự đoán đã niêm phong theo D-126.
 - Sau khi `--finalize` ghi `event_receipt.json`, chạy
   `python scripts/export_test_metrics.py --execute` để kiểm checksum toàn
   bộ biên nhận, tính E04 từ dự đoán đã lưu và ghi một lần 6 tệp JSON tổng
@@ -1089,12 +1094,12 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 
 ### 6.4 Đóng gói và triển khai (chuẩn bị G5)
 
-1. R01: `python scripts/build_bundle.py --out models/bundles/<ngày>` → kiểm `bundle_id`, `card.json` khớp bảng Test.
-2. R03: build ảnh từ commit có tag (`git tag -a release-1 ...`), chạy local: `/readyz` = 200; chạy `scripts/smoke_test.py` (xác suất CPU của bundle khớp xác suất fp32 đã lưu ở sự kiện Test trên một mẫu nhỏ riêng tư, sai lệch tuyệt đối ≤ 1e-4, cùng argmax — SYSTEM_SPEC §8) và test Playwright.
-3. R04: đẩy ảnh lên registry riêng tư, deploy Azure Container Apps theo B11/D-93 và runbook hiện hành. Chỉ dùng bundle phát hành đã đánh giá; đo lại hiệu năng theo SYSTEM_SPEC §7.
-4. R05: load test (ví dụ `locust`, 5 phút, 2 người dùng đồng thời, gồm `/product/analyze` 50 review); ghi p50/p95, khởi động lạnh, RSS đỉnh vào `reproducibility/release.md`.
+1. R01: build bundle theo [runbook phát hành](WEB_DEPLOYMENT_VI.md). Kiểm `bundle_id` và đối chiếu `card.json` với bảng Test.
+2. R03: build và kiểm ảnh local từ commit có tag của bản phát hành. Kiểm `/readyz` trả 200 và chạy Playwright. Dùng `scripts/smoke_test.py` để đối chiếu xác suất CPU với xác suất fp32 đã lưu trên mẫu G4 riêng tư theo SYSTEM_SPEC §8 (sai lệch tuyệt đối ≤ 1e-4, cùng argmax).
+3. R04: đưa ảnh lên registry riêng tư và triển khai Azure Container Apps bằng digest. Xác nhận revision phục vụ và bundle đã đánh giá theo [runbook phát hành](WEB_DEPLOYMENT_VI.md).
+4. R05: dùng `scripts/load_test.py` với `--expected-bundle` cho bundle của revision đó. Đo trong 5 phút với 2 người dùng đồng thời, gồm `/product/analyze` 50 review. Ghi p50/p95, khởi động lạnh và RSS đỉnh vào `reproducibility/release.md`.
 5. Kiểm footer giao diện hiện đúng `bundle_id` của bundle đã đánh giá.
-6. R06: quét secret và dữ liệu trên repo và danh sách tệp trong ảnh (`gitleaks` hoặc tương đương, cộng kiểm không có CSV/JSONL/trọng số trong Git); `pip-audit`.
+6. R06: quét secret và dữ liệu trên repo và trên image theo đúng digest của revision triển khai. Chạy `pip-audit` trên các phụ thuộc cài trong image. Ghi các giới hạn của phép quét theo [checklist nộp bài](submission_checklist.md#24-g5--đóng-gói-triển-khai-báo-cáo-và-nộp).
 7. R07: quay video demo theo DELIVERABLES §6, dùng sản phẩm mẫu tự viết.
 8. Rollback = deploy lại digest ảnh trước (bundle và code đi cùng nhau).
 
@@ -1123,12 +1128,12 @@ Bốn thời điểm dưới đây không thể làm lại. Làm theo từng bư
 
 Đánh dấu cùng [DELIVERABLES §7](DELIVERABLES.md#7-checklist-theo-rubric) và mục 5 của [checklist nộp bài](submission_checklist.md):
 
-- [ ] Bảy bước của đề bài đều có mục trong báo cáo và có minh chứng (PROJECT_SPEC §8).
+- [ ] Đối chiếu báo cáo với bảy bước của đề (PROJECT_SPEC §8). Gắn minh chứng API và triển khai đúng bundle vào gói báo cáo W04 theo [chỉ mục Model report](reports/model_report/README.md#5-release-evidence-and-supplement).
 - [ ] Mô hình cuối được so với M0–M3, với hai xương sống còn lại và với 71,56/73,49 của tác giả (nêu khác giao thức).
 - [ ] RQ1 trả lời bằng cả hai chế độ CV, đối chứng mô tả xáo và Test.
 - [ ] Mọi số trong báo cáo, slide, trang Mô hình truy được về run ID và commit; không có số "ước lượng" thay cho số đo.
 - [ ] `bundle_id` trên web = bundle trong báo cáo; trang Mô hình nêu giấy phép xương sống.
-- [ ] Không có dữ liệu, nhãn, trọng số, secret trong Git hay trong ảnh Docker (R06).
+- [ ] R06 xác nhận Git không chứa dữ liệu riêng tư, nhãn, dự đoán, trọng số hoặc secret. Image triển khai chỉ chứa trọng số thuộc bundle đã duyệt và không có dữ liệu riêng tư, nhãn, dự đoán hoặc secret.
 - [ ] Không có câu khẳng định "phát hiện review giả", không có điểm sản phẩm.
 - [ ] Phụ lục khai báo công cụ AI.
 - [ ] Video demo dự phòng và chạy local đã diễn tập.
