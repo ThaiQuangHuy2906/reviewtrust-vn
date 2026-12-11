@@ -37,6 +37,9 @@ from reviewtrust.serving.release_bundle import (
     REVISION,
     SEGMENTER_CONFIG,
     SEGMENTER_DIR,
+    SEGMENTER_JAR,
+    SERVING_JAVA,
+    SERVING_SEGMENTER_CONFIG,
     SIDECAR_BYTES,
     TOKENIZER_FILES,
     WEIGHT_HASHES,
@@ -45,6 +48,7 @@ from reviewtrust.serving.release_bundle import (
     g4_summary,
     json_bytes,
     read_json,
+    serving_segmenter_config,
     verify_neural_bundle,
 )
 from reviewtrust.text.segment import load_segmenter_config, sha256_file
@@ -197,7 +201,9 @@ def _record_release(root: Path, stage: Path, card: dict[str, object]) -> None:
     )
 
 
-def publish_bundle(root: Path, snapshot: Path, destination: Path, *, candidate: bool) -> str:
+def publish_bundle(
+    root: Path, snapshot: Path, destination: Path, *, candidate: bool, serving_segmenter: Path | None = None,
+) -> str:
     """Stage, verify, and publish an allowlisted bundle without overwriting a build."""
     destination = destination.absolute()
     private_root = (root / "models/bundles").resolve()
@@ -212,6 +218,12 @@ def publish_bundle(root: Path, snapshot: Path, destination: Path, *, candidate: 
         if destination.exists() or destination.is_symlink():
             raise FileExistsError("Bundle output already exists.")
         sources, card = _inputs(root, snapshot)
+        if serving_segmenter is not None:
+            for name in (SEGMENTER_JAR, *SERVING_JAVA):
+                path = serving_segmenter / name
+                if _link(path) or not path.is_file():
+                    raise ValueError(f"Serving segmenter payload must be a regular file: {name}.")
+                sources[f"{SEGMENTER_DIR}/{name}"] = path
         with tempfile.TemporaryDirectory(prefix=".bundle-", dir=destination.parent) as temporary:
             stage = Path(temporary)
             if not candidate:
@@ -220,6 +232,10 @@ def publish_bundle(root: Path, snapshot: Path, destination: Path, *, candidate: 
                 path = stage / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, path)
+            if serving_segmenter is not None:
+                (stage / SERVING_SEGMENTER_CONFIG).write_bytes(
+                    serving_segmenter_config((stage / SEGMENTER_CONFIG).read_bytes())
+                )
             for name, contents in {**bundle_metadata(ASPECT_NAMES), "card.json": card}.items():
                 (stage / name).write_bytes(json_bytes(contents))
             for name, contents in SIDECAR_BYTES.items():
@@ -247,11 +263,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--candidate", action="store_true", help="Build a private candidate pending G4.")
+    parser.add_argument("--serving-segmenter", type=Path, help="Pinned vncorenlp-serving-v1 artifact directory.")
     parser.add_argument("--tokenizer-snapshot", required=True, type=Path,
                         help="Local PhoBERT snapshot at the pinned revision.")
     args = parser.parse_args()
     try:
-        bundle_id = publish_bundle(ROOT, args.tokenizer_snapshot, args.out, candidate=args.candidate)
+        bundle_id = publish_bundle(
+            ROOT, args.tokenizer_snapshot, args.out, candidate=args.candidate, serving_segmenter=args.serving_segmenter,
+        )
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, subprocess.CalledProcessError) as error:
         print(f"Bundle build rejected: {error}", file=sys.stderr)
         return 1

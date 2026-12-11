@@ -59,6 +59,8 @@ from reviewtrust.serving.release_bundle import (
     RELEASE_STAGE,
     SEGMENTER_CONFIG,
     SEGMENTER_DIR,
+    SERVING_JAVA,
+    SERVING_SEGMENTER_CONFIG,
     NeuralBundle,
     read_json,
     verify_neural_bundle,
@@ -408,7 +410,14 @@ def _load_neural(app: FastAPI, path: Path, *, candidate: bool) -> None:
     from reviewtrust.serving.neural import NeuralInference
 
     bundle = verify_neural_bundle(path, allow_candidate=candidate)
-    segmenter = Segmenter(bundle.root / SEGMENTER_CONFIG, resource_dir=bundle.root / SEGMENTER_DIR)
+    resources = bundle.root / SEGMENTER_DIR
+    config = bundle.root / SEGMENTER_CONFIG
+    if bundle.serving_segmenter:
+        from reviewtrust.text.segment import _jvm_resource_directory, load_segmenter_config
+
+        config = bundle.root / SERVING_SEGMENTER_CONFIG
+        resources = _jvm_resource_directory(resources, {**load_segmenter_config(config)["files"], **SERVING_JAVA})
+    segmenter = Segmenter(config, resource_dir=resources)
     app.state.segmenter = segmenter
     inference = NeuralInference.load(bundle, segmenter)
     lexicon = load_reviewed_lexicon(bundle.root / "lexicon_v1.yaml")
