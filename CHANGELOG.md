@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- D-129 adds a versioned VnCoreNLP serving artifact with pinned Log4j 2 bridge and Guava dependencies. The serving image excludes the unused Transformers testing module and its bytecode in the install layer. The research artifact retains its frozen hash.
+- Pin the serving JAR ZIP creator field so the approved bytes reproduce on Windows and Linux.
+- Record the release-1 R06 credential failure, release-2 residual risk review, digest handoff and recovery gates in the audit and deployment guides.
+
+- Applied the available Bookworm security updates and pinned the PyPI installer
+  wheels by SHA-256 for the next local release-2 candidate. The final filesystem
+  drops the inherited wheel builder and Python bootstrap bundle. The dependency
+  gate remains open pending the frozen Java dependencies and residual risks.
+  [Security remediation](reproducibility/reviews/workspace_audit_20261210.md#security-remediation-checklist)
+
+- Recorded local release-2 candidate verification on `4a0bd24`. Runtime and
+  browser checks passed. The installed-package scan found Debian, Java and
+  pip advisories. [Candidate evidence](reproducibility/reviews/workspace_audit_20261210.md#nghiệm-thu-candidate-release-2-ngày-11122026)
+
 - Prepared integration and the `release-2` runbook. The runbook identifies which
   checks must be repeated, preserves the rollback digest and records the
   storage and Azure limits. [Integration evidence](reproducibility/reviews/workspace_audit_20261210.md#nghiệm-thu-trước-tích-hợp)

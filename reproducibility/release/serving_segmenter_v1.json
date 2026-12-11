@@ -1,0 +1,92 @@
+{
+  "version": "vncorenlp-serving-v1",
+  "date": "2026-12-11",
+  "research": {
+    "version": "1.2",
+    "license": "GPL-3.0-or-later",
+    "source_commit": "62bbc58fe5d113c898eae112656be97dcf50b3a0",
+    "source_url": "https://github.com/vncorenlp/VnCoreNLP/tree/62bbc58fe5d113c898eae112656be97dcf50b3a0",
+    "sha256": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793"
+  },
+  "serving": {
+    "jar": "VnCoreNLP-1.2.jar",
+    "sha256": "9bf26b8d6e1387c291012d8300ad1f10339ae5ffc7cd1f38abcf72d9b824f76b",
+    "bytes": 58089273,
+    "builder": "scripts/build_serving_segmenter.py",
+    "license_and_notice_files": [
+      "LICENSE",
+      "META-INF/LICENSE",
+      "META-INF/LICENSE.txt",
+      "META-INF/NOTICE",
+      "META-INF/NOTICE.txt"
+    ],
+    "packaging": "Byte-preserving VnCoreNLP class subset with pinned relative classpath and Log4j2 configuration. Old Log4j and Guava implementations removed.",
+    "source_distribution": "Supply the corresponding pinned VnCoreNLP source and builder with any external distribution, together with retained license and notice files.",
+    "builder_sha256": "54a7186d4ac72de3bac23add7f246a87af283f6e4d42d150de4951fb316b720d"
+  },
+  "dependencies": [
+    {
+      "coordinate": "org.apache.logging.log4j:log4j-api",
+      "version": "2.25.6",
+      "jar": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.25.6/log4j-api-2.25.6.jar",
+      "sha256": "601f1c52f6a0faf547917a70f488f7207cd18f201f3592b267bea42da7424a54",
+      "official_sha1_matched": true,
+      "osv_ids": [],
+      "legal_files": [
+        "META-INF/LICENSE",
+        "META-INF/NOTICE"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "coordinate": "org.apache.logging.log4j:log4j-core",
+      "version": "2.25.6",
+      "jar": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.25.6/log4j-core-2.25.6.jar",
+      "sha256": "743a2167087f215799e6db0473c2360a1cd9660392215f440ea7d599676970c8",
+      "official_sha1_matched": true,
+      "osv_ids": [],
+      "legal_files": [
+        "META-INF/LICENSE",
+        "META-INF/NOTICE"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "coordinate": "org.apache.logging.log4j:log4j-1.2-api",
+      "version": "2.25.6",
+      "jar": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-1.2-api/2.25.6/log4j-1.2-api-2.25.6.jar",
+      "sha256": "95c05328baf62c783b34151df28a23416de871d5cc0170647a6513001f9c46b7",
+      "official_sha1_matched": true,
+      "osv_ids": [],
+      "legal_files": [
+        "META-INF/LICENSE",
+        "META-INF/NOTICE"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "coordinate": "com.google.guava:guava",
+      "version": "33.7.2-jre",
+      "jar": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar",
+      "sha256": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+      "official_sha1_matched": true,
+      "osv_ids": [],
+      "legal_files": [
+        "META-INF/LICENSE"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "coordinate": "com.google.guava:failureaccess",
+      "version": "1.0.3",
+      "jar": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "official_sha1_matched": true,
+      "osv_ids": [],
+      "legal_files": [
+        "META-INF/LICENSE"
+      ],
+      "license": "Apache-2.0"
+    }
+  ]
+}

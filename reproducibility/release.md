@@ -1,5 +1,11 @@
 # Hồ sơ chuẩn bị phát hành
 
+## Nghiệm thu local release-2
+
+Ngày 11/12/2026, candidate `0063c4380092` qua R03, R08, parity và phần credential/privacy local của R06. Hồ sơ ghi OCI index, platform manifest, CVE tồn dư và điều kiện triển khai. R06 của `release-1` giữ credential **FAIL**. [Audit Ledger](reviews/workspace_audit_20261210.md#nghiệm-thu-local-release-2-theo-d-129)
+
+Bản ghi trên gắn với image local trước tích hợp. Khi phát hành, ghi chuỗi commit được duyệt → tag → bundle manifest và runtime manifest → OCI index và manifest Linux/amd64 → digest ACR → revision và traffic thực tế → bằng chứng R03–R06 và R08. Chạy lại kiểm tra artifact trên đúng image cuối khi chuỗi thay đổi. Nhóm quyết định rủi ro và phương án phục hồi trước R04. [Hồ sơ quyết định](reviews/workspace_audit_20261210.md#duyệt-rủi-ro-release-2) · [Runbook](../docs/WEB_DEPLOYMENT_VI.md#bàn-giao-digest-và-điều-kiện-r04)
+
 ## Phát hành G5 — R03, R04 và R05 (`release-1`)
 
 Ngày 10/12/2026, Minh hoàn tất **R03** (`#143`), **R04** (`#144`) và **R05** (`#145`) trên nền mã sạch có annotated tag `release-1` (`4cab208899815c3597bf053b95d0fb900d2dbd28`, sau [PR #175](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/175)), giữ nguyên toàn bộ 61 mục đóng băng G2a/G2 (`59` tệp duy nhất, `0` sai khác). Không chạy lại sự kiện Test G4 và không sửa bất kỳ tệp nào trong `reproducibility/metrics/`.

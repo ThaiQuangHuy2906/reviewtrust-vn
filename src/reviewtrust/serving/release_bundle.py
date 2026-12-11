@@ -34,6 +34,17 @@ G4_REPORTS = (
 )
 SEGMENTER_CONFIG = "configs/text/segmenter.yaml"
 SEGMENTER_DIR = "segmenter"
+SERVING_SEGMENTER_CONFIG = "configs/text/segmenter_serving_v1.yaml"
+SEGMENTER_JAR = "VnCoreNLP-1.2.jar"
+RESEARCH_JAR_SHA256 = "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793"
+SERVING_JAR_SHA256 = "9bf26b8d6e1387c291012d8300ad1f10339ae5ffc7cd1f38abcf72d9b824f76b"
+SERVING_JAVA = {
+    "log4j-api-2.25.6.jar": "601f1c52f6a0faf547917a70f488f7207cd18f201f3592b267bea42da7424a54",
+    "log4j-core-2.25.6.jar": "743a2167087f215799e6db0473c2360a1cd9660392215f440ea7d599676970c8",
+    "log4j-1.2-api-2.25.6.jar": "95c05328baf62c783b34151df28a23416de871d5cc0170647a6513001f9c46b7",
+    "guava-33.7.2-jre.jar": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+    "failureaccess-1.0.3.jar": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+}
 DIGEST = re.compile(r"[a-f0-9]{64}")
 
 FROZEN_RESOURCES = {
@@ -201,6 +212,15 @@ class NeuralBundle:
     bundle_id: str
     card: dict[str, Any]
     manifest_sha256: str
+    serving_segmenter: bool = False
+
+
+def serving_segmenter_config(frozen: bytes) -> bytes:
+    """Derive the serving settings by replacing only the research JAR reference."""
+    original = RESEARCH_JAR_SHA256.encode("ascii")
+    if frozen.count(original) != 1:
+        raise ValueError("Cannot derive the serving segmenter config from the frozen input.")
+    return frozen.replace(original, SERVING_JAR_SHA256.encode("ascii"))
 
 
 def verify_neural_bundle(path: Path, *, allow_candidate: bool = False) -> NeuralBundle:
@@ -224,6 +244,12 @@ def verify_neural_bundle(path: Path, *, allow_candidate: bool = False) -> Neural
         raise ValueError("The bundled segmenter configuration differs from D05.")
     segmenter = load_segmenter_config(root / SEGMENTER_CONFIG)
     pins.update({f"{SEGMENTER_DIR}/{k}": v for k, v in segmenter["files"].items()})
+    serving_segmenter = SERVING_SEGMENTER_CONFIG in manifest
+    if serving_segmenter:
+        derived = serving_segmenter_config((root / SEGMENTER_CONFIG).read_bytes())
+        pins[SERVING_SEGMENTER_CONFIG] = hashlib.sha256(derived).hexdigest()
+        pins[f"{SEGMENTER_DIR}/{SEGMENTER_JAR}"] = SERVING_JAR_SHA256
+        pins.update({f"{SEGMENTER_DIR}/{name}": digest for name, digest in SERVING_JAVA.items()})
     card = read_json(root / "card.json")
     stage = card.get("stage")
     if stage == RELEASE_STAGE:
@@ -259,4 +285,4 @@ def verify_neural_bundle(path: Path, *, allow_candidate: bool = False) -> Neural
             raise ValueError("Release card differs from the verified G4 result.")
     elif card.get("test_status") != "pending_g4" or card.get("test_metrics") is not None:
         raise ValueError("Candidate card must keep Test pending.")
-    return NeuralBundle(root, manifest_sha256[:12], card, manifest_sha256)
+    return NeuralBundle(root, manifest_sha256[:12], card, manifest_sha256, serving_segmenter)
