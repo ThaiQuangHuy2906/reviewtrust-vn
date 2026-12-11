@@ -6,6 +6,8 @@
   checks must be repeated, preserves the rollback digest and records the
   storage and Azure limits. [Integration evidence](reproducibility/reviews/workspace_audit_20261210.md#nghiệm-thu-trước-tích-hợp)
 
+- Clarified the Tiki import deadline and the inference slot contract in SYSTEM_SPEC (D-127).
+
 - Fixed inference slot cancellation, expired executor work and startup cleanup.
   The release context now verifies the copied payload against the verified bundle manifest.
 - Bounded Tiki import wait time, removed repeated upstream reviews and fixed
