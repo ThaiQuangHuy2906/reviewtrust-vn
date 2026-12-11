@@ -60,6 +60,7 @@ data/*
 models/*
 !models/README.md
 artifacts/
+/reproducibility/.runs.json.lock
 checkpoints/
 runs/
 mlruns/

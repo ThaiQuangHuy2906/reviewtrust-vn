@@ -6,7 +6,10 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -82,6 +85,30 @@ def write_matching(path: Path, payload: bytes) -> None:
             temporary.unlink(missing_ok=True)
 
 
+@contextmanager
+def _registry_lock(path: Path) -> Iterator[None]:
+    # Keep this file in place across transactions. Replacing or deleting it
+    # would let a writer lock a different file while another writer holds it.
+    with path.open("a+b") as lock:
+        if sys.platform == "win32":
+            import msvcrt
+
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+            try:
+                yield
+            finally:
+                msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock, fcntl.LOCK_UN)
+
+
 def append_run(record: RunRecord, path: Path = Path("reproducibility/runs.json")) -> None:
     """Append atomically; an identical retry is safe, a conflicting identity fails."""
     _run_id(record.run_id)
@@ -97,18 +124,24 @@ def append_run(record: RunRecord, path: Path = Path("reproducibility/runs.json")
     }
     if forbidden & set(record.config):
         raise ValueError("Run configuration contains private input fields.")
+    path = path.resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with _registry_lock(path.with_name(f".{path.name}.lock")):
+        _append_locked(record.run_id, item, path)
+
+
+def _append_locked(run_id: str, item: dict[str, Any], path: Path) -> None:
     document = (
         json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"version": "runs_v1", "runs": []}
     )
     if not isinstance(document, dict) or not isinstance(document.get("runs"), list):
         raise TypeError("Invalid run registry.")
-    matches = [existing for existing in document["runs"] if existing.get("run_id") == record.run_id]
+    matches = [existing for existing in document["runs"] if existing.get("run_id") == run_id]
     if matches:
         if len(matches) != 1 or matches[0] != item:
             raise ValueError("Run identity conflicts with its recorded metadata.")
         return
     document["runs"].append(item)
-    path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
         dir=path.parent, prefix=".registry-", suffix=".pending", delete=False
     ) as stream:

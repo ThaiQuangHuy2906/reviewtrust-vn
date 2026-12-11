@@ -43,7 +43,7 @@ def test_cli_codepoint_export_requires_explicit_unit(tmp_path):
     ]
     source = tmp_path / "export.json"
     source.write_text(json.dumps(tasks, ensure_ascii=False), encoding="utf-8")
-    output = tmp_path / "labels.jsonl"
+    output = tmp_path / "nhãn.jsonl"
     command = [
         sys.executable,
         "-I",
@@ -69,10 +69,11 @@ def test_cli_codepoint_export_requires_explicit_unit(tmp_path):
     accepted = subprocess.run(
         command + ["--offset-unit", "codepoint"],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=False,
     )
     assert accepted.returncode == 0
+    assert str(output) in accepted.stdout
     records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
     assert len(records) == 5
     assert records[0]["pairs"][0]["spans"] == [[6, 10]]

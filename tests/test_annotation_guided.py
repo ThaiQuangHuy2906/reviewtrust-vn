@@ -166,17 +166,18 @@ def test_guided_import_rejects_incomplete_or_ambiguous_regions(guided_bundle, de
 
 
 def test_guided_cli_export_and_import_preserve_bundle_and_schema(tmp_path):
-    data = tmp_path / "data"
+    data = tmp_path / "gói nhãn"
     bundle = data / "guided"
     command = [sys.executable, "-I", str(REPO / "scripts/annotation_export.py")]
     flags = ["--task", "aspect", "--subset", "calib", "--annotator", "SV1", "--data", str(data)]
     exported = subprocess.run(
         command + flags + ["--smoke", "--aspect-interface", "guided_v2", "--output", str(bundle)],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=False,
     )
     assert exported.returncode == 0, exported.stderr
+    assert str(bundle) in exported.stdout
     before = {path.name: path.read_bytes() for path in bundle.iterdir()}
     tasks = json.loads(before["tasks.json"])
     selections = [
@@ -210,10 +211,11 @@ def test_guided_cli_export_and_import_preserve_bundle_and_schema(tmp_path):
             "codepoint",
         ],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=False,
     )
     assert imported.returncode == 0, imported.stderr
+    assert str(output) in imported.stdout
     records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
     assert len(records) == 5
     assert records[0]["pairs"] == [{"pair": "BATTERY#POSITIVE", "spans": [[6, 10]]}]
