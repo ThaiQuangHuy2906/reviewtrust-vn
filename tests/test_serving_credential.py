@@ -2,10 +2,15 @@
 
 import hashlib
 import io
+import runpy
 import tarfile
 import zipfile
+from pathlib import Path
 
-from scripts.check_serving_credential import BLOCK, contains_fingerprint, scan_oci
+CHECKER = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/check_serving_credential.py"))
+BLOCK = CHECKER["BLOCK"]
+contains_fingerprint = CHECKER["contains_fingerprint"]
+scan_oci = CHECKER["scan_oci"]
 
 
 def _tar(entries: dict[str, bytes], mode: str) -> bytes:
