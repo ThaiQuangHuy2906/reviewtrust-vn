@@ -511,6 +511,17 @@ Hồ sơ dành cho Huy và Minh. Mỗi hàng ghi khuyến nghị cho đúng cand
 
 Khi tích hợp, 22 tệp bằng chứng khớp SHA-256 và kích thước trong evidence index. Bộ đóng gói được kiểm lại trên Windows và Linux/amd64. Cả hai tạo đúng SHA-256 JAR serving đã nghiệm thu. Windows cũng kiểm hash, license, NOTICE của artifact và năm phụ thuộc theo hồ sơ. [Provenance VnCoreNLP](../release/serving_segmenter_v1.json)
 
+### Checklist quyết định phát hành
+
+Bảng trên dùng inventory và bằng chứng của candidate local. Huy và Minh ghi quyết định, người duyệt, digest và link bằng chứng cho từng nhóm trên artifact phát hành. **Phát hành public còn BLOCKED** khi các mục sau còn mở.
+
+- [ ] Chốt commit được duyệt. Đo lại dung lượng ổ đĩa trước build. Ghi tag, bundle ID, SHA-256 của manifest bundle và runtime, OCI index và manifest platform của image từ commit đó. Chạy các kiểm tra R03, R06, R08, parity và integrity trên đúng artifact phát hành.
+- [ ] Kiểm cấu hình đích cho GLib, SQLite, Kerberos CAMMAC và các nhóm High còn lại. Đối chiếu ingress, xác thực, egress, sidecar, mount, UID/GID và định dạng đầu vào với điều kiện trong từng hàng. Kiểm lại trên revision nhận traffic trước khi mở public.
+- [ ] Đối chiếu SBOM, inventory và filesystem của image phát hành. Xác minh vắng MiniZip và các daemon/plugin nêu trong bảng. Kiểm bản SQLite và xác minh module bị ảnh hưởng không có tại vị trí setuptools vendored. Giữ cờ scanner gốc trong hồ sơ.
+- [ ] Ghi phiên bản và nguồn wheel Torch `+cpu`, SHA-256 của wheel và kết quả đối chiếu ELF trên image phát hành. Xác nhận phạm vi pip-audit bỏ qua và giới hạn quét thành phần liên kết tĩnh. Ghi quyết định của nhóm cho phần chưa được scanner bao phủ.
+- [ ] Duyệt một digest phục hồi qua security gate hoặc phương án hạn chế ingress. Loại `release-1` khỏi danh sách phục hồi vì R06 credential FAIL. Ghi người phê duyệt, điều kiện kích hoạt và kiểm tra traffic, readiness, bundle ID sau phục hồi. [Runbook Azure](../../docs/WEB_DEPLOYMENT_VI.md#bàn-giao-digest-và-điều-kiện-r04)
+- [ ] Xác minh digest ACR, revision và traffic thực tế. Gắn cold start, smoke và R05 với đúng digest. Nghiệm thu đúng production digest mới trước khi đóng [Issue #146](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/issues/146).
+
 ## Ma trận nhầm lẫn chuẩn hóa theo hàng
 
 Đầu vào là `metrics.registry` của [E03 công khai](../metrics/e03_guard_test.json), các mục `guard-benchmark.*`. Mỗi ô bằng số dự đoán chia cho tổng nhãn gốc ở hàng đó, làm tròn 5 chữ số. Thứ tự các cột trong mỗi ô là NO-SPAM, SPAM-1, SPAM-2, SPAM-3. Support theo hàng là 2.911, 54, 309 và 689. Với các run có calibration, ma trận đếm raw và calibrated trùng nhau.

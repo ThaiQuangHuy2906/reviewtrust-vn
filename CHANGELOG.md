@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Align SYSTEM_SPEC with D-128 and D-129. Record the serving JAR pins, release image checks, residual risk approval and recovery requirements.
 - D-129 adds a versioned VnCoreNLP serving artifact with pinned Log4j 2 bridge and Guava dependencies. The serving image excludes the unused Transformers testing module and its bytecode in the install layer. The research artifact retains its frozen hash.
 - Pin the serving JAR ZIP creator field so the approved bytes reproduce on Windows and Linux.
 - Record the release-1 R06 credential failure, release-2 residual risk review, digest handoff and recovery gates in the audit and deployment guides.
