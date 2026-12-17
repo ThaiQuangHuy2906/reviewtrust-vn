@@ -1,8 +1,10 @@
 # Triển khai web và Azure Container Apps
 
-**Cập nhật phát hành G5 (`release-1`, 10/12/2026) — Phụ trách:** Minh (SV2).
-Hồ sơ triển khai ghi URL công khai chạy bản phát hành **M4 + I2** từ tag `release-1` (`4cab2088`, `bundle_id = 8d0004773519`, digest cố định `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`): [Mở VietTrust trên Azure](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/).
-Xem bằng chứng R03–R05 đầy đủ tại [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1).
+**Cập nhật phát hành G5 (`release-2`, 17/12/2026) — Phụ trách:** Minh (SV2), Huy duyệt rủi ro & mở public.
+URL công khai hiện đang chạy bản phát hành **`release-2`** (**M4 + I2**, D-128/D-129, tag `release-2` tại `c5064518`, **`bundle_id = 2377ef1b19bb`**, OCI index **`sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea`**, platform `linux/amd64` `sha256:ffa396ad...`, HTTPS-only `allowInsecure = false`, **`VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`**): [Mở VietTrust trên Azure](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/).
+Xem bằng chứng R03–R06 và R08 đầy đủ của `release-2` tại [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-17122026) · [release2_azure_acceptance.json](../reproducibility/release/release2_azure_acceptance.json) · [release2_r05_load_test.json](../reproducibility/release/release2_r05_load_test.json).
+
+*Lưu ý lịch sử `release-1` (10/12/2026):* bản `release-1` (`4cab2088`, `bundle_id = 8d0004773519`, digest `sha256:dc88bb24...`) đã bị thay thế và loại khỏi phương án rollback do R06 credential FAIL ([hồ sơ lịch sử](../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1)).
 
 ### Kiểm lại `release-1`
 

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Deployed and verified `release-2` (`c506451`, `bundle_id` `2377ef1b19bb`) on Azure Container Apps on 2026-12-17. All 61 frozen G2a and G2 entries stayed unchanged:
+  - Verified the 41-file handoff packet (`40/40 SHA256SUMS`, 20 OCI blobs) and pushed the exact OCI index `sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea` (platform `sha256:ffa396ad...`, config `sha256:cedc65da...`) to the private ACR.
+  - Verified the pulled ACR digest: `196/196` `/app` files, UID/GID `10001`, clean `--verify-only` and `pip check`, and zero credentials across 14 layers (47,113 files).
+  - Applied IP restrictions (`403 IpAccessDenied` outside allowlist, `200` inside), deployed `viettrust-demo` with `VIETTRUST_ENABLE_PRODUCT_IMPORT=0` and HTTPS-only (`allowInsecure=false`), and measured zero-replica cold start (28.19 s <= 120 s).
+  - Ran the clean 5-minute, 2-user load test (`reproducibility/release/release2_r05_load_test.json`): 102 HTTP 200, 23 HTTP 429, 0 network errors, and 0 HTTP 5xx. All four endpoints met `SYSTEM_SPEC §7`: `analyze` p95 1.0184 s, `explain` p95 1.2224 s, `product_50` p95 7.1554 s, `batch_200` 2/2 HTTP 200 max 3.0278 s, and local container cgroup peak memory 2.7380 GiB.
+  - Recorded conditional `ACCEPT` from Huy and Minh for all eight risk groups in `RISK_DECISIONS_VI.md`, removed `ipSecurityRestrictions` after dual approval, and verified public HTTPS redirect (`301`), `/readyz`, `/api/v1/model`, `/model.html`, and the built-in sample product flow via Playwright Edge (`reproducibility/release/release2_azure_acceptance.json`). Huy independently confirmed public access from outside the old allowlist (`2377ef1b19bb`), clearing R06 (`#146`) for closure.
 - Align SYSTEM_SPEC with D-128 and D-129. Record the serving JAR pins, release image checks, residual risk approval and recovery requirements.
 - D-129 adds a versioned VnCoreNLP serving artifact with pinned Log4j 2 bridge and Guava dependencies. The serving image excludes the unused Transformers testing module and its bytecode in the install layer. The research artifact retains its frozen hash.
 - Pin the serving JAR ZIP creator field so the approved bytes reproduce on Windows and Linux.
