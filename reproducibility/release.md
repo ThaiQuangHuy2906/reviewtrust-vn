@@ -1,5 +1,35 @@
 # Hồ sơ chuẩn bị phát hành
 
+## Phát hành G5 — release-2 (17/12/2026)
+
+Ngày 17/12/2026, sau khi Huy và Minh đối chiếu trọn gói bàn giao 41 tệp (D-128/D-129, commit `c506451831ecb6a358ac2085efd3c9a8da64655d`, annotated tag `release-2`, tag object `fccf3cd7a1dbec30844caf50ff76e22fce3613ed`), Minh triển khai và nghiệm thu **R03, R04, R05, R06 và R08** cho `release-2` dưới ingress hạn chế, hai thành viên xác nhận **ACCEPT có điều kiện** cho cả 8 nhóm rủi ro (`RISK_DECISIONS_VI.md`) và phê duyệt **mở public** (giữ HTTPS-only và `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`). Toàn bộ 61 mục đóng băng G2a/G2 và dữ liệu Test G4 giữ nguyên (`0` sai khác).
+
+### Tổng hợp R03, R04, R06 và R08 trên `release-2`
+
+| Hạng mục | Bằng chứng thực đo |
+|---|---|
+| Tag / Commit phát hành | Annotated tag `release-2` (`fccf3cd7a1dbec30844caf50ff76e22fce3613ed`) → `c506451831ecb6a358ac2085efd3c9a8da64655d` (PR #179, #180) |
+| Gói bàn giao & OCI digest trên ACR | Nhận đủ `41/41` tệp (`40/40 SHA256SUMS` `bad = 0`, archive SHA-256 `3529db91...`, `20` blob OCI / `14` layer). Đẩy ACR riêng tư `viettrustminhcf34d9af.azurecr.io/viettrust:release-2` giữ nguyên từng byte: **OCI index `sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea`**, **Linux/amd64 manifest `sha256:ffa396ad5c5d10024d479f1da7a12461e168be4d6437d6f1ed78a36299c1b8e9`**, **config `sha256:cedc65dafed204f55dd4a5acba48b730fb63c73638ef038cf995a9afd1629f15`**. |
+| Bundle & R03/R06 trên digest kéo từ ACR | **`bundle_id = 2377ef1b19bb`** (`manifest.json` SHA-256 `2377ef1b19bb661da91ff651aaf8b439232a409bc9211d2a5abb5ca0922c5ee0`, `38` payload), `runtime-manifest.json` SHA-256 `dc78b6fc...` (`195` mục), `196/196` tệp `/app` khớp allowlist, UID/GID `10001`, `--verify-only` exit `0`, `pip check` sạch. Quét luồng 14 layer (`47.113` tệp + `9` metadata) cho `0` credential (`0` module test Transformers; toàn bộ `104` khớp regex thô đều là tên symbol biên dịch của `hf_xet/hf_xet.abi3.so`). |
+| Ingress hạn chế → Mở public (R04) | [release2_azure_acceptance.json](release/release2_azure_acceptance.json): trước rollout đã kiểm `ipSecurityRestrictions` chặn ngoài allowlist (`403 IpAccessDenied`) và cho phép trong allowlist (`200`). Deploy `viettrust-demo` (`viettrust-demo--latest`, `Single`, `trafficWeight = 100`, `2 vCPU / 4 GiB`, `min 0 / max 2`, `allowInsecure = false`, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`, `dapr = null`, `volumes = null`, `initContainers = null`, `authConfigs = NotFound`, `spendingLimit = On`, budget tháng `2,64 / 10 USD`). **Cold start từ `0` replica (`ScaledToZero` → `/readyz` 200):** **`28,191 s <= 120 s`** (và lần wake sau `26,77 s`). Sau khi hai thành viên chốt `RISK_DECISIONS_VI.md` và duyệt mở public (`17/12/2026 15:56 UTC+7`), đã gỡ `ipSecurityRestrictions` (`null`), giữ `allowInsecure = false` (`http://` → `301 https://`), `/readyz` `200` (`2377ef1b19bb`), `/api/v1/model` `product_import = false`, `/api/v1/product/import` `404`. |
+| URL công khai & Playwright Edge (R08) | [https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io). Playwright Edge kiểm cả dưới ingress hạn chế (`5` trang, `13` cụm dẫn chứng / `11` `<mark>`, `0` lỗi trang) lẫn sau khi mở public (`/model.html` 4×4 ma trận nhầm lẫn + luồng sản phẩm mẫu `#sample` trả báo cáo có `12` cụm dẫn chứng / `8` `<mark>`, `#import-panel` ẩn, chân trang và báo cáo khớp `2377ef1b19bb`, `0` page error). **Xác minh độc lập ngoài allowlist cũ (17/12/2026 16:24 UTC+7):** Huy kiểm trực tiếp từ mạng phía Huy (nơi trước đó trả `403`) xác nhận URL công khai truy cập được, `/readyz` và `/api/v1/model` đều trả `2377ef1b19bb`, trang Mô hình và luồng phân tích sản phẩm mẫu chạy đạt; xác nhận chốt **R06 (`#146`)**. |
+| Phục hồi (Recovery, D-129) | `release-1` bị loại khỏi rollback do R06 credential FAIL. Nếu phát sinh sự cố hoặc trượt gate, bật lại `ipSecurityRestrictions` ngay; nếu không giữ được giới hạn truy cập thì `Stop` Container App `viettrust-demo` và thông báo nhóm. |
+
+### Kết quả Load Test 5 phút, 2 người dùng đồng thời trên `release-2` (R05)
+
+Lưu đầy đủ 3 tệp lượt chạy tại [release2_r05_load_test.json](release/release2_r05_load_test.json). Lượt chính tách hoàn toàn khỏi smoke (`2026-12-17T08:31:52Z–08:36:55Z`, `302,282 s`, `2` người dùng, `--expected-bundle 2377ef1b19bb`) đạt `125` req = **`102` HTTP 200**, **`23` HTTP 429**, **`0` `http_error`**, **`0` `client_timeout`**, **`0` HTTP 5xx** (`0,4135 req/s` tổng, `0,3374 req/s` HTTP 200):
+
+| Hạng mục đo (`release-2`, `2377ef1b19bb`) | Yêu cầu (200 / 429) | p50 | p95 | Max | Ngân sách `SYSTEM_SPEC §7` | Kết quả |
+|---|---:|---:|---:|---:|---:|---|
+| `POST /api/v1/analyze` (M4) | 89 (71 / 18) | `0,1273 s` | **`1,0184 s`** | `1,9434 s` | `p95 <= 1,5 s` | **Đạt** |
+| `POST /api/v1/explain` (≤ 128 từ) | 19 (15 / 4) | `0,5050 s` | **`1,2224 s`** | `1,7330 s` | `p95 <= 10 s` | **Đạt** |
+| `POST /api/v1/product/analyze` (50 review, M4 + I2) | 15 (14 / 1) | `6,7085 s` | **`7,1554 s`** | `7,2579 s` | `p95 <= 20 s` | **Đạt** |
+| `POST /api/v1/batch` (200 dòng, M4) | 2 (2 / 0) | `2,9096 s` | `3,0160 s` | **`3,0278 s`** | `<= 60 s` | **Đạt** |
+| Cold start Azure từ `0` replica (`ScaledToZero` → `/readyz` 200) | 1 (1 / 0) | — | — | **`28,191 s`** | `<= 120 s` | **Đạt** |
+| Peak memory / RSS (`2 vCPU / 4 GiB`, digest ACR dưới tải 2 user) | 60 s `load_test.py` | — | — | **`2,7380 GiB`** (`cgroup v2 memory.peak`; `VmHWM` = `2,1574 GiB`) | `<= 3,6 GiB` | **Đạt** |
+
+*Ghi nhận minh bạch các lượt chạy trước đó cùng ngày:* lượt tải trộn đầu tiên (`06:18:33Z–06:23:34Z`) chạy ngay sau smoke R04+R08 nên `batch_200` dính `2/2` HTTP `429` (đã hết hạn mức `2 req / 5 phút`), cùng `3` lỗi transport `httpx.HTTPError` không phải timeout (`2` `analyze`, `1` `product_50`, `0` `5xx`); lượt đo riêng `batch_200` sau reset cửa sổ (`06:24:31Z`) đạt `1/1` HTTP `200` trong `2,8952 s`.
+
 ## Nghiệm thu local release-2
 
 Ngày 11/12/2026, candidate `0063c4380092` qua R03, R08, parity và phần credential/privacy local của R06. Hồ sơ ghi OCI index, platform manifest, CVE tồn dư và điều kiện triển khai. R06 của `release-1` giữ credential **FAIL**. [Audit Ledger](reviews/workspace_audit_20261210.md#nghiệm-thu-local-release-2-theo-d-129)

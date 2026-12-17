@@ -1,0 +1,303 @@
+{
+  "version": "release_2_r05_load_test_v1",
+  "recorded_at_utc": "2026-12-17T09:01:30.998077+00:00",
+  "release_tag": "release-2",
+  "source_commit": "c506451831ecb6a358ac2085efd3c9a8da64655d",
+  "bundle_id": "2377ef1b19bb",
+  "oci_index_digest": "sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+  "primary_clean_5min_mixed_run": {
+    "target_url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+    "started_utc": "2026-12-17T08:31:52.179337+00:00",
+    "completed_utc": "2026-12-17T08:36:55.472730+00:00",
+    "duration_s": 302.282,
+    "concurrent_users": 2,
+    "respect_rate_limits": true,
+    "bundle_id": "2377ef1b19bb",
+    "model_id": "M4",
+    "insight_model_id": "I2",
+    "stage": "release_bundle_verified_g4",
+    "overall": {
+      "total_requests": 125,
+      "status_counts": {
+        "200": 102,
+        "429": 23
+      },
+      "ok_count": 102,
+      "throughput_rps": 0.4135,
+      "ok_throughput_rps": 0.3374,
+      "p50_s": 0.1739,
+      "p95_s": 6.7328,
+      "max_s": 7.2579,
+      "min_s": 0.1031
+    },
+    "endpoints": {
+      "batch_200": {
+        "total_requests": 2,
+        "status_counts": {
+          "200": 2
+        },
+        "ok_count": 2,
+        "throughput_rps": 0.0066,
+        "ok_throughput_rps": 0.0066,
+        "p50_s": 2.9096,
+        "p95_s": 3.016,
+        "max_s": 3.0278,
+        "min_s": 2.7914,
+        "budget_metric": "max_s",
+        "budget_limit_s": 60.0,
+        "within_budget": true
+      },
+      "product_50": {
+        "total_requests": 15,
+        "status_counts": {
+          "200": 14,
+          "429": 1
+        },
+        "ok_count": 14,
+        "throughput_rps": 0.0496,
+        "ok_throughput_rps": 0.0463,
+        "p50_s": 6.7085,
+        "p95_s": 7.1554,
+        "max_s": 7.2579,
+        "min_s": 6.5686,
+        "budget_metric": "p95_s",
+        "budget_limit_s": 20.0,
+        "within_budget": true
+      },
+      "explain": {
+        "total_requests": 19,
+        "status_counts": {
+          "200": 15,
+          "429": 4
+        },
+        "ok_count": 15,
+        "throughput_rps": 0.0629,
+        "ok_throughput_rps": 0.0496,
+        "p50_s": 0.505,
+        "p95_s": 1.2224,
+        "max_s": 1.733,
+        "min_s": 0.4386,
+        "budget_metric": "p95_s",
+        "budget_limit_s": 10.0,
+        "within_budget": true
+      },
+      "analyze": {
+        "total_requests": 89,
+        "status_counts": {
+          "200": 71,
+          "429": 18
+        },
+        "ok_count": 71,
+        "throughput_rps": 0.2944,
+        "ok_throughput_rps": 0.2349,
+        "p50_s": 0.1273,
+        "p95_s": 1.0184,
+        "max_s": 1.9434,
+        "min_s": 0.1031,
+        "budget_metric": "p95_s",
+        "budget_limit_s": 1.5,
+        "within_budget": true
+      }
+    },
+    "predictions_saved": false,
+    "corpus_used": false
+  },
+  "earlier_5min_mixed_run_immediately_after_smoke": {
+    "note": "Batch 2/2 returned HTTP 429 because 2 /batch calls from R04+R08 smoke immediately prior filled the 2 req/5 min peer limit; 3 non-timeout httpx.HTTPError occurred (2 analyze, 1 product_50), 0 client_timeout, 0 HTTP 5xx.",
+    "result": {
+      "target_url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+      "started_utc": "2026-12-17T06:18:33.498743+00:00",
+      "completed_utc": "2026-12-17T06:23:34.560278+00:00",
+      "duration_s": 300.187,
+      "concurrent_users": 2,
+      "respect_rate_limits": true,
+      "bundle_id": "2377ef1b19bb",
+      "model_id": "M4",
+      "insight_model_id": "I2",
+      "stage": "release_bundle_verified_g4",
+      "overall": {
+        "total_requests": 125,
+        "status_counts": {
+          "200": 99,
+          "429": 23,
+          "http_error": 3
+        },
+        "ok_count": 99,
+        "throughput_rps": 0.4164,
+        "ok_throughput_rps": 0.3298,
+        "p50_s": 0.2136,
+        "p95_s": 7.0399,
+        "max_s": 7.2162,
+        "min_s": 0.1323
+      },
+      "endpoints": {
+        "batch_200": {
+          "total_requests": 2,
+          "status_counts": {
+            "429": 2
+          },
+          "ok_count": 0,
+          "throughput_rps": 0.0067,
+          "ok_throughput_rps": 0.0,
+          "p50_s": null,
+          "p95_s": null,
+          "max_s": null,
+          "min_s": null,
+          "budget_metric": "max_s",
+          "budget_limit_s": 60.0,
+          "within_budget": false
+        },
+        "product_50": {
+          "total_requests": 15,
+          "status_counts": {
+            "200": 13,
+            "429": 1,
+            "http_error": 1
+          },
+          "ok_count": 13,
+          "throughput_rps": 0.05,
+          "ok_throughput_rps": 0.0433,
+          "p50_s": 7.0112,
+          "p95_s": 7.1642,
+          "max_s": 7.2162,
+          "min_s": 6.8351,
+          "budget_metric": "p95_s",
+          "budget_limit_s": 20.0,
+          "within_budget": true
+        },
+        "explain": {
+          "total_requests": 19,
+          "status_counts": {
+            "200": 15,
+            "429": 4
+          },
+          "ok_count": 15,
+          "throughput_rps": 0.0633,
+          "ok_throughput_rps": 0.05,
+          "p50_s": 0.5069,
+          "p95_s": 0.994,
+          "max_s": 1.5126,
+          "min_s": 0.4841,
+          "budget_metric": "p95_s",
+          "budget_limit_s": 10.0,
+          "within_budget": true
+        },
+        "analyze": {
+          "total_requests": 89,
+          "status_counts": {
+            "200": 71,
+            "429": 16,
+            "http_error": 2
+          },
+          "ok_count": 71,
+          "throughput_rps": 0.2965,
+          "ok_throughput_rps": 0.2365,
+          "p50_s": 0.1518,
+          "p95_s": 1.1392,
+          "max_s": 2.2143,
+          "min_s": 0.1323,
+          "budget_metric": "p95_s",
+          "budget_limit_s": 1.5,
+          "within_budget": true
+        }
+      },
+      "predictions_saved": false,
+      "corpus_used": false
+    }
+  },
+  "isolated_batch_200_post_window_run": {
+    "target_url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+    "started_utc": "2026-12-17T06:24:31.387095+00:00",
+    "completed_utc": "2026-12-17T06:24:47.739359+00:00",
+    "duration_s": 15.203,
+    "concurrent_users": 1,
+    "respect_rate_limits": true,
+    "bundle_id": "2377ef1b19bb",
+    "model_id": "M4",
+    "insight_model_id": "I2",
+    "stage": "release_bundle_verified_g4",
+    "overall": {
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "ok_count": 1,
+      "throughput_rps": 0.0658,
+      "ok_throughput_rps": 0.0658,
+      "p50_s": 2.8952,
+      "p95_s": 2.8952,
+      "max_s": 2.8952,
+      "min_s": 2.8952
+    },
+    "endpoints": {
+      "batch_200": {
+        "total_requests": 1,
+        "status_counts": {
+          "200": 1
+        },
+        "ok_count": 1,
+        "throughput_rps": 0.0658,
+        "ok_throughput_rps": 0.0658,
+        "p50_s": 2.8952,
+        "p95_s": 2.8952,
+        "max_s": 2.8952,
+        "min_s": 2.8952,
+        "budget_metric": "max_s",
+        "budget_limit_s": 60.0,
+        "within_budget": true
+      }
+    },
+    "predictions_saved": false,
+    "corpus_used": false
+  },
+  "cold_start_azure_zero_replicas": {
+    "recorded_at_utc": "2026-12-17T06:31:19.160070+00:00",
+    "started_wait_utc": "2026-12-17T06:25:10.025912+00:00",
+    "zero_replicas_confirmed_utc": "2026-12-17T06:30:50.969270+00:00",
+    "polls_until_zero": 14,
+    "revisions_at_zero": [
+      {
+        "active": true,
+        "image": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+        "name": "viettrust-demo--latest",
+        "replicas": 0,
+        "runningState": "ScaledToZero",
+        "trafficWeight": 100
+      }
+    ],
+    "request_sent_utc": "2026-12-17T06:30:50.969270+00:00",
+    "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/readyz",
+    "http_status": 200,
+    "cold_start_seconds": 28.190795,
+    "within_120s_budget": true,
+    "bundle_id": "2377ef1b19bb",
+    "bundle_matches_expected": true,
+    "expected_digest_verified": true,
+    "replicas_after": 1,
+    "revisions_after": [
+      {
+        "active": true,
+        "image": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+        "name": "viettrust-demo--latest",
+        "replicas": 1,
+        "runningState": "Running",
+        "trafficWeight": 100
+      }
+    ],
+    "scope": "Single external HTTPS GET /readyz under restricted ingress after control plane confirmed 0 replicas (ScaledToZero)."
+  },
+  "wake_readyz_before_clean_run_s": 26.77,
+  "memory_and_rss_local_2cpu_4gib_pulled_acr_digest": {
+    "cgroup_v2_peak_bytes": 2939895808,
+    "cgroup_v2_current_bytes": 2535919616,
+    "proc_sum_vmhwm_kib": 2262156,
+    "cgroup_v2_peak_mib": 2803.7,
+    "cgroup_v2_peak_gib": 2.738,
+    "proc_sum_vmhwm_gib": 2.1574,
+    "docker_stats_snapshot": "1.994GiB / 4GiB|49.84%",
+    "within_3_6_gib_budget": true
+  },
+  "all_system_spec_sec7_budgets_met_in_clean_5min_run": true,
+  "predictions_saved": false,
+  "corpus_used": false
+}

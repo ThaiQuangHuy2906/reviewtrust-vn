@@ -1,0 +1,284 @@
+{
+  "version": "release_2_azure_acceptance_v1",
+  "recorded_at_utc": "2026-12-17T09:01:30.998077+00:00",
+  "release_tag": "release-2",
+  "tag_object_sha1": "fccf3cd7a1dbec30844caf50ff76e22fce3613ed",
+  "source_commit": "c506451831ecb6a358ac2085efd3c9a8da64655d",
+  "bundle_id": "2377ef1b19bb",
+  "bundle_manifest_sha256": "2377ef1b19bb661da91ff651aaf8b439232a409bc9211d2a5abb5ca0922c5ee0",
+  "runtime_manifest_sha256": "dc78b6fc98fc0baa9fcac3ef00cd6805217d5754105b5effa8585e27c5fcd970",
+  "acr_image_ref": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+  "oci_index_digest": "sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+  "platform_manifest_digest": "sha256:ffa396ad5c5d10024d479f1da7a12461e168be4d6437d6f1ed78a36299c1b8e9",
+  "config_digest": "sha256:cedc65dafed204f55dd4a5acba48b730fb63c73638ef038cf995a9afd1629f15",
+  "handoff_verification": {
+    "files_received": 41,
+    "sha256sums_checked": 40,
+    "sha256sums_bad": 0,
+    "archive_sha256": "3529db91effc77a7a2b1fa905d39a450719a2d59d21154ac60fce4784bb9d367",
+    "oci_blobs_verified": 20,
+    "platform_layers": 14
+  },
+  "azure_target": {
+    "subscription": "Azure for Students (Enabled, spendingLimit=On)",
+    "resource_group": "rg-viettrust-demo",
+    "region": "malaysiawest",
+    "environment": "env-viettrust-demo (log_destination=null)",
+    "app_name": "viettrust-demo",
+    "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+    "active_revisions_mode": "Single",
+    "revision_receiving_traffic": "viettrust-demo--latest",
+    "traffic_weight": 100,
+    "resources": {
+      "cpu": 2,
+      "memory": "4Gi",
+      "ephemeralStorage": "8Gi"
+    },
+    "scale": {
+      "minReplicas": 0,
+      "maxReplicas": 2,
+      "http_concurrentRequests": 2
+    },
+    "env": {
+      "PORT": "8080",
+      "VIETTRUST_ENABLE_PRODUCT_IMPORT": "0"
+    },
+    "allow_insecure": false,
+    "external": true,
+    "ip_security_restrictions_after_public_open": null,
+    "dapr": null,
+    "volumes": null,
+    "init_containers": null,
+    "auth_configs": "AuthConfigNotFound",
+    "budget_monthly_usd": 10.0,
+    "current_spend_usd_at_deploy": 2.637854436,
+    "acr_storage_used_bytes_before_push": 1776103608,
+    "acr_storage_limit_bytes": 10737418240,
+    "rollback_policy": "release-1 excluded (R06 credential FAIL); recovery keeps/re-enables ipSecurityRestrictions or stops Container App until a security-approved digest is available."
+  },
+  "restricted_ingress_verification": {
+    "recorded_at_utc": "2026-12-17T06:15:41.022365+00:00",
+    "outside_allowlist_checks_count": 2,
+    "outside_allowlist_http_statuses": [
+      403,
+      403
+    ],
+    "outside_allowlist_error_code": "IpAccessDenied",
+    "allowed_cidr_rules_count": 2,
+    "inside_allowlist_checks_count": 1,
+    "inside_allowlist_http_status": 200,
+    "restricted_ingress_verified": true,
+    "cidr_details_location": "Exact test-network CIDRs are kept in the private Drive acceptance packet and omitted from public JSON."
+  },
+  "r03_r06_pulled_acr_digest": {
+    "image_pulled_by_acr_digest": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+    "local_startup_readyz_s": 17.486,
+    "r06_runtime_checks": {
+      "app_expected": 196,
+      "app_actual": 196,
+      "extra_files": [],
+      "missing_files": [],
+      "transformers_testing_utils_hits": [],
+      "old_log4j12_guava18_hits": [
+        "/app/models/runtime/segmenter/log4j-1.2-api-2.25.6.jar"
+      ]
+    },
+    "memory_under_2user_load_60s": {
+      "cgroup_v2_peak_bytes": 2939895808,
+      "cgroup_v2_current_bytes": 2535919616,
+      "proc_sum_vmhwm_kib": 2262156,
+      "cgroup_v2_peak_mib": 2803.7,
+      "cgroup_v2_peak_gib": 2.738,
+      "proc_sum_vmhwm_gib": 2.1574,
+      "docker_stats_snapshot": "1.994GiB / 4GiB|49.84%",
+      "within_3_6_gib_budget": true
+    }
+  },
+  "r06_streaming_oci_hf_token_scan": {
+    "layers_scanned": 14,
+    "layer_files_scanned": 47113,
+    "metadata_files_scanned": 9,
+    "credential_matches_outside_hf_xet_elf_symbols": 0,
+    "hf_xet_abi3_so_elf_symbol_regex_hits": 104
+  },
+  "r04_r08_restricted_smoke": {
+    "recorded_at_utc": "2026-12-17T06:17:50.251124+00:00",
+    "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+    "expected_bundle_id": "2377ef1b19bb",
+    "http_smoke": {
+      "healthz": 200,
+      "readyz": 200,
+      "readyz_bundle_id": "2377ef1b19bb",
+      "model_bundle_id": "2377ef1b19bb",
+      "capabilities_product_import": false,
+      "security_headers": {
+        "csp_present": true,
+        "nosniff": true,
+        "referrer_no_referrer": true,
+        "api_no_store": true
+      },
+      "pages": {
+        "/": 200,
+        "/review.html": 200,
+        "/batch.html": 200,
+        "/model.html": 200,
+        "/about.html": 200,
+        "/docs": 200
+      },
+      "product_import_disabled_status": 404,
+      "analyze": {
+        "status": 200,
+        "latency_ms": 140.89,
+        "bundle_id": "2377ef1b19bb"
+      },
+      "explain": {
+        "status": 200,
+        "latency_ms": 385.61,
+        "explanation_status": "complete"
+      },
+      "product_analyze_8": {
+        "status": 200,
+        "latency_ms": 1225.72,
+        "submitted": 8,
+        "valid": 8,
+        "bundle_id": "2377ef1b19bb"
+      },
+      "batch_10_csv": {
+        "status": 200,
+        "latency_ms": 245.27,
+        "rows": 10,
+        "formula_prefix_verified": true
+      },
+      "contract_errors": {
+        "unknown_field_status": 422,
+        "unknown_field_code": "UNKNOWN_FIELD",
+        "empty_review_status": 422,
+        "empty_review_code": "EMPTY_REVIEW",
+        "duplicate_review_id_status": 422,
+        "duplicate_review_id_code": "DUPLICATE_REVIEW_ID"
+      }
+    },
+    "playwright_edge_r08": {
+      "dashboard": {
+        "footer_bundle_match": true,
+        "report_bundle_match": true,
+        "import_panel_hidden_flag_0": true,
+        "report_visible": true,
+        "evidence_summaries": 13,
+        "evidence_marks_visible": 11
+      },
+      "review_page": {
+        "status_bundle_match": true,
+        "result_visible": true,
+        "explain_body_visible": true
+      },
+      "batch_page": {
+        "status_bundle_match": true,
+        "results_visible": true,
+        "rendered_rows": 2
+      },
+      "model_page": {
+        "bundle_id_shown": true,
+        "confusion_matrix_rows": 4
+      },
+      "about_page": {
+        "loaded": true
+      },
+      "page_errors": [],
+      "non_favicon_4xx": []
+    }
+  },
+  "r04_cold_start_zero_replicas": {
+    "recorded_at_utc": "2026-12-17T06:31:19.160070+00:00",
+    "started_wait_utc": "2026-12-17T06:25:10.025912+00:00",
+    "zero_replicas_confirmed_utc": "2026-12-17T06:30:50.969270+00:00",
+    "polls_until_zero": 14,
+    "revisions_at_zero": [
+      {
+        "active": true,
+        "image": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+        "name": "viettrust-demo--latest",
+        "replicas": 0,
+        "runningState": "ScaledToZero",
+        "trafficWeight": 100
+      }
+    ],
+    "request_sent_utc": "2026-12-17T06:30:50.969270+00:00",
+    "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/readyz",
+    "http_status": 200,
+    "cold_start_seconds": 28.190795,
+    "within_120s_budget": true,
+    "bundle_id": "2377ef1b19bb",
+    "bundle_matches_expected": true,
+    "expected_digest_verified": true,
+    "replicas_after": 1,
+    "revisions_after": [
+      {
+        "active": true,
+        "image": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+        "name": "viettrust-demo--latest",
+        "replicas": 1,
+        "runningState": "Running",
+        "trafficWeight": 100
+      }
+    ],
+    "scope": "Single external HTTPS GET /readyz under restricted ingress after control plane confirmed 0 replicas (ScaledToZero)."
+  },
+  "dual_risk_signoff": {
+    "all_8_risk_groups_status": "ACCEPT (conditional, Huy + Minh, 2026-12-17)",
+    "public_open_approved_by": [
+      "Huy (2026-12-17 15:56 UTC+7)",
+      "Minh (2026-12-17)"
+    ],
+    "private_decision_record": "RISK_DECISIONS_VI.md (shared private Drive packet)"
+  },
+  "post_public_open_smoke": {
+    "recorded_at_utc": "2026-12-17T09:00:32.696019+00:00",
+    "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+    "expected_bundle_id": "2377ef1b19bb",
+    "plaintext_http_check": {
+      "status": 301,
+      "location": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/healthz",
+      "https_enforced": true
+    },
+    "readyz": {
+      "status": 200,
+      "seconds": 0.464,
+      "bundle_id": "2377ef1b19bb"
+    },
+    "model_and_import": {
+      "model_status": 200,
+      "model_bundle_id": "2377ef1b19bb",
+      "capabilities_product_import": false,
+      "product_import_status": 404
+    },
+    "playwright_public": {
+      "model_page": {
+        "bundle_id_shown": true,
+        "confusion_matrix_rows": 4
+      },
+      "dashboard_sample_flow": {
+        "footer_bundle_match": true,
+        "report_bundle_match": true,
+        "import_panel_hidden": true,
+        "report_visible": true,
+        "evidence_summaries": 12,
+        "evidence_marks": 8
+      },
+      "page_errors": [],
+      "non_favicon_4xx": []
+    }
+  },
+  "outside_old_allowlist_verification": {
+    "verified_by": "Huy (SV1)",
+    "verified_at": "2026-12-17T16:24:00+07:00",
+    "previously_denied_403_from_same_network": true,
+    "public_url_reachable": true,
+    "readyz_and_model_bundle_id": "2377ef1b19bb",
+    "model_page_and_sample_product_flow_verified": true,
+    "public_smoke_confirmed": true,
+    "issue_146_r06_cleared_for_closure": true
+  },
+  "predictions_saved": false,
+  "corpus_used": false
+}

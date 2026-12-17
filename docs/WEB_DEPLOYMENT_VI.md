@@ -1,12 +1,14 @@
 # Triển khai web và Azure Container Apps
 
-**Cập nhật phát hành G5 (`release-1`, 10/12/2026) — Phụ trách:** Minh (SV2).
-Hồ sơ triển khai ghi URL công khai chạy bản phát hành **M4 + I2** từ tag `release-1` (`4cab2088`, `bundle_id = 8d0004773519`, digest cố định `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`): [Mở VietTrust trên Azure](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/).
-Xem bằng chứng R03–R05 đầy đủ tại [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1).
+**Cập nhật phát hành G5 (`release-2`, 17/12/2026) — Phụ trách:** Minh (SV2), Huy duyệt rủi ro & mở public.
+URL công khai hiện đang chạy bản phát hành **`release-2`** (**M4 + I2**, D-128/D-129, tag `release-2` tại `c5064518`, **`bundle_id = 2377ef1b19bb`**, OCI index **`sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea`**, platform `linux/amd64` `sha256:ffa396ad...`, HTTPS-only `allowInsecure = false`, **`VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`**): [Mở VietTrust trên Azure](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/).
+Xem bằng chứng R03–R06 và R08 đầy đủ của `release-2` tại [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-17122026) · [release2_azure_acceptance.json](../reproducibility/release/release2_azure_acceptance.json) · [release2_r05_load_test.json](../reproducibility/release/release2_r05_load_test.json).
+
+*Lưu ý lịch sử `release-1` (10/12/2026):* bản `release-1` (`4cab2088`, `bundle_id = 8d0004773519`, digest `sha256:dc88bb24...`) đã bị thay thế và loại khỏi phương án rollback do R06 credential FAIL ([hồ sơ lịch sử](../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1)).
 
 ### Kiểm lại `release-1`
 
-Lượt R06 ngày 11/12 xác nhận quyền pull ACR, revision `viettrust-demo--latest` nhận 100% traffic và `bundle_id = 8d0004773519`. Image có credential CI sandbox trong package Transformers. R06 credential **FAIL**, privacy **PASS** trong phạm vi kiểm, integrity **PASS**, dependency security **BLOCKED**. [Audit Ledger](../reproducibility/reviews/workspace_audit_20261210.md#r06-production-release-1-ngày-11122026)
+**Hồ sơ lịch sử (đã thay thế ngày 17/12/2026 bởi `release-2`, `bundle_id = 2377ef1b19bb`).** Lượt R06 ngày 11/12 xác nhận quyền pull ACR, revision `viettrust-demo--latest` nhận 100% traffic và `bundle_id = 8d0004773519`. Image có credential CI sandbox trong package Transformers. R06 credential **FAIL**, privacy **PASS** trong phạm vi kiểm, integrity **PASS**, dependency security **BLOCKED**. [Audit Ledger](../reproducibility/reviews/workspace_audit_20261210.md#r06-production-release-1-ngày-11122026)
 
 Khi đã được phê duyệt đo tải lại, chạy công cụ từ checkout có tham số `--expected-bundle`. Sau khi xác nhận đích là `release-1`, dùng Command Prompt tại gốc checkout.
 
@@ -15,6 +17,8 @@ Khi đã được phê duyệt đo tải lại, chạy công cụ từ checkout 
 ```
 
 ### Kế hoạch `release-2` chờ phê duyệt
+
+**Hồ sơ lịch sử — rollout đã hoàn tất và mở public ngày 17/12/2026** (bundle `2377ef1b19bb`, OCI index `sha256:71b74121...`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`). Toàn bộ bước bàn giao digest, hạn chế ingress, nghiệm thu R03–R06/R08 và mở public đã được ghi nhận tại [hồ sơ phát hành `release-2`](../reproducibility/release.md#phát-hành-g5--release-2-17122026) và [release2_azure_acceptance.json](../reproducibility/release/release2_azure_acceptance.json). Phần kế hoạch bên dưới được giữ nguyên làm lịch sử quy trình và tham chiếu tái lập.
 
 Candidate local từ `4a0bd24` có `bundle_id = ddebc590d348`. R03 và R08 đã đạt local. Nghiệm thu phụ thuộc còn mở trước khi đưa image lên ACR. [Bằng chứng candidate](../reproducibility/reviews/workspace_audit_20261210.md#nghiệm-thu-candidate-release-2-ngày-11122026)
 
