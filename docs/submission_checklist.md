@@ -1,6 +1,6 @@
 # Checklist nộp bài VietTrust
 
-**Hạn nộp chính thức trên Moodle: 12/12/2026 23:30** (mục tiêu hoàn tất nội bộ: **21:30**; D-106, D-117). Đây là lần nộp cuối kỳ, gồm báo cáo mô hình `02-model-report.pdf` ([ml-model.pdf](course/ml-model.pdf)) và đủ năm sản phẩm
+**Hạn nộp Model report trên Moodle: 19/12/2026 lúc 23:30 giờ Việt Nam.** Hạn của các mục nộp còn lại lấy trực tiếp theo Moodle (D-106, D-117). Đây là lần nộp cuối kỳ, gồm báo cáo mô hình `02-model-report.pdf` ([ml-model.pdf](course/ml-model.pdf)) và đủ năm sản phẩm
 của đề môn học. Dự án không còn hạn theo tuần: nhóm làm lúc nào cũng được, miễn là đủ, đúng quy tắc và nộp trước hạn này.
 
 ## Cách dùng
@@ -104,7 +104,7 @@ Bản phát hành **`release-2`** (`c506451`, `bundle_id = 2377ef1b19bb`, OCI in
 - [x] W01 — báo cáo cuối · Huy + Minh · TT (xong 10/12 theo [D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01): báo cáo tiếng Anh `02-model-report.pdf`, nhóm đã duyệt)
 - [ ] W02 — slide · Huy + Minh · TT
 - [ ] W03 — tập demo và câu hỏi phản biện · Huy + Minh · TT
-- [ ] W04 — đóng gói và nộp `02-model-report.pdf` cùng năm sản phẩm trước hạn Moodle 12/12/2026 23:30 (mục tiêu nội bộ 21:30) · Huy + Minh · TT
+- [ ] W04 — đóng gói và nộp `02-model-report.pdf` (hạn **19/12/2026 lúc 23:30 giờ Việt Nam**) cùng các sản phẩm còn lại theo hạn trên Moodle · Huy + Minh · TT
 
 ## 3. Không được bỏ để kịp hạn
 
@@ -141,7 +141,7 @@ Các quy tắc dưới đây giữ nguyên dù thiếu thời gian ([AGENTS.md](
 - [ ] Hash của bundle mô hình khớp `card.json` và bảng Test trong báo cáo.
 - [ ] URL mở được từ một mạng khác; `/readyz` trả 200; `bundle_id` ở chân trang khớp báo cáo.
 - [ ] PDF báo cáo và slide mở được; không còn chữ "TBD" hoặc số chưa có nguồn.
-- [ ] Trang nộp bài trên Moodle hiện trạng thái đã nộp trước 12/12/2026 23:30 (mục tiêu nội bộ 21:30).
+- [ ] Trang nộp bài trên Moodle hiện trạng thái đã nộp đúng hạn (Model report trước **19/12/2026 lúc 23:30 giờ Việt Nam**; các mục khác lấy theo hạn trên Moodle).
 - [ ] Ghi ngày giờ nộp và tên file vào decisions.md và PROJECT_STATUS.
 
 Trong Command Prompt tại gốc repo, thay `COMMIT_NOP` bằng SHA của commit đã kiểm.

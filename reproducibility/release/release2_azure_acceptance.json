@@ -58,17 +58,17 @@
   },
   "restricted_ingress_verification": {
     "recorded_at_utc": "2026-12-17T06:15:41.022365+00:00",
-    "outside_allowlist_test_1_cidr": "203.0.113.1/32",
-    "outside_allowlist_test_1_http_status": 403,
-    "outside_allowlist_test_2_cidr": "104.28.237.72/32",
-    "outside_allowlist_test_2_http_status": 403,
-    "outside_allowlist_error_code": "IpAccessDenied",
-    "allowed_cidrs": [
-      "104.28.205.64/28",
-      "104.28.237.64/28"
+    "outside_allowlist_checks_count": 2,
+    "outside_allowlist_http_statuses": [
+      403,
+      403
     ],
+    "outside_allowlist_error_code": "IpAccessDenied",
+    "allowed_cidr_rules_count": 2,
+    "inside_allowlist_checks_count": 1,
     "inside_allowlist_http_status": 200,
-    "restricted_ingress_verified": true
+    "restricted_ingress_verified": true,
+    "cidr_details_location": "Exact test-network CIDRs are kept in the private Drive acceptance packet and omitted from public JSON."
   },
   "r03_r06_pulled_acr_digest": {
     "image_pulled_by_acr_digest": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
