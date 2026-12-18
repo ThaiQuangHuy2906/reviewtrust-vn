@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xưởng khám phá tương tác của VietTrust: theo dõi từng bước xử lý đánh giá tiếng Việt, duyệt kiến trúc hệ thống, kiểm tra luồng thực thi thật trên API và tự thử nghiệm 7 thuật toán cốt lõi.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='7' fill='%230E5A4C'/%3E%3Cpath d='M8 9.5H20M10.5 14H17.5M12.5 18.5H15.5' stroke='%23F6F3EC' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>VietTrust: Khám phá AI và Luồng xử lý</title>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/explore.css">
+  <script type="module" src="/js/explore.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <a class="brand" href="/index.html" aria-label="VietTrust, trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="#0E5A4C"/>
+            <path d="M8 9.5H20M10.5 14H17.5M12.5 18.5H15.5" stroke="#F6F3EC" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Viet<span class="brand-accent">Trust</span></span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="/index.html">Phân tích</a>
+        <a href="/explore.html" aria-current="page">Khám phá AI</a>
+        <a href="/model.html">Nghiên cứu</a>
+        <a href="/about.html">Giới thiệu</a>
+      </nav>
+    </header>
+  </div>
+
+  <main id="main" class="explore-page">
+    <header class="explore-hero">
+      <p class="eyebrow">Xưởng khám phá cách hệ thống hoạt động</p>
+      <h1>Một đánh giá được xử lý như thế nào?</h1>
+      <p class="lead">Theo dõi hành trình từ một câu bình luận tiếng Việt đến báo cáo có bằng chứng, rồi tự kiểm chứng trên API thật và các bài thử thuật toán.</p>
+    </header>
+
+    <div class="tab-bar" role="tablist" aria-label="Các chế độ khám phá hệ thống">
+      <button type="button" role="tab" class="tab-btn" id="tab-journey" tabindex="0" aria-selected="true" aria-controls="panel-journey">Hành trình trực quan</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-arch" tabindex="-1" aria-selected="false" aria-controls="panel-arch">Kiến trúc hệ thống</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-trace" tabindex="-1" aria-selected="false" aria-controls="panel-trace">Luồng xử lý thật</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-playground" tabindex="-1" aria-selected="false" aria-controls="panel-playground">Phòng thử thuật toán</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-explain" tabindex="-1" aria-selected="false" aria-controls="panel-explain">Hai loại giải thích</button>
+    </div>
+
+    <!-- =================================================================
+         TAB 1: GUIDED VISUAL JOURNEY (DEFAULT ENTRY VIEW)
+         ================================================================= -->
+    <section id="panel-journey" class="explore-section" role="tabpanel" aria-labelledby="tab-journey">
+      <nav class="journey-stepper" aria-label="Năm bước trong hành trình xử lý một đánh giá">
+        <button type="button" class="journey-step-btn" data-journey-step="1" aria-pressed="true">
+          <span class="journey-step-num" aria-hidden="true">1</span>
+          <span class="journey-step-label">Tiếp nhận</span>
+        </button>
+        <button type="button" class="journey-step-btn" data-journey-step="2" aria-pressed="false">
+          <span class="journey-step-num" aria-hidden="true">2</span>
+          <span class="journey-step-label">Chuẩn hóa</span>
+        </button>
+        <button type="button" class="journey-step-btn" data-journey-step="3" aria-pressed="false">
+          <span class="journey-step-num" aria-hidden="true">3</span>
+          <span class="journey-step-label">Lọc &amp; rẽ nhánh</span>
+        </button>
+        <button type="button" class="journey-step-btn" data-journey-step="4" aria-pressed="false">
+          <span class="journey-step-num" aria-hidden="true">4</span>
+          <span class="journey-step-label">Khía cạnh &amp; MatchGate</span>
+        </button>
+        <button type="button" class="journey-step-btn" data-journey-step="5" aria-pressed="false">
+          <span class="journey-step-num" aria-hidden="true">5</span>
+          <span class="journey-step-label">Tổng hợp</span>
+        </button>
+      </nav>
+
+      <div class="journey-studio">
+        <div class="journey-canvas-card">
+          <div class="journey-canvas-head">
+            <div class="journey-context-meta">
+              <span class="journey-product-pill">Sản phẩm mẫu: Điện thoại SmartX Pro 5G</span>
+              <span class="journey-cat-note">Điện Thoại - Máy Tính</span>
+            </div>
+            <span class="badge badge-sim">Ví dụ minh họa mô phỏng (không gọi suy luận thật)</span>
+          </div>
+          <div id="journey-svg-host" class="journey-svg-host" aria-live="polite"></div>
+          <p class="journey-example-strip">
+            <strong>Đánh giá #1:</strong>
+            <span class="journey-quote-sample">«Pin trâu dùng cả ngày, màn hình sáng đẹp nhưng giao hàng hơi chậm &amp;amp; hộp móp nhẹ.»</span>
+          </p>
+        </div>
+
+        <aside class="surface-card journey-explain-card" aria-label="Giải thích bước đang xem">
+          <div id="journey-explain-body"></div>
+          <div class="journey-footer-nav">
+            <button type="button" id="journey-prev">← Bước trước</button>
+            <button type="button" id="journey-next" class="primary">Bước tiếp →</button>
+          </div>
+          <div id="journey-end-links" class="journey-end-links" hidden>
+            <button type="button" id="journey-goto-trace" class="primary primary-full">Chuyển sang Luồng xử lý thật →</button>
+            <button type="button" id="journey-goto-arch" class="btn-secondary journey-full-btn">Khám phá Kiến trúc hệ thống →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 2: SYSTEM ARCHITECTURE (OVERVIEW-FIRST DRILL-DOWN EXPLORER)
+         ================================================================= -->
+    <section id="panel-arch" class="explore-section" role="tabpanel" aria-labelledby="tab-arch" hidden>
+      <div class="arch-lens-bar">
+        <div class="arch-lens-group" role="group" aria-label="Chọn góc nhìn kiến trúc hệ thống">
+          <button type="button" class="arch-lens-btn" data-arch-lens="flow" aria-pressed="true">Luồng dữ liệu</button>
+          <button type="button" class="arch-lens-btn" data-arch-lens="models" aria-pressed="false">Kiến trúc mô hình</button>
+          <button type="button" class="arch-lens-btn" data-arch-lens="rules" aria-pressed="false">Quy tắc tất định</button>
+          <button type="button" class="arch-lens-btn" data-arch-lens="runtime" aria-pressed="false">Hạ tầng chạy</button>
+          <button type="button" class="arch-lens-btn" data-arch-lens="deploy" aria-pressed="false">Triển khai</button>
+        </div>
+        <p id="arch-lens-hint" class="arch-lens-hint"></p>
+      </div>
+
+      <div class="arch-stage-card">
+        <div class="arch-stage-head">
+          <div>
+            <h2 id="arch-lens-title" class="arch-stage-title"></h2>
+            <p id="arch-lens-lead" class="arch-stage-lead"></p>
+          </div>
+          <span class="arch-interact-cue">Nhấn vào từng khối hoặc dùng Tab và Enter để xem chi tiết</span>
+        </div>
+        <div id="arch-svg-host" class="arch-svg-host"></div>
+      </div>
+
+      <section class="surface-card arch-detail-strip" aria-label="Chi tiết thành phần đang chọn">
+        <div id="arch-detail-host"></div>
+      </section>
+    </section>
+
+    <!-- =================================================================
+         TAB 3: EXECUTION TRACE VIEWER (VT-06 TRUTHFUL, ZERO DUPLICATION)
+         ================================================================= -->
+    <section id="panel-trace" class="explore-section" role="tabpanel" aria-labelledby="tab-trace" hidden>
+      <div class="trace-studio-bar">
+        <div class="trace-source-group" role="group" aria-label="Chọn nguồn dữ liệu luồng xử lý">
+          <button id="trace-run-live" type="button" class="primary">Chạy trực tiếp (12 câu)</button>
+          <button id="trace-load-recorded-prod" type="button" aria-pressed="true">Ghi sẵn: 12 câu</button>
+          <button id="trace-load-recorded-single" type="button" aria-pressed="false">Ghi sẵn: 1 câu</button>
+        </div>
+        <form id="trace-single-form" class="trace-inline-form" aria-label="Đo thời gian thực thi cho một câu đánh giá tự nhập">
+          <label for="trace-custom-review" class="sr-only">Nhập câu đánh giá để đo luồng xử lý trực tiếp</label>
+          <input id="trace-custom-review" type="text" value="Shop giao hàng cực nhanh, đóng gói cẩn thận nhưng chưa mở máy kiểm tra." placeholder="Nhập 1 câu nhận xét để đo trực tiếp...">
+          <button id="trace-run-custom" type="submit">Đo 1 câu →</button>
+        </form>
+      </div>
+
+      <p id="trace-status" class="trace-status-line" role="status" aria-live="polite"></p>
+
+      <div class="trace-timeline-card">
+        <div class="trace-timeline-head">
+          <div class="trace-playback-bar" role="group" aria-label="Điều khiển phát lại từng bước">
+            <button id="trace-prev" type="button" aria-label="Bước trước">←</button>
+            <button id="trace-play" type="button">▶ Phát lại</button>
+            <button id="trace-next" type="button" aria-label="Bước tiếp">→</button>
+            <button id="trace-replay" type="button" aria-label="Về bước đầu">↺</button>
+            <span id="trace-step-indicator" class="trace-step-pill"></span>
+          </div>
+          <div id="trace-source-badge" class="trace-source-slot"></div>
+        </div>
+
+        <p id="trace-timing-note" class="trace-timing-banner"></p>
+
+        <div id="trace-stage-strip" class="trace-stage-strip" role="group" aria-label="Chuỗi các bước trong yêu cầu"></div>
+      </div>
+
+      <section id="trace-spotlight" class="surface-card trace-spotlight-card" aria-label="Chi tiết bước đang chọn"></section>
+    </section>
+
+    <!-- =================================================================
+         TAB 4: ALGORITHM PLAYGROUND (7 INDEPENDENT LEARNING LABS)
+         ================================================================= -->
+    <section id="panel-playground" class="explore-section" role="tabpanel" aria-labelledby="tab-playground" hidden>
+      <div class="pg-studio">
+        <aside class="pg-sidebar" aria-label="Danh sách 7 bài thử nghiệm thuật toán">
+          <div class="pg-menu-group">
+            <p class="pg-menu-heading">Đang chạy (M4 + I2)</p>
+            <div class="pg-menu-list" role="group" aria-label="Các thuật toán đang triển khai">
+              <button type="button" class="pg-menu-btn" data-lab="norm" aria-pressed="true">
+                <span class="pg-menu-idx" aria-hidden="true">01</span>
+                <span>Chuẩn hóa văn bản</span>
+              </button>
+              <button type="button" class="pg-menu-btn" data-lab="temp" aria-pressed="false">
+                <span class="pg-menu-idx" aria-hidden="true">02</span>
+                <span>Hiệu chỉnh nhiệt độ T</span>
+              </button>
+              <button type="button" class="pg-menu-btn" data-lab="route" aria-pressed="false">
+                <span class="pg-menu-idx" aria-hidden="true">03</span>
+                <span>Phân nhóm theo xác suất</span>
+              </button>
+              <button type="button" class="pg-menu-btn" data-lab="matchgate" aria-pressed="false">
+                <span class="pg-menu-idx" aria-hidden="true">04</span>
+                <span>Kiểm tra khớp SP (MatchGate)</span>
+              </button>
+              <button type="button" class="pg-menu-btn" data-lab="consensus" aria-pressed="false">
+                <span class="pg-menu-idx" aria-hidden="true">05</span>
+                <span>Ngưỡng đồng thuận (m_min = 2)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pg-menu-group">
+            <p class="pg-menu-heading pg-menu-heading--research">Đối chứng nghiên cứu (M5)</p>
+            <div class="pg-menu-list" role="group" aria-label="Các thuật toán đối chứng nghiên cứu M5">
+              <button type="button" class="pg-menu-btn" data-lab="ngram" aria-pressed="false">
+                <span class="pg-menu-idx" aria-hidden="true">06</span>
+                <span>Độ trùng lặp 5-gram</span>
+              </button>
+              <button type="button" class="pg-menu-btn" data-lab="windows" aria-pressed="false">
+                <span class="pg-menu-idx" aria-hidden="true">07</span>
+                <span>Chọn cửa sổ mô tả (K = 4)</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="pg-canvas-col">
+          <!-- LAB 1: Text Normalization (projectLightV2) -->
+          <article class="surface-card pg-lab-panel" data-lab-panel="norm">
+            <div class="lab-badge-row">
+              <span class="badge badge-sim">Mô phỏng trình duyệt</span>
+              <span class="badge badge-actual">Đang chạy (M4 + I2)</span>
+            </div>
+            <h2 class="lab-title">Chuẩn hóa văn bản làm sạch gì và giữ lại gì?</h2>
+            <p class="lab-goal">Thử văn bản có thực thể HTML, khoảng trắng lạ hoặc ký tự điều khiển để xem <code>project_light_v2</code> chuẩn hóa trước khi tách từ.</p>
+
+            <div class="lab-presets" role="group" aria-label="Mẫu văn bản chuẩn hóa">
+              <button type="button" data-norm-preset="html" class="is-preset-active">Thực thể HTML</button>
+              <button type="button" data-norm-preset="ws">Khoảng trắng &amp; emoji</button>
+              <button type="button" data-norm-preset="ctrl">Ký tự điều khiển</button>
+            </div>
+
+            <label for="lab-norm-input">Nhập văn bản đánh giá thô</label>
+            <textarea id="lab-norm-input" rows="3">Pin trâu &amp;amp; sạc nhanh &amp;quot;cực đã&amp;quot;, giao th&amp;ecirc;m quà &amp;#33;</textarea>
+
+            <div class="lab-compare-box">
+              <div class="lab-compare-col">
+                <div class="lab-compare-head">
+                  <span>Đầu vào thô</span>
+                  <strong id="lab-norm-raw-len" class="mono">0 ký tự</strong>
+                </div>
+                <p id="lab-norm-raw-view" class="mono-readout"></p>
+              </div>
+              <div class="lab-compare-arrow" aria-hidden="true">→</div>
+              <div class="lab-compare-col lab-compare-col--out">
+                <div class="lab-compare-head">
+                  <span>Sau project_light_v2</span>
+                  <strong id="lab-norm-out-len" class="mono">0 ký tự</strong>
+                </div>
+                <p id="lab-norm-out-view" class="mono-readout"></p>
+              </div>
+            </div>
+
+            <div id="lab-norm-flags" class="lab-badge-row"></div>
+            <p id="lab-norm-takeaway" class="lab-takeaway"></p>
+
+            <details class="explore-tech-details">
+              <summary>Công thức &amp; giải thích kỹ thuật</summary>
+              <p class="hint"><code>project_light_v2</code> chạy một lượt duy nhất: giải mã thực thể HTML5 chuẩn WHATWG (tương đương <code>html.unescape</code> của Python), chuẩn hóa Unicode NFC, gom 29 mã khoảng trắng Unicode thành một dấu cách và loại bỏ ký tự điều khiển C0/C1. Chữ hoa, dấu câu và emoji có nghĩa được giữ nguyên vì chúng mang tín hiệu phân biệt đánh giá rác.</p>
+            </details>
+          </article>
+
+          <!-- LAB 2: Temperature Scaling (softmaxWithTemp) -->
+          <article class="surface-card pg-lab-panel" data-lab-panel="temp" hidden>
+            <div class="lab-badge-row">
+              <span class="badge badge-sim">Mô phỏng trình duyệt</span>
+              <span class="badge badge-actual">Đang chạy (M4 + I2)</span>
+            </div>
+            <h2 class="lab-title">Hiệu chỉnh nhiệt độ T tác động thế nào tới xác suất và ranh giới 50%?</h2>
+            <p class="lab-goal">Kéo thanh trượt <code>T</code> để thấy nhãn cao nhất không bao giờ đổi, nhưng khi xác suất <strong>Bình thường</strong> giảm xuống dưới 50%, hệ thống chuyển sang <strong>Chưa rõ ràng</strong>.</p>
+
+            <div class="lab-presets" role="group" aria-label="Kịch bản nhiệt độ">
+              <button type="button" id="lab-t-borderline" class="is-preset-active">Ca ranh giới</button>
+              <button type="button" id="lab-t-confident">Ca tự tin cao</button>
+              <button type="button" id="lab-t-reset">Đặt T = 1,212 (M4)</button>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="lab-temp-range">Nhiệt độ hiệu chỉnh T</label>
+                <strong id="lab-temp-val" class="slider-value">1,212</strong>
+              </div>
+              <input id="lab-temp-range" type="range" min="0.4" max="2.8" step="0.002" value="1.212">
+            </div>
+
+            <div class="lab-dual-viz">
+              <div>
+                <h3 class="lab-subhead">Phân bố xác suất 4 lớp sau hiệu chỉnh</h3>
+                <div id="lab-temp-bars" class="sim-bars"></div>
+              </div>
+              <div>
+                <h3 class="lab-subhead">Đường cong P(Bình thường) theo T</h3>
+                <div id="lab-temp-curve-host" class="sim-viz-host"></div>
+              </div>
+            </div>
+
+            <p id="lab-temp-output" class="callout-quiet"></p>
+            <p class="lab-takeaway"><strong>Kết luận:</strong> M4 dùng nhiệt độ cố định <code>T = 1,212</code> học trên tập phát triển giúp giảm 68,7% sai số độ tin cậy (ECE) mà giữ nguyên 100% nhãn <code>argmax</code>.</p>
+
+            <details class="explore-tech-details">
+              <summary>Công thức &amp; giải thích kỹ thuật</summary>
+              <p class="hint">Phép tính <code>p_i = exp(z_i / T) / sum_j exp(z_j / T)</code> với <code>T &gt; 0</code> là biến đổi đơn điệu theo thứ tự của điểm thô <code>z</code>, nên <code>argmax</code> không đổi. Khi <code>T &gt; 1</code>, phân bố bớt tự tin thái quá, giúp phát hiện các ca có <code>P(NO-SPAM) &lt; 0,50</code> (<code>MIXED_EVIDENCE</code>).</p>
+            </details>
+          </article>
+
+          <!-- LAB 3: Probability Routing (routeReviewV1 in display_only) -->
+          <article class="surface-card pg-lab-panel" data-lab-panel="route" hidden>
+            <div class="lab-badge-row">
+              <span class="badge badge-sim">Mô phỏng trình duyệt</span>
+              <span class="badge badge-actual">Đang chạy (M4 + I2)</span>
+            </div>
+            <h2 class="lab-title">Từ 4 con số xác suất, quy tắc định tuyến chọn nhánh nào?</h2>
+            <p class="lab-goal">Chọn tình huống mẫu hoặc kéo thanh trượt <code>P(Bình thường)</code> vượt qua ranh giới 50% để xem <code>routing_v1</code> chuyển nhánh tức thì.</p>
+
+            <div class="lab-presets" role="group" aria-label="Tình huống định tuyến">
+              <button type="button" data-route-preset="product" class="is-preset-active">Bình thường rõ</button>
+              <button type="button" data-route-preset="mixed">Ranh giới 46% NO-SPAM</button>
+              <button type="button" data-route-preset="service">Chỉ khen giao hàng (SPAM-2)</button>
+              <button type="button" data-route-preset="flagged">Nội dung rác (SPAM-3)</button>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="lab-route-pno">Điều chỉnh P(Bình thường) qua ranh giới 50%</label>
+                <strong id="lab-route-pno-val" class="slider-value">89,0%</strong>
+              </div>
+              <input id="lab-route-pno" type="range" min="0.05" max="0.95" step="0.01" value="0.89">
+            </div>
+
+            <div id="lab-route-svg-host" class="sim-viz-host"></div>
+
+            <p id="lab-route-output" class="callout-quiet"></p>
+            <p class="lab-takeaway"><strong>Kết luận:</strong> Định tuyến <code>routing_v1</code> tính trên xác suất chưa làm tròn; ranh giới 50% bảo đảm bình luận mơ hồ dừng sớm ở nhóm <strong>Chưa rõ ràng</strong> thay vì lọt vào bằng chứng sản phẩm.</p>
+
+            <details class="explore-tech-details">
+              <summary>Công thức &amp; giải thích kỹ thuật</summary>
+              <p class="hint"><code>spam_probability = 1 - P(NO-SPAM)</code>. Nếu <code>NO-SPAM</code> đứng đầu và <code>spam_probability &lt;= 0,50</code> → <code>NO_SPAM_TOP</code> (nhánh <code>product</code>). Nếu <code>NO-SPAM</code> đứng đầu nhưng <code>spam_probability &gt; 0,50</code> → <code>MIXED_EVIDENCE</code> (nhánh <code>uncertain</code>, dừng sớm). Nếu <code>SPAM-2</code> đứng đầu → <code>service</code>. Nếu <code>SPAM-1</code> hoặc <code>SPAM-3</code> đứng đầu → <code>flagged</code> (dừng sớm).</p>
+            </details>
+          </article>
+
+          <!-- LAB 4: MatchGate Product Match (routeReviewV1 + display_only vs active) -->
+          <article class="surface-card pg-lab-panel" data-lab-panel="matchgate" hidden>
+            <div class="lab-badge-row">
+              <span class="badge badge-sim">Mô phỏng trình duyệt</span>
+              <span class="badge badge-actual">Đang chạy (M4 + I2)</span>
+            </div>
+            <h2 class="lab-title">Khi đánh giá nói về sản phẩm khác, MatchGate xử lý ra sao?</h2>
+            <p class="lab-goal">Xét ví dụ thực tế trên trang <strong>Điện thoại SmartX Pro 5G</strong> khi một câu bình luận viết về <strong>máy in</strong> nhưng không phải spam: <em>«Máy in in rất rõ nét, kết nối wifi nhanh, khay giấy chắc chắn không bị kẹt mực.»</em></p>
+
+            <div class="lab-control-grid">
+              <div class="lab-control-group">
+                <span class="lab-control-label">1. Trạng thái đối chiếu MatchGate</span>
+                <div class="lab-seg-group" role="group" aria-label="Chọn trạng thái MatchGate">
+                  <button type="button" data-mg-status="MATCH" aria-pressed="false">MATCH (Khớp)</button>
+                  <button type="button" data-mg-status="MISMATCH" aria-pressed="true">MISMATCH (Nghi sai SP)</button>
+                  <button type="button" data-mg-status="UNCERTAIN" aria-pressed="false">UNCERTAIN (Chưa rõ)</button>
+                </div>
+              </div>
+              <div class="lab-control-group">
+                <span class="lab-control-label">2. Chế độ áp dụng MatchGate</span>
+                <div class="lab-seg-group" role="group" aria-label="Chọn chế độ MatchGate">
+                  <button type="button" data-mg-mode="display_only" aria-pressed="true">display_only (Mặc định triển khai)</button>
+                  <button type="button" data-mg-mode="active" aria-pressed="false">active (Thử nghiệm)</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="lab-mg-svg-host" class="sim-viz-host"></div>
+
+            <p id="lab-mg-output" class="callout-quiet"></p>
+            <p class="lab-takeaway"><strong>Kết luận:</strong> MatchGate không bao giờ sửa nhãn spam của ReviewGuard. Ở chế độ triển khai <code>display_only</code>, hệ thống chỉ gắn cờ cảnh báo tham khảo để người đọc tự kiểm chứng thay vì tự động xóa đánh giá.</p>
+
+            <details class="explore-tech-details">
+              <summary>Công thức &amp; giải thích kỹ thuật</summary>
+              <p class="hint"><code>MatchGate (relevance_v1)</code> chỉ chạy trên các đánh giá đã vào nhánh <code>product</code> (<code>NO_SPAM_TOP</code>), so sánh dấu hiệu loại sản phẩm trong bình luận với loại sản phẩm mục tiêu rút ra từ tên sản phẩm. Trong sản xuất, <code>relevance_mode = display_only</code> giữ nguyên <code>bucket = product</code> và chỉ đính kèm trạng thái cảnh báo; chế độ <code>active</code> chỉ tách <code>MISMATCH</code> sang <code>context_mismatch</code> khi thử nghiệm.</p>
+            </details>
+          </article>
+
+          <!-- LAB 5: Consensus Threshold (m_min = 2, evaluateClaimSupport) -->
+          <article class="surface-card pg-lab-panel" data-lab-panel="consensus" hidden>
+            <div class="lab-badge-row">
+              <span class="badge badge-sim">Mô phỏng trình duyệt</span>
+              <span class="badge badge-actual">Đang chạy (M4 + I2)</span>
+            </div>
+            <h2 class="lab-title">Cần tối thiểu bao nhiêu đánh giá để lập Điểm mạnh hoặc Điểm yếu?</h2>
+            <p class="lab-goal">Thay đổi số lượt khen và chê cho khía cạnh <strong>Pin</strong> để xem quy tắc ngưỡng đồng thuận <code>m_min = 2</code> quyết định mẫu câu nhận định và cảnh báo đi kèm.</p>
+
+            <div class="lab-control-grid">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="lab-pos-count">Số đánh giá khen khía cạnh Pin</label>
+                  <strong id="lab-pos-val" class="slider-value">3</strong>
+                </div>
+                <input id="lab-pos-count" type="range" min="0" max="10" step="1" value="3">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="lab-neg-count">Số đánh giá chê khía cạnh Pin</label>
+                  <strong id="lab-neg-val" class="slider-value">1</strong>
+                </div>
+                <input id="lab-neg-count" type="range" min="0" max="10" step="1" value="1">
+              </div>
+            </div>
+
+            <div id="lab-agg-svg-host" class="sim-viz-host"></div>
+
+            <div class="lab-claim-preview">
+              <p class="lab-claim-kicker">Nhận định mẫu cố định hiển thị trên báo cáo</p>
+              <div id="lab-agg-badges" class="lab-badge-row"></div>
+              <p id="lab-agg-template" class="lab-claim-text"></p>
+            </div>
+
+            <p class="lab-takeaway"><strong>Kết luận:</strong> Một nhận xét đơn lẻ không bao giờ tạo Điểm mạnh hay Điểm yếu. VietTrust chỉ dùng mẫu câu cố định kèm tỷ lệ người đồng thuận, không tạo điểm tin cậy số và không dùng LLM viết tóm tắt tự do.</p>
+
+            <details class="explore-tech-details">
+              <summary>Công thức &amp; giải thích kỹ thuật</summary>
+              <p class="hint"><code>aggregate_v1</code> yêu cầu <code>count &gt;= m_min</code> (<code>m_min = 2</code> đánh giá khác nhau trong nhánh <code>product</code>) mới xuất hiện trong danh sách Điểm mạnh hoặc Điểm yếu. Nếu cả khen và chê cùng đạt <code>&gt;= 2</code> → gắn cờ <code>Ý kiến trái chiều</code>; nếu tổng đánh giá của khía cạnh <code>1 &lt;= total &lt; 5</code> → gắn lưu ý <code>Ít dữ liệu</code>.</p>
+            </details>
+          </article>
+
+          <!-- LAB 6: 5-gram Copy Containment (M5 Research Only) -->
+          <article class="surface-card pg-lab-panel" data-lab-panel="ngram" hidden>
+            <div class="lab-badge-row">
+              <span class="badge badge-sim">Mô phỏng trình duyệt</span>
+              <span class="badge badge-concept">Chỉ dùng ở M5 nghiên cứu</span>
+            </div>
+            <h2 class="lab-title">Tín hiệu trùng lặp 5-gram phát hiện sao chép mô tả như thế nào?</h2>
+            <p class="lab-goal">Thử đổi câu đánh giá so với mô tả sản phẩm để đo tỷ lệ 5-gram ký tự Unicode trùng khớp - tín hiệu từng thử nghiệm trong mô hình đối chứng M5 (không triển khai trên bản M4 hiện tại).</p>
+
+            <div class="lab-presets" role="group" aria-label="Mẫu kiểm tra 5-gram">
+              <button type="button" data-ngram-preset="copy" class="is-preset-active">Chép nguyên mô tả</button>
+              <button type="button" data-ngram-preset="organic">Tự viết trải nghiệm</button>
+              <button type="button" data-ngram-preset="emoji">Chuỗi emoji Unicode</button>
+            </div>
+
+            <div class="lab-control-grid">
+              <div>
+                <label for="lab-ngram-review">Nội dung đánh giá</label>
+                <textarea id="lab-ngram-review" rows="3">Điện thoại màn hình AMOLED 6.7 inch 120Hz, pin 5500mAh sạc nhanh 67W, camera chính 108MP.</textarea>
+              </div>
+              <div>
+                <label for="lab-ngram-desc">Mô tả sản phẩm</label>
+                <textarea id="lab-ngram-desc" rows="3">Điện thoại thông minh màn hình AMOLED 6.7 inch 120Hz, pin 5500mAh sạc nhanh 67W, camera chính 108MP chống rung quang học OIS.</textarea>
+              </div>
+            </div>
+
+            <div class="sim-output-box">
+              <div class="sim-copy-meter-row">
+                <span>Độ trùng lặp 5-gram ký tự (<code>copyContainment5Gram</code>)</span>
+                <strong id="lab-ngram-pct" class="num-display">0,0%</strong>
+              </div>
+              <progress id="lab-ngram-bar" class="lab-progress-warn" max="1" value="0" aria-label="Tỷ lệ trùng lặp 5-gram ký tự"></progress>
+              <div id="lab-ngram-svg-host" class="sim-viz-host lab-viz-spacer"></div>
+            </div>
+
+            <p id="lab-ngram-output" class="callout-quiet"></p>
+            <p class="lab-takeaway"><strong>Kết luận:</strong> Trong tập nghiên cứu, đánh giá sao chép quảng cáo (<code>SPAM-1</code>) có mức trùng 5-gram trung bình <strong>24,8%</strong> so với <strong>9,2%</strong> ở <code>NO-SPAM</code>. Tuy nhiên mô hình triển khai <strong>M4</strong> không sử dụng tín hiệu này.</p>
+
+            <details class="explore-tech-details">
+              <summary>Công thức &amp; giải thích kỹ thuật</summary>
+              <p class="hint">Chuẩn hóa cả hai chuỗi bằng <code>project_light_v2</code>, chuyển chữ thường, gom khoảng trắng, rồi tách tập 5-gram duy nhất theo từng mã điểm Unicode (code point, không tính theo UTF-16 để không đếm sai emoji). Tỷ lệ bằng số 5-gram của đánh giá có mặt trong mô tả chia cho tổng 5-gram duy nhất của đánh giá; chuỗi ngắn hơn 5 ký tự Unicode trả về <code>0</code>.</p>
+            </details>
+          </article>
+
+          <!-- LAB 7: Description Window Selection K=4 (M5 Research Only) -->
+          <article class="surface-card pg-lab-panel" data-lab-panel="windows" hidden>
+            <div class="lab-badge-row">
+              <span class="badge badge-sim">Mô phỏng trình duyệt</span>
+              <span class="badge badge-concept">Chỉ dùng ở M5 nghiên cứu</span>
+            </div>
+            <h2 class="lab-title">M5 chọn tối đa K = 4 đoạn mô tả dài bằng cách nào?</h2>
+            <p class="lab-goal">Kéo thanh trượt tổng số đoạn mô tả <code>J</code> để xem công thức làm tròn nửa lên lấy mẫu đều từ đầu đến cuối thay vì cắt bỏ phần sau (chỉ áp dụng cho mô hình đối chứng M5).</p>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="lab-win-j">Tổng số đoạn mô tả J (mỗi đoạn L = 254 token)</label>
+                <strong id="lab-win-j-val" class="slider-value">7</strong>
+              </div>
+              <input id="lab-win-j" type="range" min="1" max="12" step="1" value="7">
+            </div>
+
+            <div id="lab-win-svg-host" class="sim-viz-host"></div>
+
+            <p id="lab-win-output" class="callout-quiet"></p>
+            <p class="lab-takeaway"><strong>Kết luận:</strong> Khi mô tả dài hơn 4 đoạn, M5 giữ đều đầu, giữa và cuối để không bỏ sót thông số nằm ở cuối bài. Bản triển khai M4 bỏ qua mô tả nên không cần bộ mã hóa cửa sổ này.</p>
+
+            <details class="explore-tech-details">
+              <summary>Công thức &amp; giải thích kỹ thuật</summary>
+              <p class="hint">Với <code>J &lt;= K</code> (<code>K = 4</code>), chọn toàn bộ <code>0..J-1</code>. Với <code>J &gt; K</code>, áp dụng chỉ số làm tròn nửa lên <code>q_t = floor(t * (J - 1) / (K - 1) + 0,5)</code> cho <code>t = 0, 1, 2, 3</code>. Mỗi cửa sổ dài tối đa <code>L = 254</code> token đi qua bộ mã hóa mô tả đóng băng và được lưu đệm embedding.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 5: TWO TYPES OF EXPLANATIONS (SAME-CONTEXT COMPARISON)
+         ================================================================= -->
+    <section id="panel-explain" class="explore-section" role="tabpanel" aria-labelledby="tab-explain" hidden>
+      <div class="surface-card explain-shared-card">
+        <div class="explain-shared-head">
+          <span class="badge badge-sim">Ví dụ đối chiếu trên cùng một câu (mô phỏng minh họa)</span>
+          <span class="explain-shared-note">Cùng một đầu vào, hai cơ chế trả lời hai câu hỏi hoàn toàn khác nhau</span>
+        </div>
+        <blockquote class="explain-shared-quote">«Màn hình sáng đẹp, pin dùng cả ngày, nhưng shop giao hàng hơi chậm.»</blockquote>
+      </div>
+
+      <div class="explain-compare-grid">
+        <!-- LEFT: Word Occlusion (ReviewGuard M4) -->
+        <article class="surface-card explain-card">
+          <p class="explain-card-kicker">Loại 1: Bộ lọc spam (ReviewGuard M4)</p>
+          <h2>Độ nhạy từng từ (Word Occlusion)</h2>
+          <p class="hint">Nhấn vào từng cụm từ bên dưới để thay thử bằng <code>&lt;mask&gt;</code> và xem mức dịch chuyển xác suất cục bộ minh họa <code>Δp</code> trên M4 tại <code>T = 1,212</code>.</p>
+
+          <div id="explain-word-pills" class="explain-word-pills" role="group" aria-label="Chọn từ để che thử bằng ký hiệu mask"></div>
+
+          <div class="explain-mask-stage">
+            <div class="explain-mask-row">
+              <span class="explain-mask-tag">Câu sau khi che</span>
+              <p id="explain-masked-sentence" class="explain-masked-sentence"></p>
+            </div>
+            <div id="explain-delta-readout" class="explain-delta-grid"></div>
+          </div>
+
+          <p class="notice"><strong>Giới hạn bắt buộc:</strong> Độ nhạy từng từ chỉ đo thay đổi xác suất cục bộ khi che từ đó; <strong>không chứng minh nguyên nhân</strong>, <strong>không phải trọng số attention</strong> và <strong>không kết luận ý định người viết</strong>.</p>
+
+          <div class="explain-card-cta">
+            <a class="btn-secondary" href="/review.html">Thử trực tiếp trên Kiểm tra một đánh giá →</a>
+          </div>
+        </article>
+
+        <!-- RIGHT: Evidence Extraction (ReviewInsight I2) -->
+        <article class="surface-card explain-card">
+          <p class="explain-card-kicker explain-card-kicker--insight">Loại 2: Báo cáo sản phẩm (ReviewInsight I2)</p>
+          <h2>Trích mệnh đề nguyên văn (Evidence Extraction)</h2>
+          <p class="hint">Trên đúng câu nhận xét trên, I2 tách mệnh đề tại dấu câu và liên từ đối lập rồi gắn từng đoạn trích nguyên văn vào đúng khía cạnh và nhánh báo cáo.</p>
+
+          <div class="explain-clause-stack">
+            <div class="explain-clause-row explain-clause-row--product">
+              <span class="explain-clause-quote">«Màn hình sáng đẹp,»</span>
+              <span class="explain-clause-arrow" aria-hidden="true">→</span>
+              <div class="explain-clause-target">
+                <span class="badge badge-actual">Màn hình: Tích cực</span>
+                <span class="explain-clause-branch">Nhánh Sản phẩm</span>
+              </div>
+            </div>
+            <div class="explain-clause-row explain-clause-row--product">
+              <span class="explain-clause-quote">«pin dùng cả ngày,»</span>
+              <span class="explain-clause-arrow" aria-hidden="true">→</span>
+              <div class="explain-clause-target">
+                <span class="badge badge-actual">Pin: Tích cực</span>
+                <span class="explain-clause-branch">Nhánh Sản phẩm</span>
+              </div>
+            </div>
+            <div class="explain-clause-row explain-clause-row--service">
+              <span class="explain-clause-quote">«nhưng shop giao hàng hơi chậm.»</span>
+              <span class="explain-clause-arrow" aria-hidden="true">→</span>
+              <div class="explain-clause-target">
+                <span class="badge badge-recorded">Dịch vụ &amp; phụ kiện: Tiêu cực</span>
+                <span class="explain-clause-branch">Tách sang mục Dịch vụ</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="callout-verified"><strong>Độ chính xác đã kiểm định:</strong> Chấm điểm từng mệnh đề theo điểm thô để gợi ý đoạn trích gốc, đạt <strong>90,43%</strong> độ khớp mệnh đề gốc (<strong>312/345</strong> cặp trên tập đánh giá sàn thương mại điện tử VietTrust-Eval, không phải đúng tuyệt đối trong mọi trường hợp).</p>
+
+          <div class="explain-card-cta">
+            <a class="btn-secondary" href="/index.html">Xem trực tiếp trên Báo cáo sản phẩm →</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="callout-quiet explain-rule-strip"><strong>Nguyên tắc tách bạch:</strong> VietTrust không bao giờ dùng độ nhạy từng từ làm bằng chứng nhận định sản phẩm, và không dùng mệnh đề khía cạnh để suy luận nguyên nhân gắn nhãn spam.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-meta">
+      <span>VietTrust, khám phá cơ chế hoạt động và theo dõi xử lý</span>
+    </div>
+    <div class="footer-links">
+      <a href="/index.html">Phân tích</a>
+      <a href="/model.html">Nghiên cứu</a>
+      <a href="/about.html">Giới thiệu</a>
+      <a href="/docs">Tài liệu API</a>
+    </div>
+  </footer>
+</body>
+</html>

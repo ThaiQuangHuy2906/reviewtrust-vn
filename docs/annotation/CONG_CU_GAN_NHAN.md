@@ -1,12 +1,8 @@
-# Công cụ gán nhãn local — A02
+# Công cụ gán nhãn local (A02 và hướng dẫn Label Studio)
 
-VietTrust 4.2.0 · Cập nhật 01/11/2026. Công cụ này chuẩn bị dữ liệu theo [hướng dẫn gán nhãn](HUONG_DAN_GAN_NHAN.md). Hai thành viên tự gán nhãn; công cụ chỉ hỗ trợ thao tác và kiểm định dạng.
+VietTrust 4.2.0 · Cập nhật 18/12/2026. Công cụ này chuẩn bị, xuất và nhập dữ liệu theo [hướng dẫn gán nhãn](HUONG_DAN_GAN_NHAN.md). Hai thành viên tự gán nhãn; công cụ chỉ hỗ trợ thao tác, kiểm định dạng và tính đồng thuận.
 
-**Mở lại trên máy Huy:** xem [Chạy Label Studio bằng CMD trong VS Code](CHAY_LABEL_STUDIO_VI.md), gồm lệnh mở/dừng, áp dụng giao diện gọn, export và xử lý lỗi. Các lệnh PowerShell bên dưới là quy trình kỹ thuật chung.
-
-**Trạng thái công cụ:** Minh hoàn thành vòng UI local ngày 30/10/2026; bằng chứng ở `reproducibility/week4/annotation_smoke.json`. Huy cũng đã hoàn thành vòng UI năm câu tự viết, nhập lại đủ năm bản ghi; bằng chứng kiểm ngày 01/11 nằm ở `reproducibility/week5/annotation_smoke.json`. Các ca emoji, NFD, nhiều cặp và kết quả rỗng đều qua kiểm kỹ thuật. Không cần Huy gán lại năm câu. A03 hiệu chỉnh 50 bình luận corpus vẫn chưa làm trong lượt này. Xem [PROJECT_STATUS](../PROJECT_STATUS.md) để phân biệt kiểm local và phần bàn giao repo chung.
-
-**Đồng bộ 10/11/2026:** A03 đã có hai bộ nhãn, agreement và xác nhận thảo luận. Lượt A04 SV1 của Huy đã nhập từ Excel và kiểm đủ; không cần làm lại các task đã hoàn tất. [PROJECT_STATUS](../PROJECT_STATUS.md) ghi phần chung còn chờ; [hướng dẫn CMD](CHAY_LABEL_STUDIO_VI.md) chỉ đúng database và project đang dùng. Các ghi nhận 01/11 phía trên là lịch sử kiểm công cụ.
+**Trạng thái gán nhãn:** toàn bộ các vòng gán nhãn A02 (công cụ), A03 (hiệu chỉnh 50 câu), A04 (dev VietTrust-Eval, D-95), A05 (test VietTrust-Eval + VietTrust-Swap, 936 mục) và A06 (VietTrust-Live + VietTrust-Anchor, 382 mục) đã hoàn tất và khóa tại máy local theo D-120 trước sự kiện Test G4 ([agreement.md](../../reproducibility/agreement.md), [A05/A06 preflight](A05_A06_PREFLIGHT_VI.md)). Các lệnh bên dưới giữ nguyên cho mục đích kiểm chứng và tái lập.
 
 ## 1. Hai môi trường riêng
 
@@ -78,7 +74,7 @@ Lượt thử này không đổi các cờ `completed` của Eval/Anchor. Gán 5
 
 ### 2.1. Giao diện chọn từng khía cạnh và cảm xúc (D-59)
 
-Tùy chọn `--aspect-interface guided_v2` tạo giao diện gọn D-60 với một công cụ đánh dấu và menu **khía cạnh → cảm xúc** cho từng đoạn. Ví dụ `Pin → Tích cực` xuất thành `BATTERY#POSITIVE`. Khi không truyền tùy chọn, CLI vẫn mặc định `pairs_v1` để giữ tương thích. Cách thao tác hiện hành nằm trong [hướng dẫn Label Studio mục 4](CHAY_LABEL_STUDIO_VI.md#4-thao-tác-gán-nhãn-với-bản-gọn).
+Tùy chọn `--aspect-interface guided_v2` tạo giao diện gọn D-60 với một công cụ đánh dấu và menu **khía cạnh → cảm xúc** cho từng đoạn. Ví dụ `Pin → Tích cực` xuất thành `BATTERY#POSITIVE`. Khi không truyền tùy chọn, CLI vẫn mặc định `pairs_v1` để giữ tương thích. Cách thao tác với bản gọn nằm ở mục 2.2 và mục 5 bên dưới.
 
 **Huy đã hoàn thành lượt thử; không chạy lại để đóng Week 5.** Nếu cần kiểm trên máy mới hoặc sau khi đổi phiên bản Label Studio, dùng tên bundle và output chưa tồn tại. Ví dụ một lượt mới:
 
@@ -117,7 +113,7 @@ Nếu xuất một lượt mới sau khi áp dụng bản gọn, dùng chính bu
 
 **Đối chiếu 14/11/2026:** file Minh gửi đã lưu ở `data/annotations/imports/calib-ui-export.SV2.json`. Import đủ 50 nhãn vào `data/annotations/calib.SV2.jsonl`; SHA-256 và toàn bộ agreement khớp hồ sơ A03. Bundle kiểm tra được tái tạo từ mẫu cố định, không phải bundle UI gốc. [Biên nhận](../../reproducibility/agreement/calib_sv2_receipt_20261114.json) ghi giới hạn và hash. File calib không chứa lượt dev A04. Sau đó Huy gửi thêm bốn file dev của Minh; đã kiểm đủ 84/168/10, aspect JSON và JSONL khớp nhau. [Agreement dev](../../reproducibility/agreement/dev_20261114.json) đã tính trước thống nhất. Sau đó Huy xác nhận hai người chọn bộ SV1; đã lưu riêng và kiểm bộ adjudicated, A04 hoàn tất theo [D-95](../../reproducibility/agreement/dev_adjudication_20261114.json). Các file nguồn nằm nguyên byte trong `data/annotations/imports/`, JSONL dùng làm việc nằm ở `data/annotations/`.
 
-**Cập nhật Week 6, 10/11/2026:** calib SV1 đã nhập đủ 50 câu; [agreement](../../reproducibility/agreement.md) ghi cả hai người đạt ngưỡng F1 với nhãn UIT. Huy xác nhận đã thảo luận khác biệt, A03 hoàn tất. Lượt dev A04 của Huy đã nhập từ Excel vào Label Studio và kiểm đủ 84/168/10 bản ghi. Tại mốc 10/11, A04 chung còn SV2, agreement và thống nhất; bản cập nhật 14/11 phía trên thay trạng thái này. [Hướng dẫn Week 6 mục 2–3](../WEEK6_HUY_VI.md#2-huy-tự-hoàn-thành-a03) ghi đường dẫn và lệnh. Công cụ vẫn dừng pending nếu thiếu một trong hai bộ nhãn.
+**Cập nhật Week 6, 10/11/2026:** calib SV1 đã nhập đủ 50 câu; [agreement](../../reproducibility/agreement.md) ghi cả hai người đạt ngưỡng F1 với nhãn UIT. Huy xác nhận đã thảo luận khác biệt, A03 hoàn tất. Lượt dev A04 của Huy đã nhập từ Excel vào Label Studio và kiểm đủ 84/168/10 bản ghi; bản cập nhật 14/11 phía trên thay trạng thái này. Công cụ vẫn dừng pending nếu thiếu một trong hai bộ nhãn.
 
 Các lệnh dưới chỉ chuẩn bị mục gán nhãn; không tính là đã thực hiện A03/A04:
 
@@ -150,3 +146,20 @@ Với một tệp export thật, dùng cùng ba cờ task/subset/annotator khi i
 ```
 
 Test synthetic và kiểm API máy chủ thật không thay thế lượt kiểm giao diện. Bằng chứng của Minh nằm trong `reproducibility/week4/`; bằng chứng của Huy nằm trong `reproducibility/week5/`. Các số test trong ghi chép có ngày giữ ý nghĩa của lần kiểm đó.
+
+## 5. Chạy nhanh Label Studio bằng Windows CMD (VS Code)
+
+Môi trường `.venv-ls` (Label Studio `1.23.2`) chạy độc lập với `.venv`. Chạy từ thư mục gốc repository trong Terminal **Command Prompt (CMD)** (thay `<user-dir>` bằng thư mục riêng tư của từng thành viên dưới `data\annotations\labelstudio\`, ví dụ `huy-week5` hoặc `minh`, và chọn cổng chưa dùng như `8080` hoặc `8081`):
+
+```bat
+set "LABEL_STUDIO_BASE_DATA_DIR=%CD%\data\annotations\labelstudio\<user-dir>"
+set "LABEL_STUDIO_HOST=http://127.0.0.1:8081"
+set "DEBUG=false"
+set "COLLECT_ANALYTICS=false"
+".venv-ls\Scripts\label-studio.exe" start --no-browser --internal-host 127.0.0.1 --port 8081
+```
+
+- Đợi dòng `Starting development server at http://127.0.0.1:8081/` rồi mở trình duyệt tới đúng địa chỉ đó; dùng `Ctrl+C` để dừng server an toàn.
+- Kiểm tra dòng `Database and media directory` trong terminal trỏ đúng thư mục dữ liệu riêng tư; không chạy hai tiến trình cùng dùng một tệp `label_studio.sqlite3`.
+- Khi xuất nhãn, chọn **Export → JSON** (định dạng đầy đủ, không chọn `JSON_MIN`), lưu vào `data/annotations/` dưới tên tệp mới và nhập bằng `scripts/annotation_import.py --offset-unit codepoint` với đúng bundle gốc.
+- Không sửa `label_config.xml`, `tasks.json` hoặc `items.json` bên trong bundle đã xuất vì importer kiểm SHA-256 của bundle.

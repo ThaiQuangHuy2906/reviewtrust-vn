@@ -63,10 +63,15 @@ class InferenceService:
         self.bundle = bundle
         self.segmenter = segmenter
 
-    def predict(self, raw_text: str, *, context_supplied: bool = False) -> dict[str, object]:
-        """Return one full-precision prediction without using product context."""
+    def prepare(self, raw_text: str) -> PreparedReview:
+        """Normalize and segment one raw review once using the bundle case policy."""
+        return prepare_m1_review(raw_text, self.segmenter, case_policy=self.bundle.case_policy)
+
+    def predict_prepared(
+        self, prepared: PreparedReview, *, context_supplied: bool = False,
+    ) -> dict[str, object]:
+        """Score an already-prepared M1 review without repeating preprocessing."""
         started = time.perf_counter()
-        prepared = prepare_m1_review(raw_text, self.segmenter, case_policy=self.bundle.case_policy)
         frame = pd.DataFrame(
             {"light_text": [prepared.light_text], "segmented_text": [prepared.segmented_text]}
         )
@@ -90,6 +95,14 @@ class InferenceService:
             "warnings": warnings,
             "timing_ms": max(0, round((time.perf_counter() - started) * 1000)),
         }
+
+    def predict(self, raw_text: str, *, context_supplied: bool = False) -> dict[str, object]:
+        """Return one full-precision prediction without using product context."""
+        started = time.perf_counter()
+        prepared = self.prepare(raw_text)
+        result = self.predict_prepared(prepared, context_supplied=context_supplied)
+        result["timing_ms"] = max(0, round((time.perf_counter() - started) * 1000))
+        return result
 
     def warm_up(self) -> None:
         """Exercise normalization, Java segmentation, TF-IDF and M1 arrays once."""

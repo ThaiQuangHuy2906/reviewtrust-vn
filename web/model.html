@@ -3,116 +3,778 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Thẻ mô hình và kết quả đánh giá G4 của VietTrust từ /api/v1/model.">
-  <title>Mô hình &amp; Nghiên cứu · VietTrust</title>
+  <meta name="description" content="Báo cáo nghiên cứu theo từng chương, biểu đồ thực nghiệm và kiểm định độc lập của VietTrust.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='7' fill='%230E5A4C'/%3E%3Cpath d='M8 9.5H20M10.5 14H17.5M12.5 18.5H15.5' stroke='%23F6F3EC' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>VietTrust: Nghiên cứu &amp; Bằng chứng thực nghiệm</title>
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/research.css">
   <script type="module" src="/js/model.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
-  <header class="site-header">
-    <a class="brand" href="/index.html" aria-label="VietTrust — trang chủ"><span class="brand-mark" aria-hidden="true">V</span>VietTrust</a>
-    <nav aria-label="Điều hướng chính">
-      <a href="/index.html">Phân tích sản phẩm</a>
-      <a href="/review.html">Kiểm tra một review</a>
-      <a href="/batch.html">Hàng loạt</a>
-      <a href="/model.html" aria-current="page">Mô hình &amp; Nghiên cứu</a>
-      <a href="/about.html">Giới thiệu</a>
-    </nav>
-  </header>
-  <main id="main" class="model-page">
-    <div class="intro">
-      <p class="eyebrow">THẺ MÔ HÌNH &amp; KẾT QUẢ KIỂM ĐỊNH</p>
-      <h1>Mô hình &amp; Nghiên cứu</h1>
-      <p class="lead">Toàn bộ thông số, kết quả Test và giới hạn dưới đây được đọc trực tiếp từ <code>/api/v1/model</code> của bundle đang phục vụ.</p>
-    </div>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <a class="brand" href="/index.html" aria-label="VietTrust, trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="#0E5A4C"/>
+            <path d="M8 9.5H20M10.5 14H17.5M12.5 18.5H15.5" stroke="#F6F3EC" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Viet<span class="brand-accent">Trust</span></span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="/index.html">Phân tích</a>
+        <a href="/explore.html">Khám phá AI</a>
+        <a href="/model.html" aria-current="page">Nghiên cứu</a>
+        <a href="/about.html">Giới thiệu</a>
+      </nav>
+    </header>
+  </div>
 
-    <div class="model-status-bar">
-      <p id="model-load-status" role="status" aria-live="polite">Đang tải metadata mô hình từ /api/v1/model…</p>
-      <button id="reload-model" type="button" hidden>Tải lại</button>
-    </div>
+  <main id="main" class="research-page">
+    <header class="research-masthead" aria-labelledby="research-title">
+      <p class="eyebrow">NGHIÊN CỨU &amp; BẰNG CHỨNG THỰC NGHIỆM</p>
+      <h1 id="research-title">Kiểm chứng VietTrust qua dữ liệu và thực nghiệm</h1>
+      <p class="lead">Theo dõi từng câu hỏi nghiên cứu, kết quả đo trên tập kiểm tra tách riêng, cách kiểm soát rò rỉ dữ liệu và những giới hạn cần biết.</p>
+
+      <div class="research-status-bar">
+        <div class="research-status-main">
+          <span id="status-dot" class="loading-dot" aria-hidden="true"></span>
+          <p id="model-load-status" role="status" aria-live="polite">Đang tải số liệu xác minh từ gói mô hình tại /api/v1/model…</p>
+        </div>
+        <div class="research-status-actions">
+          <a id="jump-runtime-link" class="status-runtime-link" href="#runtime-verify" data-chapter-jump="runtime-verify" hidden>Thông số máy chủ →</a>
+          <button id="reload-model" type="button" hidden>Tải lại</button>
+        </div>
+      </div>
+    </header>
+
+    <p id="stage-banner" class="notice" hidden></p>
 
     <div id="model-content" hidden>
-      <p id="stage-banner" class="notice" hidden></p>
+      <div class="research-layout">
+        <aside class="research-rail" aria-label="Mục lục 8 chương nghiên cứu">
+          <div class="rail-header-row">
+            <p class="rail-heading">8 chương nghiên cứu</p>
+            <button id="toggle-read-all-mobile" class="rail-mode-pill" type="button" aria-pressed="false">Xem tất cả</button>
+          </div>
+          <nav aria-label="Chọn chương nghiên cứu">
+            <ul id="chapter-nav-list" class="rail-list">
+              <li><a class="rail-link is-active" href="#overview" data-chapter="overview" aria-current="true"><span class="rail-num">01</span><span class="rail-title">Tổng quan</span></a></li>
+              <li><a class="rail-link" href="#method" data-chapter="method"><span class="rail-num">02</span><span class="rail-title">Thiết kế &amp; kiểm chứng</span></a></li>
+              <li><a class="rail-link" href="#spam-filter" data-chapter="spam-filter"><span class="rail-num">03</span><span class="rail-title">Bộ lọc spam &amp; độ tin cậy</span></a></li>
+              <li><a class="rail-link" href="#product-context" data-chapter="product-context"><span class="rail-num">04</span><span class="rail-title">Vai trò mô tả sản phẩm</span></a></li>
+              <li><a class="rail-link" href="#aspect-insight" data-chapter="aspect-insight"><span class="rail-num">05</span><span class="rail-title">Trích khía cạnh &amp; bằng chứng</span></a></li>
+              <li><a class="rail-link" href="#report-impact" data-chapter="report-impact"><span class="rail-num">06</span><span class="rail-title">Tác động báo cáo &amp; MatchGate</span></a></li>
+              <li><a class="rail-link" href="#real-world-limits" data-chapter="real-world-limits"><span class="rail-num">07</span><span class="rail-title">Độ bền nhiễu &amp; giới hạn</span></a></li>
+              <li><a class="rail-link" href="#runtime-verify" data-chapter="runtime-verify"><span class="rail-num">08</span><span class="rail-title">Xác minh kỹ thuật trực tiếp</span></a></li>
+            </ul>
+          </nav>
+          <div class="rail-footer">
+            <button id="toggle-read-all" class="rail-toggle-btn" type="button" aria-pressed="false">Xem tất cả trên 1 trang</button>
+            <p class="rail-footnote">Mặc định hiển thị từng chương để đọc tập trung. Toàn bộ bảng số liệu đồng bộ trực tiếp từ <a href="#runtime-verify" data-chapter-jump="runtime-verify">/api/v1/model</a>.</p>
+          </div>
+        </aside>
 
-      <section class="model-section" aria-labelledby="sec-runtime">
-        <h2 id="sec-runtime">1. Nhận diện bundle &amp; cấu hình suy luận</h2>
-        <div id="runtime-grid" class="stat-grid"></div>
-        <div id="runtime-details" class="kv-list"></div>
-      </section>
+        <div id="research-stage" class="research-stage">
+          <!-- CHƯƠNG 01: TỔNG QUAN -->
+          <article id="overview" class="research-chapter" data-chapter-panel="overview" aria-labelledby="ch-title-overview">
+            <header class="chapter-header">
+              <p class="eyebrow">CHƯƠNG 01</p>
+              <h2 id="ch-title-overview">Tổng quan nghiên cứu</h2>
+              <p class="chapter-lead">Bốn phát hiện chính cùng giới hạn thực tế quan trọng nhất của VietTrust, trình bày ngắn gọn trước khi đi vào từng biểu đồ và kiểm định.</p>
+            </header>
 
-      <section class="model-section" aria-labelledby="sec-datasets">
-        <h2 id="sec-datasets">2. Bộ dữ liệu &amp; định nghĩa chỉ số</h2>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Bộ dữ liệu</th><th>Quy mô chia tách</th><th>Vai trò</th></tr></thead><tbody id="datasets-body"></tbody></table></div>
-        <dl id="metrics-def" class="definitions"></dl>
-      </section>
+            <section class="framing-box" aria-labelledby="framing-problem">
+              <h3 id="framing-problem">VietTrust nghiên cứu vấn đề gì?</h3>
+              <p class="prose">Trong bộ dữ liệu ViSpamReviews (19.836 bình luận sàn thương mại điện tử Việt Nam), <strong>26,4%</strong> bình luận thuộc nhóm spam, quảng cáo, nhận xét chỉ nói về giao hàng hoặc nội dung rác. Nếu tổng hợp điểm mạnh và điểm yếu sản phẩm mà không lọc trước, các bình luận nhiễu này sẽ lọt trực tiếp vào báo cáo và làm sai lệch góc nhìn của người mua.</p>
+              <p class="prose">VietTrust kiểm chứng bốn câu hỏi liên tiếp: bộ lọc spam học sâu có vượt mô hình cổ điển không, thêm mô tả sản phẩm có giúp lọc tốt hơn trên sản phẩm mới không, mô hình trích xuất khía cạnh chuyển miền ra sao, và toàn chuỗi lọc có thực sự làm sạch báo cáo sản phẩm hay không.</p>
+            </section>
 
-      <section id="sec-guard-wrap" class="model-section" aria-labelledby="sec-guard" hidden>
-        <h2 id="sec-guard">3. ReviewGuard trên ViSpamReviews Test</h2>
-        <div id="guard-stats" class="stat-grid"></div>
+            <section class="overview-findings-section" aria-labelledby="overview-findings-heading">
+              <h3 id="overview-findings-heading">Bốn phát hiện cốt lõi &amp; giới hạn cần biết</h3>
+              <ol class="overview-findings-list">
+                <li class="overview-finding-row">
+                  <div class="overview-finding-body">
+                    <p class="overview-finding-kicker">01 - Lọc spam 4 lớp &amp; hiệu chỉnh độ tin cậy</p>
+                    <p class="overview-finding-headline"><strong>77,18% Macro-F1</strong> trên 3.963 đánh giá của tập kiểm tra tách riêng (ViSpamReviews Test); giảm <strong>68,7%</strong> sai số độ tin cậy.</p>
+                    <p class="overview-finding-detail">Mô hình PhoBERT chỉ đọc đánh giá (M4) vượt mô hình SVM cổ điển mạnh nhất (M2w) +5,15 đ% (Holm p = 0,0020). Hiệu chỉnh nhiệt độ một tham số trên 1.589 mẫu Dev đưa ECE-15 từ 0,0356 xuống 0,0112 mà giữ nguyên 100% nhãn.</p>
+                  </div>
+                  <div class="overview-finding-action">
+                    <a class="chapter-jump-btn" href="#spam-filter" data-chapter-jump="spam-filter">Đọc bằng chứng →</a>
+                  </div>
+                </li>
 
-        <h3>Hiệu năng từng lớp (M4 seed 42, đã hiệu chỉnh)</h3>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Nhãn</th><th>Precision</th><th>Recall</th><th>F1</th><th>Số mẫu (Support)</th></tr></thead><tbody id="guard-per-class"></tbody></table></div>
+                <li class="overview-finding-row">
+                  <div class="overview-finding-body">
+                    <p class="overview-finding-kicker">02 - Mô tả sản phẩm có giúp lọc spam tốt hơn?</p>
+                    <p class="overview-finding-headline"><strong>Chưa đủ bằng chứng cải thiện trên sản phẩm mới</strong>; triển khai M4 gọn nhẹ theo tiêu chí khóa trước Test.</p>
+                    <p class="overview-finding-detail">Trên CV tách nhóm sản phẩm (<code>gcv3_product</code>, 2 hạt giống không chọn siêu tham số: seed 13 và 2026), chênh lệch <code>M5 − M4</code> là +0,30 đ% (95% CI [−1,08; +1,71] đ%, p = 0,673), chưa đủ bằng chứng cải thiện và cũng không chứng minh hiệu ứng bằng 0. Nhóm chốt giữ M4 trước khi mở Test theo tiêu chí 3 hạt giống (<code>D-116</code>); trên ViSpamReviews Test (seed 42), M5 đạt 75,58% so với M4 77,18% (C2: −1,60 đ%, 95% CI [−3,51; −0,00] đ%, Holm p = 0,0500, chưa đạt ý nghĩa ở α = 0,05).</p>
+                  </div>
+                  <div class="overview-finding-action">
+                    <a class="chapter-jump-btn" href="#product-context" data-chapter-jump="product-context">Đọc bằng chứng →</a>
+                  </div>
+                </li>
 
-        <h3>Ma trận nhầm lẫn 4×4 (hàng: nhãn thật · cột: dự đoán)</h3>
-        <div class="table-wrap"><table class="data-table confusion-table"><thead id="confusion-head"></thead><tbody id="confusion-body"></tbody></table></div>
+                <li class="overview-finding-row">
+                  <div class="overview-finding-body">
+                    <p class="overview-finding-kicker">03 - Lọc spam giúp ích gì cho báo cáo 30 sản phẩm?</p>
+                    <p class="overview-finding-headline">Bằng chứng nhiễm spam giảm từ <strong>13,74% xuống 4,59%</strong>; giữ nguyên Claim Recall <strong>75,29%</strong>.</p>
+                    <p class="overview-finding-detail">Trên 30 sản phẩm kiểm tra (tách nhóm sản phẩm), lọc bằng M4 out-of-fold cắt hai phần ba bằng chứng nhiễm spam (−9,15 đ%), tăng Claim Precision gộp từ 80,00% lên 84,21% và không đánh mất nhận định tham chiếu như lọc ngẫu nhiên.</p>
+                  </div>
+                  <div class="overview-finding-action">
+                    <a class="chapter-jump-btn" href="#report-impact" data-chapter-jump="report-impact">Đọc bằng chứng →</a>
+                  </div>
+                </li>
 
-        <h3>Hiệu chỉnh xác suất (Temperature Scaling trên Dev)</h3>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Trạng thái</th><th>ECE-15 (Top)</th><th>ECE-15 (q = 1 − p_NO)</th><th>Multiclass NLL</th><th>Multiclass Brier</th></tr></thead><tbody id="calibration-body"></tbody></table></div>
+                <li class="overview-finding-row overview-finding-row--limit">
+                  <div class="overview-finding-body">
+                    <p class="overview-finding-kicker">04 - Giới hạn thực tế quan trọng (đọc cùng kết quả)</p>
+                    <p class="overview-finding-headline">Tụt mạnh khi mất dấu tiếng Việt (<strong>−32,31 đ%</strong>) và giảm trên dữ liệu sàn năm 2026 (<strong>37,63%</strong> Macro-F1).</p>
+                    <p class="overview-finding-detail">Trên 178 đánh giá Tiki năm 2026 (mang tính mô tả), mức giảm chia đều giữa khác biệt người gán nhãn và dịch chuyển miền văn bản ngắn. Ngoài ra, mô hình trích khía cạnh I2 mới kiểm định định lượng trên nhóm Điện Thoại - Máy Tính.</p>
+                  </div>
+                  <div class="overview-finding-action">
+                    <a class="chapter-jump-btn" href="#real-world-limits" data-chapter-jump="real-world-limits">Xem giới hạn →</a>
+                  </div>
+                </li>
+              </ol>
+            </section>
 
-        <h3>So sánh các mô hình, kiểm định C1/C2 &amp; độ ổn định 3 seed</h3>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình</th><th>Vai trò</th><th>Macro-F1</th><th>Accuracy</th><th>Số dòng</th></tr></thead><tbody id="comparators-body"></tbody></table></div>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>So sánh</th><th>Chênh lệch Macro-F1</th><th>CI 95%</th><th>p-value</th><th>Holm p</th><th>Kết luận</th></tr></thead><tbody id="comparisons-body"></tbody></table></div>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình (3 seed)</th><th>Trung bình Macro-F1</th><th>Độ lệch chuẩn (SD)</th><th>Min – Max</th></tr></thead><tbody id="seeds-body"></tbody></table></div>
+            <div class="reading-guide-bar">
+              <p class="reading-guide-text">Bạn có thể đọc tuần tự từ Chương 02 để xem cách chống rò rỉ dữ liệu, hoặc bấm thẳng vào một phát hiện bên trên.</p>
+              <a class="btn-secondary" href="#runtime-verify" data-chapter-jump="runtime-verify">Kiểm tra máy chủ trực tiếp</a>
+            </div>
+          </article>
 
-        <h3>So sánh tham khảo với bài báo gốc</h3>
-        <p id="paper-summary"></p>
-        <p id="paper-note" class="hint"></p>
+          <!-- CHƯƠNG 02: THIẾT KẾ & KIỂM CHỨNG -->
+          <article id="method" class="research-chapter" data-chapter-panel="method" aria-labelledby="ch-title-method" hidden>
+            <header class="chapter-header">
+              <p class="eyebrow">CHƯƠNG 02</p>
+              <h2 id="ch-title-method">Thiết kế &amp; kiểm chứng thực nghiệm</h2>
+              <p class="chapter-lead">Cách tổ chức dữ liệu, tách cụm sản phẩm và khóa thiết kế để mọi con số báo cáo đều phản ánh khả năng tổng quát hóa thực tế.</p>
+            </header>
 
-        <h3>Độ vững trước nhiễu văn bản (E05, M4 seed 42)</h3>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Phép nhiễu</th><th>Chỉ số</th><th>Gốc</th><th>Sau nhiễu</th><th>Chênh lệch</th><th>Số dòng</th></tr></thead><tbody id="robustness-body"></tbody></table></div>
+            <section class="finding-block" aria-labelledby="q-method">
+              <p class="finding-question-label">Câu hỏi phương pháp</p>
+              <h3 id="q-method" class="finding-question">Nghiên cứu được thiết kế và kiểm chứng như thế nào để tránh rò rỉ dữ liệu?</h3>
 
-        <h3>Dịch chuyển miền thực tế &amp; người gán nhãn (RQ3c · chỉ mô tả)</h3>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Tập đánh giá</th><th>Macro-F1</th><th>Chênh lệch tham chiếu</th><th>Số mẫu</th></tr></thead><tbody id="rq3c-body"></tbody></table></div>
-        <p id="rq3c-note" class="hint"></p>
-      </section>
+              <p class="chapter-takeaway"><strong>Nguyên tắc cốt lõi:</strong> VietTrust tách cứng ba giai đoạn huấn luyện, hiệu chỉnh xác suất và kiểm tra niêm phong. Mọi quyết định chọn mô hình (bao gồm chọn M4 thay vì M5) được khóa hoàn toàn trên tập Train trước khi chạm tới Dev (1.589 dòng) hay mở khóa tập kiểm tra duy nhất một lần (3.963 dòng).</p>
 
-      <section id="sec-insight-wrap" class="model-section" aria-labelledby="sec-insight" hidden>
-        <h2 id="sec-insight">4. ReviewInsight trên UIT-ViSD4SA &amp; VietTrust-Eval</h2>
-        <h3>UIT-ViSD4SA Test (miền smartphone)</h3>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình</th><th>Số review</th><th>Pair Micro-F1</th><th>Pair Macro-F1</th><th>Aspect Micro-F1</th><th>Aspect Macro-F1</th></tr></thead><tbody id="insight-uit-body"></tbody></table></div>
-        <div id="insight-eval-primary" hidden>
-          <h3>VietTrust-Eval Test · Review có nhãn gốc NO-SPAM (kết quả chính của RQ4)</h3>
-          <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình</th><th>Số review</th><th>Pair Micro-F1</th><th>Pair Macro-F1</th><th>Aspect Micro-F1</th><th>Aspect Macro-F1</th></tr></thead><tbody id="insight-eval-primary-body"></tbody></table></div>
+              <div id="method-protocol-diagram" class="figure-frame"></div>
+
+              <div class="finding-prose">
+                <p>Một rủi ro lớn của dữ liệu đánh giá sàn thương mại điện tử là <strong>trùng lặp sản phẩm giữa các tập chia</strong>: trong ViSpamReviews, tới <strong>99,3%</strong> dòng của tập kiểm tra (3.935/3.963) thuộc về các sản phẩm đã xuất hiện trong tập huấn luyện. Nếu chỉ đánh giá bằng kiểm định chéo theo từng dòng, mô hình có thể ghi nhớ đặc trưng sản phẩm quen thuộc thay vì học bản chất nội dung spam.</p>
+                <p>Để kiểm soát hiện tượng này, nhóm gộp 1.684 sản phẩm trong tập Train thành <strong>1.637 cụm sản phẩm dùng chung mô tả</strong>, buộc toàn bộ đánh giá của cùng một cụm nằm gọn trong một tập con khi kiểm định theo nhóm sản phẩm, đồng thời dùng phương pháp dự đoán out-of-fold theo nhóm sản phẩm cho thí nghiệm báo cáo 30 sản phẩm.</p>
+              </div>
+
+              <div class="context-limits-box">
+                <p class="context-limits-title">Vai trò bốn thành phần trong kiến trúc VietTrust</p>
+                <div class="model-glossary-grid" role="region" aria-label="Bốn thành phần chính của VietTrust">
+                  <div class="glossary-card glossary-card--deployed">
+                    <div class="glossary-head">
+                      <span class="glossary-title">Bộ lọc spam chỉ đọc đánh giá</span>
+                      <span class="tag tag-ok">M4 - Đang triển khai</span>
+                    </div>
+                    <p class="glossary-desc">PhoBERT-base (hiệu chỉnh nhiệt độ T = 1,212031). Phân loại 4 nhãn trên văn bản đánh giá gốc đã chuẩn hóa; được chọn trước khi mở tập kiểm tra.</p>
+                  </div>
+
+                  <div class="glossary-card glossary-card--research">
+                    <div class="glossary-head">
+                      <span class="glossary-title">Bộ lọc kèm mô tả sản phẩm</span>
+                      <span class="tag tag-context">M5 - Đối chứng nghiên cứu</span>
+                    </div>
+                    <p class="glossary-desc">PhoBERT-base ghép vector mô tả sản phẩm đóng băng (L = 254, K = 4). Không triển khai vì không đạt tiêu chí thăng hạng 3 hạt giống khóa trước Test (D-116).</p>
+                  </div>
+
+                  <div class="glossary-card glossary-card--deployed">
+                    <div class="glossary-head">
+                      <span class="glossary-title">Trích xuất khía cạnh &amp; sắc thái</span>
+                      <span class="tag tag-ok">I2 - Đang triển khai</span>
+                    </div>
+                    <p class="glossary-desc">PhoBERT-base đa nhãn trên 30 cặp khía cạnh và sắc thái (ngưỡng 0,50), huấn luyện trên UIT-ViSD4SA và gắn câu bằng chứng gốc.</p>
+                  </div>
+
+                  <div class="glossary-card glossary-card--advisory">
+                    <div class="glossary-head">
+                      <span class="glossary-title">Kiểm tra khớp loại sản phẩm</span>
+                      <span class="tag tag-service">MatchGate - Chỉ gắn cờ</span>
+                    </div>
+                    <p class="glossary-desc">Quy tắc tất định chạy ở chế độ <code>display_only</code>: chỉ hiển thị cảnh báo tham khảo khi đánh giá có dấu hiệu nhắc tới loại sản phẩm khác, không tự xóa và không đổi nhãn spam.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="method-data-block" aria-labelledby="method-datasets-heading">
+              <h3 id="method-datasets-heading">Quy mô các bộ dữ liệu kiểm định</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Bộ dữ liệu</th>
+                      <th>Quy mô chia tách</th>
+                      <th>Vai trò nghiên cứu</th>
+                    </tr>
+                  </thead>
+                  <tbody id="datasets-body"></tbody>
+                </table>
+              </div>
+
+              <h3>Định nghĩa các chỉ số đánh giá chính</h3>
+              <dl id="metrics-def" class="definitions-grid"></dl>
+            </section>
+
+            <details class="research-details">
+              <summary>Bằng chứng quy chuẩn: khóa thiết kế, mã mốc và kiểm định thống kê</summary>
+              <div class="details-body">
+                <ul class="provenance-bullet-list">
+                  <li><strong>Hai mốc khóa trước khi mở tập kiểm tra:</strong> khóa luật và ReviewInsight (tag <code>insight-freeze</code>), khóa kiến trúc và lựa chọn M4 thay vì M5 (tag <code>design-freeze</code>, quyết định <code>D-116</code>).</li>
+                  <li><strong>Kiểm định thống kê trên tập kiểm tra (sự kiện G4 niêm phong):</strong> kiểm định ghép cặp bootstrap theo <strong>1.484 cụm sản phẩm</strong> với 2.000 lần lấy mẫu lại, hiệu chỉnh đa kiểm định Holm-Bonferroni; hạt giống triển khai cố định là <code>seed 42</code>.</li>
+                  <li><strong>Kiểm soát không rò rỉ cho báo cáo đầu cuối:</strong> VietTrust-Eval được trích từ tập Train của ViSpamReviews nhưng dự đoán của bộ lọc spam được tạo bằng mô hình out-of-fold tách hoàn toàn theo nhóm sản phẩm (<code>N17</code>).</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- CHƯƠNG 03: BỘ LỌC SPAM & ĐỘ TIN CẬY -->
+          <article id="spam-filter" class="research-chapter" data-chapter-panel="spam-filter" aria-labelledby="ch-title-spam-filter" hidden>
+            <header class="chapter-header">
+              <p class="eyebrow">CHƯƠNG 03</p>
+              <h2 id="ch-title-spam-filter">Bộ lọc spam &amp; độ tin cậy xác suất</h2>
+              <p class="chapter-lead">Đánh giá năng lực phân loại 4 nhãn của M4 so với các mô hình cổ điển và kiểm tra mức độ trung thực của xác suất hiển thị cho người dùng.</p>
+            </header>
+
+            <!-- FINDING 3A -->
+            <section class="finding-block" aria-labelledby="q-guard-f1">
+              <p class="finding-question-label">Phát hiện 3A - Hiệu quả phân loại 4 lớp</p>
+              <h3 id="q-guard-f1" class="finding-question">Bộ lọc spam học sâu có vượt các mô hình cổ điển không?</h3>
+
+              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> Mô hình triển khai <strong>M4</strong> đạt Macro-F1 <strong>77,18%</strong> (Accuracy 90,99%) trên 3.963 đánh giá của tập kiểm tra tách riêng (ViSpamReviews Test, 1.484 cụm sản phẩm), vượt mô hình SVM cổ điển mạnh nhất (<code>M2w</code>: 72,03%) <strong>+5,15 đ%</strong> (95% CI [+2,22; +8,03] đ%, Holm p = 0,0020). Độ ổn định qua 3 hạt giống ngẫu nhiên đạt <strong>77,07% ± 0,36%</strong>.</p>
+
+              <div id="guard-stats" class="ledger-strip" role="region" aria-label="Bốn chỉ số tóm tắt ReviewGuard M4"></div>
+
+              <div id="guard-leaderboard-chart" class="figure-frame"></div>
+
+              <div class="finding-prose">
+                <p>Lợi thế rõ nhất của PhoBERT M4 so với SVM cân bằng nằm ở khả năng phân biệt hai nhóm dễ gây nhiễu là <code>SPAM-2</code> (chỉ nói về shop và giao hàng, F1 đạt 64,14% so với 54,99% ở M2w) và <code>SPAM-3</code> (nội dung rác, F1 đạt 89,22% so với 81,92%). So với hai mô hình nền tiếng Việt khác cùng quy trình, M4 nhỉnh hơn BamiBERT (76,53%) và vượt rõ ViSoBERT (73,37%) trên văn bản gốc có dấu.</p>
+              </div>
+
+              <div class="context-limits-box">
+                <p class="context-limits-title">Bối cảnh thực nghiệm &amp; giới hạn kết luận</p>
+                <p class="context-limits-text">Đánh giá một lần duy nhất trên 3.963 mẫu ViSpamReviews Test (1.484 cụm sản phẩm, seed 42). Lớp <strong>SPAM-1</strong> (quảng cáo/sao chép) chỉ có <strong>54/3.963</strong> mẫu nên độ biến động rộng; cặp nhầm lẫn lớn nhất nằm giữa ranh giới <strong>SPAM-2 và NO-SPAM</strong> (117 mẫu SPAM-2 bị dự đoán NO-SPAM và 70 mẫu theo chiều ngược lại).</p>
+              </div>
+
+              <details class="research-details">
+                <summary>Xem bảng hiệu năng từng lớp &amp; Ma trận nhầm lẫn 4×4 (n = 3.963)</summary>
+                <div class="details-body">
+                  <p class="details-subhead">Hiệu năng chi tiết từng nhãn của M4 đã hiệu chỉnh</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Nhãn</th>
+                          <th>Precision</th>
+                          <th>Recall</th>
+                          <th>F1</th>
+                          <th>Số mẫu</th>
+                        </tr>
+                      </thead>
+                      <tbody id="guard-per-class"></tbody>
+                    </table>
+                  </div>
+
+                  <p class="details-subhead">Ma trận nhầm lẫn 4×4 (hàng: nhãn chuẩn, cột: dự đoán M4)</p>
+                  <div class="table-wrap">
+                    <table class="data-table confusion-table">
+                      <thead id="confusion-head"></thead>
+                      <tbody id="confusion-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+
+              <details class="research-details">
+                <summary>Xem bảng xếp hạng đầy đủ, kiểm định ghép cặp &amp; độ ổn định 3 hạt giống</summary>
+                <div class="details-body">
+                  <p class="details-subhead">Bảng xếp hạng trên tập kiểm tra tách riêng (ViSpamReviews Test, seed 42)</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Mô hình</th>
+                          <th>Vai trò</th>
+                          <th>Macro-F1</th>
+                          <th>Accuracy</th>
+                          <th>Số dòng</th>
+                        </tr>
+                      </thead>
+                      <tbody id="comparators-body"></tbody>
+                    </table>
+                  </div>
+
+                  <p class="details-subhead">Kiểm định ghép cặp bootstrap theo cụm sản phẩm</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>So sánh</th>
+                          <th>Chênh lệch Macro-F1</th>
+                          <th>Khoảng tin cậy 95%</th>
+                          <th>p-value</th>
+                          <th>Holm p</th>
+                          <th>Kết luận</th>
+                        </tr>
+                      </thead>
+                      <tbody id="comparisons-body"></tbody>
+                    </table>
+                  </div>
+
+                  <p class="details-subhead">Độ ổn định qua 3 hạt giống ngẫu nhiên</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Mô hình (3 hạt giống)</th>
+                          <th>Trung bình Macro-F1</th>
+                          <th>Độ lệch chuẩn (SD)</th>
+                          <th>Nhỏ nhất - Lớn nhất</th>
+                        </tr>
+                      </thead>
+                      <tbody id="seeds-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+
+              <details class="research-details">
+                <summary>Đối chiếu tham khảo với nghiên cứu gốc ViSpamReviews (2022 &amp; 2024)</summary>
+                <div class="details-body">
+                  <p id="paper-summary"></p>
+                  <p id="paper-note" class="hint"></p>
+                </div>
+              </details>
+            </section>
+
+            <!-- FINDING 3B -->
+            <section class="finding-block finding-block--separated" aria-labelledby="q-guard-cal">
+              <p class="finding-question-label">Phát hiện 3B - Hiệu chỉnh xác suất</p>
+              <h3 id="q-guard-cal" class="finding-question">Xác suất phần trăm hiển thị cho người dùng có sát với thực tế không?</h3>
+
+              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> Khớp duy nhất một tham số nhiệt độ <strong>T = 1,212031</strong> trên 1.589 mẫu Dev giúp giảm <strong>68,7%</strong> sai số độ tin cậy ECE-15 trên tập kiểm tra (0,0356 → 0,0112; Multiclass NLL giảm từ 0,2845 xuống 0,2739) và giữ nguyên <strong>100%</strong> nhãn dự đoán.</p>
+
+              <div id="guard-calibration-chart" class="figure-frame"></div>
+
+              <div class="finding-prose">
+                <p>Trước khi hiệu chỉnh, mô hình học sâu có xu hướng quá tự tin (đường màu cam nằm dưới đường chéo lý tưởng). Phép chia logit cho nhiệt độ T làm dịu các xác suất cực đoan nhưng bảo toàn thứ tự bốn lớp, nhờ đó đường độ tin cậy sau hiệu chỉnh (màu xanh rừng) bám sát đường lý tưởng trên cả tập kiểm tra chưa từng nhìn thấy.</p>
+              </div>
+
+              <div class="context-limits-box">
+                <p class="context-limits-title">Bối cảnh thực nghiệm &amp; giới hạn kết luận</p>
+                <p class="context-limits-text">Nhiệt độ <code>T</code> được khớp một lần trên ViSpamReviews Dev (n = 1.589) rồi áp cố định lên Test (n = 3.963). Hiệu chỉnh này đảm bảo xác suất sát thực tế trong miền dữ liệu kiểm định, nhưng không ngăn sai số tự tin quá mức nếu văn bản đầu vào dịch chuyển mạnh sang miền khác (xem Chương 07).</p>
+              </div>
+
+              <details class="research-details">
+                <summary>Xem bảng thông số hiệu chỉnh đầy đủ (ECE-15, Multiclass NLL, Brier)</summary>
+                <div class="details-body">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Trạng thái</th>
+                          <th>ECE-15 (Top)</th>
+                          <th>ECE-15 (P(spam))</th>
+                          <th>Multiclass NLL</th>
+                          <th>Multiclass Brier</th>
+                        </tr>
+                      </thead>
+                      <tbody id="calibration-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </section>
+          </article>
+
+          <!-- CHƯƠNG 04: VAI TRÒ MÔ TẢ SẢN PHẨM (RQ1) -->
+          <article id="product-context" class="research-chapter" data-chapter-panel="product-context" aria-labelledby="ch-title-product-context" hidden>
+            <header class="chapter-header">
+              <p class="eyebrow">CHƯƠNG 04</p>
+              <h2 id="ch-title-product-context">Vai trò mô tả sản phẩm (Ngữ cảnh &amp; Tổng quát hóa)</h2>
+              <p class="chapter-lead">Câu hỏi nghiên cứu trọng tâm của dự án: liệu việc cung cấp thêm mô tả và danh mục sản phẩm có đủ bằng chứng giúp bộ lọc spam tổng quát hóa tốt hơn sang sản phẩm mới hay không.</p>
+            </header>
+
+            <section class="finding-block" aria-labelledby="q-rq1">
+              <p class="finding-question-label">Câu hỏi nghiên cứu trọng tâm</p>
+              <h3 id="q-rq1" class="finding-question">Đưa thêm mô tả và danh mục sản phẩm (M5) có thực sự giúp lọc spam tốt hơn trên sản phẩm mới không?</h3>
+
+              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> <strong>Chưa đủ bằng chứng thống kê cho thấy M5 cải thiện trên sản phẩm chưa xuất hiện khi huấn luyện, nhưng cũng không đủ bằng chứng khẳng định hiệu ứng thực bằng 0.</strong> Trong giao thức kiểm định RQ1 bằng bootstrap ghép cặp theo cụm sản phẩm (<code>n = 2.000</code>, <code>seed = 2026</code>, trung bình xác suất qua 2 hạt giống không chọn siêu tham số <code>{13, 2026}</code>), <code>M5 − M4</code> đạt mức tăng dương trên CV theo dòng (<code>cv3_row</code>: <strong>+1,26 đ%</strong>, 95% CI [+0,48; +2,01] đ%, p = 0,002), còn trên CV tách nhóm sản phẩm (<code>gcv3_product</code>) đạt <strong>+0,30 đ%</strong> (95% CI [−1,08; +1,71] đ%, p = 0,673). Chênh lệch giữa hai mức tăng (<code>Row − Group</code>) là <strong>+0,96 đ%</strong> (95% CI [−0,54; +2,45] đ%, p = 0,200), nên chưa được xác lập về mặt thống kê. Nhóm đã chốt triển khai <strong>M4</strong> trước khi mở khóa tập Test theo tiêu chí thăng hạng đăng ký trước trên 3 hạt giống <code>{42, 13, 2026}</code> (<code>D-116</code>); trên ViSpamReviews Test (seed 42, <code>C2</code>), M5 đạt 75,58% so với M4 77,18% (<code>M5 − M4 = −1,60 đ%</code>, 95% CI [−3,51; −0,00] đ%, Holm p = 0,0500, chưa đạt ý nghĩa ở ngưỡng α = 0,05).</p>
+
+              <div id="rq1-forest-chart" class="figure-frame"></div>
+
+              <div class="finding-prose">
+                <p><strong>Đọc đúng kết quả giữa CV theo dòng và CV tách nhóm sản phẩm:</strong> Trong ViSpamReviews, <strong>99,3%</strong> dòng của tập Test (3.935/3.963) thuộc về các sản phẩm đã xuất hiện trong tập Train. Trên <code>cv3_row</code> (2 hạt giống <code>{13, 2026}</code>), M5 cao hơn M4 (+1,26 đ%, 95% CI [+0,48; +2,01] đ%, p = 0,002) và cao hơn đối chứng <code>M5</code> dùng mô tả bị xáo trong cùng danh mục (<code>M5 (mô tả thật) − M5 (mô tả xáo) = +0,92 đ%</code>, 95% CI [+0,09; +1,70] đ%, p = 0,035). Tuy nhiên, do sản phẩm lặp lại giữa các tập con, CV theo dòng không thể tách bạch hoàn toàn tín hiệu ngữ cảnh có khả năng tổng quát hóa khỏi lợi thế gắn với sản phẩm quen. Khi tách hoàn toàn theo 1.637 nhóm sản phẩm (<code>gcv3_product</code>), ước lượng <code>M5 − M4</code> là +0,30 đ% với khoảng tin cậy 95% rộng ([−1,08; +1,71] đ%, p = 0,673): dữ liệu chưa đủ chứng minh lợi ích trên sản phẩm mới, nhưng cũng không chứng minh lợi ích đó bằng 0 hay kết luận chắc chắn rằng M5 chỉ ghi nhớ sản phẩm. Quan trọng hơn, chênh lệch trực tiếp giữa hai mức tăng (<code>Row − Group = +0,96 đ%</code>, 95% CI [−0,54; +2,45] đ%, p = 0,200) chưa đạt ý nghĩa thống kê, nên không được suy diễn rằng lợi thế chắc chắn biến mất khi gặp sản phẩm mới chỉ vì một khoảng tin cậy loại trừ 0 còn khoảng kia chứa 0.</p>
+                <p><strong>Phạm vi diễn giải của phép thử hoán đổi ngữ cảnh (N16):</strong> Trên <strong>10.507</strong> dòng gold <code>NO-SPAM</code> của tập Train, khi dùng mô hình <code>M5</code> (<code>gcv3_product</code>, seed 42, chưa hiệu chỉnh nhiệt độ) và thay mô tả cùng danh mục bằng một sản phẩm ngẫu nhiên khác danh mục và khác nhóm sản phẩm, trạng thái quyết định (<code>decision_state</code>) thay đổi ở <strong>60/10.507 (0,571%)</strong> dòng. Kết quả chẩn đoán này chỉ phản ánh độ nhạy thấp của <code>decision_state</code> dưới đúng phép hoán đổi đó trên nhóm <code>NO-SPAM</code>, không phải thước đo độ chính xác và không chứng minh mô hình hoàn toàn bỏ qua ngữ cảnh sản phẩm.</p>
+                <p><strong>Tách biệt kiểm định suy luận RQ1 và quy tắc triển khai M4 (D-116):</strong> Biểu đồ trên dùng bộ 2 hạt giống <code>{13, 2026}</code> để loại trừ thiên lệch chọn tốc độ học trên seed 42. Trong khi đó, quyết định triển khai <strong>M4</strong> thay vì <strong>M5</strong> được chốt trước khi mở khóa tập Dev và Test bằng tiêu chí kỹ thuật đăng ký trước trên trung bình 3 hạt giống <code>{42, 13, 2026}</code> (ML_SPEC §7.4): yêu cầu M5 tăng đồng thời ≥ +1,00 đ% Macro-F1 ở cả <code>cv3_row</code> lẫn <code>gcv3_product</code> và không giảm quá 3,00 đ% ở <code>SPAM-1</code> hoặc <code>SPAM-2</code>. Thực tế, M5 chỉ đạt <strong>+0,38 đ%</strong> trên <code>cv3_row</code> và <strong>−0,93 đ%</strong> trên <code>gcv3_product</code> (riêng <code>SPAM-2</code> giảm <strong>−3,31 đ%</strong>), nên không đạt ngưỡng thăng hạng.</p>
+              </div>
+
+              <div class="context-limits-box">
+                <p class="context-limits-title">Bối cảnh thực nghiệm &amp; giới hạn kết luận</p>
+                <p class="context-limits-text">Các kết quả trên gắn với kiến trúc bộ mã hóa mô tả đóng băng <code>M5</code> (vector cửa sổ lưu sẵn <code>L = 254</code>, <code>K = 4</code>, 135,7 triệu tham số huấn luyện) trên tập ViSpamReviews. Việc chưa xác lập lợi ích thống kê trên <code>gcv3_product</code> và không đạt ngưỡng thăng hạng <code>D-116</code> không loại trừ khả năng các kiến trúc ghép sâu đồng huấn luyện hai nhánh có thể khai thác ngữ cảnh tốt hơn khi có ngân sách GPU và dữ liệu đa sản phẩm lớn hơn.</p>
+              </div>
+
+              <details class="research-details">
+                <summary>Xem bảng kiểm định chéo 3 hạt giống (D-116) &amp; 3 đối chứng cắt thành phần (N16)</summary>
+                <div class="details-body">
+                  <p class="details-subhead">Tiêu chí thăng hạng trước Test (D-116): trung bình 3 hạt giống {42, 13, 2026} (khác với bootstrap 2 hạt giống {13, 2026} ở biểu đồ trên)</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Giao thức chia tách</th>
+                          <th>M4 (chỉ đọc đánh giá)</th>
+                          <th>M5 (kèm mô tả SP)</th>
+                          <th>Chênh lệch Macro-F1</th>
+                          <th>Biến động SPAM-2 F1</th>
+                          <th>Đạt ngưỡng thăng hạng?</th>
+                        </tr>
+                      </thead>
+                      <tbody id="rq1-cv-body"></tbody>
+                    </table>
+                  </div>
+
+                  <p class="details-subhead">Đối chứng cắt thành phần ngữ cảnh N16 (CV theo dòng <code>cv3_row</code>, seed 42)</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Cấu hình thử nghiệm</th>
+                          <th>Thành phần đầu vào</th>
+                          <th>Macro-F1 (Train CV)</th>
+                        </tr>
+                      </thead>
+                      <tbody id="rq1-ablation-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </section>
+          </article>
+
+          <!-- CHƯƠNG 05: TRÍCH KHÍA CẠNH & BẰNG CHỨNG (RQ4) -->
+          <article id="aspect-insight" class="research-chapter" data-chapter-panel="aspect-insight" aria-labelledby="ch-title-aspect-insight" hidden>
+            <header class="chapter-header">
+              <p class="eyebrow">CHƯƠNG 05</p>
+              <h2 id="ch-title-aspect-insight">Trích xuất khía cạnh &amp; bằng chứng</h2>
+              <p class="chapter-lead">Kiểm định khả năng nhận diện 30 cặp khía cạnh và sắc thái của mô hình ReviewInsight khi chuyển từ đánh giá điện thoại sang bình luận sàn thương mại điện tử.</p>
+            </header>
+
+            <section class="finding-block" aria-labelledby="q-insight">
+              <p class="finding-question-label">Câu hỏi nghiên cứu</p>
+              <h3 id="q-insight" class="finding-question">Mô hình trích xuất khía cạnh học từ đánh giá điện thoại hoạt động ra sao trên bình luận sàn thương mại điện tử?</h3>
+
+              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> Mô hình PhoBERT đa nhãn <strong>I2</strong> đạt Pair Micro-F1 <strong>84,11%</strong> trên tập điện thoại (UIT-ViSD4SA Test, 2.225 câu) và <strong>65,78%</strong> trên nhóm đánh giá bình thường sàn thương mại điện tử (VietTrust-Eval, 214 câu), vượt xa TF-IDF (52,90%) và bộ từ điển (37,51%). Precision giữ vững ở mức <strong>78,41%</strong> khi chuyển miền, và tỷ lệ trích trúng mệnh đề gốc đạt <strong>90,43%</strong> (312/345 cặp).</p>
+
+              <div id="insight-shift-strip" class="ledger-strip ledger-strip--three" role="region" aria-label="Tóm tắt chuyển miền của I2"></div>
+
+              <div id="insight-domain-chart" class="figure-frame"></div>
+
+              <div class="finding-prose">
+                <p>Điểm đáng chú ý khi chuyển miền không nằm ở việc mô hình đoán bừa khía cạnh, mà ở việc <strong>bỏ sót khía cạnh diễn đạt theo văn phong ngắn của sàn thương mại điện tử</strong>: Precision chỉ giảm nhẹ (từ 86,75% xuống 78,41%), trong khi Recall giảm từ 81,62% xuống 56,65%. Những khía cạnh phổ thông như Dịch vụ và phụ kiện (<code>SER&amp;ACC</code>: 85,60%), Thiết kế (<code>DESIGN</code>: 79,77%) và Giá cả (<code>PRICE</code>: 75,00%) vẫn giữ độ ổn định tốt, còn các nhóm kỹ thuật như Tính năng (<code>FEATURES</code>) và Hiệu năng (<code>PERFORMANCE</code>) giảm sâu nhất.</p>
+              </div>
+
+              <div class="context-limits-box">
+                <p class="context-limits-title">Bối cảnh thực nghiệm &amp; giới hạn kết luận</p>
+                <p class="context-limits-text">Mô hình <code>I2</code> (ngưỡng 0,50, seed 42) mới được kiểm định định lượng trên nhóm sản phẩm <strong>Điện Thoại - Máy Tính</strong> (2.225 câu UIT-ViSD4SA Test và 214 câu gold NO-SPAM trong VietTrust-Eval). Khi áp dụng sang ngành hàng hoàn toàn khác (thời trang, gia dụng, mỹ phẩm), độ phủ của 10 nhóm khía cạnh điện thoại sẽ hạn chế hơn.</p>
+              </div>
+
+              <details class="research-details">
+                <summary>Xem bảng chi tiết UIT-ViSD4SA Test &amp; VietTrust-Eval (I0, I1, I2)</summary>
+                <div class="details-body">
+                  <p class="details-subhead">Tập kiểm tra điện thoại (UIT-ViSD4SA Test)</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Mô hình</th>
+                          <th>Số đánh giá</th>
+                          <th>Pair Micro-F1</th>
+                          <th>Pair Macro-F1</th>
+                          <th>Aspect Micro-F1</th>
+                          <th>Aspect Macro-F1</th>
+                        </tr>
+                      </thead>
+                      <tbody id="insight-uit-body"></tbody>
+                    </table>
+                  </div>
+
+                  <div id="insight-eval-primary" hidden>
+                    <p class="details-subhead">Tập kiểm tra sàn thương mại điện tử: Nhóm đánh giá bình thường (kết quả chính)</p>
+                    <div class="table-wrap">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th>Mô hình</th>
+                            <th>Số đánh giá</th>
+                            <th>Pair Micro-F1</th>
+                            <th>Pair Macro-F1</th>
+                            <th>Aspect Micro-F1</th>
+                            <th>Aspect Macro-F1</th>
+                          </tr>
+                        </thead>
+                        <tbody id="insight-eval-primary-body"></tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <p class="details-subhead">Tập kiểm tra sàn thương mại điện tử: Toàn bộ đánh giá (302 dòng)</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Mô hình</th>
+                          <th>Số đánh giá</th>
+                          <th>Pair Micro-F1</th>
+                          <th>Pair Macro-F1</th>
+                          <th>Aspect Micro-F1</th>
+                          <th>Aspect Macro-F1</th>
+                        </tr>
+                      </thead>
+                      <tbody id="insight-eval-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </section>
+          </article>
+
+          <!-- CHƯƠNG 06: TÁC ĐỘNG BÁO CÁO & MATCHGATE (RQ5a + RQ5b) -->
+          <article id="report-impact" class="research-chapter" data-chapter-panel="report-impact" aria-labelledby="ch-title-report-impact" hidden>
+            <header class="chapter-header">
+              <p class="eyebrow">CHƯƠNG 06</p>
+              <h2 id="ch-title-report-impact">Tác động báo cáo sản phẩm &amp; MatchGate</h2>
+              <p class="chapter-lead">Đo hiệu quả thực tế của việc lọc spam trên báo cáo tổng hợp 30 sản phẩm kiểm tra (tách nhóm sản phẩm) và lý giải cơ chế gắn cờ tham khảo của MatchGate.</p>
+            </header>
+
+            <!-- SUB-FINDING 6A: E2E -->
+            <section id="sub-e2e" class="finding-block" aria-labelledby="q-e2e">
+              <p class="finding-question-label">Phát hiện 6A - Tác động lên báo cáo 30 sản phẩm</p>
+              <h3 id="q-e2e" class="finding-question">Lọc spam trước khi tổng hợp có giúp báo cáo sản phẩm sạch và chính xác hơn không?</h3>
+
+              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> So với không lọc (<code>P0</code>), lọc bằng M4 out-of-fold theo nhóm sản phẩm (<code>P1</code>) cắt giảm hai phần ba tỷ lệ bằng chứng nhiễm spam (<strong>13,74% → 4,59%</strong>, chênh <strong>−9,15 đ%</strong>, 95% CI [−15,02; −4,84] đ%), tăng Claim Precision gộp từ <strong>80,00% lên 84,21%</strong> (Precision ghép cặp 29 sản phẩm +2,16 đ%, 95% CI [0,00; +5,82] đ%) và giữ nguyên <strong>Claim Recall ở 75,29%</strong>. Lọc ngẫu nhiên cùng tỷ lệ giữ đánh giá (75,50%) vẫn nhiễm 10,46% spam và làm tụt Claim Recall xuống 65,18%.</p>
+
+              <div id="e2e-primary-chart" class="figure-frame"></div>
+
+              <div class="finding-prose">
+                <p>Điểm mấu chốt nằm ở sự khác biệt giữa <strong>tỷ lệ giữ đánh giá</strong> (coverage: 75,50% số đánh giá đi vào báo cáo) và <strong>Claim Recall</strong> (tỷ lệ nhận định tham chiếu của sản phẩm được giữ lại: 75,29%). Dù loại bỏ gần một phần tư số bình luận, bộ lọc M4 loại đúng phần nhiễu nên giữ nguyên 100% số nhận định đúng so với không lọc; ngược lại, lọc ngẫu nhiên cùng tỷ lệ làm rơi mất hơn 10 điểm phần trăm Claim Recall.</p>
+                <p>Phân tích lỗi bổ sung cho thấy trong 12 nhận định chưa được hỗ trợ ở <code>P1</code>, có tới <strong>9/12</strong> xuất phát riêng từ sai sót khía cạnh của <code>I2</code> chứ không phải bộ lọc spam; và <strong>0/21</strong> nhận định bị bỏ lỡ là do lọc quá tay của ReviewGuard.</p>
+              </div>
+
+              <div class="context-limits-box">
+                <p class="context-limits-title">Bối cảnh thực nghiệm &amp; giới hạn kết luận</p>
+                <p class="context-limits-text">Đánh giá trên 30 sản phẩm kiểm tra (302 bình luận, ngưỡng tổng hợp <code>m_min = 2</code>) với dự đoán M4 out-of-fold không rò rỉ sản phẩm. Do cỡ mẫu là 30 sản phẩm, giao thức C4 chỉ báo cáo ước lượng điểm và khoảng tin cậy bootstrap 95% theo cụm sản phẩm, không thực hiện kiểm định giả thuyết nhị phân.</p>
+              </div>
+
+              <details class="research-details">
+                <summary>Xem khoảng tin cậy bootstrap 95% (C4) &amp; bảng đầy đủ các chiến lược lọc</summary>
+                <div class="details-body">
+                  <p id="e2e-note" class="hint"></p>
+                  <ul id="e2e-paired" class="c4-interval-list"></ul>
+
+                  <p class="details-subhead">So sánh chi tiết các chiến lược lọc trên 30 sản phẩm</p>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Chiến lược lọc</th>
+                          <th>Claim Precision</th>
+                          <th>Claim Recall</th>
+                          <th>Claim F1</th>
+                          <th>Nhiễm spam</th>
+                          <th>Hỗ trợ bằng chứng</th>
+                          <th>Tỷ lệ giữ mẫu</th>
+                          <th>Nhận định hiển thị</th>
+                        </tr>
+                      </thead>
+                      <tbody id="e2e-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <!-- SUB-FINDING 6B: MATCHGATE -->
+            <section id="sub-matchgate" class="finding-block finding-block--separated" aria-labelledby="q-matchgate">
+              <p class="finding-question-label">Phát hiện 6B - Kiểm tra khớp loại sản phẩm (MatchGate)</p>
+              <h3 id="q-matchgate" class="finding-question">MatchGate phát hiện đánh giá nhầm sản phẩm tốt tới đâu và vì sao chỉ gắn cờ tham khảo?</h3>
+
+              <p id="matchgate-mode" class="callout-context"></p>
+
+              <div class="finding-prose">
+                <p>Trên 302 đánh giá tự nhiên, tỷ lệ báo nhầm (FRR) của MatchGate rất thấp ở mức <strong>1,21%</strong>. Trên bài thử hoán đổi sản phẩm (VietTrust-Swap, 302 cặp), quy tắc đạt Precision <strong>85,19%</strong> và FRR <strong>0,00%</strong>, nhưng Recall chỉ đạt <strong>25,84%</strong> vì nhiều bình luận ngắn không nêu tên loại sản phẩm. Khi chèn 89 đánh giá sai sản phẩm vào báo cáo 30 sản phẩm, bật lọc chủ động (<code>P1+R</code>) giảm tỷ lệ bằng chứng sai sản phẩm từ <strong>29,71% xuống 22,67%</strong> (chênh −7,04 đ%, 95% CI [−10,74; −3,47] đ%).</p>
+                <p>Vì Recall trên văn bản tự nhiên còn khiêm tốn và chưa đạt ngưỡng tự động loại bỏ, VietTrust triển khai MatchGate ở chế độ <strong><code>display_only</code></strong>: chỉ cảnh báo để người đọc tự cân nhắc, không tự xóa đánh giá và không bao giờ thay đổi nhãn spam.</p>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Tập kiểm thử</th>
+                      <th>Số mục</th>
+                      <th>Tỷ lệ kiểm tra được</th>
+                      <th>Báo nhầm / Precision</th>
+                      <th>Recall (tráo / khác loại)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="matchgate-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+
+          <!-- CHƯƠNG 07: ĐỘ BỀN NHIỄU & GIỚI HẠN THỰC TẾ -->
+          <article id="real-world-limits" class="research-chapter" data-chapter-panel="real-world-limits" aria-labelledby="ch-title-limits" hidden>
+            <header class="chapter-header">
+              <p class="eyebrow">CHƯƠNG 07</p>
+              <h2 id="ch-title-limits">Độ bền nhiễu &amp; giới hạn thực tế</h2>
+              <p class="chapter-lead">Trình bày minh bạch nơi mô hình chịu đựng tốt, nơi mô hình tụt mạnh khi gặp văn bản không dấu hoặc dữ liệu sàn năm 2026, cùng danh sách giới hạn khoa học bắt buộc đọc kèm.</p>
+            </header>
+
+            <!-- FINDING 7A: ROBUSTNESS -->
+            <section id="sub-robustness" class="finding-block" aria-labelledby="q-robustness">
+              <p class="finding-question-label">Phát hiện 7A - Độ bền trước nhiễu chữ viết tiếng Việt</p>
+              <h3 id="q-robustness" class="finding-question">Bộ lọc phản ứng ra sao khi văn bản chứa teencode, sai dấu câu, kéo dài chữ cảm xúc hay mất toàn bộ dấu tiếng Việt?</h3>
+
+              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> M4 chịu đựng tốt trước teencode (<strong>−0,98 đ%</strong>) và nhiễu khoảng trắng/dấu câu (<strong>−1,24 đ%</strong>), nhưng tụt mạnh <strong>−32,31 đ%</strong> Macro-F1 khi mất toàn bộ dấu tiếng Việt (77,18% → 44,87%). Riêng phép kéo dài ký tự cảm xúc được đo tách biệt trên 2.911 mẫu bình thường chuẩn (NO-SPAM Recall giảm rất nhẹ <strong>−0,17 đ%</strong>).</p>
+
+              <div id="robustness-macro-chart" class="figure-frame"></div>
+
+              <div id="robustness-recall-stage" class="robustness-recall-wrap"></div>
+
+              <div class="finding-prose">
+                <p>Nguyên nhân điểm số giảm mạnh khi bỏ dấu nằm ở việc bộ tách từ và không gian từ vựng của PhoBERT dựa chặt vào thanh điệu tiếng Việt; khi mất dấu, nhiều cụm từ mang nghĩa bình thường bị hòa lẫn với mẫu câu spam ngắn. So sánh bốn mô hình cho thấy ViSoBERT (tiền huấn luyện trên dữ liệu mạng xã hội) giữ điểm tốt nhất trong điều kiện mất dấu (51,26% so với 44,87% của M4), nhưng vẫn thấp hơn M4 gần 4 điểm trên văn bản có dấu chuẩn.</p>
+              </div>
+
+              <details class="research-details">
+                <summary>Xem bảng tổng hợp bốn phép nhiễu chữ viết tiếng Việt</summary>
+                <div class="details-body">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Dạng nhiễu</th>
+                          <th>Chỉ số &amp; Tập mẫu</th>
+                          <th>Gốc</th>
+                          <th>Sau nhiễu</th>
+                          <th>Chênh lệch</th>
+                          <th>Số dòng</th>
+                        </tr>
+                      </thead>
+                      <tbody id="robustness-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <!-- FINDING 7B: RQ3c -->
+            <section id="sub-rq3c" class="finding-block finding-block--separated" aria-labelledby="q-rq3c">
+              <p class="finding-question-label">Phát hiện 7B - Dịch chuyển người gán nhãn &amp; dữ liệu năm 2026 (Mô tả)</p>
+              <h3 id="q-rq3c" class="finding-question">Bộ lọc huấn luyện trên dữ liệu cũ hoạt động ra sao trên bình luận sàn năm 2026?</h3>
+
+              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> Trên 178 đánh giá Tiki thu thập năm 2026 (16 sản phẩm), Macro-F1 của M4 giảm còn <strong>37,63%</strong>. Phép tách qua 167 mẫu neo (VietTrust-Anchor) cho thấy mức giảm chia gần như đều giữa <strong>khác biệt quy ước người gán nhãn</strong> (C − B = <strong>−19,76 đ%</strong>, κ = 0,356) và <strong>dịch chuyển miền thực tế 2026</strong> (D − C = <strong>−19,06 đ%</strong>, κ = 0,236). Đáng chú ý, <strong>35/49</strong> lỗi trên tập 2026 là câu bình thường (NO-SPAM) bị nhận nhầm thành SPAM-3, tập trung chủ yếu ở câu rất ngắn (≤ 5 từ, độ chính xác 44,78%; 34/35 ca), trong khi câu dài 6–20 từ vẫn đạt độ chính xác <strong>92,59%</strong>.</p>
+
+              <div id="rq3c-decomp-chart" class="figure-frame"></div>
+
+              <div class="context-limits-box">
+                <p class="context-limits-title">Lưu ý phương pháp quan trọng</p>
+                <p class="context-limits-text">Thí nghiệm dịch chuyển năm 2026 chỉ mang tính <strong>mô tả định lượng</strong>, không phải kiểm định suy luận thống kê. Nhãn nhóm trên VietTrust-Anchor chỉ dùng để đo mức chênh quy ước giữa người gán nhãn và không bao giờ thay thế nhãn gốc của bộ dữ liệu.</p>
+              </div>
+
+              <details class="research-details">
+                <summary>Xem bảng chi tiết bốn tập đánh giá dịch chuyển năm 2026</summary>
+                <div class="details-body">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Tập đánh giá</th>
+                          <th>Macro-F1</th>
+                          <th>Chênh lệch tham chiếu</th>
+                          <th>Số mẫu</th>
+                        </tr>
+                      </thead>
+                      <tbody id="rq3c-body"></tbody>
+                    </table>
+                  </div>
+                  <p id="rq3c-note" class="hint"></p>
+                </div>
+              </details>
+            </section>
+
+            <!-- SECTION 7C: ALWAYS-VISIBLE SCIENTIFIC LIMITATIONS -->
+            <section class="finding-block finding-block--separated" aria-labelledby="sec-limits-heading">
+              <p class="finding-question-label">Phạm vi áp dụng &amp; giới hạn bắt buộc</p>
+              <h3 id="sec-limits-heading" class="finding-question">Tám giới hạn khoa học cần đọc kèm mọi kết quả</h3>
+              <p class="hint">Danh sách dưới đây đồng bộ trực tiếp từ khai báo mô hình đang phục vụ để đảm bảo kết quả không bị diễn giải quá phạm vi kiểm chứng.</p>
+              <ol id="limitations-list" class="limits-list"></ol>
+            </section>
+          </article>
+
+          <!-- CHƯƠNG 08: XÁC MINH KỸ THUẬT TRỰC TIẾP -->
+          <article id="runtime-verify" class="research-chapter research-chapter--runtime" data-chapter-panel="runtime-verify" aria-labelledby="ch-title-runtime" hidden>
+            <header class="chapter-header">
+              <p class="eyebrow">CHƯƠNG 08</p>
+              <h2 id="ch-title-runtime">Xác minh kỹ thuật trực tiếp</h2>
+              <p class="chapter-lead">Đối chiếu phiên bản trọng số, tham số hiệu chỉnh, chính sách định tuyến và trạng thái kiểm định mà máy chủ hiện tại đang phục vụ từ <code>/api/v1/model</code>.</p>
+            </header>
+
+            <section class="finding-block" aria-labelledby="q-runtime">
+              <p class="finding-question-label">Kiểm tra đồng bộ máy chủ</p>
+              <h3 id="q-runtime" class="finding-question">Máy chủ đang phục vụ đúng gói mô hình và tham số đã kiểm định không?</h3>
+
+              <div id="runtime-grid" class="ledger-strip" role="region" aria-label="Bốn thông số gói mô hình đang phục vụ"></div>
+              <div id="runtime-details" class="runtime-kv-grid"></div>
+            </section>
+
+            <details class="research-details">
+              <summary>Xem mã định danh bằng chứng đóng băng &amp; chữ ký kiểm định (Provenance)</summary>
+              <div class="details-body">
+                <p class="hint">Các mã định danh dưới đây cho phép đối chiếu trực tiếp giữa biểu đồ trên trang nghiên cứu và hồ sơ thực nghiệm đóng băng trong mã nguồn.</p>
+                <div id="provenance-details" class="runtime-kv-grid"></div>
+              </div>
+            </details>
+          </article>
+
+          <!-- EDITORIAL PREV / NEXT CHAPTER NAVIGATION -->
+          <nav id="chapter-pager" class="chapter-pager" aria-label="Chuyển chương trước hoặc tiếp theo">
+            <a id="pager-prev" class="pager-btn pager-btn--prev" href="#overview" hidden>
+              <span class="pager-dir">← Chương trước</span>
+              <span id="pager-prev-title" class="pager-title"></span>
+            </a>
+            <a id="pager-next" class="pager-btn pager-btn--next" href="#method" hidden>
+              <span class="pager-dir">Chương tiếp theo →</span>
+              <span id="pager-next-title" class="pager-title"></span>
+            </a>
+          </nav>
         </div>
-        <h3>VietTrust-Eval Test · Toàn bộ review</h3>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mô hình</th><th>Số review</th><th>Pair Micro-F1</th><th>Pair Macro-F1</th><th>Aspect Micro-F1</th><th>Aspect Macro-F1</th></tr></thead><tbody id="insight-eval-body"></tbody></table></div>
-      </section>
-
-      <section id="sec-e2e-wrap" class="model-section" aria-labelledby="sec-e2e" hidden>
-        <h2 id="sec-e2e">5. Đánh giá End-to-End báo cáo sản phẩm (VietTrust-Eval Test)</h2>
-        <p id="e2e-note" class="hint"></p>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Chính sách</th><th>Precision</th><th>Recall</th><th>F1</th><th>Nhiễm spam (Contam.)</th><th>Hỗ trợ bằng chứng</th><th>Độ phủ</th><th>Nhận định hiển thị</th></tr></thead><tbody id="e2e-body"></tbody></table></div>
-        <ul id="e2e-paired" class="warnings"></ul>
-      </section>
-
-      <section id="sec-matchgate-wrap" class="model-section" aria-labelledby="sec-matchgate" hidden>
-        <h2 id="sec-matchgate">6. MatchGate (kiểm tra khớp sản phẩm)</h2>
-        <p id="matchgate-mode" class="notice"></p>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Tập kiểm thử</th><th>Số mục</th><th>Độ phủ</th><th>Tỷ lệ loại nhầm / Precision</th><th>Recall (swap / khác loại)</th></tr></thead><tbody id="matchgate-body"></tbody></table></div>
-      </section>
-
-      <section class="model-section" aria-labelledby="sec-limits">
-        <h2 id="sec-limits">7. Giới hạn của hệ thống</h2>
-        <ul id="limitations-list" class="warnings"></ul>
-      </section>
+      </div>
     </div>
 
     <p class="disclaimer">Kết quả đánh giá phản ánh hiệu năng đo trên các bộ dữ liệu kiểm định cố định, không đảm bảo hiệu năng tương đương trên mọi sàn thương mại điện tử hay danh mục sản phẩm mới.</p>
   </main>
+
   <footer>
-    <span>VietTrust · Thẻ mô hình &amp; nghiên cứu</span>
-    <a href="/docs">Tài liệu API</a>
+    <div class="footer-meta">
+      <span>VietTrust, báo cáo nghiên cứu và kiểm định thực nghiệm</span>
+    </div>
+    <div class="footer-links">
+      <a href="/index.html">Phân tích</a>
+      <a href="/explore.html">Khám phá AI</a>
+      <a href="/about.html">Giới thiệu</a>
+      <a href="/docs">Tài liệu API</a>
+    </div>
   </footer>
 </body>
 </html>

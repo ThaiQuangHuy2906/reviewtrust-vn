@@ -1,8 +1,18 @@
 # Hồ sơ chuẩn bị phát hành
 
+## Chuẩn bị ứng viên cục bộ `release-3-candidate` (18/12/2026, chưa phát hành)
+
+*(Bản công khai hiện hành trên Azure Container Apps vẫn là **`release-2`** `bundle_id = 2377ef1b19bb` bên dưới. Ứng viên `release-3-candidate` chỉ được kiểm định ở mức bundle và staged container context cục bộ trên nhánh `feature/presentation-and-web-v2`; chưa build image Docker và chưa triển khai Azure.)*
+
+- **Thư mục cục bộ ngoài Git:** `models/bundles/release-3-candidate` (không ghi đè `models/bundles/release-2-final-20261211/`).
+- **Định danh ứng viên:** `bundle_id = 8091c5b08ba1`, `stage = release_bundle_verified_g4`, `manifest.json` SHA-256 `8091c5b08ba1c02c300402213a2618fd0db33b81bac44d34428b7b6b0c763001`, `base_commit = 752b8876da5fa657a3b578fcf5645771571df04c`, `source_sha256` khớp `181/181` tệp `src/reviewtrust/` + `web/` (gồm `48` tệp `web/` và `23` tệp `web/fonts/`).
+- **Kiểm định offline (`scripts/smoke_test.py --offline`, đối chiếu `artifacts/predictions/test_event`):** `M4` khớp `5/5` argmax với `max_abs_probability_difference = 2,41e-8 <= 1e-4`; `I2` UIT khớp `5/5` cặp và span (`18` cặp); `I2` VietTrust-Eval khớp `5/5` cặp và span (`7` cặp).
+- **Kiểm định staged context (`scripts/prepare_container.py --mode release` + `reviewtrust.serving.container --verify-only`):** `229` tệp runtime, mã thoát `0` (thư mục context tạm đã dọn sau khi xác minh).
+- **Trạng thái Docker và Azure:** `docker buildx` và `docker run` bị chặn cục bộ do máy thiếu runtime Docker/WSL distro và phiên làm việc không có quyền Administrator UAC (`IsAdmin = False`); chưa thực hiện kiểm định container Linux hay triển khai Azure.
+
 ## Phát hành G5 — release-2 (17/12/2026)
 
-Ngày 17/12/2026, sau khi Huy và Minh đối chiếu trọn gói bàn giao 41 tệp (D-128/D-129, commit `c506451831ecb6a358ac2085efd3c9a8da64655d`, annotated tag `release-2`, tag object `fccf3cd7a1dbec30844caf50ff76e22fce3613ed`), Minh triển khai và nghiệm thu **R03, R04, R05, R06 và R08** cho `release-2` dưới ingress hạn chế, hai thành viên xác nhận **ACCEPT có điều kiện** cho cả 8 nhóm rủi ro (`RISK_DECISIONS_VI.md`) và phê duyệt **mở public** (giữ HTTPS-only và `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`). Toàn bộ 61 mục đóng băng G2a/G2 và dữ liệu Test G4 giữ nguyên (`0` sai khác).
+Ngày 17/12/2026, sau khi Huy và Minh đối chiếu trọn gói bàn giao 41 tệp (D-128/D-129, commit `c506451831ecb6a358ac2085efd3c9a8da64655d`, annotated tag `release-2`, tag object `fccf3cd7a1dbec30844caf50ff76e22fce3613ed`), Minh triển khai và nghiệm thu **R03, R04, R05, R06 và R08** cho `release-2` dưới ingress hạn chế, hai thành viên xác nhận **ACCEPT có điều kiện** cho cả 8 nhóm rủi ro (`RISK_DECISIONS_VI.md`; hồ sơ chi tiết ngoài Git tại `build/release-2-official-c506451/` và `build/release-2-minh-acceptance/`) và phê duyệt **mở public** (giữ HTTPS-only và `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`). Toàn bộ 61 mục đóng băng G2a/G2 và dữ liệu Test G4 giữ nguyên (`0` sai khác).
 
 ### Tổng hợp R03, R04, R06 và R08 trên `release-2`
 
@@ -30,11 +40,9 @@ Lưu đầy đủ 3 tệp lượt chạy tại [release2_r05_load_test.json](rel
 
 *Ghi nhận minh bạch các lượt chạy trước đó cùng ngày:* lượt tải trộn đầu tiên (`06:18:33Z–06:23:34Z`) chạy ngay sau smoke R04+R08 nên `batch_200` dính `2/2` HTTP `429` (đã hết hạn mức `2 req / 5 phút`), cùng `3` lỗi transport `httpx.HTTPError` không phải timeout (`2` `analyze`, `1` `product_50`, `0` `5xx`); lượt đo riêng `batch_200` sau reset cửa sổ (`06:24:31Z`) đạt `1/1` HTTP `200` trong `2,8952 s`.
 
-## Nghiệm thu local release-2
+## Nghiệm thu local `release-2` trước phát hành (11/12/2026)
 
-Ngày 11/12/2026, candidate `0063c4380092` qua R03, R08, parity và phần credential/privacy local của R06. Hồ sơ ghi OCI index, platform manifest, CVE tồn dư và điều kiện triển khai. R06 của `release-1` giữ credential **FAIL**. [Audit Ledger](reviews/workspace_audit_20261210.md#nghiệm-thu-local-release-2-theo-d-129)
-
-Bản ghi trên gắn với image local trước tích hợp. Khi phát hành, ghi chuỗi commit được duyệt → tag → bundle manifest và runtime manifest → OCI index và manifest Linux/amd64 → digest ACR → revision và traffic thực tế → bằng chứng R03–R06 và R08. Chạy lại kiểm tra artifact trên đúng image cuối khi chuỗi thay đổi. Nhóm quyết định rủi ro và phương án phục hồi trước R04. [Hồ sơ quyết định](reviews/workspace_audit_20261210.md#duyệt-rủi-ro-release-2) · [Runbook](../docs/WEB_DEPLOYMENT_VI.md#bàn-giao-digest-và-điều-kiện-r04)
+Ngày 11/12/2026, candidate `0063c4380092` qua R03, R08, parity và phần credential/privacy local của R06. Hồ sơ ghi OCI index, platform manifest, CVE tồn dư và điều kiện triển khai. R06 của `release-1` giữ credential **FAIL**. [Audit Ledger](reviews/workspace_audit_20261210.md#nghiệm-thu-local-release-2-theo-d-129) · [Hướng dẫn triển khai](../docs/WEB_DEPLOYMENT_VI.md#42-quy-trình-cập-nhật-azure-container-apps-và-kiểm-tải-r04--r05)
 
 ## Phát hành G5 — R03, R04 và R05 (`release-1`)
 
@@ -86,7 +94,7 @@ Ngày 10/12/2026, Minh triển khai và kiểm chứng local trọn vẹn R02 (`
 ## Chuẩn bị R01 và R08
 
 Ngày 09/12/2026, Minh hoàn thiện R01 và R08 trên nhánh `feature/neural-release-dashboard` (đã merge qua PR #166 tại `7b7e987`) sau khi đồng bộ `origin/main` tại `108cbd7` (PR #164 G4 và PR #165 E06) và nhận đủ bàn giao riêng tư Đợt 1 + 2B từ Huy.
-[Hướng dẫn local](../docs/R01_R08_LOCAL_VI.md) ghi lệnh build, `scripts/smoke_test.py` và provenance đầu vào.
+[Hướng dẫn đóng gói và vận hành](../docs/WEB_DEPLOYMENT_VI.md#3-xây-dựng-và-kiểm-chứng-bundle-phát-hành-m4--i2-r01--r08) ghi lệnh build, `scripts/smoke_test.py` và provenance đầu vào.
 
 | Phần | Trạng thái và bằng chứng |
 |---|---|

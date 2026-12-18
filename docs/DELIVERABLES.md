@@ -2,8 +2,7 @@
 
 **Phiên bản hợp đồng:** 4.2.0 · **Ngày:** 23/10/2026.
 
-Hạn nộp cuối kỳ và danh sách việc còn lại theo thứ tự gate nằm ở [checklist nộp bài](submission_checklist.md) (D-106). Bảng yêu cầu dưới đây không phải bằng chứng đã nộp. [Bản nháp tiến độ 1](progress/PROGRESS_WEEK6_VI.md)
-giữ kết quả Week 6; trạng thái nộp, URL, Test và các gate theo [PROJECT_STATUS](PROJECT_STATUS.md).
+Hạn nộp cuối kỳ và danh sách việc còn lại theo thứ tự gate nằm ở [checklist nộp bài](submission_checklist.md) (D-106). Bảng yêu cầu dưới đây không phải bằng chứng đã nộp. Trạng thái nộp, URL công khai, kết quả Test và các gate hiện hành nằm tại [PROJECT_STATUS](PROJECT_STATUS.md).
 
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
 
@@ -14,7 +13,7 @@ Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.
 | 1 | Báo cáo đồ án | PDF | Báo cáo tiếng Anh `02-model-report.pdf` theo đề `docs/course/ml-model.pdf` ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)), trích dẫn đầy đủ | Mọi bảng/hình có nguồn là run ID; không có số "TBD" |
 | 2 | Mã nguồn | ZIP | `src/`, `web/`, `configs/`, `notebooks/`, `scripts/`, `tests/`, `docs/annotation/`, `Dockerfile`, README hướng dẫn chạy | Không chứa dữ liệu thô, nhãn VietTrust-Eval, trọng số, token; `pytest` chạy được trên máy sạch |
 | 3 | Mô hình đã huấn luyện | Bundle `safetensors` + `manifest.json` | Đúng bundle đã đánh giá ở Test (ReviewGuard seed 42, ReviewInsight runtime, `aggregation.json`) | SHA-256 khớp `card.json`; gửi qua kênh riêng (Kaggle dataset riêng tư hoặc Drive giới hạn quyền) vì dữ liệu chỉ dùng cho nghiên cứu |
-| 4 | Slide bảo vệ | PDF và PPTX | Theo §5 | Có số liệu thật, có ảnh chụp ứng dụng đã che thông tin cá nhân |
+| 4 | Slide bảo vệ | PDF và PPTX (kèm bản web offline) | Theo §5; bản triển khai hiện tại nằm trong `presentation/deliverables/` ([presentation/README.md](../presentation/README.md)) | Có số liệu thật truy nguồn từ `reproducibility/metrics/`, không có văn bản corpus thô hoặc PII |
 | 5 | URL ứng dụng | Đường dẫn công khai | Theo SYSTEM_SPEC §9 | Mở được từ mạng khác; `/readyz` = 200; `bundle_id` khớp báo cáo |
 
 ## 2. Đề cương tuần 3
@@ -41,7 +40,7 @@ hạn đề cương hoặc gợi ý độ dài báo cáo cuối kỳ. Có artifa
 
 **Tuần 6 (G0 + G1, phạm vi nội bộ):** bảng kiểm dữ liệu cả hai corpus (hash, số dòng, so với paper/README), các hình EDA trên Train (DATA_SPEC §8, §13.2), phát hiện chồng lấn sản phẩm và chồng lấn UIT-ViSFD, kết quả M0–M3 trên `cv5_row` và `gcv5_product` (Macro-F1 của OOF gộp và F1 từng lớp; mean ± SD qua fold chỉ mô tả theo ML_SPEC §7.3), M1c, IB/I0/I1 trên UIT-ViSD4SA Dev, kết quả vòng hiệu chỉnh gán nhãn và tiến độ gán nhãn tập dev VietTrust-Eval (κ nếu đã xong), thời gian đo được của ba xương sống, ảnh chụp API + trang Kiểm tra một review chạy M1 đã triển khai thử trên Azure Container Apps, kết quả kiểm tra điều khoản của sàn.
 
-**Báo cáo về mô hình theo đề `docs/course/ml-model.pdf` (N12 — chốt D-117):** trang Moodle môn học có hạng mục nộp `Model report` (`02-model-report.pdf`, hạn **12/12/2026 23:30**, mục tiêu nội bộ **21:30**). Đề yêu cầu Learning Curves (Train/Validation theo epoch), **đánh giá trên tập Test (Accuracy, Precision, Recall, F1-Score, Confusion Matrix)**, phân tích Overfitting/Underfitting và phân tích lỗi. Do đó môn học **không** yêu cầu nộp báo cáo tiến độ 2 tách riêng trước G2 (chưa có Test); báo cáo `02-model-report.pdf` được soạn sau sự kiện Test (E03–E06) và nộp cùng khối cuối kỳ (W01/W04).
+**Báo cáo về mô hình theo đề `docs/course/ml-model.pdf` (N12 — chốt D-117):** trang Moodle môn học có hạng mục nộp `Model report` (`02-model-report.pdf`; lịch trước đó theo D-117 là `12/12/2026 23:30`, đã xác nhận gia hạn sang **19/12/2026 23:30** giờ Việt Nam cho `Model report`, xem [checklist nộp bài](submission_checklist.md)). Đề yêu cầu Learning Curves (Train/Validation theo epoch), **đánh giá trên tập Test (Accuracy, Precision, Recall, F1-Score, Confusion Matrix)**, phân tích Overfitting/Underfitting và phân tích lỗi. Do đó môn học **không** yêu cầu nộp báo cáo tiến độ 2 tách riêng trước G2 (chưa có Test); báo cáo `02-model-report.pdf` được soạn sau sự kiện Test (E03–E06) và nộp cùng khối cuối kỳ (W01/W04).
 
 **Phạm vi nội bộ mốc G2 (đã đóng băng trong `reproducibility/freeze.md`):** bảng vòng chọn xương sống (ba xương sống × learning rate) và `B*`, bảng loss study, M4/M5 trên `cv3_row` và `gcv3_product` với 3 seed, đối chứng mô tả xáo, quyết định runtime N10 (D-116: dùng M4 + I2, không promote M5), I2 trên UIT Dev, chế độ MatchGate `display_only` (G2a), trang Phân tích sản phẩm bản đầu và bản ghi hai tag đóng băng (`insight-freeze`, `design-freeze`).
 

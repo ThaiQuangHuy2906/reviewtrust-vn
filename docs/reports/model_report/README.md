@@ -61,11 +61,13 @@ Inspect the new build in `main.pdf`. Keep the approved `02-model-report.pdf` for
 ## 5. Release evidence and supplement
 
 The approved PDF covers the model-report assignment. For W04, include the
-release record with the report. It identifies the evaluated M4 and I2 bundle
-`8d0004773519`, the Azure revision and the image digest. The API contract
-and the release record cover the API integration and deployment rubric items.
-[API contract](../../SYSTEM_SPEC.md#3-api) ·
-[Release record](../../../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1)
+current public release record with the report. It identifies the deployed
+`release-2` M4 and I2 bundle `2377ef1b19bb` (superseding the retired `release-1`
+bundle `8d0004773519` that failed R06 credential checks), the Azure revision,
+and the immutable OCI digest. The API contract and the release record cover the
+API integration and deployment rubric items.
+[API contract](../../SYSTEM_SPEC.md#3-api) and
+[Release record (`release-2`)](../../../reproducibility/release.md#phát-hành-g5--release-2-17122026).
 
 The [Test reliability diagram](figures/reliability_test_g4.pdf) supplements
 Figure 7 of the reviewed PDF. It uses the recorded G4 predictions of M4 and M5

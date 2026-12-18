@@ -9,7 +9,7 @@ Quy tắc cửa sổ và mệnh đề nằm trong [ML_SPEC](ML_SPEC.md).
 
 Riêng M1 experimental, `models/m1_experimental.py::RawM1Adapter` dùng chung cho
 nghiên cứu và inference. C lowercase nhánh word trước tone/segmentation; char và
-display text giữ hợp đồng. [Hướng dẫn case/weight](M1_CASE_WEIGHT_EXPERIMENT_VI.md)
+display text giữ hợp đồng. [Nghiên cứu M1 tổng hợp](reports/M1_CASE_STUDY_VI.md)
 ghi schema và kiểm parity. Ngoại lệ này không sửa cache D05 hoặc consumer ReviewInsight.
 
 ## 1. Chuẩn bị và tạo cache

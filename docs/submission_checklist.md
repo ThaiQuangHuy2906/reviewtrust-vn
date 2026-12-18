@@ -1,7 +1,6 @@
 # Checklist nộp bài VietTrust
 
-**Hạn nộp Model report trên Moodle: 19/12/2026 lúc 23:30 giờ Việt Nam.** Hạn của các mục nộp còn lại lấy trực tiếp theo Moodle (D-106, D-117). Đây là lần nộp cuối kỳ, gồm báo cáo mô hình `02-model-report.pdf` ([ml-model.pdf](course/ml-model.pdf)) và đủ năm sản phẩm
-của đề môn học. Dự án không còn hạn theo tuần: nhóm làm lúc nào cũng được, miễn là đủ, đúng quy tắc và nộp trước hạn này.
+**Hạn nộp `Model report` trên Moodle: 19/12/2026 lúc 23:30 giờ Việt Nam** (Huy xác nhận gia hạn `Model report` `02-model-report.pdf`, [ml-model.pdf](course/ml-model.pdf); hạn của các mục nộp còn lại lấy trực tiếp theo Moodle và phạm vi gia hạn ngoài `Model report` cùng biên nhận nộp bài chưa xác minh; mốc `12/12/2026 23:30` theo D-106, D-117 là lịch trước đó). Đây là lần nộp cuối kỳ gồm đủ năm sản phẩm của đề môn học. Dự án không còn hạn theo tuần: nhóm hoàn tất đủ, đúng quy tắc và nộp trước hạn chính thức.
 
 ## Cách dùng
 
@@ -29,8 +28,8 @@ Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](D
 - [ ] **Báo cáo (`02-model-report.pdf`, tiếng Anh).** Nhóm duyệt báo cáo W01 theo [đề ml-model.pdf](course/ml-model.pdf) ngày 10/12 ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)). [Hướng dẫn báo cáo](reports/model_report/README.md) liên kết bằng chứng phần API và triển khai. Khi làm W04, đối chiếu bảy bước của đề và gắn đúng bằng chứng phát hành vào gói nộp.
 - [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
 - [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
-- [ ] **Slide bảo vệ (PDF và PPTX).** Cần: W02.
-- [ ] **URL ứng dụng web công khai.** Chạy đúng bundle đã đánh giá; `/readyz` trả 200. Cần: R03, R04, R05, R08 (đã triển khai và mở public bản **`release-2`** `bundle_id = 2377ef1b19bb`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0` trên Azure ngày 17/12/2026, sẵn sàng nộp nhưng chưa nộp).
+- [ ] **Slide bảo vệ (PDF và PPTX).** Bản đầy đủ sau các đợt khắc phục `VT-01`–`VT-14` đã có tại `presentation/deliverables/` (`VietTrust-Submission-Static.pdf` 26 trang, `VietTrust-Submission-Static.pptx` 26 trang dạng ảnh + 26 ghi chú, `VietTrust-Defense-Appendix-A-P.pdf` 16 trang, `VietTrust-Submission-Complete.pdf` 42 trang, `VietTrust-Presentation-Offline.html`) trên nhánh `feature/presentation-and-web-v2`; chờ nghiệm thu cuối và merge trước khi nộp. Cần: W02.
+- [ ] **URL ứng dụng web công khai.** Bản `release-2` (`bundle_id = 2377ef1b19bb`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`) đã mở công khai ngày 17/12/2026 tại `https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/`, qua R03–R06 và R08 công khai ([hồ sơ phát hành `release-2`](../reproducibility/release.md#phát-hành-g5--release-2-17122026), [release2_azure_acceptance.json](../reproducibility/release/release2_azure_acceptance.json)); sẵn sàng nộp nhưng chưa nộp W04.
 
 ## 2. Việc còn lại theo thứ tự gate
 
@@ -89,7 +88,7 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 ### 2.4 G5 — đóng gói, triển khai, báo cáo và nộp
 
-Bản phát hành **`release-2`** (`c506451`, `bundle_id = 2377ef1b19bb`, OCI index `sha256:71b74121...`) đã thay thế `release-1` trên Azure ngày 17/12/2026 sau khi đạt đủ R03, R04, R05 (lượt tải trộn 5 phút sạch tách smoke), R06 kỹ thuật và R08 dưới ingress hạn chế, được Huy và Minh chốt **ACCEPT có điều kiện** cho cả 8 nhóm rủi ro và phê duyệt mở public HTTPS-only (`VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`). [Hồ sơ `release-2`](../reproducibility/release.md#phát-hành-g5--release-2-17122026)
+Bản phát hành **`release-2`** (`c506451`, `bundle_id = 2377ef1b19bb`, OCI index `sha256:71b74121...`) đã thay thế `release-1` (bị loại khỏi rollback do R06 credential FAIL) trên Azure ngày 17/12/2026 sau khi đạt đủ R03, R04, R05 (lượt tải trộn 5 phút sạch tách smoke), R06 kỹ thuật và R08 dưới ingress hạn chế, được Huy và Minh chốt **ACCEPT có điều kiện** cho cả 8 nhóm rủi ro và phê duyệt mở public HTTPS-only (`VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`). Xem [hồ sơ `release-2`](../reproducibility/release.md#phát-hành-g5--release-2-17122026) và [hướng dẫn triển khai](WEB_DEPLOYMENT_VI.md).
 
 - [x] R01 — bundle phát hành và `card.json` · Minh · TT (đã merge PR #166 `7b7e987`, `bundle_id = a94fecde69ca`, parity CPU `2,41e-8 <= 1e-4`; bản cuối `release-2` `2377ef1b19bb`, [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-17122026))
 - [x] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT (PR #166 `7b7e987` và Playwright Edge trên `release-2` `2377ef1b19bb` Azure cả dưới ingress hạn chế lẫn public xanh, `0` lỗi trang, [release2_azure_acceptance.json](../reproducibility/release/release2_azure_acceptance.json))
@@ -102,9 +101,9 @@ Bản phát hành **`release-2`** (`c506451`, `bundle_id = 2377ef1b19bb`, OCI in
 - [x] R06 · Huy, Minh · TT (**xong 17/12/2026 trên `release-2`, đóng `#146`**). `release-2` (`bundle_id = 2377ef1b19bb`, `sha256:71b74121...`) qua quét `0` credential trên 14 layer / `47.113` tệp của digest kéo từ ACR, đối chiếu cấu hình revision thật, được Huy + Minh chốt **ACCEPT có điều kiện** cho cả 8 nhóm rủi ro và mở public HTTPS-only; Huy xác nhận độc lập từ mạng ngoài allowlist cũ (trước đó `403`) vào được `/readyz`, `/api/v1/model` (`2377ef1b19bb`), `/model.html` và luồng sản phẩm mẫu (`release-1` giữ credential FAIL và bị loại khỏi rollback). [Hồ sơ `release-2`](../reproducibility/release.md#phát-hành-g5--release-2-17122026) · [release2_azure_acceptance.json](../reproducibility/release/release2_azure_acceptance.json)
 - [ ] R07 — video demo dự phòng · Huy + Minh · TT
 - [x] W01 — báo cáo cuối · Huy + Minh · TT (xong 10/12 theo [D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01): báo cáo tiếng Anh `02-model-report.pdf`, nhóm đã duyệt)
-- [ ] W02 — slide · Huy + Minh · TT
+- [ ] W02 — slide · Huy + Minh · TT (5 tệp bàn giao đã dựng lại tại `presentation/deliverables/` trên `feature/presentation-and-web-v2` sau Prompt 7 `VT-08`–`VT-14`; chờ nghiệm thu cuối của chủ dự án)
 - [ ] W03 — tập demo và câu hỏi phản biện · Huy + Minh · TT
-- [ ] W04 — đóng gói và nộp `02-model-report.pdf` (hạn **19/12/2026 lúc 23:30 giờ Việt Nam**) cùng các sản phẩm còn lại theo hạn trên Moodle · Huy + Minh · TT
+- [ ] W04 — đóng gói và nộp `02-model-report.pdf` (hạn **19/12/2026 lúc 23:30 giờ Việt Nam**; lịch cũ `12/12/2026 23:30`) cùng các sản phẩm còn lại theo hạn trên Moodle · Huy + Minh · TT
 
 ## 3. Không được bỏ để kịp hạn
 
