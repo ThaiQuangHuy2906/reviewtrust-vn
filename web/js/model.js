@@ -76,6 +76,8 @@ const fmtInt = (v) => (typeof v === "number" && Number.isFinite(v)
   ? v.toLocaleString("vi-VN") : "-");
 const fmtSignedPct = (v) => (typeof v === "number" && Number.isFinite(v)
   ? `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(2).replace(".", ",")} đ%` : "-");
+const fmtSignedNum = (v) => (typeof v === "number" && Number.isFinite(v)
+  ? `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(2).replace(".", ",")}` : "-");
 
 function cleanProse(value) {
   return String(value ?? "")
@@ -432,13 +434,27 @@ function drawReliabilitySvg(rawBins, calBins, rawEce, calEce) {
 }
 
 function drawForestSvg(items, minX, maxX, ticks, options = {}) {
-  const width = options.width || 780;
-  const rowH = 66;
-  const padL = options.padL || 236;
-  const padR = options.padR || 184;
-  const padT = 36;
-  const padB = 34;
-  const height = padT + items.length * rowH + padB;
+  const width = options.width || 860;
+  const rowH = options.rowH || 64;
+  const sepGap = 18;
+  const padL = options.padL || 276;
+  const padR = options.padR || 236;
+  const padT = 38;
+  const hasAxisLabel = Boolean(options.xAxisLabel);
+  const padB = hasAxisLabel ? 54 : 34;
+
+  const rowTops = [];
+  let cursorY = padT;
+  items.forEach((item, idx) => {
+    if (idx > 0 && item.separatorBefore) {
+      cursorY += sepGap;
+    }
+    rowTops.push(cursorY);
+    cursorY += rowH;
+  });
+
+  const plotBottom = cursorY;
+  const height = plotBottom + padB;
   const pw = width - padL - padR;
   const sx = (v) => padL + ((v - minX) / (maxX - minX)) * pw;
 
@@ -448,50 +464,70 @@ function drawForestSvg(items, minX, maxX, ticks, options = {}) {
     "aria-label": options.ariaLabel || "Biểu đồ khoảng tin cậy 95% kiểm định ghép cặp bootstrap",
   });
 
-  items.forEach((_, idx) => {
+  if (options.ariaDesc) {
+    svg.append(createSvgEl("desc", {}, options.ariaDesc));
+  }
+
+  items.forEach((item, idx) => {
+    const yTop = rowTops[idx];
+    if (idx > 0 && item.separatorBefore) {
+      const sepY = yTop - sepGap / 2;
+      svg.append(createSvgEl("line", {
+        x1: 12, x2: width - 12, y1: sepY, y2: sepY,
+        stroke: PALETTE.gridStrong, "stroke-width": 1.2, "stroke-dasharray": "4 4",
+      }));
+    }
     if (idx % 2 === 0) {
       svg.append(createSvgEl("rect", {
-        x: padL, y: padT + idx * rowH + 4, width: pw, height: rowH - 8, rx: 7,
+        x: padL, y: yTop + 4, width: pw, height: rowH - 8, rx: 7,
         fill: PALETTE.tint,
       }));
     }
   });
 
   svg.append(createSvgEl("text", {
-    x: sx(0), y: padT - 13, "text-anchor": "middle",
+    x: sx(0), y: padT - 14, "text-anchor": "middle",
     "font-family": FONT_DISPLAY, "font-size": 11.4, "font-weight": 700, fill: PALETTE.crimson,
-  }, "Không cải thiện (Δ = 0)"));
+  }, options.zeroLabel || "Không chênh lệch (Δ = 0)"));
 
   for (const t of ticks) {
     const x = sx(t);
     const isZero = Math.abs(t) < 1e-9;
+    const sign = t > 0 ? "+" : t < 0 ? "−" : "";
     svg.append(createSvgEl("line", {
-      x1: x, x2: x, y1: padT - 2, y2: height - padB,
+      x1: x, x2: x, y1: padT - 2, y2: plotBottom,
       stroke: isZero ? PALETTE.crimson : PALETTE.gridStrong,
       "stroke-width": isZero ? 1.8 : 1,
       "stroke-dasharray": isZero ? "5 3" : "2 3",
     }));
     svg.append(createSvgEl("text", {
-      x, y: height - 10, "text-anchor": "middle",
+      x, y: plotBottom + 20, "text-anchor": "middle",
       "font-family": FONT_SANS, "font-size": 11.2,
       "font-weight": isZero ? 700 : 500,
       fill: isZero ? PALETTE.crimson : PALETTE.muted,
-    }, `${t > 0 ? "+" : ""}${(t * 100).toFixed(0)} đ%`));
+    }, `${sign}${Math.abs(t * 100).toFixed(0)} đ%`));
+  }
+
+  if (hasAxisLabel) {
+    svg.append(createSvgEl("text", {
+      x: padL + pw / 2, y: height - 10, "text-anchor": "middle",
+      "font-family": FONT_DISPLAY, "font-size": 11.4, "font-weight": 600, fill: PALETTE.ink2,
+    }, options.xAxisLabel));
   }
 
   items.forEach((item, idx) => {
-    const cy = padT + idx * rowH + rowH / 2;
+    const cy = rowTops[idx] + rowH / 2;
     const x1 = sx(Math.max(minX, item.lower));
     const x2 = sx(Math.min(maxX, item.upper));
     const xm = sx(item.estimate);
 
     svg.append(createSvgEl("text", {
       x: padL - 12, y: cy - 5, "text-anchor": "end",
-      "font-family": FONT_DISPLAY, "font-size": 12.6, "font-weight": 700, fill: PALETTE.ink,
+      "font-family": FONT_DISPLAY, "font-size": 12.2, "font-weight": 700, fill: PALETTE.ink,
     }, item.label));
     svg.append(createSvgEl("text", {
       x: padL - 12, y: cy + 13, "text-anchor": "end",
-      "font-family": FONT_SANS, "font-size": 11.2, fill: PALETTE.muted,
+      "font-family": FONT_SANS, "font-size": 10.8, fill: PALETTE.muted,
     }, item.sublabel));
 
     svg.append(createSvgEl("line", {
@@ -513,16 +549,16 @@ function drawForestSvg(items, minX, maxX, ticks, options = {}) {
 
     svg.append(createSvgEl("text", {
       x: width - padR + 12, y: cy - 5,
-      "font-family": FONT_DISPLAY, "font-size": 12.6, "font-weight": 700, fill: item.color,
-    }, fmtSignedPct(item.estimate)));
+      "font-family": FONT_DISPLAY, "font-size": 11.8, "font-weight": 700, fill: item.color,
+    }, item.valueLine || fmtSignedPct(item.estimate)));
     svg.append(createSvgEl("text", {
       x: width - padR + 12, y: cy + 13,
-      "font-family": FONT_SANS, "font-size": 11.2, fill: PALETTE.ink2,
+      "font-family": FONT_SANS, "font-size": 10.8, fill: PALETTE.ink2,
     }, item.tag));
   });
 
   svg.append(createSvgEl("line", {
-    x1: padL, x2: width - padR, y1: height - padB, y2: height - padB,
+    x1: padL, x2: width - padR, y1: plotBottom, y2: plotBottom,
     stroke: PALETTE.gridStrong, "stroke-width": 1.2,
   }));
 
@@ -667,58 +703,87 @@ function renderRq1Section() {
   if (host && rq1?.bootstrapUnbiasedSeeds && pc2) {
     host.replaceChildren();
     const bs = rq1.bootstrapUnbiasedSeeds;
+    const fmtCi = (lo, hi) => `95% CI [${fmtSignedNum(lo)}; ${fmtSignedNum(hi)}] đ%`;
     const rows = [
       {
-        label: "CV theo dòng (M5 − M4)",
-        sublabel: "Sản phẩm lặp lại giữa các tập",
+        label: "M5 − M4 (CV theo dòng, cv3_row)",
+        sublabel: "Train, 2 seed {13, 2026}, sản phẩm lặp lại",
         estimate: bs.m5MinusM4Row.estimate,
         lower: bs.m5MinusM4Row.ciLower,
         upper: bs.m5MinusM4Row.ciUpper,
         color: PALETTE.spruce,
-        tag: `p = ${fmtDec(bs.m5MinusM4Row.pValue, 3)}`,
+        valueLine: `${fmtSignedPct(bs.m5MinusM4Row.estimate)} (p = ${fmtDec(bs.m5MinusM4Row.pValue, 3)})`,
+        tag: fmtCi(bs.m5MinusM4Row.ciLower, bs.m5MinusM4Row.ciUpper),
       },
       {
-        label: "Đối chứng mô tả xáo (M5 − xáo)",
-        sublabel: "Tín hiệu trên sản phẩm quen",
-        estimate: bs.m5MinusShuffled.estimate,
-        lower: bs.m5MinusShuffled.ciLower,
-        upper: bs.m5MinusShuffled.ciUpper,
-        color: PALETTE.slateBlue,
-        tag: `p = ${fmtDec(bs.m5MinusShuffled.pValue, 3)}`,
-      },
-      {
-        label: "CV nhóm sản phẩm mới (M5 − M4)",
-        sublabel: "Tách hoàn toàn sản phẩm",
+        label: "M5 − M4 (CV nhóm SP, gcv3_product)",
+        sublabel: "Train, 2 seed {13, 2026}, tách cụm sản phẩm",
         estimate: bs.m5MinusM4Group.estimate,
         lower: bs.m5MinusM4Group.ciLower,
         upper: bs.m5MinusM4Group.ciUpper,
         color: PALETTE.ochre,
-        tag: `p = ${fmtDec(bs.m5MinusM4Group.pValue, 3)} (chứa 0)`,
+        valueLine: `${fmtSignedPct(bs.m5MinusM4Group.estimate)} (p = ${fmtDec(bs.m5MinusM4Group.pValue, 3)})`,
+        tag: fmtCi(bs.m5MinusM4Group.ciLower, bs.m5MinusM4Group.ciUpper),
       },
       {
-        label: "Tập kiểm tra tách riêng (M5 − M4)",
-        sublabel: `${fmtInt(pc2.clusters)} cụm sản phẩm (C2, seed 42)`,
+        label: "Chênh lệch mức tăng (Row − Group)",
+        sublabel: "(M5 − M4) dòng − (M5 − M4) nhóm, 2 seed",
+        estimate: bs.rowMinusGroup.estimate,
+        lower: bs.rowMinusGroup.ciLower,
+        upper: bs.rowMinusGroup.ciUpper,
+        color: PALETTE.plum,
+        valueLine: `${fmtSignedPct(bs.rowMinusGroup.estimate)} (p = ${fmtDec(bs.rowMinusGroup.pValue, 3)})`,
+        tag: fmtCi(bs.rowMinusGroup.ciLower, bs.rowMinusGroup.ciUpper),
+      },
+      {
+        label: "M5 (mô tả thật) − M5 (mô tả xáo)",
+        sublabel: "Train cv3_row, 2 seed {13, 2026}, xáo mô tả",
+        estimate: bs.m5MinusShuffled.estimate,
+        lower: bs.m5MinusShuffled.ciLower,
+        upper: bs.m5MinusShuffled.ciUpper,
+        color: PALETTE.slateBlue,
+        valueLine: `${fmtSignedPct(bs.m5MinusShuffled.estimate)} (p = ${fmtDec(bs.m5MinusShuffled.pValue, 3)})`,
+        tag: fmtCi(bs.m5MinusShuffled.ciLower, bs.m5MinusShuffled.ciUpper),
+      },
+      {
+        label: "M5 − M4 trên tập Test (C2)",
+        sublabel: `ViSpamReviews Test, seed 42, ${fmtInt(pc2.clusters)} cụm SP`,
         estimate: pc2.estimate,
         lower: pc2.ciLower,
         upper: pc2.ciUpper,
         color: PALETTE.crimson,
-        tag: `Holm p = ${fmtDec(pc2.pHolm, 4)} (n.s.)`,
+        valueLine: `${fmtSignedPct(pc2.estimate)} (Holm p = ${fmtDec(pc2.pHolm, 4)})`,
+        tag: fmtCi(pc2.ciLower, pc2.ciUpper),
+        separatorBefore: true,
       },
     ];
 
+    const ariaDesc = rows
+      .map((r) => `${r.label} (${r.sublabel}): ${r.valueLine}, ${r.tag}.`)
+      .join(" ");
+    const pc2UpperExact = `${pc2.ciUpper < 0 ? "−" : "+"}${Math.abs(pc2.ciUpper * 100).toFixed(4).replace(".", ",")} đ%`;
+
     host.append(
       makeFigureHeader(
-        "Chênh lệch Macro-F1 của M5 so với M4 qua 4 điều kiện kiểm định (95% CI)",
-        "Ba hàng trên dùng 2 hạt giống không chọn siêu tham số (seed 13 & 2026); hàng dưới là kết quả ViSpamReviews Test (seed 42). Lợi thế dương chỉ xuất hiện khi sản phẩm lặp lại theo dòng.",
-        "Paired Bootstrap 95% CI",
+        "Các so sánh bootstrap 95% CI cho RQ1 theo chênh lệch Macro-F1 (đ%)",
+        "Mỗi hàng là một phép so sánh riêng: ba hàng so sánh M5 − M4 (cv3_row, gcv3_product và Test C2), một hàng đo chênh lệch mức tăng giữa hai chế độ CV (Row − Group) và một hàng đối chứng M5 (mô tả thật) − M5 (mô tả xáo). Bốn hàng trên dùng 2 hạt giống không chọn siêu tham số ({13, 2026}, bootstrap 2.000 lần theo cụm sản phẩm, seed 2026); hàng dưới là C2 trên ViSpamReviews Test (seed 42).",
+        "5 so sánh RQ1 (95% CI)",
         "tag-context",
       ),
-      drawForestSvg(rows, -0.045, 0.03, [-0.04, -0.02, 0, 0.02], {
-        width: 780,
-        padL: 248,
-        padR: 186,
-        ariaLabel: "Biểu đồ khoảng tin cậy 95% so sánh M5 kèm mô tả sản phẩm và M4 chỉ đọc đánh giá qua bốn điều kiện kiểm định",
+      drawForestSvg(rows, -0.045, 0.032, [-0.04, -0.02, 0, 0.02], {
+        width: 860,
+        padL: 276,
+        padR: 236,
+        zeroLabel: "Không chênh lệch (Δ = 0)",
+        xAxisLabel: "Chênh lệch Macro-F1 (điểm phần trăm, đ%)",
+        ariaLabel: "Biểu đồ khoảng tin cậy 95% bootstrap ghép cặp theo cụm sản phẩm cho năm so sánh RQ1 đo bằng chênh lệch Macro-F1 (điểm phần trăm): M5 trừ M4 trên cv3_row, M5 trừ M4 trên gcv3_product, chênh lệch mức tăng Row trừ Group, M5 mô tả thật trừ M5 mô tả xáo trên cv3_row, và M5 trừ M4 trên ViSpamReviews Test (C2)",
+        ariaDesc,
       }),
+      createEl(
+        "p",
+        "figure-note",
+        `Lưu ý diễn giải: khoảng tin cậy không chứa 0 ở cv3_row (${fmtSignedPct(bs.m5MinusM4Row.estimate)}, p = ${fmtDec(bs.m5MinusM4Row.pValue, 3)}) đi cùng khoảng tin cậy chứa 0 ở gcv3_product (${fmtSignedPct(bs.m5MinusM4Group.estimate)}, p = ${fmtDec(bs.m5MinusM4Group.pValue, 3)}) không chứng minh hai mức tăng khác nhau có ý nghĩa thống kê; kiểm định trực tiếp chênh lệch mức tăng (Row − Group) đạt ${fmtSignedPct(bs.rowMinusGroup.estimate)} (${fmtCi(bs.rowMinusGroup.ciLower, bs.rowMinusGroup.ciUpper)}, p = ${fmtDec(bs.rowMinusGroup.pValue, 3)}), chưa được xác lập về mặt thống kê. Kết quả gcv3_product cũng không đủ bằng chứng khẳng định hiệu ứng thực bằng 0. Ở hàng Test C2, cận trên của 95% CI là ${pc2UpperExact} (làm tròn ${fmtSignedPct(pc2.ciUpper)}) với Holm p = ${fmtDec(pc2.pHolm, 4)}, chưa đạt ngưỡng ý nghĩa α = 0,05.`,
+      ),
     );
   }
 
@@ -728,7 +793,7 @@ function renderRq1Section() {
     const rowPromo = rq1.promotionCvInputs.cv3_row;
     const grpPromo = rq1.promotionCvInputs.gcv3_product;
     appendRow(cvBody, [
-      "Train CV theo dòng (cv3_row, 3 hạt giống)",
+      "Train CV theo dòng (cv3_row, 3 hạt giống {42, 13, 2026})",
       `${fmtPct(rq1.m4Cv3RowMean)} ± ${fmtPct(rq1.m4Cv3RowSd)}`,
       `${fmtPct(rq1.m5Cv3RowMean)} ± ${fmtPct(rq1.m5Cv3RowSd)}`,
       fmtSignedPct(rowPromo.macro_f1_gain),
@@ -736,12 +801,12 @@ function renderRq1Section() {
       rowPromo.cv_rule_met ? "Đạt" : "Không đạt (< +1,00 đ%)",
     ], { cellClasses: { 3: "delta-neutral", 4: "delta-pos" } });
     appendRow(cvBody, [
-      "Train CV nhóm sản phẩm (gcv3_product, 3 hạt giống)",
+      "Train CV nhóm sản phẩm (gcv3_product, 3 hạt giống {42, 13, 2026})",
       `${fmtPct(rq1.m4Gcv3ProductMean)} ± ${fmtPct(rq1.m4Gcv3ProductSd)}`,
       `${fmtPct(rq1.m5Gcv3ProductMean)} ± ${fmtPct(rq1.m5Gcv3ProductSd)}`,
       fmtSignedPct(grpPromo.macro_f1_gain),
       fmtSignedPct(grpPromo.spam2_f1_change),
-      grpPromo.cv_rule_met ? "Đạt" : "Không đạt (giảm trên SP mới)",
+      grpPromo.cv_rule_met ? "Đạt" : "Không đạt (< +1,00 đ% và SPAM-2 < −3,00 đ%)",
     ], { highlight: true, cellClasses: { 3: "delta-neg", 4: "delta-neg" } });
   }
 
@@ -1373,7 +1438,7 @@ function renderGuard(guard) {
         `[${fmtSignedPct(item.ci95[0])}; ${fmtSignedPct(item.ci95[1])}]`,
         fmtDec(item.p_value, 4),
         fmtDec(item.p_value_holm, 4),
-        item.significant ? "Có ý nghĩa thống kê" : "Không có ý nghĩa / không thăng hạng",
+        item.significant ? "Có ý nghĩa thống kê" : "Chưa đạt ý nghĩa thống kê (α = 0,05)",
       ],
       { cellClasses: { 1: deltaClass } },
     );

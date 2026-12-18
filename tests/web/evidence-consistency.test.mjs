@@ -91,3 +91,22 @@ test("every /fonts/*.woff2 URL in web/css/fonts.css exists in web/fonts/ with va
     assert.equal(magic, "wOF2", `Invalid WOFF2 magic header in ${filename}: ${magic}`);
   }
 });
+
+test("EV.reviewguard.rq1ContextCv matches frozen rq1_cv.json and context_probe.json", () => {
+  const rq1Json = JSON.parse(fs.readFileSync(path.join(root, "reproducibility", "metrics", "rq1_cv.json"), "utf8"));
+  const probeJson = JSON.parse(fs.readFileSync(path.join(root, "reproducibility", "metrics", "context_probe.json"), "utf8"));
+  const bs = EV.reviewguard.rq1ContextCv.bootstrapUnbiasedSeeds;
+  const frozenBs = rq1Json.rq1_bootstrap;
+
+  assert.ok(Math.abs(bs.m5MinusM4Row.estimate - frozenBs.m5_minus_m4_cv3_row.estimate) < 1e-6);
+  assert.ok(Math.abs(bs.m5MinusM4Group.estimate - frozenBs.m5_minus_m4_gcv3_product.estimate) < 1e-6);
+  assert.ok(Math.abs(bs.m5MinusShuffled.estimate - frozenBs.m5_minus_m5_shuffled_cv3_row.estimate) < 1e-6);
+  assert.ok(Math.abs(bs.rowMinusGroup.estimate - frozenBs.row_gain_minus_group_gain.estimate) < 1e-6);
+  assert.equal(bs.rowMinusGroup.pValue, frozenBs.row_gain_minus_group_gain.p_value);
+
+  const probe = EV.reviewguard.rq1ContextCv.contextProbeN16;
+  const frozenProbe = probeJson.probe.metrics;
+  assert.equal(probe.changedStateRows, frozenProbe.decision_state_changed_count);
+  assert.equal(probe.goldNoSpamRows, frozenProbe.n_nospam_rows);
+  assert.ok(Math.abs(probe.changedStatePct - frozenProbe.decision_state_changed_rate * 100) < 1e-3);
+});

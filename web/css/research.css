@@ -703,6 +703,14 @@
   padding: 0.45rem;
 }
 
+.figure-note {
+  margin: 0.15rem 0 0;
+  font-size: 0.825rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
 .chart-view-switcher {
   display: inline-flex;
   align-items: center;

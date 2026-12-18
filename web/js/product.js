@@ -237,14 +237,43 @@ function appendHighlightedQuote(container, reviewId, clause, originals) {
   }
 }
 
+const CLAIM_PERCENT_MIN_SUPPORT = 10;
+
 function buildSupportBar(count, support, polarity) {
+  const safeSupport = Number.isInteger(support) && support > 0 ? support : 0;
+  const safeCount = Math.min(safeSupport, Math.max(0, Number.isInteger(count) ? count : 0));
+  const isPos = polarity === "POSITIVE";
+
+  if (safeSupport < CLAIM_PERCENT_MIN_SUPPORT) {
+    const wrap = createEl("div", "claim-support-discrete");
+    wrap.setAttribute("data-mode", "discrete");
+    const dots = createEl("span", "claim-unit-dots");
+    dots.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < safeSupport; i += 1) {
+      const dotClass = i < safeCount
+        ? (isPos ? "claim-unit-dot is-pos" : "claim-unit-dot is-neg")
+        : "claim-unit-dot is-other";
+      dots.append(createEl("span", dotClass));
+    }
+    const note = createEl(
+      "span",
+      "claim-support-note",
+      `${safeCount}/${safeSupport} đánh giá nêu khía cạnh này (chỉ hiển thị số đếm khi dưới ${CLAIM_PERCENT_MIN_SUPPORT} đánh giá)`,
+    );
+    wrap.append(dots, note);
+    return wrap;
+  }
+
+  const pct = Math.round((100 * safeCount) / safeSupport);
+  const ratio = (100 * safeCount) / safeSupport;
+  const wrap = createEl("div", "claim-support-meter");
+  wrap.setAttribute("data-mode", "proportional");
   const svg = createSvgEl("svg", {
     viewBox: "0 0 100 6",
     preserveAspectRatio: "none",
     class: "claim-support-svg",
     "aria-hidden": "true",
   });
-  const ratio = support > 0 ? Math.min(100, Math.max(0, (100 * count) / support)) : 0;
   svg.append(
     createSvgEl("rect", { x: 0, y: 0, width: 100, height: 6, rx: 3, class: "claim-support-track" }),
     createSvgEl("rect", {
@@ -253,10 +282,16 @@ function buildSupportBar(count, support, polarity) {
       width: ratio,
       height: 6,
       rx: 3,
-      class: polarity === "POSITIVE" ? "claim-support-fill--pos" : "claim-support-fill--neg",
+      class: isPos ? "claim-support-fill--pos" : "claim-support-fill--neg",
     }),
   );
-  return svg;
+  const caption = createEl(
+    "p",
+    "claim-support-caption",
+    `${pct}% trong ${safeSupport} đánh giá đã gửi có nhắc khía cạnh này (tỷ lệ đề cập trong mẫu gửi vào, không phải điểm tin cậy hay độ chính xác mô hình).`,
+  );
+  wrap.append(svg, caption);
+  return wrap;
 }
 
 function drawClaims(parent, title, tone, claims, originals, empty = "Chưa có nhận định đạt ngưỡng đồng thuận (≥ 2 đánh giá).") {
@@ -272,7 +307,9 @@ function drawClaims(parent, title, tone, claims, originals, empty = "Chưa có n
     const card = createEl("div", isPos ? "claim-card claim-pos" : "claim-card claim-neg");
     const direction = isPos ? "tích cực" : "tiêu cực";
     const count = `${claim.count}/${claim.support} review`;
-    const percent = claim.support >= 10 ? ` (${Math.round((100 * claim.count) / claim.support)}%)` : "";
+    const percent = claim.support >= CLAIM_PERCENT_MIN_SUPPORT
+      ? ` (${Math.round((100 * claim.count) / claim.support)}%)`
+      : "";
 
     const claimHeading = createEl("p", "claim-heading", `${claim.aspect_vi}: ${count} có nhận xét ${direction}${percent}`);
     card.append(claimHeading, buildSupportBar(claim.count, claim.support, claim.polarity));
@@ -317,99 +354,111 @@ function drawClaims(parent, title, tone, claims, originals, empty = "Chưa có n
 function buildJourneySvg(data, mismatches, onSelectBucket) {
   const valid = Math.max(1, data.counts.valid);
   const bucketKeys = Object.keys(buckets);
+  const mMin = Number.isInteger(data.versions?.m_min) ? data.versions.m_min : 2;
   const totalClaims = data.strengths.length + data.weaknesses.length;
   const serviceClaims = data.service.strengths.length + data.service.weaknesses.length;
   const filteredOut = data.counts.flagged + data.counts.uncertain + data.counts.context_mismatch;
-  const productPairCount = data.reviews
-    .filter((item) => item.bucket === "product")
-    .reduce((sum, item) => sum + (Array.isArray(item.pairs) ? item.pairs.length : 0), 0);
+  const isServicePair = (entry) => typeof entry?.pair === "string" && entry.pair.startsWith("SER&ACC#");
+  const productReviews = data.reviews.filter((item) => item.bucket === "product");
+  const serviceReviews = data.reviews.filter((item) => item.bucket === "service");
+
+  const productAspectPairCount = productReviews.reduce(
+    (sum, item) => sum + (Array.isArray(item.pairs) ? item.pairs.filter((entry) => !isServicePair(entry)).length : 0),
+    0,
+  );
+  const productSerAccPairCount = productReviews.reduce(
+    (sum, item) => sum + (Array.isArray(item.pairs) ? item.pairs.filter(isServicePair).length : 0),
+    0,
+  );
+  const serviceBucketSerAccPairCount = serviceReviews.reduce(
+    (sum, item) => sum + (Array.isArray(item.pairs) ? item.pairs.filter(isServicePair).length : 0),
+    0,
+  );
+  const totalSerAccPairCount = productSerAccPairCount + serviceBucketSerAccPairCount;
+
+  const uniqueEvidenceReviewCount = (claimList) => new Set(
+    claimList.flatMap((claim) => (Array.isArray(claim.evidence) ? claim.evidence.map((item) => item.review_id) : [])),
+  ).size;
+  const productEvidenceReviews = uniqueEvidenceReviewCount([...data.strengths, ...data.weaknesses]);
+  const serviceEvidenceReviews = uniqueEvidenceReviewCount([...data.service.strengths, ...data.service.weaknesses]);
+  const isDisplayOnly = data.versions?.relevance_mode === "display_only";
 
   const svg = createSvgEl("svg", {
-    viewBox: "0 0 760 272",
+    viewBox: "0 0 820 310",
     class: "journey-svg",
-    role: "img",
-    "aria-label": `Biểu đồ hành trình phân nhóm ${data.counts.valid} đánh giá hợp lệ sang bằng chứng sản phẩm, dịch vụ tách riêng và nội dung đã lọc`,
+    role: "group",
+    "aria-label": `Sơ đồ luồng khái niệm phân nhóm ${data.counts.valid} đánh giá hợp lệ sang bằng chứng sản phẩm, dịch vụ tách riêng (từ nhánh sản phẩm và dịch vụ) và nội dung tách lọc`,
   });
 
   // Column labels
   svg.append(
-    createSvgEl("text", { x: 12, y: 18, class: "journey-col-title" }, "1. NGUỒN ĐẦU VÀO"),
-    createSvgEl("text", { x: 248, y: 18, class: "journey-col-title" }, "2. PHÂN NHÓM TỰ ĐỘNG"),
-    createSvgEl("text", { x: 556, y: 18, class: "journey-col-title" }, "3. KẾT QUẢ BẰNG CHỨNG"),
+    createSvgEl("text", { x: 12, y: 18, class: "journey-col-title" }, "1. ĐẦU VÀO HỢP LỆ"),
+    createSvgEl("text", { x: 236, y: 18, class: "journey-col-title" }, "2. PHÂN NHÓM (5 NHÁNH RỜI NHAU)"),
+    createSvgEl("text", { x: 548, y: 18, class: "journey-col-title" }, "3. TỔNG HỢP BẰNG CHỨNG"),
   );
 
   // Column 1: Source card
   svg.append(
-    createSvgEl("rect", { x: 12, y: 32, width: 148, height: 222, rx: 10, class: "journey-source-box" }),
-    createSvgEl("text", { x: 26, y: 92, class: "journey-big-num" }, String(data.counts.valid)),
-    createSvgEl("text", { x: 26, y: 114, class: "journey-sub-strong" }, "đánh giá hợp lệ"),
-    createSvgEl("text", { x: 26, y: 134, class: "journey-sub" }, `trên ${data.counts.submitted} đã gửi`),
+    createSvgEl("rect", { x: 12, y: 30, width: 152, height: 248, rx: 10, class: "journey-source-box" }),
+    createSvgEl("text", { x: 26, y: 84, class: "journey-big-num" }, String(data.counts.valid)),
+    createSvgEl("text", { x: 26, y: 106, class: "journey-sub-strong" }, "đánh giá hợp lệ"),
+    createSvgEl("text", { x: 26, y: 126, class: "journey-sub" }, `trên ${data.counts.submitted} đã gửi`),
   );
   if (data.errors.length > 0) {
-    svg.append(createSvgEl("text", { x: 26, y: 154, class: "journey-sub-warn" }, `${data.errors.length} dòng lỗi bỏ qua`));
+    svg.append(createSvgEl("text", { x: 26, y: 146, class: "journey-sub-warn" }, `${data.errors.length} dòng lỗi bỏ qua`));
   }
   svg.append(
-    createSvgEl("text", { x: 26, y: 238, class: "journey-footnote" }, "Tỷ lệ theo số đếm thực tế"),
+    createSvgEl("line", { x1: 26, y1: 174, x2: 150, y2: 174, class: "journey-divider" }),
+    createSvgEl("text", { x: 26, y: 196, class: "journey-sub-strong" }, "Phân hoạch 5 nhánh"),
+    createSvgEl("text", { x: 26, y: 214, class: "journey-sub" }, `Tổng 5 nhánh = ${data.counts.valid}`),
+    createSvgEl("text", { x: 26, y: 232, class: "journey-sub" }, "Mỗi bài vào đúng 1 nhánh"),
   );
 
-  // Stacked proportional vertical bar along the right edge of Column 1
-  const barX = 148;
-  const barW = 12;
-  const barTop = 42;
-  const barTotalH = 202;
-  svg.append(createSvgEl("rect", { x: barX, y: barTop, width: barW, height: barTotalH, rx: 3, class: "journey-src-track" }));
-
-  const ribbonsLayer = createSvgEl("g", { class: "journey-ribbons" });
+  const edgesLayer = createSvgEl("g", { class: "journey-edges" });
   const cardsLayer = createSvgEl("g", { class: "journey-cards" });
-  svg.append(ribbonsLayer, cardsLayer);
+  svg.append(edgesLayer, cardsLayer);
 
   const interactiveByBucket = new Map();
-  let curY = barTop;
+  const srcOutletYs = [98, 124, 150, 176, 202];
+  const filteredTargetYs = { flagged: 224, uncertain: 238, context_mismatch: 252 };
 
   for (let i = 0; i < bucketKeys.length; i += 1) {
     const key = bucketKeys[i];
     const count = data.counts[key];
     const pct = Math.round((100 * count) / valid);
-    const segH = (barTotalH * count) / valid;
-    const by = 32 + i * 46;
-    const bCenterY = by + 19;
+    const by = 30 + i * 48;
+    const bCenterY = by + 20;
     const bucketEls = [];
 
     if (count > 0) {
-      const srcSeg = createSvgEl("rect", {
-        x: barX,
-        y: curY,
-        width: barW,
-        height: segH,
-        class: `journey-src-seg bucket-${key}`,
+      const sy = srcOutletYs[i];
+      const inPath = `M 164 ${sy} C 200 ${sy}, 200 ${bCenterY}, 236 ${bCenterY}`;
+      const inEdge = createSvgEl("path", {
+        d: inPath,
+        class: `journey-edge edge-${key}`,
+        "data-flow": `source-to-${key}`,
       });
-      cardsLayer.append(srcSeg);
-
-      const x0 = barX + barW;
-      const x1 = 248;
-      const dstH = Math.min(30, segH);
-      const y0Top = curY;
-      const y0Bot = curY + segH;
-      const y1Top = bCenterY - dstH / 2;
-      const y1Bot = bCenterY + dstH / 2;
-      const ribbonPath = `M ${x0} ${y0Top} C 202 ${y0Top}, 206 ${y1Top}, ${x1} ${y1Top} L ${x1} ${y1Bot} C 206 ${y1Bot}, 202 ${y0Bot}, ${x0} ${y0Bot} Z`;
-      const ribbon = createSvgEl("path", {
-        d: ribbonPath,
-        class: `journey-ribbon ribbon-${key}`,
-      });
-      ribbon.addEventListener("click", () => onSelectBucket(key));
-      ribbonsLayer.append(ribbon);
-      bucketEls.push({ el: ribbon, baseClass: `journey-ribbon ribbon-${key}` });
-      curY += segH;
+      inEdge.addEventListener("click", () => onSelectBucket(key));
+      const srcDot = createSvgEl("circle", { cx: 164, cy: sy, r: 3, class: `journey-port bucket-${key}` });
+      const dstDot = createSvgEl("circle", { cx: 236, cy: bCenterY, r: 3, class: `journey-port bucket-${key}` });
+      edgesLayer.append(inEdge, srcDot, dstDot);
+      bucketEls.push(
+        { el: inEdge, baseClass: `journey-edge edge-${key}` },
+        { el: srcDot, baseClass: `journey-port bucket-${key}` },
+        { el: dstDot, baseClass: `journey-port bucket-${key}` },
+      );
     }
 
     // Column 2 bucket card
     const baseGroupClass = count > 0 ? `journey-bucket-node node-${key}` : `journey-bucket-node node-${key} is-empty`;
+    const bucketMetaText = data.counts.valid >= CLAIM_PERCENT_MIN_SUPPORT
+      ? `${count}/${data.counts.valid} đánh giá (${pct}%)`
+      : `${count}/${data.counts.valid} đánh giá`;
     const group = createSvgEl("g", {
       class: baseGroupClass,
       role: "button",
       tabindex: "0",
-      "aria-label": `Lọc theo nhóm ${buckets[key]}: ${count} đánh giá (${pct}%)`,
+      "aria-label": `Lọc theo nhóm ${buckets[key]}: ${bucketMetaText}`,
     });
     group.addEventListener("click", () => onSelectBucket(key));
     group.addEventListener("keydown", (event) => {
@@ -420,70 +469,136 @@ function buildJourneySvg(data, mismatches, onSelectBucket) {
     });
 
     group.append(
-      createSvgEl("rect", { x: 248, y: by, width: 224, height: 38, rx: 8, class: "journey-bucket-bg" }),
-      createSvgEl("rect", { x: 248, y: by, width: 6, height: 38, rx: 3, class: `bucket-${key}` }),
-      createSvgEl("text", { x: 264, y: by + 16, class: "journey-bucket-title" }, journeyBucketNames[key] ?? buckets[key]),
-      createSvgEl("text", { x: 264, y: by + 31, class: "journey-bucket-meta" }, `${count} đánh giá (${pct}%)`),
+      createSvgEl("rect", { x: 236, y: by, width: 224, height: 40, rx: 8, class: "journey-bucket-bg" }),
+      createSvgEl("rect", { x: 236, y: by, width: 6, height: 40, rx: 3, class: `bucket-${key}` }),
+      createSvgEl("text", { x: 252, y: by + 17, class: "journey-bucket-title" }, journeyBucketNames[key] ?? buckets[key]),
+      createSvgEl("text", { x: 252, y: by + 32, class: "journey-bucket-meta" }, bucketMetaText),
     );
     cardsLayer.append(group);
     bucketEls.push({ el: group, baseClass: baseGroupClass });
 
-    // Column 2 -> Column 3 outgoing ribbons (strictly data-driven)
+    // Column 2 -> Column 3 conceptual flow connectors (uniform stroke, non-overlapping)
     if (count > 0) {
-      const outX0 = 472;
-      const outX1 = 556;
-      const outH = Math.min(22, segH);
-      let outTargetY = 220;
-      let outTone = key;
       if (key === "product") {
-        outTargetY = 69;
-        outTone = "product";
+        // Product bucket -> Product claims (product aspects A_prod only)
+        const prodEdge = createSvgEl("path", {
+          d: "M 460 42 C 504 42, 504 60, 548 60",
+          class: "journey-edge journey-edge-out edge-product",
+          "data-flow": "product-to-product",
+        });
+        const prodOutDot = createSvgEl("circle", { cx: 548, cy: 60, r: 3, class: "journey-port bucket-product" });
+        edgesLayer.append(prodEdge, prodOutDot);
+        bucketEls.push(
+          { el: prodEdge, baseClass: "journey-edge journey-edge-out edge-product" },
+          { el: prodOutDot, baseClass: "journey-port bucket-product" },
+        );
+
+        // Product bucket -> Service claims (SER&ACC pairs from product U service, without double-counting reviews)
+        const crossState = productSerAccPairCount > 0 ? "" : " is-potential";
+        const crossEdgeClass = `journey-edge journey-edge-out journey-edge-cross edge-service${crossState}`;
+        const crossEdge = createSvgEl("path", {
+          d: "M 460 58 C 504 58, 504 138, 548 138",
+          class: crossEdgeClass,
+          "data-flow": "product-to-service",
+          "data-ser-acc-pairs": String(productSerAccPairCount),
+        });
+        const crossDotClass = `journey-port bucket-service${crossState}`;
+        const crossDot = createSvgEl("circle", { cx: 548, cy: 138, r: 3, class: crossDotClass });
+        const crossPillClass = `journey-edge-pill${crossState}`;
+        const crossPill = createSvgEl("rect", { x: 472, y: 90, width: 64, height: 16, rx: 8, class: crossPillClass });
+        const crossLabelClass = `journey-edge-label${crossState}`;
+        const crossLabel = createSvgEl("text", { x: 504, y: 101, "text-anchor": "middle", class: crossLabelClass }, "SER&ACC");
+        edgesLayer.append(crossEdge, crossDot, crossPill, crossLabel);
+        bucketEls.push(
+          { el: crossEdge, baseClass: crossEdgeClass },
+          { el: crossDot, baseClass: crossDotClass },
+          { el: crossPill, baseClass: crossPillClass },
+          { el: crossLabel, baseClass: crossLabelClass },
+        );
       } else if (key === "service") {
-        outTargetY = 146;
-        outTone = "service";
+        const svcEdge = createSvgEl("path", {
+          d: "M 460 98 C 504 98, 504 160, 548 160",
+          class: "journey-edge journey-edge-out edge-service",
+          "data-flow": "service-to-service",
+        });
+        const svcDot = createSvgEl("circle", { cx: 548, cy: 160, r: 3, class: "journey-port bucket-service" });
+        edgesLayer.append(svcEdge, svcDot);
+        bucketEls.push(
+          { el: svcEdge, baseClass: "journey-edge journey-edge-out edge-service" },
+          { el: svcDot, baseClass: "journey-port bucket-service" },
+        );
+      } else {
+        const ty = filteredTargetYs[key] ?? 238;
+        const filtEdge = createSvgEl("path", {
+          d: `M 460 ${bCenterY} C 504 ${bCenterY}, 504 ${ty}, 548 ${ty}`,
+          class: `journey-edge journey-edge-out edge-${key}`,
+          "data-flow": `${key}-to-excluded`,
+        });
+        const filtDot = createSvgEl("circle", { cx: 548, cy: ty, r: 3, class: `journey-port bucket-${key}` });
+        edgesLayer.append(filtEdge, filtDot);
+        bucketEls.push(
+          { el: filtEdge, baseClass: `journey-edge journey-edge-out edge-${key}` },
+          { el: filtDot, baseClass: `journey-port bucket-${key}` },
+        );
       }
-      const syTop = bCenterY - outH / 2;
-      const syBot = bCenterY + outH / 2;
-      const tyTop = outTargetY - outH / 2;
-      const tyBot = outTargetY + outH / 2;
-      const outD = `M ${outX0} ${syTop} C 512 ${syTop}, 516 ${tyTop}, ${outX1} ${tyTop} L ${outX1} ${tyBot} C 516 ${tyBot}, 512 ${syBot}, ${outX0} ${syBot} Z`;
-      const outRibbon = createSvgEl("path", {
-        d: outD,
-        class: `journey-ribbon journey-ribbon-out ribbon-${outTone}`,
-      });
-      ribbonsLayer.append(outRibbon);
-      bucketEls.push({ el: outRibbon, baseClass: `journey-ribbon journey-ribbon-out ribbon-${outTone}` });
     }
 
     interactiveByBucket.set(key, bucketEls);
   }
 
-  // Column 3: 3 Output cards
-  const outProductClass = data.counts.product > 0 ? "journey-out-box journey-out-ok" : "journey-out-box is-empty";
+  // Column 3: 3 Output cards (strictly separated metrics: claims, pairs, evidence reviews, MatchGate flags)
+  const outProductClass = (data.counts.product > 0 || totalClaims > 0)
+    ? "journey-out-box journey-out-ok"
+    : "journey-out-box is-empty";
   cardsLayer.append(
-    createSvgEl("rect", { x: 556, y: 32, width: 192, height: 74, rx: 10, class: outProductClass }),
-    createSvgEl("text", { x: 570, y: 54, class: "journey-out-title journey-out-title--ok" }, "Bằng chứng sản phẩm"),
-    createSvgEl("text", { x: 570, y: 74, class: "journey-out-stat" }, `${totalClaims} nhận định đạt ngưỡng ≥ 2`),
-    createSvgEl("text", { x: 570, y: 92, class: "journey-sub" }, `${productPairCount} câu trích khía cạnh`),
+    createSvgEl("rect", { x: 548, y: 30, width: 260, height: 74, rx: 10, class: outProductClass }),
+    createSvgEl("text", { x: 562, y: 49, class: "journey-out-title journey-out-title--ok" }, "Bằng chứng sản phẩm"),
+    createSvgEl("text", { x: 562, y: 66, class: "journey-out-stat" }, `${totalClaims} nhận định (ngưỡng ≥ ${mMin})`),
+    createSvgEl("text", { x: 562, y: 81, class: "journey-sub" }, `Khía cạnh SP (nhánh SP): ${productAspectPairCount} cặp`),
+    createSvgEl("text", { x: 562, y: 95, class: "journey-sub" }, `Bằng chứng được chọn: ${productEvidenceReviews} review`),
   );
 
-  const outServiceClass = data.counts.service > 0 ? "journey-out-box journey-out-service" : "journey-out-box is-empty";
+  const hasServiceFlow = data.counts.service > 0 || totalSerAccPairCount > 0 || serviceClaims > 0;
+  const outServiceClass = hasServiceFlow ? "journey-out-box journey-out-service" : "journey-out-box is-empty";
   cardsLayer.append(
-    createSvgEl("rect", { x: 556, y: 116, width: 192, height: 60, rx: 10, class: outServiceClass }),
-    createSvgEl("text", { x: 570, y: 137, class: "journey-out-title journey-out-title--service" }, "Dịch vụ tách riêng"),
-    createSvgEl("text", { x: 570, y: 155, class: "journey-out-stat" }, `${data.service.reviews} đánh giá shop`),
-    createSvgEl("text", { x: 570, y: 169, class: "journey-sub" }, `${serviceClaims} nhận định dịch vụ`),
+    createSvgEl("rect", { x: 548, y: 114, width: 260, height: 76, rx: 10, class: outServiceClass }),
+    createSvgEl("text", { x: 562, y: 133, class: "journey-out-title journey-out-title--service" }, "Dịch vụ tách riêng (SER&ACC)"),
+    createSvgEl("text", { x: 562, y: 150, class: "journey-out-stat" }, `${serviceClaims} nhận định dịch vụ (ngưỡng ≥ ${mMin})`),
+    createSvgEl("text", { x: 562, y: 165, class: "journey-sub" }, `Cặp SER&ACC (SP ∪ dịch vụ): ${totalSerAccPairCount} cặp`),
+    createSvgEl("text", { x: 562, y: 179, class: "journey-sub" }, `Bằng chứng: ${serviceEvidenceReviews} review (nhánh DV: ${data.counts.service})`),
   );
 
-  const outFilteredClass = filteredOut > 0 ? "journey-out-box journey-out-muted" : "journey-out-box is-empty";
-  const thirdNote = mismatches.length
-    ? `+${mismatches.length} cờ khớp SP tham khảo`
-    : "Không gộp vào phần sản phẩm";
+  const outFilteredClass = (filteredOut > 0 || mismatches.length > 0)
+    ? "journey-out-box journey-out-muted"
+    : "journey-out-box is-empty";
+  let thirdLineA = "Gồm nhánh cần thận trọng và chưa rõ ràng";
+  let thirdLineB = "Không dùng làm bằng chứng nhận định";
+  let thirdLineAClass = "journey-sub";
+  if (isDisplayOnly) {
+    thirdLineA = `MatchGate (display_only): ${mismatches.length} cờ tham khảo`;
+    thirdLineB = mismatches.length > 0
+      ? "Gắn cờ trên nhánh SP, không cộng vào tổng"
+      : "Không tự loại bài hay đổi nhãn spam";
+    thirdLineAClass = mismatches.length > 0 ? "journey-sub-context" : "journey-sub";
+  } else if (data.counts.context_mismatch > 0) {
+    thirdLineA = `Gồm ${data.counts.context_mismatch} bài lệch SP (MatchGate)`;
+    thirdLineAClass = "journey-sub-context";
+  }
   cardsLayer.append(
-    createSvgEl("rect", { x: 556, y: 186, width: 192, height: 68, rx: 10, class: outFilteredClass }),
-    createSvgEl("text", { x: 570, y: 208, class: "journey-out-title" }, "Tách lọc & đối chiếu"),
-    createSvgEl("text", { x: 570, y: 227, class: "journey-out-stat" }, `${filteredOut} đánh giá ngoài tổng hợp`),
-    createSvgEl("text", { x: 570, y: 244, class: mismatches.length ? "journey-sub-context" : "journey-sub" }, thirdNote),
+    createSvgEl("rect", { x: 548, y: 200, width: 260, height: 78, rx: 10, class: outFilteredClass }),
+    createSvgEl("text", { x: 562, y: 219, class: "journey-out-title" }, "Tách lọc ngoài tổng hợp"),
+    createSvgEl("text", { x: 562, y: 236, class: "journey-out-stat" }, `${filteredOut} đánh giá ngoài tổng hợp`),
+    createSvgEl("text", { x: 562, y: 251, class: thirdLineAClass }, thirdLineA),
+    createSvgEl("text", { x: 562, y: 265, class: "journey-sub" }, thirdLineB),
+  );
+
+  svg.append(
+    createSvgEl("line", { x1: 12, y1: 288, x2: 808, y2: 288, class: "journey-divider" }),
+    createSvgEl(
+      "text",
+      { x: 12, y: 303, class: "journey-footnote" },
+      "Sơ đồ luồng khái niệm, độ rộng nhánh không hàm ý tỷ lệ định lượng.",
+    ),
   );
 
   return { svg, interactiveByBucket };
@@ -642,7 +757,7 @@ function render(data, rows) {
     claims.append(createEl(
       "p",
       "section-sub",
-      "Mỗi nhận định chỉ được tổng hợp khi có ít nhất 2 đánh giá độc lập cùng nêu và gắn trực tiếp về câu gốc.",
+      "Mỗi nhận định chỉ được tổng hợp khi có ít nhất 2 đánh giá riêng biệt cùng hỗ trợ một khía cạnh và sắc thái, luôn gắn trực tiếp về câu gốc.",
     ));
     const cols = createEl("div", "claims-columns");
     drawClaims(cols, "Điểm mạnh nổi bật", "pos", data.strengths, originals);
@@ -661,7 +776,13 @@ function render(data, rows) {
   let applyBucketQuickFilter = () => {};
   const journeyWrap = createEl("div", "journey-svg-wrap");
   const { svg: journeySvg, interactiveByBucket } = buildJourneySvg(data, mismatches, (key) => applyBucketQuickFilter(key));
-  journeyWrap.append(journeySvg);
+  const mMin = Number.isInteger(data.versions?.m_min) ? data.versions.m_min : 2;
+  const journeyNote = createEl(
+    "p",
+    "journey-diagram-note",
+    `Lưu ý phân tách đơn vị: cột 2 đếm số đánh giá theo 5 nhánh rời nhau; cột 3 tách rõ số nhận định (ngưỡng m_min = ${mMin}), số cặp khía cạnh dự đoán và số đánh giá được trích dẫn. Khía cạnh Dịch vụ & phụ kiện (SER&ACC) tổng hợp từ cả nhánh sản phẩm và nhánh dịch vụ mà không đếm trùng đánh giá.`,
+  );
+  journeyWrap.append(journeySvg, journeyNote);
   quality.append(journeyWrap);
 
   const bar = createSvgEl("svg", {
@@ -738,7 +859,7 @@ function render(data, rows) {
   service.append(createEl(
     "p",
     "section-sub",
-    `${data.service.reviews} đánh giá về shop và giao hàng (${data.service.ser_acc_positive} tích cực, ${data.service.ser_acc_negative} tiêu cực)`,
+    `${data.service.reviews} đánh giá thuộc nhánh dịch vụ; khía cạnh Dịch vụ & phụ kiện (SER&ACC) tổng hợp trên cả nhánh sản phẩm và nhánh dịch vụ: ${data.service.ser_acc_positive} nhận xét tích cực, ${data.service.ser_acc_negative} nhận xét tiêu cực.`,
   ));
   const svcCols = createEl("div", "claims-columns");
   drawClaims(svcCols, "Điểm mạnh dịch vụ", "pos", data.service.strengths, originals);

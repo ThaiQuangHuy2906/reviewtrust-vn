@@ -231,7 +231,13 @@ def test_review_explain_highlights_partial_unavailable_and_xss(r02_app, browser)
     page.locator("#explain-visual").wait_for(state="visible")
     assert page.locator(".tok-pos", has_text="giao hàng").count() == 1
     assert page.locator(".tok-neg", has_text="nhanh").count() == 1
-    assert page.get_by_text("Mức ảnh hưởng của từng từ tới xác suất mô hình, không phải nguyên nhân.").is_visible()
+    explain_note = page.locator("#explain-body .explain-note")
+    assert explain_note.is_visible()
+    disclaimer_text = explain_note.inner_text().lower()
+    assert "ảnh hưởng của từng từ" in disclaimer_text
+    assert "xác suất mô hình" in disclaimer_text
+    assert "che thử" in disclaimer_text
+    assert "không phải nguyên nhân" in disclaimer_text
     assert page.locator("#explain-text img").count() == 0
     assert page.evaluate("window.xss ?? 0") == 0
 

@@ -522,13 +522,65 @@
   line-height: 1.4;
 }
 
+.claim-support-discrete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.48rem;
+  margin-bottom: 0.58rem;
+}
+
+.claim-unit-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.claim-unit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.claim-unit-dot.is-pos {
+  background: var(--sem-ok);
+}
+
+.claim-unit-dot.is-neg {
+  background: var(--sem-flag);
+}
+
+.claim-unit-dot.is-other {
+  background: var(--bg-quiet);
+  border: 1px solid var(--line-strong);
+}
+
+.claim-support-note {
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--ink-muted);
+}
+
+.claim-support-meter {
+  margin-bottom: 0.58rem;
+}
+
 .claim-support-svg {
   display: block;
   width: 100%;
   height: 6px;
   border-radius: var(--r-pill);
   overflow: hidden;
-  margin-bottom: 0.58rem;
+  margin-bottom: 0.36rem;
+}
+
+.claim-support-caption {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.44;
+  color: var(--ink-muted);
 }
 
 .claim-support-track { fill: var(--bg-quiet); }
@@ -610,8 +662,17 @@
 .journey-svg {
   display: block;
   width: 100%;
-  min-width: 600px;
+  min-width: 620px;
   height: auto;
+}
+
+.journey-diagram-note {
+  margin: 0.65rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
 
 .journey-col-title {
@@ -628,8 +689,9 @@
   stroke-width: 1;
 }
 
-.journey-src-track {
-  fill: var(--bg-quiet);
+.journey-divider {
+  stroke: var(--line);
+  stroke-width: 1;
 }
 
 .journey-big-num {
@@ -641,64 +703,125 @@
 
 .journey-sub-strong {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   fill: var(--ink-2);
 }
 
 .journey-sub {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   fill: var(--ink-muted);
 }
 
 .journey-sub-warn {
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   fill: var(--sem-warn);
 }
 
 .journey-sub-context {
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   fill: var(--sem-context);
 }
 
 .journey-footnote {
   font-family: var(--font-sans);
-  font-size: 9.5px;
+  font-size: 9.8px;
   fill: var(--ink-subtle);
 }
 
-.journey-ribbon {
-  fill-opacity: 0.28;
+.journey-edge {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-opacity: 0.72;
   cursor: pointer;
 }
 
-.journey-ribbon-out {
-  fill-opacity: 0.2;
+.journey-edge-out {
+  stroke-opacity: 0.68;
   cursor: default;
 }
 
-.journey-ribbon:hover {
-  fill-opacity: 0.48;
+.journey-edge-cross {
+  stroke-dasharray: 5 3;
+  stroke-width: 2;
 }
 
-.journey-ribbon.is-active {
-  fill-opacity: 0.58;
+.journey-edge-cross.is-potential {
+  stroke-opacity: 0.36;
 }
 
-.journey-ribbon.is-dimmed {
-  fill-opacity: 0.07;
+.journey-edge:hover {
+  stroke-opacity: 1;
+  stroke-width: 2.8;
 }
 
-.ribbon-product { fill: var(--sem-ok); }
-.ribbon-service { fill: var(--sem-service); }
-.ribbon-flagged { fill: var(--sem-flag); }
-.ribbon-uncertain { fill: var(--sem-warn-accent); }
-.ribbon-context_mismatch { fill: var(--sem-context); }
+.journey-edge.is-active {
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+
+.journey-edge.is-dimmed {
+  stroke-opacity: 0.14;
+}
+
+.edge-product { stroke: var(--sem-ok); }
+.edge-service { stroke: var(--sem-service); }
+.edge-flagged { stroke: var(--sem-flag); }
+.edge-uncertain { stroke: var(--sem-warn-accent); }
+.edge-context_mismatch { stroke: var(--sem-context); }
+
+.journey-port {
+  opacity: 0.85;
+}
+
+.journey-port.is-potential {
+  opacity: 0.4;
+}
+
+.journey-port.is-active {
+  opacity: 1;
+}
+
+.journey-port.is-dimmed {
+  opacity: 0.16;
+}
+
+.journey-edge-pill {
+  fill: var(--bg-surface);
+  stroke: var(--sem-service-border);
+  stroke-width: 1;
+}
+
+.journey-edge-pill.is-potential {
+  fill: var(--bg-tint);
+  stroke-dasharray: 3 2;
+  opacity: 0.8;
+}
+
+.journey-edge-pill.is-dimmed {
+  opacity: 0.22;
+}
+
+.journey-edge-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: var(--sem-service);
+}
+
+.journey-edge-label.is-potential {
+  opacity: 0.72;
+}
+
+.journey-edge-label.is-dimmed {
+  opacity: 0.22;
+}
 
 .journey-bucket-node {
   cursor: pointer;
@@ -1172,13 +1295,17 @@
  * ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
-  .journey-ribbon,
+  .journey-edge,
+  .journey-port,
+  .journey-edge-pill,
+  .journey-edge-label,
   .journey-bucket-node,
   .journey-bucket-bg,
   .quality-bar-seg {
     transition:
       opacity var(--dur-base) var(--ease-out),
-      fill-opacity var(--dur-fast) var(--ease-out),
+      stroke-opacity var(--dur-fast) var(--ease-out),
+      stroke-width var(--dur-fast) var(--ease-out),
       stroke var(--dur-fast) var(--ease-out),
       fill var(--dur-fast) var(--ease-out);
   }

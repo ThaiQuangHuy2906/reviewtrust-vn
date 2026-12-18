@@ -110,8 +110,8 @@
                 <li class="overview-finding-row">
                   <div class="overview-finding-body">
                     <p class="overview-finding-kicker">02 - Mô tả sản phẩm có giúp lọc spam tốt hơn?</p>
-                    <p class="overview-finding-headline"><strong>Không cải thiện trên sản phẩm mới</strong>; triển khai M4 gọn nhẹ thay vì M5.</p>
-                    <p class="overview-finding-detail">Khi tách hoàn toàn theo nhóm sản phẩm trên tập Train (2 hạt giống không chọn siêu tham số: seed 13 &amp; 2026), chênh lệch M5 so với M4 chỉ đạt +0,30 đ% (95% CI chứa 0, p = 0,673). Trên tập kiểm tra tách riêng (ViSpamReviews Test, seed 42), M5 đạt 75,58% so với M4 77,18% (chênh −1,60 đ%, không có ý nghĩa).</p>
+                    <p class="overview-finding-headline"><strong>Chưa đủ bằng chứng cải thiện trên sản phẩm mới</strong>; triển khai M4 gọn nhẹ theo tiêu chí khóa trước Test.</p>
+                    <p class="overview-finding-detail">Trên CV tách nhóm sản phẩm (<code>gcv3_product</code>, 2 hạt giống không chọn siêu tham số: seed 13 và 2026), chênh lệch <code>M5 − M4</code> là +0,30 đ% (95% CI [−1,08; +1,71] đ%, p = 0,673), chưa đủ bằng chứng cải thiện và cũng không chứng minh hiệu ứng bằng 0. Nhóm chốt giữ M4 trước khi mở Test theo tiêu chí 3 hạt giống (<code>D-116</code>); trên ViSpamReviews Test (seed 42), M5 đạt 75,58% so với M4 77,18% (C2: −1,60 đ%, 95% CI [−3,51; −0,00] đ%, Holm p = 0,0500, chưa đạt ý nghĩa ở α = 0,05).</p>
                   </div>
                   <div class="overview-finding-action">
                     <a class="chapter-jump-btn" href="#product-context" data-chapter-jump="product-context">Đọc bằng chứng →</a>
@@ -185,7 +185,7 @@
                       <span class="glossary-title">Bộ lọc kèm mô tả sản phẩm</span>
                       <span class="tag tag-context">M5 - Đối chứng nghiên cứu</span>
                     </div>
-                    <p class="glossary-desc">PhoBERT-base ghép vector mô tả sản phẩm đóng băng (L = 254, K = 4). Không triển khai vì không vượt ngưỡng trên nhóm sản phẩm mới.</p>
+                    <p class="glossary-desc">PhoBERT-base ghép vector mô tả sản phẩm đóng băng (L = 254, K = 4). Không triển khai vì không đạt tiêu chí thăng hạng 3 hạt giống khóa trước Test (D-116).</p>
                   </div>
 
                   <div class="glossary-card glossary-card--deployed">
@@ -401,32 +401,33 @@
           <article id="product-context" class="research-chapter" data-chapter-panel="product-context" aria-labelledby="ch-title-product-context" hidden>
             <header class="chapter-header">
               <p class="eyebrow">CHƯƠNG 04</p>
-              <h2 id="ch-title-product-context">Vai trò mô tả sản phẩm (Ngữ cảnh vs. Ghi nhớ)</h2>
-              <p class="chapter-lead">Câu hỏi nghiên cứu trọng tâm nhất của dự án: liệu việc cung cấp thêm mô tả và danh mục sản phẩm có thực sự giúp bộ lọc spam tổng quát hóa sang sản phẩm mới hay không.</p>
+              <h2 id="ch-title-product-context">Vai trò mô tả sản phẩm (Ngữ cảnh &amp; Tổng quát hóa)</h2>
+              <p class="chapter-lead">Câu hỏi nghiên cứu trọng tâm của dự án: liệu việc cung cấp thêm mô tả và danh mục sản phẩm có đủ bằng chứng giúp bộ lọc spam tổng quát hóa tốt hơn sang sản phẩm mới hay không.</p>
             </header>
 
             <section class="finding-block" aria-labelledby="q-rq1">
               <p class="finding-question-label">Câu hỏi nghiên cứu trọng tâm</p>
               <h3 id="q-rq1" class="finding-question">Đưa thêm mô tả và danh mục sản phẩm (M5) có thực sự giúp lọc spam tốt hơn trên sản phẩm mới không?</h3>
 
-              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> <strong>Không có bằng chứng cải thiện trên sản phẩm mới.</strong> Trên 2 hạt giống không dùng để chọn siêu tham số (seed 13 &amp; 2026), khi sản phẩm lặp lại giữa tập học và tập thử (CV theo dòng), M5 nhỉnh hơn M4 +1,26 đ% (p = 0,002); nhưng khi tách hoàn toàn theo nhóm sản phẩm, chênh lệch co về <strong>+0,30 đ%</strong> với khoảng tin cậy 95% chứa 0 ([−1,08; +1,71] đ%, p = 0,673). Trên tập kiểm tra tách riêng (ViSpamReviews Test, seed 42), M5 đạt 75,58% so với M4 77,18% (chênh −1,60 đ%, Holm p = 0,0500, không có ý nghĩa). Nhóm quyết định triển khai <strong>M4</strong> gọn nhẹ trước khi mở tập kiểm tra.</p>
+              <p class="chapter-takeaway"><strong>Kết luận chính:</strong> <strong>Chưa đủ bằng chứng thống kê cho thấy M5 cải thiện trên sản phẩm chưa xuất hiện khi huấn luyện, nhưng cũng không đủ bằng chứng khẳng định hiệu ứng thực bằng 0.</strong> Trong giao thức kiểm định RQ1 bằng bootstrap ghép cặp theo cụm sản phẩm (<code>n = 2.000</code>, <code>seed = 2026</code>, trung bình xác suất qua 2 hạt giống không chọn siêu tham số <code>{13, 2026}</code>), <code>M5 − M4</code> đạt mức tăng dương trên CV theo dòng (<code>cv3_row</code>: <strong>+1,26 đ%</strong>, 95% CI [+0,48; +2,01] đ%, p = 0,002), còn trên CV tách nhóm sản phẩm (<code>gcv3_product</code>) đạt <strong>+0,30 đ%</strong> (95% CI [−1,08; +1,71] đ%, p = 0,673). Chênh lệch giữa hai mức tăng (<code>Row − Group</code>) là <strong>+0,96 đ%</strong> (95% CI [−0,54; +2,45] đ%, p = 0,200), nên chưa được xác lập về mặt thống kê. Nhóm đã chốt triển khai <strong>M4</strong> trước khi mở khóa tập Test theo tiêu chí thăng hạng đăng ký trước trên 3 hạt giống <code>{42, 13, 2026}</code> (<code>D-116</code>); trên ViSpamReviews Test (seed 42, <code>C2</code>), M5 đạt 75,58% so với M4 77,18% (<code>M5 − M4 = −1,60 đ%</code>, 95% CI [−3,51; −0,00] đ%, Holm p = 0,0500, chưa đạt ý nghĩa ở ngưỡng α = 0,05).</p>
 
               <div id="rq1-forest-chart" class="figure-frame"></div>
 
               <div class="finding-prose">
-                <p><strong>Vì sao đánh giá theo dòng dễ gây hiểu nhầm?</strong> Trong ViSpamReviews, 99,3% đánh giá của tập Test thuộc về các sản phẩm đã xuất hiện trong tập Train. Nhờ giữ cố định bộ mã hóa mô tả đóng băng (L = 254, K = 4 cửa sổ), M5 có thể tận dụng dấu hiệu nhận diện sản phẩm quen trong CV theo dòng (thể hiện qua đối chứng mô tả xáo +0,92 đ%, p = 0,035), nhưng lợi thế đó biến mất ngay khi mô hình gặp sản phẩm chưa từng thấy.</p>
-                <p>Phép kiểm tra độ nhạy ngữ cảnh bổ sung củng cố nhận định này: khi tráo ngẫu nhiên mô tả và danh mục sản phẩm trên toàn bộ <strong>10.507</strong> đánh giá bình thường trong tập Train, trạng thái quyết định của M5 chỉ thay đổi ở đúng <strong>60/10.507 (0,571%)</strong> dòng. Điều đó cho thấy phần lớn quyết định vẫn dựa vào chính nội dung câu bình luận.</p>
+                <p><strong>Đọc đúng kết quả giữa CV theo dòng và CV tách nhóm sản phẩm:</strong> Trong ViSpamReviews, <strong>99,3%</strong> dòng của tập Test (3.935/3.963) thuộc về các sản phẩm đã xuất hiện trong tập Train. Trên <code>cv3_row</code> (2 hạt giống <code>{13, 2026}</code>), M5 cao hơn M4 (+1,26 đ%, 95% CI [+0,48; +2,01] đ%, p = 0,002) và cao hơn đối chứng <code>M5</code> dùng mô tả bị xáo trong cùng danh mục (<code>M5 (mô tả thật) − M5 (mô tả xáo) = +0,92 đ%</code>, 95% CI [+0,09; +1,70] đ%, p = 0,035). Tuy nhiên, do sản phẩm lặp lại giữa các tập con, CV theo dòng không thể tách bạch hoàn toàn tín hiệu ngữ cảnh có khả năng tổng quát hóa khỏi lợi thế gắn với sản phẩm quen. Khi tách hoàn toàn theo 1.637 nhóm sản phẩm (<code>gcv3_product</code>), ước lượng <code>M5 − M4</code> là +0,30 đ% với khoảng tin cậy 95% rộng ([−1,08; +1,71] đ%, p = 0,673): dữ liệu chưa đủ chứng minh lợi ích trên sản phẩm mới, nhưng cũng không chứng minh lợi ích đó bằng 0 hay kết luận chắc chắn rằng M5 chỉ ghi nhớ sản phẩm. Quan trọng hơn, chênh lệch trực tiếp giữa hai mức tăng (<code>Row − Group = +0,96 đ%</code>, 95% CI [−0,54; +2,45] đ%, p = 0,200) chưa đạt ý nghĩa thống kê, nên không được suy diễn rằng lợi thế chắc chắn biến mất khi gặp sản phẩm mới chỉ vì một khoảng tin cậy loại trừ 0 còn khoảng kia chứa 0.</p>
+                <p><strong>Phạm vi diễn giải của phép thử hoán đổi ngữ cảnh (N16):</strong> Trên <strong>10.507</strong> dòng gold <code>NO-SPAM</code> của tập Train, khi dùng mô hình <code>M5</code> (<code>gcv3_product</code>, seed 42, chưa hiệu chỉnh nhiệt độ) và thay mô tả cùng danh mục bằng một sản phẩm ngẫu nhiên khác danh mục và khác nhóm sản phẩm, trạng thái quyết định (<code>decision_state</code>) thay đổi ở <strong>60/10.507 (0,571%)</strong> dòng. Kết quả chẩn đoán này chỉ phản ánh độ nhạy thấp của <code>decision_state</code> dưới đúng phép hoán đổi đó trên nhóm <code>NO-SPAM</code>, không phải thước đo độ chính xác và không chứng minh mô hình hoàn toàn bỏ qua ngữ cảnh sản phẩm.</p>
+                <p><strong>Tách biệt kiểm định suy luận RQ1 và quy tắc triển khai M4 (D-116):</strong> Biểu đồ trên dùng bộ 2 hạt giống <code>{13, 2026}</code> để loại trừ thiên lệch chọn tốc độ học trên seed 42. Trong khi đó, quyết định triển khai <strong>M4</strong> thay vì <strong>M5</strong> được chốt trước khi mở khóa tập Dev và Test bằng tiêu chí kỹ thuật đăng ký trước trên trung bình 3 hạt giống <code>{42, 13, 2026}</code> (ML_SPEC §7.4): yêu cầu M5 tăng đồng thời ≥ +1,00 đ% Macro-F1 ở cả <code>cv3_row</code> lẫn <code>gcv3_product</code> và không giảm quá 3,00 đ% ở <code>SPAM-1</code> hoặc <code>SPAM-2</code>. Thực tế, M5 chỉ đạt <strong>+0,38 đ%</strong> trên <code>cv3_row</code> và <strong>−0,93 đ%</strong> trên <code>gcv3_product</code> (riêng <code>SPAM-2</code> giảm <strong>−3,31 đ%</strong>), nên không đạt ngưỡng thăng hạng.</p>
               </div>
 
               <div class="context-limits-box">
                 <p class="context-limits-title">Bối cảnh thực nghiệm &amp; giới hạn kết luận</p>
-                <p class="context-limits-text">Kết luận này gắn với thiết kế bộ mã hóa mô tả đóng băng <code>M5</code> (vector cửa sổ lưu sẵn, 135,7 triệu tham số huấn luyện) trên tập ViSpamReviews. Kết quả không loại trừ khả năng các kiến trúc ghép sâu đồng huấn luyện hai nhánh có thể khai thác ngữ cảnh tốt hơn khi có ngân sách GPU và dữ liệu đa sản phẩm lớn hơn.</p>
+                <p class="context-limits-text">Các kết quả trên gắn với kiến trúc bộ mã hóa mô tả đóng băng <code>M5</code> (vector cửa sổ lưu sẵn <code>L = 254</code>, <code>K = 4</code>, 135,7 triệu tham số huấn luyện) trên tập ViSpamReviews. Việc chưa xác lập lợi ích thống kê trên <code>gcv3_product</code> và không đạt ngưỡng thăng hạng <code>D-116</code> không loại trừ khả năng các kiến trúc ghép sâu đồng huấn luyện hai nhánh có thể khai thác ngữ cảnh tốt hơn khi có ngân sách GPU và dữ liệu đa sản phẩm lớn hơn.</p>
               </div>
 
               <details class="research-details">
-                <summary>Xem bảng kiểm định chéo 3 hạt giống, tiêu chí giữ M4 (D-116) &amp; 3 đối chứng cắt thành phần</summary>
+                <summary>Xem bảng kiểm định chéo 3 hạt giống (D-116) &amp; 3 đối chứng cắt thành phần (N16)</summary>
                 <div class="details-body">
-                  <p class="details-subhead">So sánh M4 và M5 trên hai giao thức chia tách tập Train (trung bình 3 hạt giống)</p>
+                  <p class="details-subhead">Tiêu chí thăng hạng trước Test (D-116): trung bình 3 hạt giống {42, 13, 2026} (khác với bootstrap 2 hạt giống {13, 2026} ở biểu đồ trên)</p>
                   <div class="table-wrap">
                     <table class="data-table">
                       <thead>
@@ -443,7 +444,7 @@
                     </table>
                   </div>
 
-                  <p class="details-subhead">Đối chứng cắt thành phần ngữ cảnh (CV theo dòng, seed 42)</p>
+                  <p class="details-subhead">Đối chứng cắt thành phần ngữ cảnh N16 (CV theo dòng <code>cv3_row</code>, seed 42)</p>
                   <div class="table-wrap">
                     <table class="data-table">
                       <thead>

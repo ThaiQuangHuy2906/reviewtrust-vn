@@ -138,19 +138,36 @@ test("Research reader contract: 8 focused chapters, dedicated RQ1 chapter, VT-09
   assert.ok(modelHtml.includes('id="rq1-forest-chart"'), "model.html missing dedicated RQ1 forest chart");
   assert.ok(modelHtml.includes('id="robustness-macro-chart"'), "model.html missing Macro-F1 robustness chart");
   assert.ok(modelHtml.includes('id="robustness-recall-stage"'), "model.html missing separated NO-SPAM Recall robustness stage");
-  // No observation-independence overclaims, no Claim Recall mislabeling, no artificial bar floors
+  // No observation-independence overclaims, no Claim Recall mislabeling, no artificial bar floors, no RQ1 overclaims
   for (const forbidden of [
     "đánh giá độc lập",
     "đánh giá kiểm tra độc lập",
     "30 sản phẩm độc lập",
     "chính xác tuyệt đối",
     "độ bao phủ",
+    "biến mất ngay khi mô hình gặp sản phẩm chưa từng thấy",
+    "Lợi thế dương chỉ xuất hiện khi sản phẩm lặp lại theo dòng",
+    "Chênh lệch Macro-F1 của M5 so với M4 qua 4 điều kiện kiểm định",
     "Math.max(3,",
     "Math.max(4,",
   ]) {
     assert.equal(modelHtml.includes(forbidden), false, `model.html contains forbidden wording: ${forbidden}`);
     assert.equal(modelJs.includes(forbidden), false, `model.js contains forbidden wording: ${forbidden}`);
   }
+  // Distinct RQ1 Forest Plot comparators & neutral zero-line label
+  for (const required of [
+    "Chênh lệch mức tăng (Row − Group)",
+    "M5 (mô tả thật) − M5 (mô tả xáo)",
+    "rowMinusGroup",
+    "Không chênh lệch (Δ = 0)",
+  ]) {
+    assert.ok(modelJs.includes(required), `model.js missing required RQ1 Forest Plot label/key: ${required}`);
+  }
+  // Product page must not describe distinct reviews as independent observations
+  const indexHtml = fs.readFileSync(path.join(webDir, "index.html"), "utf8");
+  const productJs = fs.readFileSync(path.join(webDir, "js", "product.js"), "utf8");
+  assert.equal(indexHtml.includes("đánh giá độc lập"), false, "index.html must not describe distinct reviews as independent observations");
+  assert.equal(productJs.includes("đánh giá độc lập"), false, "product.js must not describe distinct reviews as independent observations");
   // Preserve web/about.html styling contract in web/css/research.css
   for (const selector of [".about-page", ".about-hero", ".commitment-grid", ".commitment-card--do", ".commitment-card--dont", ".taxonomy-grid"]) {
     assert.ok(researchCss.includes(selector), `research.css missing preserved about.html selector ${selector}`);

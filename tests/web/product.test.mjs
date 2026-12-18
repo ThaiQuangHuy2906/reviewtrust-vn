@@ -1,6 +1,21 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { parseReviewCsv } from "../../web/js/product-contract.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const webDir = path.resolve(__dirname, "..", "..", "web");
+
+test("product UI avoids conflating distinct reviews with independent observations (Finding 4.1)", () => {
+  const indexHtml = fs.readFileSync(path.join(webDir, "index.html"), "utf8");
+  const productJs = fs.readFileSync(path.join(webDir, "js", "product.js"), "utf8");
+  assert.equal(indexHtml.includes("đánh giá độc lập"), false);
+  assert.equal(productJs.includes("đánh giá độc lập"), false);
+  assert.ok(indexHtml.includes("đánh giá riêng biệt"));
+  assert.ok(productJs.includes("đánh giá riêng biệt"));
+});
 
 test("decodes quoted commas, newlines, quotes, CRLF and BOM", () => {
   assert.deepEqual(parseReviewCsv('\uFEFFreview_id,review_text\r\nr1,"Pin, tốt\n""mượt"""\r\n'), [
@@ -247,5 +262,194 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
     assert.equal(importAborted, false);
     assert.equal(reportCanRetry, true);
     assert.equal(find("reviews").value, "Pin dùng ổn.");
+  });
+
+  await t.test("journey diagram models product U service SER&ACC flow, separated metrics and display_only MatchGate (Finding 4.2)", async () => {
+    const crossFlowReport = {
+      product: { name: "Điện thoại TestX", category: "Điện Thoai - Máy Tính" },
+      bundle_id: "crossflow01",
+      versions: { guard_model_id: "M4", insight_model_id: "I2", relevance_mode: "display_only", m_min: 2 },
+      counts: { valid: 3, submitted: 3, product: 2, service: 0, flagged: 1, uncertain: 0, context_mismatch: 0 },
+      guard_classes: { "NO-SPAM": 2, "SPAM-3": 1 },
+      warnings: ["FEW_USABLE_REVIEWS"],
+      strengths: [{
+        aspect: "BATTERY", aspect_vi: "Pin", polarity: "POSITIVE", count: 2, support: 2, mixed: false,
+        warnings: ["LOW_SUPPORT"],
+        evidence: [
+          { review_id: "r1", clause: "Pin trâu", score: 0.92 },
+          { review_id: "r2", clause: "Pin bền", score: 0.88 },
+        ],
+      }],
+      weaknesses: [],
+      aspects: [{ aspect: "BATTERY", aspect_vi: "Pin", positive: 2, neutral: 0, negative: 0, support: 2 }],
+      service: {
+        reviews: 0,
+        ser_acc_positive: 2,
+        ser_acc_negative: 0,
+        strengths: [{
+          aspect: "SER&ACC", aspect_vi: "Dịch vụ & phụ kiện", polarity: "POSITIVE", count: 2, support: 2, mixed: false,
+          warnings: ["LOW_SUPPORT"],
+          evidence: [
+            { review_id: "r1", clause: "giao nhanh", score: 0.91 },
+            { review_id: "r2", clause: "đóng gói kỹ", score: 0.85 },
+          ],
+        }],
+        weaknesses: [],
+      },
+      reviews: [
+        {
+          review_id: "r1", label: "NO-SPAM", bucket: "product", decision_state: "NO_SPAM_TOP",
+          match: { status: "MATCH", reason: "COMPATIBLE_ASPECT", evidence: "Pin trâu" },
+          pairs: [
+            { pair: "BATTERY#POSITIVE", score: 0.92, clause: "Pin trâu" },
+            { pair: "SER&ACC#POSITIVE", score: 0.91, clause: "giao nhanh" },
+          ],
+        },
+        {
+          review_id: "r2", label: "NO-SPAM", bucket: "product", decision_state: "NO_SPAM_TOP",
+          match: { status: "MISMATCH", reason: "OTHER_PRODUCT_TYPE", evidence: "máy in" },
+          pairs: [
+            { pair: "BATTERY#POSITIVE", score: 0.88, clause: "Pin bền" },
+            { pair: "SER&ACC#POSITIVE", score: 0.85, clause: "đóng gói kỹ" },
+          ],
+        },
+        {
+          review_id: "r3", label: "SPAM-3", bucket: "flagged", decision_state: "SPAM_TOP",
+          match: null, pairs: [],
+        },
+      ],
+      errors: [],
+    };
+    find("reviews").value = "Pin trâu, giao nhanh\nPin bền, đóng gói kỹ, máy in\nOk nhận xu";
+    globalThis.fetch = async () => Response.json(crossFlowReport);
+    await submit();
+    const nodes = walk(find("product-report"));
+    const texts = nodes.map((el) => el.textContent);
+
+    // Finding 4.1 rendered copy
+    assert.ok(texts.some((txt) => txt.includes("ít nhất 2 đánh giá riêng biệt")));
+    assert.equal(texts.some((txt) => txt.includes("đánh giá độc lập")), false);
+
+    // Conceptual flow labeling & ARIA group role
+    const journeySvg = nodes.find((el) => el.tag === "svg" && el.attributes.class === "journey-svg");
+    assert.ok(journeySvg);
+    assert.equal(journeySvg.attributes.role, "group");
+    assert.ok(texts.some((txt) => txt.includes("Sơ đồ luồng khái niệm, độ rộng nhánh không hàm ý tỷ lệ định lượng")));
+
+    // Product -> Product AND active Product -> Service (SER&ACC) cross-flow without inflating total reviews
+    const prodToProd = nodes.find((el) => el.attributes["data-flow"] === "product-to-product");
+    const prodToSvc = nodes.find((el) => el.attributes["data-flow"] === "product-to-service");
+    assert.ok(prodToProd);
+    assert.ok(prodToSvc);
+    assert.equal(prodToSvc.attributes["data-ser-acc-pairs"], "2");
+    assert.equal(prodToSvc.attributes.class.includes("is-potential"), false);
+
+    // Service card active even when counts.service === 0, and metrics strictly separated
+    const svcOutBox = nodes.find((el) => el.tag === "rect" && el.attributes.class === "journey-out-box journey-out-service");
+    assert.ok(svcOutBox);
+    assert.ok(texts.includes("Tổng 5 nhánh = 3"));
+    assert.ok(texts.includes("Khía cạnh SP (nhánh SP): 2 cặp"));
+    assert.ok(texts.includes("Bằng chứng được chọn: 2 review"));
+    assert.ok(texts.includes("Cặp SER&ACC (SP ∪ dịch vụ): 2 cặp"));
+    assert.ok(texts.includes("Bằng chứng: 2 review (nhánh DV: 0)"));
+
+    // MatchGate display_only flags clearly separated and never written as "+1" added to filtered/total counts
+    assert.ok(texts.includes("1 đánh giá ngoài tổng hợp"));
+    assert.ok(texts.includes("MatchGate (display_only): 1 cờ tham khảo"));
+    assert.ok(texts.includes("Gắn cờ trên nhánh SP, không cộng vào tổng"));
+    assert.equal(texts.some((txt) => txt.includes("+1 cờ")), false);
+
+    // Both product and service buckets can simultaneously feed SER&ACC
+    const dualPoolReport = {
+      ...crossFlowReport,
+      counts: { valid: 2, submitted: 2, product: 1, service: 1, flagged: 0, uncertain: 0, context_mismatch: 0 },
+      service: { ...crossFlowReport.service, reviews: 1 },
+      reviews: [
+        crossFlowReport.reviews[0],
+        {
+          review_id: "r2", label: "SPAM-2", bucket: "service", decision_state: "SPAM_TOP",
+          match: null, pairs: [{ pair: "SER&ACC#POSITIVE", score: 0.9, clause: "Shop giao nhanh" }],
+        },
+      ],
+    };
+    find("reviews").value = "Pin trâu, giao nhanh\nShop giao nhanh";
+    globalThis.fetch = async () => Response.json(dualPoolReport);
+    await submit();
+    const dualNodes = walk(find("product-report"));
+    assert.ok(dualNodes.some((el) => el.attributes["data-flow"] === "product-to-service"));
+    assert.ok(dualNodes.some((el) => el.attributes["data-flow"] === "service-to-service"));
+  });
+
+  await t.test("claim support shows discrete count without percentage bar for n < 10 and proportional bar only for n >= 10 (Finding 4.3)", async () => {
+    const supportReport = {
+      product: { name: "Điện thoại SampleSize", category: "Điện Thoai - Máy Tính" },
+      bundle_id: "support01",
+      versions: { guard_model_id: "M4", insight_model_id: "I2", relevance_mode: "display_only", m_min: 2 },
+      counts: { valid: 12, submitted: 12, product: 12, service: 0, flagged: 0, uncertain: 0, context_mismatch: 0 },
+      guard_classes: { "NO-SPAM": 12 },
+      warnings: [],
+      strengths: [
+        {
+          aspect: "BATTERY", aspect_vi: "Pin", polarity: "POSITIVE", count: 8, support: 10, mixed: false,
+          warnings: [],
+          evidence: [{ review_id: "r1", clause: "Pin trâu", score: 0.95 }],
+        },
+        {
+          aspect: "DESIGN", aspect_vi: "Thiết kế", polarity: "POSITIVE", count: 2, support: 2, mixed: true,
+          warnings: ["LOW_SUPPORT"],
+          evidence: [{ review_id: "r2", clause: "Thiết kế đẹp", score: 0.91 }],
+        },
+      ],
+      weaknesses: [
+        {
+          aspect: "CAMERA", aspect_vi: "Camera", polarity: "NEGATIVE", count: 5, support: 7, mixed: false,
+          warnings: [],
+          evidence: [{ review_id: "r3", clause: "Camera mờ", score: 0.89 }],
+        },
+      ],
+      aspects: [],
+      service: { reviews: 0, ser_acc_positive: 0, ser_acc_negative: 0, strengths: [], weaknesses: [] },
+      reviews: [
+        { review_id: "r1", label: "NO-SPAM", bucket: "product", decision_state: "NO_SPAM_TOP", match: null, pairs: [] },
+        { review_id: "r2", label: "NO-SPAM", bucket: "product", decision_state: "NO_SPAM_TOP", match: null, pairs: [] },
+        { review_id: "r3", label: "NO-SPAM", bucket: "product", decision_state: "NO_SPAM_TOP", match: null, pairs: [] },
+      ],
+      errors: [],
+    };
+    find("reviews").value = "Pin trâu\nThiết kế đẹp\nCamera mờ";
+    globalThis.fetch = async () => Response.json(supportReport);
+    await submit();
+    const nodes = walk(find("product-report"));
+    const cards = nodes.filter((el) => typeof el.className === "string" && el.className.startsWith("claim-card "));
+    assert.equal(cards.length, 3);
+
+    // Card 0: Pin (8/10) -> proportional bar + percentage + honest non-trust caption
+    const pinNodes = walk(cards[0]);
+    assert.ok(pinNodes.some((el) => el.className === "claim-heading" && el.textContent === "Pin: 8/10 review có nhận xét tích cực (80%)"));
+    assert.ok(pinNodes.some((el) => el.attributes["data-mode"] === "proportional"));
+    const pinFill = pinNodes.find((el) => el.tag === "rect" && el.attributes.class === "claim-support-fill--pos");
+    assert.ok(pinFill);
+    assert.equal(pinFill.attributes.width, "80");
+    assert.ok(pinNodes.some((el) => el.className === "claim-support-caption" && el.textContent.includes("không phải điểm tin cậy")));
+
+    // Card 1: Thiết kế (2/2, mixed, LOW_SUPPORT) -> discrete dots only, NO proportional SVG bar, NO "%", badges preserved
+    const designNodes = walk(cards[1]);
+    assert.ok(designNodes.some((el) => el.className === "claim-heading" && el.textContent === "Thiết kế: 2/2 review có nhận xét tích cực"));
+    assert.equal(designNodes.some((el) => el.textContent.includes("%")), false);
+    assert.equal(designNodes.some((el) => el.attributes.class === "claim-support-svg"), false);
+    assert.ok(designNodes.some((el) => el.attributes["data-mode"] === "discrete"));
+    assert.equal(designNodes.filter((el) => el.className === "claim-unit-dot is-pos").length, 2);
+    assert.equal(designNodes.filter((el) => el.className === "claim-unit-dot is-other").length, 0);
+    assert.ok(designNodes.some((el) => el.textContent === "Ý kiến trái chiều"));
+    assert.ok(designNodes.some((el) => el.textContent === "Ít dữ liệu"));
+    assert.ok(designNodes.some((el) => el.tag === "mark" && el.textContent === "Thiết kế đẹp"));
+
+    // Card 2: Camera (5/7) -> discrete dots (5 neg + 2 other), NO proportional SVG bar, NO "%"
+    const camNodes = walk(cards[2]);
+    assert.ok(camNodes.some((el) => el.className === "claim-heading" && el.textContent === "Camera: 5/7 review có nhận xét tiêu cực"));
+    assert.equal(camNodes.some((el) => el.textContent.includes("%")), false);
+    assert.equal(camNodes.some((el) => el.attributes.class === "claim-support-svg"), false);
+    assert.equal(camNodes.filter((el) => el.className === "claim-unit-dot is-neg").length, 5);
+    assert.equal(camNodes.filter((el) => el.className === "claim-unit-dot is-other").length, 2);
   });
 });
