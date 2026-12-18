@@ -1,0 +1,1146 @@
+import { useState } from "react";
+import { ConfusionHeatmap, DeltaDotPlot, ForestPlot } from "../components/Charts";
+import { MathTex } from "../components/MathTex";
+import { VIETTRUST_EVIDENCE as EV } from "../data/evidence.generated";
+import { LABELS, projectLightV2, routeReviewV1, softmaxWithTemp } from "../lib/math";
+
+const fmtVi = (v: number, digits = 2) => `${(v * 100).toFixed(digits).replace(".", ",")}%`;
+
+/* ============================================================================
+   SLIDE 07: MODEL LADDER & LOSS STUDY (TRAIN 3-FOLD CV)
+   Unboxed Editorial Bar Ladder + Word Segmentation Visual + Loss Threshold Chart
+   ============================================================================ */
+export function Slide07ModelSelection({ step }: { step: number }) {
+  const ladder = [
+    { name: "PhoBERT-base (chọn làm lõi)", code: "M4", val: 0.7484, lr: "lr = 2e-5", color: "var(--blue-brand)", highlight: true },
+    { name: "BamiBERT (2026, văn bản thô)", code: "M4-B", val: 0.7341, lr: "lr = 5e-6", color: "var(--violet-600)", highlight: false },
+    { name: "ViSoBERT (mạng xã hội)", code: "M4-V", val: 0.6987, lr: "lr = 1e-5", color: "#5c708e", highlight: false },
+    { name: "SVM tuyến tính cân bằng lớp", code: "M2w", val: 0.6860, lr: "TF-IDF C = 0,5", color: "var(--emerald-600)", highlight: false },
+    { name: "Logistic Regression TF-IDF", code: "M1", val: 0.6644, lr: "TF-IDF C = 2,0", color: "#8a9bb3", highlight: false },
+    { name: "LightGBM (18 đặc trưng thủ công)", code: "M3", val: 0.5174, lr: "Độ dài, emoji, copy", color: "#a3b1c4", highlight: false },
+    { name: "Luôn đoán Bình thường (mốc sàn)", code: "M0", val: 0.2119, lr: "Không học đặc trưng", color: "#cbd5e1", highlight: false },
+  ];
+
+  const ls = EV.reviewguard.lossStudy;
+  const lossRows = [
+    { code: "L0", short: "Cross-Entropy chuẩn", name: "Cross-Entropy chuẩn (giữ nguyên)", macro: ls.L0.macroF1, s1: ls.L0.spam1F1, s2: ls.L0.spam2F1, color: "#1b4fd8", selected: true },
+    { code: "L1", short: "Trọng số cân bằng", name: "Trọng số cân bằng theo lớp", macro: ls.L1.macroF1, s1: ls.L1.spam1F1, s2: ls.L1.spam2F1, color: "#d97706", selected: false },
+    { code: "L2", short: "Hiệu chỉnh logit", name: "Hiệu chỉnh logit theo tần suất", macro: ls.L2.macroF1, s1: ls.L2.spam1F1, s2: ls.L2.spam2F1, color: "#6d28d9", selected: false },
+  ];
+
+  if (step === 0) {
+    return (
+      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.18fr 0.82fr", gap: 44, height: "100%", alignItems: "stretch" }}>
+        {/* Left: Open Direct-to-Canvas Editorial Ladder (zero heavy wrapper box!) */}
+        <div className="canvas-open" style={{ justifyContent: "flex-start", gap: 26, padding: "8px 0" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 12, borderBottom: "1px solid var(--slate-line)" }}>
+            <p className="editorial-kicker">KIỂM ĐỊNH CHÉO 3-FOLD TRÊN TRAIN (14.284 ĐÁNH GIÁ)</p>
+            <span className="pill pill-blue" style={{ fontSize: 14 }}>39 lượt huấn luyện công bằng</span>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            {ladder.map((row, idx) => (
+              <div key={row.code} className={`stagger-${Math.min(idx + 1, 5)}`} style={{ display: "grid", gridTemplateColumns: "340px 1fr 102px", gap: 18, alignItems: "center" }}>
+                <div>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: 19.5, fontWeight: row.highlight ? 800 : 600, color: row.highlight ? "var(--blue-700)" : "var(--ink-900)" }}>
+                    {row.name}
+                  </div>
+                  <div className="mono" style={{ fontSize: 13.5, color: "var(--ink-500)", marginTop: 2 }}>
+                    {row.code} ({row.lr})
+                  </div>
+                </div>
+                <div style={{ height: row.highlight ? 30 : 24, borderRadius: 9, background: "#e8eef6", overflow: "hidden" }}>
+                  <div
+                    className="bar-grow"
+                    style={{
+                      width: `${(row.val / 0.82) * 100}%`,
+                      height: "100%",
+                      borderRadius: 9,
+                      background: row.highlight ? "linear-gradient(90deg, #1b4fd8 0%, #3b71f6 100%)" : row.color,
+                    }}
+                  />
+                </div>
+                <div className="num-display" style={{ textAlign: "right", fontSize: row.highlight ? 26 : 22, color: row.highlight ? "var(--blue-700)" : "var(--ink-800)" }}>
+                  {fmtVi(row.val)}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="editorial-sub" style={{ marginTop: "auto", fontSize: 16.5, paddingTop: 12, borderTop: "1px solid var(--slate-line)" }}>
+            Điểm số chỉ đo trên tập huấn luyện để chọn kiến trúc và siêu tham số; tập Dev và tập kiểm tra độc lập chưa từng được mở.
+          </p>
+        </div>
+
+        {/* Right: Soft Insight Panel with Visual Vietnamese Word Segmentation Demo */}
+        <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "flex-start", gap: 28, padding: "30px 34px" }}>
+          <div>
+            <p className="editorial-kicker editorial-kicker--emerald">VÌ SAO PHOBERT-BASE THẮNG?</p>
+            <h2 className="editorial-heading" style={{ fontSize: 31, marginTop: 8 }}>
+              Tách từ ghép tiếng Việt giữ trọn cụm nghĩa
+            </h2>
+          </div>
+
+          {/* Concrete Visual Comparison: Raw vs RDRSegmenter */}
+          <div style={{ background: "#ffffff", borderRadius: 14, border: "1px solid var(--slate-border)", padding: "18px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--ink-500)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
+                Âm tiết rời (chưa tách từ)
+              </div>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                {["Shop", "giao", "hàng", "nhanh,", "màn", "hình", "đẹp"].map((t) => (
+                  <span key={t} style={{ padding: "4px 9px", borderRadius: 6, background: "var(--slate-soft)", color: "var(--ink-700)", fontSize: 15, fontWeight: 500 }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div style={{ height: 1, background: "var(--slate-line)" }} />
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--blue-700)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
+                Sau RDRSegmenter (PhoBERT-base)
+              </div>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                {[
+                  { t: "Shop", hi: false },
+                  { t: "giao_hàng", hi: true },
+                  { t: "nhanh", hi: false },
+                  { t: "màn_hình", hi: true },
+                  { t: "đẹp", hi: false },
+                ].map((x) => (
+                  <span
+                    key={x.t}
+                    className={x.hi ? "mono" : ""}
+                    style={{
+                      padding: "4px 10px",
+                      borderRadius: 6,
+                      background: x.hi ? "var(--blue-bg)" : "var(--slate-soft)",
+                      border: x.hi ? "1px solid var(--blue-border)" : "1px solid transparent",
+                      color: x.hi ? "var(--blue-700)" : "var(--ink-700)",
+                      fontSize: 15,
+                      fontWeight: x.hi ? 700 : 500,
+                    }}
+                  >
+                    {x.t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <ul className="clean-list clean-list--compact" style={{ gap: 18, marginTop: "auto" }}>
+            <li>
+              <span className="list-dot" style={{ background: "var(--blue-brand)" }} />
+              <span><strong>Vượt hai đối thủ mạnh:</strong> đạt <strong>74,84%</strong>, hơn BamiBERT (+1,43 pp) và ViSoBERT (+4,97 pp).</span>
+            </li>
+            <li>
+              <span className="list-dot" style={{ background: "var(--emerald-600)" }} />
+              <span><strong>Gọn nhẹ và mở:</strong> giấy phép MIT, chạy ổn định trên 2 vCPU, không gửi bình luận ra API bên thứ ba.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    );
+  }
+
+  // Step 1: Honest Difference Dot Plot (Δ Macro-F1 relative to L0), zero truncated-axis bar distortion!
+  const deltaItems = [
+    {
+      label: "L0: Cross-Entropy chuẩn",
+      sublabel: "Mốc đối chứng (giữ nguyên)",
+      deltaPp: 0.0,
+      absolutePct: ls.L0.macroF1 * 100,
+      color: "#1b4fd8",
+      statusTag: "Giữ nguyên (D-103)",
+    },
+    {
+      label: "L1: Trọng số cân bằng",
+      sublabel: "w_k = N / (4 × n_k)",
+      deltaPp: (ls.L1.macroF1 - ls.L0.macroF1) * 100,
+      absolutePct: ls.L1.macroF1 * 100,
+      color: "#d97706",
+      statusTag: "Thấp hơn L0, không đạt +1,10 pp",
+    },
+    {
+      label: "L2: Hiệu chỉnh logit",
+      sublabel: "Menon et al. (τ = 1,0)",
+      deltaPp: (ls.L2.macroF1 - ls.L0.macroF1) * 100,
+      absolutePct: ls.L2.macroF1 * 100,
+      color: "#6d28d9",
+      statusTag: "Thấp hơn L0, tụt SPAM-2",
+    },
+  ];
+
+  return (
+    <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.22fr 0.78fr", gap: 38, height: "100%", alignItems: "stretch" }}>
+      <div className="stage-canvas" style={{ padding: "26px 30px", justifyContent: "space-between", gap: 18, background: "#ffffff" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
+          <p className="editorial-kicker">CHÊNH LỆCH MACRO-F1 SO VỚI L0 (PHOBERT-BASE, TRAIN 3-FOLD)</p>
+          <span className="pill pill-emerald" style={{ fontSize: 14.5 }}>Ngưỡng đổi loss: ≥ +1,10 pp</span>
+        </div>
+
+        <DeltaDotPlot items={deltaItems} thresholdPp={1.10} minPp={-1.5} maxPp={1.5} />
+
+        {/* Detail Table for Macro-F1, SPAM-1, SPAM-2 & NLL */}
+        <table className="vt-table vt-table--compact">
+          <thead>
+            <tr>
+              <th>Hàm mất mát</th>
+              <th className="num">Macro-F1</th>
+              <th className="num">Δ so với L0</th>
+              <th className="num">SPAM-1 F1</th>
+              <th className="num">SPAM-2 F1</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lossRows.map((r) => {
+              const dPp = (r.macro - ls.L0.macroF1) * 100;
+              const dLabel = Math.abs(dPp) < 0.005 ? "0,00 pp" : `${dPp > 0 ? "+" : "−"}${Math.abs(dPp).toFixed(2).replace(".", ",")} pp`;
+              return (
+                <tr key={r.code} className={r.selected ? "row-highlight" : ""}>
+                  <td><strong>{r.name}</strong> <span className="mono" style={{ color: "var(--ink-500)", fontSize: 14.5 }}>({r.code})</span></td>
+                  <td className="num" style={{ fontWeight: 800, color: r.color, fontSize: 19.5 }}>{fmtVi(r.macro)}</td>
+                  <td className="num mono" style={{ fontWeight: 700, color: r.selected ? "var(--blue-700)" : "var(--rose-700)", fontSize: 16.5 }}>{dLabel}</td>
+                  <td className="num">{fmtVi(r.s1)}</td>
+                  <td className="num">{fmtVi(r.s2)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="editorial-col" style={{ justifyContent: "space-between", gap: 22, padding: "8px 0" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <div>
+            <p className="editorial-kicker editorial-kicker--amber">QUY TẮC QUYẾT ĐỊNH ĐĂNG KÝ TRƯỚC</p>
+            <h2 className="editorial-heading" style={{ fontSize: 32, marginTop: 8 }}>Ép trọng số lớp làm tăng báo động giả</h2>
+          </div>
+
+          <p className="editorial-body" style={{ fontSize: 20 }}>
+            Để thay đổi hàm mất mát chuẩn, ứng viên phải vượt ngưỡng dao động giữa các lần chạy:{" "}
+            <strong style={{ color: "var(--emerald-700)" }}>≥ +1,10 điểm phần trăm</strong> (trục biểu đồ hiển thị trực tiếp chênh lệch so với mốc 0 của L0).
+          </p>
+
+          <ul className="clean-list" style={{ gap: 16 }}>
+            <li style={{ fontSize: 19 }}>
+              <span className="list-dot" style={{ background: "var(--amber-600)" }} />
+              <span><strong>L1 (trọng số cân bằng):</strong> giảm <strong>−0,82 pp</strong> vì đẩy nhiều đánh giá thật sang SPAM-1, làm tụt Precision và tăng NLL (0,299 → 0,333).</span>
+            </li>
+            <li style={{ fontSize: 19 }}>
+              <span className="list-dot" style={{ background: "var(--violet-600)" }} />
+              <span><strong>L2 (hiệu chỉnh logit):</strong> giảm <strong>−1,10 pp</strong>, hạ cả SPAM-1 (−2,24 pp) lẫn SPAM-2 (−1,90 pp).</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="callout-strip callout-strip--emerald" style={{ fontSize: 19 }}>
+          <strong>Quyết định chốt trước Test (D-103):</strong> Giữ nguyên Cross-Entropy chuẩn (L0) và dùng Temperature Scaling để hiệu chỉnh xác suất.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   SLIDE 08: NEURAL ARCHITECTURES M4 & M5 (TRUE SCIENTIFIC VISUALIZATION)
+   Shows Token Masking, 12-Layer Transformer, Masked Mean Pooling, Attention & 6-Block Fusion
+   ============================================================================ */
+export function Slide08NeuralArchitecture({ step }: { step: number }) {
+  if (step === 0) {
+    const tokens = [
+      { t: "[CLS]", keep: false },
+      { t: "Pin", keep: true },
+      { t: "dùng", keep: true },
+      { t: "ổn", keep: true },
+      { t: "màn_hình", keep: true },
+      { t: "[SEP]", keep: false },
+      { t: "[PAD]", keep: false },
+    ];
+    return (
+      <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 18 }}>
+        <div className="stage-canvas" style={{ flex: 1, justifyContent: "space-between", padding: "22px 28px", background: "#ffffff" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <p className="editorial-kicker">MÔ HÌNH CHỈ ĐỌC ĐÁNH GIÁ (M4, ĐANG TRIỂN KHAI)</p>
+            <span className="pill pill-blue mono" style={{ fontSize: 14.5 }}>135.196.676 tham số (2 epoch, AdamW lr = 2e-5)</span>
+          </div>
+
+          {/* Rich Layered Neural Architecture SVG (NOT 5 plain rectangles!) */}
+          <svg viewBox="0 0 1680 420" width="100%" style={{ flex: 1 }} role="img" aria-label="Sơ đồ mạng nơ-ron M4 thể hiện chuỗi token, 12 tầng PhoBERT, Masked Mean Pooling, tầng chiếu và Softmax hiệu chỉnh">
+            <defs>
+              <marker id="arN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#1b4fd8" />
+              </marker>
+              <marker id="arNV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#6d28d9" />
+              </marker>
+              <marker id="arNE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#0a8465" />
+              </marker>
+              <linearGradient id="projFunnel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#eff5ff" />
+                <stop offset="100%" stopColor="#dbeafe" />
+              </linearGradient>
+            </defs>
+
+            {/* Stage headers */}
+            <text x="128" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#55657e">1. CHUỖI TOKEN (T ≤ 256)</text>
+            <text x="448" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#1540b8">2. BỘ MÃ HÓA NGÔN NGỮ</text>
+            <text x="840" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#5b21b6">3. MASKED MEAN POOLING</text>
+            <text x="1210" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#1540b8">4. TẦNG CHIẾU &amp; LOGIT</text>
+            <text x="1528" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#046c50">5. XÁC SUẤT HIỆU CHỈNH</text>
+
+            {/* 1. Tokenized Sequence Column */}
+            <rect x="14" y="42" width="228" height="352" rx="16" fill="#f8fafd" stroke="#cbd5e1" strokeWidth="1.6" />
+            {tokens.map((tok, i) => {
+              const y = 60 + i * 44;
+              return (
+                <g key={tok.t}>
+                  <rect
+                    x="32"
+                    y={y}
+                    width="192"
+                    height="34"
+                    rx="8"
+                    fill={tok.keep ? "#ffffff" : "#eef2f7"}
+                    stroke={tok.keep ? "#93c5fd" : "#cbd5e1"}
+                    strokeDasharray={tok.keep ? "" : "4 3"}
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x="128"
+                    y={y + 22}
+                    textAnchor="middle"
+                    fontFamily="var(--font-mono)"
+                    fontSize="14.5"
+                    fontWeight={tok.keep ? "700" : "500"}
+                    fill={tok.keep ? "#0c172a" : "#8090a8"}
+                  >
+                    {tok.t}
+                  </text>
+                </g>
+              );
+            })}
+            <text x="128" y="382" textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#4c5f79">Cắt nguyên đơn vị từ</text>
+
+            <line x1="246" y1="214" x2="294" y2="214" stroke="#1b4fd8" strokeWidth="3" markerEnd="url(#arN)" />
+
+            {/* 2. 12-Layer Stacked Transformer Visual */}
+            <g>
+              {/* Back depth layers */}
+              <rect x="320" y="54" width="268" height="296" rx="16" fill="#dbeafe" stroke="#93c5fd" strokeWidth="1.5" />
+              <rect x="311" y="64" width="268" height="296" rx="16" fill="#eff5ff" stroke="#60a5fa" strokeWidth="1.8" />
+              <rect x="302" y="74" width="268" height="296" rx="16" fill="#ffffff" stroke="#1b4fd8" strokeWidth="2.8" />
+              <text x="436" y="114" textAnchor="middle" fontFamily="var(--font-display)" fontSize="24" fontWeight="800" fill="#0c172a">PhoBERT-base</text>
+              <text x="436" y="142" textAnchor="middle" fontSize="16" fontWeight="600" fill="#1540b8">12 tầng Transformer</text>
+              {/* Mini layer stripes */}
+              {[0, 1, 2, 3, 4].map((l) => (
+                <g key={l}>
+                  <rect x="330" y={162 + l * 26} width="212" height="19" rx="5" fill={l === 4 ? "#1b4fd8" : "#eff5ff"} stroke="#93c5fd" strokeWidth="1" />
+                  <text x="436" y={175 + l * 26} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="11.5" fontWeight="700" fill={l === 4 ? "#ffffff" : "#1540b8"}>
+                    {l === 0 ? "Layer 1: Self-Attention" : l === 1 ? "Layer 2: Feed-Forward" : l === 2 ? "⋯" : l === 3 ? "Layer 11: Context" : "Layer 12 → H ∈ ℝ^(T×768)"}
+                  </text>
+                </g>
+              ))}
+              <text x="436" y="324" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16" fontWeight="700" fill="#1b4fd8">Tensor [B, T, 768]</text>
+              <text x="436" y="352" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#4c5f79">Tinh chỉnh toàn bộ trọng số</text>
+            </g>
+
+            <line x1="592" y1="214" x2="640" y2="214" stroke="#6d28d9" strokeWidth="3" markerEnd="url(#arNV)" />
+
+            {/* 3. Visual Masked Mean Pooling Matrix (shows m_t = 0 vs m_t = 1!) */}
+            <rect x="648" y="42" width="384" height="352" rx="16" fill="#faf8ff" stroke="#c4b5fd" strokeWidth="2.2" />
+            {tokens.map((tok, i) => {
+              const y = 64 + i * 44;
+              return (
+                <g key={`m-${tok.t}`}>
+                  {/* Hidden vector H_t bar */}
+                  <rect x="668" y={y} width="128" height="28" rx="6" fill={tok.keep ? "#ede9fe" : "#f1f5f9"} stroke={tok.keep ? "#7c3aed" : "#cbd5e1"} strokeWidth="1.5" />
+                  <text x="732" y={y + 19} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="700" fill={tok.keep ? "#5b21b6" : "#94a3b8"}>
+                    {tok.keep ? `H_${i} (768)` : `${tok.t} × 0`}
+                  </text>
+                  {/* Mask badge m_t */}
+                  <circle cx="826" cy={y + 14} r="13" fill={tok.keep ? "#0a8465" : "#e2e8f0"} />
+                  <text x="826" y={y + 19} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="800" fill={tok.keep ? "#ffffff" : "#647690"}>
+                    {tok.keep ? "1" : "0"}
+                  </text>
+                  {/* Converging lines only for kept tokens */}
+                  {tok.keep && (
+                    <path d={`M 840 ${y + 14} C 878 ${y + 14}, 882 214, 912 214`} fill="none" stroke="#6d28d9" strokeWidth="2.2" opacity="0.72" />
+                  )}
+                </g>
+              );
+            })}
+            {/* Mean node & output vector h_r */}
+            <circle cx="932" cy="214" r="24" fill="#6d28d9" />
+            <text x="932" y="220" textAnchor="middle" fontFamily="var(--font-display)" fontSize="18" fontWeight="800" fill="#ffffff">μ</text>
+            <rect x="966" y="172" width="52" height="84" rx="10" fill="#ede9fe" stroke="#6d28d9" strokeWidth="2" />
+            <text x="992" y="210" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15" fontWeight="800" fill="#4c1d95">h_r</text>
+            <text x="992" y="232" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="12.5" fontWeight="700" fill="#6d28d9">768</text>
+            <text x="840" y="382" textAnchor="middle" fontSize="14" fontWeight="600" fill="#5b21b6">Bỏ [CLS], [SEP], [PAD]; chỉ trung bình token nội dung</text>
+
+            <line x1="1036" y1="214" x2="1080" y2="214" stroke="#1b4fd8" strokeWidth="3" markerEnd="url(#arN)" />
+
+            {/* 4. Dimensionality-Scaled Projection Funnel (768 -> 256 -> 4) */}
+            <g>
+              <polygon points="1088,88 1236,136 1236,292 1088,340" fill="url(#projFunnel)" stroke="#1b4fd8" strokeWidth="2.4" strokeLinejoin="round" />
+              <text x="1158" y="192" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#0c172a">768 → 256</text>
+              <text x="1158" y="220" textAnchor="middle" fontSize="14" fontWeight="600" fill="#1540b8">LayerNorm</text>
+              <text x="1158" y="242" textAnchor="middle" fontSize="14" fontWeight="600" fill="#1540b8">GELU, Drop 0,2</text>
+
+              <line x1="1238" y1="214" x2="1272" y2="214" stroke="#1b4fd8" strokeWidth="2.6" markerEnd="url(#arN)" />
+
+              <rect x="1278" y="148" width="84" height="132" rx="12" fill="#ffffff" stroke="#1b4fd8" strokeWidth="2.4" />
+              <text x="1320" y="186" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14" fontWeight="700" fill="#1540b8">256→4</text>
+              <text x="1320" y="220" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="22" fontWeight="800" fill="#0c172a">z</text>
+              <text x="1320" y="250" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14" fontWeight="600" fill="#4c5f79">∈ ℝ⁴</text>
+            </g>
+
+            <line x1="1366" y1="214" x2="1408" y2="214" stroke="#0a8465" strokeWidth="3" markerEnd="url(#arNE)" />
+
+              {/* 5. Calibrated Softmax Output */}
+              <g>
+                <rect x="1414" y="70" width="254" height="300" rx="16" fill="#ecfdf6" stroke="#0a8465" strokeWidth="2.8" />
+                <text x="1541" y="108" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="20" fontWeight="800" fill="#064e3b">Softmax(z / T)</text>
+                <rect x="1450" y="122" width="182" height="30" rx="8" fill="#ffffff" stroke="#6ee7b7" />
+                <text x="1541" y="142" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="700" fill="#046c50">T = 1,212031</text>
+
+                {[
+                  { l: "NO-SPAM", c: "#0a8465", w: 140 },
+                  { l: "SPAM-1", c: "#6d28d9", w: 30 },
+                  { l: "SPAM-2", c: "#d97706", w: 48 },
+                  { l: "SPAM-3", c: "#d91c48", w: 26 },
+                ].map((b, idx) => (
+                  <g key={b.l} transform={`translate(1434, ${172 + idx * 31})`}>
+                    <text x="0" y="14" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="700" fill="#33455e">{b.l}</text>
+                    <rect x="74" y="4" width="134" height="12" rx="6" fill="#d1fae5" />
+                    <rect x="74" y="4" width={b.w * 0.88} height="12" rx="6" fill={b.c} />
+                  </g>
+                ))}
+                <text x="1541" y="312" textAnchor="middle" fontSize="14.5" fontWeight="700" fill="#046c50">Giữ nguyên argmax</text>
+                <text x="1541" y="335" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#4c5f79">(Thanh minh họa,</text>
+                <text x="1541" y="352" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#4c5f79">không phải kích hoạt thật)</text>
+              </g>
+          </svg>
+        </div>
+
+        {/* Clean Math Equations Bar */}
+        <div className="grid-2" style={{ gap: 24 }}>
+          <div className="formula-box" style={{ display: "flex", flexDirection: "column", gap: 4, justifyContent: "center" }}>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: 13.5, fontWeight: 700, color: "var(--violet-700)", textTransform: "uppercase", letterSpacing: "0.07em" }}>
+              Masked Mean Pooling (chỉ lấy token nội dung)
+            </div>
+            <MathTex display tex={String.raw`h_r = \frac{\sum_{t=1}^{T} m_t\, H_t}{\max\!\left(1,\, \sum_{t=1}^{T} m_t\right)}, \quad m_t = a_t \land \neg s_t`} />
+          </div>
+          <div className="formula-box" style={{ display: "flex", flexDirection: "column", gap: 4, justifyContent: "center" }}>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: 13.5, fontWeight: 700, color: "var(--emerald-700)", textTransform: "uppercase", letterSpacing: "0.07em" }}>
+              Hiệu chỉnh nhiệt độ (khớp 1 lần trên tập Dev)
+            </div>
+            <MathTex display tex={String.raw`p_c(x) = \frac{\exp(z_c / T)}{\sum_{j=0}^{3}\exp(z_j / T)}, \quad q(x) = 1 - p_{\text{NO}}(x)`} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Step 1: Enlarged Full-Width M5 ContextTrust Architecture (highlights exact delta from M4) + Bottom Comparison Strip
+  return (
+    <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 16 }}>
+      <div className="stage-canvas" style={{ flex: 1, padding: "20px 26px", justifyContent: "space-between", background: "#ffffff", gap: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+          <p className="editorial-kicker editorial-kicker--violet">MÔ HÌNH KẾT HỢP NGỮ CẢNH M5: PHẦN GIỮ NGUYÊN TỪ M4 (XANH) VS PHẦN MỞ RỘNG (TÍM &amp; HỔ PHÁCH)</p>
+          <span className="pill pill-violet mono" style={{ fontSize: 14.5 }}>135,67M tham số train (+469k so với M4)</span>
+        </div>
+
+        <svg viewBox="0 0 1660 445" width="100%" style={{ flex: 1 }} role="img" aria-label="Sơ đồ phóng lớn kiến trúc M5 ContextTrust chỉ rõ phần giữ nguyên từ M4 và phần nhánh mô tả, chú ý và hợp nhất 6 khối">
+          <defs>
+            <marker id="arM5B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#1b4fd8" /></marker>
+            <marker id="arM5V" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#6d28d9" /></marker>
+            <marker id="arM5A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#d97706" /></marker>
+          </defs>
+
+          {/* Top Branch: Reused from M4 */}
+          <rect x="14" y="14" width="490" height="114" rx="16" fill="#eff5ff" stroke="#1b4fd8" strokeWidth="2.6" />
+          <text x="36" y="45" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" fill="#1540b8">GIỮ NGUYÊN TỪ M4: NHÁNH ĐÁNH GIÁ (HUẤN LUYỆN)</text>
+          <text x="36" y="79" fontFamily="var(--font-display)" fontSize="19.5" fontWeight="800" fill="#0c172a">PhoBERT + Masked Mean + Chiếu 768→256</text>
+          <text x="36" y="109" fontFamily="var(--font-mono)" fontSize="17.5" fontWeight="700" fill="#1b4fd8">r ∈ R^256 (LN, GELU, Drop 0,2)</text>
+
+          {/* Middle Branch: NEW in M5 (Frozen Cached Description Windows) */}
+          <rect x="14" y="146" width="490" height="162" rx="16" fill="#faf8ff" stroke="#6d28d9" strokeWidth="2.4" strokeDasharray="7 4" />
+          <text x="36" y="177" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" fill="#5b21b6">MỚI Ở M5: NHÁNH MÔ TẢ (ĐÓNG BĂNG, CACHE SẴN)</text>
+          {["w₁", "w₂", "w₃", "w₄"].map((w, i) => (
+            <g key={w} transform={`translate(${36 + i * 112}, 193)`}>
+              <rect width="96" height="44" rx="9" fill="#ffffff" stroke="#a78bfa" strokeWidth="1.8" />
+              <text x="48" y="28" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#4c1d95">{w}</text>
+            </g>
+          ))}
+          <text x="36" y="266" fontSize="15" fontWeight="600" fill="#33455e">K ≤ 4 cửa sổ (L = 254, half-up), 3.402 mô tả cache</text>
+          <text x="36" y="293" fontFamily="var(--font-mono)" fontSize="16" fontWeight="700" fill="#5b21b6">W ∈ R^(K×256) (chiếu 768→256)</text>
+
+          {/* Bottom Branch: NEW Auxiliary Context Signals */}
+          <rect x="14" y="326" width="490" height="104" rx="16" fill="#fffbeb" stroke="#d97706" strokeWidth="2.4" />
+          <text x="36" y="356" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" fill="#b45309">MỚI Ở M5: TÍN HIỆU NGỮ CẢNH PHỤ</text>
+          <rect x="36" y="370" width="214" height="44" rx="9" fill="#ffffff" stroke="#fcd34d" strokeWidth="1.6" />
+          <text x="143" y="398" textAnchor="middle" fontSize="16.5" fontWeight="700" fill="#78350f">Danh mục c ∈ R^32</text>
+          <rect x="266" y="370" width="214" height="44" rx="9" fill="#ffffff" stroke="#fcd34d" strokeWidth="1.6" />
+          <text x="373" y="398" textAnchor="middle" fontSize="16.5" fontWeight="700" fill="#78350f">Copy 5-gram s ∈ R^1</text>
+
+          {/* Connectors into Attention */}
+          <path d="M 506 92 C 534 92, 534 196, 560 196" fill="none" stroke="#1b4fd8" strokeWidth="3" markerEnd="url(#arM5B)" />
+          <line x1="506" y1="228" x2="560" y2="228" stroke="#6d28d9" strokeWidth="3" markerEnd="url(#arM5V)" />
+
+          {/* Review-Guided Attention Module */}
+          <rect x="568" y="128" width="388" height="202" rx="18" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.8" />
+          <text x="762" y="160" textAnchor="middle" fontFamily="var(--font-display)" fontSize="15" fontWeight="800" fill="#5b21b6">CHÚ Ý THEO ĐÁNH GIÁ (SCALED DOT-PRODUCT)</text>
+          <text x="762" y="191" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="18" fontWeight="700" fill="#0c172a">α = softmax(rᵀW / √256)</text>
+          {[
+            { l: "α₁", h: 16 },
+            { l: "α₂", h: 42 },
+            { l: "α₃", h: 24 },
+            { l: "α₄", h: 12 },
+          ].map((a, i) => (
+            <g key={a.l} transform={`translate(${620 + i * 74}, 206)`}>
+              <rect x="12" y={46 - a.h} width="36" height={a.h} rx="5" fill="#7c3aed" opacity={a.h > 30 ? 1 : 0.45} />
+              <text x="30" y="64" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="700" fill="#5b21b6">{a.l}</text>
+            </g>
+          ))}
+          <text x="762" y="294" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#5b21b6">d = Σ α_k w_k ∈ R^256</text>
+          <text x="762" y="317" textAnchor="middle" fontSize="13" fontWeight="600" fill="#4c5f79">(Thanh trọng số α minh họa, không phải kích hoạt thật)</text>
+
+          {/* Arrows into 6-Block Fusion */}
+          <path d="M 506 56 L 1160 56 L 1160 104" fill="none" stroke="#1b4fd8" strokeWidth="3" markerEnd="url(#arM5B)" />
+          <line x1="958" y1="228" x2="1012" y2="228" stroke="#6d28d9" strokeWidth="3.2" markerEnd="url(#arM5V)" />
+          <path d="M 506 380 L 1326 380 L 1326 346" fill="none" stroke="#d97706" strokeWidth="3" markerEnd="url(#arM5A)" />
+
+          {/* 6-Block Proportional Fusion Strip & Classifier */}
+          <rect x="1020" y="112" width="624" height="226" rx="18" fill="#ecfdf6" stroke="#0a8465" strokeWidth="2.8" />
+          <text x="1332" y="148" textAnchor="middle" fontFamily="var(--font-display)" fontSize="16" fontWeight="800" fill="#046c50">HỢP NHẤT 6 KHỐI (1.057 CHIỀU) → ĐẦU PHÂN LOẠI</text>
+
+          <g transform="translate(1048, 168)">
+            <rect x="0" y="0" width="124" height="54" rx="8" fill="#1b4fd8" />
+            <text x="62" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#fff">r</text>
+            <text x="62" y="44" textAnchor="middle" fontSize="13.5" fill="#dbeafe">256</text>
+
+            <rect x="130" y="0" width="124" height="54" rx="8" fill="#6d28d9" />
+            <text x="192" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#fff">d</text>
+            <text x="192" y="44" textAnchor="middle" fontSize="13.5" fill="#ede9fe">256</text>
+
+            <rect x="260" y="0" width="124" height="54" rx="8" fill="#0a8465" />
+            <text x="322" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16.5" fontWeight="800" fill="#fff">|r − d|</text>
+            <text x="322" y="44" textAnchor="middle" fontSize="13.5" fill="#d1fae5">256</text>
+
+            <rect x="390" y="0" width="124" height="54" rx="8" fill="#0d9488" />
+            <text x="452" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16.5" fontWeight="800" fill="#fff">r ⊙ d</text>
+            <text x="452" y="44" textAnchor="middle" fontSize="13.5" fill="#ccfbf1">256</text>
+
+            <rect x="520" y="0" width="48" height="54" rx="7" fill="#d97706" />
+            <text x="544" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15" fontWeight="800" fill="#fff">c, s</text>
+            <text x="544" y="44" textAnchor="middle" fontSize="12.5" fill="#fef3c7">33</text>
+          </g>
+
+          <text x="1332" y="258" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="18.5" fontWeight="800" fill="#0c172a">z_fuse ∈ R^1057 → 256 (LN, GELU, Drop 0,3) → 4</text>
+          <text x="1332" y="290" textAnchor="middle" fontSize="16" fontWeight="600" fill="#046c50">4 xác suất hiệu chỉnh (T = 1,342 trên Dev; đối chứng RQ1)</text>
+          <text x="1332" y="318" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#4c5f79">Tách riêng khỏi M4 (768→256→4) để kiểm chứng đóng góp thật của ngữ cảnh</text>
+        </svg>
+      </div>
+
+      {/* Bottom Compact Comparison + Freezing Rationale Ribbon (eliminates dead side whitespace!) */}
+      <div style={{ display: "grid", gridTemplateColumns: "1.35fr 0.65fr", gap: 20, alignItems: "stretch" }}>
+        <div className="formula-box" style={{ padding: "12px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
+          <MathTex display tex={String.raw`z_{\text{fuse}} = \bigl[\,\underbrace{r}_{256};\; \underbrace{d}_{256};\; \underbrace{|r-d|}_{256};\; \underbrace{r\odot d}_{256};\; \underbrace{c}_{32};\; \underbrace{s}_{1}\,\bigr] \in \mathbb{R}^{1057}`} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 4, borderLeft: "1px solid var(--slate-border)", paddingLeft: 18, minWidth: 250 }}>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "var(--emerald-700)" }}>M4: 135,20M → Triển khai</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "var(--violet-700)" }}>M5: 135,67M → Đối chứng RQ1</div>
+          </div>
+        </div>
+        <div className="callout-strip callout-strip--violet" style={{ fontSize: 16.5, display: "flex", alignItems: "center" }}>
+          <span><strong>Vì sao đóng băng nhánh mô tả?</strong> Giữ công bằng ngân sách GPU 8 GiB; nhánh fine-tune đồng thời hai encoder nằm ngoài phạm vi học kỳ.</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   SLIDE 09: DEDICATED WORKED EXAMPLE FOR REVIEWGUARD
+   Step-by-Step Horizontal Transformation Flow (Review -> Tokens -> Logits -> Softmax -> Routing)
+   VT-03: Illustrative math simulation only; describes probability & routing shift, never prediction correctness.
+   ============================================================================ */
+export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: number; staticMode?: boolean }) {
+  const calT = EV.reviewguard.calibration.devInSample.M4.temperature;
+  const [temp, setTemp] = useState<number>(Number(calT.toFixed(3)));
+
+  const scenarios = [
+    {
+      title: "Kịch bản 1: Nhận xét sản phẩm thật",
+      short: "Nhận xét thật",
+      raw: "Pin dùng cả ngày ổn, màn hình sáng đẹp nhưng loa ngoài hơi nhỏ.",
+      tokens: ["Pin", "dùng", "cả", "ngày", "ổn", ",", "màn_hình", "sáng", "đẹp", "nhưng", "loa", "ngoài", "hơi", "nhỏ", "."],
+      logits: [2.45, -1.25, -0.55, -0.95] as readonly [number, number, number, number],
+      explain: "",
+    },
+    {
+      title: "Kịch bản 2: Chỉ khen giao hàng và đóng gói",
+      short: "Khen giao hàng",
+      raw: "Shop giao siêu nhanh trong 1 ngày, bọc chống sốc cẩn thận lắm ạ!",
+      tokens: ["Shop", "giao", "siêu", "nhanh", "trong", "1", "ngày", ",", "bọc", "chống_sốc", "cẩn_thận", "lắm", "ạ", "!"],
+      logits: [-0.20, -1.35, 1.95, -0.85] as readonly [number, number, number, number],
+      explain: "Trong mô phỏng này, xác suất cao nhất thuộc SPAM-2 → Router tách sang mục Dịch vụ & người bán thay vì xóa.",
+    },
+    {
+      title: "Kịch bản 3: Ca ranh giới (Hiệu ứng nhiệt độ T trên logit giả lập)",
+      short: "Ca ranh giới",
+      raw: "Hàng ổn nha shop giao nhanh lắm 😍😍😍",
+      tokens: ["Hàng", "ổn", "nha", "shop", "giao", "nhanh", "lắm", "😍😍😍"],
+      logits: [1.30, 0.05, 0.15, 0.02] as readonly [number, number, number, number],
+      explain: "",
+    },
+  ];
+
+  const sc = scenarios[Math.min(step, scenarios.length - 1)];
+  const activeTemp = staticMode ? Number(calT.toFixed(3)) : temp;
+  const res = softmaxWithTemp(sc.logits, activeTemp);
+  const rawCmp = softmaxWithTemp(sc.logits, 1.0);
+  const calCmp = softmaxWithTemp(sc.logits, calT);
+  const route = routeReviewV1(res.probs);
+
+  const explainText =
+    step === 0
+      ? `Trong mô phỏng này, p_NO đạt ${fmtVi(res.probs[0])} tại T = ${activeTemp.toFixed(3).replace(".", ",")} (trên vạch 50%), nên trạng thái định tuyến là NO_SPAM_TOP → nhóm Tổng hợp sản phẩm.`
+      : step === 2
+        ? `Trên cùng vector logit minh họa [1,30; 0,05; 0,15; 0,02]: ở T = 1,000, p_NO = ${fmtVi(rawCmp.probs[0])} (NO_SPAM_TOP); khi nâng T = ${calT.toFixed(3).replace(".", ",")}, nhãn argmax giữ nguyên (NO-SPAM) nhưng p_NO giảm xuống ${fmtVi(calCmp.probs[0])} (P(spam) = ${fmtVi(calCmp.q)} > 50%), làm trạng thái định tuyến chuyển sang MIXED_EVIDENCE (Chưa rõ ràng).`
+        : sc.explain;
+
+  const labelNamesVi: Record<string, string> = {
+    "NO-SPAM": "Bình thường",
+    "SPAM-1": "Quảng cáo",
+    "SPAM-2": "Giao hàng / shop",
+    "SPAM-3": "Không phải review",
+  };
+  const barColors = ["#0a8465", "#6d28d9", "#d97706", "#d91c48"];
+
+  const stateMeta =
+    route.decisionState === "NO_SPAM_TOP"
+      ? { text: "NO_SPAM_TOP", vi: "Nghiêng về bình thường", bucket: "Nhóm Tổng hợp sản phẩm", color: "var(--emerald-700)", bg: "var(--emerald-bg)", border: "var(--emerald-border)" }
+      : route.decisionState === "MIXED_EVIDENCE"
+        ? { text: "MIXED_EVIDENCE", vi: "Chưa rõ ràng (biên 50%)", bucket: "Nhóm Chưa rõ ràng (tách khỏi bằng chứng)", color: "var(--amber-700)", bg: "var(--amber-bg)", border: "var(--amber-border)" }
+        : { text: "SPAM_TOP", vi: labelNamesVi[route.label], bucket: route.bucket === "service" ? "Mục Dịch vụ & người bán" : "Nhóm Cần thận trọng", color: "var(--rose-700)", bg: "var(--rose-bg)", border: "var(--rose-border)" };
+
+  const isRaw = Math.abs(activeTemp - 1.0) < 0.005;
+  const isCal = Math.abs(activeTemp - calT) < 0.01;
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 16 }}>
+      {/* Top Provenance Banner & Interactive Temperature Control */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+        <span className="sim-badge">MÔ PHỎNG TOÁN HỌC MINH HỌA (LOGIT GIẢ LẬP, KHÔNG PHẢI TẬP KIỂM TRA HAY SUY LUẬN THẬT)</span>
+        {!staticMode ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <button type="button" className={`btn-chip${isRaw ? " is-active" : ""}`} style={{ padding: "6px 14px", fontSize: 15 }} onClick={() => setTemp(1.0)}>
+              Thô (T = 1,000)
+            </button>
+            <button type="button" className={`btn-chip${isCal ? " btn-chip-emerald" : ""}`} style={{ padding: "6px 14px", fontSize: 15 }} onClick={() => setTemp(Number(calT.toFixed(3)))}>
+              Hiệu chỉnh M4 (T = 1,212)
+            </button>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 15.5, fontWeight: 700, color: "var(--ink-700)" }}>
+              <span>T = <span className="mono" style={{ color: "var(--blue-700)" }}>{activeTemp.toFixed(3).replace(".", ",")}</span></span>
+              <input
+                type="range"
+                className="vt-range"
+                min="0.60"
+                max="2.20"
+                step="0.01"
+                value={activeTemp}
+                onChange={(e) => setTemp(Number(e.target.value))}
+                aria-label="Điều chỉnh nhiệt độ hiệu chỉnh T"
+                style={{ width: 150 }}
+              />
+            </label>
+          </div>
+        ) : (
+          <span className="pill pill-emerald mono" style={{ fontSize: 14.5 }}>So sánh trực tiếp T = 1,000 → T = 1,212</span>
+        )}
+      </div>
+
+      {/* Main 5-Stage Progressive Horizontal Transformation Strip */}
+      <div className="stage-canvas" style={{ flex: 1, padding: "24px 26px", background: "#ffffff", justifyContent: "space-between", gap: 18 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+          <h2 className="editorial-heading" style={{ fontSize: 27, color: "var(--ink-950)" }}>{sc.title}</h2>
+          <span className="mono" style={{ fontSize: 16, fontWeight: 700, color: route.q > 0.5 ? "var(--amber-700)" : "var(--emerald-700)" }}>
+            q = 1 − p_NO = {fmtVi(route.q)}
+          </span>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "0.95fr 24px 1.05fr 24px 1.05fr 24px 1.35fr 24px 1.0fr", gap: 6, alignItems: "stretch", flex: 1 }}>
+          {/* Stage 1: Raw Review */}
+          <div style={{ padding: "18px 16px", borderRadius: 15, background: "var(--slate-bg)", border: "1.5px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 10 }}>
+            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)" }}>1. CÂU ĐÁNH GIÁ</span>
+            <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "var(--ink-950)", lineHeight: 1.42 }}>
+              “{projectLightV2(sc.raw)}”
+            </p>
+            <div style={{ marginTop: "auto", fontSize: 14, color: "var(--ink-600)" }}>
+              Chuẩn hóa <span className="mono">project_light_v2</span> (giữ nguyên dấu câu và emoji).
+            </div>
+          </div>
+
+          <div style={{ display: "grid", placeItems: "center", fontSize: 24, fontWeight: 800, color: "var(--blue-500)" }}>→</div>
+
+          {/* Stage 2: Segmented Tokens */}
+          <div style={{ padding: "18px 16px", borderRadius: 15, background: "var(--slate-bg)", border: "1.5px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 10 }}>
+            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)" }}>2. TÁCH TỪ PHOBERT</span>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {sc.tokens.map((tok, i) => {
+                const compound = tok.includes("_");
+                return (
+                  <span
+                    key={`${tok}-${i}`}
+                    className={compound ? "mono" : ""}
+                    style={{
+                      padding: "4px 9px",
+                      borderRadius: 7,
+                      fontSize: 15,
+                      fontWeight: compound ? 700 : 500,
+                      background: compound ? "var(--blue-bg)" : "#ffffff",
+                      color: compound ? "var(--blue-700)" : "var(--ink-800)",
+                      border: `1px solid ${compound ? "var(--blue-border)" : "var(--slate-border)"}`,
+                    }}
+                  >
+                    {tok}
+                  </span>
+                );
+              })}
+            </div>
+            <div style={{ marginTop: "auto", fontSize: 14, color: "var(--ink-600)" }}>
+              Cắt nguyên đơn vị từ (≤ 256 token).
+            </div>
+          </div>
+
+          <div style={{ display: "grid", placeItems: "center", fontSize: 24, fontWeight: 800, color: "var(--violet-500)" }}>→</div>
+
+          {/* Stage 3: Illustrative Logits z -> z/T */}
+          <div style={{ padding: "18px 16px", borderRadius: 15, background: "var(--violet-bg)", border: "1.5px solid var(--violet-border)", display: "flex", flexDirection: "column", gap: 10 }}>
+            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: "var(--violet-700)" }}>3. LOGIT z → z / T</span>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {LABELS.map((l, i) => {
+                const rawZ = sc.logits[i];
+                const scaledZ = rawZ / activeTemp;
+                return (
+                  <div key={l} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "6px 10px", borderRadius: 8, background: "#ffffff", border: "1px solid var(--violet-border)" }}>
+                    <span className="mono" style={{ fontSize: 13.5, fontWeight: 700, color: "var(--ink-700)" }}>{l}</span>
+                    <span className="mono" style={{ fontSize: 15.5, fontWeight: 800, color: barColors[i] }}>
+                      {rawZ.toFixed(2)} → {scaledZ.toFixed(2)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ marginTop: "auto", fontSize: 13.5, color: "var(--violet-700)", fontWeight: 600 }}>
+              Chia đều cho T = {activeTemp.toFixed(3).replace(".", ",")} (bảo toàn thứ tự).
+            </div>
+          </div>
+
+          <div style={{ display: "grid", placeItems: "center", fontSize: 24, fontWeight: 800, color: "var(--amber-500)" }}>→</div>
+
+          {/* Stage 4: Softmax Probabilities with 50% Boundary */}
+          <div style={{ padding: "18px 18px", borderRadius: 15, background: "#ffffff", border: "1.8px solid var(--blue-border)", display: "flex", flexDirection: "column", gap: 10 }}>
+            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)" }}>4. SOFTMAX &amp; BIÊN 50%</span>
+            <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 12, paddingTop: 18, flex: 1, justifyContent: "center" }}>
+              <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: 14, bottom: 2, borderLeft: "2.5px dashed #d97706", zIndex: 2 }}>
+                <span style={{ position: "absolute", top: -20, left: -28, fontSize: 12.5, fontWeight: 800, color: "#b45309", background: "#fffbeb", padding: "1px 6px", borderRadius: 4, whiteSpace: "nowrap" }}>
+                  Biên 50%
+                </span>
+              </div>
+              {LABELS.map((l, i) => {
+                const p = res.probs[i];
+                const isTop = l === route.label;
+                return (
+                  <div key={l}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 4 }}>
+                      <span style={{ fontSize: 15.5, fontWeight: isTop ? 800 : 500, color: isTop ? "var(--ink-950)" : "var(--ink-700)" }}>{labelNamesVi[l]}</span>
+                      <span className="num-display" style={{ fontSize: 18.5, color: barColors[i] }}>{fmtVi(p)}</span>
+                    </div>
+                    <div style={{ height: 15, borderRadius: 99, background: "#eef2f7", overflow: "hidden" }}>
+                      <div style={{ width: `${Math.max(2, p * 100)}%`, height: "100%", borderRadius: 99, background: barColors[i], transition: "width 240ms var(--ease-out)" }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div style={{ display: "grid", placeItems: "center", fontSize: 24, fontWeight: 800, color: "var(--emerald-600)" }}>→</div>
+
+          {/* Stage 5: Routing Decision State */}
+          <div style={{ padding: "18px 16px", borderRadius: 15, background: stateMeta.bg, border: `2px solid ${stateMeta.border}`, display: "flex", flexDirection: "column", gap: 12 }}>
+            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: stateMeta.color }}>5. ĐỊNH TUYẾN</span>
+            <div>
+              <div className="mono" style={{ fontSize: 18, fontWeight: 800, color: stateMeta.color }}>{stateMeta.text}</div>
+              <div style={{ fontSize: 17.5, fontWeight: 700, color: "var(--ink-950)", marginTop: 4 }}>{stateMeta.vi}</div>
+            </div>
+            <div style={{ padding: "10px 12px", borderRadius: 10, background: "#ffffff", border: `1px solid ${stateMeta.border}`, fontSize: 15.5, fontWeight: 700, color: "var(--ink-900)" }}>
+              → {stateMeta.bucket}
+            </div>
+            {step === 2 && (
+              <div style={{ marginTop: "auto", padding: "10px 12px", borderRadius: 10, background: "rgba(255,255,255,0.85)", fontSize: 14, color: "var(--ink-800)", lineHeight: 1.42 }}>
+                <strong>Dịch chuyển theo T:</strong><br />
+                T = 1,000: p_NO {fmtVi(rawCmp.probs[0])} → NO_SPAM_TOP<br />
+                T = 1,212: p_NO {fmtVi(calCmp.probs[0])} → MIXED_EVIDENCE
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Explanation & (in staticMode) Compact Reference for Scenarios 1 & 2 */}
+      <div style={{ display: "grid", gridTemplateColumns: staticMode ? "1.35fr 0.65fr" : "1fr", gap: 16 }}>
+        <div className="callout-strip callout-strip--amber" style={{ fontSize: 17.5 }}>
+          <strong>Cơ chế minh họa:</strong> {explainText}
+        </div>
+        {staticMode && (
+          <div style={{ padding: "12px 16px", borderRadius: 12, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", fontSize: 15, color: "var(--ink-800)", lineHeight: 1.45 }}>
+            <strong>Hai nhánh minh họa khác (T = 1,212):</strong><br />
+            • Nhận xét thật → p_NO 85,41% (<code>product</code>)<br />
+            • Khen giao hàng → p_S2 79,86% (<code>service</code>, tách riêng)
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   SLIDE 10: INDEPENDENT TEST RESULTS (n = 3,963)
+   Unboxed Editorial Leaderboard + Enlarged Bootstrap Forest Plot + 4x4 Heatmap
+   ============================================================================ */
+export function Slide10GuardTestResults({ step }: { step: number }) {
+  const [normMatrix, setNormMatrix] = useState(false);
+
+  const byId = new Map<string, (typeof EV.reviewguard.testLeaderboard)[number]>(
+    EV.reviewguard.testLeaderboard.map((r) => [r.model, r]),
+  );
+  const keyModels = [
+    { id: "M4", label: "PhoBERT chỉ đọc đánh giá (M4)", color: "var(--blue-brand)", bold: true },
+    { id: "M4-B", label: "BamiBERT chỉ đọc đánh giá (M4-B)", color: "#5b82f6", bold: false },
+    { id: "M5", label: "PhoBERT kết hợp ngữ cảnh (M5)", color: "var(--violet-600)", bold: false },
+    { id: "M4-V", label: "ViSoBERT mạng xã hội (M4-V)", color: "#7590be", bold: false },
+    { id: "M2w", label: "SVM TF-IDF cân bằng lớp (M2w)", color: "var(--emerald-600)", bold: true },
+    { id: "R1", label: "Tái lập công thức bài báo gốc (R1)", color: "var(--amber-600)", bold: false },
+    { id: "M3", label: "LightGBM 18 đặc trưng thủ công (M3)", color: "#94a3b8", bold: false },
+    { id: "M0", label: "Luôn đoán Bình thường (M0)", color: "#cbd5e1", bold: false },
+  ];
+
+  const c1 = EV.reviewguard.primaryComparisons.C1;
+  const c2 = EV.reviewguard.primaryComparisons.C2;
+  const m4 = EV.reviewguard.m4Test;
+
+  if (step === 0) {
+    return (
+      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.12fr 0.88fr", gap: 42, height: "100%", alignItems: "stretch" }}>
+        {/* Left: Open Unboxed Leaderboard + Hero Stat Header */}
+        <div className="canvas-open" style={{ justifyContent: "flex-start", gap: 26, padding: "6px 0" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", paddingBottom: 14, borderBottom: "1px solid var(--slate-line)" }}>
+            <div>
+              <p className="editorial-kicker">BẢNG XẾP HẠNG TRÊN TẬP KIỂM TRA ĐỘC LẬP</p>
+              <div style={{ fontSize: 16.5, color: "var(--ink-600)", marginTop: 4 }}>3.963 đánh giá (Accuracy của M4 đạt 90,99%)</div>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              <span className="num-display" style={{ fontSize: 48, color: "var(--blue-brand)" }}>77,18%</span>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--blue-700)", textTransform: "uppercase", letterSpacing: "0.06em" }}>M4 Macro-F1</div>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            {keyModels.map((item) => {
+              const m = byId.get(item.id);
+              if (!m) return null;
+              return (
+                <div key={item.id} style={{ display: "grid", gridTemplateColumns: "345px 1fr 94px", gap: 16, alignItems: "center" }}>
+                  <span style={{ fontFamily: item.bold ? "var(--font-display)" : "var(--font-sans)", fontSize: 18, fontWeight: item.bold ? 800 : 500, color: item.bold ? "var(--ink-950)" : "var(--ink-700)" }}>
+                    {item.label}
+                  </span>
+                  <div style={{ height: item.id === "M4" ? 26 : 21, borderRadius: 8, background: "#e8eef6", overflow: "hidden" }}>
+                    <div
+                      className="bar-grow"
+                      style={{
+                        width: `${(m.macroF1 / 0.84) * 100}%`,
+                        height: "100%",
+                        borderRadius: 8,
+                        background: item.color,
+                      }}
+                    />
+                  </div>
+                  <div className="num-display" style={{ textAlign: "right", fontSize: item.bold ? 22 : 19, color: item.bold ? item.color : "var(--ink-700)" }}>
+                    {fmtVi(m.macroF1)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ marginTop: "auto", fontSize: 16.5, color: "var(--ink-600)", paddingTop: 12, borderTop: "1px solid var(--slate-line)" }}>
+            Độ ổn định qua 3 hạt giống (13, 42, 2026):{" "}
+            <strong className="num-tabular" style={{ color: "var(--blue-700)" }}>M4: 77,07% ± 0,36%</strong>{" "}
+            so với <span className="num-tabular">M5: 75,68% ± 1,25%</span> (M4 ổn định gấp 3,5 lần).
+          </div>
+        </div>
+
+        {/* Right: Generously Scaled Bootstrap Forest Plot + Protocol Integrity */}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 22 }}>
+          <div className="stage-canvas" style={{ padding: "26px 28px", flex: 1, justifyContent: "flex-start", gap: 24, background: "#ffffff" }}>
+            <div>
+              <p className="editorial-kicker editorial-kicker--emerald">KIỂM ĐỊNH BOOTSTRAP CỤM SẢN PHẨM (2.000 LƯỢT, HOLM)</p>
+              <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 8 }}>
+                M4 vượt cổ điển có ý nghĩa thống kê (+5,15 pp)
+              </h2>
+            </div>
+
+            <ForestPlot
+              items={[
+                {
+                  label: "M4 vs Cổ điển tốt nhất",
+                  sublabel: "PhoBERT − SVM cân bằng M2w",
+                  estimate: c1.estimate,
+                  lower: c1.ciLower,
+                  upper: c1.ciUpper,
+                  color: "#0a8465",
+                  tag: "p = 0,0020 (có ý nghĩa)",
+                },
+                {
+                  label: "Ngữ cảnh vs Chỉ đọc",
+                  sublabel: "M5 − M4 (kiểm chứng RQ1)",
+                  estimate: c2.estimate,
+                  lower: c2.ciLower,
+                  upper: c2.ciUpper,
+                  color: "#d91c48",
+                  tag: "p = 0,0500 (CI sát 0)",
+                },
+              ]}
+              minX={-0.05}
+              maxX={0.095}
+              ticks={[-0.04, 0, 0.04, 0.08]}
+              width={920}
+              rowHeight={116}
+              leftPad={305}
+              rightPad={265}
+              showGuide
+            />
+
+            <div style={{ marginTop: "auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+              <div style={{ padding: "12px 16px", borderRadius: 12, background: "var(--emerald-bg)", border: "1px solid var(--emerald-border)" }}>
+                <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--emerald-700)" }}>SO VỚI BÀI BÁO GỐC</div>
+                <div style={{ fontSize: 16.5, color: "var(--ink-800)", marginTop: 4 }}>M4 (<strong>77,18%</strong>) vượt tái lập công thức gốc R1 (67,84%) tới +9,34 pp.</div>
+              </div>
+              <div style={{ padding: "12px 16px", borderRadius: 12, background: "var(--blue-bg)", border: "1px solid var(--blue-border)" }}>
+                <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--blue-700)" }}>KHÔNG CHỌN TỪ TEST</div>
+                <div style={{ fontSize: 16.5, color: "var(--ink-800)", marginTop: 4 }}>M4 đã được chốt triển khai từ trước khi mở tập kiểm tra độc lập.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Step 1: 4x4 Confusion Matrix + Per-Class Insight
+  const perClass = [
+    { code: "NO-SPAM", name: "Bình thường", ...m4.perClass["NO-SPAM"], color: "var(--emerald-600)" },
+    { code: "SPAM-3", name: "Không phải review", ...m4.perClass["SPAM-3"], color: "var(--rose-600)" },
+    { code: "SPAM-2", name: "Chỉ shop / giao", ...m4.perClass["SPAM-2"], color: "var(--amber-600)" },
+    { code: "SPAM-1", name: "Quảng cáo / chép", ...m4.perClass["SPAM-1"], color: "var(--violet-600)" },
+  ];
+
+  return (
+    <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.18fr 0.82fr", gap: 40, height: "100%", alignItems: "center" }}>
+      <div className="stage-canvas" style={{ padding: "26px 30px", gap: 18, background: "#ffffff" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <p className="editorial-kicker">MA TRẬN NHẦM LẪN 4×4 CỦA M4 (357 CA SAI / 3.963 = 9,01%)</p>
+          <button type="button" className="btn-chip" style={{ padding: "6px 14px", fontSize: 15 }} onClick={() => setNormMatrix((v) => !v)}>
+            {normMatrix ? "Hiện số lượng mẫu" : "Hiện tỷ lệ theo hàng (%)"}
+          </button>
+        </div>
+        <ConfusionHeatmap matrix={m4.confusion} normalized={normMatrix} />
+      </div>
+
+      <div className="editorial-col" style={{ gap: 24 }}>
+        <div>
+          <p className="editorial-kicker editorial-kicker--rose">ĐIỂM NGHẼN THỰC SỰ Ở HAI LỚP HIẾM</p>
+          <h2 className="editorial-heading" style={{ fontSize: 31, marginTop: 8 }}>SPAM-1 và SPAM-2 dễ lọt vào Bình thường</h2>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          {perClass.map((c) => (
+            <div key={c.code} style={{ display: "grid", gridTemplateColumns: "196px 1fr 86px", gap: 14, alignItems: "center" }}>
+              <div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 18.5, fontWeight: 700, color: "var(--ink-950)" }}>{c.name}</div>
+                <div className="num-tabular" style={{ fontSize: 14, color: "var(--ink-500)" }}>Recall {fmtVi(c.recall, 1)} (n = {c.support.toLocaleString("vi-VN")})</div>
+              </div>
+              <div style={{ height: 18, borderRadius: 99, background: "#e2e8f0", overflow: "hidden" }}>
+                <div className="bar-grow" style={{ width: `${c.f1 * 100}%`, height: "100%", borderRadius: 99, background: c.color }} />
+              </div>
+              <div className="num-display" style={{ textAlign: "right", fontSize: 22, color: c.color }}>{fmtVi(c.f1, 1)}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="callout-strip callout-strip--rose" style={{ fontSize: 18 }}>
+          <strong>Cặp lỗi lớn nhất (ô viền đỏ):</strong> 117 đánh giá giao hàng (SPAM-2) có kèm một cụm khen ngắn về sản phẩm bị xếp thành Bình thường (chiếm 32,8% tổng lỗi).
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   SLIDE 11: DEDICATED RQ1 DEEP-DIVE ON HONEST NEGATIVE FINDING
+   4-Row Forest Plot + Visual 0.57% Decision-Flip Dot Bar + Decision Matrix
+   ============================================================================ */
+export function Slide11ContextFinding({ step }: { step: number }) {
+  const rq1 = EV.reviewguard.rq1ContextCv;
+  const b = rq1.bootstrapUnbiasedSeeds;
+
+  if (step === 0) {
+    return (
+      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.18fr 0.82fr", gap: 36, height: "100%", alignItems: "stretch" }}>
+        {/* Left: Crystal-clear 4-Row Bootstrap Forest Plot with explicit reading guide (VT-02) */}
+        <div className="stage-canvas" style={{ padding: "24px 26px", justifyContent: "space-between", background: "#ffffff" }}>
+          <p className="editorial-kicker">BỐN ĐỐI CHỨNG ĐỘC LẬP TRÊN TẬP HUẤN LUYỆN (2 HẠT GIỐNG KHÔNG THIÊN LỆCH &#123;13, 2026&#125;)</p>
+          <ForestPlot
+            items={[
+              {
+                label: "Chia theo dòng (SP đã thấy)",
+                sublabel: "M5 − M4 (trùng 99% sản phẩm)",
+                estimate: b.m5MinusM4Row.estimate,
+                lower: b.m5MinusM4Row.ciLower,
+                upper: b.m5MinusM4Row.ciUpper,
+                color: "#1b4fd8",
+                tag: "p = 0,002 (nhỉnh nhẹ)",
+              },
+              {
+                label: "Chia nhóm SP (SP chưa thấy)",
+                sublabel: "M5 − M4 (1.637 nhóm độc lập)",
+                estimate: b.m5MinusM4Group.estimate,
+                lower: b.m5MinusM4Group.ciLower,
+                upper: b.m5MinusM4Group.ciUpper,
+                color: "#d91c48",
+                tag: "p = 0,673 (CI chứa 0)",
+              },
+              {
+                label: "Mô tả thật vs Xáo trộn",
+                sublabel: "M5 − M5 xáo (tính lại copy 5-gram)",
+                estimate: b.m5MinusShuffled.estimate,
+                lower: b.m5MinusShuffled.ciLower,
+                upper: b.m5MinusShuffled.ciUpper,
+                color: "#6d28d9",
+                tag: "p = 0,035",
+              },
+              {
+                label: "Chênh lệch (Row − Group)",
+                sublabel: "Difference-of-gains (M5 − M4)",
+                estimate: b.rowMinusGroup.estimate,
+                lower: b.rowMinusGroup.ciLower,
+                upper: b.rowMinusGroup.ciUpper,
+                color: "#d97706",
+                tag: "p = 0,200 (CI chứa 0)",
+              },
+            ]}
+            minX={-0.022}
+            maxX={0.032}
+            ticks={[-0.02, -0.01, 0, 0.01, 0.02, 0.03]}
+            width={980}
+            rowHeight={94}
+            leftPad={345}
+            rightPad={255}
+            showGuide
+          />
+          <p className="editorial-sub" style={{ fontSize: 16.5, paddingTop: 10, borderTop: "1px solid var(--slate-line)" }}>
+            Trung bình 3 hạt giống: <strong>M4</strong> 73,81% → 73,53% (−0,28 pp); <strong>M5</strong> 74,19% → 72,59% (−1,60 pp).
+          </p>
+        </div>
+
+        {/* Right: Scientifically Precise N16 Context-Swap Probe & RQ1 Interpretation (VT-02) */}
+        <div className="canvas-open" style={{ justifyContent: "space-evenly", padding: "2px 0", gap: 22 }}>
+          <div style={{ background: "#ffffff", border: "1.8px solid var(--rose-border)", borderTop: "5px solid var(--rose-600)", borderRadius: 18, padding: "22px 24px", boxShadow: "var(--shadow-card)" }}>
+            <p className="editorial-kicker editorial-kicker--rose">PHÉP THỬ TRÁO NGỮ CẢNH N16 (OOF gcv3_product, SEED 42)</p>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 8 }}>
+              <span className="num-display" style={{ fontSize: 64, color: "var(--rose-600)" }}>0,57%</span>
+              <span style={{ fontFamily: "var(--font-display)", fontSize: 19.5, fontWeight: 700, color: "var(--ink-900)" }}>đổi trạng thái quyết định</span>
+            </div>
+
+            <div style={{ margin: "12px 0 10px" }}>
+              <div style={{ display: "flex", height: 13, borderRadius: 99, overflow: "hidden", background: "#e2e8f0" }}>
+                <div style={{ width: "99.43%", background: "#cbd5e1" }} />
+                <div style={{ width: "0.57%", minWidth: 6, background: "var(--rose-600)" }} />
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 600, color: "var(--ink-600)", marginTop: 6 }}>
+                <span>10.447 giữ nguyên (99,43%)</span>
+                <span style={{ color: "var(--rose-700)" }}>60 / 10.507 dòng đổi</span>
+              </div>
+            </div>
+
+            <p style={{ margin: 0, fontSize: 16.5, color: "var(--ink-800)", lineHeight: 1.46 }}>
+              Đo trên 10.507 dòng <code>gold NO-SPAM</code> (chưa hiệu chỉnh) khi tráo mô tả &amp; danh mục sang sản phẩm khác loại (đổi <code>decision_state</code>: 0,571%; đổi <code>argmax</code>: 0,476%). Phản ánh độ nhạy thấp ở phép biến đổi này, <strong>không</strong> suy ra mô hình bỏ qua hoàn toàn ngữ cảnh.
+            </p>
+          </div>
+
+          <ul className="clean-list" style={{ gap: 14 }}>
+            <li style={{ fontSize: 17.5 }}>
+              <span className="list-dot" style={{ background: "var(--rose-600)" }} />
+              <span><strong>Sản phẩm mới (+0,30 pp, p = 0,673):</strong> CI [−1,08; +1,71] chứa 0 → chưa đủ bằng chứng M5 cải thiện tổng quát hóa.</span>
+            </li>
+            <li style={{ fontSize: 17.5 }}>
+              <span className="list-dot" style={{ background: "var(--amber-600)" }} />
+              <span><strong>Row − Group (+0,96 pp, p = 0,200):</strong> CI [−0,54; +2,45] chứa 0 → chưa đủ để khẳng định suy giảm có ý nghĩa hay chứng minh học thuộc.</span>
+            </li>
+            <li style={{ fontSize: 17.5 }}>
+              <span className="list-dot" style={{ background: "var(--blue-brand)" }} />
+              <span><strong>Tiki trên Test (−7,94 pp):</strong> Mô tả thông số dài kèm biến động hạt giống lớn củng cố quyết định giữ M4 đã chốt trước Test (D-116).</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    );
+  }
+
+  // Step 1: Why Deploying M4 is the Scientifically & Practically Superior Decision
+  const rows = [
+    { metric: "Macro-F1 kiểm tra độc lập (3.963 mẫu)", m4: "77,18%", m5: "75,58%", win: "M4 (+1,60 pp)" },
+    { metric: "Độ ổn định qua 3 hạt giống (SD)", m4: "± 0,36%", m5: "± 1,25%", win: "M4 (ổn định 3,5×)" },
+    { metric: "Hiệu năng trên Tiki (mô tả thông số dài)", m4: "63,66%", m5: "55,72%", win: "M4 (+7,94 pp)" },
+    { metric: "Chi phí bộ nhớ và độ trễ máy chủ CPU", m4: "1 encoder, nhanh", m5: "2 encoder + cache", win: "M4 (nhẹ hơn)" },
+  ];
+
+  return (
+    <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 22 }}>
+      <div className="stage-canvas" style={{ flex: 1, justifyContent: "flex-start", padding: "32px 38px", gap: 26, background: "#ffffff" }}>
+        <div>
+          <p className="editorial-kicker editorial-kicker--emerald">VÌ SAO CHỌN MÔ HÌNH CHỈ ĐỌC ĐÁNH GIÁ (M4) ĐỂ TRIỂN KHAI?</p>
+          <h2 className="editorial-heading" style={{ fontSize: 33, marginTop: 8 }}>M4 vượt trội đồng đều ở cả bốn tiêu chí triển khai</h2>
+        </div>
+        <table className="vt-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí đánh giá thực tế</th>
+              <th className="num">M4 (Chỉ đọc đánh giá)</th>
+              <th className="num">M5 (Kết hợp ngữ cảnh)</th>
+              <th>Ưu thế xác minh</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.metric}>
+                <td style={{ padding: "22px 14px", fontSize: 20 }}><strong>{r.metric}</strong></td>
+                <td className="num" style={{ padding: "22px 14px", fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--emerald-700)", fontSize: 23 }}>{r.m4}</td>
+                <td className="num" style={{ padding: "22px 14px", color: "var(--ink-600)", fontSize: 21 }}>{r.m5}</td>
+                <td style={{ padding: "22px 14px" }}><span className="pill pill-emerald">{r.win}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="callout-strip callout-strip--emerald" style={{ fontSize: 20 }}>
+        <strong>Bài học khoa học:</strong> Tách chéo theo nhóm sản phẩm giúp tránh triển khai một mô hình phức tạp hơn nhưng kém ổn định hơn trên sản phẩm mới. M5 được giữ làm đối chứng khoa học cho RQ1.
+      </div>
+    </div>
+  );
+}
