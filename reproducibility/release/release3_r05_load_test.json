@@ -1,0 +1,97 @@
+{
+  "target_url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+  "started_utc": "2026-12-18T15:55:52.758278+00:00",
+  "completed_utc": "2026-12-18T16:01:05.255623+00:00",
+  "duration_s": 312.0,
+  "concurrent_users": 2,
+  "respect_rate_limits": true,
+  "bundle_id": "0f54d7e49fa0",
+  "model_id": "M4",
+  "insight_model_id": "I2",
+  "stage": "release_bundle_verified_g4",
+  "overall": {
+    "total_requests": 124,
+    "status_counts": {
+      "200": 103,
+      "429": 21
+    },
+    "ok_count": 103,
+    "throughput_rps": 0.3974,
+    "ok_throughput_rps": 0.3301,
+    "p50_s": 0.1801,
+    "p95_s": 6.7934,
+    "max_s": 16.229,
+    "min_s": 0.0953
+  },
+  "endpoints": {
+    "batch_200": {
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "ok_count": 2,
+      "throughput_rps": 0.0064,
+      "ok_throughput_rps": 0.0064,
+      "p50_s": 2.8894,
+      "p95_s": 2.941,
+      "max_s": 2.9468,
+      "min_s": 2.832,
+      "budget_metric": "max_s",
+      "budget_limit_s": 60.0,
+      "within_budget": true
+    },
+    "product_50": {
+      "total_requests": 15,
+      "status_counts": {
+        "200": 14,
+        "429": 1
+      },
+      "ok_count": 14,
+      "throughput_rps": 0.0481,
+      "ok_throughput_rps": 0.0449,
+      "p50_s": 6.726,
+      "p95_s": 10.3853,
+      "max_s": 16.229,
+      "min_s": 6.3169,
+      "budget_metric": "p95_s",
+      "budget_limit_s": 20.0,
+      "within_budget": true
+    },
+    "explain": {
+      "total_requests": 19,
+      "status_counts": {
+        "200": 16,
+        "429": 3
+      },
+      "ok_count": 16,
+      "throughput_rps": 0.0609,
+      "ok_throughput_rps": 0.0513,
+      "p50_s": 0.5169,
+      "p95_s": 1.858,
+      "max_s": 2.0618,
+      "min_s": 0.4242,
+      "budget_metric": "p95_s",
+      "budget_limit_s": 10.0,
+      "within_budget": true
+    },
+    "analyze": {
+      "total_requests": 88,
+      "status_counts": {
+        "200": 71,
+        "429": 17
+      },
+      "ok_count": 71,
+      "throughput_rps": 0.2821,
+      "ok_throughput_rps": 0.2276,
+      "p50_s": 0.1245,
+      "p95_s": 0.9816,
+      "max_s": 9.2108,
+      "min_s": 0.0953,
+      "budget_metric": "p95_s",
+      "budget_limit_s": 1.5,
+      "within_budget": true
+    }
+  },
+  "predictions_saved": false,
+  "corpus_used": false
+}
