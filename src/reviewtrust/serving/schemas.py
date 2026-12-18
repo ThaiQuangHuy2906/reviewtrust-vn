@@ -204,6 +204,30 @@ class ProductItemError(StrictModel):
     code: str
 
 
+class TraceStage(StrictModel):
+    """One measured, fused, aggregated, or skipped execution stage in an actual API request."""
+
+    id: str
+    label: str
+    status: Literal["completed", "skipped", "conditional", "unavailable"]
+    duration_ms: float | None = Field(default=None, ge=0.0)
+    timing_scope: Literal["measured", "fused_unmeasured", "aggregated_per_review", "skipped"] = "measured"
+    component: str
+    summary: str
+    details: dict[str, JsonValue] = Field(default_factory=dict)
+
+
+class ExecutionTrace(StrictModel):
+    """Privacy-safe execution trace returned only when include_trace=1."""
+
+    source: Literal["ACTUAL_EXECUTION"]
+    endpoint: Literal["/api/v1/analyze", "/api/v1/product/analyze"]
+    execution_model: Literal["sequential_single_review", "per_review_aggregated"] = "sequential_single_review"
+    timing_note: str | None = None
+    total_ms: float = Field(ge=0.0)
+    stages: list[TraceStage]
+
+
 class ProductResponse(StrictModel):
     """The public product report contract."""
 
@@ -221,6 +245,7 @@ class ProductResponse(StrictModel):
     errors: list[ProductItemError]
     warnings: list[str]
     timing_ms: int
+    trace: ExecutionTrace | None = None
 
 
 class CalibrationInfo(StrictModel):
@@ -274,6 +299,7 @@ class AnalyzeResponse(StrictModel):
     diagnostics: Diagnostics
     warnings: list[str]
     timing_ms: int
+    trace: ExecutionTrace | None = None
 
 
 class WordAttribution(StrictModel):

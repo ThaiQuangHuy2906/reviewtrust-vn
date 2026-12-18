@@ -83,11 +83,16 @@ def test_frontend_has_no_unsafe_sinks_or_runtime_third_party_assets() -> None:
     for path in (ROOT / "web").rglob("*"):
         if not path.is_file():
             continue
+        if path.suffix.lower() == ".woff2":
+            # Self-hosted WOFF2 fonts: verify WOFF2 magic header rather than decoding binary as UTF-8.
+            assert path.read_bytes()[:4] == b"wOF2", f"Invalid WOFF2 font header: {path}"
+            continue
         text = path.read_text(encoding="utf-8")
         for forbidden in ("innerHTML", "outerHTML", "insertAdjacentHTML", "localStorage", "sessionStorage",
                           "console.log", "eval("):
             # About page truthfully names absent storage; executable files may not use it.
-            if path.suffix == ".js":
+            if path.suffix in {".js", ".mjs"}:
                 assert forbidden not in text
         assert 'src="https://' not in text
         assert 'href="https://' not in text if path.suffix == ".css" else True
+        assert 'url("https://' not in text and "url('https://" not in text if path.suffix == ".css" else True

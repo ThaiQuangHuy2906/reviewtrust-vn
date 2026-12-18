@@ -23,6 +23,7 @@ from starlette.formparsers import MultiPartException, MultiPartParser
 from starlette.types import Scope
 
 from reviewtrust.aggregation.resources import load_matchgate_policy
+from reviewtrust.aggregation.routing import route_v1
 from reviewtrust.constants import LABELS
 from reviewtrust.explain.occlusion import (
     PreparedReview,
@@ -71,6 +72,7 @@ from reviewtrust.serving.schemas import (
     BatchResponse,
     CalibrationInfo,
     Diagnostics,
+    ExecutionTrace,
     ExplainResponse,
     Explanation,
     ModelInfo,
@@ -78,6 +80,7 @@ from reviewtrust.serving.schemas import (
     ProductImportResponse,
     ProductRequest,
     ProductResponse,
+    TraceStage,
 )
 from reviewtrust.text.segment import Segmenter
 
@@ -287,28 +290,44 @@ def _peer_key(request: Request) -> str:
     return request.client.host if request.client is not None else "unknown-peer"
 
 
-def _build_analyze_response(request_id: str, info: ModelInfo, result: dict[str, object]) -> AnalyzeResponse:
+def _wants_trace(request: Request) -> bool:
+    if not request.scope.get("query_string"):
+        return False
+    raw = request.query_params.get("include_trace", "").strip().lower()
+    return raw in {"1", "true", "yes"}
+
+
+def _build_analyze_response(
+    request_id: str,
+    info: ModelInfo,
+    result: dict[str, object],
+    *,
+    trace: ExecutionTrace | None = None,
+) -> AnalyzeResponse:
     prediction = {
         key: result[key]
         for key in ("label", "label_vi", "decision_state", "probabilities", "spam_probability")
     }
-    return AnalyzeResponse(
-        request_id=request_id,
-        bundle_id=info.bundle_id,
-        model_id=info.model_id,
-        inference_mode="review_only",
-        calibration=info.calibration,
-        prediction=prediction,  # type: ignore[arg-type]
-        diagnostics=Diagnostics(
+    kwargs: dict[str, Any] = {
+        "request_id": request_id,
+        "bundle_id": info.bundle_id,
+        "model_id": info.model_id,
+        "inference_mode": "review_only",
+        "calibration": info.calibration,
+        "prediction": prediction,
+        "diagnostics": Diagnostics(
             review_tokens=result.get("review_tokens"),  # type: ignore[arg-type]
             review_truncated=result.get("review_truncated", False),  # type: ignore[arg-type]
             description_windows_total=None,
             description_windows_used=None,
             description_token_coverage=None,
         ),
-        warnings=result["warnings"],  # type: ignore[arg-type]
-        timing_ms=result["timing_ms"],  # type: ignore[arg-type]
-    )
+        "warnings": result["warnings"],
+        "timing_ms": result["timing_ms"],
+    }
+    if trace is not None:
+        kwargs["trace"] = trace
+    return AnalyzeResponse(**kwargs)
 
 
 def _model_info(bundle: LoadedBundle, segmenter: Segmenter, *, product_import: bool = False) -> ModelInfo:
@@ -631,6 +650,7 @@ def create_app(
     @app.post(
         "/api/v1/analyze",
         response_model=AnalyzeResponse,
+        response_model_exclude_unset=True,
         openapi_extra={
             "requestBody": {
                 "required": True,
@@ -639,25 +659,71 @@ def create_app(
         },
     )
     async def analyze(request: Request) -> AnalyzeResponse:
+        t_req_start = time.perf_counter()
         _require_json(request)
         await app.state.rate_limiter.check(_peer_key(request))
         body = await _read_limited_body(request)
         payload = _parse_request(body)
+        t_val_ms = (time.perf_counter() - t_req_start) * 1000.0
         if not app.state.ready:
             raise ApiError("NOT_READY", retryable=True)
         service = app.state.inference
         info: ModelInfo = app.state.model_info
         context_supplied = payload.product_description is not None or payload.product_category is not None
+        include_trace = _wants_trace(request)
+        trace_timings: dict[str, float] = {}
+        trace_meta: dict[str, Any] = {"preprocess_measured": False}
 
         def predict(_deadline: float) -> dict[str, object]:
+            t_total = time.perf_counter()
+            result: dict[str, object]
             if info.model_id == "M4":
-                result: dict[str, object] = service.predict(payload.review_text)
+                if include_trace and hasattr(service, "prepare_review") and hasattr(service, "predict_prepared"):
+                    t_pre = time.perf_counter()
+                    prepared = service.prepare_review(payload.review_text)
+                    trace_timings["preprocess_ms"] = (time.perf_counter() - t_pre) * 1000.0
+                    trace_meta["preprocess_measured"] = True
+                    trace_meta["preprocess_scope"] = "project_light_v2 + tone_v1 + RDRSegmenter + PhoBERT BPE"
+                    trace_meta["review_tokens"] = len(prepared.encoded.input_ids)
+                    trace_meta["review_truncated"] = bool(prepared.encoded.truncated)
+                    t_inf = time.perf_counter()
+                    pred_out, _ = service.predict_prepared(prepared)
+                    result = cast(dict[str, object], pred_out)
+                    trace_timings["guard_ms"] = (time.perf_counter() - t_inf) * 1000.0
+                    result["timing_ms"] = max(0, round((time.perf_counter() - t_total) * 1000))
+                else:
+                    t_inf = time.perf_counter()
+                    result = cast(dict[str, object], service.predict(payload.review_text))
+                    trace_timings["guard_ms"] = (time.perf_counter() - t_inf) * 1000.0
                 result["warnings"] = [
                     service.context_warning(payload.product_description), *cast(list[str], result["warnings"]),
                 ]
                 return result
-            legacy_result: dict[str, object] = service.predict(payload.review_text, context_supplied=context_supplied)
-            return legacy_result
+
+            if include_trace and hasattr(service, "prepare") and hasattr(service, "predict_prepared"):
+                t_pre = time.perf_counter()
+                prepared_m1 = service.prepare(payload.review_text)
+                trace_timings["preprocess_ms"] = (time.perf_counter() - t_pre) * 1000.0
+                trace_meta["preprocess_measured"] = True
+                trace_meta["preprocess_scope"] = "project_light_v2 + tone_v1 + RDRSegmenter"
+                trace_meta["normalized_codepoints"] = len(prepared_m1.light_text)
+                trace_meta["changed"] = prepared_m1.light_text != payload.review_text
+                t_inf = time.perf_counter()
+                result = cast(
+                    dict[str, object],
+                    service.predict_prepared(prepared_m1, context_supplied=context_supplied),
+                )
+                trace_timings["guard_ms"] = (time.perf_counter() - t_inf) * 1000.0
+                result["timing_ms"] = max(0, round((time.perf_counter() - t_total) * 1000))
+                return result
+
+            t_inf = time.perf_counter()
+            result = cast(
+                dict[str, object],
+                service.predict(payload.review_text, context_supplied=context_supplied),
+            )
+            trace_timings["guard_ms"] = (time.perf_counter() - t_inf) * 1000.0
+            return result
 
         try:
             result = await _run_worker(
@@ -672,11 +738,164 @@ def create_app(
             raise ApiError("TIMEOUT", retryable=True) from None
         except Exception:  # noqa: BLE001 -- model and Java errors can disclose input or paths.
             raise ApiError("INFERENCE_FAILED") from None
-        return _build_analyze_response(_request_id(request), info, result)
+
+        trace_obj: ExecutionTrace | None = None
+        if include_trace:
+            t_rt = time.perf_counter()
+            probs_map = cast(dict[str, float], result["probabilities"])
+            routed = route_v1([probs_map[label] for label in LABELS])
+            route_ms = (time.perf_counter() - t_rt) * 1000.0
+            total_ms = (time.perf_counter() - t_req_start) * 1000.0
+            pre_measured = bool(trace_meta.get("preprocess_measured"))
+            if pre_measured and info.model_id == "M4":
+                pre_summary = (
+                    f"Chạy một lần project_light_v2, chuẩn hóa dấu, tách từ và mã hóa {result.get('review_tokens')} token "
+                    f"(cắt độ dài: {'có' if result.get('review_truncated') else 'không'})."
+                )
+                pre_details: dict[str, Any] = {
+                    "input_codepoints": len(payload.review_text),
+                    "scope": str(trace_meta.get("preprocess_scope", "")),
+                    "review_tokens": cast(int | None, result.get("review_tokens")),
+                    "review_truncated": bool(result.get("review_truncated", False)),
+                    "single_pass_shared_with_inference": True,
+                }
+                pre_component = "reviewtrust.serving.neural.NeuralInference.prepare_review"
+            elif pre_measured:
+                pre_summary = (
+                    f"Chạy một lần project_light_v2 (còn {int(trace_meta.get('normalized_codepoints', 0))} ký tự), "
+                    "chuẩn hóa dấu và tách từ cho M1."
+                )
+                pre_details = {
+                    "input_codepoints": len(payload.review_text),
+                    "normalized_codepoints": int(trace_meta.get("normalized_codepoints", 0)),
+                    "changed": bool(trace_meta.get("changed", False)),
+                    "scope": str(trace_meta.get("preprocess_scope", "")),
+                    "single_pass_shared_with_inference": True,
+                }
+                pre_component = "reviewtrust.serving.inference.prepare_m1_review"
+            else:
+                pre_summary = "Tích hợp trong bước suy luận ReviewGuard, không đo riêng."
+                pre_details = {
+                    "input_codepoints": len(payload.review_text),
+                    "measured_separately": False,
+                }
+                pre_component = "reviewtrust.text.normalize.project_light_v2"
+            trace_obj = ExecutionTrace(
+                source="ACTUAL_EXECUTION",
+                endpoint="/api/v1/analyze",
+                execution_model="sequential_single_review",
+                timing_note=(
+                    "Mỗi bước được đo đúng một lần trong cùng lượt xử lý yêu cầu. "
+                    "Bước hiệu chỉnh nhiệt độ được tích hợp ngay trong phép tính đầu ra ReviewGuard nên không đo riêng."
+                ),
+                total_ms=round(total_ms, 2),
+                stages=[
+                    TraceStage(
+                        id="validation",
+                        label="Kiểm tra hợp lệ & giới hạn độ dài",
+                        status="completed",
+                        duration_ms=round(t_val_ms, 2),
+                        timing_scope="measured",
+                        component="reviewtrust.serving.app.analyze",
+                        summary=f"Review {len(payload.review_text)} ký tự; ngữ cảnh SP kèm theo: {'có' if context_supplied else 'không'}.",
+                        details={
+                            "review_codepoints": len(payload.review_text),
+                            "context_supplied": context_supplied,
+                        },
+                    ),
+                    TraceStage(
+                        id="preprocessing",
+                        label="Tiền xử lý & mã hóa đầu vào",
+                        status="completed",
+                        duration_ms=round(trace_timings["preprocess_ms"], 2) if pre_measured else None,
+                        timing_scope="measured" if pre_measured else "fused_unmeasured",
+                        component=pre_component,
+                        summary=pre_summary,
+                        details=pre_details,
+                    ),
+                    TraceStage(
+                        id="guard_inference",
+                        label=f"Suy luận ReviewGuard ({info.model_id})",
+                        status="completed",
+                        duration_ms=round(trace_timings.get("guard_ms", 0.0), 2),
+                        timing_scope="measured",
+                        component=f"ReviewGuard:{info.model_id}",
+                        summary=(
+                            f"Chấm xác suất 4 lớp ở chế độ review_only"
+                            f"{' (bao gồm hiệu chỉnh nhiệt độ tích hợp)' if info.calibration.applied else ''}; "
+                            f"tokens={result.get('review_tokens')}, "
+                            f"cắt độ dài={'có' if result.get('review_truncated') else 'không'}."
+                        ),
+                        details={
+                            "model_id": info.model_id,
+                            "inference_mode": "review_only",
+                            "review_tokens": cast(int | None, result.get("review_tokens")),
+                            "review_truncated": bool(result.get("review_truncated", False)),
+                            "includes_fused_calibration": info.calibration.applied,
+                        },
+                    ),
+                    TraceStage(
+                        id="calibration",
+                        label="Hiệu chỉnh nhiệt độ (Temperature Scaling)",
+                        status="completed" if info.calibration.applied else "skipped",
+                        duration_ms=None,
+                        timing_scope="fused_unmeasured" if info.calibration.applied else "skipped",
+                        component="temperature_scaling_v1",
+                        summary=(
+                            f"Áp dụng T = {info.calibration.temperature:.6f} (tích hợp trong bước suy luận ReviewGuard, không đo riêng; giữ nguyên argmax)."
+                            if info.calibration.applied
+                            else "Không áp dụng hiệu chỉnh nhiệt độ ở cấu hình hiện tại (T = 1.0)."
+                        ),
+                        details={
+                            "applied": info.calibration.applied,
+                            "temperature": info.calibration.temperature,
+                            "fused_in_guard_pass": info.calibration.applied,
+                            "measured_separately": False,
+                        },
+                    ),
+                    TraceStage(
+                        id="routing",
+                        label="Quyết định trạng thái & định tuyến routing_v1",
+                        status="completed",
+                        duration_ms=round(route_ms, 2),
+                        timing_scope="measured",
+                        component="reviewtrust.aggregation.routing.route_v1",
+                        summary=f"Nhãn {routed.label}, trạng thái {routed.decision_state}, bucket {routed.bucket}.",
+                        details={
+                            "label": routed.label,
+                            "decision_state": routed.decision_state,
+                            "spam_probability": round(routed.spam_probability, 6),
+                            "bucket": routed.bucket,
+                        },
+                    ),
+                    TraceStage(
+                        id="insight",
+                        label="Trích xuất khía cạnh ReviewInsight",
+                        status="skipped",
+                        duration_ms=0.0,
+                        timing_scope="skipped",
+                        component="ReviewInsight",
+                        summary="Bỏ qua: endpoint /api/v1/analyze chỉ chạy ReviewGuard cho 1 review.",
+                        details={"reason": "single_review_endpoint_guard_only"},
+                    ),
+                    TraceStage(
+                        id="matchgate",
+                        label="Kiểm tra đúng sản phẩm MatchGate",
+                        status="skipped",
+                        duration_ms=0.0,
+                        timing_scope="skipped",
+                        component="MatchGate:relevance_v1",
+                        summary="Bỏ qua: MatchGate chỉ chạy trong pipeline báo cáo sản phẩm /api/v1/product/analyze.",
+                        details={"reason": "single_review_endpoint_guard_only"},
+                    ),
+                ],
+            )
+        return _build_analyze_response(_request_id(request), info, result, trace=trace_obj)
 
     @app.post(
         "/api/v1/explain",
         response_model=ExplainResponse,
+        response_model_exclude_unset=True,
         openapi_extra={
             "requestBody": {
                 "required": True,
@@ -756,7 +975,7 @@ def create_app(
 
         base = _build_analyze_response(_request_id(request), info, baseline_result)
         return ExplainResponse(
-            **base.model_dump(),
+            **base.model_dump(exclude_unset=True),
             explanation=Explanation.model_validate(explanation_data),
         )
 
@@ -778,6 +997,7 @@ def create_app(
     @app.post(
         "/api/v1/product/analyze",
         response_model=ProductResponse,
+        response_model_exclude_unset=True,
         openapi_extra={"requestBody": {"required": True, "content": {
             "application/json": {"schema": product_schema},
         }}},
@@ -800,10 +1020,13 @@ def create_app(
         if not app.state.ready:
             raise ApiError("NOT_READY", retryable=True)
         service: ProductReportService = app.state.product_reports
+        include_trace = _wants_trace(request)
         try:
             result = await _run_worker(
                 app.state.inference_gate, PRODUCT_TIMEOUT_SECONDS,
-                lambda deadline: service.build(payload, _request_id(request), deadline=deadline),
+                lambda deadline: service.build(
+                    payload, _request_id(request), deadline=deadline, include_trace=include_trace,
+                ),
             )
             return ProductResponse.model_validate(result)
         except TimeoutError:

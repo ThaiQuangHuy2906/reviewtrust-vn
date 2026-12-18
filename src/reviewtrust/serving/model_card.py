@@ -43,8 +43,8 @@ DATASETS_METADATA: dict[str, Any] = {
 }
 
 METRIC_DEFINITIONS_VI: dict[str, Any] = {
-    "macro_f1": "Macro-F1 bốn lớp (trung bình đều F1 của NO-SPAM, SPAM-1, SPAM-2, SPAM-3) — chỉ số chính của ReviewGuard.",
-    "pair_micro_f1": "Pair Micro-F1 trên 30 nhãn ASPECT#POLARITY — chỉ số chính của ReviewInsight.",
+    "macro_f1": "Macro-F1 bốn lớp (trung bình đều F1 của NO-SPAM, SPAM-1, SPAM-2, SPAM-3), chỉ số chính của ReviewGuard.",
+    "pair_micro_f1": "Pair Micro-F1 trên 30 nhãn ASPECT#POLARITY, chỉ số chính của ReviewInsight.",
     "calibration": "ECE-15 (lớp cao nhất và q = 1 − P(NO-SPAM)), Multiclass NLL và Multiclass Brier trước/sau hiệu chỉnh nhiệt độ trên Dev.",
     "end_to_end": "Precision, Recall, F1 nhận định sản phẩm, tỷ lệ nhiễm spam trong bằng chứng (contamination) và tỷ lệ bằng chứng khớp thực tế.",
 }
@@ -288,7 +288,10 @@ def _extract_end_to_end_section(e08: dict[str, Any]) -> dict[str, Any]:
         "guard_source": metrics.get("guard_source"),
         "guard_source_note_vi": (
             "Dự đoán ReviewGuard cho VietTrust-Eval được sinh bằng out-of-fold theo nhóm sản phẩm (N17), "
-            "không dùng mô hình huấn luyện trên cùng sản phẩm (ML_SPEC §17.2)."
+            "không dùng mô hình huấn luyện trên cùng sản phẩm (ML_SPEC §17.2). "
+            "Theo giao thức C4 (ML_SPEC §12.1, §17.4), 30 sản phẩm kiểm tra chỉ báo cáo ước lượng điểm và khoảng tin cậy "
+            "bootstrap 95% theo cụm sản phẩm (không kiểm định giả thuyết); khoảng tin cậy chứa 0 không phải bằng chứng tương đương. "
+            "Precision ghép cặp tính trên 29 sản phẩm có ít nhất 1 nhận định ở cả hai chính sách nên khác với hiệu Precision gộp 30 sản phẩm."
         ),
         "products": metrics.get("natural_products", 30),
         "policies": policies,
