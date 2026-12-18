@@ -11,14 +11,87 @@ const fmtVi = (v: number, digits = 2) => `${(v * 100).toFixed(digits).replace(".
    Unboxed Editorial Bar Ladder + Word Segmentation Visual + Loss Threshold Chart
    ============================================================================ */
 export function Slide07ModelSelection({ step }: { step: number }) {
-  const ladder = [
-    { name: "PhoBERT-base (chọn làm lõi)", code: "M4", val: 0.7484, lr: "lr = 2e-5", color: "var(--blue-brand)", highlight: true },
-    { name: "BamiBERT (2026, văn bản thô)", code: "M4-B", val: 0.7341, lr: "lr = 5e-6", color: "var(--violet-600)", highlight: false },
-    { name: "ViSoBERT (mạng xã hội)", code: "M4-V", val: 0.6987, lr: "lr = 1e-5", color: "#5c708e", highlight: false },
-    { name: "SVM tuyến tính cân bằng lớp", code: "M2w", val: 0.6860, lr: "TF-IDF C = 0,5", color: "var(--emerald-600)", highlight: false },
-    { name: "Logistic Regression TF-IDF", code: "M1", val: 0.6644, lr: "TF-IDF C = 2,0", color: "#8a9bb3", highlight: false },
-    { name: "LightGBM (12 đặc trưng thủ công)", code: "M3", val: 0.5174, lr: "Độ dài, emoji, copy", color: "#a3b1c4", highlight: false },
-    { name: "Luôn đoán Bình thường (mốc sàn)", code: "M0", val: 0.2119, lr: "Không học đặc trưng", color: "#cbd5e1", highlight: false },
+  const bs = EV.reviewguard.backboneScreen;
+  const findBackbone = (bk: string) =>
+    bs.candidates.find((c) => c.backbone === bk && c.selected);
+  const findClassical = (model: string, manifest: string) =>
+    EV.reviewguard.classicalCv.find((r) => r.model === model && r.manifest === manifest);
+
+  const m4Row = findBackbone("phobert");
+  const m4bRow = findBackbone("bamibert");
+  const m4vRow = findBackbone("visobert");
+  const m2wCv3 = findClassical("M2w", "cv3_row");
+  const m2wCv5 = findClassical("M2w", "cv5_row");
+  const m1Cv5 = findClassical("M1", "cv5_row");
+  const m3Cv5 = findClassical("M3", "cv5_row");
+  const m0Cv5 = findClassical("M0", "cv5_row");
+
+  const m4Val = m4Row?.macroF1 ?? 0;
+  const m4bVal = m4bRow?.macroF1 ?? 0;
+  const m2w3Val = m2wCv3?.macroF1 ?? 0;
+  const m4vVal = m4vRow?.macroF1 ?? 0;
+  const fmtPp = (delta: number) => `${(delta * 100).toFixed(2).replace(".", ",")}`;
+
+  const cv3Group = [
+    {
+      name: "PhoBERT-base (chọn làm lõi)",
+      code: "M4",
+      val: m4Val,
+      meta: `lr = 2e-5, L0 (3-seed TB ${fmtVi(bs.mean3SeedsL0)})`,
+      color: "var(--blue-brand)",
+      highlight: true,
+    },
+    {
+      name: "BamiBERT (2026, văn bản thô)",
+      code: "M4-B",
+      val: m4bVal,
+      meta: "lr = 5e-6, L0 (seed 42)",
+      color: "var(--violet-600)",
+      highlight: false,
+    },
+    {
+      name: "SVM tuyến tính cân bằng lớp",
+      code: "M2w",
+      val: m2w3Val,
+      meta: `TF-IDF C = 0,5 (chọn trên cv5_row; TB fold ${fmtVi(m2wCv3?.foldMean ?? 0)})`,
+      color: "var(--emerald-600)",
+      highlight: false,
+    },
+    {
+      name: "ViSoBERT (mạng xã hội)",
+      code: "M4-V",
+      val: m4vVal,
+      meta: "lr = 1e-5, L0 (seed 42)",
+      color: "#5c708e",
+      highlight: false,
+    },
+  ];
+
+  const cv5Group = [
+    {
+      name: "Logistic Regression TF-IDF",
+      code: "M1",
+      val: m1Cv5?.macroF1 ?? 0,
+      meta: `TF-IDF C = 2,0 (TB fold ${fmtVi(m1Cv5?.foldMean ?? 0)})`,
+      color: "#8a9bb3",
+      highlight: false,
+    },
+    {
+      name: "LightGBM (12 đặc trưng thủ công)",
+      code: "M3",
+      val: m3Cv5?.macroF1 ?? 0,
+      meta: `Độ dài, emoji, copy (TB fold ${fmtVi(m3Cv5?.foldMean ?? 0)})`,
+      color: "#a3b1c4",
+      highlight: false,
+    },
+    {
+      name: "Luôn đoán Bình thường (mốc sàn)",
+      code: "M0",
+      val: m0Cv5?.macroF1 ?? 0,
+      meta: `Không học đặc trưng (TB fold ${fmtVi(m0Cv5?.foldMean ?? 0)})`,
+      color: "#cbd5e1",
+      highlight: false,
+    },
   ];
 
   const ls = EV.reviewguard.lossStudy;
@@ -28,61 +101,103 @@ export function Slide07ModelSelection({ step }: { step: number }) {
     { code: "L2", short: "Hiệu chỉnh logit", name: "Hiệu chỉnh logit theo tần suất", macro: ls.L2.macroF1, s1: ls.L2.spam1F1, s2: ls.L2.spam2F1, color: "#6d28d9", selected: false },
   ];
 
+  const renderBarRow = (
+    row: { name: string; code: string; val: number; meta: string; color: string; highlight: boolean },
+    idx: number,
+  ) => (
+    <div
+      key={row.code}
+      className={`stagger-${Math.min(idx + 1, 5)}`}
+      style={{ display: "grid", gridTemplateColumns: "348px 1fr 98px", gap: 16, alignItems: "center" }}
+    >
+      <div>
+        <div
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: 18,
+            fontWeight: row.highlight ? 800 : 600,
+            color: row.highlight ? "var(--blue-700)" : "var(--ink-900)",
+            lineHeight: 1.2,
+          }}
+        >
+          {row.name}
+        </div>
+        <div className="mono" style={{ fontSize: 12.5, color: "var(--ink-500)", marginTop: 2 }}>
+          {row.code} ({row.meta})
+        </div>
+      </div>
+      <div style={{ height: row.highlight ? 26 : 20, borderRadius: 8, background: "#e8eef6", overflow: "hidden" }}>
+        <div
+          className="bar-grow"
+          style={{
+            width: `${(row.val / 0.82) * 100}%`,
+            height: "100%",
+            borderRadius: 8,
+            background: row.highlight ? "linear-gradient(90deg, #1b4fd8 0%, #3b71f6 100%)" : row.color,
+          }}
+        />
+      </div>
+      <div
+        className="num-display"
+        style={{ textAlign: "right", fontSize: row.highlight ? 24 : 20.5, color: row.highlight ? "var(--blue-700)" : "var(--ink-800)" }}
+      >
+        {fmtVi(row.val)}
+      </div>
+    </div>
+  );
+
   if (step === 0) {
     return (
-      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.18fr 0.82fr", gap: 44, height: "100%", alignItems: "stretch" }}>
-        {/* Left: Open Direct-to-Canvas Editorial Ladder (zero heavy wrapper box!) */}
-        <div className="canvas-open" style={{ justifyContent: "flex-start", gap: 26, padding: "8px 0" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 12, borderBottom: "1px solid var(--slate-line)" }}>
-            <p className="editorial-kicker">KIỂM ĐỊNH CHÉO 3-FOLD TRÊN TRAIN (14.284 ĐÁNH GIÁ)</p>
-            <span className="pill pill-blue" style={{ fontSize: 14 }}>39 lượt huấn luyện công bằng</span>
+      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.22fr 0.78fr", gap: 40, height: "100%", alignItems: "stretch" }}>
+        {/* Left: Protocol-Separated Editorial Ladder (sourced from EV) */}
+        <div className="canvas-open" style={{ justifyContent: "flex-start", gap: 14, padding: "4px 0" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, borderBottom: "1px solid var(--slate-line)" }}>
+            <p className="editorial-kicker">POOLED OOF MACRO-F1 TRÊN TRAIN (14.284 DÒNG, SEED {bs.productionSeed})</p>
+            <span className="pill pill-blue" style={{ fontSize: 13.5 }}>Sàng lọc N03: {bs.totalFits} lượt fit (3 Transformer)</span>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-            {ladder.map((row, idx) => (
-              <div key={row.code} className={`stagger-${Math.min(idx + 1, 5)}`} style={{ display: "grid", gridTemplateColumns: "340px 1fr 102px", gap: 18, alignItems: "center" }}>
-                <div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: 19.5, fontWeight: row.highlight ? 800 : 600, color: row.highlight ? "var(--blue-700)" : "var(--ink-900)" }}>
-                    {row.name}
-                  </div>
-                  <div className="mono" style={{ fontSize: 13.5, color: "var(--ink-500)", marginTop: 2 }}>
-                    {row.code} ({row.lr})
-                  </div>
-                </div>
-                <div style={{ height: row.highlight ? 30 : 24, borderRadius: 9, background: "#e8eef6", overflow: "hidden" }}>
-                  <div
-                    className="bar-grow"
-                    style={{
-                      width: `${(row.val / 0.82) * 100}%`,
-                      height: "100%",
-                      borderRadius: 9,
-                      background: row.highlight ? "linear-gradient(90deg, #1b4fd8 0%, #3b71f6 100%)" : row.color,
-                    }}
-                  />
-                </div>
-                <div className="num-display" style={{ textAlign: "right", fontSize: row.highlight ? 26 : 22, color: row.highlight ? "var(--blue-700)" : "var(--ink-800)" }}>
-                  {fmtVi(row.val)}
-                </div>
-              </div>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: 12.5, fontWeight: 800, color: "var(--blue-700)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                Nhóm 1: Cùng giao thức cv3_row (3-fold, so trực tiếp)
+              </span>
+              <span className="mono" style={{ fontSize: 12, color: "var(--ink-500)" }}>M4 &gt; M4-B &gt; M2w &gt; M4-V</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {cv3Group.map((row, idx) => renderBarRow(row, idx))}
+            </div>
           </div>
 
-          <p className="editorial-sub" style={{ marginTop: "auto", fontSize: 16.5, paddingTop: 12, borderTop: "1px solid var(--slate-line)" }}>
-            Điểm số chỉ đo trên tập huấn luyện để chọn kiến trúc và siêu tham số; tập Dev và tập kiểm tra độc lập chưa từng được mở.
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 10, borderTop: "1px dashed var(--slate-border)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: 12.5, fontWeight: 800, color: "var(--ink-600)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                Nhóm 2: Tham chiếu cổ điển cv5_row (5-fold, tách riêng khỏi cv3_row)
+              </span>
+              <span className="mono" style={{ fontSize: 12, color: "var(--emerald-700)", fontWeight: 700 }}>
+                M2w cv5_row = {fmtVi(m2wCv5?.macroF1 ?? 0)}
+              </span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {cv5Group.map((row, idx) => renderBarRow(row, idx + 4))}
+            </div>
+          </div>
+
+          <p className="editorial-sub" style={{ marginTop: "auto", fontSize: 15, paddingTop: 10, borderTop: "1px solid var(--slate-line)", lineHeight: 1.45 }}>
+            Số liệu là Pooled OOF Macro-F1 (khác trung bình fold), có selection bias trên Train CV (Dev và Test chưa mở). Đủ 4 chế độ cv5/gcv5/cv3/gcv3 tại Phụ lục C.
           </p>
         </div>
 
         {/* Right: Soft Insight Panel with Visual Vietnamese Word Segmentation Demo */}
-        <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "flex-start", gap: 28, padding: "30px 34px" }}>
+        <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "flex-start", gap: 24, padding: "28px 32px" }}>
           <div>
             <p className="editorial-kicker editorial-kicker--emerald">VÌ SAO PHOBERT-BASE THẮNG?</p>
-            <h2 className="editorial-heading" style={{ fontSize: 31, marginTop: 8 }}>
+            <h2 className="editorial-heading" style={{ fontSize: 30, marginTop: 8 }}>
               Tách từ ghép tiếng Việt giữ trọn cụm nghĩa
             </h2>
           </div>
 
           {/* Concrete Visual Comparison: Raw vs RDRSegmenter */}
-          <div style={{ background: "#ffffff", borderRadius: 14, border: "1px solid var(--slate-border)", padding: "18px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ background: "#ffffff", borderRadius: 14, border: "1px solid var(--slate-border)", padding: "16px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
             <div>
               <div style={{ fontSize: 13, fontWeight: 700, color: "var(--ink-500)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
                 Âm tiết rời (chưa tách từ)
@@ -128,10 +243,10 @@ export function Slide07ModelSelection({ step }: { step: number }) {
             </div>
           </div>
 
-          <ul className="clean-list clean-list--compact" style={{ gap: 18, marginTop: "auto" }}>
+          <ul className="clean-list clean-list--compact" style={{ gap: 16, marginTop: "auto" }}>
             <li>
               <span className="list-dot" style={{ background: "var(--blue-brand)" }} />
-              <span><strong>Vượt hai đối thủ mạnh:</strong> đạt <strong>74,84%</strong>, hơn BamiBERT (+1,43 pp) và ViSoBERT (+4,97 pp).</span>
+              <span><strong>Dẫn đầu cùng giao thức cv3_row:</strong> đạt <strong>{fmtVi(m4Val)}</strong>, vượt BamiBERT (+{fmtPp(m4Val - m4bVal)} pp), SVM cân bằng M2w (+{fmtPp(m4Val - m2w3Val)} pp) và ViSoBERT (+{fmtPp(m4Val - m4vVal)} pp).</span>
             </li>
             <li>
               <span className="list-dot" style={{ background: "var(--emerald-600)" }} />

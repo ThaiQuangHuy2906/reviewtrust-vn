@@ -143,12 +143,14 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
     r1_dev = _read_json(metrics / "r1_dev.json")
     cal_dev = _read_json(metrics / "calibration.json")
     test_manifest = _read_json(metrics / "test_event_manifest.json")
+    e01_refit = _read_json(metrics / "e01_refit.json")
     e03 = _read_json(metrics / "e03_guard_test.json")
     e04 = _read_json(metrics / "e04_guard_stats.json")
     e06 = _read_json(metrics / "e06_error_analysis.json")
     e07 = _read_json(metrics / "e07_insight_test.json")
     e08 = _read_json(metrics / "e08_endtoend_test.json")
     e09 = _read_json(metrics / "e09_matchgate_test.json")
+    matchgate_dev = _read_json(metrics / "matchgate_dev_d113_20261208.json")
     learning_curves = _read_json(metrics / "learning_curves.json")
     r04 = _read_json(release / "r04_azure_deployment.json")
     r05 = _read_json(release / "r05_load_test.json")
@@ -169,6 +171,8 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
                 "C": c_val,
                 "manifest": row["manifest"],
                 "macroF1": round(float(row["pooled"]["macro_f1"]), 6),
+                "foldMean": round(float(row["fold_macro_f1_mean"]), 6),
+                "foldSd": round(float(row["fold_macro_f1_sd"]), 6),
                 "accuracy": round(float(row["pooled"]["accuracy"]), 6),
             }
         )
@@ -405,8 +409,10 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
             "evidenceCount": round(float(p["evidence"]), 2),
         }
 
-    # MatchGate E09
+    # MatchGate E09 + Dev Policy Gate (N19 / D-113)
     e09m = e09["metrics"]
+    mg_dev_policy = matchgate_dev["last_five_policy"]
+    mg_dev_counts = mg_dev_policy["rule_counts"]
 
     # RQ1 CV summary
     m5_cv3_vals = [float(rq1_cv["cv3_row"][s]["pooled"]["macro_f1"]) for s in ("13", "42", "2026")]
@@ -451,12 +457,16 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
             "sourceFilesSha16": {
                 "DATA_FACTS.json": _sha256_short(repro / "DATA_FACTS.json"),
                 "INSIGHT_DATA_FACTS.json": _sha256_short(repro / "INSIGHT_DATA_FACTS.json"),
+                "classical_cv.json": _sha256_short(metrics / "classical_cv.json"),
+                "backbone_screen.json": _sha256_short(metrics / "backbone_screen.json"),
+                "e01_refit.json": _sha256_short(metrics / "e01_refit.json"),
                 "e03_guard_test.json": _sha256_short(metrics / "e03_guard_test.json"),
                 "e04_guard_stats.json": _sha256_short(metrics / "e04_guard_stats.json"),
                 "e06_error_analysis.json": _sha256_short(metrics / "e06_error_analysis.json"),
                 "e07_insight_test.json": _sha256_short(metrics / "e07_insight_test.json"),
                 "e08_endtoend_test.json": _sha256_short(metrics / "e08_endtoend_test.json"),
                 "e09_matchgate_test.json": _sha256_short(metrics / "e09_matchgate_test.json"),
+                "matchgate_dev_d113_20261208.json": _sha256_short(metrics / "matchgate_dev_d113_20261208.json"),
                 "rq1_cv.json": _sha256_short(metrics / "rq1_cv.json"),
                 "calibration.json": _sha256_short(metrics / "calibration.json"),
             },
@@ -529,6 +539,9 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
         "reviewguard": {
             "classicalCv": classical_rows,
             "backboneScreen": {
+                "manifest": str(backbone_screen["manifest"]),
+                "productionSeed": int(backbone_screen["production_seed"]),
+                "totalFits": int(backbone_screen["execution"]["total_fits"]),
                 "selectedBackbone": backbone_screen["result"]["B_star"],
                 "selectedLr": float(backbone_screen["result"]["learning_rate"]),
                 "sdL0": round(float(backbone_screen["result"]["SD_L0"]), 6),
@@ -560,6 +573,7 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
             "architectureParams": {
                 "M4": 135196676,
                 "M5Trainable": 135665828,
+                "effectiveBatchSize": int(e01_refit["effective_batch_size"]),
                 "M4FinalEpochs": 2,
                 "M5FinalEpochs": 2,
                 "descriptionCache": {
@@ -757,6 +771,25 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
         },
         "matchgate": {
             "runtimeMode": e09m["frozen_runtime_mode"],
+            "devPolicy": {
+                "decision": str(mg_dev_policy["evidence_decision"]),
+                "products": int(mg_dev_policy["type_metrics"]["products"]),
+                "items": int(mg_dev_policy["items"]),
+                "candidateMode": str(mg_dev_policy["candidate_mode"]),
+                "goldMatch": int(mg_dev_counts["gold_match"]),
+                "goldMatchRejected": int(mg_dev_counts["gold_match_rejected"]),
+                "falseRejection": round(
+                    float(mg_dev_counts["gold_match_rejected"]) / float(mg_dev_counts["gold_match"]),
+                    6,
+                ),
+                "naturalFalseRejection": round(float(mg_dev_policy["detection"]["natural"]["false_rejection"]), 6),
+                "swapFalseRejection": round(float(mg_dev_policy["detection"]["swap"]["false_rejection"]), 6),
+                "swapGoldMismatch": int(mg_dev_counts["swap_gold_mismatch"]),
+                "swapGoldMismatchDetected": int(mg_dev_counts["swap_gold_mismatch_detected"]),
+                "swapRecall": round(float(mg_dev_policy["detection"]["swap"]["recall"]), 6),
+                "swapPrecision": round(float(mg_dev_policy["detection"]["swap"]["precision"]), 6),
+                "typeAccuracy": round(float(mg_dev_policy["type_metrics"]["accuracy"]), 6),
+            },
             "targetTypesAll40": e09m["target_types"],
             "targetTypesTest30": e09m["target_types_test"],
             "natural": e09m["detection"]["natural"],

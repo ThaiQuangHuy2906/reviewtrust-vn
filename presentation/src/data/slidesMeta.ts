@@ -116,16 +116,16 @@ export const MAIN_SLIDES: readonly SlideMeta[] = [
     badge: "07",
     variant: "main",
     title: "Sàng lọc bộ lọc spam tiếng Việt",
-    subtitle: "So sánh công bằng từ mô hình cổ điển đến ba mô hình ngôn ngữ tiếng Việt trên tập huấn luyện",
+    subtitle: "Pooled OOF Macro-F1 trên Train tách rõ giao thức cv3_row và cv5_row cùng thí nghiệm hàm mất mát",
     eyebrow: "CHỌN MÔ HÌNH (TRAIN CV)",
     speaker: "Huy",
     durationSec: 55,
     stepLabels: ["Ba mô hình ngôn ngữ", "Hàm mất mát lệch lớp"],
-    objective: "Giới thiệu tự nhiên thang mô hình (M0 đến M5) và lý do chọn PhoBERT-base cùng hàm mất mát chuẩn trước khi kiểm tra.",
-    takeaway: "PhoBERT-base đạt 74,84% trên kiểm định chéo huấn luyện (vượt BamiBERT và ViSoBERT); Cross-Entropy chuẩn cho kết quả tốt nhất.",
-    evidenceRef: "ML_SPEC §3, §7.2–§7.3; backbone_screen.json; loss_study.json",
+    objective: "Giới thiệu thang mô hình (M0 đến M4) theo đúng giao thức CV và lý do chọn PhoBERT-base cùng hàm mất mát chuẩn trước khi kiểm tra.",
+    takeaway: "Cùng giao thức cv3_row (seed 42), PhoBERT-base đạt 74,84% (vượt BamiBERT 73,41%, M2w 71,58% và ViSoBERT 69,87%); Cross-Entropy chuẩn L0 giữ nguyên.",
+    evidenceRef: "ML_SPEC §3, §7.2–§7.3; classical_cv.json; backbone_screen.json; loss_study.json",
     speakerNotes:
-      "Nhóm xây dựng thang mô hình tăng dần độ phức tạp để có điểm đối chiếu chặt chẽ: từ mô hình đoán đa số (M0), đặc trưng thủ công LightGBM (M3), hồi quy tuyến tính và SVM trên TF-IDF (M1, M2 cùng bản cân bằng trọng số lớp M2w), đến ba mô hình Transformer tiếng Việt sàng lọc qua 39 lượt huấn luyện công bằng trên cùng tập chia 3-fold. PhoBERT-base (kết hợp tách từ tiếng Việt RDRSegmenter, giấy phép MIT) đạt 74,84% Macro-F1, vượt BamiBERT (73,41%) và ViSoBERT (69,87%). Sang bước 2, để giải quyết lớp hiếm SPAM-1, nhóm kiểm tra có hệ thống hai hàm mất mát chuyên trị mất cân bằng là trọng số lớp cân bằng (74,02%) và hiệu chỉnh logit (73,74%). Cả hai đều thấp hơn hàm Cross-Entropy chuẩn (74,84%) nên nhóm giữ nguyên hàm chuẩn trước khi khóa thiết kế.",
+      "Biểu đồ tách rõ hai giao thức trên tập huấn luyện 14.284 dòng (đều là Pooled OOF Macro-F1 tại seed 42, không phải trung bình fold, và có selection bias vì siêu tham số chọn trên cùng Train CV). Nhóm 1 so sánh trực tiếp trên cùng cv3_row (3-fold): qua 39 lượt fit của riêng bước sàng lọc N03 trên 3 Transformer tiếng Việt (33 lượt lưới LR seed 42 và 6 lượt cho 2 seed lặp của B*), PhoBERT-base kết hợp tách từ RDRSegmenter đạt 74,84% (trung bình 3 seed 73,81%), vượt BamiBERT (73,41%), SVM cân bằng M2w (71,58%, chọn C = 0,5 từ cv5_row) và ViSoBERT (69,87%). Nhóm 2 là tham chiếu cổ điển trên cv5_row (5-fold, không gộp trực tiếp với cv3_row): M2w đạt 72,33%, M1 67,33%, LightGBM M3 51,52% và mốc đoán đa số M0 21,19%; bảng đầy đủ cả 4 chế độ CV nằm ở Phụ lục C. Sang bước 2, cả trọng số lớp cân bằng L1 (74,02%) và hiệu chỉnh logit L2 (73,74%) đều thấp hơn Cross-Entropy chuẩn L0 (74,84%) nên nhóm giữ nguyên L0 trước khi khóa thiết kế.",
   },
   {
     id: "s08",
@@ -219,9 +219,9 @@ export const MAIN_SLIDES: readonly SlideMeta[] = [
     stepLabels: ["Chuyển miền 30 cặp", "Khớp sản phẩm (MatchGate)"],
     objective: "Thể hiện rõ hiệu quả vượt trội của mô hình học sâu I2, phân tích nguyên nhân sụt Recall khi chuyển miền, và tách bạch MatchGate khỏi bộ lọc spam.",
     takeaway: "I2 đạt 84,11% trên điện thoại và 65,78% trên sàn TMĐT (sụt chủ yếu ở Recall); MatchGate chỉ báo nhầm 1,21%.",
-    evidenceRef: "e07_insight_test.json; e09_matchgate_test.json",
+    evidenceRef: "e07_insight_test.json; matchgate_dev_d113_20261208.json; e09_matchgate_test.json",
     speakerNotes:
-      "Bước 1 trình bày mô hình nhận diện khía cạnh và cảm xúc (ReviewInsight) trên 30 cặp gồm 10 khía cạnh × 3 sắc thái. Mô hình PhoBERT (I2) vượt xa cách tiếp cận từ điển (I0) và TF-IDF (I1) trên cả hai miền: đạt 84,11% micro-F1 trên tập kiểm tra điện thoại (UIT-ViSD4SA) và trích đúng mệnh đề bằng chứng tới 90,43%. Khi chuyển sang 214 đánh giá đa sản phẩm trên sàn TMĐT (VietTrust-Eval), F1 giảm còn 65,78%: độ chính xác Precision vẫn giữ vững ở 78,41%, nhưng độ bao phủ Recall giảm từ 81,62% xuống 56,65% vì thiếu từ vựng cho các thiết bị ngoài điện thoại như SSD hay router. Sang bước 2 là MatchGate: đây là bộ luật tất định kiểm tra khớp loại sản phẩm, hoàn toàn không phải bộ lọc spam và không sửa nhãn spam. Do độ nhạy trên tập phát triển chưa đạt ngưỡng tự động loại, nhóm đặt MatchGate ở chế độ chỉ hiển thị cảnh báo tham khảo: tỷ lệ báo nhầm trên đánh giá đúng sản phẩm chỉ 1,21%, trong khi phát hiện 25,84% cặp ghép sai sản phẩm trong bài kiểm tra sức ép.",
+      "Bước 1 trình bày mô hình nhận diện khía cạnh và cảm xúc (ReviewInsight) trên 30 cặp gồm 10 khía cạnh × 3 sắc thái. Mô hình PhoBERT (I2) vượt xa cách tiếp cận từ điển (I0) và TF-IDF (I1) trên cả hai miền: đạt 84,11% micro-F1 trên tập kiểm tra điện thoại (UIT-ViSD4SA) và trích đúng mệnh đề bằng chứng tới 90,43%. Khi chuyển sang 214 đánh giá đa sản phẩm trên sàn TMĐT (VietTrust-Eval), F1 giảm còn 65,78%: độ chính xác Precision vẫn giữ vững ở 78,41%, nhưng độ bao phủ Recall giảm từ 81,62% xuống 56,65% vì thiếu từ vựng cho các thiết bị ngoài điện thoại như SSD hay router. Sang bước 2 là MatchGate: đây là bộ luật tất định kiểm tra khớp loại sản phẩm, hoàn toàn không phải bộ lọc spam và không sửa nhãn spam. Tại cổng chính sách N19 trên 5 sản phẩm Dev trước khi khóa G2a, Swap Recall đạt 5/13 (38,46%, đạt ngưỡng ≥ 30%), nhưng tỷ lệ báo nhầm gold-MATCH là FRR = 3/54 (5,56%, vượt ngưỡng tối đa ≤ 5%) nên nhóm chốt chế độ chỉ hiển thị cảnh báo tham khảo display_only (D-113). Tách biệt với quyết định Dev đó, kiểm tra độc lập Test E09 ghi nhận Natural FRR rất thấp 1,21% (3/247) và phát hiện 25,84% cặp ghép sai sản phẩm trong bài thử sức ép VietTrust-Swap.",
   },
   {
     id: "s14",

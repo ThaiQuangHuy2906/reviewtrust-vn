@@ -437,8 +437,8 @@ export function AppendixM() {
 
         <div className="card-subtle" style={{ padding: 14 }}>
           <div className="card-title" style={{ fontSize: 16 }}>Vì sao giữ MatchGate ở chế độ <code>display_only</code> (ML_SPEC §17.7)?</div>
-          <p className="card-text" style={{ fontSize: 15 }}>
-            Quy tắc cổng trước G2a trên 5 sản phẩm dev giữ lại yêu cầu đồng thời <strong>FRR ≤ 5%</strong>, <strong>≥ 10 cặp swap</strong> và <strong>Recall ≥ 30%</strong> để bật <code>active</code>. Do chưa đạt ngưỡng Recall ≥ 30% trên dev, nhóm đóng băng <code>display_only</code> (hiển thị cờ tham khảo, không tự ẩn review). Đánh giá độc lập trên Test: nhận diện loại SP đạt <strong>{fmtPct(mg.targetTypesTest30.accuracy)}</strong> (22/30 SP), Swap Precision <strong>{fmtPct(mg.swap.precision)}</strong>, Recall <strong>{fmtPct(mg.swap.recall)}</strong> và FRR tự nhiên chỉ <strong>{fmtPct(mg.natural.false_rejection)}</strong>.
+          <p className="card-text" style={{ fontSize: 14.5 }}>
+            Cổng chính sách N19 trước G2a trên <strong>{mg.devPolicy.products} sản phẩm Dev</strong> giữ lại ({mg.devPolicy.items} mục) yêu cầu đồng thời <strong>FRR ≤ 5%</strong>, <strong>≥ 10 cặp swap</strong> và <strong>Swap Recall ≥ 30%</strong> để bật <code>active</code>. Thực đo Dev: Swap Recall đạt <strong>{fmtPct(mg.devPolicy.swapRecall)}</strong> ({mg.devPolicy.swapGoldMismatchDetected}/{mg.devPolicy.swapGoldMismatch}, <strong>đạt</strong> ≥ 30%), nhưng tỷ lệ báo nhầm gold-MATCH là <strong>FRR = {fmtPct(mg.devPolicy.falseRejection)}</strong> ({mg.devPolicy.goldMatchRejected}/{mg.devPolicy.goldMatch}, <strong>vượt</strong> ≤ 5%) nên khóa <code>display_only</code> (D-113). Tách biệt với cổng Dev, đánh giá độc lập <strong>Test E09</strong> đạt nhận diện loại SP <strong>{fmtPct(mg.targetTypesTest30.accuracy)}</strong> (22/30 SP), Swap Precision <strong>{fmtPct(mg.swap.precision)}</strong>, Swap Recall <strong>{fmtPct(mg.swap.recall)}</strong> và Natural FRR <strong>{fmtPct(mg.natural.false_rejection)}</strong>.
           </p>
         </div>
       </div>
