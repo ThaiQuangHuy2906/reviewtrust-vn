@@ -97,7 +97,7 @@ test("dashboard shows claims, evidence and case-safe errors at the DOM boundary"
   select.value = "uncertain";
   rendered.find((element) => element.className === "product-filters").events.change();
   assert.equal(walk(find("product-report")).some(
-    (element) => element.tag === "summary" && element.textContent.startsWith("r1 ·"),
+    (element) => element.tag === "summary" && element.textContent.startsWith("r1:"),
   ), false);
   globalThis.fetch = async () => Response.json({ message: literal }, { status: 422 });
   await submit();

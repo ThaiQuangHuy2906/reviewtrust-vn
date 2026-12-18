@@ -3,49 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kiểm tra một review tiếng Việt bằng mô hình học máy VietTrust.">
-  <title>Kiểm tra một review · VietTrust</title>
+  <meta name="description" content="Kiểm tra một đánh giá tiếng Việt và xem mức ảnh hưởng của từng từ tới xác suất phân loại trên VietTrust.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpolygon points='0,0 32,0 32,26 16,36 0,26' fill='%231a4cd8'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='white'%3EV%3C/text%3E%3C/svg%3E">
+  <title>VietTrust: Kiểm tra một review</title>
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/app.css">
   <script type="module" src="/js/review.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
-  <header class="site-header"><a class="brand" href="/index.html" aria-label="VietTrust — trang chủ"><span class="brand-mark" aria-hidden="true">V</span>VietTrust</a><nav aria-label="Điều hướng chính"><a href="/index.html">Phân tích sản phẩm</a><a href="/review.html" aria-current="page">Kiểm tra một review</a><a href="/batch.html">Hàng loạt</a><a href="/model.html">Mô hình &amp; Nghiên cứu</a><a href="/about.html">Giới thiệu</a></nav></header>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <a class="brand" href="/index.html" aria-label="VietTrust, trang chủ">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>Viet<span class="brand-accent">Trust</span></span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <div class="nav-group nav-group--primary">
+          <a href="/index.html">Phân tích sản phẩm</a>
+          <a href="/review.html" aria-current="page">Kiểm tra một review</a>
+          <a href="/batch.html">Phân tích lô CSV</a>
+        </div>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <div class="nav-group nav-group--explore">
+          <a href="/explore.html">Cách hoạt động</a>
+          <a href="/model.html">Nghiên cứu &amp; Đánh giá</a>
+          <a href="/about.html">Giới thiệu</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+
   <main id="main">
-    <div class="intro"><p class="eyebrow">REVIEWGUARD · BẢN THỬ NGHIỆM</p><h1>Đọc review.<br>Thêm một góc nhìn.</h1><p class="lead">Xem mô hình phân loại nội dung theo bốn nhãn ViSpamReviews. Bạn giữ quyền đánh giá kết quả.</p></div>
+    <div class="intro">
+      <p class="eyebrow">PHÂN LOẠI ĐÁNH GIÁ ĐƠN LẺ VÀ GIẢI THÍCH TỪ NGỮ</p>
+      <h1>Kiểm tra một đánh giá</h1>
+      <p class="lead">Nhập một câu nhận xét để xem xác suất đã hiệu chỉnh của 4 nhóm nội dung (Bình thường, Quảng cáo, Giao hàng/Shop, Rác) và kiểm tra từ nào ảnh hưởng mạnh nhất tới dự đoán của mô hình.</p>
+    </div>
+
     <div class="workspace">
       <section class="input-panel" aria-labelledby="input-heading">
-        <h2 id="input-heading">Kiểm tra một review</h2>
+        <h2 id="input-heading">Nội dung cần kiểm tra</h2>
         <form id="review-form" novalidate>
-          <label for="review">Nội dung review <span class="required">(bắt buộc)</span></label>
-          <p id="review-help" class="hint">Dán hoặc viết một review. Tránh nhập tên, số điện thoại và thông tin cá nhân.</p>
-          <textarea id="review" name="review" rows="7" required aria-describedby="review-help count review-error" placeholder="Bạn thấy sản phẩm thế nào?"></textarea>
-          <div class="input-meta"><span id="review-error" class="field-error"></span><span id="count">0 ký tự</span></div>
-          <p class="hint">Giới hạn API: 3.000 ký tự sau tiền xử lý. Bộ đếm hiển thị số Unicode code point của văn bản gốc.</p>
-          <div class="examples"><span>Thử câu tự viết:</span><button type="button" data-example="0">Về sản phẩm</button><button type="button" data-example="1">Về giao hàng</button><button type="button" data-example="2">Ý kiến trái chiều</button></div>
-          <details class="context"><summary>Thêm thông tin sản phẩm <span class="hint">· tùy chọn</span></summary><p class="hint">ReviewGuard hiện chỉ dùng nội dung review.</p><label for="category">Danh mục</label><select id="category"><option value="">Không rõ</option><option>Thời Trang</option><option>Điện Tử</option><option>Khác</option><option>Điện Thoai - Máy Tính</option><option>Sắc Đẹp</option><option>Nhà Cửa - Đời Sống</option><option>Đồ Chơi</option><option>Thể Thao</option><option>Máy Ảnh</option><option>Phương Tiện</option><option>Giày Dép</option><option>Sách</option></select><label for="description">Mô tả sản phẩm</label><textarea id="description" rows="3" aria-describedby="description-help"></textarea><p id="description-help" class="hint">Tối đa 20.000 Unicode code point.</p></details>
-          <button id="analyze" class="primary" type="submit">Phân tích review <span aria-hidden="true">→</span></button>
-          <p class="privacy">Không lưu văn bản review trong ứng dụng.</p>
+          <label for="review">Nội dung đánh giá <span class="required">(bắt buộc)</span></label>
+          <p id="review-help" class="hint">Dán hoặc viết một câu nhận xét tiếng Việt. Vui lòng không nhập tên riêng, số điện thoại hay thông tin cá nhân.</p>
+          <textarea id="review" name="review" rows="7" required aria-describedby="review-help count review-error" placeholder="Ví dụ: Pin dùng cả ngày rất ổn, màn hình sáng rõ nhưng loa hơi nhỏ."></textarea>
+          <div class="input-meta">
+            <span id="review-error" class="field-error"></span>
+            <span id="count">0 ký tự</span>
+          </div>
+          <p class="hint">Giới hạn xử lý: 3.000 ký tự sau chuẩn hóa.</p>
+          <div class="examples">
+            <span>Hoặc chọn nhanh câu ví dụ:</span>
+            <button type="button" data-example="0">Về sản phẩm</button>
+            <button type="button" data-example="1">Về giao hàng</button>
+            <button type="button" data-example="2">Ý kiến trái chiều</button>
+          </div>
+          <details class="context">
+            <summary>Thêm ngữ cảnh sản phẩm <span class="hint">(tùy chọn)</span></summary>
+            <p class="hint">Mô hình bộ lọc đang triển khai chỉ đọc trực tiếp nội dung đánh giá; thông tin sản phẩm bổ sung được ghi nhận kèm thông báo minh bạch.</p>
+            <label for="category">Danh mục</label>
+            <select id="category">
+              <option value="">Không rõ</option>
+              <option>Thời Trang</option>
+              <option>Điện Tử</option>
+              <option>Khác</option>
+              <option>Điện Thoai - Máy Tính</option>
+              <option>Sắc Đẹp</option>
+              <option>Nhà Cửa - Đời Sống</option>
+              <option>Đồ Chơi</option>
+              <option>Thể Thao</option>
+              <option>Máy Ảnh</option>
+              <option>Phương Tiện</option>
+              <option>Giày Dép</option>
+              <option>Sách</option>
+            </select>
+            <label for="description">Mô tả sản phẩm</label>
+            <textarea id="description" rows="3" aria-describedby="description-help"></textarea>
+            <p id="description-help" class="hint">Tối đa 20.000 ký tự.</p>
+          </details>
+
+          <div class="trace-toggle-row">
+            <input id="include-trace" type="checkbox" checked>
+            <label for="include-trace">Ghi nhận nhật ký thời gian từng bước xử lý cho lượt kiểm tra này</label>
+          </div>
+
+          <button id="analyze" class="primary primary-full" type="submit">Phân tích review <span aria-hidden="true">→</span></button>
+          <p class="privacy">Không lưu văn bản đánh giá trong ứng dụng.</p>
         </form>
       </section>
+
       <section id="output" class="output-panel" aria-labelledby="output-heading" aria-busy="false">
-        <p class="eyebrow">GÓC NHÌN TỪ MÔ HÌNH</p><h2 id="output-heading">Kết quả phân tích</h2>
-        <p id="status" role="status" aria-live="polite" aria-atomic="true">Nhập review để bắt đầu. Kết quả sẽ xuất hiện tại đây.</p>
+        <p class="eyebrow">KẾT QUẢ PHÂN LOẠI</p>
+        <h2 id="output-heading">Đánh giá từ mô hình</h2>
+        <p id="status" role="status" aria-live="polite" aria-atomic="true">Nhập một câu nhận xét bên trái rồi nhấn «Phân tích review» để xem kết quả.</p>
         <p id="model-status" class="hint" role="status">Đang kiểm tra phiên bản mô hình…</p>
+
         <div id="result" hidden>
-          <h3 id="headline" tabindex="-1"></h3><p id="state-explanation"></p>
-          <p class="label-line">Lớp dự đoán: <strong id="predicted-label"></strong></p><p id="label-definition"></p>
-          <h4>Phân phối bốn lớp</h4><p class="hint">Các số được làm tròn để hiển thị; trạng thái lấy trực tiếp từ API.</p>
+          <h3 id="headline" tabindex="-1"></h3>
+          <p id="state-explanation"></p>
+          <p class="label-line">Nhóm dự đoán cao nhất: <strong id="predicted-label"></strong></p>
+          <p id="label-definition"></p>
+
+          <h4>Xác suất chi tiết theo 4 nhóm nội dung</h4>
+          <p class="hint">Các phần trăm được làm tròn để dễ đọc; trạng thái kết luận tính trực tiếp từ xác suất gốc.</p>
           <div id="probabilities" class="probabilities"></div>
-          <div class="spam-total"><span>Tổng xác suất nhóm spam · P(spam)</span><strong id="spam-probability"></strong></div>
-          <p class="hint">P(spam) = 1 − P(NO-SPAM), cộng ba lớp SPAM-1, SPAM-2 và SPAM-3. Đây không phải xác suất người viết gian lận hay review khớp sản phẩm.</p>
-          <p id="inference-mode"></p><p id="calibration" class="notice"></p><ul id="warnings" class="warnings"></ul>
+          <div class="spam-total">
+            <span>Tổng xác suất thuộc nhóm cần lọc, P(spam)</span>
+            <strong id="spam-probability"></strong>
+          </div>
+          <p class="hint">P(spam) = 1 − P(NO-SPAM), bằng tổng ba lớp SPAM-1, SPAM-2 và SPAM-3. Con số này không khẳng định người viết gian lận.</p>
+
+          <p id="inference-mode"></p>
+          <p id="calibration" class="notice"></p>
+          <ul id="warnings" class="warnings"></ul>
+
           <section id="explain-section" class="explain-box" aria-labelledby="explain-heading">
             <div class="explain-header">
-              <h4 id="explain-heading">Giải thích theo từng từ</h4>
+              <h4 id="explain-heading">Giải thích mức ảnh hưởng của từng từ</h4>
               <button id="explain-btn" type="button">Giải thích dự đoán</button>
             </div>
-            <p id="explain-status" class="hint" role="status" aria-live="polite">Nhấn «Giải thích dự đoán» để xem độ nhạy của từng từ tới xác suất mô hình (tối đa 128 từ).</p>
+            <p id="explain-status" class="hint" role="status" aria-live="polite">Nhấn «Giải thích dự đoán» để che thử từng từ và đo mức thay đổi xác suất của mô hình (tối đa 128 từ).</p>
             <div id="explain-body" hidden>
               <p id="explain-meta" class="hint"></p>
               <p id="explain-banner" class="notice" hidden></p>
@@ -59,18 +137,52 @@
                   <div><h5>Từ đẩy xác suất tăng (tối đa 5)</h5><ul id="explain-pos" class="explain-list"></ul></div>
                   <div><h5>Từ đẩy xác suất giảm (tối đa 5)</h5><ul id="explain-neg" class="explain-list"></ul></div>
                 </div>
-                <p class="hint">Với PhoBERT, dấu gạch dưới tách từ được hiển thị như khoảng trắng nên không phân biệt dấu gạch dưới do người viết gõ.</p>
+                <p class="hint">Khi hiển thị, dấu gạch nối của bộ tách từ tiếng Việt được đổi lại thành khoảng trắng để dễ đọc.</p>
               </div>
               <p class="explain-note">Mức ảnh hưởng của từng từ tới xác suất mô hình, không phải nguyên nhân.</p>
             </div>
           </section>
-          <details class="version"><summary>Phiên bản của kết quả</summary><p id="result-version"></p></details>
+
+          <section id="review-trace-wrap" class="trace-card" hidden aria-labelledby="review-trace-heading">
+            <details class="trace-collapsible">
+              <summary>
+                <span id="review-trace-heading">Nhật ký thời gian từng bước xử lý</span>
+                <span class="badge badge-actual">THỰC THI TRỰC TIẾP</span>
+              </summary>
+              <div class="trace-collapsible-body">
+                <div class="trace-card-head">
+                  <span class="hint">Nhấn nút bên cạnh để xem sơ đồ rẽ nhánh đầy đủ.</span>
+                  <button id="open-review-trace" type="button">Mở trong trình theo dõi chi tiết →</button>
+                </div>
+                <div id="review-trace-stages" class="trace-stage-list"></div>
+              </div>
+            </details>
+          </section>
+
+          <details class="version">
+            <summary>Thông tin phiên bản kỹ thuật</summary>
+            <p id="result-version"></p>
+          </details>
         </div>
+
         <p class="disclaimer">Kết quả là dự đoán của mô hình học máy theo bộ nhãn ViSpamReviews, chỉ dùng để hỗ trợ xem xét. Không phải kết luận về việc người viết nói dối hay gian lận.</p>
       </section>
     </div>
-    <aside class="reading-note"><span class="eyebrow">ĐỌC KẾT QUẢ CÓ BỐI CẢNH</span><p>Review chỉ nói về shop hoặc giao hàng mang nhãn SPAM-2 trong bộ dữ liệu. Nội dung đó vẫn có thể đúng và hữu ích.</p><a href="/about.html">Hiểu bốn nhãn và giới hạn của bản thử →</a></aside>
+
+    <aside class="reading-note">
+      <span class="eyebrow">LƯU Ý QUAN TRỌNG KHI ĐỌC KẾT QUẢ</span>
+      <p>Những nhận xét chỉ khen hoặc chê shop và tốc độ giao hàng được gán nhãn <strong>SPAM-2</strong> theo quy chuẩn bộ dữ liệu ViSpamReviews. Nội dung đó vẫn có thể hoàn toàn trung thực nên ở chế độ Phân tích sản phẩm, VietTrust tách riêng sang mục «Dịch vụ và người bán» thay vì bỏ đi.</p>
+      <a href="/about.html">Tìm hiểu chi tiết 4 nhóm nhãn và giới hạn của hệ thống →</a>
+    </aside>
   </main>
-  <footer><span>VietTrust · Công cụ hỗ trợ đọc review</span><a href="/docs">Tài liệu API</a></footer>
+
+  <footer>
+    <span>VietTrust, công cụ hỗ trợ đọc đánh giá sản phẩm</span>
+    <div class="footer-links">
+      <a href="/explore.html">Cách hoạt động</a>
+      <a href="/model.html">Nghiên cứu &amp; Đánh giá</a>
+      <a href="/docs">Tài liệu API</a>
+    </div>
+  </footer>
 </body>
 </html>

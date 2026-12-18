@@ -49,7 +49,7 @@ async function loadModel() {
     const model = validateIdentity(await requestJson("/api/v1/model", { signal: controller.signal }));
     if (generation === modelGeneration) {
       const cal = model.calibration.applied ? "đã hiệu chỉnh" : "chưa hiệu chỉnh";
-      byId("model-status").textContent = `${model.model_id} · bundle ${model.bundle_id} · ${cal}`;
+      byId("model-status").textContent = `${model.model_id}, bundle ${model.bundle_id} (${cal})`;
     }
   } catch (error) {
     if (generation === modelGeneration) {
@@ -95,19 +95,20 @@ function renderFacets(data) {
     return;
   }
   const palette = [
-    ["NO_SPAM_TOP", "Nghiêng về bình thường", "#12665c"],
-    ["MIXED_EVIDENCE", "Chưa rõ ràng", "#b27921"],
-    ["SPAM_TOP", "Nghiêng về spam", "#953c32"],
+    ["NO_SPAM_TOP", "Nghiêng về bình thường", "#0a8465"],
+    ["MIXED_EVIDENCE", "Chưa rõ ràng", "#d97706"],
+    ["SPAM_TOP", "Nghiêng về spam", "#d91c48"],
   ];
   for (const [modeName, stats] of modes) {
     const box = document.createElement("div");
     box.className = "stat-card";
     const title = document.createElement("strong");
-    title.textContent = `Chế độ ${modeName} · ${stats.total} dòng hợp lệ`;
+    title.textContent = `Chế độ ${modeName} (${stats.total} dòng hợp lệ)`;
     box.append(title);
 
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 100 6");
+    svg.setAttribute("preserveAspectRatio", "none");
     svg.setAttribute("class", "facet-bar");
     svg.setAttribute("aria-hidden", "true");
     let offset = 0;
@@ -129,11 +130,11 @@ function renderFacets(data) {
       }
       parts.push(`${labelVi}: ${count}`);
     }
-    legend.textContent = parts.join(" · ");
+    legend.textContent = parts.join(", ");
     const labelsLine = document.createElement("p");
     labelsLine.className = "hint";
     labelsLine.textContent = Object.entries(stats.labels || {})
-      .map(([k, v]) => `${k}: ${v}`).join(" | ");
+      .map(([k, v]) => `${k}: ${v}`).join(", ");
     box.append(svg, legend, labelsLine);
     facets.append(box);
   }
@@ -174,19 +175,19 @@ function renderTable() {
   for (const row of rows) {
     const tr = document.createElement("tr");
     const probsText = row.error_code
-      ? "—"
+      ? "-"
       : [row.p_no_spam, row.p_spam_1, row.p_spam_2, row.p_spam_3]
           .map((v) => `${(v * 100).toFixed(1)}%`)
           .join(" / ");
     const cells = [
       String(row.row_number),
-      row.row_id ?? "—",
-      row.label ?? "—",
+      row.row_id ?? "-",
+      row.label ?? "-",
       row.decision_state ?? "LỖI",
-      row.spam_probability === null ? "—" : percent(row.spam_probability),
+      row.spam_probability === null ? "-" : percent(row.spam_probability),
       probsText,
-      row.inference_mode ?? "—",
-      row.error_code ? `Lỗi: ${row.error_code}` : (row.warnings.join(", ") || "—"),
+      row.inference_mode ?? "-",
+      row.error_code ? `Lỗi: ${row.error_code}` : (row.warnings.join(", ") || "-"),
     ];
     for (const val of cells) {
       const td = document.createElement("td");
@@ -263,7 +264,7 @@ form.addEventListener("submit", async (event) => {
     sortRows.value = "row_asc";
     renderTable();
     byId("batch-version").textContent =
-      `${data.model_id} · bundle ${data.bundle_id} · request ${data.request_id} · ${data.timing_ms} ms`;
+      `${data.model_id}, bundle ${data.bundle_id}, request ${data.request_id} (${data.timing_ms} ms)`;
     resultsEl.hidden = false;
     setStatus(`Hoàn tất: ${data.succeeded_rows}/${data.total_rows} dòng thành công, ${data.failed_rows} dòng lỗi.`, "success");
   } catch (error) {

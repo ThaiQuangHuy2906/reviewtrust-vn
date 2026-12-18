@@ -24,9 +24,14 @@ const result = byId("result");
 const status = byId("status");
 const button = byId("analyze");
 const explainBtn = byId("explain-btn");
+const traceToggle = byId("include-trace");
+const traceWrap = byId("review-trace-wrap");
+const traceStagesEl = byId("review-trace-stages");
+const openTraceBtn = byId("open-review-trace");
 const slot = new RequestSlot();
 const explainSlot = new RequestSlot();
 let modelGeneration = 0;
+let lastTrace = null;
 
 function busy(value) {
   button.disabled = value;
@@ -38,6 +43,11 @@ function explainBusy(value) {
   explainBtn.disabled = value;
   explainBtn.textContent = value ? "Đang giải thích…" : "Giải thích dự đoán";
   byId("output").setAttribute("aria-busy", String(value));
+}
+function resetTrace() {
+  lastTrace = null;
+  if (traceWrap) traceWrap.hidden = true;
+  if (traceStagesEl) traceStagesEl.replaceChildren();
 }
 function resetExplanation() {
   explainSlot.invalidate();
@@ -61,6 +71,7 @@ function edited() {
   slot.invalidate();
   busy(false);
   resetExplanation();
+  resetTrace();
   result.hidden = true;
   review.removeAttribute("aria-invalid");
   byId("review-error").textContent = "";
@@ -74,6 +85,60 @@ for (const example of document.querySelectorAll("[data-example]")) {
     edited();
     review.focus();
   });
+}
+
+if (openTraceBtn) {
+  openTraceBtn.addEventListener("click", () => {
+    if (!lastTrace) return;
+    const tab = window.open("/explore.html", "_blank");
+    if (!tab) {
+      message("Trình duyệt đã chặn mở Trace Explorer.", "error");
+      return;
+    }
+    function sendTrace(event) {
+      if (event.origin !== location.origin || event.source !== tab || event.data?.type !== "viettrust-explore-ready") return;
+      window.removeEventListener("message", sendTrace);
+      tab.postMessage({ type: "viettrust-actual-trace", trace: lastTrace, title: "Kiểm tra một review" }, location.origin);
+    }
+    window.addEventListener("message", sendTrace);
+    window.setTimeout(() => window.removeEventListener("message", sendTrace), 10_000);
+  });
+}
+
+function renderTrace(trace) {
+  if (!traceWrap || !traceStagesEl || !trace || !Array.isArray(trace.stages)) {
+    resetTrace();
+    return;
+  }
+  lastTrace = trace;
+  traceStagesEl.replaceChildren();
+  if (trace.timing_note) {
+    const note = document.createElement("p");
+    note.className = "hint";
+    note.textContent = trace.timing_note;
+    traceStagesEl.append(note);
+  }
+  for (const stage of trace.stages) {
+    const item = document.createElement("div");
+    item.className = "trace-stage-item";
+    item.setAttribute("data-status", stage.status);
+    const title = document.createElement("span");
+    title.className = "trace-stage-title";
+    title.textContent = stage.label;
+    const statusVi = stage.status === "completed" ? "Hoàn thành" : stage.status === "skipped" ? "Bỏ qua" : stage.status;
+    const durText = stage.duration_ms === null || stage.duration_ms === undefined
+      ? "tích hợp (không đo riêng)"
+      : `${stage.duration_ms} ms`;
+    const meta = document.createElement("span");
+    meta.className = "trace-stage-meta mono";
+    meta.textContent = `${statusVi}, ${durText}`;
+    const summary = document.createElement("span");
+    summary.className = "trace-stage-summary";
+    summary.textContent = stage.summary;
+    item.append(title, meta, summary);
+    traceStagesEl.append(item);
+  }
+  traceWrap.hidden = false;
 }
 
 async function loadModel() {
@@ -92,7 +157,7 @@ async function loadModel() {
 
 function modelStatus(value) {
   const calibration = value.calibration.applied ? "đã hiệu chỉnh" : "chưa hiệu chỉnh";
-  return `${value.model_id} · bundle ${value.bundle_id} · chỉ dùng review · ${calibration}`;
+  return `${value.model_id}, bundle ${value.bundle_id} (chỉ dùng review, ${calibration})`;
 }
 
 function render(value) {
@@ -102,21 +167,23 @@ function render(value) {
   byId("state-explanation").textContent = p.decision_state === "MIXED_EVIDENCE"
     ? "NO-SPAM là lớp đơn có xác suất cao nhất, nhưng tổng xác suất của ba loại spam lớn hơn 50%. Hãy xem toàn bộ phân phối; đây là tín hiệu hỗ trợ, không phải kết luận."
     : "Trạng thái mô tả phân bố xác suất, không phải mức tin cậy hoặc ngưỡng kiểm duyệt đã được kiểm định.";
-  byId("predicted-label").textContent = `${p.label} · ${LABELS[p.label][0]}`;
+  byId("predicted-label").textContent = `${p.label}: ${LABELS[p.label][0]}`;
   byId("label-definition").textContent = LABELS[p.label][1];
   byId("probabilities").replaceChildren();
   for (const [label, [name]] of Object.entries(LABELS)) {
     const row = document.createElement("div");
     row.className = "probability-row";
+    row.dataset.top = String(label === p.label);
     const heading = document.createElement("div");
     heading.className = "bar-heading";
     const caption = document.createElement("span");
-    caption.textContent = `${label} · ${name}`;
+    caption.textContent = `${label}: ${name}`;
     const number = document.createElement("strong");
     number.textContent = percent(p.probabilities[label]);
     const bar = document.createElement("progress");
     bar.max = 1;
     bar.value = p.probabilities[label];
+    bar.dataset.label = label;
     bar.setAttribute("aria-label", `${label}: ${percent(p.probabilities[label])}`);
     heading.append(caption, number);
     row.append(heading, bar);
@@ -126,18 +193,18 @@ function render(value) {
   byId("inference-mode").textContent = "Chế độ suy luận: chỉ dùng nội dung review.";
   byId("calibration").textContent = value.calibration.applied
     ? `Đã hiệu chỉnh xác suất trên Dev (T = ${value.calibration.temperature.toFixed(6)}).`
-    : "Chưa hiệu chỉnh xác suất · M1 thử nghiệm · chưa đánh giá Test.";
+    : "Chưa hiệu chỉnh xác suất (M1 thử nghiệm, chưa đánh giá Test).";
   byId("warnings").replaceChildren();
   for (const warning of value.warnings) {
     const item = document.createElement("li");
     item.textContent = WARNINGS[warning] || `Cảnh báo từ API: ${warning}`;
     byId("warnings").append(item);
   }
-  byId("result-version").textContent = `${value.model_id} · bundle ${value.bundle_id} · request ${value.request_id}`;
-  // Use response identity here; a model metadata request may have crossed a rollout.
+  byId("result-version").textContent = `${value.model_id}, bundle ${value.bundle_id}, request ${value.request_id}`;
   modelGeneration += 1;
   byId("model-status").textContent = modelStatus(value);
   result.hidden = false;
+  if (value.trace) renderTrace(value.trace);
 }
 
 function renderAttributionList(targetEl, items, emptyText) {
@@ -165,7 +232,7 @@ function renderAttributionList(targetEl, items, emptyText) {
 function renderExplanation(exp) {
   const targetName = EXPLANATION_TARGETS[exp.target] || exp.target;
   byId("explain-meta").textContent =
-    `Mục tiêu: ${targetName} · Xác suất nền: ${percent(exp.baseline_probability)} · Đã đánh giá ${exp.evaluated_words}/${exp.eligible_words} từ.`;
+    `Mục tiêu: ${targetName}. Xác suất nền: ${percent(exp.baseline_probability)}. Đã đánh giá ${exp.evaluated_words}/${exp.eligible_words} từ.`;
   const banner = byId("explain-banner");
   const visual = byId("explain-visual");
   if (exp.status === "unavailable") {
@@ -282,16 +349,17 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (slot.controller) return;
   resetExplanation();
+  resetTrace();
   result.hidden = true;
   const payload = buildPayload();
   if (!payload) return;
-  // Do not normalize or decode entities in the browser. API enforces the post-normalization review limit.
   const ticket = slot.begin();
   busy(true);
   message("Đang phân tích bằng mô hình. Vui lòng chờ…", "loading");
   const timeout = setTimeout(() => { if (slot.current(ticket)) slot.controller?.abort(); }, 40000);
   try {
-    const value = validatePrediction(await requestJson("/api/v1/analyze", {
+    const url = traceToggle?.checked === true ? "/api/v1/analyze?include_trace=1" : "/api/v1/analyze";
+    const value = validatePrediction(await requestJson(url, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ticket.signal,
     }));
     if (!slot.current(ticket)) return;
