@@ -528,9 +528,9 @@ export function AppendixF() {
 
         <div className="grid-3" style={{ gap: 10 }}>
           <div className="kpi-card">
-            <div className="kpi-label">Mô tả cache</div>
+            <div className="kpi-label">Mô tả riêng biệt (Train)</div>
             <div className="kpi-value" style={{ fontSize: 28 }}>{fmtInt(dc.uniqueDescriptions)}</div>
-            <div className="kpi-sub">{fmtInt(dc.totalWindows)} cửa sổ mã hóa</div>
+            <div className="kpi-sub">mã hóa thành {fmtInt(dc.totalWindows)} cửa sổ cache</div>
           </div>
           <div className="kpi-card">
             <div className="kpi-label">Phủ TB / Min</div>
@@ -560,7 +560,7 @@ export function AppendixF() {
               <tr><td><strong>M4 (review-only)</strong></td><td>Không mô tả, không danh mục, không copy_scalar</td><td className="num">{fmtPct(probe.controlsCv3Seed42.M4)}</td></tr>
               <tr className="row-highlight"><td><strong>M5 đầy đủ</strong></td><td>Mô tả + danh mục + copy_containment + tương tác</td><td className="num"><strong>{fmtPct(probe.controlsCv3Seed42.M5_full)}</strong></td></tr>
               <tr><td>M5 chỉ mô tả</td><td>Tắt danh mục (category embedding)</td><td className="num">{fmtPct(probe.controlsCv3Seed42.description_only)}</td></tr>
-              <tr><td>M5 chỉ danh mục</td><td>Tắt toàn bộ nhánh mô tả đóng băng</td><td className="num">{fmtPct(probe.controlsCv3Seed42.category_only)}</td></tr>
+              <tr><td>M5 chỉ danh mục</td><td>Tắt toàn bộ nhánh mô tả</td><td className="num">{fmtPct(probe.controlsCv3Seed42.category_only)}</td></tr>
               <tr><td>M5 bỏ copy_scalar</td><td>Tắt tỷ lệ trùng char 5-gram</td><td className="num">{fmtPct(probe.controlsCv3Seed42.no_copy_signal)}</td></tr>
             </tbody>
           </table>
@@ -576,7 +576,7 @@ export function AppendixF() {
         </div>
 
         <div className="card-subtle" style={{ padding: 12, fontSize: 14.5 }}>
-          <strong>Lưu ý trung thực (ML_SPEC §6.2):</strong> Nhánh M5 đóng băng bộ mã hóa mô tả để vừa ngân sách GPU/CPU học kỳ ({fmtInt(EV.reviewguard.architectureParams.M5Trainable)} tham số huấn luyện). Chưa kiểm chứng biến thể fine-tune đồng thời cả hai encoder (M5-ft).
+          <strong>Lưu ý kiến trúc &amp; phạm vi (ML_SPEC §6.2–§6.3):</strong> M5 khởi tạo lại nhánh đánh giá từ pretrained PhoBERT (không dùng trọng số M4), chỉ <strong>đóng băng bộ mã hóa mô tả</strong> (cache 1.637 mô tả → 3.402 cửa sổ) trong khi <strong>tầng chiếu mô tả 768→256, chú ý và đầu hợp nhất đều được huấn luyện</strong> ({fmtInt(EV.reviewguard.architectureParams.M5Trainable)} tham số). Biến thể fine-tune đồng thời hai encoder (M5-ft) chưa chạy.
         </div>
       </div>
     </div>

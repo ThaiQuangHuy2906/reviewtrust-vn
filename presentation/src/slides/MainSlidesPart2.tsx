@@ -17,7 +17,7 @@ export function Slide07ModelSelection({ step }: { step: number }) {
     { name: "ViSoBERT (mạng xã hội)", code: "M4-V", val: 0.6987, lr: "lr = 1e-5", color: "#5c708e", highlight: false },
     { name: "SVM tuyến tính cân bằng lớp", code: "M2w", val: 0.6860, lr: "TF-IDF C = 0,5", color: "var(--emerald-600)", highlight: false },
     { name: "Logistic Regression TF-IDF", code: "M1", val: 0.6644, lr: "TF-IDF C = 2,0", color: "#8a9bb3", highlight: false },
-    { name: "LightGBM (18 đặc trưng thủ công)", code: "M3", val: 0.5174, lr: "Độ dài, emoji, copy", color: "#a3b1c4", highlight: false },
+    { name: "LightGBM (12 đặc trưng thủ công)", code: "M3", val: 0.5174, lr: "Độ dài, emoji, copy", color: "#a3b1c4", highlight: false },
     { name: "Luôn đoán Bình thường (mốc sàn)", code: "M0", val: 0.2119, lr: "Không học đặc trưng", color: "#cbd5e1", highlight: false },
   ];
 
@@ -249,13 +249,13 @@ export function Slide07ModelSelection({ step }: { step: number }) {
 export function Slide08NeuralArchitecture({ step }: { step: number }) {
   if (step === 0) {
     const tokens = [
-      { t: "[CLS]", keep: false },
+      { t: "<s>", keep: false },
       { t: "Pin", keep: true },
       { t: "dùng", keep: true },
       { t: "ổn", keep: true },
       { t: "màn_hình", keep: true },
-      { t: "[SEP]", keep: false },
-      { t: "[PAD]", keep: false },
+      { t: "</s>", keep: false },
+      { t: "<pad>", keep: false },
     ];
     return (
       <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 18 }}>
@@ -266,7 +266,7 @@ export function Slide08NeuralArchitecture({ step }: { step: number }) {
           </div>
 
           {/* Rich Layered Neural Architecture SVG (NOT 5 plain rectangles!) */}
-          <svg viewBox="0 0 1680 420" width="100%" style={{ flex: 1 }} role="img" aria-label="Sơ đồ mạng nơ-ron M4 thể hiện chuỗi token, 12 tầng PhoBERT, Masked Mean Pooling, tầng chiếu và Softmax hiệu chỉnh">
+          <svg viewBox="0 0 1680 420" width="100%" style={{ flex: 1 }} role="img" aria-label="Sơ đồ mạng nơ-ron M4 thể hiện chuỗi token PhoBERT, 12 tầng Transformer, Masked Mean Pooling, tầng chiếu và Softmax hiệu chỉnh">
             <defs>
               <marker id="arN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                 <path d="M0 1 L10 5 L0 9 Z" fill="#1b4fd8" />
@@ -284,11 +284,11 @@ export function Slide08NeuralArchitecture({ step }: { step: number }) {
             </defs>
 
             {/* Stage headers */}
-            <text x="128" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#55657e">1. CHUỖI TOKEN (T ≤ 256)</text>
+            <text x="128" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#55657e">1. CHUỖI TOKEN (N ≤ 256)</text>
             <text x="448" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#1540b8">2. BỘ MÃ HÓA NGÔN NGỮ</text>
             <text x="840" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#5b21b6">3. MASKED MEAN POOLING</text>
-            <text x="1210" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#1540b8">4. TẦNG CHIẾU &amp; LOGIT</text>
-            <text x="1528" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#046c50">5. XÁC SUẤT HIỆU CHỈNH</text>
+            <text x="1222" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#1540b8">4. TẦNG CHIẾU &amp; LOGIT</text>
+            <text x="1541" y="24" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#046c50">5. XÁC SUẤT HIỆU CHỈNH</text>
 
             {/* 1. Tokenized Sequence Column */}
             <rect x="14" y="42" width="228" height="352" rx="16" fill="#f8fafd" stroke="#cbd5e1" strokeWidth="1.6" />
@@ -338,28 +338,28 @@ export function Slide08NeuralArchitecture({ step }: { step: number }) {
                 <g key={l}>
                   <rect x="330" y={162 + l * 26} width="212" height="19" rx="5" fill={l === 4 ? "#1b4fd8" : "#eff5ff"} stroke="#93c5fd" strokeWidth="1" />
                   <text x="436" y={175 + l * 26} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="11.5" fontWeight="700" fill={l === 4 ? "#ffffff" : "#1540b8"}>
-                    {l === 0 ? "Layer 1: Self-Attention" : l === 1 ? "Layer 2: Feed-Forward" : l === 2 ? "⋯" : l === 3 ? "Layer 11: Context" : "Layer 12 → H ∈ ℝ^(T×768)"}
+                    {l === 0 ? "Layer 1: Self-Attention" : l === 1 ? "Layer 2: Feed-Forward" : l === 2 ? "⋯" : l === 3 ? "Layer 11: Context" : "Layer 12 → H ∈ ℝ^(N×768)"}
                   </text>
                 </g>
               ))}
-              <text x="436" y="324" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16" fontWeight="700" fill="#1b4fd8">Tensor [B, T, 768]</text>
+              <text x="436" y="324" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16" fontWeight="700" fill="#1b4fd8">Tensor [B, N, 768]</text>
               <text x="436" y="352" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#4c5f79">Tinh chỉnh toàn bộ trọng số</text>
             </g>
 
             <line x1="592" y1="214" x2="640" y2="214" stroke="#6d28d9" strokeWidth="3" markerEnd="url(#arNV)" />
 
-            {/* 3. Visual Masked Mean Pooling Matrix (shows m_t = 0 vs m_t = 1!) */}
+            {/* 3. Visual Masked Mean Pooling Matrix (shows m_i = 0 vs m_i = 1!) */}
             <rect x="648" y="42" width="384" height="352" rx="16" fill="#faf8ff" stroke="#c4b5fd" strokeWidth="2.2" />
             {tokens.map((tok, i) => {
               const y = 64 + i * 44;
               return (
                 <g key={`m-${tok.t}`}>
-                  {/* Hidden vector H_t bar */}
+                  {/* Hidden vector H_i bar */}
                   <rect x="668" y={y} width="128" height="28" rx="6" fill={tok.keep ? "#ede9fe" : "#f1f5f9"} stroke={tok.keep ? "#7c3aed" : "#cbd5e1"} strokeWidth="1.5" />
                   <text x="732" y={y + 19} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="700" fill={tok.keep ? "#5b21b6" : "#94a3b8"}>
                     {tok.keep ? `H_${i} (768)` : `${tok.t} × 0`}
                   </text>
-                  {/* Mask badge m_t */}
+                  {/* Mask badge m_i */}
                   <circle cx="826" cy={y + 14} r="13" fill={tok.keep ? "#0a8465" : "#e2e8f0"} />
                   <text x="826" y={y + 19} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="800" fill={tok.keep ? "#ffffff" : "#647690"}>
                     {tok.keep ? "1" : "0"}
@@ -377,50 +377,51 @@ export function Slide08NeuralArchitecture({ step }: { step: number }) {
             <rect x="966" y="172" width="52" height="84" rx="10" fill="#ede9fe" stroke="#6d28d9" strokeWidth="2" />
             <text x="992" y="210" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15" fontWeight="800" fill="#4c1d95">h_r</text>
             <text x="992" y="232" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="12.5" fontWeight="700" fill="#6d28d9">768</text>
-            <text x="840" y="382" textAnchor="middle" fontSize="14" fontWeight="600" fill="#5b21b6">Bỏ [CLS], [SEP], [PAD]; chỉ trung bình token nội dung</text>
+            <text x="840" y="382" textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#5b21b6">Bỏ &lt;s&gt;, &lt;/s&gt;, &lt;pad&gt;; chỉ trung bình token nội dung</text>
 
-            <line x1="1036" y1="214" x2="1080" y2="214" stroke="#1b4fd8" strokeWidth="3" markerEnd="url(#arN)" />
+            <line x1="1032" y1="214" x2="1064" y2="214" stroke="#1b4fd8" strokeWidth="3" markerEnd="url(#arN)" />
 
             {/* 4. Dimensionality-Scaled Projection Funnel (768 -> 256 -> 4) */}
             <g>
-              <polygon points="1088,88 1236,136 1236,292 1088,340" fill="url(#projFunnel)" stroke="#1b4fd8" strokeWidth="2.4" strokeLinejoin="round" />
-              <text x="1158" y="192" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#0c172a">768 → 256</text>
-              <text x="1158" y="220" textAnchor="middle" fontSize="14" fontWeight="600" fill="#1540b8">LayerNorm</text>
-              <text x="1158" y="242" textAnchor="middle" fontSize="14" fontWeight="600" fill="#1540b8">GELU, Drop 0,2</text>
+              <polygon points="1072,88 1202,136 1202,292 1072,340" fill="url(#projFunnel)" stroke="#1b4fd8" strokeWidth="2.4" strokeLinejoin="round" />
+              <text x="1136" y="192" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16" fontWeight="800" fill="#0c172a">768 → 256</text>
+              <text x="1136" y="220" textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#1540b8">LayerNorm</text>
+              <text x="1136" y="242" textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#1540b8">GELU, Drop 0,2</text>
 
-              <line x1="1238" y1="214" x2="1272" y2="214" stroke="#1b4fd8" strokeWidth="2.6" markerEnd="url(#arN)" />
+              <text x="1250" y="198" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="12.5" fontWeight="800" fill="#1540b8">r ∈ ℝ^256</text>
+              <line x1="1206" y1="214" x2="1290" y2="214" stroke="#1b4fd8" strokeWidth="2.6" markerEnd="url(#arN)" />
 
-              <rect x="1278" y="148" width="84" height="132" rx="12" fill="#ffffff" stroke="#1b4fd8" strokeWidth="2.4" />
-              <text x="1320" y="186" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14" fontWeight="700" fill="#1540b8">256→4</text>
-              <text x="1320" y="220" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="22" fontWeight="800" fill="#0c172a">z</text>
-              <text x="1320" y="250" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14" fontWeight="600" fill="#4c5f79">∈ ℝ⁴</text>
+              <rect x="1296" y="148" width="76" height="132" rx="12" fill="#ffffff" stroke="#1b4fd8" strokeWidth="2.4" />
+              <text x="1334" y="186" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="700" fill="#1540b8">256→4</text>
+              <text x="1334" y="220" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="22" fontWeight="800" fill="#0c172a">z</text>
+              <text x="1334" y="250" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="600" fill="#4c5f79">∈ ℝ^4</text>
             </g>
 
-            <line x1="1366" y1="214" x2="1408" y2="214" stroke="#0a8465" strokeWidth="3" markerEnd="url(#arNE)" />
+            <line x1="1376" y1="214" x2="1408" y2="214" stroke="#0a8465" strokeWidth="3" markerEnd="url(#arNE)" />
 
-              {/* 5. Calibrated Softmax Output */}
-              <g>
-                <rect x="1414" y="70" width="254" height="300" rx="16" fill="#ecfdf6" stroke="#0a8465" strokeWidth="2.8" />
-                <text x="1541" y="108" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="20" fontWeight="800" fill="#064e3b">Softmax(z / T)</text>
-                <rect x="1450" y="122" width="182" height="30" rx="8" fill="#ffffff" stroke="#6ee7b7" />
-                <text x="1541" y="142" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="700" fill="#046c50">T = 1,212031</text>
+            {/* 5. Calibrated Softmax Output */}
+            <g>
+              <rect x="1414" y="70" width="254" height="300" rx="16" fill="#ecfdf6" stroke="#0a8465" strokeWidth="2.8" />
+              <text x="1541" y="108" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="20" fontWeight="800" fill="#064e3b">Softmax(z / T)</text>
+              <rect x="1450" y="122" width="182" height="30" rx="8" fill="#ffffff" stroke="#6ee7b7" />
+              <text x="1541" y="142" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="700" fill="#046c50">T = 1,212031</text>
 
-                {[
-                  { l: "NO-SPAM", c: "#0a8465", w: 140 },
-                  { l: "SPAM-1", c: "#6d28d9", w: 30 },
-                  { l: "SPAM-2", c: "#d97706", w: 48 },
-                  { l: "SPAM-3", c: "#d91c48", w: 26 },
-                ].map((b, idx) => (
-                  <g key={b.l} transform={`translate(1434, ${172 + idx * 31})`}>
-                    <text x="0" y="14" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="700" fill="#33455e">{b.l}</text>
-                    <rect x="74" y="4" width="134" height="12" rx="6" fill="#d1fae5" />
-                    <rect x="74" y="4" width={b.w * 0.88} height="12" rx="6" fill={b.c} />
-                  </g>
-                ))}
-                <text x="1541" y="312" textAnchor="middle" fontSize="14.5" fontWeight="700" fill="#046c50">Giữ nguyên argmax</text>
-                <text x="1541" y="335" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#4c5f79">(Thanh minh họa,</text>
-                <text x="1541" y="352" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#4c5f79">không phải kích hoạt thật)</text>
-              </g>
+              {[
+                { l: "NO-SPAM", c: "#0a8465", w: 140 },
+                { l: "SPAM-1", c: "#6d28d9", w: 30 },
+                { l: "SPAM-2", c: "#d97706", w: 48 },
+                { l: "SPAM-3", c: "#d91c48", w: 26 },
+              ].map((b, idx) => (
+                <g key={b.l} transform={`translate(1434, ${172 + idx * 31})`}>
+                  <text x="0" y="14" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="700" fill="#33455e">{b.l}</text>
+                  <rect x="74" y="4" width="134" height="12" rx="6" fill="#d1fae5" />
+                  <rect x="74" y="4" width={b.w * 0.88} height="12" rx="6" fill={b.c} />
+                </g>
+              ))}
+              <text x="1541" y="312" textAnchor="middle" fontSize="14.5" fontWeight="700" fill="#046c50">Giữ nguyên argmax</text>
+              <text x="1541" y="335" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#4c5f79">(Thanh minh họa,</text>
+              <text x="1541" y="352" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#4c5f79">không phải kích hoạt thật)</text>
+            </g>
           </svg>
         </div>
 
@@ -430,7 +431,7 @@ export function Slide08NeuralArchitecture({ step }: { step: number }) {
             <div style={{ fontFamily: "var(--font-display)", fontSize: 13.5, fontWeight: 700, color: "var(--violet-700)", textTransform: "uppercase", letterSpacing: "0.07em" }}>
               Masked Mean Pooling (chỉ lấy token nội dung)
             </div>
-            <MathTex display tex={String.raw`h_r = \frac{\sum_{t=1}^{T} m_t\, H_t}{\max\!\left(1,\, \sum_{t=1}^{T} m_t\right)}, \quad m_t = a_t \land \neg s_t`} />
+            <MathTex display tex={String.raw`h_r = \frac{\sum_{i=1}^{N} m_i\, H_i}{\max\!\left(1,\, \sum_{i=1}^{N} m_i\right)}, \quad m_i = a_i \land \neg s_i`} />
           </div>
           <div className="formula-box" style={{ display: "flex", flexDirection: "column", gap: 4, justifyContent: "center" }}>
             <div style={{ fontFamily: "var(--font-display)", fontSize: 13.5, fontWeight: 700, color: "var(--emerald-700)", textTransform: "uppercase", letterSpacing: "0.07em" }}>
@@ -443,118 +444,242 @@ export function Slide08NeuralArchitecture({ step }: { step: number }) {
     );
   }
 
-  // Step 1: Enlarged Full-Width M5 ContextTrust Architecture (highlights exact delta from M4) + Bottom Comparison Strip
+  // Step 1: Enlarged Full-Width M5 ContextTrust Architecture (VT-08: exact attention math, fresh pretrained review branch, frozen cache vs trainable projection)
+  const dc = EV.reviewguard.architectureParams.descriptionCache;
+  const m5CalT = EV.reviewguard.calibration.devInSample.M5.temperature;
+
   return (
-    <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 16 }}>
-      <div className="stage-canvas" style={{ flex: 1, padding: "20px 26px", justifyContent: "space-between", background: "#ffffff", gap: 10 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-          <p className="editorial-kicker editorial-kicker--violet">MÔ HÌNH KẾT HỢP NGỮ CẢNH M5: PHẦN GIỮ NGUYÊN TỪ M4 (XANH) VS PHẦN MỞ RỘNG (TÍM &amp; HỔ PHÁCH)</p>
-          <span className="pill pill-violet mono" style={{ fontSize: 14.5 }}>135,67M tham số train (+469k so với M4)</span>
-        </div>
-
-        <svg viewBox="0 0 1660 445" width="100%" style={{ flex: 1 }} role="img" aria-label="Sơ đồ phóng lớn kiến trúc M5 ContextTrust chỉ rõ phần giữ nguyên từ M4 và phần nhánh mô tả, chú ý và hợp nhất 6 khối">
-          <defs>
-            <marker id="arM5B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#1b4fd8" /></marker>
-            <marker id="arM5V" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#6d28d9" /></marker>
-            <marker id="arM5A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#d97706" /></marker>
-          </defs>
-
-          {/* Top Branch: Reused from M4 */}
-          <rect x="14" y="14" width="490" height="114" rx="16" fill="#eff5ff" stroke="#1b4fd8" strokeWidth="2.6" />
-          <text x="36" y="45" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" fill="#1540b8">GIỮ NGUYÊN TỪ M4: NHÁNH ĐÁNH GIÁ (HUẤN LUYỆN)</text>
-          <text x="36" y="79" fontFamily="var(--font-display)" fontSize="19.5" fontWeight="800" fill="#0c172a">PhoBERT + Masked Mean + Chiếu 768→256</text>
-          <text x="36" y="109" fontFamily="var(--font-mono)" fontSize="17.5" fontWeight="700" fill="#1b4fd8">r ∈ R^256 (LN, GELU, Drop 0,2)</text>
-
-          {/* Middle Branch: NEW in M5 (Frozen Cached Description Windows) */}
-          <rect x="14" y="146" width="490" height="162" rx="16" fill="#faf8ff" stroke="#6d28d9" strokeWidth="2.4" strokeDasharray="7 4" />
-          <text x="36" y="177" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" fill="#5b21b6">MỚI Ở M5: NHÁNH MÔ TẢ (ĐÓNG BĂNG, CACHE SẴN)</text>
-          {["w₁", "w₂", "w₃", "w₄"].map((w, i) => (
-            <g key={w} transform={`translate(${36 + i * 112}, 193)`}>
-              <rect width="96" height="44" rx="9" fill="#ffffff" stroke="#a78bfa" strokeWidth="1.8" />
-              <text x="48" y="28" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#4c1d95">{w}</text>
-            </g>
-          ))}
-          <text x="36" y="266" fontSize="15" fontWeight="600" fill="#33455e">K ≤ 4 cửa sổ (L = 254, half-up), 3.402 mô tả cache</text>
-          <text x="36" y="293" fontFamily="var(--font-mono)" fontSize="16" fontWeight="700" fill="#5b21b6">W ∈ R^(K×256) (chiếu 768→256)</text>
-
-          {/* Bottom Branch: NEW Auxiliary Context Signals */}
-          <rect x="14" y="326" width="490" height="104" rx="16" fill="#fffbeb" stroke="#d97706" strokeWidth="2.4" />
-          <text x="36" y="356" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" fill="#b45309">MỚI Ở M5: TÍN HIỆU NGỮ CẢNH PHỤ</text>
-          <rect x="36" y="370" width="214" height="44" rx="9" fill="#ffffff" stroke="#fcd34d" strokeWidth="1.6" />
-          <text x="143" y="398" textAnchor="middle" fontSize="16.5" fontWeight="700" fill="#78350f">Danh mục c ∈ R^32</text>
-          <rect x="266" y="370" width="214" height="44" rx="9" fill="#ffffff" stroke="#fcd34d" strokeWidth="1.6" />
-          <text x="373" y="398" textAnchor="middle" fontSize="16.5" fontWeight="700" fill="#78350f">Copy 5-gram s ∈ R^1</text>
-
-          {/* Connectors into Attention */}
-          <path d="M 506 92 C 534 92, 534 196, 560 196" fill="none" stroke="#1b4fd8" strokeWidth="3" markerEnd="url(#arM5B)" />
-          <line x1="506" y1="228" x2="560" y2="228" stroke="#6d28d9" strokeWidth="3" markerEnd="url(#arM5V)" />
-
-          {/* Review-Guided Attention Module */}
-          <rect x="568" y="128" width="388" height="202" rx="18" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.8" />
-          <text x="762" y="160" textAnchor="middle" fontFamily="var(--font-display)" fontSize="15" fontWeight="800" fill="#5b21b6">CHÚ Ý THEO ĐÁNH GIÁ (SCALED DOT-PRODUCT)</text>
-          <text x="762" y="191" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="18" fontWeight="700" fill="#0c172a">α = softmax(rᵀW / √256)</text>
-          {[
-            { l: "α₁", h: 16 },
-            { l: "α₂", h: 42 },
-            { l: "α₃", h: 24 },
-            { l: "α₄", h: 12 },
-          ].map((a, i) => (
-            <g key={a.l} transform={`translate(${620 + i * 74}, 206)`}>
-              <rect x="12" y={46 - a.h} width="36" height={a.h} rx="5" fill="#7c3aed" opacity={a.h > 30 ? 1 : 0.45} />
-              <text x="30" y="64" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="700" fill="#5b21b6">{a.l}</text>
-            </g>
-          ))}
-          <text x="762" y="294" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#5b21b6">d = Σ α_k w_k ∈ R^256</text>
-          <text x="762" y="317" textAnchor="middle" fontSize="13" fontWeight="600" fill="#4c5f79">(Thanh trọng số α minh họa, không phải kích hoạt thật)</text>
-
-          {/* Arrows into 6-Block Fusion */}
-          <path d="M 506 56 L 1160 56 L 1160 104" fill="none" stroke="#1b4fd8" strokeWidth="3" markerEnd="url(#arM5B)" />
-          <line x1="958" y1="228" x2="1012" y2="228" stroke="#6d28d9" strokeWidth="3.2" markerEnd="url(#arM5V)" />
-          <path d="M 506 380 L 1326 380 L 1326 346" fill="none" stroke="#d97706" strokeWidth="3" markerEnd="url(#arM5A)" />
-
-          {/* 6-Block Proportional Fusion Strip & Classifier */}
-          <rect x="1020" y="112" width="624" height="226" rx="18" fill="#ecfdf6" stroke="#0a8465" strokeWidth="2.8" />
-          <text x="1332" y="148" textAnchor="middle" fontFamily="var(--font-display)" fontSize="16" fontWeight="800" fill="#046c50">HỢP NHẤT 6 KHỐI (1.057 CHIỀU) → ĐẦU PHÂN LOẠI</text>
-
-          <g transform="translate(1048, 168)">
-            <rect x="0" y="0" width="124" height="54" rx="8" fill="#1b4fd8" />
-            <text x="62" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#fff">r</text>
-            <text x="62" y="44" textAnchor="middle" fontSize="13.5" fill="#dbeafe">256</text>
-
-            <rect x="130" y="0" width="124" height="54" rx="8" fill="#6d28d9" />
-            <text x="192" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="17" fontWeight="800" fill="#fff">d</text>
-            <text x="192" y="44" textAnchor="middle" fontSize="13.5" fill="#ede9fe">256</text>
-
-            <rect x="260" y="0" width="124" height="54" rx="8" fill="#0a8465" />
-            <text x="322" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16.5" fontWeight="800" fill="#fff">|r − d|</text>
-            <text x="322" y="44" textAnchor="middle" fontSize="13.5" fill="#d1fae5">256</text>
-
-            <rect x="390" y="0" width="124" height="54" rx="8" fill="#0d9488" />
-            <text x="452" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16.5" fontWeight="800" fill="#fff">r ⊙ d</text>
-            <text x="452" y="44" textAnchor="middle" fontSize="13.5" fill="#ccfbf1">256</text>
-
-            <rect x="520" y="0" width="48" height="54" rx="7" fill="#d97706" />
-            <text x="544" y="24" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15" fontWeight="800" fill="#fff">c, s</text>
-            <text x="544" y="44" textAnchor="middle" fontSize="12.5" fill="#fef3c7">33</text>
-          </g>
-
-          <text x="1332" y="258" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="18.5" fontWeight="800" fill="#0c172a">z_fuse ∈ R^1057 → 256 (LN, GELU, Drop 0,3) → 4</text>
-          <text x="1332" y="290" textAnchor="middle" fontSize="16" fontWeight="600" fill="#046c50">4 xác suất hiệu chỉnh (T = 1,342 trên Dev; đối chứng RQ1)</text>
-          <text x="1332" y="318" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#4c5f79">Tách riêng khỏi M4 (768→256→4) để kiểm chứng đóng góp thật của ngữ cảnh</text>
-        </svg>
-      </div>
-
-      {/* Bottom Compact Comparison + Freezing Rationale Ribbon (eliminates dead side whitespace!) */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.35fr 0.65fr", gap: 20, alignItems: "stretch" }}>
-        <div className="formula-box" style={{ padding: "12px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
-          <MathTex display tex={String.raw`z_{\text{fuse}} = \bigl[\,\underbrace{r}_{256};\; \underbrace{d}_{256};\; \underbrace{|r-d|}_{256};\; \underbrace{r\odot d}_{256};\; \underbrace{c}_{32};\; \underbrace{s}_{1}\,\bigr] \in \mathbb{R}^{1057}`} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 4, borderLeft: "1px solid var(--slate-border)", paddingLeft: 18, minWidth: 250 }}>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "var(--emerald-700)" }}>M4: 135,20M → Triển khai</div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "var(--violet-700)" }}>M5: 135,67M → Đối chứng RQ1</div>
+    <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 14 }}>
+      <div className="stage-canvas" style={{ flex: 1, padding: "18px 24px", justifyContent: "space-between", background: "#ffffff", gap: 8 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "nowrap" }}>
+          <p className="editorial-kicker editorial-kicker--violet">
+            KIẾN TRÚC NGỮ CẢNH M5 (CONTEXTTRUST): TÁCH BẠCH THÀNH PHẦN HUẤN LUYỆN VÀ ĐÓNG BĂNG
+          </p>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+            <span className="pill pill-blue" style={{ fontSize: 13, padding: "3px 10px" }}>
+              <span style={{ width: 14, height: 10, borderRadius: 3, background: "#eff5ff", border: "2px solid #1b4fd8", display: "inline-block" }} />
+              Huấn luyện trong M5 (135,67M)
+            </span>
+            <span className="pill pill-slate" style={{ fontSize: 13, padding: "3px 10px" }}>
+              <span style={{ width: 14, height: 10, borderRadius: 3, background: "#f8fafc", border: "2px dashed #64748b", display: "inline-block" }} />
+              Đóng băng pretrained &amp; cache
+            </span>
+            <span className="pill pill-amber" style={{ fontSize: 13, padding: "3px 10px" }}>
+              <span style={{ width: 14, height: 10, borderRadius: 3, background: "#ffffff", border: "2px dotted #d97706", display: "inline-block" }} />
+              Tất định (0 train)
+            </span>
           </div>
         </div>
-        <div className="callout-strip callout-strip--violet" style={{ fontSize: 16.5, display: "flex", alignItems: "center" }}>
-          <span><strong>Vì sao đóng băng nhánh mô tả?</strong> Giữ công bằng ngân sách GPU 8 GiB; nhánh fine-tune đồng thời hai encoder nằm ngoài phạm vi học kỳ.</span>
+
+        <svg
+          viewBox="0 0 1700 478"
+          width="100%"
+          style={{ flex: 1, minHeight: 0 }}
+          role="img"
+          aria-label="Sơ đồ kiến trúc M5 ContextTrust tách bạch nhánh đánh giá khởi tạo mới từ pretrained, bộ mã hóa mô tả đóng băng cache 1.637 mô tả thành 3.402 cửa sổ, tầng chiếu mô tả huấn luyện, chú ý theo đánh giá và hợp nhất 6 khối 1.057 chiều"
+        >
+          <defs>
+            <marker id="arM5B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+              <path d="M0 1 L10 5 L0 9 Z" fill="#1b4fd8" />
+            </marker>
+            <marker id="arM5V" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+              <path d="M0 1 L10 5 L0 9 Z" fill="#6d28d9" />
+            </marker>
+            <marker id="arM5A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+              <path d="M0 1 L10 5 L0 9 Z" fill="#d97706" />
+            </marker>
+          </defs>
+
+          {/* Column Stage Headers */}
+          <text x="176" y="20" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13" fontWeight="700" fill="#55657e">1. ĐẦU VÀO &amp; BỘ MÃ HÓA</text>
+          <text x="534" y="20" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13" fontWeight="700" fill="#1540b8">2. CHIẾU HUẤN LUYỆN (256 CHIỀU)</text>
+          <text x="916" y="20" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13" fontWeight="700" fill="#5b21b6">3. CHÚ Ý THEO ĐÁNH GIÁ</text>
+          <text x="1414" y="20" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13" fontWeight="700" fill="#046c50">4. HỢP NHẤT 6 KHỐI &amp; ĐẦU PHÂN LOẠI</text>
+
+          {/* ROW A: Review Branch (TRAINABLE in M5, fresh from pretrained vinai/phobert-base) */}
+          <rect x="12" y="34" width="328" height="108" rx="14" fill="#eff5ff" stroke="#1b4fd8" strokeWidth="2.6" />
+          <rect x="24" y="44" width="304" height="22" rx="6" fill="#dbeafe" />
+          <text x="176" y="59" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11.5" fontWeight="800" fill="#1540b8">NHÁNH ĐÁNH GIÁ (TRAIN TRONG M5)</text>
+          <text x="26" y="86" fontFamily="var(--font-display)" fontSize="15.5" fontWeight="800" fill="#0c172a">PhoBERT-base (cùng cấu trúc M4)</text>
+          <text x="26" y="107" fontSize="12.5" fontWeight="600" fill="#33455e">Khởi tạo mới từ pretrained, không dùng M4</text>
+          <text x="26" y="129" fontFamily="var(--font-mono)" fontSize="14" fontWeight="700" fill="#1540b8">Masked Mean → h_r ∈ ℝ^768</text>
+
+          <line x1="342" y1="88" x2="369" y2="88" stroke="#1b4fd8" strokeWidth="2.8" markerEnd="url(#arM5B)" />
+
+          <rect x="376" y="34" width="316" height="108" rx="14" fill="#ffffff" stroke="#1b4fd8" strokeWidth="2.6" />
+          <rect x="388" y="44" width="292" height="22" rx="6" fill="#dbeafe" />
+          <text x="534" y="59" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11.5" fontWeight="800" fill="#1540b8">CHIẾU ĐÁNH GIÁ (HUẤN LUYỆN)</text>
+          <text x="392" y="86" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="800" fill="#0c172a">Linear(768→256) → LN → GELU</text>
+          <text x="392" y="107" fontSize="12.5" fontWeight="600" fill="#33455e">Dropout(0,2) (tinh chỉnh riêng trong M5)</text>
+          <text x="392" y="129" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="800" fill="#1540b8">r ∈ ℝ^256 (vector cột)</text>
+
+          {/* ROW B: Description Branch (FROZEN Pretrained Cache -> TRAINABLE Projection) */}
+          <rect x="12" y="160" width="328" height="166" rx="14" fill="#f8fafc" stroke="#64748b" strokeWidth="2.4" strokeDasharray="7 4" />
+          <rect x="24" y="170" width="304" height="22" rx="6" fill="#e2e8f0" />
+          <text x="176" y="185" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11.5" fontWeight="800" fill="#33455e">ĐÓNG BĂNG PRETRAINED &amp; CACHE (0 TRAIN)</text>
+          <text x="26" y="212" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" fill="#0c172a">PhoBERT mô tả đóng băng (detached)</text>
+          {["h_d,1", "h_d,2", "h_d,3", "h_d,4"].map((label, i) => (
+            <g key={label} transform={`translate(${26 + i * 78}, 223)`}>
+              <rect width="68" height="32" rx="7" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 3" />
+              <text x="34" y="21" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="12.5" fontWeight="700" fill="#475569">{label}</text>
+            </g>
+          ))}
+          <text x="26" y="275" fontSize="13" fontWeight="700" fill="#0c172a">
+            {dc.uniqueDescriptions.toLocaleString("vi-VN")} mô tả riêng → {dc.totalWindows.toLocaleString("vi-VN")} cửa sổ cache
+          </text>
+          <text x="26" y="296" fontSize="12.5" fontWeight="600" fill="#4c5f79">K ≤ 4 cửa sổ, L = 254 (chỉ số half-up)</text>
+          <text x="26" y="316" fontFamily="var(--font-mono)" fontSize="12" fontWeight="700" fill="#475569">h_d,j ∈ ℝ^768 (không truyền gradient)</text>
+
+          <line x1="342" y1="243" x2="369" y2="243" stroke="#6d28d9" strokeWidth="2.8" markerEnd="url(#arM5V)" />
+
+          <rect x="376" y="160" width="316" height="166" rx="14" fill="#faf8ff" stroke="#6d28d9" strokeWidth="2.6" />
+          <rect x="388" y="170" width="292" height="22" rx="6" fill="#ede9fe" />
+          <text x="534" y="185" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11.5" fontWeight="800" fill="#5b21b6">TẦNG CHIẾU MÔ TẢ (HUẤN LUYỆN)</text>
+          <text x="392" y="213" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="800" fill="#0c172a">Linear(768→256) → LN → GELU</text>
+          <text x="392" y="234" fontSize="12.5" fontWeight="600" fill="#33455e">Dropout(0,2) (học riêng cho nhánh mô tả)</text>
+          {["d_1", "d_2", "d_3", "d_4"].map((label, i) => (
+            <g key={label} transform={`translate(${392 + i * 74}, 246)`}>
+              <rect width="64" height="32" rx="7" fill="#ffffff" stroke="#7c3aed" strokeWidth="1.6" />
+              <text x="32" y="21" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="800" fill="#5b21b6">{label}</text>
+            </g>
+          ))}
+          <text x="392" y="298" fontFamily="var(--font-mono)" fontSize="14" fontWeight="800" fill="#5b21b6">d_j ∈ ℝ^256 → D ∈ ℝ^(K×256)</text>
+          <text x="392" y="317" fontSize="12.5" fontWeight="600" fill="#4c5f79">Mỗi hàng j của ma trận D là vector d_jᵀ</text>
+
+          {/* ROW C: Category Embedding (Trainable) + Copy Containment (Deterministic) */}
+          <rect x="12" y="344" width="328" height="102" rx="14" fill="#fffbeb" stroke="#d97706" strokeWidth="2.4" />
+          <rect x="24" y="354" width="304" height="22" rx="6" fill="#fef3c7" />
+          <text x="176" y="369" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11.5" fontWeight="800" fill="#92400e">DANH MỤC (EMBEDDING HUẤN LUYỆN)</text>
+          <text x="26" y="397" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="800" fill="#0c172a">Emb(|V_fold|+1, 32) → c ∈ ℝ^32</text>
+          <text x="26" y="418" fontSize="12.5" fontWeight="600" fill="#78350f">Từ điển khớp trong từng fold (không rò rỉ)</text>
+          <text x="26" y="436" fontSize="12" fontWeight="600" fill="#92400e">Chỉ số 0 = thiếu/chưa thấy (vector 0 cố định)</text>
+
+          <rect x="376" y="344" width="316" height="102" rx="14" fill="#ffffff" stroke="#d97706" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="388" y="354" width="292" height="22" rx="6" fill="#fef3c7" />
+          <text x="534" y="369" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11.5" fontWeight="800" fill="#92400e">TÍN HIỆU CHÉP (TẤT ĐỊNH, 0 TRAIN)</text>
+          <text x="392" y="397" fontFamily="var(--font-mono)" fontSize="15" fontWeight="800" fill="#b45309">s ∈ [0, 1] ⊂ ℝ^1</text>
+          <text x="392" y="418" fontSize="12.5" fontWeight="600" fill="#33455e">copy_containment: tỷ lệ 5-gram ký tự</text>
+          <text x="392" y="436" fontSize="12" fontWeight="600" fill="#4c5f79">của đánh giá xuất hiện trong mô tả SP</text>
+
+          {/* Connectors into Attention & Direct Skip to Fusion (Zero Crossing!) */}
+          <path d="M 692 64 L 1213 64 L 1213 101" fill="none" stroke="#1b4fd8" strokeWidth="2.8" markerEnd="url(#arM5B)" />
+          <text x="952" y="56" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="12.5" fontWeight="700" fill="#1540b8">
+            r ∈ ℝ^256 (truyền trực tiếp sang khối hợp nhất)
+          </text>
+          <path d="M 692 108 C 712 108, 712 178, 729 178" fill="none" stroke="#1b4fd8" strokeWidth="2.8" markerEnd="url(#arM5B)" />
+          <line x1="692" y1="243" x2="729" y2="243" stroke="#6d28d9" strokeWidth="2.8" markerEnd="url(#arM5V)" />
+
+          {/* COLUMN 3: Review-Guided Attention Module */}
+          <rect x="736" y="108" width="360" height="270" rx="16" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.6" />
+          <rect x="752" y="119" width="328" height="23" rx="6" fill="#ede9fe" />
+          <text x="916" y="135" textAnchor="middle" fontFamily="var(--font-display)" fontSize="11.5" fontWeight="800" fill="#5b21b6">CHÚ Ý THEO ĐÁNH GIÁ (SCALED DOT-PRODUCT)</text>
+
+          <rect x="752" y="151" width="328" height="56" rx="10" fill="#ffffff" stroke="#c4b5fd" strokeWidth="1.5" />
+          <text x="916" y="174" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14" fontWeight="800" fill="#0c172a">a_j = softmax_j(rᵀd_j / √256)</text>
+          <text x="916" y="197" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13" fontWeight="700" fill="#5b21b6">α = softmax(D r / √256) (đệm = −∞)</text>
+
+          {[
+            { l: "a₁", h: 16 },
+            { l: "a₂", h: 44 },
+            { l: "a₃", h: 24 },
+            { l: "a₄", h: 12 },
+          ].map((a, i) => (
+            <g key={a.l} transform={`translate(${790 + i * 72}, 216)`}>
+              <rect x="6" y={46 - a.h} width="34" height={a.h} rx="5" fill="#7c3aed" opacity={a.h > 30 ? 1 : 0.45} />
+              <text x="23" y="64" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="700" fill="#5b21b6">{a.l}</text>
+            </g>
+          ))}
+          <text x="916" y="312" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="800" fill="#5b21b6">d = Σ_j a_j d_j = Dᵀα ∈ ℝ^256</text>
+          <text x="916" y="336" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#33455e">Softmax theo trục cửa sổ j = 1…K (che đệm −∞)</text>
+          <text x="916" y="360" textAnchor="middle" fontSize="12" fontWeight="600" fill="#647690">(trọng số minh họa, không phải kích hoạt thật)</text>
+
+          {/* Arrow Attention -> Fusion */}
+          <line x1="1096" y1="243" x2="1133" y2="243" stroke="#6d28d9" strokeWidth="3" markerEnd="url(#arM5V)" />
+
+          {/* Bottom Collector Bus for c and s into Fusion (Zero Crossing!) */}
+          <path d="M 176 446 L 176 464 L 1628 464 L 1628 385" fill="none" stroke="#d97706" strokeWidth="2.8" markerEnd="url(#arM5A)" />
+          <line x1="534" y1="446" x2="534" y2="464" stroke="#d97706" strokeWidth="2.8" />
+          <circle cx="534" cy="464" r="4.5" fill="#d97706" />
+          <text x="1140" y="456" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="12.5" fontWeight="700" fill="#b45309">
+            c ∈ ℝ^32, s ∈ [0, 1] ⊂ ℝ^1
+          </text>
+
+          {/* COLUMN 4: 6-Block Fusion Strip & Classifier */}
+          <rect x="1140" y="108" width="548" height="270" rx="16" fill="#ecfdf6" stroke="#0a8465" strokeWidth="2.8" />
+          <rect x="1160" y="119" width="508" height="23" rx="6" fill="#d1fae5" />
+          <text x="1414" y="135" textAnchor="middle" fontFamily="var(--font-display)" fontSize="12" fontWeight="800" fill="#046c50">HỢP NHẤT 6 KHỐI (1.057 CHIỀU) → ĐẦU PHÂN LOẠI (HUẤN LUYỆN)</text>
+
+          <g transform="translate(1162, 154)">
+            <rect x="0" y="0" width="102" height="56" rx="8" fill="#1b4fd8" />
+            <text x="51" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16" fontWeight="800" fill="#fff">r</text>
+            <text x="51" y="45" textAnchor="middle" fontSize="12.5" fill="#dbeafe">256</text>
+
+            <rect x="108" y="0" width="102" height="56" rx="8" fill="#6d28d9" />
+            <text x="159" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="16" fontWeight="800" fill="#fff">d</text>
+            <text x="159" y="45" textAnchor="middle" fontSize="12.5" fill="#ede9fe">256</text>
+
+            <rect x="216" y="0" width="102" height="56" rx="8" fill="#0a8465" />
+            <text x="267" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="800" fill="#fff">|r − d|</text>
+            <text x="267" y="45" textAnchor="middle" fontSize="12.5" fill="#d1fae5">256</text>
+
+            <rect x="324" y="0" width="102" height="56" rx="8" fill="#0d9488" />
+            <text x="375" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="800" fill="#fff">r ⊙ d</text>
+            <text x="375" y="45" textAnchor="middle" fontSize="12.5" fill="#ccfbf1">256</text>
+
+            <rect x="432" y="0" width="38" height="56" rx="7" fill="#d97706" />
+            <text x="451" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="800" fill="#fff">c</text>
+            <text x="451" y="45" textAnchor="middle" fontSize="12" fill="#fef3c7">32</text>
+
+            <rect x="476" y="0" width="28" height="56" rx="7" fill="#b45309" />
+            <text x="490" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="800" fill="#fff">s</text>
+            <text x="490" y="45" textAnchor="middle" fontSize="12" fill="#fef3c7">1</text>
+          </g>
+
+          <rect x="1162" y="224" width="504" height="66" rx="10" fill="#ffffff" stroke="#6ee7b7" strokeWidth="1.6" />
+          <text x="1414" y="250" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="800" fill="#0c172a">
+            Linear(1057→256) → LN → GELU → Drop(0,3)
+          </text>
+          <text x="1414" y="276" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="800" fill="#046c50">
+            → Linear(256→4) → Logit z ∈ ℝ^4
+          </text>
+
+          <text x="1414" y="318" textAnchor="middle" fontSize="14.5" fontWeight="700" fill="#046c50">
+            Softmax(z / T) với T = {m5CalT.toFixed(3).replace(".", ",")} trên Dev (đối chứng RQ1)
+          </text>
+          <text x="1414" y="346" textAnchor="middle" fontSize="13" fontWeight="600" fill="#4c5f79">
+            135,67M tham số train (+469k so với M4); huấn luyện độc lập với M4
+          </text>
+        </svg>
+
+        <div style={{ fontSize: 14.5, color: "var(--ink-700)", paddingTop: 6, borderTop: "1px solid var(--slate-line)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+          <span>
+            <strong style={{ color: "var(--violet-700)" }}>Vì sao chỉ đóng băng bộ mã hóa mô tả?</strong> Cache trước {dc.uniqueDescriptions.toLocaleString("vi-VN")} mô tả ({dc.totalWindows.toLocaleString("vi-VN")} cửa sổ) giữ ngân sách GPU 8 GiB ngang M4; tầng chiếu mô tả 768→256, chú ý và đầu hợp nhất vẫn được huấn luyện trọn vẹn.
+          </span>
+          <span className="mono" style={{ fontSize: 13.5, fontWeight: 700, color: "var(--emerald-700)", whiteSpace: "nowrap" }}>
+            M4: 135,20M (triển khai) | M5: 135,67M (RQ1)
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom KaTeX Formula Bar: Exact Attention + 6-Block Fusion (Zero Horizontal Overflow) */}
+      <div style={{ display: "grid", gridTemplateColumns: "1.14fr 0.86fr", gap: 18 }}>
+        <div className="formula-box" style={{ padding: "10px 16px", fontSize: 16.5, display: "flex", flexDirection: "column", gap: 3, justifyContent: "center" }}>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 12, fontWeight: 700, color: "var(--violet-700)", textTransform: "uppercase", letterSpacing: "0.07em" }}>
+            Chú ý theo đánh giá (trục cửa sổ j = 1…K, che đệm −∞)
+          </div>
+          <MathTex
+            display
+            tex={String.raw`a_j = \operatorname{softmax}_j\!\left(\frac{r \cdot d_j}{\sqrt{256}}\right),\;\; \alpha = \operatorname{softmax}\!\left(\frac{D r}{\sqrt{256}}\right),\;\; d = \sum_{j=1}^{K} a_j d_j = D^\top \alpha \in \mathbb{R}^{256}`}
+          />
+        </div>
+        <div className="formula-box" style={{ padding: "10px 16px", fontSize: 16.5, display: "flex", flexDirection: "column", gap: 3, justifyContent: "center" }}>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 12, fontWeight: 700, color: "var(--emerald-700)", textTransform: "uppercase", letterSpacing: "0.07em" }}>
+            Hợp nhất 6 khối (D ∈ ℝ^(K×256), r ∈ ℝ^256)
+          </div>
+          <MathTex
+            display
+            tex={String.raw`z_{\text{fuse}} = \bigl[\,\underbrace{r}_{256};\; \underbrace{d}_{256};\; \underbrace{|r-d|}_{256};\; \underbrace{r\odot d}_{256};\; \underbrace{c}_{32};\; \underbrace{s}_{1}\,\bigr] \in \mathbb{R}^{1057}`}
+          />
         </div>
       </div>
     </div>
@@ -575,34 +700,65 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
       title: "Kịch bản 1: Nhận xét sản phẩm thật",
       short: "Nhận xét thật",
       raw: "Pin dùng cả ngày ổn, màn hình sáng đẹp nhưng loa ngoài hơi nhỏ.",
+      cues: [
+        { label: "Pin dùng cả ngày ổn", tone: "emerald" as const },
+        { label: "màn hình sáng đẹp", tone: "emerald" as const },
+        { label: "loa ngoài hơi nhỏ", tone: "blue" as const },
+      ],
+      cueNote: "Nêu trực tiếp 3 khía cạnh phần cứng của sản phẩm.",
       tokens: ["Pin", "dùng", "cả", "ngày", "ổn", ",", "màn_hình", "sáng", "đẹp", "nhưng", "loa", "ngoài", "hơi", "nhỏ", "."],
       logits: [2.45, -1.25, -0.55, -0.95] as readonly [number, number, number, number],
+      ruleNote: "argmax = NO-SPAM và p_NO ≥ 50% → giữ làm bằng chứng sản phẩm.",
       explain: "",
     },
     {
       title: "Kịch bản 2: Chỉ khen giao hàng và đóng gói",
       short: "Khen giao hàng",
       raw: "Shop giao siêu nhanh trong 1 ngày, bọc chống sốc cẩn thận lắm ạ!",
+      cues: [
+        { label: "Shop giao siêu nhanh", tone: "amber" as const },
+        { label: "bọc chống sốc cẩn thận", tone: "amber" as const },
+      ],
+      cueNote: "Chỉ nhận xét dịch vụ & đóng gói, không đề cập chất lượng máy.",
       tokens: ["Shop", "giao", "siêu", "nhanh", "trong", "1", "ngày", ",", "bọc", "chống_sốc", "cẩn_thận", "lắm", "ạ", "!"],
       logits: [-0.20, -1.35, 1.95, -0.85] as readonly [number, number, number, number],
+      ruleNote: "argmax = SPAM-2 → tách riêng sang mục Dịch vụ & người bán, không xóa.",
       explain: "Trong mô phỏng này, xác suất cao nhất thuộc SPAM-2 → Router tách sang mục Dịch vụ & người bán thay vì xóa.",
     },
     {
       title: "Kịch bản 3: Ca ranh giới (Hiệu ứng nhiệt độ T trên logit giả lập)",
       short: "Ca ranh giới",
       raw: "Hàng ổn nha shop giao nhanh lắm 😍😍😍",
+      cues: [
+        { label: "Hàng ổn nha", tone: "blue" as const },
+        { label: "shop giao nhanh", tone: "amber" as const },
+        { label: "😍😍😍", tone: "violet" as const },
+      ],
+      cueNote: "Pha trộn khen rất ngắn, lời khen shop và chuỗi emoji.",
       tokens: ["Hàng", "ổn", "nha", "shop", "giao", "nhanh", "lắm", "😍😍😍"],
       logits: [1.30, 0.05, 0.15, 0.02] as readonly [number, number, number, number],
+      ruleNote: "argmax = NO-SPAM nhưng q = 1 − p_NO > 50% → tách sang Chưa rõ ràng.",
       explain: "",
     },
   ];
 
   const sc = scenarios[Math.min(step, scenarios.length - 1)];
   const activeTemp = staticMode ? Number(calT.toFixed(3)) : temp;
+  const normalizedText = projectLightV2(sc.raw);
   const res = softmaxWithTemp(sc.logits, activeTemp);
   const rawCmp = softmaxWithTemp(sc.logits, 1.0);
   const calCmp = softmaxWithTemp(sc.logits, calT);
   const route = routeReviewV1(res.probs);
+
+  const staticSc0Cal = softmaxWithTemp(scenarios[0].logits, calT);
+  const staticSc1Cal = softmaxWithTemp(scenarios[1].logits, calT);
+
+  const fmtSigned = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2).replace(".", ",")}`;
+  const sortedLogits = [...sc.logits].sort((a, b) => b - a);
+  const rawMargin = sortedLogits[0] - sortedLogits[1];
+  const scaledMargin = rawMargin / activeTemp;
+  const maxAbsLogit = 2.6;
+  const compoundCount = sc.tokens.filter((t) => t.includes("_")).length;
 
   const explainText =
     step === 0
@@ -619,6 +775,13 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
   };
   const barColors = ["#0a8465", "#6d28d9", "#d97706", "#d91c48"];
 
+  const cueStyles = {
+    emerald: { bg: "var(--emerald-bg)", color: "var(--emerald-700)", border: "var(--emerald-border)" },
+    amber: { bg: "var(--amber-bg)", color: "var(--amber-700)", border: "var(--amber-border)" },
+    blue: { bg: "var(--blue-bg)", color: "var(--blue-700)", border: "var(--blue-border)" },
+    violet: { bg: "var(--violet-bg)", color: "var(--violet-700)", border: "var(--violet-border)" },
+  };
+
   const stateMeta =
     route.decisionState === "NO_SPAM_TOP"
       ? { text: "NO_SPAM_TOP", vi: "Nghiêng về bình thường", bucket: "Nhóm Tổng hợp sản phẩm", color: "var(--emerald-700)", bg: "var(--emerald-bg)", border: "var(--emerald-border)" }
@@ -628,9 +791,11 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
 
   const isRaw = Math.abs(activeTemp - 1.0) < 0.005;
   const isCal = Math.abs(activeTemp - calT) < 0.01;
+  const stageClass = (n: 1 | 2 | 3 | 4 | 5) => (staticMode ? "" : `flow-stage-${n}`);
+  const connClass = (n: 1 | 2 | 3 | 4) => (staticMode ? "" : `flow-conn-${n}`);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 16 }}>
+    <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 14 }}>
       {/* Top Provenance Banner & Interactive Temperature Control */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
         <span className="sim-badge">MÔ PHỎNG TOÁN HỌC MINH HỌA (LOGIT GIẢ LẬP, KHÔNG PHẢI TẬP KIỂM TRA HAY SUY LUẬN THẬT)</span>
@@ -663,90 +828,215 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
       </div>
 
       {/* Main 5-Stage Progressive Horizontal Transformation Strip */}
-      <div className="stage-canvas" style={{ flex: 1, padding: "24px 26px", background: "#ffffff", justifyContent: "space-between", gap: 18 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-          <h2 className="editorial-heading" style={{ fontSize: 27, color: "var(--ink-950)" }}>{sc.title}</h2>
-          <span className="mono" style={{ fontSize: 16, fontWeight: 700, color: route.q > 0.5 ? "var(--amber-700)" : "var(--emerald-700)" }}>
-            q = 1 − p_NO = {fmtVi(route.q)}
-          </span>
+      <div className="stage-canvas" style={{ flex: 1, padding: "20px 24px", background: "#ffffff", justifyContent: "space-between", gap: 14 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
+          <h2 className="editorial-heading" style={{ fontSize: 26, color: "var(--ink-950)" }}>{sc.title}</h2>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <span className="pill pill-slate mono" style={{ fontSize: 13.5 }}>argmax: {route.label}</span>
+            <span className="mono" style={{ fontSize: 16, fontWeight: 800, color: route.q > 0.5 ? "var(--amber-700)" : "var(--emerald-700)" }}>
+              q = 1 − p_NO = {fmtVi(route.q)}
+            </span>
+          </div>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "0.95fr 24px 1.05fr 24px 1.05fr 24px 1.35fr 24px 1.0fr", gap: 6, alignItems: "stretch", flex: 1 }}>
-          {/* Stage 1: Raw Review */}
-          <div style={{ padding: "18px 16px", borderRadius: 15, background: "var(--slate-bg)", border: "1.5px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 10 }}>
-            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)" }}>1. CÂU ĐÁNH GIÁ</span>
-            <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "var(--ink-950)", lineHeight: 1.42 }}>
-              “{projectLightV2(sc.raw)}”
-            </p>
-            <div style={{ marginTop: "auto", fontSize: 14, color: "var(--ink-600)" }}>
-              Chuẩn hóa <span className="mono">project_light_v2</span> (giữ nguyên dấu câu và emoji).
+        <div
+          key={step}
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1.02fr 22px 1.0fr 22px 1.14fr 22px 1.24fr 22px 1.18fr",
+            gap: 6,
+            alignItems: "stretch",
+            flex: 1,
+            minHeight: 0,
+          }}
+        >
+          {/* Stage 1: Raw Review + Surface Cue Chips + project_light_v2 Readout */}
+          <div className={stageClass(1)} style={{ padding: "16px 15px", borderRadius: 15, background: "var(--slate-bg)", border: "1.5px solid var(--slate-border)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <span className="mono" style={{ fontSize: 12.5, fontWeight: 800, color: "var(--blue-700)" }}>1. CÂU ĐÁNH GIÁ</span>
+              <div style={{ padding: "12px 13px", borderRadius: 11, background: "#ffffff", border: "1px solid var(--slate-border)", boxShadow: "0 2px 6px rgba(12,23,42,0.03)" }}>
+                <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18.5, fontWeight: 700, color: "var(--ink-950)", lineHeight: 1.4 }}>
+                  “{normalizedText}”
+                </p>
+              </div>
+              <div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-500)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
+                  Dấu hiệu bề mặt quan sát
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {sc.cues.map((cue) => {
+                    const st = cueStyles[cue.tone];
+                    return (
+                      <span
+                        key={cue.label}
+                        style={{
+                          padding: "3px 9px",
+                          borderRadius: 99,
+                          fontSize: 13.5,
+                          fontWeight: 700,
+                          background: st.bg,
+                          color: st.color,
+                          border: `1px solid ${st.border}`,
+                        }}
+                      >
+                        {cue.label}
+                      </span>
+                    );
+                  })}
+                </div>
+                <div style={{ fontSize: 13.5, color: "var(--ink-600)", marginTop: 6, lineHeight: 1.38 }}>
+                  {sc.cueNote}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ padding: "10px 12px", borderRadius: 10, background: "#ffffff", border: "1px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 4 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 13 }}>
+                <span className="mono" style={{ fontWeight: 700, color: "var(--blue-700)" }}>project_light_v2</span>
+                <span className="mono" style={{ fontWeight: 800, color: "var(--ink-900)" }}>{normalizedText.length} ký tự</span>
+              </div>
+              <div style={{ fontSize: 12.5, color: "var(--ink-600)", lineHeight: 1.35 }}>
+                NFC + rút gọn khoảng trắng; giữ nguyên dấu câu, chữ hoa và emoji.
+              </div>
             </div>
           </div>
 
-          <div style={{ display: "grid", placeItems: "center", fontSize: 24, fontWeight: 800, color: "var(--blue-500)" }}>→</div>
+          <div className={connClass(1)} style={{ display: "grid", placeItems: "center", fontSize: 22, fontWeight: 800, color: "var(--blue-500)" }} aria-hidden="true">→</div>
 
-          {/* Stage 2: Segmented Tokens */}
-          <div style={{ padding: "18px 16px", borderRadius: 15, background: "var(--slate-bg)", border: "1.5px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 10 }}>
-            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)" }}>2. TÁCH TỪ PHOBERT</span>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {sc.tokens.map((tok, i) => {
-                const compound = tok.includes("_");
-                return (
-                  <span
-                    key={`${tok}-${i}`}
-                    className={compound ? "mono" : ""}
-                    style={{
-                      padding: "4px 9px",
-                      borderRadius: 7,
-                      fontSize: 15,
-                      fontWeight: compound ? 700 : 500,
-                      background: compound ? "var(--blue-bg)" : "#ffffff",
-                      color: compound ? "var(--blue-700)" : "var(--ink-800)",
-                      border: `1px solid ${compound ? "var(--blue-border)" : "var(--slate-border)"}`,
-                    }}
-                  >
-                    {tok}
-                  </span>
-                );
-              })}
-            </div>
-            <div style={{ marginTop: "auto", fontSize: 14, color: "var(--ink-600)" }}>
-              Cắt nguyên đơn vị từ (≤ 256 token).
-            </div>
-          </div>
-
-          <div style={{ display: "grid", placeItems: "center", fontSize: 24, fontWeight: 800, color: "var(--violet-500)" }}>→</div>
-
-          {/* Stage 3: Illustrative Logits z -> z/T */}
-          <div style={{ padding: "18px 16px", borderRadius: 15, background: "var(--violet-bg)", border: "1.5px solid var(--violet-border)", display: "flex", flexDirection: "column", gap: 10 }}>
-            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: "var(--violet-700)" }}>3. LOGIT z → z / T</span>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              {LABELS.map((l, i) => {
-                const rawZ = sc.logits[i];
-                const scaledZ = rawZ / activeTemp;
-                return (
-                  <div key={l} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "6px 10px", borderRadius: 8, background: "#ffffff", border: "1px solid var(--violet-border)" }}>
-                    <span className="mono" style={{ fontSize: 13.5, fontWeight: 700, color: "var(--ink-700)" }}>{l}</span>
-                    <span className="mono" style={{ fontSize: 15.5, fontWeight: 800, color: barColors[i] }}>
-                      {rawZ.toFixed(2)} → {scaledZ.toFixed(2)}
+          {/* Stage 2: Segmented Tokens + Token Budget Meter */}
+          <div className={stageClass(2)} style={{ padding: "16px 15px", borderRadius: 15, background: "var(--slate-bg)", border: "1.5px solid var(--slate-border)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <span className="mono" style={{ fontSize: 12.5, fontWeight: 800, color: "var(--blue-700)" }}>2. TÁCH TỪ PHOBERT</span>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {sc.tokens.map((tok, i) => {
+                  const compound = tok.includes("_");
+                  const isEmoji = /[^\p{L}\p{N}\p{P}_]/u.test(tok);
+                  return (
+                    <span
+                      key={`${tok}-${i}`}
+                      className={compound ? "mono" : ""}
+                      style={{
+                        padding: "4px 9px",
+                        borderRadius: 7,
+                        fontSize: 14.5,
+                        fontWeight: compound ? 800 : 500,
+                        background: compound ? "var(--blue-bg)" : isEmoji ? "var(--violet-bg)" : "#ffffff",
+                        color: compound ? "var(--blue-700)" : isEmoji ? "var(--violet-700)" : "var(--ink-800)",
+                        border: `1px solid ${compound ? "var(--blue-border)" : isEmoji ? "var(--violet-border)" : "var(--slate-border)"}`,
+                      }}
+                    >
+                      {tok}
                     </span>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", fontSize: 12.5, color: "var(--ink-600)" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <span style={{ width: 10, height: 10, borderRadius: 3, background: "var(--blue-bg)", border: "1.5px solid var(--blue-border)", display: "inline-block" }} />
+                  Từ ghép ({compoundCount})
+                </span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <span style={{ width: 10, height: 10, borderRadius: 3, background: "#ffffff", border: "1.5px solid var(--slate-border)", display: "inline-block" }} />
+                  Đơn vị từ / dấu ({sc.tokens.length - compoundCount})
+                </span>
+              </div>
             </div>
-            <div style={{ marginTop: "auto", fontSize: 13.5, color: "var(--violet-700)", fontWeight: 600 }}>
-              Chia đều cho T = {activeTemp.toFixed(3).replace(".", ",")} (bảo toàn thứ tự).
+
+            <div style={{ padding: "10px 12px", borderRadius: 10, background: "#ffffff", border: "1px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 13 }}>
+                <span style={{ fontWeight: 700, color: "var(--ink-700)" }}>Độ dài chuỗi</span>
+                <span className="mono" style={{ fontWeight: 800, color: "var(--blue-700)" }}>{sc.tokens.length} / 256 token</span>
+              </div>
+              <div style={{ height: 8, borderRadius: 99, background: "#e2e8f0", overflow: "hidden" }}>
+                <div style={{ width: `${(sc.tokens.length / 256) * 100}%`, height: "100%", borderRadius: 99, background: "var(--blue-brand)" }} />
+              </div>
+              <div style={{ fontSize: 12.5, color: "var(--ink-600)", lineHeight: 1.35 }}>
+                Nằm gọn trong giới hạn nội dung L = 254 (+ &lt;s&gt;, &lt;/s&gt;); cắt nguyên đơn vị từ.
+              </div>
             </div>
           </div>
 
-          <div style={{ display: "grid", placeItems: "center", fontSize: 24, fontWeight: 800, color: "var(--amber-500)" }}>→</div>
+          <div className={connClass(2)} style={{ display: "grid", placeItems: "center", fontSize: 22, fontWeight: 800, color: "var(--violet-500)" }} aria-hidden="true">→</div>
 
-          {/* Stage 4: Softmax Probabilities with 50% Boundary */}
-          <div style={{ padding: "18px 18px", borderRadius: 15, background: "#ffffff", border: "1.8px solid var(--blue-border)", display: "flex", flexDirection: "column", gap: 10 }}>
-            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)" }}>4. SOFTMAX &amp; BIÊN 50%</span>
-            <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 12, paddingTop: 18, flex: 1, justifyContent: "center" }}>
-              <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: 14, bottom: 2, borderLeft: "2.5px dashed #d97706", zIndex: 2 }}>
-                <span style={{ position: "absolute", top: -20, left: -28, fontSize: 12.5, fontWeight: 800, color: "#b45309", background: "#fffbeb", padding: "1px 6px", borderRadius: 4, whiteSpace: "nowrap" }}>
+          {/* Stage 3: Illustrative Logits z -> z/T with Signed Compression Bars */}
+          <div className={stageClass(3)} style={{ padding: "16px 15px", borderRadius: 15, background: "var(--violet-bg)", border: "1.5px solid var(--violet-border)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 10 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                <span className="mono" style={{ fontSize: 12.5, fontWeight: 800, color: "var(--violet-700)" }}>3. LOGIT z → z / T</span>
+                <span className="mono" style={{ fontSize: 12, fontWeight: 700, color: "var(--violet-700)" }}>T = {activeTemp.toFixed(3).replace(".", ",")}</span>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {LABELS.map((l, i) => {
+                  const rawZ = sc.logits[i];
+                  const scaledZ = rawZ / activeTemp;
+                  const rawPct = Math.min(50, (Math.abs(rawZ) / maxAbsLogit) * 50);
+                  const scaledPct = Math.min(50, (Math.abs(scaledZ) / maxAbsLogit) * 50);
+                  const rawLeft = rawZ >= 0 ? 50 : 50 - rawPct;
+                  const scaledLeft = scaledZ >= 0 ? 50 : 50 - scaledPct;
+                  return (
+                    <div key={l} style={{ padding: "8px 10px", borderRadius: 9, background: "#ffffff", border: "1px solid var(--violet-border)", display: "flex", flexDirection: "column", gap: 5 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                        <span className="mono" style={{ fontSize: 12.5, fontWeight: 700, color: "var(--ink-700)" }}>{l}</span>
+                        <span className="mono" style={{ fontSize: 14, fontWeight: 800, color: barColors[i] }}>
+                          {fmtSigned(rawZ)} → {fmtSigned(scaledZ)}
+                        </span>
+                      </div>
+                      {/* Signed mini visual bar: ghost raw z vs solid scaled z/T */}
+                      <div style={{ position: "relative", height: 10, borderRadius: 99, background: "#f1f5f9", overflow: "hidden" }}>
+                        <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1.5, background: "#94a3b8", zIndex: 3 }} />
+                        <div
+                          style={{
+                            position: "absolute",
+                            left: `${rawLeft}%`,
+                            width: `${rawPct}%`,
+                            top: 1,
+                            bottom: 1,
+                            borderRadius: 99,
+                            background: barColors[i],
+                            opacity: 0.22,
+                          }}
+                        />
+                        <div
+                          style={{
+                            position: "absolute",
+                            left: `${scaledLeft}%`,
+                            width: `${scaledPct}%`,
+                            top: 2,
+                            bottom: 2,
+                            borderRadius: 99,
+                            background: barColors[i],
+                            transition: "left 240ms var(--ease-out), width 240ms var(--ease-out)",
+                            zIndex: 2,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div style={{ padding: "9px 11px", borderRadius: 10, background: "#ffffff", border: "1px solid var(--violet-border)", display: "flex", flexDirection: "column", gap: 3 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5 }}>
+                <span style={{ fontWeight: 700, color: "var(--violet-700)" }}>Chênh đỉnh z₁ − z₂</span>
+                <span className="mono" style={{ fontWeight: 800, color: "var(--ink-900)" }}>
+                  {rawMargin.toFixed(2).replace(".", ",")} → {scaledMargin.toFixed(2).replace(".", ",")}
+                </span>
+              </div>
+              <div style={{ fontSize: 12.5, color: "var(--ink-600)", lineHeight: 1.32 }}>
+                T &gt; 1 nén đơn điệu về 0; giữ nguyên thứ tự 4 lớp.
+              </div>
+            </div>
+          </div>
+
+          <div className={connClass(3)} style={{ display: "grid", placeItems: "center", fontSize: 22, fontWeight: 800, color: "var(--amber-500)" }} aria-hidden="true">→</div>
+
+          {/* Stage 4: Softmax Probabilities with 50% Boundary + p_NO vs q Split Bar */}
+          <div className={stageClass(4)} style={{ padding: "16px 17px", borderRadius: 15, background: "#ffffff", border: "1.8px solid var(--blue-border)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12 }}>
+            <span className="mono" style={{ fontSize: 12.5, fontWeight: 800, color: "var(--blue-700)" }}>4. SOFTMAX &amp; BIÊN 50%</span>
+            <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 13, paddingTop: 22, flex: 1, justifyContent: "center" }}>
+              <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: 18, bottom: 2, borderLeft: "2.5px dashed #d97706", zIndex: 2 }}>
+                <span style={{ position: "absolute", top: -21, left: -30, fontSize: 12, fontWeight: 800, color: "#b45309", background: "#fffbeb", border: "1px solid var(--amber-border)", padding: "1px 6px", borderRadius: 5, whiteSpace: "nowrap" }}>
                   Biên 50%
                 </span>
               </div>
@@ -756,35 +1046,100 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
                 return (
                   <div key={l}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 4 }}>
-                      <span style={{ fontSize: 15.5, fontWeight: isTop ? 800 : 500, color: isTop ? "var(--ink-950)" : "var(--ink-700)" }}>{labelNamesVi[l]}</span>
+                      <span style={{ fontSize: 15, fontWeight: isTop ? 800 : 500, color: isTop ? "var(--ink-950)" : "var(--ink-700)" }}>
+                        {labelNamesVi[l]}
+                      </span>
                       <span className="num-display" style={{ fontSize: 18.5, color: barColors[i] }}>{fmtVi(p)}</span>
                     </div>
                     <div style={{ height: 15, borderRadius: 99, background: "#eef2f7", overflow: "hidden" }}>
-                      <div style={{ width: `${Math.max(2, p * 100)}%`, height: "100%", borderRadius: 99, background: barColors[i], transition: "width 240ms var(--ease-out)" }} />
+                      <div style={{ width: `${p * 100}%`, height: "100%", borderRadius: 99, background: barColors[i], transition: "width 260ms var(--ease-out)" }} />
                     </div>
                   </div>
                 );
               })}
             </div>
+
+            {/* Compact p_NO vs q = 1 - p_NO Split Readout */}
+            <div style={{ padding: "10px 12px", borderRadius: 10, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 13 }}>
+                <span className="mono" style={{ fontWeight: 800, color: "var(--emerald-700)" }}>p_NO = {fmtVi(res.probs[0])}</span>
+                <span className="mono" style={{ fontWeight: 800, color: res.q > 0.5 ? "var(--amber-700)" : "var(--ink-600)" }}>q = {fmtVi(res.q)}</span>
+              </div>
+              <div style={{ position: "relative", height: 11, borderRadius: 99, overflow: "hidden", display: "flex", background: "#e2e8f0" }}>
+                <div style={{ width: `${res.probs[0] * 100}%`, background: "#0a8465", transition: "width 260ms var(--ease-out)" }} />
+                <div style={{ width: `${res.q * 100}%`, background: res.q > 0.5 ? "#d97706" : "#94a3b8", transition: "width 260ms var(--ease-out)" }} />
+                <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 2, background: "#ffffff" }} />
+              </div>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: res.q > 0.5 ? "var(--amber-700)" : "var(--emerald-700)", textAlign: "center" }}>
+                {res.q > 0.5 ? "q = 1 − p_NO vượt ngưỡng 50%" : "p_NO ≥ 50% (chưa vượt ngưỡng nghi ngờ)"}
+              </div>
+            </div>
           </div>
 
-          <div style={{ display: "grid", placeItems: "center", fontSize: 24, fontWeight: 800, color: "var(--emerald-600)" }}>→</div>
+          <div className={connClass(4)} style={{ display: "grid", placeItems: "center", fontSize: 22, fontWeight: 800, color: "var(--emerald-600)" }} aria-hidden="true">→</div>
 
-          {/* Stage 5: Routing Decision State */}
-          <div style={{ padding: "18px 16px", borderRadius: 15, background: stateMeta.bg, border: `2px solid ${stateMeta.border}`, display: "flex", flexDirection: "column", gap: 12 }}>
-            <span className="mono" style={{ fontSize: 13, fontWeight: 800, color: stateMeta.color }}>5. ĐỊNH TUYẾN</span>
-            <div>
-              <div className="mono" style={{ fontSize: 18, fontWeight: 800, color: stateMeta.color }}>{stateMeta.text}</div>
-              <div style={{ fontSize: 17.5, fontWeight: 700, color: "var(--ink-950)", marginTop: 4 }}>{stateMeta.vi}</div>
+          {/* Stage 5: Routing Decision State + Side-by-Side T Shift Card */}
+          <div
+            className={`${stageClass(5)}${!staticMode && step === 2 ? " focus-pulse" : ""}`}
+            style={{
+              padding: "16px 15px",
+              borderRadius: 15,
+              background: stateMeta.bg,
+              border: `2px solid ${stateMeta.border}`,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: 10,
+            }}
+          >
+            <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+              <span className="mono" style={{ fontSize: 12.5, fontWeight: 800, color: stateMeta.color }}>5. ĐỊNH TUYẾN routing_v1</span>
+              <div>
+                <div className="mono" style={{ fontSize: 18, fontWeight: 800, color: stateMeta.color }}>{stateMeta.text}</div>
+                <div style={{ fontSize: 16.5, fontWeight: 700, color: "var(--ink-950)", marginTop: 3 }}>{stateMeta.vi}</div>
+              </div>
+              <div style={{ padding: "9px 11px", borderRadius: 10, background: "#ffffff", border: `1px solid ${stateMeta.border}`, fontSize: 15, fontWeight: 700, color: "var(--ink-900)" }}>
+                → {stateMeta.bucket}
+              </div>
+              <div style={{ fontSize: 13, color: "var(--ink-700)", lineHeight: 1.38 }}>
+                {sc.ruleNote}
+              </div>
             </div>
-            <div style={{ padding: "10px 12px", borderRadius: 10, background: "#ffffff", border: `1px solid ${stateMeta.border}`, fontSize: 15.5, fontWeight: 700, color: "var(--ink-900)" }}>
-              → {stateMeta.bucket}
-            </div>
-            {step === 2 && (
-              <div style={{ marginTop: "auto", padding: "10px 12px", borderRadius: 10, background: "rgba(255,255,255,0.85)", fontSize: 14, color: "var(--ink-800)", lineHeight: 1.42 }}>
-                <strong>Dịch chuyển theo T:</strong><br />
-                T = 1,000: p_NO {fmtVi(rawCmp.probs[0])} → NO_SPAM_TOP<br />
-                T = 1,212: p_NO {fmtVi(calCmp.probs[0])} → MIXED_EVIDENCE
+
+            {step === 2 ? (
+              <div style={{ padding: "10px 11px", borderRadius: 11, background: "#ffffff", border: "1.5px solid var(--amber-border)", display: "flex", flexDirection: "column", gap: 7 }}>
+                <div style={{ fontSize: 12, fontWeight: 800, color: "var(--amber-700)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  Dịch chuyển tại biên 50%
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+                  <div style={{ padding: "7px 8px", borderRadius: 8, background: "var(--emerald-bg)", border: "1px solid var(--emerald-border)" }}>
+                    <div className="mono" style={{ fontSize: 11.5, fontWeight: 700, color: "var(--emerald-700)" }}>T = 1,000 (p_NO)</div>
+                    <div className="num-display" style={{ fontSize: 20, color: "var(--emerald-700)", marginTop: 3 }}>{fmtVi(rawCmp.probs[0])}</div>
+                    <div className="mono" style={{ fontSize: 10.5, fontWeight: 800, color: "var(--emerald-700)", marginTop: 3, whiteSpace: "nowrap" }}>NO_SPAM_TOP</div>
+                  </div>
+                  <div style={{ padding: "7px 8px", borderRadius: 8, background: "var(--amber-bg)", border: "1px solid var(--amber-border)" }}>
+                    <div className="mono" style={{ fontSize: 11.5, fontWeight: 700, color: "var(--amber-700)" }}>T = 1,212 (p_NO)</div>
+                    <div className="num-display" style={{ fontSize: 20, color: "var(--amber-700)", marginTop: 3 }}>{fmtVi(calCmp.probs[0])}</div>
+                    <div className="mono" style={{ fontSize: 10.5, fontWeight: 800, color: "var(--amber-700)", marginTop: 3, whiteSpace: "nowrap" }}>MIXED_EVIDENCE</div>
+                  </div>
+                </div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-700)", textAlign: "center" }}>
+                  argmax NO-SPAM bất biến qua mọi T &gt; 0
+                </div>
+              </div>
+            ) : (
+              <div style={{ padding: "10px 11px", borderRadius: 11, background: "rgba(255,255,255,0.9)", border: `1px solid ${stateMeta.border}`, display: "flex", flexDirection: "column", gap: 4 }}>
+                <div style={{ fontSize: 12, fontWeight: 800, color: stateMeta.color, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  Ổn định khi hiệu chỉnh T
+                </div>
+                <div className="mono" style={{ fontSize: 13, fontWeight: 700, color: "var(--ink-900)" }}>
+                  {step === 0
+                    ? `p_NO: ${fmtVi(rawCmp.probs[0])} → ${fmtVi(calCmp.probs[0])}`
+                    : `p_S2: ${fmtVi(rawCmp.probs[2])} → ${fmtVi(calCmp.probs[2])}`}
+                </div>
+                <div style={{ fontSize: 12.5, color: "var(--ink-600)", lineHeight: 1.32 }}>
+                  Giảm quá tự tin nhưng giữ nguyên trạng thái định tuyến.
+                </div>
               </div>
             )}
           </div>
@@ -793,14 +1148,14 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
 
       {/* Bottom Explanation & (in staticMode) Compact Reference for Scenarios 1 & 2 */}
       <div style={{ display: "grid", gridTemplateColumns: staticMode ? "1.35fr 0.65fr" : "1fr", gap: 16 }}>
-        <div className="callout-strip callout-strip--amber" style={{ fontSize: 17.5 }}>
+        <div className="callout-strip callout-strip--amber" style={{ fontSize: 17 }}>
           <strong>Cơ chế minh họa:</strong> {explainText}
         </div>
         {staticMode && (
-          <div style={{ padding: "12px 16px", borderRadius: 12, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", fontSize: 15, color: "var(--ink-800)", lineHeight: 1.45 }}>
+          <div style={{ padding: "11px 16px", borderRadius: 12, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", fontSize: 14.5, color: "var(--ink-800)", lineHeight: 1.45 }}>
             <strong>Hai nhánh minh họa khác (T = 1,212):</strong><br />
-            • Nhận xét thật → p_NO 85,41% (<code>product</code>)<br />
-            • Khen giao hàng → p_S2 79,86% (<code>service</code>, tách riêng)
+            • Nhận xét thật → p_NO {fmtVi(staticSc0Cal.probs[0])} (<code>product</code>)<br />
+            • Khen giao hàng → p_S2 {fmtVi(staticSc1Cal.probs[2])} (<code>service</code>, tách riêng)
           </div>
         )}
       </div>
@@ -825,7 +1180,7 @@ export function Slide10GuardTestResults({ step }: { step: number }) {
     { id: "M4-V", label: "ViSoBERT mạng xã hội (M4-V)", color: "#7590be", bold: false },
     { id: "M2w", label: "SVM TF-IDF cân bằng lớp (M2w)", color: "var(--emerald-600)", bold: true },
     { id: "R1", label: "Tái lập công thức bài báo gốc (R1)", color: "var(--amber-600)", bold: false },
-    { id: "M3", label: "LightGBM 18 đặc trưng thủ công (M3)", color: "#94a3b8", bold: false },
+    { id: "M3", label: "LightGBM 12 đặc trưng thủ công (M3)", color: "#94a3b8", bold: false },
     { id: "M0", label: "Luôn đoán Bình thường (M0)", color: "#cbd5e1", bold: false },
   ];
 
@@ -1003,7 +1358,7 @@ export function Slide11ContextFinding({ step }: { step: number }) {
       <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.18fr 0.82fr", gap: 36, height: "100%", alignItems: "stretch" }}>
         {/* Left: Crystal-clear 4-Row Bootstrap Forest Plot with explicit reading guide (VT-02) */}
         <div className="stage-canvas" style={{ padding: "24px 26px", justifyContent: "space-between", background: "#ffffff" }}>
-          <p className="editorial-kicker">BỐN ĐỐI CHỨNG ĐỘC LẬP TRÊN TẬP HUẤN LUYỆN (2 HẠT GIỐNG KHÔNG THIÊN LỆCH &#123;13, 2026&#125;)</p>
+          <p className="editorial-kicker">BỐN SO SÁNH ĐỐI CHỨNG TRÊN TẬP HUẤN LUYỆN (CÙNG MẪU TRAIN, 2 HẠT GIỐNG &#123;13, 2026&#125;)</p>
           <ForestPlot
             items={[
               {

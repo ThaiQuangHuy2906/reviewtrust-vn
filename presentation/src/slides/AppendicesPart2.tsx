@@ -11,6 +11,7 @@ import {
   softmaxWithTemp,
   type MatchStatus,
 } from "../lib/math";
+import { partitionRobustnessEntries } from "../lib/robustness";
 
 /* =========================================================================
    APPENDIX I: Row CV vs Product-Group CV (D-23)
@@ -509,19 +510,21 @@ export function AppendixN() {
    APPENDIX O: E06 Error Slices & Full 4×4 Robustness Table
    ========================================================================= */
 export function AppendixO() {
-  const rob = EV.reviewguard.robustness;
+  const { macroF1Rows, noSpamRecallRows } = partitionRobustnessEntries(EV.reviewguard.robustness);
   const e06 = EV.errorAnalysisE06;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1 }}>
-      <div className="card">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <span className="pill pill-rose">BẢNG ĐẦY ĐỦ ĐỘ VỮNG NHIỄU E05 (4 PHÉP NHIỄU × 4 MÔ HÌNH, Δ MACRO-F1 TRÊN TEST n=3.963)</span>
+    <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
+      <div className="card" style={{ padding: "16px 20px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span className="pill pill-rose">ĐỘ VỮNG NHIỄU E05: TÁCH RÕ HAI THƯỚC ĐO &amp; HAI TẬP MẪU (4 MÔ HÌNH)</span>
+          <span className="mono" style={{ fontSize: 13, color: "var(--ink-600)" }}>Không gộp Macro-F1 (3.963) với NO-SPAM Recall (2.911)</span>
         </div>
-        <table className="vt-table" style={{ fontSize: 15 }}>
+        <table className="vt-table" style={{ fontSize: 14.2 }}>
           <thead>
             <tr>
               <th>Phép nhiễu có kiểm soát</th>
+              <th>Độ đo &amp; Tập mẫu</th>
               <th className="num">M4 (PhoBERT)</th>
               <th className="num">M5 (ContextTrust)</th>
               <th className="num">M4-B (BamiBERT)</th>
@@ -529,15 +532,33 @@ export function AppendixO() {
             </tr>
           </thead>
           <tbody>
-            {rob.map((r) => (
+            {macroF1Rows.map((r) => (
               <tr key={r.perturbation} className={r.perturbation === "no_diacritics" ? "row-highlight" : ""}>
                 <td><strong>{r.labelVi}</strong></td>
+                <td><span className="pill pill-blue" style={{ fontSize: 12, padding: "2px 8px" }}>Δ Macro-F1 (n=3.963)</span></td>
                 {(["M4", "M5", "M4-B", "M4-V"] as const).map((m) => {
                   const rec = r.models[m];
                   return (
                     <td key={m} className="num">
                       {fmtPct(rec.perturbed)}{" "}
                       <span style={{ color: rec.delta <= -0.1 ? "var(--rose-700)" : "var(--ink-600)", fontWeight: 700 }}>
+                        ({fmtPp(rec.delta)})
+                      </span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+            {noSpamRecallRows.map((r) => (
+              <tr key={r.perturbation} style={{ background: "#fffbeb" }}>
+                <td><strong>{r.labelVi}</strong></td>
+                <td><span className="pill pill-amber" style={{ fontSize: 12, padding: "2px 8px" }}>Δ NO-SPAM Recall (n=2.911)</span></td>
+                {(["M4", "M5", "M4-B", "M4-V"] as const).map((m) => {
+                  const rec = r.models[m];
+                  return (
+                    <td key={m} className="num">
+                      {fmtPct(rec.perturbed)}{" "}
+                      <span style={{ color: "var(--amber-700)", fontWeight: 700 }}>
                         ({fmtPp(rec.delta)})
                       </span>
                     </td>
@@ -589,14 +610,14 @@ export function AppendixP() {
           </ul>
         </div>
         <div className="card-subtle" style={{ padding: 12, fontSize: 14.5 }}>
-          <strong>Khác biệt Thực nghiệm vs Vận hành:</strong> Hệ thống triển khai chạy cố định <strong>M4 + I2 (seed 42)</strong> với MatchGate <code>display_only</code>; không phục vụ M5 hay M4-V/M4-B trong bundle sản xuất.
+          <strong>Phân biệt phiên bản triển khai:</strong> Bản Azure công khai hiện là <strong>release-2</strong> (<code>{rel.bundleId}</code>, <code>c506451</code>, cố định <strong>M4 + I2</strong>, MatchGate <code>display_only</code>). Giao diện Web App v2 và <code>?include_trace=1</code> trên nhánh hiện tại đang ở trạng thái kiểm chứng local, chưa build container triển khai mới lên Azure.
         </div>
       </div>
 
-      <div className="col-6 card card-accent-emerald" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="col-6 card card-accent-emerald" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <div>
-          <span className="pill pill-emerald" style={{ marginBottom: 10 }}>KẾT QUẢ KIỂM TẢI THỰC ĐO R05 (AZURE CONTAINER APPS, 2 vCPU / 4 GiB)</span>
-          <table className="vt-table" style={{ fontSize: 15 }}>
+          <span className="pill pill-emerald" style={{ marginBottom: 8 }}>KIỂM TẢI LỊCH SỬ R05 ({sp.referenceRelease}, AZURE 2 vCPU / 4 GiB, 5 PHÚT)</span>
+          <table className="vt-table" style={{ fontSize: 14.5 }}>
             <thead>
               <tr>
                 <th>Hạng mục kiểm đo ({sp.referenceRelease})</th>
@@ -646,8 +667,8 @@ export function AppendixP() {
           </table>
         </div>
 
-        <div className="card-subtle" style={{ padding: 12, fontSize: 14.5 }}>
-          <strong>Ổn định phiên 5 phút ({sp.concurrentUsers} người dùng đồng thời):</strong> {sp.totalRequests} yêu cầu → <strong className="mono">{sp.http200}</strong> HTTP 200, <strong className="mono">{sp.http429}</strong> HTTP 429, <strong className="mono">{sp.http5xx}</strong> lỗi 5xx. URL công khai: <span className="mono" style={{ fontSize: 13 }}>{EV.project.publicUrl}</span>
+        <div className="card-subtle" style={{ padding: 12, fontSize: 14 }}>
+          <strong>Phạm vi đo ({sp.referenceRelease}, 5 phút, {sp.concurrentUsers} người dùng đồng thời):</strong> {sp.totalRequests} yêu cầu → <strong className="mono">{sp.http200}</strong> HTTP 200, <strong className="mono">{sp.http429}</strong> HTTP 429 (rate-limit), <strong className="mono">{sp.http5xx}</strong> lỗi 5xx/timeout. Bản công khai <strong>release-2</strong> (<code>{rel.bundleId}</code>) đã tái kiểm tải sạch 5 phút riêng (PR #181) trước khi mở public tại <span className="mono" style={{ fontSize: 12.5 }}>{EV.project.publicUrl}</span>; số đo không đại diện trực tiếp cho source v2 chưa triển khai.
         </div>
       </div>
     </div>

@@ -138,10 +138,10 @@ export const MAIN_SLIDES: readonly SlideMeta[] = [
     durationSec: 60,
     stepLabels: ["Chỉ đọc đánh giá (M4)", "Kết hợp ngữ cảnh (M5)"],
     objective: "Trình bày chính xác kiến trúc toán học và kích thước tensor của M4 và M5, tách biệt hoàn toàn với ví dụ minh họa.",
-    takeaway: "M4 dùng Masked Mean Pooling trên 256 token (135,2M tham số); M5 nối nhánh mô tả đóng băng qua chú ý ra vector 1.057 chiều.",
-    evidenceRef: "ML_SPEC §6.1–§6.3; src/reviewtrust/models/neural.py",
+    takeaway: "M4 dùng Masked Mean Pooling trên 256 token (135,2M tham số); M5 khởi tạo lại nhánh đánh giá từ pretrained và nối nhánh mô tả (encoder đóng băng cache 1.637 mô tả / 3.402 cửa sổ + tầng chiếu huấn luyện) qua chú ý ra vector 1.057 chiều.",
+    evidenceRef: "ML_SPEC §6.1–§6.3; src/reviewtrust/models/neural.py; description_cache.json",
     speakerNotes:
-      "Slide này tập trung hoàn toàn vào kiến trúc toán học của hai mô hình trọng tâm và tách riêng ví dụ tính toán sang Slide 09. Ở bước 1 là mô hình chỉ đọc nội dung đánh giá (M4): câu đánh giá sau chuẩn hóa và tách từ (tối đa 256 token) đi qua PhoBERT-base ra chuỗi vector 768 chiều. Thay vì chỉ lấy token đầu câu, nhóm dùng Masked Mean Pooling tính trung bình mọi token nội dung, sau đó chiếu qua tầng tuyến tính 768 sang 256 kèm LayerNorm, GELU, Dropout 0,2 rồi dự đoán 4 logit. Sang bước 2 là mô hình kết hợp ngữ cảnh sản phẩm (M5): mô tả sản phẩm được cắt thành tối đa 4 cửa sổ 254 token và mã hóa sẵn bằng một bản PhoBERT đóng băng để tiết kiệm chi phí. Vector đánh giá dùng cơ chế chú ý tích vô hướng có chuẩn hóa (chia căn 256) để chọn phần mô tả liên quan nhất, rồi ghép 6 khối tương tác cùng danh mục (32 chiều) và tỷ lệ chép 5-gram (1 chiều) thành vector 1.057 chiều vào đầu phân loại.",
+      "Slide này tập trung hoàn toàn vào kiến trúc toán học của hai mô hình trọng tâm và tách riêng ví dụ tính toán sang Slide 09. Ở bước 1 là mô hình chỉ đọc nội dung đánh giá (M4): câu đánh giá sau chuẩn hóa và tách từ (tối đa 256 token) đi qua PhoBERT-base ra chuỗi vector 768 chiều. Thay vì chỉ lấy token đầu câu, nhóm dùng Masked Mean Pooling tính trung bình mọi token nội dung, sau đó chiếu qua tầng tuyến tính 768 sang 256 kèm LayerNorm, GELU, Dropout 0,2 rồi dự đoán 4 logit. Sang bước 2 là mô hình kết hợp ngữ cảnh sản phẩm (M5): nhánh đánh giá có cùng thiết kế với M4 nhưng được khởi tạo mới từ PhoBERT pretrained và fine-tune riêng trong M5 (không kế thừa trọng số M4 đã huấn luyện để tránh rò rỉ fold). Với nhánh mô tả, bộ mã hóa PhoBERT pretrained được đóng băng để mã hóa và cache sẵn 1.637 mô tả riêng biệt thành 3.402 cửa sổ (tối đa K = 4 cửa sổ 254 token), sau đó đi qua tầng chiếu mô tả có huấn luyện 768 sang 256 (LayerNorm, GELU, Dropout 0,2) tạo các vector d_j. Cơ chế chú ý theo đánh giá tính a_j = softmax_j(r ⋅ d_j / căn 256) trên các cửa sổ hợp lệ (che đệm bằng âm vô cực) để tổng hợp d = tổng a_j d_j, rồi ghép 6 khối tương tác cùng danh mục (32 chiều) và tỷ lệ chép 5-gram (1 chiều) thành vector 1.057 chiều vào đầu phân loại.",
   },
   {
     id: "s09",
@@ -180,12 +180,12 @@ export const MAIN_SLIDES: readonly SlideMeta[] = [
     badge: "11",
     variant: "main",
     title: "Ngữ cảnh có giúp trên sản phẩm mới?",
-    subtitle: "Kiểm chứng trung thực câu hỏi nghiên cứu trung tâm bằng ba bằng chứng đối chứng độc lập",
+    subtitle: "Kiểm chứng trung thực câu hỏi nghiên cứu trung tâm bằng các phép đối chứng đăng ký trước trên Train",
     eyebrow: "KIỂM CHỨNG NGỮ CẢNH (RQ1)",
     speaker: "Huy",
     durationSec: 60,
-    stepLabels: ["Ba bằng chứng đối chứng", "Lý do chọn M4"],
-    objective: "Trả lời dứt khoát và trung thực câu hỏi nghiên cứu 1 bằng đủ 3 trụ chứng cứ (chia dòng, chia nhóm sản phẩm, xáo trộn mô tả).",
+    stepLabels: ["Các đối chứng trên Train", "Lý do chọn M4"],
+    objective: "Trả lời dứt khoát và trung thực câu hỏi nghiên cứu 1 bằng đủ các phép đối chứng đăng ký trước (chia dòng, chia nhóm sản phẩm, xáo trộn mô tả và tráo ngữ cảnh).",
     takeaway: "Trên sản phẩm chưa từng thấy, M5 chỉ chênh +0,30 pp (95% CI chứa 0, p = 0,673): chưa đủ bằng chứng cải thiện tổng quát hóa, nên nhóm giữ M4 triển khai.",
     evidenceRef: "rq1_cv.json; m4_group_cv.json; context_probe.json",
     speakerNotes:
@@ -205,7 +205,7 @@ export const MAIN_SLIDES: readonly SlideMeta[] = [
     takeaway: "Temperature Scaling giảm ECE cấp tập kiểm tra 68,7% mà giữ nguyên argmax; mất dấu (−32,31 pp) và các yếu tố quan sát trên Live 2026 là giới hạn trọng tâm.",
     evidenceRef: "calibration.json; e03_guard_test.json (E05, RQ3c)",
     speakerNotes:
-      "Ở bước 1, Temperature Scaling (T = 1,212 khớp trên Dev) giúp giảm ECE-15 trên tập Test 68,7% (từ 0,0356 xuống 0,0112) và giảm NLL trong khi giữ nguyên argmax và Macro-F1. Lưu ý đây là chất lượng hiệu chỉnh ở cấp tập dữ liệu, không bảo đảm độ chính xác của từng dự đoán đơn lẻ. Sang bước 2, kiểm định 4 phép nhiễu bảo toàn nhãn cho thấy bỏ dấu hoàn toàn làm M4 giảm mạnh nhất (−32,31 pp; ViSoBERT −22,11 pp), còn teencode và lỗi dấu câu ảnh hưởng khoảng 1 pp. Về kiểm tra mô tả trên mẫu Tiki 2026 (178 dòng, Macro-F1 37,63%), nhóm trình bày cả 4 mốc dữ liệu khác nhau (Test 77,18%, Anchor nhãn corpus 76,45%, Anchor nhãn nhóm 56,69%, Live 37,63%): các chênh lệch −19,76 pp và −19,06 pp là khác biệt mô tả giữa các tập dữ liệu khác nhau, không phải phân rã nhân quả. Các yếu tố đi kèm quan sát được gồm lệch tiêu chuẩn gán nhãn trên Anchor, tỷ lệ câu ≤ 5 từ cao trên Live (67/178 dòng, 35/49 lỗi NO-SPAM → SPAM-3), vắng SPAM-1 (support = 0), chỉ một sàn Tiki và κ nội bộ thấp (0,236).",
+      "Ở bước 1, Temperature Scaling (T = 1,212 khớp trên Dev) giúp giảm ECE-15 trên tập Test 68,7% (từ 0,0356 xuống 0,0112) và giảm NLL trong khi giữ nguyên argmax và Macro-F1. Lưu ý đây là chất lượng hiệu chỉnh ở cấp tập dữ liệu, không bảo đảm độ chính xác của từng dự đoán đơn lẻ. Sang bước 2, kiểm định độ vững tách rõ hai thước đo và hai tập mẫu: (a) 3 phép nhiễu đo bằng Δ Macro-F1 trên đủ 3.963 mẫu Test cho thấy bỏ dấu hoàn toàn làm M4 giảm mạnh nhất (−32,31 pp; ViSoBERT −22,11 pp), còn dấu câu (−1,24 pp) và teencode (−0,98 pp) ảnh hưởng nhẹ; (b) phép kéo dài ký tự cảm xúc được đo riêng bằng Δ NO-SPAM Recall trên 2.911 mẫu gold NO-SPAM (−0,17 pp, từ 96,05% xuống 95,88%) vì chỉ bảo toàn nhãn trên nhóm đánh giá bình thường. Về kiểm tra mô tả trên mẫu Tiki 2026 (178 dòng, Macro-F1 37,63%), nhóm trình bày cả 4 mốc dữ liệu khác nhau (Test 77,18%, Anchor nhãn corpus 76,45%, Anchor nhãn nhóm 56,69%, Live 37,63%): các chênh lệch −19,76 pp và −19,06 pp là khác biệt mô tả giữa các tập dữ liệu khác nhau, không phải phân rã nhân quả. Các yếu tố đi kèm quan sát được gồm lệch tiêu chuẩn gán nhãn trên Anchor, tỷ lệ câu ≤ 5 từ cao trên Live (67/178 dòng, 35/49 lỗi NO-SPAM → SPAM-3), vắng SPAM-1 (support = 0), chỉ một sàn Tiki và κ nội bộ thấp (0,236).",
   },
   {
     id: "s13",
@@ -260,16 +260,16 @@ export const MAIN_SLIDES: readonly SlideMeta[] = [
     badge: "16",
     variant: "main",
     title: "Hệ thống thực tế, giới hạn và kết luận",
-    subtitle: "Triển khai tinh gọn đạt 100% ngân sách hiệu năng trên 2 vCPU, nêu thẳng giới hạn và sẵn sàng demo",
+    subtitle: "Đối chiếu kiến trúc vận hành trên Azure (release-2), kiểm tải 5 phút (release-1/2), nâng cấp local và giới hạn",
     eyebrow: "TRIỂN KHAI VÀ KẾT LUẬN",
     speaker: "Huy & Minh",
     durationSec: 60,
     stepLabels: ["Triển khai & Demo", "Đóng góp & Kết luận"],
-    objective: "Kết nối bằng chứng khoa học với sản phẩm web vận hành thực tế, chuyển mượt sang Demo trực tiếp và khép lại bằng tuyên bố trung thực.",
-    takeaway: "VietTrust chứng minh hiệu quả định lượng trên sản phẩm vận hành thật (2 vCPU, 0 lỗi) cùng cam kết trung thực về giới hạn.",
-    evidenceRef: "r04_azure_deployment.json; r05_load_test.json; W01",
+    objective: "Kết nối bằng chứng khoa học với sản phẩm web vận hành thực tế, phân biệt bản Azure công khai với bản nâng cấp local, và khép lại bằng tuyên bố trung thực.",
+    takeaway: "VietTrust chứng minh hiệu quả định lượng và đáp ứng 6/6 ngưỡng tải 5 phút (2 vCPU, 0 lỗi HTTP 5xx/timeout trên release-1/2) cùng cam kết trung thực về giới hạn.",
+    evidenceRef: "r04_azure_deployment.json; r05_load_test.json; release.md (release-2); W01",
     speakerNotes:
-      "Bước 1 trình bày hệ thống đã triển khai thực tế: toàn bộ giao diện tĩnh và API FastAPI đóng gói gọn trong một container không trạng thái, không có cơ sở dữ liệu, không lưu văn bản người dùng, kiểm tra toàn vẹn mã băm trọng số trước khi nhận yêu cầu. Kiểm tải thực tế 5 phút trên hạ tầng 2 vCPU, 4 GiB RAM của Azure đạt mọi ngưỡng mục tiêu: phân tích 1 đánh giá dưới 0,9 giây, báo cáo 50 đánh giá mất 6,7 giây, RAM đỉnh 2,70 GiB và 0 lỗi máy chủ. Nhóm có thể nhấn phím L để mở ngay phiên Demo trực tiếp 5 phút. Sang bước 2, khép lại bài báo cáo với ba đóng góp định lượng rõ ràng (+5,15 pp vượt cổ điển, giảm 68,7% sai số hiệu chỉnh xác suất, cắt 2/3 bằng chứng nhiễm spam) cùng cam kết trung thực về những điều chưa được xác lập: nhánh ngữ cảnh mô tả đóng băng chưa vượt mô hình chỉ đọc đánh giá trên sản phẩm mới, và hệ thống còn nhạy cảm với văn bản mất dấu cũng như bình luận siêu ngắn. Nhóm xin cảm ơn thầy đã lắng nghe và sẵn sàng trả lời câu hỏi phản biện.",
+      "Bước 1 phân biệt rõ ba trạng thái sản phẩm: bản công khai hiện chạy trên Azure Container Apps là release-2 (bundle 2377ef1b19bb, commit c506451, 2 vCPU / 4 GiB RAM, HTTPS-only, tắt import Tiki); bảng kiểm tải 5 phút hiển thị số đo R05 lưu trong nhánh này (release-1, 2 người dùng đồng thời: 102/125 HTTP 200, 23 phản hồi 429 theo quy tắc chống quá tải, 0 lỗi 5xx/timeout, p95 báo cáo 50 đánh giá 6,70 giây, RAM đỉnh 2,70 GiB), và release-2 cũng đã qua lượt kiểm tải 5 phút độc lập trước khi mở công khai; còn giao diện mới kèm Execution Trace và Playground đang chạy trên nhánh local cho buổi demo hôm nay và chưa triển khai lên Azure. Nhóm có thể nhấn phím L để mở ngay phiên Demo trực tiếp 5 phút. Sang bước 2, khép lại bài báo cáo với ba đóng góp định lượng rõ ràng (+5,15 pp vượt cổ điển, giảm 68,7% sai số hiệu chỉnh xác suất, cắt 2/3 bằng chứng nhiễm spam) cùng cam kết trung thực về những điều chưa được xác lập: nhánh ngữ cảnh dùng bộ mã hóa mô tả đóng băng chưa vượt mô hình chỉ đọc đánh giá trên sản phẩm mới, và hệ thống còn nhạy cảm với văn bản mất dấu cũng như bình luận siêu ngắn. Nhóm xin cảm ơn thầy đã lắng nghe và sẵn sàng trả lời câu hỏi phản biện.",
   },
 ];
 

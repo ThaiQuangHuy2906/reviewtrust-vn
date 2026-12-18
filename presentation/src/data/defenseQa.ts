@@ -32,7 +32,7 @@ export const DEFENSE_QA: readonly DefenseQaItem[] = [
     evidence: "rq1_cv.json (promotion_cv_inputs); D-116; e03_guard_test.json; e04_guard_stats.json (C2)",
     jumpId: "s11",
     jumpStep: 1,
-    limitation: "Kết quả chỉ kết luận cho kiến trúc M5 dùng bộ mã hóa mô tả đóng băng; nhánh fine-tune toàn bộ M5-ft nằm ngoài ngân sách học kỳ.",
+    limitation: "Kết quả chỉ kết luận cho kiến trúc M5 dùng bộ mã hóa mô tả pretrained đóng băng (kèm tầng chiếu mô tả và đầu hợp nhất được huấn luyện); nhánh fine-tune đồng thời cả hai encoder (M5-ft) nằm ngoài ngân sách học kỳ.",
   },
   {
     id: "qa-02",
@@ -218,7 +218,7 @@ export const DEFENSE_QA: readonly DefenseQaItem[] = [
     shortAnswer:
       "Trọng số M4 và I2, nhiệt độ T = 1,212031 và tiền xử lý giống hệt bản đánh giá G4 (chạy CPU fp32, parity sai lệch ≤ 2,41e-8); chỉ thay thư viện Java phục vụ tách từ đã vá lỗ hổng bảo mật (D-129) và tắt tính năng import Tiki mặc định.",
     detailedAnswer:
-      "Mọi trọng số `.safetensors` và tệp cấu hình đều đóng gói thành bundle bất biến (`2377ef1b19bb` trên release-2), xác minh SHA-256 trước khi `/readyz` trả 200. Khác biệt duy nhất được ghi nhận qua quyết định D-128 và D-129 là tách JAR phục vụ tách từ với Log4j và Guava cập nhật sau khi kiểm định khớp 100% đầu ra tách từ và điểm số trên 60 review hợp lệ, đồng thời giữ nguyên 61/61 hash đóng băng nghiên cứu. Các mô hình thực nghiệm như M5, M4-V, M4-B, R1 không có mặt trong container triển khai.",
+      "Mọi trọng số `.safetensors` và tệp cấu hình đều đóng gói thành bundle bất biến (`2377ef1b19bb` trên bản Azure công khai `release-2`, commit `c506451`), xác minh SHA-256 trước khi `/readyz` trả 200. Khác biệt duy nhất ở runtime so với đánh giá G4 được ghi nhận qua D-128 và D-129 là tách JAR phục vụ tách từ với Log4j và Guava cập nhật sau khi kiểm định khớp 100% đầu ra tách từ và điểm số trên 60 review hợp lệ, đồng thời giữ nguyên 67/67 hash đóng băng nghiên cứu. Các cải tiến giao diện Web App mới và Execution Trace (`?include_trace=1`) trên nhánh phát triển hiện chạy local để demo/kiểm chứng và chưa build container triển khai lại lên Azure. Các mô hình thực nghiệm như M5, M4-V, M4-B, R1 không có mặt trong container triển khai.",
     evidence: "SYSTEM_SPEC §2, §7; D-128, D-129; reproducibility/release.md; r05_load_test.json",
     jumpId: "aP",
     limitation: "Một số cảnh báo quét container cấp hệ điều hành (3 Critical mức nền Debian GLib, SQLite, MiniZip) được ghi nhận rủi ro kèm biện pháp kiểm soát trong Audit Ledger.",
@@ -231,7 +231,7 @@ export const DEFENSE_QA: readonly DefenseQaItem[] = [
     shortAnswer:
       "PhoBERT phụ thuộc mạnh vào bộ tách từ RDRSegmenter và từ vựng có dấu; khi mất toàn bộ dấu, từ ghép vỡ nghĩa và nhiều câu thật bị đẩy sang SPAM-3.",
     detailedAnswer:
-      "Kiểm tra E05 (3.963 review Test) cho thấy bỏ dấu kéo M4 từ 77,18% xuống 44,87% (−32,31 pp), trong khi BamiBERT giảm −27,41 pp và ViSoBERT (học trên văn bản mạng xã hội không cần tách từ) chỉ giảm −22,11 pp (đạt 51,26%, cao hơn M4 khi mất dấu). Ngược lại, teencode (−0,98 pp), dấu câu (−1,24 pp) và lặp ký tự (−0,17 pp) hầu như không làm suy giảm M4. Hướng khắc phục đã xác định: tăng cường dữ liệu bỏ dấu có kiểm soát khi huấn luyện hoặc tiền xử lý khôi phục dấu tiếng Việt.",
+      "Kiểm tra E05 tách rõ hai thước đo: trên đủ 3.963 review Test (Δ Macro-F1), bỏ dấu kéo M4 từ 77,18% xuống 44,87% (−32,31 pp), trong khi BamiBERT giảm −27,41 pp và ViSoBERT (học trên văn bản mạng xã hội không cần tách từ) chỉ giảm −22,11 pp (đạt 51,26%, cao hơn M4 khi mất dấu); còn lỗi dấu câu (−1,24 pp) và teencode (−0,98 pp) ảnh hưởng nhẹ. Riêng phép kéo dài ký tự cảm xúc được đo bằng Δ NO-SPAM Recall trên 2.911 mẫu gold NO-SPAM (−0,17 pp: 96,05% xuống 95,88%) vì chỉ bảo toàn nhãn trên đánh giá bình thường. Hướng khắc phục đã xác định: tăng cường dữ liệu bỏ dấu có kiểm soát khi huấn luyện hoặc tiền xử lý khôi phục dấu tiếng Việt.",
     evidence: "e03_guard_test.json (robustness); ML_SPEC §11; E06 report",
     jumpId: "aO",
     limitation: "Phép biến đổi E05 bỏ dấu toàn bộ 100% ký tự là kịch bản khắc nghiệt cực đại, nặng hơn tỷ lệ mất dấu từng phần ngoài thực tế.",

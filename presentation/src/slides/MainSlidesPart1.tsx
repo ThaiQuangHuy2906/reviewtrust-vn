@@ -3,90 +3,15 @@ import { MathTex } from "../components/MathTex";
 import { VIETTRUST_EVIDENCE as EV } from "../data/evidence.generated";
 
 /* ============================================================================
-   SLIDE 01: SIGNATURE OPENING HERO
-   True Sequential + Conditional Architecture Flow (Input -> Guard -> Router -> Insight/MatchGate -> Report)
+   SLIDE 01: SIGNATURE OPENING HERO (AUDIENCE-FIRST, NATURAL TOP-TO-BOTTOM FLOW)
+   Clearly shows Input -> Filtering & Separation -> Verified Evidence Report
+   without premature internal jargon (full pipeline explained on Slide 04).
    ============================================================================ */
-interface HeroStageSpec {
-  step: string;
-  id: string;
-  y: number;
-  title: string;
-  sub: string;
-  badge: string;
-  accent: string;
-  bg: string;
-  border: string;
-  stagger: string;
-}
-
 export function Slide01Hero({ onJump }: { onJump: (id: string) => void }) {
-  const stages: HeroStageSpec[] = [
-    {
-      step: "01",
-      id: "input",
-      y: 668,
-      title: "Đánh giá thô & ngữ cảnh SP",
-      sub: "1–100 bình luận tiếng Việt, tên và mô tả sản phẩm",
-      badge: "ĐẦU VÀO",
-      accent: "#d91c48",
-      bg: "#fff1f3",
-      border: "#fda4af",
-      stagger: "stagger-1",
-    },
-    {
-      step: "02",
-      id: "guard",
-      y: 516,
-      title: "ReviewGuard (M4): Lọc 4 lớp",
-      sub: "PhoBERT-base chỉ đọc đánh giá, hiệu chỉnh xác suất (T = 1,212)",
-      badge: "CỐT LÕI ML",
-      accent: "#1b4fd8",
-      bg: "#eff5ff",
-      border: "#93c5fd",
-      stagger: "stagger-2",
-    },
-    {
-      step: "03",
-      id: "router",
-      y: 364,
-      title: "Định tuyến tất định: Router",
-      sub: "Tách nhóm Sản phẩm & Dịch vụ; dừng sớm Rác / Chưa rõ ràng",
-      badge: "PHÂN NHÁNH",
-      accent: "#d97706",
-      bg: "#fffbeb",
-      border: "#fcd34d",
-      stagger: "stagger-3",
-    },
-    {
-      step: "04",
-      id: "insight",
-      y: 212,
-      title: "ReviewInsight (I2) → MatchGate",
-      sub: "Trích 30 cặp khía cạnh và gắn cờ khớp loại (nhánh SP)",
-      badge: "CÓ ĐIỀU KIỆN",
-      accent: "#6d28d9",
-      bg: "#f5f3ff",
-      border: "#c4b5fd",
-      stagger: "stagger-4",
-    },
-    {
-      step: "05",
-      id: "report",
-      y: 60,
-      title: "Tổng hợp: Báo cáo có bằng chứng",
-      sub: "Điểm mạnh / yếu (≥ 2 ý kiến + câu gốc) và mục Dịch vụ",
-      badge: "ĐẦU RA",
-      accent: "#0a8465",
-      bg: "#ecfdf6",
-      border: "#6ee7b7",
-      stagger: "stagger-5",
-    },
-  ];
-
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "0.94fr 1.06fr", gap: 36, height: "100%", alignItems: "center" }}>
-      {/* Left editorial narrative column */}
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", padding: "12px 0 8px 4px" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "0.94fr 1.06fr", gap: 38, height: "100%", alignItems: "center" }}>
+      {/* Left editorial narrative column (airy Lab 3 V5 opening composition) */}
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", padding: "10px 0 6px 4px" }}>
         {/* Institutional top badge */}
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <svg width="36" height="40" viewBox="0 0 36 40" aria-hidden="true">
@@ -111,13 +36,13 @@ export function Slide01Hero({ onJump }: { onJump: (id: string) => void }) {
         </div>
 
         {/* Center Hero Typography Block */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
           <div>
             <h1
               style={{
                 margin: 0,
                 fontFamily: "var(--font-display)",
-                fontSize: 90,
+                fontSize: 94,
                 fontWeight: 800,
                 letterSpacing: "-0.032em",
                 lineHeight: 1.0,
@@ -131,12 +56,12 @@ export function Slide01Hero({ onJump }: { onJump: (id: string) => void }) {
             </h1>
             <p
               style={{
-                margin: "18px 0 0",
+                margin: "20px 0 0",
                 fontFamily: "var(--font-display)",
-                fontSize: 33,
+                fontSize: 35,
                 fontWeight: 700,
                 color: "var(--ink-900)",
-                lineHeight: 1.26,
+                lineHeight: 1.25,
                 letterSpacing: "-0.02em",
                 maxWidth: 740,
               }}
@@ -145,63 +70,53 @@ export function Slide01Hero({ onJump }: { onJump: (id: string) => void }) {
             </p>
           </div>
 
-          <p style={{ margin: 0, fontSize: 21.5, color: "var(--ink-700)", lineHeight: 1.54, maxWidth: 720 }}>
-            Tự động <strong style={{ color: "var(--blue-700)", fontWeight: 700 }}>lọc nội dung nhiễu</strong>, định tuyến tách riêng lời khen giao hàng và{" "}
-            <strong style={{ color: "var(--violet-700)", fontWeight: 700 }}>trích xuất khía cạnh kèm câu gốc</strong>. Không chấm điểm tin cậy cảm tính.
+          <p style={{ margin: 0, fontSize: 22.5, color: "var(--ink-700)", lineHeight: 1.56, maxWidth: 720 }}>
+            Tự động <strong style={{ color: "var(--blue-700)", fontWeight: 700 }}>tách bình luận nhiễu và lời khen giao hàng</strong> khỏi trải nghiệm thật, rồi{" "}
+            <strong style={{ color: "var(--emerald-700)", fontWeight: 700 }}>tổng hợp điểm mạnh, điểm yếu gắn nguyên văn câu gốc</strong>. Không chấm điểm tin cậy cảm tính.
           </p>
 
-          {/* Explicit Input -> Output Contract Strip */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, maxWidth: 740 }}>
-            <div style={{ padding: "15px 18px", borderRadius: 14, background: "#ffffff", border: "1.5px solid var(--rose-border)", borderLeft: "5px solid var(--rose-600)" }}>
-              <div style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "0.07em", color: "var(--rose-700)" }}>ĐẦU VÀO HỆ THỐNG</div>
-              <div style={{ fontSize: 17.5, fontWeight: 600, color: "var(--ink-900)", marginTop: 5, lineHeight: 1.38 }}>
-                1–100 bình luận sản phẩm tiếng Việt (kèm tên, mô tả tùy chọn)
-              </div>
-            </div>
-            <div style={{ padding: "15px 18px", borderRadius: 14, background: "#ffffff", border: "1.5px solid var(--emerald-border)", borderLeft: "5px solid var(--emerald-600)" }}>
-              <div style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "0.07em", color: "var(--emerald-700)" }}>ĐẦU RA CÓ BẰNG CHỨNG</div>
-              <div style={{ fontSize: 17.5, fontWeight: 600, color: "var(--ink-900)", marginTop: 5, lineHeight: 1.38 }}>
-                Điểm mạnh / yếu gắn câu gốc (≥ 2 ý kiến) và mục Dịch vụ riêng
-              </div>
-            </div>
-          </div>
-
-          {/* Real Sample Review Quote Card linked to stage 01 */}
+          {/* Opening Example Quote Card (Callback echoes on Slide 16!) */}
           <div
+            className="stagger-2"
             style={{
               position: "relative",
               display: "flex",
               alignItems: "center",
-              gap: 16,
-              padding: "16px 22px",
-              borderRadius: 16,
+              gap: 18,
+              padding: "20px 24px",
+              borderRadius: 18,
               background: "#ffffff",
-              border: "1.5px solid rgba(203, 213, 225, 0.9)",
-              boxShadow: "0 14px 32px -18px rgba(12, 23, 42, 0.14)",
-              maxWidth: 740,
+              border: "1.5px solid rgba(147, 197, 253, 0.9)",
+              boxShadow: "0 16px 34px -20px rgba(27, 79, 216, 0.2)",
+              maxWidth: 730,
             }}
           >
-            <div style={{ width: 42, height: 42, borderRadius: 11, background: "var(--rose-bg)", display: "grid", placeItems: "center", flexShrink: 0 }}>
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#d91c48" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+            <div style={{ width: 46, height: 46, borderRadius: 12, background: "var(--blue-bg)", display: "grid", placeItems: "center", flexShrink: 0 }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b4fd8" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </div>
-            <p style={{ margin: 0, fontSize: 20, fontWeight: 500, color: "var(--ink-900)", lineHeight: 1.4 }}>
-              “<strong style={{ color: "var(--emerald-700)", fontWeight: 700 }}>Pin dùng cả ngày ổn</strong>, màn hình sắc nét nhưng{" "}
-              <strong style={{ color: "var(--rose-700)", fontWeight: 700 }}>loa hơi nhỏ</strong>.”
-            </p>
+            <div>
+              <div style={{ fontSize: 12.5, fontWeight: 800, letterSpacing: "0.08em", color: "var(--blue-700)", marginBottom: 4 }}>
+                VÍ DỤ ĐÁNH GIÁ ĐẦU VÀO (TRONG 1–100 BÌNH LUẬN SẢN PHẨM)
+              </div>
+              <p style={{ margin: 0, fontSize: 21, fontWeight: 500, color: "var(--ink-900)", lineHeight: 1.38 }}>
+                “<strong style={{ color: "var(--emerald-700)", fontWeight: 700 }}>Pin dùng cả ngày ổn</strong>, màn hình sắc nét nhưng{" "}
+                <strong style={{ color: "var(--rose-700)", fontWeight: 700 }}>loa hơi nhỏ</strong>.”
+              </p>
+            </div>
             <span
               aria-hidden="true"
               style={{
                 position: "absolute",
-                right: -6,
+                right: -7,
                 top: "50%",
                 transform: "translateY(-50%)",
-                width: 11,
-                height: 11,
+                width: 13,
+                height: 13,
                 borderRadius: 99,
-                background: "#d91c48",
-                border: "2.5px solid #ffffff",
+                background: "#1b4fd8",
+                border: "3px solid #ffffff",
               }}
             />
           </div>
@@ -210,9 +125,9 @@ export function Slide01Hero({ onJump }: { onJump: (id: string) => void }) {
         {/* Clean Author & Advisor Footer */}
         <div style={{ paddingTop: 18, borderTop: "1px solid var(--slate-line)", display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16 }}>
           <div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: "var(--ink-950)" }}>
-              Thái Quang Huy <span className="num-tabular" style={{ fontSize: 17, fontWeight: 500, color: "var(--ink-600)" }}>(24127177)</span>{" "}
-              &amp; Nguyễn Văn Minh <span className="num-tabular" style={{ fontSize: 17, fontWeight: 500, color: "var(--ink-600)" }}>(24127205)</span>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: 21.5, fontWeight: 700, color: "var(--ink-950)" }}>
+              Thái Quang Huy <span className="num-tabular" style={{ fontSize: 17.5, fontWeight: 500, color: "var(--ink-600)" }}>(24127177)</span>{" "}
+              &amp; Nguyễn Văn Minh <span className="num-tabular" style={{ fontSize: 17.5, fontWeight: 500, color: "var(--ink-600)" }}>(24127205)</span>
             </div>
             <div style={{ fontSize: 17.5, color: "var(--ink-600)", marginTop: 6 }}>
               GVHD: <strong style={{ color: "var(--ink-900)" }}>TS. Bùi Tiến Lên</strong>, Khoa CNTT, ĐH Khoa học Tự nhiên, ĐHQG-HCM
@@ -221,7 +136,7 @@ export function Slide01Hero({ onJump }: { onJump: (id: string) => void }) {
           <button
             type="button"
             className="btn-chip"
-            style={{ fontSize: 15.5, padding: "8px 16px", color: "var(--blue-700)", borderColor: "var(--blue-border)", background: "var(--blue-bg)" }}
+            style={{ fontSize: 16, padding: "9px 18px", color: "var(--blue-700)", borderColor: "var(--blue-border)", background: "var(--blue-bg)" }}
             onClick={() => onJump("s02")}
           >
             Bắt đầu →
@@ -229,104 +144,162 @@ export function Slide01Hero({ onJump }: { onJump: (id: string) => void }) {
         </div>
       </div>
 
-      {/* Right: True Sequential & Conditional 5-Stage Vertical Flow Diagram */}
+      {/* Right: Iconic Bespoke Hero Illustration (Natural Top-to-Bottom Input -> Filter -> Evidence Report) */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}>
-        <svg viewBox="0 0 980 820" width="100%" style={{ maxHeight: 820 }} role="img" aria-label="Thứ tự xử lý 5 tầng của VietTrust từ đánh giá thô qua ReviewGuard, Router, ReviewInsight và MatchGate tới báo cáo có bằng chứng">
+        <svg viewBox="0 0 960 820" width="100%" style={{ maxHeight: 820 }} role="img" aria-label="Minh họa luồng giá trị của VietTrust từ đánh giá hỗn tạp qua bộ lọc và tách khía cạnh tới báo cáo sản phẩm có bằng chứng">
           <defs>
             <pattern id="heroDotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-              <circle cx="16" cy="16" r="1.2" fill="rgba(148,163,184,0.34)" />
+              <circle cx="16" cy="16" r="1.25" fill="rgba(148,163,184,0.34)" />
             </pattern>
-            <filter id="heroCardShadow" x="-10%" y="-10%" width="120%" height="132%">
+            <linearGradient id="heroPrismGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1b4fd8" />
+              <stop offset="100%" stopColor="#0a8465" />
+            </linearGradient>
+            <linearGradient id="heroSoftGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#eff6ff" />
+              <stop offset="100%" stopColor="#f0fdf9" />
+            </linearGradient>
+            <filter id="heroCardShadow" x="-10%" y="-10%" width="120%" height="130%">
               <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0c172a" floodOpacity="0.08" />
             </filter>
-            <marker id="heroUpBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+            <marker id="heroDownBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1b4fd8" />
             </marker>
-            <marker id="heroUpAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 Z" fill="#d97706" />
-            </marker>
-            <marker id="heroUpViolet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 Z" fill="#6d28d9" />
-            </marker>
-            <marker id="heroUpEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+            <marker id="heroDownEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0a8465" />
+            </marker>
+            <marker id="heroDownAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 Z" fill="#d97706" />
             </marker>
             <marker id="heroSideRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 Z" fill="#d91c48" />
             </marker>
           </defs>
 
-          <rect x="16" y="16" width="948" height="788" rx="28" fill="#f8fbff" stroke="#dbe5f2" strokeWidth="1.5" />
-          <rect x="24" y="24" width="932" height="772" rx="24" fill="url(#heroDotGrid)" opacity="0.65" />
+          {/* Soft porcelain architectural backdrop */}
+          <rect x="14" y="14" width="932" height="792" rx="30" fill="url(#heroSoftGlow)" stroke="#d7e3f4" strokeWidth="1.5" />
+          <rect x="24" y="24" width="912" height="772" rx="24" fill="url(#heroDotGrid)" opacity="0.6" />
 
-          {/* Header label inside diagram */}
-          <text x="52" y="42" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" letterSpacing="0.08em" fill="#4c5f79">
-            LUỒNG XỬ LÝ TUẦN TỰ &amp; CÓ ĐIỀU KIỆN (ĐỌC TỪ DƯỚI LÊN)
+          {/* STEP 1 (TOP): MIXED RAW REVIEWS INPUT */}
+          <text x="54" y="58" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" letterSpacing="0.09em" fill="#4c5f79">
+            1. ĐẦU VÀO: DANH SÁCH ĐÁNH GIÁ HỖN TẠP (1–100 BÌNH LUẬN)
           </text>
 
-          {/* True sequential upward arrows: 01 -> 02 -> 03 -> 04 -> 05 */}
-          <line x1="354" y1="668" x2="354" y2="634" stroke="#1b4fd8" strokeWidth="3.4" markerEnd="url(#heroUpBlue)" />
-          <line x1="354" y1="516" x2="354" y2="482" stroke="#d97706" strokeWidth="3.4" markerEnd="url(#heroUpAmber)" />
-          <line x1="354" y1="364" x2="354" y2="330" stroke="#6d28d9" strokeWidth="3.4" markerEnd="url(#heroUpViolet)" />
-          <line x1="354" y1="212" x2="354" y2="178" stroke="#0a8465" strokeWidth="3.4" markerEnd="url(#heroUpEmerald)" />
+          <g className="stagger-1" filter="url(#heroCardShadow)">
+            {/* Review chip 1: Product */}
+            <rect x="52" y="76" width="276" height="114" rx="16" fill="#ffffff" stroke="#6ee7b7" strokeWidth="2.2" />
+            <rect x="52" y="76" width="8" height="114" rx="4" fill="#0a8465" />
+            <rect x="74" y="92" width="154" height="24" rx="7" fill="#ecfdf6" />
+            <text x="151" y="108" textAnchor="middle" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="800" fill="#046c50">TRẢI NGHIỆM THẬT</text>
+            <text x="74" y="142" fontFamily="var(--font-sans)" fontSize="15.5" fontWeight="700" fill="#0c172a">“Pin ổn, màn nét,</text>
+            <text x="74" y="166" fontFamily="var(--font-sans)" fontSize="15.5" fontWeight="600" fill="#33455e">nhưng loa hơi nhỏ.”</text>
 
-          {/* Conditional side-exit branch from Router (03) for Flagged / Uncertain */}
-          <path d="M 664 420 H 700" fill="none" stroke="#d91c48" strokeWidth="2.8" strokeDasharray="6 4" markerEnd="url(#heroSideRose)" />
-          <g className="stagger-3">
-            <rect x="708" y="368" width="234" height="104" rx="16" fill="#fff1f3" stroke="#fda4af" strokeWidth="2" />
-            <text x="726" y="396" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="800" fill="#b3123a">
-              NHÁNH TÁCH RIÊNG
+            {/* Review chip 2: Service */}
+            <rect x="342" y="76" width="276" height="114" rx="16" fill="#ffffff" stroke="#fcd34d" strokeWidth="2.2" />
+            <rect x="342" y="76" width="8" height="114" rx="4" fill="#d97706" />
+            <rect x="364" y="92" width="154" height="24" rx="7" fill="#fffbeb" />
+            <text x="441" y="108" textAnchor="middle" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="800" fill="#b45309">CHỈ KHEN SHOP</text>
+            <text x="364" y="142" fontFamily="var(--font-sans)" fontSize="15.5" fontWeight="700" fill="#0c172a">“Giao hàng nhanh,</text>
+            <text x="364" y="166" fontFamily="var(--font-sans)" fontSize="15.5" fontWeight="600" fill="#33455e">bọc chống sốc kỹ.”</text>
+
+            {/* Review chip 3: Spam / Noise */}
+            <rect x="632" y="76" width="276" height="114" rx="16" fill="#ffffff" stroke="#fda4af" strokeWidth="2.2" />
+            <rect x="632" y="76" width="8" height="114" rx="4" fill="#d91c48" />
+            <rect x="654" y="92" width="154" height="24" rx="7" fill="#fff1f3" />
+            <text x="731" y="108" textAnchor="middle" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="800" fill="#b3123a">NHIỄU / NHẬN XU</text>
+            <text x="654" y="142" fontFamily="var(--font-sans)" fontSize="15.5" fontWeight="700" fill="#0c172a">“Okok 5 sao nhận</text>
+            <text x="654" y="166" fontFamily="var(--font-sans)" fontSize="15.5" fontWeight="600" fill="#33455e">xu 😍😍😍 asdf...”</text>
+          </g>
+
+          {/* Smooth converging paths from the 3 reviews into VietTrust Shield Engine */}
+          <path d="M 190 192 C 190 236, 250 244, 274 278" fill="none" stroke="#0a8465" strokeWidth="3.2" className="flow-dash" markerEnd="url(#heroDownEmerald)" />
+          <path d="M 480 192 C 480 232, 386 238, 386 274" fill="none" stroke="#1b4fd8" strokeWidth="3.4" className="flow-dash" markerEnd="url(#heroDownBlue)" />
+          <path d="M 770 192 C 770 236, 560 244, 520 278" fill="none" stroke="#d91c48" strokeWidth="3" strokeDasharray="6 5" markerEnd="url(#heroSideRose)" />
+
+          {/* STEP 2 (CENTER): ICONIC VIETTRUST CORE FILTER & ROUTER ENGINE */}
+          <g className="stagger-2" filter="url(#heroCardShadow)">
+            <rect x="52" y="282" width="596" height="162" rx="22" fill="#ffffff" stroke="#1b4fd8" strokeWidth="2.8" />
+            {/* Iconic Shield Prism Emblem */}
+            <rect x="76" y="308" width="96" height="110" rx="18" fill="url(#heroPrismGrad)" />
+            <path d="M 100 334 H 148 L 131 362 V 390 L 117 398 V 362 Z" fill="none" stroke="#ffffff" strokeWidth="4" strokeLinejoin="round" />
+            <circle cx="124" cy="347" r="4" fill="#a7f3d0" />
+
+            <text x="194" y="322" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="800" letterSpacing="0.08em" fill="#1540b8">
+              2. BỘ LỌC &amp; PHÂN TÁCH VIETTRUST
             </text>
-            <text x="726" y="420" fontFamily="var(--font-sans)" fontSize="15.5" fontWeight="700" fill="#0c172a">
-              Rác &amp; Chưa rõ ràng
+            <text x="194" y="355" fontFamily="var(--font-display)" fontSize="22" fontWeight="800" fill="#0c172a">
+              Lọc nhiễu, phân nhóm &amp; trích khía cạnh
             </text>
-            <text x="726" y="443" fontFamily="var(--font-sans)" fontSize="14" fontWeight="500" fill="#4c5f79">
-              Bỏ qua I2 &amp; MatchGate,
+            <text x="194" y="386" fontFamily="var(--font-sans)" fontSize="15.5" fontWeight="500" fill="#33455e">
+              Mô hình học sâu tiếng Việt hiệu chỉnh xác suất
             </text>
-            <text x="726" y="462" fontFamily="var(--font-sans)" fontSize="14" fontWeight="500" fill="#4c5f79">
-              chỉ đếm thanh chất lượng
+            <rect x="194" y="402" width="186" height="28" rx="8" fill="#eff5ff" stroke="#93c5fd" strokeWidth="1.2" />
+            <text x="287" y="421" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#1540b8">Không xóa ngầm</text>
+            <rect x="394" y="402" width="206" height="28" rx="8" fill="#ecfdf6" stroke="#6ee7b7" strokeWidth="1.2" />
+            <text x="497" y="421" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#046c50">Tách riêng dịch vụ</text>
+          </g>
+
+          {/* Transparent Side Branch for Filtered Noise (Never Silently Deleted!) */}
+          <path d="M 650 363 H 690" fill="none" stroke="#d91c48" strokeWidth="2.8" strokeDasharray="6 4" markerEnd="url(#heroSideRose)" />
+          <g className="stagger-3" filter="url(#heroCardShadow)">
+            <rect x="698" y="294" width="210" height="138" rx="18" fill="#fff1f3" stroke="#fda4af" strokeWidth="2" />
+            <text x="716" y="326" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="800" fill="#b3123a">
+              TÁCH RIÊNG MINH BẠCH
+            </text>
+            <text x="716" y="356" fontFamily="var(--font-display)" fontSize="17" fontWeight="800" fill="#0c172a">
+              Nhiễu &amp; Chưa rõ
+            </text>
+            <text x="716" y="384" fontFamily="var(--font-sans)" fontSize="13.5" fontWeight="500" fill="#4c5f79">
+              Không đưa vào bằng chứng
+            </text>
+            <text x="716" y="406" fontFamily="var(--font-sans)" fontSize="13.5" fontWeight="500" fill="#4c5f79">
+              nhưng vẫn thống kê đủ
             </text>
           </g>
 
-          {/* Side annotation showing Service vs Product split from Router -> Insight */}
-          <g className="stagger-4">
-            <rect x="708" y="216" width="234" height="104" rx="16" fill="#ffffff" stroke="#c4b5fd" strokeWidth="1.8" />
-            <text x="726" y="245" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="800" fill="#5b21b6">
-              PHÂN TÁCH RÕ RÀNG
+          {/* Clean Twin Output Arrows down into Evidence Report */}
+          <path d="M 284 446 V 510" fill="none" stroke="#0a8465" strokeWidth="3.6" className="flow-dash" markerEnd="url(#heroDownEmerald)" />
+          <rect x="160" y="464" width="112" height="26" rx="7" fill="#ecfdf6" stroke="#6ee7b7" />
+          <text x="216" y="481" textAnchor="middle" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="800" fill="#046c50">Nhánh Sản phẩm</text>
+
+          <path d="M 520 446 C 520 482, 748 474, 748 510" fill="none" stroke="#d97706" strokeWidth="3.2" markerEnd="url(#heroDownAmber)" />
+          <rect x="592" y="464" width="116" height="26" rx="7" fill="#fffbeb" stroke="#fcd34d" />
+          <text x="650" y="481" textAnchor="middle" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="800" fill="#b45309">Nhánh Dịch vụ</text>
+
+          {/* STEP 3 (BOTTOM): SIGNATURE FOLDED-CORNER EVIDENCE-BASED PRODUCT REPORT */}
+          <g className="stagger-4" filter="url(#heroCardShadow)">
+            {/* Folded-corner main report sheet */}
+            <path d="M 52 518 H 872 L 908 554 V 766 A 18 18 0 0 1 890 784 H 70 A 18 18 0 0 1 52 766 Z" fill="#ffffff" stroke="#0a8465" strokeWidth="2.8" />
+            <path d="M 872 518 V 554 H 908 Z" fill="#d1fae5" stroke="#0a8465" strokeWidth="2" strokeLinejoin="round" />
+
+            <text x="80" y="554" fontFamily="var(--font-display)" fontSize="14" fontWeight="800" letterSpacing="0.08em" fill="#046c50">
+              3. ĐẦU RA: BÁO CÁO SẢN PHẨM CÓ BẰNG CHỨNG
             </text>
-            <text x="726" y="271" fontFamily="var(--font-sans)" fontSize="14" fontWeight="600" fill="#0c172a">
-              • SP: chạy I2 + MatchGate
+            <text x="80" y="586" fontFamily="var(--font-display)" fontSize="21.5" fontWeight="800" fill="#0c172a">
+              Mọi nhận định gắn trích dẫn gốc (ngưỡng ≥ 2 đánh giá đồng thuận)
             </text>
-            <text x="726" y="295" fontFamily="var(--font-sans)" fontSize="14" fontWeight="600" fill="#0c172a">
-              • DV: chỉ giữ khía cạnh DV
+
+            {/* Three crisp report pillars inside sheet */}
+            <rect x="80" y="608" width="268" height="114" rx="14" fill="#ecfdf6" stroke="#6ee7b7" strokeWidth="1.6" />
+            <text x="98" y="636" fontFamily="var(--font-display)" fontSize="15.5" fontWeight="800" fill="#046c50">✓ Điểm mạnh nổi bật</text>
+            <text x="98" y="664" fontFamily="var(--font-sans)" fontSize="15" fontWeight="600" fill="#0c172a">Pin, Màn hình sắc nét</text>
+            <text x="98" y="692" fontFamily="var(--font-sans)" fontSize="14" fontWeight="500" fill="#33455e">Kèm trích dẫn nguyên văn</text>
+
+            <rect x="364" y="608" width="246" height="114" rx="14" fill="#fff1f3" stroke="#fda4af" strokeWidth="1.6" />
+            <text x="382" y="636" fontFamily="var(--font-display)" fontSize="15.5" fontWeight="800" fill="#b3123a">! Điểm cần lưu ý</text>
+            <text x="382" y="664" fontFamily="var(--font-sans)" fontSize="15" fontWeight="600" fill="#0c172a">Loa ngoài hơi nhỏ</text>
+            <text x="382" y="692" fontFamily="var(--font-sans)" fontSize="14" fontWeight="500" fill="#33455e">Tự động ẩn nếu chỉ 1 ý kiến</text>
+
+            <rect x="626" y="608" width="256" height="114" rx="14" fill="#fffbeb" stroke="#fcd34d" strokeWidth="1.6" />
+            <text x="644" y="636" fontFamily="var(--font-display)" fontSize="15.5" fontWeight="800" fill="#b45309">★ Dịch vụ &amp; giao hàng</text>
+            <text x="644" y="664" fontFamily="var(--font-sans)" fontSize="15" fontWeight="600" fill="#0c172a">Tách riêng khỏi sản phẩm</text>
+            <text x="644" y="692" fontFamily="var(--font-sans)" fontSize="14" fontWeight="500" fill="#33455e">Không làm lệch chất lượng hàng</text>
+
+            {/* Bottom boundary badge inside report */}
+            <text x="80" y="758" fontFamily="var(--font-sans)" fontSize="13.5" fontWeight="600" fill="#4c5f79">
+              Ranh giới minh bạch: không chấm điểm sao / tin cậy, không dùng LLM tóm tắt tự do, không lưu dữ liệu cá nhân.
             </text>
           </g>
-          <path d="M 664 268 H 706" fill="none" stroke="#8b5cf6" strokeWidth="2" strokeDasharray="4 4" />
-
-          {/* Five true sequential stage cards */}
-          {stages.map((st) => (
-            <g key={st.id} className={st.stagger} filter="url(#heroCardShadow)">
-              <rect x="46" y={st.y} width="618" height="110" rx="18" fill="#ffffff" stroke={st.border} strokeWidth="2.4" />
-              <rect x="46" y={st.y} width="10" height="110" rx="5" fill={st.accent} />
-              {/* Step number badge */}
-              <rect x="72" y={st.y + 24} width="48" height="48" rx="13" fill={st.bg} stroke={st.border} strokeWidth="1.5" />
-              <text x="96" y={st.y + 56} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="20" fontWeight="800" fill={st.accent}>
-                {st.step}
-              </text>
-              {/* Role tag */}
-              <rect x="536" y={st.y + 18} width="112" height="25" rx="8" fill={st.bg} />
-              <text x="592" y={st.y + 35} textAnchor="middle" fontFamily="var(--font-display)" fontSize="12" fontWeight="800" fill={st.accent}>
-                {st.badge}
-              </text>
-              {/* Title & description */}
-              <text x="136" y={st.y + 46} fontFamily="var(--font-display)" fontSize="21" fontWeight="800" fill="#0c172a">
-                {st.title}
-              </text>
-              <text x="136" y={st.y + 79} fontFamily="var(--font-sans)" fontSize="15" fontWeight="500" fill="#33455e">
-                {st.sub}
-              </text>
-            </g>
-          ))}
         </svg>
       </div>
     </div>
@@ -463,7 +436,7 @@ export function Slide02Problem({ step, staticMode = false }: { step: number; sta
             <ul className="clean-list" style={{ gap: 12 }}>
               <li style={{ fontSize: 18 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Không chấm “điểm tin cậy 8,9/10”:</strong> không có nhãn chuẩn khách quan để kiểm định.</span></li>
               <li style={{ fontSize: 18 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Không kết tội gian lận:</strong> đồng thuận người gán nhãn κ = 0,68, đầu ra chỉ hỗ trợ xem xét.</span></li>
-              <li style={{ fontSize: 18 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Không dùng LLM tóm tắt tự do &amp; không lưu PII:</strong> tránh bịa câu và giữ riêng tư tuyệt đối.</span></li>
+              <li style={{ fontSize: 18 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Không dùng LLM tóm tắt tự do &amp; không lưu PII:</strong> tránh bịa câu và không lưu bình luận trên máy chủ.</span></li>
             </ul>
           </div>
         </div>
@@ -843,81 +816,52 @@ export function Slide03ResearchQuestions({ step, staticMode = false }: { step: n
   const active = rqs[selected];
 
   if (step === 0) {
+    const rq1 = rqs[0];
+    const supports = rqs.slice(1);
+    const isRq1Selected = selected === 0;
     return (
-      <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 18 }}>
-        {/* Elevated Hierarchy: RQ1 Hero Tile (wider) + 4 Subordinate RQ Chips */}
-        <div style={{ display: "grid", gridTemplateColumns: "1.65fr 1fr 1fr 1fr 1fr", gap: 12 }}>
-          {rqs.map((item, idx) => {
-            const isSel = idx === selected;
-            const isPrimary = idx === 0;
-            return (
-              <button
-                key={item.num}
-                type="button"
-                onClick={() => setSelected(idx)}
-                style={{
-                  textAlign: "left",
-                  padding: isPrimary ? "16px 20px" : "14px 16px",
-                  borderRadius: 14,
-                  border: isSel ? `2.5px solid ${item.color}` : isPrimary ? "2px solid var(--blue-border)" : "1px solid var(--slate-border)",
-                  background: isSel ? item.bg : isPrimary ? "#f6faff" : "#ffffff",
-                  boxShadow: isSel ? "0 12px 24px -14px rgba(12, 23, 42, 0.18)" : "none",
-                  cursor: "pointer",
-                  transition: "all 180ms var(--ease-out)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 6,
-                }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
-                  <span className="mono" style={{ fontSize: isPrimary ? 16.5 : 15, fontWeight: 800, color: isSel || isPrimary ? "#ffffff" : item.color, background: isSel || isPrimary ? item.color : item.bg, padding: "3px 10px", borderRadius: 7 }}>
-                    {item.num}{isPrimary ? " TRUNG TÂM" : ""}
-                  </span>
-                  <span style={{ fontSize: 13.5, fontWeight: 600, color: "var(--ink-500)" }}>{item.targetSlide}</span>
-                </div>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: isPrimary ? 20 : 17.5, fontWeight: 700, color: isSel || isPrimary ? "var(--ink-950)" : "var(--ink-700)", marginTop: 2 }}>
-                  {item.short}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Focused Editorial Showcase for Active RQ */}
+      <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 20 }}>
+        {/* Dominant Centerpiece Band: Focused Active Question (defaults to Central RQ1) with balanced visual density */}
         <div
           key={active.num}
           className="reveal-block"
           style={{
             flex: 1,
             display: "grid",
-            gridTemplateColumns: "1.24fr 0.76fr",
-            gap: 36,
+            gridTemplateColumns: "1.26fr 0.74fr",
+            gap: 30,
             alignItems: "stretch",
           }}
         >
-          {/* Left: Question + Hypothesis + Significance */}
+          {/* Left: High-emphasis focal question + hypothesis + scientific link */}
           <div
             className="stage-canvas"
             style={{
-              borderLeft: `6px solid ${active.color}`,
-              borderRadius: "8px 20px 20px 8px",
-              justifyContent: "flex-start",
-              gap: 24,
-              padding: "32px 38px",
-              background: "#ffffff",
+              borderLeft: `7px solid ${active.color}`,
+              borderColor: isRq1Selected ? "var(--blue-border)" : active.border,
+              borderRadius: "10px 20px 20px 10px",
+              justifyContent: "space-between",
+              gap: 20,
+              padding: "30px 36px",
+              background: isRq1Selected
+                ? "linear-gradient(135deg, #f5f9ff 0%, #ffffff 55%)"
+                : "#ffffff",
             }}
           >
-            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <span className="mono" style={{ fontSize: 17, fontWeight: 700, color: "#fff", background: active.color, padding: "4px 13px", borderRadius: 8 }}>
-                  {active.num}
-                </span>
-                <span style={{ fontFamily: "var(--font-display)", fontSize: 14.5, fontWeight: 700, letterSpacing: "0.09em", color: active.color }}>
-                  {active.tag}
-                </span>
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <span className="mono" style={{ fontSize: 18, fontWeight: 800, color: "#fff", background: active.color, padding: "5px 14px", borderRadius: 9 }}>
+                    {active.num}
+                  </span>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 800, letterSpacing: "0.09em", color: active.color }}>
+                    {active.tag}
+                  </span>
+                </div>
+                <span className="pill pill-slate mono" style={{ fontSize: 14 }}>{active.targetSlide}</span>
               </div>
 
-              <h2 className="editorial-heading" style={{ fontSize: 36, lineHeight: 1.22 }}>
+              <h2 className="editorial-heading" style={{ fontSize: isRq1Selected ? 40 : 36, lineHeight: 1.2 }}>
                 {active.question}
               </h2>
 
@@ -927,26 +871,26 @@ export function Slide03ResearchQuestions({ step, staticMode = false }: { step: n
                 <p className="editorial-kicker editorial-kicker--slate" style={{ marginBottom: 8 }}>
                   GIẢ THUYẾT CẦN KIỂM CHỨNG
                 </p>
-                <p className="editorial-body" style={{ fontSize: 22.5, lineHeight: 1.56 }}>{active.hypothesis}</p>
+                <p className="editorial-body" style={{ fontSize: 22, lineHeight: 1.54 }}>{active.hypothesis}</p>
               </div>
             </div>
 
-            <div className="callout-strip" style={{ marginTop: "auto", borderLeftColor: active.color, background: active.bg, fontSize: 19.5 }}>
-              <strong>Ý nghĩa khoa học:</strong> {active.why}
+            <div className="callout-strip" style={{ borderLeftColor: active.color, background: active.bg, fontSize: 19 }}>
+              <strong>Vai trò trong toàn đề tài:</strong> {active.why}
             </div>
           </div>
 
-          {/* Right: Visual Verification Blueprint */}
-          <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "flex-start", gap: 26, padding: "32px 34px" }}>
+          {/* Right: Structured Experimental Protocol Blueprint (no dead void!) */}
+          <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "space-between", gap: 20, padding: "28px 30px" }}>
             <div>
-              <p className="editorial-kicker" style={{ color: active.color }}>CÁCH THỰC NGHIỆM TRẢ LỜI</p>
-              <p className="editorial-body" style={{ fontSize: 20.5, marginTop: 12, color: "var(--ink-800)", lineHeight: 1.54 }}>
+              <p className="editorial-kicker" style={{ color: active.color }}>THIẾT KẾ THỰC NGHIỆM TRẢ LỜI</p>
+              <p className="editorial-body" style={{ fontSize: 19.5, marginTop: 10, color: "var(--ink-800)", lineHeight: 1.5 }}>
                 {active.method}
               </p>
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: "auto" }}>
-              <p className="editorial-kicker editorial-kicker--slate">TRÌNH TỰ KIỂM CHỨNG</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <p className="editorial-kicker editorial-kicker--slate">TRÌNH TỰ KIỂM CHỨNG ({active.num})</p>
               {active.steps.map((st, sIdx) => (
                 <div
                   key={st}
@@ -955,7 +899,7 @@ export function Slide03ResearchQuestions({ step, staticMode = false }: { step: n
                     display: "flex",
                     alignItems: "center",
                     gap: 14,
-                    padding: "14px 18px",
+                    padding: "13px 16px",
                     borderRadius: 12,
                     background: "#ffffff",
                     border: `1.5px solid ${active.border}`,
@@ -977,11 +921,85 @@ export function Slide03ResearchQuestions({ step, staticMode = false }: { step: n
                   >
                     {sIdx + 1}
                   </span>
-                  <span style={{ fontSize: 18.5, fontWeight: 600, color: "var(--ink-900)" }}>{st}</span>
+                  <span style={{ fontSize: 18, fontWeight: 600, color: "var(--ink-900)" }}>{st}</span>
                 </div>
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Bottom Axis Strip: Central RQ1 anchor explicitly linked to 4 Supporting RQs (reduces visual competition) */}
+        <div style={{ display: "grid", gridTemplateColumns: "1.45fr 28px repeat(4, 1fr)", gap: 10, alignItems: "stretch" }}>
+          <button
+            type="button"
+            onClick={() => setSelected(0)}
+            style={{
+              textAlign: "left",
+              padding: "14px 18px",
+              borderRadius: 14,
+              border: selected === 0 ? "2.5px solid var(--blue-brand)" : "2px solid var(--blue-border)",
+              background: selected === 0 ? "var(--blue-bg)" : "#f6faff",
+              boxShadow: selected === 0 ? "0 10px 22px -14px rgba(27, 79, 216, 0.35)" : "none",
+              cursor: "pointer",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: 6,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span className="mono" style={{ fontSize: 14.5, fontWeight: 800, color: "#ffffff", background: "var(--blue-brand)", padding: "3px 10px", borderRadius: 7 }}>
+                RQ1 TRUNG TÂM
+              </span>
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: "var(--blue-700)" }}>{rq1.targetSlide}</span>
+            </div>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: 18.5, fontWeight: 800, color: "var(--ink-950)" }}>
+              {rq1.short} (SP chưa thấy)
+            </div>
+          </button>
+
+          <div style={{ display: "grid", placeItems: "center", fontSize: 22, fontWeight: 800, color: "var(--ink-400)" }} aria-hidden="true">
+            ←
+          </div>
+
+          {supports.map((item, sIdx) => {
+            const idx = sIdx + 1;
+            const isSel = idx === selected;
+            const roleMap = ["Nền tảng mô hình", "Bảo chứng tin cậy", "Chuyển miền khía cạnh", "Giá trị báo cáo cuối"];
+            return (
+              <button
+                key={item.num}
+                type="button"
+                onClick={() => setSelected(idx)}
+                style={{
+                  textAlign: "left",
+                  padding: "12px 15px",
+                  borderRadius: 14,
+                  border: isSel ? `2.4px solid ${item.color}` : "1.5px solid var(--slate-border)",
+                  background: isSel ? item.bg : "#ffffff",
+                  boxShadow: isSel ? "0 10px 20px -14px rgba(12, 23, 42, 0.2)" : "none",
+                  cursor: "pointer",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: 4,
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span className="mono" style={{ fontSize: 14, fontWeight: 800, color: isSel ? "#ffffff" : item.color, background: isSel ? item.color : item.bg, padding: "2px 9px", borderRadius: 6 }}>
+                    {item.num}
+                  </span>
+                  <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--ink-500)" }}>{item.targetSlide}</span>
+                </div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 16.5, fontWeight: 700, color: isSel ? "var(--ink-950)" : "var(--ink-800)" }}>
+                  {item.short}
+                </div>
+                <div style={{ fontSize: 12.5, fontWeight: 600, color: "var(--ink-500)" }}>
+                  Hỗ trợ: {roleMap[sIdx]}
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
     );

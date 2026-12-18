@@ -225,6 +225,34 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focu
 .stagger-4 { animation: vtStepReveal 320ms var(--ease-out) 220ms both; }
 .stagger-5 { animation: vtStepReveal 320ms var(--ease-out) 280ms both; }
 
+/* Purposeful stage-to-stage transformation choreography for worked examples (S09, S14) */
+@keyframes vtFlowStageIn {
+  from { opacity: 0; transform: translateX(-14px) scale(0.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes vtConnectorSlide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes vtFocusRingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(27, 79, 216, 0.28); }
+  70% { box-shadow: 0 0 0 10px rgba(27, 79, 216, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(27, 79, 216, 0); }
+}
+
+.flow-stage-1 { animation: vtFlowStageIn 340ms var(--ease-out) 30ms both; }
+.flow-stage-2 { animation: vtFlowStageIn 340ms var(--ease-out) 120ms both; }
+.flow-stage-3 { animation: vtFlowStageIn 340ms var(--ease-out) 210ms both; }
+.flow-stage-4 { animation: vtFlowStageIn 340ms var(--ease-out) 300ms both; }
+.flow-stage-5 { animation: vtFlowStageIn 340ms var(--ease-out) 390ms both; }
+.flow-conn-1 { animation: vtConnectorSlide 260ms var(--ease-out) 90ms both; }
+.flow-conn-2 { animation: vtConnectorSlide 260ms var(--ease-out) 180ms both; }
+.flow-conn-3 { animation: vtConnectorSlide 260ms var(--ease-out) 270ms both; }
+.flow-conn-4 { animation: vtConnectorSlide 260ms var(--ease-out) 360ms both; }
+.focus-pulse { animation: vtFocusRingPulse 1.6s var(--ease-out) 1; }
+
 .bar-grow { transform-origin: left center; animation: vtBarGrowX 520ms var(--ease-out) both; }
 .bar-grow-y { transform-origin: center bottom; animation: vtBarGrowY 520ms var(--ease-out) both; }
 
@@ -247,6 +275,8 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focu
 @media (prefers-reduced-motion: reduce) {
   .slide-layer, .reveal-block, .reveal-scale,
   .stagger-1, .stagger-2, .stagger-3, .stagger-4, .stagger-5,
+  .flow-stage-1, .flow-stage-2, .flow-stage-3, .flow-stage-4, .flow-stage-5,
+  .flow-conn-1, .flow-conn-2, .flow-conn-3, .flow-conn-4, .focus-pulse,
   .bar-grow, .bar-grow-y, .flow-dash, .flow-dash-slow, .path-draw {
     animation: none !important;
     transition: none !important;

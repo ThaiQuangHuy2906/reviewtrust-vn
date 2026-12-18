@@ -3392,8 +3392,11 @@ export const VIETTRUST_EVIDENCE = {
     },
     "robustness": [
       {
+        "evaluationPopulationVi": "3.963 mẫu Test",
+        "evaluationRows": 3963,
         "labelVi": "Bỏ toàn bộ dấu tiếng Việt",
         "metric": "macro_f1",
+        "metricLabelVi": "Macro-F1",
         "models": {
           "M4": {
             "benchmark": 0.771801,
@@ -3423,8 +3426,11 @@ export const VIETTRUST_EVIDENCE = {
         "perturbation": "no_diacritics"
       },
       {
+        "evaluationPopulationVi": "3.963 mẫu Test",
+        "evaluationRows": 3963,
         "labelVi": "Khoảng trắng & dấu câu",
         "metric": "macro_f1",
+        "metricLabelVi": "Macro-F1",
         "models": {
           "M4": {
             "benchmark": 0.771801,
@@ -3454,8 +3460,11 @@ export const VIETTRUST_EVIDENCE = {
         "perturbation": "spacing_punctuation"
       },
       {
+        "evaluationPopulationVi": "3.963 mẫu Test",
+        "evaluationRows": 3963,
         "labelVi": "Từ điển teencode",
         "metric": "macro_f1",
+        "metricLabelVi": "Macro-F1",
         "models": {
           "M4": {
             "benchmark": 0.771801,
@@ -3485,8 +3494,11 @@ export const VIETTRUST_EVIDENCE = {
         "perturbation": "teencode"
       },
       {
+        "evaluationPopulationVi": "2.911 mẫu gold NO-SPAM",
+        "evaluationRows": 2911,
         "labelVi": "Ký tự lặp (trên gold NO-SPAM)",
         "metric": "NO-SPAM recall",
+        "metricLabelVi": "NO-SPAM Recall",
         "models": {
           "M4": {
             "benchmark": 0.960495,
@@ -4294,9 +4306,10 @@ export const VIETTRUST_EVIDENCE = {
     "http429": 23,
     "http5xx": 0,
     "loadTestDurationS": 301.7,
-    "measurementContext": "R05 measured on Azure Container Apps 2 vCPU / 4 GiB (release-1); release-2 updated serving security pins and passed R03/R06/R08/fresh R05 (PR #181).",
+    "measurementContext": "R05 measured on Azure Container Apps 2 vCPU / 4 GiB over 5 min with 2 concurrent users on release-1 (bundle 8d0004773519: 102 HTTP 200, 23 HTTP 429 rate-limit, 0 HTTP 5xx/timeout). Public Azure currently serves release-2 (bundle 2377ef1b19bb, commit c506451, re-verified via PR #181). Local feature/presentation-and-web-v2 UI/trace upgrades are pre-release and not yet deployed to Azure.",
     "peakRssBudgetGiB": 3.6,
     "peakRssGiB": 2.7,
+    "referenceBundleId": "8d0004773519",
     "referenceRelease": "release-1",
     "totalRequests": 125
   }

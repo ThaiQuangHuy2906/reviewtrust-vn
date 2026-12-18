@@ -344,9 +344,9 @@ export function LiveDemoModal({ onClose }: { onClose: () => void }) {
         <div className="modal-body" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div className="grid-2" style={{ gap: 14 }}>
             <div className="card card-accent-emerald">
-              <div className="card-title">1. Máy chủ cục bộ (Ưu tiên khi thuyết trình, không phụ thuộc mạng)</div>
+              <div className="card-title">1. Máy chủ cục bộ: bản nâng cấp nhánh hiện hành (Ưu tiên khi thuyết trình)</div>
               <p className="card-text" style={{ fontSize: 14.5, marginBottom: 12 }}>
-                Chạy trực tiếp bundle thật <code>release-2-final-20261211</code> (M4 + I2, tích hợp <strong>Execution Trace Explorer</strong> và <strong>Model Playground</strong> trên ứng dụng web VietTrust).
+                Chạy trực tiếp bundle thật <code>release-2-final-20261211</code> (M4 + I2) cùng giao diện mới, <strong>Execution Trace Explorer</strong> và <strong>Model Playground</strong> ở chế độ local (chưa deploy lên Azure).
               </p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <a className="btn-chip btn-chip-emerald" href="http://127.0.0.1:8000/" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
@@ -358,9 +358,9 @@ export function LiveDemoModal({ onClose }: { onClose: () => void }) {
               </div>
             </div>
             <div className="card card-accent-blue">
-              <div className="card-title">2. Bản công khai Azure Container Apps (release-2)</div>
+              <div className="card-title">2. Bản công khai Azure Container Apps (release-2 ổn định)</div>
               <p className="card-text" style={{ fontSize: 14.5, marginBottom: 12 }}>
-                Bundle xác minh <code>{EV.project.deployedRelease.bundleId}</code> (2 vCPU, 4 GiB, Malaysia West). Nếu container đang nghỉ (minReplicas = 0), mở trước 30 giây để khởi động.
+                Phiên bản chính thức đang chạy công khai với bundle <code>{EV.project.deployedRelease.bundleId}</code> (commit <code>c506451</code>, 2 vCPU, 4 GiB, Malaysia West, chưa gồm giao diện local v2). Nếu container đang nghỉ (minReplicas = 0), mở trước 30 giây để khởi động.
               </p>
               <a className="btn-chip" href={EV.project.publicUrl} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
                 <ExternalLink size={14} /> Mở Azure Demo công khai
