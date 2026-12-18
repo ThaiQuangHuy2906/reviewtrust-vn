@@ -55,14 +55,14 @@ For the complete 30-page English scientific model report, refer to [`docs/report
 
 ### Public cloud deployment (`release-2`)
 
-The official `release-2` container (`bundle_id = 2377ef1b19bb`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`) is deployed on Azure Container Apps:
+The official `release-2` container (built from tag `release-2` at `c506451`, `bundle_id = 2377ef1b19bb`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`) is deployed on Azure Container Apps:
 
 - Public URL: [https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/)
-- Verification and operational runbook: [WEB_DEPLOYMENT_VI.md](docs/WEB_DEPLOYMENT_VI.md) and [release.md](reproducibility/release.md).
+- Verification and operational runbook: [WEB_DEPLOYMENT_VI.md](docs/WEB_DEPLOYMENT_VI.md) and [release.md](reproducibility/release.md#phát-hành-g5--release-2-17122026).
 
-### Local Web Application (Windows, `M4 + I2`)
+### Local Web Application (Windows, `M4 + I2`, upgraded UI on `feature/presentation-and-web-v2`)
 
-Requires Python 3.11 (`.venv`), Java 17, and the local private release bundle at `models/bundles/release-2-final-20261211/`. Run from the repository root in Command Prompt:
+The upgraded Web Application (`web/`, including the Editorial Paper & Forest Ink design system, the 5-tab AI Explorer Studio at `/explore.html`, and the 8-chapter Research Reader at `/model.html`) currently runs locally on this branch and is not yet deployed to Azure (owner UAT pending). It requires Python 3.11 (`.venv`), Java 17, and a verified local `M4 + I2` release bundle (default `models/bundles/release-2-final-20261211/`). Run from the repository root in Command Prompt:
 
 ```bat
 OPEN-WEB-APP.cmd
