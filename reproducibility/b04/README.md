@@ -2,9 +2,9 @@
 
 **Ngày kiểm:** 10/11/2026 · **Người phụ trách:** Minh (SV2) · **Quyết định:** [D-88](../decisions.md#d-88--define-the-m1-only-boundary-for-the-b04-api-slice).
 
-B04 triển khai API kiểm tra một review bằng M1 theo ngoại lệ G1 trong IMPLEMENTATION_PLAN. M1 chỉ đọc review, chưa hiệu chỉnh và chưa được đánh giá Test. Bundle này không phải bundle phát hành G5.
+B04 triển khai API kiểm tra một review bằng M1 theo ngoại lệ G1 trong IMPLEMENTATION_PLAN. M1 chỉ đọc review, chưa hiệu chỉnh và chưa được đánh giá Test. Bundle này không phải bundle phát hành G5 (hệ thống phát hành chạy `M4 + I2`, xem [WEB_DEPLOYMENT_VI](../../docs/WEB_DEPLOYMENT_VI.md)).
 
-[Biên bản rà soát bàn giao Goal 3 ngày 14/11](HANDOFF_REVIEW_VI.md) đối chiếu yêu cầu, ghi lỗi log đã sửa, giới hạn còn lại và giao diện cho B05. Các snapshot kiểm cũ bên dưới giữ phạm vi theo ngày.
+**Kết luận bàn giao Goal 3 (14/11/2026):** Goal 3/B04 đã hoàn tất ở phạm vi backend local (`420` test Python, `ruff`, `mypy`, smoke `C_none` và uvicorn thật đều qua) và khắc phục lỗi log ghi nhầm `ReviewInputError` (422) thành lỗi server `INFERENCE_FAILED` (500) trong callback nền. Các snapshot kiểm cũ bên dưới giữ phạm vi theo ngày.
 
 **Cập nhật sau snapshot:** checkout Goal 4 bắt đầu từ merge PR #94 (`92c13fe`). [Hồ sơ thử B05/B11](../release.md) ghi web và tích hợp local mới; không sửa số kiểm lịch sử bên dưới.
 
@@ -64,7 +64,7 @@ Kết quả: health, readiness, model, docs và analyze đều trả 200. Phân 
 
 ## Chạy local
 
-Làm theo [README mục Run the local B04 M1 API on PowerShell](../../README.md#run-the-local-b04-m1-api-on-powershell). Lựa chọn khởi động hiện hành theo mục C_none phía trên. Request không được chọn đường dẫn hoặc tải model lên.
+Làm theo [hướng dẫn chạy Web App local](../../docs/WEB_DEPLOYMENT_VI.md#22-khởi-chạy-thủ-công-bằng-powershell) với chế độ `VIETTRUST_BUNDLE_MODE=legacy` cho bundle M1 `C_none`. Request không được chọn đường dẫn hoặc tải model lên.
 
 ## Giới hạn và bước tiếp theo
 

@@ -1,15 +1,8 @@
 # Hướng dẫn toàn cảnh dự án VietTrust
 
-**API local từ 14/11/2026:** Minh chọn M1 C_none theo D-90. [Hồ sơ B04](../reproducibility/b04/README.md) ghi bundle, kiểm parity và cách khởi động. M1 gốc và kết quả nghiên cứu giữ nguyên; chưa đổi gate hoặc trạng thái phát hành.
+**Phiên bản hợp đồng:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Dành cho:** mọi thành viên và người đọc mới.
 
-**Web Goal 4:** Minh đã xác nhận QA local hai trang B05. Container Docker Linux đã qua smoke HTTP/model thật theo D-92. [Hướng dẫn web và Azure](WEB_DEPLOYMENT_VI.md) giữ lệnh; [hồ sơ thử](../reproducibility/release.md) ghi Minh đã chọn Azure for Students theo D-93; đã deploy công khai tại Malaysia West, smoke HTTP/model thật qua và cảnh báo 10 USD/tháng đã xác minh. Startup và các giới hạn theo hồ sơ thử.
-
-**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Dành cho:** mọi thành viên.
-
-[PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái có bằng chứng;
-[IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần) giữ thứ tự việc theo người; [checklist nộp bài](submission_checklist.md) giữ hạn nộp duy nhất.
-Các sơ đồ dưới đây mô tả thiết kế. Huy dùng [hướng dẫn Week 7](WEEK7_HUY_VI.md)
-cho D07/N03; không suy ra task đã xong từ mô tả kiến trúc.
+**Đầu mối trạng thái và vận hành hiện hành:** xem [PROJECT_STATUS](PROJECT_STATUS.md) (kết quả G4 đã niêm phong, triển khai `release-2` công khai và việc còn mở), [checklist nộp bài](submission_checklist.md) và [hướng dẫn Web App & Azure](WEB_DEPLOYMENT_VI.md). Thứ tự việc theo người nằm ở [IMPLEMENTATION_PLAN mục 9.2](IMPLEMENTATION_PLAN.md#92-chỉ-mục-việc-theo-tuần).
 
 Tài liệu này giải thích *dự án làm gì, vì sao làm vậy, làm theo thứ tự nào và khi nào thì xong*. Nó không thay thế các tệp đặc tả: khi cần quy tắc chính xác, mỗi mục đều chỉ tới đúng chỗ trong `PROJECT_SPEC`, `DATA_SPEC`, `ML_SPEC`, `SYSTEM_SPEC`. Nếu tài liệu này và đặc tả nói khác nhau, **đặc tả đúng**.
 
@@ -49,7 +42,12 @@ VietTrust là công cụ **hỗ trợ đọc review**, không phải máy phát 
 | Cách gán nhãn VietTrust-Eval | [annotation/HUONG_DAN_GAN_NHAN.md](annotation/HUONG_DAN_GAN_NHAN.md) |
 | Mỗi bộ dữ liệu nằm ở đâu, vai trò gì, lấy về máy thế nào | [data/README.md](../data/README.md#dataset-catalog) (danh mục dataset) và [data/DATASET_CARDS.md](data/DATASET_CARDS.md) |
 | Báo cáo đợt nâng cấp dữ liệu 24–25/10/2026 | [data/DATA_UPGRADE_VI.md](data/DATA_UPGRADE_VI.md) |
-| Báo cáo về dữ liệu tiếng Anh theo đề `docs/course/ml-data.pdf`, source và PDF | [reports/data_report/README.md](reports/data_report/README.md) |
+| Báo cáo về dữ liệu (tiếng Anh, đã nộp) | [reports/data_report/README.md](reports/data_report/README.md) |
+| Báo cáo mô hình cuối kỳ (`02-model-report.pdf`, tiếng Anh) | [reports/model_report/README.md](reports/model_report/README.md) |
+| Phân tích lỗi hậu Test (E06) & nghiên cứu phụ M1 | [reports/E06_ERROR_ANALYSIS_VI.md](reports/E06_ERROR_ANALYSIS_VI.md), [reports/M1_CASE_STUDY_VI.md](reports/M1_CASE_STUDY_VI.md) |
+| Chạy Web App local, build bundle `M4 + I2`, Docker và Azure | [WEB_DEPLOYMENT_VI.md](WEB_DEPLOYMENT_VI.md) |
+| Slide trình chiếu bảo vệ và các bản xuất PDF/PPTX | [presentation/README.md](../presentation/README.md) |
+| Môi trường GPU local / Kaggle và tiền xử lý D05 | [LOCAL_GPU_VI.md](LOCAL_GPU_VI.md), [PREPROCESSING_VI.md](PREPROCESSING_VI.md) |
 | Quy tắc viết tiếng Anh theo ASD-STE100 và thuật ngữ | [writing/STE_POLICY_VI.md](writing/STE_POLICY_VI.md), [writing/IT_TERMINOLOGY.md](writing/IT_TERMINOLOGY.md) |
 | Ý tưởng VietTrust được gộp vào thế nào | [history/MERGE_v3.0.0_VI.md](history/MERGE_v3.0.0_VI.md) |
 | Vì sao thiết kế hiện tại khác bản cũ | [history/REVIEW_v2.0.0_VI.md](history/REVIEW_v2.0.0_VI.md) và [CHANGELOG](../CHANGELOG.md) |
@@ -240,18 +238,19 @@ Bốn manifest đã đóng băng. Khi kiểm lại hoặc dùng máy mới, theo
 ```text
 reviewtrust-vn/
 ├── src/reviewtrust/        # data, text, features, models, training, evaluation, explain, insight, aggregation, product, serving
-├── web/                    # giao diện tĩnh tiếng Việt: index (phân tích sản phẩm), review, batch, model, about
+├── web/                    # giao diện tĩnh tiếng Việt: index, review, batch, explore, model, about
+├── presentation/           # Web Presentation (React/Vite) và 5 tệp bàn giao bảo vệ trong deliverables/
 ├── configs/                # YAML cho từng thí nghiệm; insight/lexicon_v1.yaml; relevance/product_types_v1.yaml
-├── notebooks/              # notebook Kaggle, chỉ gọi src/
+├── notebooks/              # notebook EDA và Kaggle, chỉ gọi src/
 ├── scripts/                # data_facts, insight_data_facts, make_folds, build_bundle, smoke_test, validate_docs
-├── tests/                  # unit, api, e2e
-├── reproducibility/        # DATA_FACTS, INSIGHT_DATA_FACTS, decisions, agreement, run index, hash fold, metric tổng hợp
-├── docs/                   # đặc tả, hướng dẫn, hướng dẫn gán nhãn, đề cương, báo cáo
+├── tests/                  # unit, api, parity, trace và web tests
+├── reproducibility/        # DATA_FACTS, INSIGHT_DATA_FACTS, decisions, freeze, agreement, metrics tổng hợp, release
+├── docs/                   # đặc tả, hướng dẫn, hướng dẫn gán nhãn, đề cương, báo cáo, lịch sử
 ├── data/  models/          # bị git bỏ qua
-└── Dockerfile  pyproject.toml  requirements.lock  requirements-cuda.lock
+└── Dockerfile  OPEN-WEB-APP.cmd  pyproject.toml  requirements.lock  requirements-cuda.lock
 ```
 
-Đây là bố cục đích. Chi tiết và phần đã có: [SYSTEM_SPEC §1.1](SYSTEM_SPEC.md#11-repository-layout). Notebook EDA và Kaggle Week 6 đã có; `web/` và Dockerfile phục vụ đã có; Azure công khai qua smoke model thật theo D-93. Phạm vi dữ liệu, đánh giá, kết quả CV và neural CPU/GPU được ghi riêng trong PROJECT_STATUS.
+Trạng thái hoàn thành, bằng chứng kiểm thử và bản phát hành công khai hiện hành xem tại [PROJECT_STATUS](PROJECT_STATUS.md).
 
 ---
 
@@ -270,7 +269,7 @@ reviewtrust-vn/
 
 Theo D-63, quy trình cộng tác là **tạo nhánh → làm việc → chạy kiểm tra → mở PR → merge khi được phép**. CI tự báo kết quả; không có đầu việc xác minh cấu hình quản trị GitHub để đóng tuần hoặc mốc. Chi tiết nằm trong [CONTRIBUTING mục 2–3](../CONTRIBUTING.md#2-nhánh-và-commit).
 
-Máy Huy mở lại Label Studio bằng [hướng dẫn CMD trong VS Code](annotation/CHAY_LABEL_STUDIO_VI.md). Phần Kaggle có [hướng dẫn tái kiểm GPU/Internet](KAGGLE_SETUP_VI.md). Notebook Week 6 Huy xuất đã ghi N01 và đủ năm timing N02 trên CUDA. D-75 ghi ngân sách; các việc còn chờ theo PROJECT_STATUS.
+Hướng dẫn khởi chạy Label Studio cục bộ (gồm CMD trên Windows) nằm trong [CONG_CU_GAN_NHAN.md](annotation/CONG_CU_GAN_NHAN.md#5-chạy-nhanh-label-studio-bằng-windows-cmd-vs-code). Môi trường CUDA local dùng chung (`requirements-cuda.lock`, D-112) và phương án dự phòng Kaggle nằm trong [LOCAL_GPU_VI.md](LOCAL_GPU_VI.md). Trạng thái mới nhất theo [PROJECT_STATUS](PROJECT_STATUS.md).
 
 ---
 

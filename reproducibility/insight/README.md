@@ -26,6 +26,5 @@ Hoàn thành Goal 1 nghĩa là hoàn thành baseline B07/B08 và bảng Dev. N14
 
 **Sửa F2 tại D-82:** `InsightPair.score=1.0` cho mỗi I0 rule hit theo hợp đồng.
 Polarity sum chỉ quyết định cực tính; pair, thứ tự và evidence offsets giữ nguyên.
-Lexicon và bảng Dev cũ không đổi. [Phát hiện trước sửa](../reviews/baseline_2026_11_11.md)
-và [kiểm D-82](../experiments/d82_validation.json) giữ bằng chứng riêng.
+Lexicon và bảng Dev cũ không đổi. [Kiểm D-82](../experiments/d82_validation.json) và [nghiên cứu M1 tổng hợp](../../docs/reports/M1_CASE_STUDY_VI.md) giữ bằng chứng riêng.
 Trạng thái tích hợp runtime/API theo [PROJECT_STATUS](../../docs/PROJECT_STATUS.md).

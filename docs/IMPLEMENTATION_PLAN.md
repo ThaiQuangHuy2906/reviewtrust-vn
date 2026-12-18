@@ -5,9 +5,9 @@
 
 [PROJECT_STATUS](PROJECT_STATUS.md) giữ kết quả, bằng chứng và phần còn chờ.
 [ROADMAP](ROADMAP.md) giữ phân công và điều kiện xong; mục 9.2 giữ thứ tự việc theo người. Hạn nộp duy nhất và danh sách việc còn lại nằm ở [checklist nộp bài](submission_checklist.md) (D-106).
-[Hướng dẫn Week 7](WEEK7_HUY_VI.md) ghi cách dùng D07/N03 hiện có.
+[Hướng dẫn GPU local và Kaggle](LOCAL_GPU_VI.md) ghi môi trường CUDA dùng chung và tóm tắt D07/N03.
 Các bước bên dưới mô tả phạm vi triển khai, không chứng minh task đã hoàn thành.
-[Runbook G2a của Minh](G2A_MINH_VI.md) giữ lệnh thực chạy, cách tiếp tục I2 và cách kiểm demo.
+[Hồ sơ và lệnh tái lập G2a](../reproducibility/g2a/README.md) giữ bằng chứng và lệnh thực chạy cho I2 và demo G2a.
 
 B07/B08 của Minh đã merge qua PR #90 ngày 09/11; kết quả UIT Dev đã bổ sung vào báo cáo tiến độ. B04 có merge PR #94 trong checkout. Minh đã xác nhận QA B05 local; B11 có build/run Docker Linux qua smoke model thật. Azure Container Apps đã deploy theo D-93; HTTP/model thật qua theo [hồ sơ thử](../reproducibility/release.md). Huy đã nộp B06 ngày 15/11 theo D-105.
 
@@ -215,7 +215,7 @@ Bảng này giữ giao diện đích cho cả các tuần sau. D07 và N03 có c
 | Tín hiệu chép | `text/copy_signal.py` | `copy_containment(review, description) -> float` | ML_SPEC §4.3 |
 | Mệnh đề | `text/clauses.py` | `clauses_v1(raw_text) -> list[Clause]`; `Clause(text, start, end, raw_start, raw_end)` | ML_SPEC §16.4 |
 | Đặc trưng | `features/tfidf.py`, `features/handcrafted.py` | `make_tfidf() -> sklearn transformer` (nhánh từ + nhánh ký tự + chuẩn hóa L2); `handcrafted_features(light_text, segmented_text) -> np.ndarray` (12 cột, đúng thứ tự ML_SPEC §4.2; chỉ cột số từ dùng văn bản đã tách) | ML_SPEC §4 |
-| Mô hình cổ điển | `models/classical.py` | `make_classical(model_id, C=None, *, lowercase=False) -> Pipeline` cho `M0, M1, M1w, M2, M2w, M3, M1c`; `lowercase=True` chỉ cho M1 experimental theo D-78 | ML_SPEC §3, §4; [D-78](M1_LOWERCASE_EXPERIMENT_VI.md) |
+| Mô hình cổ điển | `models/classical.py` | `make_classical(model_id, C=None, *, lowercase=False) -> Pipeline` cho `M0, M1, M1w, M2, M2w, M3, M1c`; `lowercase=True` chỉ cho M1 experimental theo D-78 | ML_SPEC §3, §4; [D-78](reports/M1_CASE_STUDY_VI.md) |
 | Xương sống | `models/backbones.py` | `BackboneSpec(name, hf_id, revision, segmented, licence)`; `BACKBONES` (ba mục); `load_tokenizer(spec)`, `load_encoder(spec)`; `TokenizerAdapter` (giao thức chung để test dùng tokenizer giả) | ML_SPEC §6.0 |
 | Mô hình neural | `models/neural.py` | `M4Model`, `M5Model`, `InsightModel` (đầu 30 nhãn); `masked_mean(hidden, mask)` | ML_SPEC §6.1, §6.3, §16.3 |
 | Hàm mất mát | `models/losses.py` | `make_loss(loss_id, class_counts) -> Callable` cho `L0–L4`; logit adjustment chỉ cộng prior khi huấn luyện | ML_SPEC §7.2 |
@@ -253,12 +253,12 @@ Bảng là giao diện mục tiêu; xem PROJECT_STATUS để biết phần đã 
 
 ### 4.4 Quy trình chạy trên Kaggle
 
-N01/N02 dùng bốn khối dưới đây; logic mô hình nằm trong src/. N03 dùng quy trình trong [hướng dẫn Week 7](WEEK7_HUY_VI.md):
+N01/N02 dùng bốn khối dưới đây; logic mô hình nằm trong src/. Môi trường CUDA local và phương án dự phòng Kaggle nằm trong [LOCAL_GPU_VI.md](LOCAL_GPU_VI.md):
 
 1. **Cài đặt:** notebook tìm đúng một wheel `reviewtrust-*.whl` bên dưới `/kaggle/input` có `requirements-kaggle.txt` và `configs/neural_smoke_v1.yaml` bên cạnh. Gọi `pip install --force-reinstall --no-deps <wheel>` rồi `pip install -r <CODE>/requirements-kaggle.txt`; `CODE` là thư mục chứa wheel thực tế. Xóa các import VietTrust cũ sau khi thay wheel cùng phiên bản. Giữ torch/numpy/pandas có sẵn của Kaggle. Kiểm các phiên bản trong `requirements-kaggle.txt`, CUDA và cả ba tokenizer trước khi fit. Dừng nếu `sklearn.__version__ != "1.9.1"`; phần chia early stopping phụ thuộc phiên bản này (ML_SPEC §5.1, §5.4). Ghi phiên bản thực tế và GPU vào `RunRecord`. Kaggle đọc cache `segmented_v2` của D05, nên không cần Java hoặc `py_vncorenlp` cho N01/N02. Phiên mới cần chạy **Run All** từ đầu.
 2. **Cấu hình:** đọc YAML từ `CODE/configs/`. Tìm đúng một cache dưới `/kaggle/input`, có `raw/` và `manifests/` cùng gốc. `prepare_kaggle_data` khôi phục đúng ZIP nguồn từ commit tác giả nếu Kaggle đã giải nén chúng, rồi kiểm hash. Thiếu hoặc trùng bundle thì dừng. Đặt mode ở một cell. Đầu ra N01/N02 ở `/kaggle/working/viettrust-week6/<BUNDLE_ID>/<MODE>/`; `BUNDLE_ID` là tiền tố SHA-256 wheel. Giữ kết quả bản code cũ riêng biệt và giữ kiểm identity khi chạy tiếp.
 3. **Chạy:** N01/N02 gọi `run_neural_smoke(CONFIG, DATA, OUTPUT, mode=MODE)`. `smoke` chạy một fold M4; `timing` đo ba M4, M5 và I2. Runner lưu checkpoint và bản ghi theo run. Vòng chọn mô hình sau này phải theo gate và ML_SPEC, không dùng smoke làm vòng chọn.
-4. **Lưu:** xuất `summary.json`, bản ghi và ZIP sau khi runner hoàn tất. Riêng N02 timing, giữ notebook và các JSON gốc: `summary.json`, `runs.json`, `config.json` và `result.json` của năm job; có thể tải một ZIP metadata nhỏ. ZIP đầy đủ chứa checkpoint/cache timing là tùy chọn. Với các run khác, giữ dự đoán `.npy` và checkpoint `safetensors` theo yêu cầu tái hiện/chạy tiếp tương ứng. Artifact riêng tư nằm ngoài Git. Tải output cần giữ trước khi dừng phiên. Thao tác cập nhật Input và các bản notebook hiện hành theo [hướng dẫn Week 6](WEEK6_HUY_VI.md#4-chạy-n01n02-trên-kaggle).
+4. **Lưu:** xuất `summary.json`, bản ghi và ZIP sau khi runner hoàn tất. Riêng N02 timing, giữ notebook và các JSON gốc: `summary.json`, `runs.json`, `config.json` và `result.json` của năm job; có thể tải một ZIP metadata nhỏ. ZIP đầy đủ chứa checkpoint/cache timing là tùy chọn. Với các run khác, giữ dự đoán `.npy` và checkpoint `safetensors` theo yêu cầu tái hiện/chạy tiếp tương ứng. Artifact riêng tư nằm ngoài Git. Tải output cần giữ trước khi dừng phiên. Thao tác đóng gói Kaggle và chạy local theo [LOCAL_GPU_VI.md](LOCAL_GPU_VI.md#6-phương-án-dự-phòng-trên-kaggle-gpu).
 
 Không in văn bản review, không để output có bảng dữ liệu. Ghi thời gian GPU của mỗi run vào `RunRecord` để theo dõi hạn mức.
 
@@ -343,9 +343,9 @@ Thống nhất ở bản 3.2.1; bản hiện hành [3.3.0](annotation/HUONG_DAN_
 
 **Trạng thái trước triển khai (26/10/2026):** chưa làm. Bản làm sớm ngày 24/10/2026 đã lưu trữ ở tag `archive/pre-rollback-e13f25d`. Trạng thái này đã được thay bằng bằng chứng A02 ngày 30/10 ở trên.
 
-**Giao diện hiện hành:** CLI dùng các cờ `--task`, `--subset`, `--annotator`, `--bundle`, `--input` và `--output` như [hướng dẫn công cụ](annotation/CONG_CU_GAN_NHAN.md). Không dùng cú pháp positional của bản lưu trữ. `scripts/agreement.py calib data` đã có trong Week 6; công cụ cần đủ hai tệp nhãn calib độc lập trước khi tính điểm. Xem [hướng dẫn Week 6](WEEK6_HUY_VI.md).
+**Giao diện hiện hành:** CLI dùng các cờ `--task`, `--subset`, `--annotator`, `--bundle`, `--input` và `--output` như [hướng dẫn công cụ](annotation/CONG_CU_GAN_NHAN.md). Không dùng cú pháp positional của bản lưu trữ. `scripts/agreement.py calib data` cần đủ hai tệp nhãn calib độc lập trước khi tính điểm.
 
-**Cập nhật 01/11/2026:** Huy đã hoàn thành vòng UI năm câu tự viết. D-59 thêm `guided_v2`; D-60 làm giao diện gọn. Xem [hướng dẫn CMD trên máy Huy](annotation/CHAY_LABEL_STUDIO_VI.md). Đây là kiểm công cụ; A03 hiệu chỉnh 50 bình luận thật còn thuộc Week 6.
+**Cập nhật 01/11/2026:** Huy đã hoàn thành vòng UI năm câu tự viết. D-59 thêm `guided_v2`; D-60 làm giao diện gọn. Xem [hướng dẫn CMD Label Studio](annotation/CONG_CU_GAN_NHAN.md#5-chạy-nhanh-label-studio-bằng-windows-cmd-vs-code). Đây là kiểm công cụ; các vòng A03–A06 sau đó đã hoàn tất và khóa cục bộ theo D-120.
 
 **Cách chạy Label Studio** (không đưa dữ liệu lên dịch vụ nào):
 
@@ -487,7 +487,7 @@ Viết test đủ các ca liệt kê; test Segmenter thật đánh dấu @pytest
 **Đã đo local 13/11:** `data/context_audit.py::run_context_audit` và
 `scripts/audit_context.py` cho kết quả tổng hợp ở
 [context_audit.json](../reproducibility/week7/context_audit.json).
-Cả ba backbone đạt E(x)=100%; chưa cần M4_E. Xem [hướng dẫn Week 7](WEEK7_HUY_VI.md).
+Cả ba backbone đạt E(x)=100%; chưa cần M4_E. Xem [LOCAL_GPU_VI.md](LOCAL_GPU_VI.md).
 
 Tính `E(x)` (DATA_SPEC §10) cho cả ba xương sống trên Train; ghi số vào `decisions.md`. Nếu dưới 100% cho xương sống nào được chọn sau này: thêm `M4_E` (ML_SPEC §6.4). Cùng lúc, tính **phân bố `token_coverage` của mô tả theo từng xương sống** (ML_SPEC §6.2) và ghi tổng hợp vào `reproducibility/`.
 
@@ -557,7 +557,7 @@ Chạy mô hình cổ điển tốt nhất và M1c (với `C` đã chọn cho M1
 
 **Hoàn thành kiểm local 10/11/2026 (D-88):** code và test API đã triển khai. Smoke với bundle M1 thật và Java thật đạt readiness, năm endpoint trả 200 và parity trực tiếp/API có sai số tuyệt đối lớn nhất 0. [Hồ sơ B04](../reproducibility/b04/README.md) ghi hash và giới hạn. Chưa có CI/merge, frontend hoặc Cloud Run.
 
-**Rà lại theo D-89:** đã bổ sung quản lý worker khi hủy request hoặc timeout, thu hồi lỗi nền, dọn sau warm-up lỗi và test server uvicorn thật. Lệnh local dùng YAML logging, tắt access log và proxy headers; xem [hướng dẫn chạy duy nhất trong README](../README.md#run-the-local-b04-m1-api-on-powershell). Graceful shutdown chờ worker native kết thúc; host hoặc người vận hành phải dừng tiến trình nếu JVM treo vĩnh viễn.
+**Rà lại theo D-89:** đã bổ sung quản lý worker khi hủy request hoặc timeout, thu hồi lỗi nền, dọn sau warm-up lỗi và test server uvicorn thật. Lệnh local dùng YAML logging, tắt access log và proxy headers; xem [hướng dẫn chạy Web App trong WEB_DEPLOYMENT_VI](WEB_DEPLOYMENT_VI.md#22-khởi-chạy-thủ-công-bằng-powershell). Graceful shutdown chờ worker native kết thúc; host hoặc người vận hành phải dừng tiến trình nếu JVM treo vĩnh viễn.
 
 1. `serving/schemas.py`: mô hình Pydantic v2 `extra="forbid"`, kiểu chặt, giới hạn độ dài theo **code point** (SYSTEM_SPEC §3.1).
 2. `serving/app.py`: `create_app(bundle_dir=None)` (ưu tiên argument, rồi `VIETTRUST_BUNDLE`, rồi cấu hình mặc định D-90); kiểm kích thước thân yêu cầu **trước khi** parse; từ chối khóa JSON trùng (dùng `object_pairs_hook`), thân không phải UTF-8; định dạng lỗi SYSTEM_SPEC §3.7 (thông điệp tiếng Việt, không lặp lại văn bản người dùng).
@@ -684,7 +684,7 @@ Nội dung theo [DELIVERABLES §3](DELIVERABLES.md#3-báo-cáo-tiến-độ). M�
 **Hoàn tất 21/11/2026 (D-101):** B\* = PhoBERT-base, rate 2e-5, `SD_L0` = 0,011028; số tổng hợp ở `reproducibility/metrics/backbone_screen.json`. `training/screen.py` cung cấp
 `choose_learning_rate`, `choose_backbone`, `screen_plan` và `run_screen`.
 CLI là `scripts/run_backbone_screen.py`; notebook là `notebooks/kaggle_backbone_screen.ipynb`.
-[Hướng dẫn Week 7](WEEK7_HUY_VI.md) giữ cách đóng gói, ghi readiness và chạy tiếp.
+[LOCAL_GPU_VI.md](LOCAL_GPU_VI.md) giữ hướng dẫn môi trường CUDA local, Kaggle và kết quả N03.
 G1 và ngân sách GPU trên máy sẽ chạy phải đủ trước fit. `SD_L0` dùng SD mẫu (`ddof=1`, D-84).
 
 1. Chạy M4-P, M4-V, M4-B × learning rate `{1e-5, 2e-5, 3e-5}` × 3 fold `cv3_row`, seed 42, loss L0 (27 lần). Áp dụng quy tắc mở rộng biên của ML_SPEC §7.1 nếu rate tốt nhất nằm ở biên.
@@ -774,7 +774,7 @@ Trên VietTrust-Eval **dev** (review vàng `NO-SPAM`): tính `F` = pair micro-F1
 
 1. Soạn `configs/relevance/product_types_v1.yaml` từ tên sản phẩm Train **ngoài** tập test VietTrust-Eval; tên loại đúng như hướng dẫn gán nhãn §10; thuật ngữ loại là danh từ sản phẩm, không phải thuật ngữ khía cạnh của `lexicon_v1`.
 2. Chỉ được sửa danh sách dựa trên **5 sản phẩm dev đầu** (chỉ số 0–4 theo `sample_product_order()`); áp quy tắc runtime trên **5 sản phẩm dev sau** (chỉ số 5–9) (mọi mục, tự nhiên và ghép chéo): dùng `active` khi tỉ lệ loại nhầm mục vàng `MATCH` ≤ 5%, có ít nhất 10 cặp ghép chéo vàng `MISMATCH` và recall trên chúng ≥ 0,30; ngược lại `display_only` (ML_SPEC §17.7).
-3. Kiểm nguồn Train và đối chiếu thuật ngữ với từ điển khía cạnh theo [hướng dẫn N19](G2A_MINH_VI.md#3-chạy-n14-n15-và-n19). Ghi hash danh sách và chế độ vào `decisions.md`.
+3. Kiểm nguồn Train và đối chiếu thuật ngữ với từ điển khía cạnh theo [hồ sơ và lệnh G2a](../reproducibility/g2a/README.md#lệnh-tái-lập-và-kiểm-chứng-g2a-lịch-sử). Ghi hash danh sách và chế độ vào `decisions.md`.
 
 #### N20 · Chốt G2a (`insight-freeze`) · SV1 + SV2 · TT
 
@@ -932,7 +932,7 @@ Xem [biên nhận khóa nhãn](../reproducibility/agreement.md#khóa-nhãn-a05a0
 - R01: viết `scripts/build_bundle.py` và chạy thử với **bundle giả** (trọng số ngẫu nhiên) để kiểm cấu trúc, hash, `bundle_id`.
 - R02, R08: hoàn thiện `/explain`, trang Mô hình và dashboard với mô hình tạm.
 
-Lệnh build bundle phát hành R01, kiểm parity bằng `scripts/smoke_test.py` và chạy Playwright R08 nằm trong [hướng dẫn local](R01_R08_LOCAL_VI.md).
+Lệnh build bundle phát hành R01, kiểm parity bằng `scripts/smoke_test.py` và chạy Playwright R08 nằm trong [hướng dẫn Web App và triển khai](WEB_DEPLOYMENT_VI.md#3-xây-dựng-và-kiểm-chứng-bundle-phát-hành-m4--i2-r01--r08).
 Khi chạy lại bản thử B04/B10 bằng Uvicorn, đặt `VIETTRUST_BUNDLE_MODE=legacy`.
 Trước khi chạy R03/R04, build lại bundle từ commit sạch có tag phát hành để `bundle_id` khớp đúng mã đóng gói.
 
@@ -1157,7 +1157,7 @@ python -X utf8 -I scripts/data_audit.py ...      # đã lưu trữ ở tag archi
 python -m build                             # tạo wheel cho Kaggle
 ```
 
-Chạy API B04 bằng [lệnh PowerShell đã kiểm trong README](../README.md#run-the-local-b04-m1-api-on-powershell). Lệnh này chọn bundle M1 hiện hành và áp dụng cấu hình log/proxy của D-89.
+Chạy API B04 bằng [lệnh PowerShell trong WEB_DEPLOYMENT_VI](WEB_DEPLOYMENT_VI.md#22-khởi-chạy-thủ-công-bằng-powershell) với `VIETTRUST_BUNDLE_MODE=legacy`. Lệnh này chọn bundle M1 hiện hành và áp dụng cấu hình log/proxy của D-89.
 
 ### 9.2 Chỉ mục việc theo tuần
 

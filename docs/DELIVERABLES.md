@@ -2,8 +2,7 @@
 
 **Phiên bản hợp đồng:** 4.2.0 · **Ngày:** 23/10/2026.
 
-Hạn nộp cuối kỳ và danh sách việc còn lại theo thứ tự gate nằm ở [checklist nộp bài](submission_checklist.md) (D-106). Bảng yêu cầu dưới đây không phải bằng chứng đã nộp. [Bản nháp tiến độ 1](progress/PROGRESS_WEEK6_VI.md)
-giữ kết quả Week 6; trạng thái nộp, URL, Test và các gate theo [PROJECT_STATUS](PROJECT_STATUS.md).
+Hạn nộp cuối kỳ và danh sách việc còn lại theo thứ tự gate nằm ở [checklist nộp bài](submission_checklist.md) (D-106). Bảng yêu cầu dưới đây không phải bằng chứng đã nộp. Trạng thái nộp, URL công khai, kết quả Test và các gate hiện hành nằm tại [PROJECT_STATUS](PROJECT_STATUS.md).
 
 Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.pdf](course/course_requirements.pdf)) thành danh sách việc cụ thể. Mọi con số trong báo cáo và slide phải lấy từ artifact đã lưu; không điền số ước đoán.
 
@@ -14,7 +13,7 @@ Tài liệu này biến yêu cầu môn học ([docs/course/course_requirements.
 | 1 | Báo cáo đồ án | PDF | Báo cáo tiếng Anh `02-model-report.pdf` theo đề `docs/course/ml-model.pdf` ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)), trích dẫn đầy đủ | Mọi bảng/hình có nguồn là run ID; không có số "TBD" |
 | 2 | Mã nguồn | ZIP | `src/`, `web/`, `configs/`, `notebooks/`, `scripts/`, `tests/`, `docs/annotation/`, `Dockerfile`, README hướng dẫn chạy | Không chứa dữ liệu thô, nhãn VietTrust-Eval, trọng số, token; `pytest` chạy được trên máy sạch |
 | 3 | Mô hình đã huấn luyện | Bundle `safetensors` + `manifest.json` | Đúng bundle đã đánh giá ở Test (ReviewGuard seed 42, ReviewInsight runtime, `aggregation.json`) | SHA-256 khớp `card.json`; gửi qua kênh riêng (Kaggle dataset riêng tư hoặc Drive giới hạn quyền) vì dữ liệu chỉ dùng cho nghiên cứu |
-| 4 | Slide bảo vệ | PDF và PPTX | Theo §5 | Có số liệu thật, có ảnh chụp ứng dụng đã che thông tin cá nhân |
+| 4 | Slide bảo vệ | PDF và PPTX (kèm bản web offline) | Theo §5; bản triển khai hiện tại nằm trong `presentation/deliverables/` ([presentation/README.md](../presentation/README.md)) | Có số liệu thật truy nguồn từ `reproducibility/metrics/`, không có văn bản corpus thô hoặc PII |
 | 5 | URL ứng dụng | Đường dẫn công khai | Theo SYSTEM_SPEC §9 | Mở được từ mạng khác; `/readyz` = 200; `bundle_id` khớp báo cáo |
 
 ## 2. Đề cương tuần 3

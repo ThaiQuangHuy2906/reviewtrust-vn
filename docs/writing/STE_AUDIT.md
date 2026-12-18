@@ -468,7 +468,7 @@ Văn bản tiếng Anh mới (README, `models/README.md`, `data/README.md`, DATA
 
 ## 15. Đồng bộ sau Week 5 của Huy (D-61)
 
-**Ngày:** 01/11/2026. Huy yêu cầu đồng bộ toàn bộ Markdown và đặc tả theo kết quả Week 5, đồng thời áp dụng ASD-STE100 khi phù hợp. Danh mục đầy đủ và kết quả kiểm nằm trong [DOC_SYNC](../../reproducibility/week5/DOC_SYNC.md). Trạng thái triển khai nằm trong [PROJECT_STATUS](../PROJECT_STATUS.md).
+**Ngày:** 01/11/2026. Huy yêu cầu đồng bộ toàn bộ Markdown và đặc tả theo kết quả Week 5, đồng thời áp dụng ASD-STE100 khi phù hợp. Bằng chứng JSON của đợt kiểm nằm trong [doc_sync_validation.json](../../reproducibility/week5/doc_sync_validation.json). Trạng thái triển khai nằm trong [PROJECT_STATUS](../PROJECT_STATUS.md).
 
 ### 15.1 Nguồn và phạm vi
 
@@ -494,7 +494,7 @@ Không có chứng nhận hoặc phép kiểm tuân thủ STE đầy đủ trong
 
 Ngày 01/11/2026, Huy yêu cầu rà soát lại phần việc của mình và toàn bộ Markdown trước Week 6. Phần sửa tiếng Anh trong AGENTS, CHANGELOG và sổ quyết định dùng câu chủ động, điều kiện rõ và thuật ngữ hiện hành. Nhãn áp dụng là `STE-INSPIRED`; không tuyên bố đã kiểm đủ từ điển hoặc tuân thủ STE đầy đủ.
 
-Các sửa `project_light_v1` → `project_light_v2`, lịch theo người và ngoại lệ R1/ablation là sửa sai lệch tài liệu theo hợp đồng đã có. Chúng không phải thay thế từ vựng để đạt STE. Quy tắc khoa học, số liệu, hash, fixture, phiên bản hướng dẫn 3.3.0 và các đoạn audit trước được giữ nguyên. Quy tắc mới về đồng bộ tài liệu nằm trong AGENTS và D-62; phạm vi và kết quả kiểm nằm ở [DOC_SYNC mục 6](../../reproducibility/week5/DOC_SYNC.md#6-rà-soát-trước-week-6-d-62).
+Các sửa `project_light_v1` → `project_light_v2`, lịch theo người và ngoại lệ R1/ablation là sửa sai lệch tài liệu theo hợp đồng đã có. Chúng không phải thay thế từ vựng để đạt STE. Quy tắc khoa học, số liệu, hash, fixture, phiên bản hướng dẫn 3.3.0 và các đoạn audit trước được giữ nguyên. Quy tắc mới về đồng bộ tài liệu nằm trong AGENTS và D-62; kết quả kiểm lưu trong [doc_sync_validation.json](../../reproducibility/week5/doc_sync_validation.json).
 
 ## 17. Đơn giản hóa quy trình cộng tác (D-63)
 

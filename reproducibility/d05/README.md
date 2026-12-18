@@ -17,7 +17,7 @@ D05 đủ điều kiện nghiệm thu local: code, tài nguyên đã ghim, cache
 | Nguồn, số dòng và đọc lại cache hiện hành | [unicode_cache_validation.json](unicode_cache_validation.json); lần ban đầu ở `cache_validation.json` |
 | Ba tokenizer ghim revision | [tokenizer_smoke.json](tokenizer_smoke.json), `tests/test_text_tokenizers.py`; chỉ câu tự viết |
 | Kiểm toàn repo | [validation.json](validation.json); phân biệt đạt, skip và deselect |
-| Rà Markdown | [DOC_REVIEW.md](DOC_REVIEW.md) |
+| Rà Markdown | Đã kiểm trong [final_validation.json](final_validation.json) |
 
 Cache gồm 23.181 dòng: 14.284 ViSpamReviews Train, 7.785 UIT Train và 1.112 UIT Dev. Toàn bộ 37.465 trường đã đọc lại khớp. Có 24.792 đầu vào tách từ duy nhất và 0 trường rỗng sau bước 3. Số duy nhất chỉ phục vụ memo trong lượt tạo cache, không thay số dòng chính thức. Kiểm mệnh đề trên 23.181 review tạo 97.356 mệnh đề có chữ cái.
 

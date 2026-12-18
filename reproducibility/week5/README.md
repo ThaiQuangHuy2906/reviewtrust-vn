@@ -2,9 +2,9 @@
 
 Kế hoạch thực thi: `docs/IMPLEMENTATION_PLAN.md` mục D03, D04, B01 và lịch theo người ở mục 9.2. Bắt đầu 30/10/2026 trên nhánh local `feature/week-five-foundations`.
 
-**Trạng thái 01/11/2026:** Huy đã xong phạm vi Week 5. [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85) đã merge kết quả vào `main` tại commit `b2e53a4`. Xem [delivery.json](delivery.json) và [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) để biết bằng chứng CI và việc tiếp theo. Các lượt kiểm local bên dưới giữ kết quả của lần chạy trước bàn giao; D-61 có hồ sơ riêng trong [DOC_SYNC.md](DOC_SYNC.md).
+**Trạng thái 01/11/2026:** Huy đã xong phạm vi Week 5. [PR #85](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/85) đã merge kết quả vào `main` tại commit `b2e53a4`. Xem [delivery.json](delivery.json) và [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) để biết bằng chứng CI và việc tiếp theo. Các lượt kiểm local bên dưới giữ kết quả của lần chạy trước bàn giao; D-61 có bằng chứng kiểm trong [doc_sync_validation.json](doc_sync_validation.json).
 
-**Rà soát trước Week 6 (D-62):** Huy xác nhận notebook Kaggle đang Private. Không còn việc bắt buộc của Huy thuộc Week 5 chưa làm theo lịch đã thống nhất. Chi tiết và giới hạn ở [DOC_SYNC mục 6](DOC_SYNC.md#6-rà-soát-trước-week-6-d-62); kết quả rà soát Markdown mới nằm trong DOC_SYNC mục 6. Các ghi chép kiểm dưới đây vẫn là lịch sử, không phải các lượt chạy mới.
+**Rà soát trước Week 6 (D-62):** Huy xác nhận notebook Kaggle đang Private. Không còn việc bắt buộc của Huy thuộc Week 5 chưa làm theo lịch đã thống nhất. Kết quả kiểm đồng bộ lưu trong [doc_sync_validation.json](doc_sync_validation.json). Các ghi chép kiểm dưới đây vẫn là lịch sử, không phải các lượt chạy mới.
 
 ## Ràng buộc
 
@@ -65,11 +65,11 @@ D04 dùng schema và nhóm sản phẩm của D03. B01 chỉ dùng số giả tr
 
 **Đã hoàn tất vòng UI:** nguồn thực tế là `data/annotations/week5-guided-ui-export.SV1.json.json`; đầu ra đã kiểm là `data/annotations/week5-guided-smoke.SV1.jsonl`. Giữ nguyên cả hai tệp. Không chạy lại import vào tên đầu ra đã có và không cần gán lại năm câu.
 
-Terminal VS Code của Huy dùng **Command Prompt (CMD)**. Cách mở/dừng server, áp dụng XML gọn và kiểm một export mới nằm trong [hướng dẫn dùng lại](../../docs/annotation/CHAY_LABEL_STUDIO_VI.md). Bản gọn đã có trong `week5_compact.SV1`; chưa có xác nhận đã áp dụng vào project của Huy. Khi mở lại, giữ thư mục database `huy-week5`; không import task lần hai. Lượt gán corpus cần bundle riêng và điều kiện A03/A04, không dùng kết quả năm câu thử.
+Terminal VS Code của Huy dùng **Command Prompt (CMD)**. Cách mở/dừng server, áp dụng XML gọn và kiểm một export mới nằm trong [công cụ gán nhãn local](../../docs/annotation/CONG_CU_GAN_NHAN.md#5-chạy-nhanh-label-studio-bằng-windows-cmd-vs-code). Bản gọn đã có trong `week5_compact.SV1`; chưa có xác nhận đã áp dụng vào project của Huy. Khi mở lại, giữ thư mục database `huy-week5`; không import task lần hai. Lượt gán corpus cần bundle riêng và điều kiện A03/A04, không dùng kết quả năm câu thử.
 
 ### Kaggle
 
-Đã qua theo kết quả Huy cung cấp và xác nhận Save/Stop session. Hướng dẫn tái kiểm nằm ở [KAGGLE_SETUP_VI](../../docs/KAGGLE_SETUP_VI.md). Giữ notebook riêng tư. Runtime/PyTorch gốc của Kaggle ở trên không thay các bản ghim trong `requirements-kaggle.txt`; kiểm môi trường dự án sẽ làm ở N01. Không tải hoặc đánh giá Dev/Test trong lượt chuẩn bị tài khoản.
+Đã qua theo kết quả Huy cung cấp và xác nhận Save/Stop session. Hướng dẫn tái kiểm Kaggle nằm trong [LOCAL_GPU_VI](../../docs/LOCAL_GPU_VI.md#6-phương-án-dự-phòng-trên-kaggle-gpu). Giữ notebook riêng tư. Runtime/PyTorch gốc của Kaggle ở trên không thay các bản ghim trong `requirements-kaggle.txt`; kiểm môi trường dự án sẽ làm ở N01. Không tải hoặc đánh giá Dev/Test trong lượt chuẩn bị tài khoản.
 
 ### D-38
 

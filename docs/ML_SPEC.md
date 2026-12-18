@@ -7,7 +7,7 @@ This file controls ReviewGuard (§1–§15), ReviewInsight (§16) and end-to-end
 [PROJECT_SPEC §6](PROJECT_SPEC.md#6-decision-semantics-shown-to-users) controls routing and claim semantics.
 [PROJECT_STATUS](PROJECT_STATUS.md) records results and gates.
 
-The separate [M1 case/weight study](M1_CASE_WEIGHT_EXPERIMENT_VI.md) has an experimental bundle contract.
+The separate [M1 case/weight study](reports/M1_CASE_STUDY_VI.md) has an experimental bundle contract.
 It does not change the registered recipe in §4.1 or the selection and held-out rules below.
 Unless a section of 1–15 names a different module, it is about ReviewGuard.
 

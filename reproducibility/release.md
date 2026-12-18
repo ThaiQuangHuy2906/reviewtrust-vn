@@ -1,10 +1,20 @@
 # Hồ sơ chuẩn bị phát hành
 
-## Nghiệm thu local release-2
+## Phát hành G5 — `release-2` công khai (17/12/2026)
 
-Ngày 11/12/2026, candidate `0063c4380092` qua R03, R08, parity và phần credential/privacy local của R06. Hồ sơ ghi OCI index, platform manifest, CVE tồn dư và điều kiện triển khai. R06 của `release-1` giữ credential **FAIL**. [Audit Ledger](reviews/workspace_audit_20261210.md#nghiệm-thu-local-release-2-theo-d-129)
+Bản `release-2` chính thức (build từ annotated tag `release-2` tại commit `c506451831ecb6a358ac2085efd3c9a8da64655d`) đã được triển khai công khai trên Azure Container Apps ngày 17/12/2026 sau khi Huy và Minh ký duyệt rủi ro song phương (`build/release-2-official-c506451/` và `build/release-2-minh-acceptance/`). Bản `release-2` thay thế `release-1` (bị loại khỏi rollback do FAIL credential R06).
 
-Bản ghi trên gắn với image local trước tích hợp. Khi phát hành, ghi chuỗi commit được duyệt → tag → bundle manifest và runtime manifest → OCI index và manifest Linux/amd64 → digest ACR → revision và traffic thực tế → bằng chứng R03–R06 và R08. Chạy lại kiểm tra artifact trên đúng image cuối khi chuỗi thay đổi. Nhóm quyết định rủi ro và phương án phục hồi trước R04. [Hồ sơ quyết định](reviews/workspace_audit_20261210.md#duyệt-rủi-ro-release-2) · [Runbook](../docs/WEB_DEPLOYMENT_VI.md#bàn-giao-digest-và-điều-kiện-r04)
+- **URL công khai:** [https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/)
+- **Định danh bất biến:** `bundle_id = 2377ef1b19bb` (`M4 + I2`, `T = 1,212031`), OCI index `sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea`, platform manifest `linux/amd64` `sha256:ffa396ad5c5d10024d479f1da7a12461e168be4d6437d6f1ed78a36299c1b8e9`.
+- **Cấu hình revision (`viettrust-demo--latest`):** chế độ `Single` (100% traffic), HTTPS-only (`allowInsecure = false`), không IP allowlist, `2 vCPU / 4 GiB`, `min 0 / max 2` replica, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0` (`/api/v1/product/import` trả `404`), không sidecar/mount.
+- **Kết quả nghiệm thu (17/12/2026):**
+  - **R03 & R06:** `196/196` tệp `/app` khớp manifest, `UID/GID = 10001`, `0` credential trên 14 layer / `47.113` tệp, duyệt rủi ro 8 nhóm CVE tồn dư theo điều kiện vận hành (`build/release-2-minh-acceptance/RISK_DECISIONS_VI-2026-12-17-public.md`).
+  - **R04 & R08:** cold start từ `0` replica `28,19 s <= 120 s` (wake `26,77 s`); kiểm HTTP và trình duyệt công khai xác nhận `/readyz = 200`, `/api/v1/model` khớp `2377ef1b19bb`, trang Mô hình hiển thị ma trận 4×4, sản phẩm mẫu hoạt động sạch ngoại trừ `favicon 404`.
+  - **R05 (lượt tải trộn 5 phút sạch, `r05-mixed-5min-clean-release2.json`):** `102` HTTP `200`, `23` HTTP `429`, `0` lỗi `5xx`/HTTP; `analyze p95 = 1,0184 s`, `explain p95 = 1,2224 s`, `product_50 p95 = 7,1554 s`, `batch_200 = 2/2 HTTP 200, max = 3,0278 s`, peak RSS `2,7380 GiB <= 3,6 GiB`.
+
+## Nghiệm thu local `release-2` trước phát hành (11/12/2026)
+
+Ngày 11/12/2026, candidate `0063c4380092` qua R03, R08, parity và phần credential/privacy local của R06. Hồ sơ ghi OCI index, platform manifest, CVE tồn dư và điều kiện triển khai. R06 của `release-1` giữ credential **FAIL**. [Audit Ledger](reviews/workspace_audit_20261210.md#nghiệm-thu-local-release-2-theo-d-129) · [Hướng dẫn triển khai](../docs/WEB_DEPLOYMENT_VI.md#42-quy-trình-cập-nhật-azure-container-apps-và-kiểm-tải-r04--r05)
 
 ## Phát hành G5 — R03, R04 và R05 (`release-1`)
 
@@ -56,7 +66,7 @@ Ngày 10/12/2026, Minh triển khai và kiểm chứng local trọn vẹn R02 (`
 ## Chuẩn bị R01 và R08
 
 Ngày 09/12/2026, Minh hoàn thiện R01 và R08 trên nhánh `feature/neural-release-dashboard` (đã merge qua PR #166 tại `7b7e987`) sau khi đồng bộ `origin/main` tại `108cbd7` (PR #164 G4 và PR #165 E06) và nhận đủ bàn giao riêng tư Đợt 1 + 2B từ Huy.
-[Hướng dẫn local](../docs/R01_R08_LOCAL_VI.md) ghi lệnh build, `scripts/smoke_test.py` và provenance đầu vào.
+[Hướng dẫn đóng gói và vận hành](../docs/WEB_DEPLOYMENT_VI.md#3-xây-dựng-và-kiểm-chứng-bundle-phát-hành-m4--i2-r01--r08) ghi lệnh build, `scripts/smoke_test.py` và provenance đầu vào.
 
 | Phần | Trạng thái và bằng chứng |
 |---|---|

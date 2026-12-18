@@ -1,13 +1,10 @@
 # Lộ trình thực hiện VietTrust
 
-**Cập nhật Goal 4 ngày 14/11/2026:** B04 có merge PR #94 trong checkout. Minh xác nhận QA B05 local; B11 đã qua build/run Docker Linux với model thật. [Hồ sơ thử](../reproducibility/release.md) ghi Azure Container Apps đã deploy theo D-93; HTTP/model thật qua, spending limit bật và cảnh báo 10 USD/tháng đã xác minh; không đóng gate nhóm.
-
-**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 10/12/2026.
+**Phiên bản:** 4.2.0 · **Ngày hợp đồng:** 23/10/2026 · **Đối chiếu trạng thái:** 18/12/2026.
 
 Tài liệu này giữ mã việc, phân công, mức và điều kiện hoàn thành. Trạng thái kèm
 bằng chứng tập trung ở [PROJECT_STATUS](PROJECT_STATUS.md); cách làm ở
-[IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md). [Hướng dẫn Week 7](WEEK7_HUY_VI.md)
-giữ cách chạy D07 và N03. Ngày 21/11, nhóm đã nghiệm thu G0/G1 (D-101, D-103); N03 chọn B\* = PhoBERT-base; N04 giữ L0 (D-103). Từ 05/12/2026, dự án không còn hạn theo tuần; hạn duy nhất là lần nộp cuối kỳ trong [checklist nộp bài](submission_checklist.md) (D-106).
+[IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md); danh sách nộp bài ở [checklist nộp bài](submission_checklist.md) (D-106). Toàn bộ Gate **G0–G4** đã hoàn tất và đóng băng; `release-2` (`bundle_id = 2377ef1b19bb`) đang chạy công khai trên Azure Container Apps từ 17/12/2026 ([hồ sơ phát hành](../reproducibility/release.md)).
 
 [Data report](reports/data_report/README.md) có bản LaTeX/PDF tiếng Anh riêng theo đề
 `docs/course/ml-data.pdf`; PDF và ZIP nằm ngay trong `docs/reports/data_report/`. D-97 cập nhật bố cục. Ngày 15/11, D-98 làm rõ cách hai người cùng rà nội dung và chốt nhãn, diễn giải agreement và cách đọc biểu đồ. D-99 sửa cách mô tả κ và thêm bảng agreement trước thống nhất. D-100 rút chi tiết κ xuống chú thích và gom phần trình bày n-gram, giữ cỡ chữ và kích thước hình. README báo cáo dẫn hồ sơ kiểm local. Bản báo cáo này không thay điều kiện hoàn thành B06, A04 hoặc các gate.
@@ -97,7 +94,7 @@ Nhóm đã nghiệm thu G0 ngày 21/11/2026 (D-103) theo điều kiện của PR
 | B11 | **Đã deploy Azure, smoke HTTP/model thật qua.** Build Linux, 2 CPU/4 GiB, non-root, readiness/web/API và offline warm-up qua; bản sao bundle hỏng bị chặn. Azure Malaysia West có URL công khai, registry riêng tư, managed identity, spending limit On và cảnh báo 10 USD/tháng. Startup từ 0 replica đo 4,462811 giây; xem bằng chứng và giới hạn theo [runbook](WEB_DEPLOYMENT_VI.md) | SV2 | TT | URL công khai chạy trước báo cáo tiến độ 1 |
 | B07 | **Đã merge qua PR #90 ngày 09/11/2026, D-70.** IB/I0, khai thác Train và review ledger đầy đủ; lexicon_v3 có hash; I0 Dev micro-F1 0,601036. [Bằng chứng](../reproducibility/insight/README.md) | SV2 | TT | Code/test, lexicon đã rà và điểm IB/I0 Dev đã có |
 | B08 | **Đã merge qua PR #90 ngày 09/11/2026.** TF-IDF + 30 LR; C=2, τ=0,3; Dev micro-F1 0,711554. [Bảng kết quả](../reproducibility/metrics/insight_dev.json) | SV2 | TT | Bảng pair/aspect F1, chín cấu hình, Train-only và convergence đã kiểm |
-| B06 | **Đã nộp 15/11/2026 (D-105).** Báo cáo tiến độ 1 của môn học là Data report: `02-data-report.pdf` trên Moodle. Bản nháp `progress/PROGRESS_WEEK6_VI.md` chỉ là hồ sơ nội bộ | SV1+SV2 | TT | Đã nộp |
+| B06 | **Đã nộp 15/11/2026 (D-105).** Báo cáo tiến độ 1 của môn học là Data report: `02-data-report.pdf` (`docs/reports/data_report/VietTrust_Data_Report.pdf`) trên Moodle | SV1+SV2 | TT | Đã nộp |
 
 ## Mốc 2b — Quy tắc, ReviewInsight và báo cáo sản phẩm (G2a; D-104 giữ đủ phạm vi)
 
@@ -162,7 +159,7 @@ ghi bảng đối chiếu SHA-256 đầy đủ cho gate G2a đã chốt ngày 09
 | R03 | **Xong 10/12/2026 (tag `release-1`, `4cab208`, PR #175).** Dockerfile CPU `M4 + I2` (`python:3.11-slim-bookworm` theo digest, JRE 17, VnCoreNLP đã kiểm hash, UID/GID `10001`, `VIETTRUST_BUNDLE_MODE=release`, `bundle_id = 8d0004773519`, `190/190` tệp khớp manifest, `pip check` xanh, warm-up `--network none` `14,47 s`, bundle sửa 1 byte fail-closed, Playwright Edge local xanh). [r03_docker_checks.json](../reproducibility/release/r03_docker_checks.json) | SV2 | TT | `docker run` local, `/readyz` = 200 |
 | R04 | **Xong 10/12/2026 (tag `release-1`).** Deploy Azure Container Apps `viettrust-demo` (`malaysiawest`, `2 vCPU`, `4 GiB`, `min 0 / max 2`, `spendingLimit = On`, `log_destination = null`, budget `10 USD/tháng`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`) bằng immutable digest `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc` trên [URL công khai](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io). HTTP + Playwright Edge xanh, cold start từ 0 replica `26,37 s <= 120 s`. [r04_azure_deployment.json](../reproducibility/release/r04_azure_deployment.json) | SV2 | TT | URL công khai chạy |
 | R05 | **Xong 10/12/2026.** Load test 5 phút, 2 người dùng đồng thời trên URL Azure (`scripts/load_test.py`, chỉ văn bản tự viết): `analyze` `p95 = 0,8903 s`, `explain` `p95 = 1,8655 s`, `product/analyze` 50 review `p95 = 6,7032 s`, `batch` 200 dòng `max = 2,9692 s`, cold start `26,37 s`, peak RSS container Linux cùng digest `2,7049 GiB` — đạt toàn bộ ngân sách `SYSTEM_SPEC §7`. [Hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--r03-r04-và-r05-release-1) · [r05_load_test.json](../reproducibility/release/r05_load_test.json) | SV2 | TT | `reproducibility/release.md` |
-| R06 | Quét secret và dữ liệu trên repo và đúng image theo digest đã triển khai | SV1 | TT | Không phát hiện. [Trạng thái và điều kiện mở chặn](submission_checklist.md#24-g5--đóng-gói-triển-khai-báo-cáo-và-nộp) |
+| R06 | **Hoàn tất trên `release-2` (17/12/2026, `bundle_id = 2377ef1b19bb`, OCI index `sha256:71b74121...`).** `release-1` FAIL credential và đã bị thay thế; `release-2` đạt 0 credential, 196/196 `/app` allowlist, duyệt rủi ro song phương, mở public HTTPS-only (`VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`). [Hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-công-khai-17122026) | SV1 | TT | Không phát hiện credential/dữ liệu trên đúng digest triển khai |
 | R07 | Quay video demo dự phòng | SV1+SV2 | TT | Video theo kịch bản DELIVERABLES §6 |
 
 ## Mốc 6 — Báo cáo, nộp và bảo vệ (G5)
@@ -170,6 +167,6 @@ ghi bảng đối chiếu SHA-256 đầy đủ cho gate G2a đã chốt ngày 09
 | Mã | Việc | Ai | Mức | Xong khi |
 |---|---|---|---|---|
 | W01 | **Xong 10/12/2026 ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)).** Nhóm không viết báo cáo tiếng Việt. Báo cáo tiếng Anh [`02-model-report.pdf`](reports/model_report/README.md) đáp ứng W01, có phụ lục khai báo công cụ AI; Huy và Minh đã duyệt (PR #171–#173). Nộp bài thuộc W04 | SV1+SV2 | TT | PDF, mọi số có nguồn |
-| W02 | Slide theo DELIVERABLES §5 | SV1+SV2 | TT | PDF + PPTX |
+| W02 | **Đang chờ nghiệm thu cuối (nhánh `feature/presentation-and-web-v2`).** Bản Web Presentation và 5 tệp bàn giao tĩnh/tương tác (`VietTrust-Submission-Static.{pdf,pptx}`, `VietTrust-Defense-Appendix-A-P.pdf`, `VietTrust-Submission-Complete.pdf`, `VietTrust-Presentation-Offline.html`) đã dựng và kiểm QA sau đợt sửa `VT-01`–`VT-07`; chờ Prompt 7 và nghiệm thu trước khi merge/nộp ([presentation/README.md](../presentation/README.md)) | SV1+SV2 | TT | PDF + PPTX đã nghiệm thu |
 | W03 | Tập demo, tập trả lời câu hỏi phản biện (DELIVERABLES §9) | SV1+SV2 | TT | Tập ít nhất 2 lần |
 | W04 | Đóng gói nộp: báo cáo, mã nguồn ZIP (không dữ liệu), mô hình (kênh riêng), slide, URL | SV1+SV2 | TT | [Checklist nộp bài](submission_checklist.md) tick hết; đã nộp trước hạn |

@@ -1,9 +1,10 @@
-# Bàn giao G2a của Minh
+# Bàn giao và tái lập G2a (`insight-freeze`)
 
-Ngày 08/12/2026. Worktree triển khai `feature/g2a-product-report` bắt đầu từ
-`348ec4e`. Worktree thí nghiệm I2 tại `artifacts/i2-worktree` dùng commit
-`7bbd252`. [Runbook](../../docs/G2A_MINH_VI.md) giữ lệnh chạy và cách tiếp tục.
-[Hồ sơ QA](validation_20261208.json) ghi kiểm local trên commit sạch.
+**Trạng thái đóng băng (09/12/2026):** toàn bộ G2a đã merge vào `main` qua PR #155 (`db9b433`) và chốt đóng băng qua PR #157 (`9464533`, annotated tag `insight-freeze` `8391b836`). Không sửa các tệp đã đóng băng sau tag; đối chiếu đầy đủ 25 SHA-256 tại [hồ sơ freeze](../freeze.md).
+
+Ngày 08/12/2026, worktree triển khai `feature/g2a-product-report` bắt đầu từ
+`348ec4e` và worktree thí nghiệm I2 tại `artifacts/i2-worktree` dùng commit
+`7bbd252`. [Hồ sơ QA](validation_20261208.json) ghi kiểm local trên commit sạch.
 
 | Việc | Bằng chứng local | Còn chờ |
 |---|---|---|
@@ -61,7 +62,7 @@ dung sai `2e-5`. Lượt kiểm lại dùng GPU ban đầu sau khi huấn luyệ
 Cả hai bộ logit seed lặp khớp với sai số tối đa `1.1920928955078125e-07`.
 Đã kiểm lại hash và thứ tự dòng của đủ 11 bộ logit.
 
-G2a còn mở. Xem [runbook G2a](../../docs/G2A_MINH_VI.md) để chạy các bước local.
+Trạng thái tại thời điểm ghi nhận 08/12 là chờ N20; gate G2a đã được chốt ngày 09/12 qua tag `insight-freeze` (`9464533`). Xem mục lệnh tái lập ở cuối tài liệu này.
 
 ## Kiểm sau khi áp dụng D-113
 
@@ -156,3 +157,26 @@ Java và pytest hoàn tất với mã 0.
 - Bản sửa local đạt 808 test Python, 14 test web và 1.224 phép kiểm tài liệu.
   Ruff, mypy và `git diff --check` đạt. Huy rà lại bản sửa trên PR
   trước khi hai người nghiệm thu N20.
+
+## Lệnh tái lập và kiểm chứng G2a (lịch sử)
+
+Các lệnh sau dùng để đối chiếu lại quy tắc, bằng chứng và kiểm thử G2a (chỉ ghi vào thư mục output mới dưới `artifacts/`, không sửa tệp đã đóng băng trong [freeze.md](../freeze.md)):
+
+```powershell
+# 1. Kiểm tra fixture quy tắc (B09), báo cáo sản phẩm (B10) và end-to-end (B12)
+.venv/Scripts/python.exe -m pytest -q tests/test_fixtures_spec.py tests/test_product_report.py tests/test_endtoend.py
+
+# 2. Kiểm tra thuật ngữ MatchGate theo ngoại lệ D-114 (N19)
+.venv/Scripts/python.exe -X utf8 scripts/audit_matchgate_terms.py
+
+# 3. Chạy màn chọn backbone I2 trên CUDA (N13, môi trường .venv-gpu theo docs/LOCAL_GPU_VI.md)
+.venv-gpu/Scripts/python.exe scripts/run_i2_screen.py --plan
+.venv-gpu/Scripts/python.exe scripts/run_i2_screen.py --timing --device cuda
+.venv-gpu/Scripts/python.exe scripts/run_i2_screen.py --execute --device cuda
+.venv/Scripts/python.exe scripts/run_i2_screen.py --export-logits --output artifacts/i2-worktree/artifacts/i2_screen_v1
+
+# 4. Đo mệnh đề bằng chứng (N14, D-113), quyết định runtime (N15) và MatchGate Dev (N19)
+.venv/Scripts/python.exe scripts/run_insight_evidence.py --i2-run artifacts/i2-worktree/artifacts/i2_screen_v1 --output artifacts/insight/n14_all.json
+.venv/Scripts/python.exe scripts/run_g2a_dev.py n15 --i2-run artifacts/i2-worktree/artifacts/i2_screen_v1 --output artifacts/insight/n15_dev.json
+.venv/Scripts/python.exe scripts/run_g2a_dev.py n19-policy --i2-run artifacts/i2-worktree/artifacts/i2_screen_v1 --runtime-decision reproducibility/metrics/insight_runtime_decision_20261208.json --output artifacts/insight/n19_policy.json
+```

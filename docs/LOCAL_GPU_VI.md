@@ -1,10 +1,9 @@
 # GPU laptop — môi trường CUDA chung và số đo N02
 
-Đối chiếu 09/12/2026. Trang này hướng dẫn môi trường CUDA dùng chung của nhóm theo
-[D-112](../reproducibility/decisions.md#d-112--unify-the-local-cuda-environment-on-torch-2150cu132-and-keep-cpu-serving-and-ci)
-và giữ hồ sơ đo laptop của Huy theo D-85/D-86.
-[PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái nhóm;
-[Week 7](WEEK7_HUY_VI.md) giữ điều kiện chạy N03.
+Đối chiếu 18/12/2026. Trang này hướng dẫn môi trường huấn luyện CUDA dùng chung theo
+[D-112](../reproducibility/decisions.md#d-112--unify-the-local-cuda-environment-on-torch-2150cu132-and-keep-cpu-serving-and-ci),
+phương án dự phòng trên Kaggle GPU, và giữ hồ sơ đo laptop của Huy (D-85/D-86) cùng tóm tắt D07/N03.
+[PROJECT_STATUS](PROJECT_STATUS.md) giữ trạng thái nhóm và bằng chứng hiện hành.
 
 ## 1. Mục đích và phạm vi
 
@@ -197,6 +196,17 @@ giữ kết quả đối chiếu và bảo toàn. Artifact riêng tư nằm ở
 thời gian máy khả dụng còn `null`, G1 còn `false`, N03 đã chạy 0 fit.
 
 Cập nhật 21/11/2026 (D-101): N03 đã chạy trên máy này với bản readiness riêng
-ngày 21/11. Run có 39 fit, 3,60 giờ fit và kết thúc sau khoảng 3 giờ 40 phút.
-Thời gian thật thấp hơn dự toán vì phần lớn fit dừng sớm sau 4–5 epoch. Số này
-chỉ mô tả N03; không dùng nó thay dự toán của các task sau khi chưa đo lại.
+ngày 21/11 (`reproducibility/week7/readiness_n03_20261121.json`). Run có 39 fit, 3,60 giờ fit và kết thúc sau khoảng 3 giờ 40 phút,
+chọn `B* = vinai/phobert-base` (`lr = 2e-5`, `SD_L0 = 0,011028`; chi tiết ở [`backbone_screen.json`](../reproducibility/metrics/backbone_screen.json) và [`context_audit.json`](../reproducibility/week7/context_audit.json)).
+Thời gian thật thấp hơn dự toán vì phần lớn fit dừng sớm sau 4–5 epoch.
+
+## 6. Phương án dự phòng trên Kaggle GPU
+
+Nhóm giữ các notebook sạch output dưới `notebooks/` (`kaggle_backbone_screen.ipynb`, `kaggle_reviewguard_cv.ipynb`, `kaggle_test_event.ipynb`) và tệp phụ thuộc `requirements-kaggle.txt` cho trường hợp cần chạy trên GPU Tesla T4 của Kaggle:
+
+1. Xác minh tài khoản Kaggle, tạo notebook ở chế độ **Private**, bật **Accelerator = GPU** và **Internet**.
+2. Kiểm tra nhanh runtime bằng một ô kiểm `torch.cuda.is_available()`, phép tính tensor trên GPU và kết nối HTTPS tới PyPI trước khi cài phụ thuộc ghim từ `requirements-kaggle.txt`.
+3. Đóng gói dữ liệu/mã vào các Kaggle Dataset **Private** (`viettrust-data`, `viettrust-code`, `viettrust-artifacts`) bằng `scripts/prepare_kaggle.py`; không công khai dữ liệu thô, nhãn hoặc trọng số nghiên cứu.
+4. Khi hoàn tất phiên, dùng **Quick Save** để lưu output tổng hợp và **Stop session** để không tiêu tốn thêm quota GPU.
+
+Bằng chứng kiểm môi trường Kaggle (Tesla T4, PyTorch CUDA) lưu tại `reproducibility/week5/validation.json` và `reproducibility/week6/README.md` (N01/N02). Toàn bộ các lượt huấn luyện chính thức từ N03 đến sự kiện Test G4 đã hoàn tất trên GPU local theo `.venv-gpu` ở mục 2.

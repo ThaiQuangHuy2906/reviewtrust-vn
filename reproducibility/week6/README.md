@@ -24,7 +24,7 @@
 - [x] B11 đã có URL công khai trên Azure theo D-93, smoke HTTP/model thật qua; startup và giới hạn theo hồ sơ thử. B04 đã merge PR #94; B05 có xác nhận QA local, Goal 4 đã merge qua PR #95. B07/B08 đã có bằng chứng merge. [Hồ sơ thử](../release.md) giữ giới hạn nghiệm thu.
 - [ ] Nhóm nghiệm thu G0/G1 theo hợp đồng và hoàn tất việc nộp B06. Bằng chứng kỹ thuật G0 local không tự thay xác nhận nhóm.
 
-Các bước Huy cần làm nằm trong [hướng dẫn Week 6](../../docs/WEEK6_HUY_VI.md). [PROJECT_STATUS](../../docs/PROJECT_STATUS.md) là đầu mối trạng thái; [báo cáo tiến độ](../../docs/progress/PROGRESS_WEEK6_VI.md) là bản nháp.
+[PROJECT_STATUS](../../docs/PROJECT_STATUS.md) là đầu mối trạng thái hiện hành; báo cáo dữ liệu chính thức nằm tại [docs/reports/data_report/README.md](../../docs/reports/data_report/README.md).
 
 Phần kỹ thuật riêng của Huy trong Week 6 đã đủ bằng chứng; A03 và lượt A04 của Huy cũng hoàn tất. Cập nhật 14/11: A04 chung đã đủ SV2, agreement và bộ adjudicated theo xác nhận của nhóm; B06 chưa có xác nhận đã nộp. D07 được phép sang Week 7; G0/G1 và phần Minh giữ chủ sở hữu, không suy ra hoàn tất từ kết quả của Huy. `synchronization_delivery` trong [validation.json](validation.json) ghi trạng thái commit/push/CI của lần bàn giao Week 6; PROJECT_STATUS giữ trạng thái hiện hành.
 

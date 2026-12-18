@@ -1,7 +1,6 @@
 # Checklist nộp bài VietTrust
 
-**Hạn nộp chính thức trên Moodle: 12/12/2026 23:30** (mục tiêu hoàn tất nội bộ: **21:30**; D-106, D-117). Đây là lần nộp cuối kỳ, gồm báo cáo mô hình `02-model-report.pdf` ([ml-model.pdf](course/ml-model.pdf)) và đủ năm sản phẩm
-của đề môn học. Dự án không còn hạn theo tuần: nhóm làm lúc nào cũng được, miễn là đủ, đúng quy tắc và nộp trước hạn này.
+**Lịch nộp Moodle:** Huy xác nhận hạn nộp `Model report` (`02-model-report.pdf`, [ml-model.pdf](course/ml-model.pdf)) đã dời sang **19/12/2026 23:30** giờ Việt Nam (phạm vi gia hạn ngoài `Model report` và biên nhận nộp bài chưa xác minh); mốc **12/12/2026 23:30** (D-106, D-117) là lịch trước đó. Dự án không còn hạn theo tuần: nhóm hoàn tất đủ năm sản phẩm, đúng quy tắc và nộp trước hạn chính thức.
 
 ## Cách dùng
 
@@ -29,8 +28,8 @@ Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](D
 - [ ] **Báo cáo (`02-model-report.pdf`, tiếng Anh).** Nhóm duyệt báo cáo W01 theo [đề ml-model.pdf](course/ml-model.pdf) ngày 10/12 ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)). [Hướng dẫn báo cáo](reports/model_report/README.md) liên kết bằng chứng phần API và triển khai. Khi làm W04, đối chiếu bảy bước của đề và gắn đúng bằng chứng phát hành vào gói nộp.
 - [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
 - [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
-- [ ] **Slide bảo vệ (PDF và PPTX).** Cần: W02.
-- [ ] **URL ứng dụng web công khai.** Chạy đúng bundle đã đánh giá; `/readyz` trả 200. Cần: R03, R04, R05, R08 (đã triển khai bản `release-1` `bundle_id = 8d0004773519` trên Azure, sẵn sàng nộp nhưng chưa nộp).
+- [ ] **Slide bảo vệ (PDF và PPTX).** Bản dự thảo đầy đủ sau đợt sửa `VT-01`–`VT-07` đã có tại `presentation/deliverables/` (`VietTrust-Submission-Static.pdf` 26 trang, `VietTrust-Submission-Static.pptx` 26 trang + 26 ghi chú, `VietTrust-Submission-Complete.pdf` 42 trang, `VietTrust-Presentation-Offline.html`) trên nhánh `feature/presentation-and-web-v2`; chờ Prompt 7 và nghiệm thu cuối trước khi nộp. Cần: W02.
+- [ ] **URL ứng dụng web công khai.** Bản `release-2` (`bundle_id = 2377ef1b19bb`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`) đã mở công khai ngày 17/12/2026 tại `https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/`, qua R03–R06 và R08 công khai ([hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-công-khai-17122026)); sẵn sàng nộp nhưng chưa nộp W04.
 
 ## 2. Việc còn lại theo thứ tự gate
 
@@ -89,24 +88,22 @@ Test: A05 đã xong; A06 đã xong nếu nhóm giữ VietTrust-Live.
 
 ### 2.4 G5 — đóng gói, triển khai, báo cáo và nộp
 
-Các ô R03–R05 dưới đây ghi kết quả của `release-1`. Nếu nhóm phê duyệt `release-2`, nghiệm thu lại R03–R06 và R08 theo digest mới trước khi dùng bản đó làm bằng chứng W04. [Kế hoạch phát hành](WEB_DEPLOYMENT_VI.md#kế-hoạch-release-2-chờ-phê-duyệt)
+Bản phát hành công khai hiện hành trên Azure Container Apps là **`release-2`** (`bundle_id = 2377ef1b19bb`, OCI index `sha256:71b74121...`, mở public ngày 17/12/2026 sau khi duyệt rủi ro song phương, đạt R03–R06 và R08 công khai). Bản `release-1` trước đó (`bundle_id = 8d0004773519`) đã bị thay thế và loại khỏi phương án rollback do FAIL credential R06. Xem [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-công-khai-17122026) và [hướng dẫn triển khai](WEB_DEPLOYMENT_VI.md).
 
-Bản local gốc `4a0bd24`, bundle `ddebc590d348`, đã đạt R03 và R08 trên Linux/amd64. Bản vá phụ thuộc D-128 dùng một image local riêng. Bước chặn phụ thuộc của `release-2` còn **BLOCKED**. R04 và R05 cần revision và digest được duyệt. [Security Remediation Checklist](../reproducibility/reviews/workspace_audit_20261210.md#security-remediation-checklist)
-
-- [x] R01 — bundle phát hành và `card.json` · Minh · TT (đã merge PR #166 `7b7e987`, `bundle_id = a94fecde69ca`, parity CPU `2,41e-8 <= 1e-4`, build lại từ commit có tag trước R03, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
-- [x] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT (đã merge PR #166 `7b7e987`, Playwright offline trên bundle thật và 3 ca `test_product_browser.py` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r01-và-r08))
-- [x] R02 — `/explain` và trang Mô hình · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, test unit/API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
-- [x] R09 — nhập từ link sản phẩm · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, mặc định tắt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`, kiểm lại `tiki.vn/robots.txt` và demo 1 sản phẩm Tiki thật `23` review, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
-- [x] R10 — `/batch` và trang Hàng loạt · Minh · MR (xong 10/12, merge qua PR #168 tại `15b8bfd`, test API/Node/Playwright và smoke bundle thật `a94fecde69ca` xanh, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
-- [x] R03 — Dockerfile với bundle phát hành · Minh · TT (xong 10/12 trên tag `release-1` `4cab208`, `bundle_id = 8d0004773519`, `190/190` tệp khớp manifest, non-root `10001`, warm-up `--network none` `14,47 s`, sửa 1 byte fail-closed, Playwright Edge local xanh, [r03_docker_checks.json](../reproducibility/release/r03_docker_checks.json))
-- [x] R04 — deploy Azure đúng bundle đã đánh giá · Minh · TT (xong 10/12, digest `sha256:dc88bb24d459bb9722620c4b1eeab00bb7b2b35e3662868c28096b105f2209cc`, `2 vCPU / 4 GiB`, `min 0 / max 2`, `VIETTRUST_ENABLE_PRODUCT_IMPORT=1`, `spendingLimit = On`, HTTP + Playwright Edge xanh, cold start từ 0 replica `26,37 s <= 120 s`, [r04_azure_deployment.json](../reproducibility/release/r04_azure_deployment.json))
-- [x] R05 — load test · Minh · TT (xong 10/12, 5 phút 2 người dùng trên Azure: `analyze p95 = 0,89 s`, `explain p95 = 1,87 s`, `product 50 p95 = 6,70 s`, `batch 200 max = 2,97 s`, peak RSS `2,70 GiB` — đạt đủ `SYSTEM_SPEC §7`, [r05_load_test.json](../reproducibility/release/r05_load_test.json))
-- [ ] R06 · Huy, Minh · TT. Credential **FAIL** trên `release-1`, privacy và integrity **PASS** trong phạm vi kiểm, dependency security **BLOCKED**. Candidate `release-2` bundle `0063c4380092` qua credential/privacy và integrity local. Duyệt rủi ro, xác minh đúng digest mới trên registry và revision nhận traffic trước khi đóng Issue #146. [Hồ sơ duyệt rủi ro](../reproducibility/reviews/workspace_audit_20261210.md#duyệt-rủi-ro-release-2)
+- [x] R01 — bundle phát hành và `card.json` · Minh · TT (đã merge PR #166 `7b7e987`; build chính thức `release-2` `bundle_id = 2377ef1b19bb` trên tag `release-2` `c506451`, parity CPU đạt, [hồ sơ phát hành](../reproducibility/release.md))
+- [x] R08 — dashboard sản phẩm với mô hình runtime · Minh · TT (đã merge PR #166 `7b7e987`; smoke trình duyệt công khai trên `release-2` `bundle_id = 2377ef1b19bb` đạt, [hồ sơ phát hành](../reproducibility/release.md))
+- [x] R02 — `/explain` và trang Mô hình · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, [hồ sơ phát hành](../reproducibility/release.md#chuẩn-bị-r02-r09-và-r10))
+- [x] R09 — nhập từ link sản phẩm · Minh · MT (xong 10/12, merge qua PR #168 tại `15b8bfd`, mặc định tắt `VIETTRUST_ENABLE_PRODUCT_IMPORT=0` trên bản `release-2` công khai)
+- [x] R10 — `/batch` và trang Hàng loạt · Minh · MR (xong 10/12, merge qua PR #168 tại `15b8bfd`)
+- [x] R03 — Dockerfile với bundle phát hành · Minh · TT (đạt trên `release-1` 10/12 và tái xác minh trên `release-2` `c506451` `bundle_id = 2377ef1b19bb` với `196/196` tệp `/app`, UID `10001`, `--verify-only` xanh)
+- [x] R04 — deploy Azure đúng bundle đã đánh giá · Minh · TT (bản công khai hiện hành: `release-2`, digest `sha256:71b74121...`, `bundle_id = 2377ef1b19bb`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`, cold start từ `0` replica `28,19 s <= 120 s`)
+- [x] R05 — load test · Minh · TT (bản công khai `release-2` ngày 17/12: 5 phút tải trộn sạch đạt đủ `SYSTEM_SPEC §7`: `analyze p95 = 1,02 s`, `explain p95 = 1,22 s`, `product_50 p95 = 7,16 s`, `batch_200 max = 3,03 s`, peak RSS `2,74 GiB`)
+- [x] R06 — quét secret, dữ liệu và phụ thuộc trên đúng digest triển khai · Huy + Minh · TT (hoàn tất trên `release-2` ngày 17/12: `0` credential trên 14 layer / `47.113` tệp, duyệt rủi ro song phương trong `build/release-2-minh-acceptance/RISK_DECISIONS_VI-2026-12-17-public.md`; PR #181 ghi nhận đóng `#146` trên remote)
 - [ ] R07 — video demo dự phòng · Huy + Minh · TT
 - [x] W01 — báo cáo cuối · Huy + Minh · TT (xong 10/12 theo [D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01): báo cáo tiếng Anh `02-model-report.pdf`, nhóm đã duyệt)
-- [ ] W02 — slide · Huy + Minh · TT
+- [ ] W02 — slide · Huy + Minh · TT (5 tệp bàn giao đã dựng tại `presentation/deliverables/` trên `feature/presentation-and-web-v2`; chờ Prompt 7 và nghiệm thu cuối)
 - [ ] W03 — tập demo và câu hỏi phản biện · Huy + Minh · TT
-- [ ] W04 — đóng gói và nộp `02-model-report.pdf` cùng năm sản phẩm trước hạn Moodle 12/12/2026 23:30 (mục tiêu nội bộ 21:30) · Huy + Minh · TT
+- [ ] W04 — đóng gói và nộp `02-model-report.pdf` cùng năm sản phẩm trước hạn Moodle (Model report: `19/12/2026 23:30`; lịch cũ `12/12/2026 23:30`) · Huy + Minh · TT
 
 ## 3. Không được bỏ để kịp hạn
 
