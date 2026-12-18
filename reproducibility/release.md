@@ -1,14 +1,14 @@
 # Hồ sơ chuẩn bị phát hành
 
-## Chuẩn bị ứng viên cục bộ `release-3-candidate` (18/12/2026, chưa phát hành)
+## Chuẩn bị ứng viên cục bộ `release-3-candidate` và bàn giao `release-3` cho Minh (18/12/2026, chưa phát hành)
 
-*(Bản công khai hiện hành trên Azure Container Apps vẫn là **`release-2`** `bundle_id = 2377ef1b19bb` bên dưới. Ứng viên `release-3-candidate` chỉ được kiểm định ở mức bundle và staged container context cục bộ trên nhánh `feature/presentation-and-web-v2`; chưa build image Docker và chưa triển khai Azure.)*
+*(Bản công khai hiện hành trên Azure Container Apps vẫn là **`release-2`** `bundle_id = 2377ef1b19bb` bên dưới; không mô tả `release-2` là `release-3`. Nhánh `feature/presentation-and-web-v2` đã được merge vào `main` qua [PR #182](https://github.com/ThaiQuangHuy2906/reviewtrust-vn/pull/182) tại `56a6ce42a0c19e9a4781b82f79eff1da749851ff`. **Minh phụ trách toàn bộ `release-3`**, gồm chốt bundle chính thức từ commit `main` sạch có tag, build/kiểm định Docker, cổng nghiệm thu, triển khai Azure, smoke/load test, rollback readiness và hồ sơ phát hành production.)*
 
 - **Thư mục cục bộ ngoài Git:** `models/bundles/release-3-candidate` (không ghi đè `models/bundles/release-2-final-20261211/`).
-- **Định danh ứng viên:** `bundle_id = 8091c5b08ba1`, `stage = release_bundle_verified_g4`, `manifest.json` SHA-256 `8091c5b08ba1c02c300402213a2618fd0db33b81bac44d34428b7b6b0c763001`, `base_commit = 752b8876da5fa657a3b578fcf5645771571df04c`, `source_sha256` khớp `181/181` tệp `src/reviewtrust/` + `web/` (gồm `48` tệp `web/` và `23` tệp `web/fonts/`).
+- **Định danh ứng viên tiền merge (không phải `release-3` chính thức):** `bundle_id = 8091c5b08ba1`, `stage = release_bundle_verified_g4`, `manifest.json` SHA-256 `8091c5b08ba1c02c300402213a2618fd0db33b81bac44d34428b7b6b0c763001`, `base_commit = 752b8876da5fa657a3b578fcf5645771571df04c` (commit trước merge, không có tag). Khi build ở Prompt 8, `source_sha256` khớp `181/181` tệp `src/reviewtrust/` + `web/` (gồm `48` tệp `web/` và `23` tệp `web/fonts/`). Lưu ý sau khi checkout `main` `56a6ce4` trên Windows (`core.autocrlf=true`): `180/181` tệp khớp byte, riêng `web/fonts/OFL-1.1.txt` (chưa ghim `eol=lf` trong `.gitattributes`) chuyển sang CRLF (`6896c769...` thay vì LF `7d964106...`). Do đó ứng viên này **không** thay thế bước build chính thức `release-3` từ commit `main` sạch có tag trên đúng checkout dùng để chạy `scripts/prepare_container.py --mode release`.
 - **Kiểm định offline (`scripts/smoke_test.py --offline`, đối chiếu `artifacts/predictions/test_event`):** `M4` khớp `5/5` argmax với `max_abs_probability_difference = 2,41e-8 <= 1e-4`; `I2` UIT khớp `5/5` cặp và span (`18` cặp); `I2` VietTrust-Eval khớp `5/5` cặp và span (`7` cặp).
-- **Kiểm định staged context (`scripts/prepare_container.py --mode release` + `reviewtrust.serving.container --verify-only`):** `229` tệp runtime, mã thoát `0` (thư mục context tạm đã dọn sau khi xác minh).
-- **Trạng thái Docker và Azure:** `docker buildx` và `docker run` bị chặn cục bộ do máy thiếu runtime Docker/WSL distro và phiên làm việc không có quyền Administrator UAC (`IsAdmin = False`); chưa thực hiện kiểm định container Linux hay triển khai Azure.
+- **Kiểm định staged context cục bộ tại Prompt 8 (`scripts/prepare_container.py --mode release` + `reviewtrust.serving.container --verify-only`):** `229` tệp runtime, mã thoát `0` (thư mục context tạm đã dọn sau khi xác minh).
+- **Trạng thái Docker và Azure:** chưa build image Docker `release-3`, chưa chạy container Linux kiểm định và chưa triển khai Azure; toàn bộ khâu phát hành `release-3` được bàn giao cho Minh theo [WEB_DEPLOYMENT_VI](../docs/WEB_DEPLOYMENT_VI.md#12-web-application-nâng-cấp-trên-main-và-bàn-giao-release-3-cho-minh) và [D-130](decisions.md#d-130--đóng-gói-bàn-giao-cuối-hợp-nhất-pr-182-xác-nhận-nộp-model-report-và-bàn-giao-release-3-cho-minh).
 
 ## Phát hành G5 — release-2 (17/12/2026)
 
