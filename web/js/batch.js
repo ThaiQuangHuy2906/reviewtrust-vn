@@ -4,20 +4,56 @@ import {
   filterAndSortRows,
   validateBatchResponse,
 } from "./batch-contract.mjs";
-import { errorMessage, percent, requestJson, RequestSlot, validateIdentity } from "./contract.js";
+import { WARNINGS, errorMessage, percent, requestJson, RequestSlot, validateIdentity } from "./contract.js";
+import { createEl, createSvgEl, triggerReveal } from "./ui-motion.mjs";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("batch-form");
 const fileInput = byId("batch-file");
+const dropzone = byId("batch-dropzone");
+const fileMetaEl = byId("batch-file-meta");
 const submitBtn = byId("batch-submit");
 const statusEl = byId("batch-status");
 const resultsEl = byId("batch-results");
 const filterState = byId("filter-state");
 const filterMode = byId("filter-mode");
 const sortRows = byId("sort-rows");
+const filterCountEl = byId("batch-filter-count");
 const slot = new RequestSlot();
+
 let currentData = null;
+let selectedFile = null;
 let modelGeneration = 0;
+
+const LABEL_META = Object.freeze({
+  "NO-SPAM": { text: "Bình thường", tag: "tag tag-ok" },
+  "SPAM-1": { text: "Quảng cáo", tag: "tag tag-context" },
+  "SPAM-2": { text: "Giao hàng / Shop", tag: "tag tag-warn" },
+  "SPAM-3": { text: "Rác", tag: "tag tag-flag" },
+});
+
+const STATE_META = Object.freeze({
+  NO_SPAM_TOP: { text: "Nghiêng bình thường", tag: "tag tag-ok" },
+  MIXED_EVIDENCE: { text: "Chưa rõ ràng", tag: "tag tag-warn" },
+  SPAM_TOP: { text: "Nghiêng spam", tag: "tag tag-flag" },
+});
+
+function formatInferenceMode(mode, short = false) {
+  if (!mode) return "-";
+  if (mode === "review_only") {
+    return short ? "Chỉ đọc đánh giá" : "Chế độ chỉ đọc nội dung đánh giá";
+  }
+  return mode;
+}
+
+function formatFileSize(bytes) {
+  if (typeof bytes !== "number" || !Number.isFinite(bytes)) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} KB`;
+  }
+  return `${(bytes / (1024 * 1024)).toLocaleString("vi-VN", { maximumFractionDigits: 2 })} MiB`;
+}
 
 function setStatus(text, kind = "idle") {
   statusEl.textContent = text;
@@ -27,6 +63,20 @@ function setStatus(text, kind = "idle") {
 function setBusy(busy) {
   submitBtn.disabled = busy;
   submitBtn.textContent = busy ? "Đang xử lý lô CSV…" : "Phân tích lô CSV →";
+}
+
+function updateSelectedFile(file) {
+  selectedFile = file || null;
+  if (dropzone) dropzone.dataset.hasFile = selectedFile ? "true" : "false";
+  if (fileMetaEl) {
+    if (selectedFile) {
+      fileMetaEl.textContent = `${selectedFile.name} (${formatFileSize(selectedFile.size)})`;
+      fileMetaEl.hidden = false;
+    } else {
+      fileMetaEl.textContent = "";
+      fileMetaEl.hidden = true;
+    }
+  }
 }
 
 function triggerDownload(filename, content, mimeType) {
@@ -49,11 +99,11 @@ async function loadModel() {
     const model = validateIdentity(await requestJson("/api/v1/model", { signal: controller.signal }));
     if (generation === modelGeneration) {
       const cal = model.calibration.applied ? "đã hiệu chỉnh" : "chưa hiệu chỉnh";
-      byId("model-status").textContent = `${model.model_id}, bundle ${model.bundle_id} (${cal})`;
+      byId("model-status").textContent = `Mô hình ${model.model_id}, gói ${model.bundle_id} (${cal})`;
     }
   } catch (error) {
     if (generation === modelGeneration) {
-      byId("model-status").textContent = `Metadata mô hình: ${errorMessage(error)}`;
+      byId("model-status").textContent = `Trạng thái mô hình: ${errorMessage(error)}`;
     }
   } finally {
     clearTimeout(timeout);
@@ -63,23 +113,25 @@ async function loadModel() {
 function renderStats(data) {
   const container = byId("batch-stats");
   container.replaceChildren();
-  const cards = [
-    ["Tổng dòng dữ liệu", String(data.total_rows)],
-    ["Dự đoán thành công", String(data.succeeded_rows)],
-    ["Dòng lỗi đầu vào", String(data.failed_rows)],
-    ["Dòng trống bỏ qua", String(data.blank_lines_ignored)],
+  const cells = [
+    ["Tổng dòng dữ liệu", String(data.total_rows), "Số dòng đọc từ tệp", "ledger-cell"],
+    ["Dự đoán thành công", String(data.succeeded_rows), "Đã phân loại 4 nhóm", "ledger-cell ledger-cell--ok"],
+    [
+      "Dòng lỗi đầu vào",
+      String(data.failed_rows),
+      "Không đủ điều kiện xử lý",
+      data.failed_rows > 0 ? "ledger-cell ledger-cell--flag" : "ledger-cell",
+    ],
+    ["Dòng trống bỏ qua", String(data.blank_lines_ignored), "Tự động loại bỏ", "ledger-cell"],
   ];
-  for (const [label, value] of cards) {
-    const card = document.createElement("div");
-    card.className = "stat-card";
-    const span = document.createElement("span");
-    span.className = "stat-label";
-    span.textContent = label;
-    const strong = document.createElement("strong");
-    strong.className = "stat-value";
-    strong.textContent = value;
-    card.append(span, strong);
-    container.append(card);
+  for (const [label, value, sub, className] of cells) {
+    const cell = createEl("div", className);
+    cell.append(
+      createEl("span", "ledger-label", label),
+      createEl("strong", "ledger-value", value),
+      createEl("span", "ledger-sub", sub),
+    );
+    container.append(cell);
   }
 }
 
@@ -88,55 +140,67 @@ function renderFacets(data) {
   facets.replaceChildren();
   const modes = Object.entries(data.summary.by_inference_mode || {});
   if (!modes.length) {
-    const p = document.createElement("p");
-    p.className = "hint";
-    p.textContent = "Chưa có dòng nào suy luận thành công để vẽ biểu đồ phân bố.";
-    facets.append(p);
+    facets.append(createEl("p", "hint", "Chưa có dòng nào suy luận thành công để hiển thị phân bố."));
     return;
   }
   const palette = [
-    ["NO_SPAM_TOP", "Nghiêng về bình thường", "#0a8465"],
-    ["MIXED_EVIDENCE", "Chưa rõ ràng", "#d97706"],
-    ["SPAM_TOP", "Nghiêng về spam", "#d91c48"],
+    ["NO_SPAM_TOP", "Nghiêng bình thường", "#0E5A4C", "facet-dot facet-dot--ok"],
+    ["MIXED_EVIDENCE", "Chưa rõ ràng", "#C2651C", "facet-dot facet-dot--warn"],
+    ["SPAM_TOP", "Nghiêng spam", "#B83A4B", "facet-dot facet-dot--flag"],
   ];
-  for (const [modeName, stats] of modes) {
-    const box = document.createElement("div");
-    box.className = "stat-card";
-    const title = document.createElement("strong");
-    title.textContent = `Chế độ ${modeName} (${stats.total} dòng hợp lệ)`;
-    box.append(title);
 
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 100 6");
-    svg.setAttribute("preserveAspectRatio", "none");
-    svg.setAttribute("class", "facet-bar");
-    svg.setAttribute("aria-hidden", "true");
+  for (const [modeName, stats] of modes) {
+    const card = createEl("div", "facet-card");
+    const head = createEl("div", "facet-card-head");
+    head.append(
+      createEl("span", "facet-title", formatInferenceMode(modeName)),
+      createEl("span", "facet-total", `${stats.total.toLocaleString("vi-VN")} dòng hợp lệ`),
+    );
+    card.append(head);
+
+    const svg = createSvgEl("svg", {
+      viewBox: "0 0 100 10",
+      preserveAspectRatio: "none",
+      class: "facet-bar",
+      "aria-hidden": "true",
+    });
+
     let offset = 0;
-    const legend = document.createElement("p");
-    legend.className = "hint";
-    const parts = [];
-    for (const [stateKey, labelVi, color] of palette) {
+    const legend = createEl("ul", "facet-legend");
+    for (const [stateKey, labelVi, color, dotClass] of palette) {
       const count = stats.decision_states?.[stateKey] ?? 0;
-      const width = stats.total > 0 ? (100 * count) / stats.total : 0;
+      const ratio = stats.total > 0 ? count / stats.total : 0;
+      const width = ratio * 100;
       if (width > 0) {
-        const rect = document.createElementNS(svg.namespaceURI, "rect");
-        rect.setAttribute("x", String(offset));
-        rect.setAttribute("y", "0");
-        rect.setAttribute("width", String(width));
-        rect.setAttribute("height", "6");
-        rect.setAttribute("fill", color);
-        svg.append(rect);
+        svg.append(createSvgEl("rect", {
+          x: offset,
+          y: 0,
+          width,
+          height: 10,
+          fill: color,
+        }));
         offset += width;
       }
-      parts.push(`${labelVi}: ${count}`);
+      const item = createEl("li", "facet-legend-item");
+      item.append(
+        createEl("span", dotClass),
+        createEl("span", "", `${labelVi}: ${count.toLocaleString("vi-VN")} (${(ratio * 100).toFixed(1)}%)`),
+      );
+      legend.append(item);
     }
-    legend.textContent = parts.join(", ");
-    const labelsLine = document.createElement("p");
-    labelsLine.className = "hint";
-    labelsLine.textContent = Object.entries(stats.labels || {})
-      .map(([k, v]) => `${k}: ${v}`).join(", ");
-    box.append(svg, legend, labelsLine);
-    facets.append(box);
+
+    const classRow = createEl("div", "facet-classes");
+    const classEntries = Object.entries(stats.labels || {});
+    for (const [labelCode, count] of classEntries) {
+      const meta = LABEL_META[labelCode] || { text: labelCode, tag: "tag tag-muted" };
+      const pill = createEl("span", meta.tag, `${meta.text}: ${count.toLocaleString("vi-VN")}`);
+      pill.setAttribute("title", labelCode);
+      classRow.append(pill);
+    }
+
+    card.append(svg, legend);
+    if (classEntries.length) card.append(classRow);
+    facets.append(card);
   }
 }
 
@@ -149,9 +213,22 @@ function populateModeFilter(data) {
   for (const mode of Object.keys(data.summary.by_inference_mode || {})) {
     const opt = document.createElement("option");
     opt.value = mode;
-    opt.textContent = mode;
+    opt.textContent = formatInferenceMode(mode, true);
     filterMode.append(opt);
   }
+}
+
+function buildTagCell(meta, fallbackText, titleText = "") {
+  const td = document.createElement("td");
+  if (!meta) {
+    td.className = "cell-muted";
+    td.textContent = fallbackText;
+    return td;
+  }
+  const tag = createEl("span", meta.tag, meta.text);
+  if (titleText) tag.setAttribute("title", titleText);
+  td.append(tag);
+  return td;
 }
 
 function renderTable() {
@@ -163,39 +240,107 @@ function renderTable() {
     mode: filterMode.value,
     sort: sortRows.value,
   });
+  if (filterCountEl) {
+    filterCountEl.textContent = `Hiển thị ${rows.length.toLocaleString("vi-VN")} / ${currentData.rows.length.toLocaleString("vi-VN")} dòng`;
+  }
   if (!rows.length) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
     td.colSpan = 8;
+    td.className = "cell-muted";
     td.textContent = "Không có dòng nào khớp bộ lọc hiện tại.";
     tr.append(td);
     tbody.append(tr);
     return;
   }
+
   for (const row of rows) {
     const tr = document.createElement("tr");
+
+    const numTd = createEl("td", "num-cell", String(row.row_number));
+    const idTd = createEl("td", row.row_id ? "mono" : "cell-muted", row.row_id ?? "-");
+
+    const labelMeta = row.label ? (LABEL_META[row.label] || { text: row.label, tag: "tag tag-muted" }) : null;
+    const labelTd = buildTagCell(labelMeta, "-", row.label || "");
+
+    const stateMeta = row.error_code
+      ? { text: "Lỗi", tag: "tag tag-flag" }
+      : (row.decision_state ? (STATE_META[row.decision_state] || { text: row.decision_state, tag: "tag tag-muted" }) : { text: "Lỗi", tag: "tag tag-flag" });
+    const stateTd = buildTagCell(stateMeta, "Lỗi", row.decision_state || row.error_code || "");
+
+    const spamTd = createEl(
+      "td",
+      row.spam_probability === null ? "cell-muted" : "num-cell",
+      row.spam_probability === null ? "-" : percent(row.spam_probability),
+    );
+
     const probsText = row.error_code
       ? "-"
       : [row.p_no_spam, row.p_spam_1, row.p_spam_2, row.p_spam_3]
           .map((v) => `${(v * 100).toFixed(1)}%`)
           .join(" / ");
-    const cells = [
-      String(row.row_number),
-      row.row_id ?? "-",
-      row.label ?? "-",
-      row.decision_state ?? "LỖI",
-      row.spam_probability === null ? "-" : percent(row.spam_probability),
-      probsText,
-      row.inference_mode ?? "-",
-      row.error_code ? `Lỗi: ${row.error_code}` : (row.warnings.join(", ") || "-"),
-    ];
-    for (const val of cells) {
-      const td = document.createElement("td");
-      td.textContent = val;
-      tr.append(td);
+    const probsTd = createEl("td", row.error_code ? "cell-muted" : "probs-cell", probsText);
+
+    const modeTd = createEl("td", "cell-muted", formatInferenceMode(row.inference_mode, true));
+
+    const noteTd = document.createElement("td");
+    if (row.error_code) {
+      noteTd.className = "cell-error";
+      noteTd.textContent = `Lỗi: ${row.error_code}`;
+    } else if (row.warnings.length) {
+      noteTd.className = "cell-muted";
+      noteTd.textContent = row.warnings.map((w) => WARNINGS[w] || w).join("; ");
+    } else {
+      noteTd.className = "cell-muted";
+      noteTd.textContent = "-";
     }
+
+    tr.append(numTd, idTd, labelTd, stateTd, spamTd, probsTd, modeTd, noteTd);
     tbody.append(tr);
   }
+}
+
+function handleFilePicked(file) {
+  slot.invalidate();
+  currentData = null;
+  resultsEl.hidden = true;
+  setBusy(false);
+  updateSelectedFile(file);
+  if (file) {
+    setStatus(`Đã chọn tệp ${file.name} (${formatFileSize(file.size)}). Nhấn «Phân tích lô CSV» để tiếp tục.`);
+  } else {
+    setStatus("Chọn tệp CSV để bắt đầu.");
+  }
+}
+
+if (dropzone) {
+  dropzone.addEventListener("dragenter", (event) => {
+    event.preventDefault();
+    dropzone.dataset.dragging = "true";
+  });
+  dropzone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    dropzone.dataset.dragging = "true";
+  });
+  dropzone.addEventListener("dragleave", (event) => {
+    if (!event.relatedTarget || !dropzone.contains(event.relatedTarget)) {
+      dropzone.dataset.dragging = "false";
+    }
+  });
+  dropzone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    dropzone.dataset.dragging = "false";
+    const file = event.dataTransfer?.files?.[0] || null;
+    if (!file) return;
+    try {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+    } catch {
+      // Fallback relies on selectedFile state when fileInput.files is read-only.
+    }
+    handleFilePicked(file);
+  });
 }
 
 byId("download-template").addEventListener("click", () => {
@@ -221,17 +366,13 @@ for (const ctrl of [filterState, filterMode, sortRows]) {
 }
 
 fileInput.addEventListener("change", () => {
-  slot.invalidate();
-  currentData = null;
-  resultsEl.hidden = true;
-  setBusy(false);
-  setStatus(fileInput.files?.length ? "Đã chọn tệp CSV. Nhấn Phân tích lô CSV." : "Chọn tệp CSV để bắt đầu.");
+  handleFilePicked(fileInput.files?.[0] || null);
 });
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (slot.controller) return;
-  const file = fileInput.files?.[0];
+  const file = fileInput.files?.[0] || selectedFile;
   if (!file) {
     setStatus("Hãy chọn một tệp CSV trước khi phân tích.", "error");
     return;
@@ -266,6 +407,7 @@ form.addEventListener("submit", async (event) => {
     byId("batch-version").textContent =
       `${data.model_id}, bundle ${data.bundle_id}, request ${data.request_id} (${data.timing_ms} ms)`;
     resultsEl.hidden = false;
+    triggerReveal(resultsEl);
     setStatus(`Hoàn tất: ${data.succeeded_rows}/${data.total_rows} dòng thành công, ${data.failed_rows} dòng lỗi.`, "success");
   } catch (error) {
     if (!slot.current(ticket)) return;

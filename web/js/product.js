@@ -1,5 +1,6 @@
 import { buckets, parseReviewCsv } from "./product-contract.mjs";
 import { errorMessage, requestJson, RequestSlot, validateIdentity, WARNINGS } from "./contract.js";
+import { createEl, createSvgEl, scrollIntoViewSafely, triggerReveal } from "./ui-motion.mjs";
 
 const get = (id) => document.getElementById(id);
 const form = get("product-form");
@@ -7,6 +8,9 @@ const report = get("product-report");
 const status = get("product-status");
 const modelStatus = get("model-status");
 const modelStatusElement = get("model-status");
+const reviewsInput = get("reviews");
+const reviewsCounter = get("reviews-count");
+const homePrimer = get("home-primer");
 const button = form.querySelector("button[type=submit]");
 const importPanel = get("import-panel");
 const importForm = get("import-form");
@@ -33,11 +37,13 @@ const warningText = {
   NO_CLAIMS: "Không có điểm mạnh/yếu nào được ít nhất 2 review cùng nêu",
   REVIEW_TRUNCATED: WARNINGS.REVIEW_TRUNCATED,
 };
+
 const itemErrors = {
   INVALID_TYPE: "Nội dung phải là văn bản.",
   TEXT_TOO_LONG: "Review vượt quá 3.000 ký tự sau tiền xử lý.",
   EMPTY_REVIEW: "Review trống sau tiền xử lý.",
 };
+
 const matchReasons = {
   TYPE_MENTIONED: "Có nhắc loại sản phẩm",
   COMPATIBLE_ASPECT: "Có khía cạnh phù hợp",
@@ -46,17 +52,35 @@ const matchReasons = {
   NO_SIGNAL: "Chưa đủ dấu hiệu",
   PRODUCT_TYPE_UNKNOWN: "Chưa nhận ra loại sản phẩm",
 };
+
+const matchStatusLabels = {
+  MATCH: "Khớp sản phẩm (MATCH)",
+  MISMATCH: "Nghi khác sản phẩm (MISMATCH)",
+  UNKNOWN: "Chưa đủ tín hiệu (UNKNOWN)",
+  NOT_CHECKED: "Chưa kiểm tra (NOT_CHECKED)",
+};
+
 const guardClassLabels = {
   "NO-SPAM": "Bình thường",
   "SPAM-1": "Quảng cáo / gây hiểu nhầm",
   "SPAM-2": "Giao hàng / người bán",
   "SPAM-3": "Không phải đánh giá",
 };
+
 const stateLabelsVi = {
   NO_SPAM_TOP: "Nghiêng về bình thường",
   MIXED_EVIDENCE: "Chưa rõ ràng",
   SPAM_TOP: "Nghiêng về spam",
 };
+
+const journeyBucketNames = {
+  product: "Dùng để tổng hợp",
+  service: "Nói về shop / giao hàng",
+  flagged: "Cần thận trọng",
+  uncertain: "Chưa rõ ràng",
+  context_mismatch: "Có thể khác sản phẩm",
+};
+
 const samples = [
   {
     name: "Điện thoại SmartX Pro 5G (Bộ mẫu đầy đủ, 12 đánh giá)",
@@ -139,6 +163,27 @@ function setFooterStatus(text) {
   if (modelStatusElement) modelStatusElement.textContent = text;
 }
 
+function setStatus(text, kind = "") {
+  status.textContent = text;
+  if (kind) status.setAttribute("data-kind", kind);
+  else status.removeAttribute("data-kind");
+}
+
+function updateReviewCounter() {
+  if (!reviewsCounter) return;
+  const csvFile = get("csv")?.files?.[0];
+  if (csvFile) {
+    reviewsCounter.textContent = `Tệp CSV: ${csvFile.name}`;
+    reviewsCounter.removeAttribute("data-over");
+    return;
+  }
+  const text = String(reviewsInput?.value ?? "");
+  const count = text ? text.split(/\r?\n/u).filter((line) => line.trim()).length : 0;
+  reviewsCounter.textContent = `${count} / 100 đánh giá`;
+  if (count > 100) reviewsCounter.setAttribute("data-over", "true");
+  else reviewsCounter.removeAttribute("data-over");
+}
+
 async function loadModel() {
   const generation = ++modelGeneration;
   const controller = new AbortController();
@@ -165,46 +210,283 @@ function node(tag, text) {
   return element;
 }
 
-function section(title, extraClass = "") {
-  const element = node("section");
-  element.className = extraClass ? `panel ${extraClass}` : "panel";
-  element.append(node("h2", title));
+function createSection(title, extraClass = "") {
+  const element = createEl("section", extraClass ? `panel ${extraClass}` : "panel");
+  const heading = createEl("h2", "", title);
+  element.append(heading);
   report.append(element);
-  return element;
+  return { element, heading };
 }
 
-function drawClaims(parent, title, claims, originals, empty = "Chưa có nhận định đạt ngưỡng đồng thuận (≥ 2 đánh giá).") {
-  const col = node("div");
-  col.className = "claim-col";
-  col.append(node("h3", title));
+function appendHighlightedQuote(container, reviewId, clause, originals) {
+  const original = originals.get(reviewId) ?? "";
+  const position = clause ? original.indexOf(clause) : -1;
+  container.append(`${reviewId}: `);
+  if (!clause) {
+    container.append(original);
+    return;
+  }
+  if (position < 0 || original.indexOf(clause, position + 1) >= 0) {
+    container.append(node("mark", clause));
+  } else {
+    container.append(
+      original.slice(0, position),
+      node("mark", clause),
+      original.slice(position + clause.length),
+    );
+  }
+}
+
+function buildSupportBar(count, support, polarity) {
+  const svg = createSvgEl("svg", {
+    viewBox: "0 0 100 6",
+    preserveAspectRatio: "none",
+    class: "claim-support-svg",
+    "aria-hidden": "true",
+  });
+  const ratio = support > 0 ? Math.min(100, Math.max(0, (100 * count) / support)) : 0;
+  svg.append(
+    createSvgEl("rect", { x: 0, y: 0, width: 100, height: 6, rx: 3, class: "claim-support-track" }),
+    createSvgEl("rect", {
+      x: 0,
+      y: 0,
+      width: ratio,
+      height: 6,
+      rx: 3,
+      class: polarity === "POSITIVE" ? "claim-support-fill--pos" : "claim-support-fill--neg",
+    }),
+  );
+  return svg;
+}
+
+function drawClaims(parent, title, tone, claims, originals, empty = "Chưa có nhận định đạt ngưỡng đồng thuận (≥ 2 đánh giá).") {
+  const col = createEl("div", `claim-col claim-col--${tone}`);
+  const colHead = createEl("h3", "claim-col-heading");
+  const dot = createEl("span", `col-dot col-dot--${tone}`);
+  dot.setAttribute("aria-hidden", "true");
+  colHead.append(dot, createEl("span", "", title));
+  col.append(colHead);
+
   for (const claim of claims) {
-    const card = node("div");
-    card.className = claim.polarity === "POSITIVE" ? "claim-card claim-pos" : "claim-card claim-neg";
-    const direction = claim.polarity === "POSITIVE" ? "tích cực" : "tiêu cực";
+    const isPos = claim.polarity === "POSITIVE";
+    const card = createEl("div", isPos ? "claim-card claim-pos" : "claim-card claim-neg");
+    const direction = isPos ? "tích cực" : "tiêu cực";
     const count = `${claim.count}/${claim.support} review`;
-    const percent = claim.support >= 10 ? ` (${Math.round(100 * claim.count / claim.support)}%)` : "";
-    card.append(node("p", `${claim.aspect_vi}: ${count} có nhận xét ${direction}${percent}`));
-    for (const badge of [claim.mixed && "Ý kiến trái chiều", claim.warnings.includes("LOW_SUPPORT") && "Ít dữ liệu"]) {
-      if (!badge) continue;
-      const element = node("span", badge);
-      element.className = "claim-badge";
-      card.append(element);
+    const percent = claim.support >= 10 ? ` (${Math.round((100 * claim.count) / claim.support)}%)` : "";
+
+    const claimHeading = createEl("p", "claim-heading", `${claim.aspect_vi}: ${count} có nhận xét ${direction}${percent}`);
+    card.append(claimHeading, buildSupportBar(claim.count, claim.support, claim.polarity));
+
+    const badgeTexts = [
+      claim.mixed && "Ý kiến trái chiều",
+      Array.isArray(claim.warnings) && claim.warnings.includes("LOW_SUPPORT") && "Ít dữ liệu",
+    ].filter(Boolean);
+    if (badgeTexts.length) {
+      const badgeRow = createEl("div", "claim-badges");
+      for (const text of badgeTexts) {
+        badgeRow.append(createEl("span", "tag tag-warn", text));
+      }
+      card.append(badgeRow);
     }
-    const details = node("details");
+
+    const evidenceItems = Array.isArray(claim.evidence) ? claim.evidence.slice(0, 3) : [];
+    if (evidenceItems.length > 0) {
+      const topItem = evidenceItems[0];
+      const preview = createEl("blockquote", "claim-preview-quote");
+      appendHighlightedQuote(preview, topItem.review_id, topItem.clause, originals);
+      card.append(preview);
+    }
+
+    const details = createEl("details", "claim-evidence-details");
     details.append(node("summary", "Xem bằng chứng"));
-    for (const item of claim.evidence.slice(0, 3)) {
-      const original = originals.get(item.review_id) ?? "";
-      const position = original.indexOf(item.clause);
-      const evidence = node("p", `${item.review_id}: `);
-      if (position < 0 || original.indexOf(item.clause, position + 1) >= 0) evidence.append(node("mark", item.clause));
-      else evidence.append(original.slice(0, position), node("mark", item.clause), original.slice(position + item.clause.length));
+    for (const item of evidenceItems) {
+      const evidence = createEl("p", "evidence-quote");
+      appendHighlightedQuote(evidence, item.review_id, item.clause, originals);
       details.append(evidence);
     }
     card.append(details);
     col.append(card);
   }
-  if (!claims.length && empty) col.append(node("p", empty));
+
+  if (!claims.length && empty) {
+    col.append(createEl("p", "claim-empty", empty));
+  }
   parent.append(col);
+}
+
+function buildJourneySvg(data, mismatches, onSelectBucket) {
+  const valid = Math.max(1, data.counts.valid);
+  const bucketKeys = Object.keys(buckets);
+  const totalClaims = data.strengths.length + data.weaknesses.length;
+  const serviceClaims = data.service.strengths.length + data.service.weaknesses.length;
+  const filteredOut = data.counts.flagged + data.counts.uncertain + data.counts.context_mismatch;
+  const productPairCount = data.reviews
+    .filter((item) => item.bucket === "product")
+    .reduce((sum, item) => sum + (Array.isArray(item.pairs) ? item.pairs.length : 0), 0);
+
+  const svg = createSvgEl("svg", {
+    viewBox: "0 0 760 272",
+    class: "journey-svg",
+    role: "img",
+    "aria-label": `Biểu đồ hành trình phân nhóm ${data.counts.valid} đánh giá hợp lệ sang bằng chứng sản phẩm, dịch vụ tách riêng và nội dung đã lọc`,
+  });
+
+  // Column labels
+  svg.append(
+    createSvgEl("text", { x: 12, y: 18, class: "journey-col-title" }, "1. NGUỒN ĐẦU VÀO"),
+    createSvgEl("text", { x: 248, y: 18, class: "journey-col-title" }, "2. PHÂN NHÓM TỰ ĐỘNG"),
+    createSvgEl("text", { x: 556, y: 18, class: "journey-col-title" }, "3. KẾT QUẢ BẰNG CHỨNG"),
+  );
+
+  // Column 1: Source card
+  svg.append(
+    createSvgEl("rect", { x: 12, y: 32, width: 148, height: 222, rx: 10, class: "journey-source-box" }),
+    createSvgEl("text", { x: 26, y: 92, class: "journey-big-num" }, String(data.counts.valid)),
+    createSvgEl("text", { x: 26, y: 114, class: "journey-sub-strong" }, "đánh giá hợp lệ"),
+    createSvgEl("text", { x: 26, y: 134, class: "journey-sub" }, `trên ${data.counts.submitted} đã gửi`),
+  );
+  if (data.errors.length > 0) {
+    svg.append(createSvgEl("text", { x: 26, y: 154, class: "journey-sub-warn" }, `${data.errors.length} dòng lỗi bỏ qua`));
+  }
+  svg.append(
+    createSvgEl("text", { x: 26, y: 238, class: "journey-footnote" }, "Tỷ lệ theo số đếm thực tế"),
+  );
+
+  // Stacked proportional vertical bar along the right edge of Column 1
+  const barX = 148;
+  const barW = 12;
+  const barTop = 42;
+  const barTotalH = 202;
+  svg.append(createSvgEl("rect", { x: barX, y: barTop, width: barW, height: barTotalH, rx: 3, class: "journey-src-track" }));
+
+  const ribbonsLayer = createSvgEl("g", { class: "journey-ribbons" });
+  const cardsLayer = createSvgEl("g", { class: "journey-cards" });
+  svg.append(ribbonsLayer, cardsLayer);
+
+  const interactiveByBucket = new Map();
+  let curY = barTop;
+
+  for (let i = 0; i < bucketKeys.length; i += 1) {
+    const key = bucketKeys[i];
+    const count = data.counts[key];
+    const pct = Math.round((100 * count) / valid);
+    const segH = (barTotalH * count) / valid;
+    const by = 32 + i * 46;
+    const bCenterY = by + 19;
+    const bucketEls = [];
+
+    if (count > 0) {
+      const srcSeg = createSvgEl("rect", {
+        x: barX,
+        y: curY,
+        width: barW,
+        height: segH,
+        class: `journey-src-seg bucket-${key}`,
+      });
+      cardsLayer.append(srcSeg);
+
+      const x0 = barX + barW;
+      const x1 = 248;
+      const dstH = Math.min(30, segH);
+      const y0Top = curY;
+      const y0Bot = curY + segH;
+      const y1Top = bCenterY - dstH / 2;
+      const y1Bot = bCenterY + dstH / 2;
+      const ribbonPath = `M ${x0} ${y0Top} C 202 ${y0Top}, 206 ${y1Top}, ${x1} ${y1Top} L ${x1} ${y1Bot} C 206 ${y1Bot}, 202 ${y0Bot}, ${x0} ${y0Bot} Z`;
+      const ribbon = createSvgEl("path", {
+        d: ribbonPath,
+        class: `journey-ribbon ribbon-${key}`,
+      });
+      ribbon.addEventListener("click", () => onSelectBucket(key));
+      ribbonsLayer.append(ribbon);
+      bucketEls.push({ el: ribbon, baseClass: `journey-ribbon ribbon-${key}` });
+      curY += segH;
+    }
+
+    // Column 2 bucket card
+    const baseGroupClass = count > 0 ? `journey-bucket-node node-${key}` : `journey-bucket-node node-${key} is-empty`;
+    const group = createSvgEl("g", {
+      class: baseGroupClass,
+      role: "button",
+      tabindex: "0",
+      "aria-label": `Lọc theo nhóm ${buckets[key]}: ${count} đánh giá (${pct}%)`,
+    });
+    group.addEventListener("click", () => onSelectBucket(key));
+    group.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault?.();
+        onSelectBucket(key);
+      }
+    });
+
+    group.append(
+      createSvgEl("rect", { x: 248, y: by, width: 224, height: 38, rx: 8, class: "journey-bucket-bg" }),
+      createSvgEl("rect", { x: 248, y: by, width: 6, height: 38, rx: 3, class: `bucket-${key}` }),
+      createSvgEl("text", { x: 264, y: by + 16, class: "journey-bucket-title" }, journeyBucketNames[key] ?? buckets[key]),
+      createSvgEl("text", { x: 264, y: by + 31, class: "journey-bucket-meta" }, `${count} đánh giá (${pct}%)`),
+    );
+    cardsLayer.append(group);
+    bucketEls.push({ el: group, baseClass: baseGroupClass });
+
+    // Column 2 -> Column 3 outgoing ribbons (strictly data-driven)
+    if (count > 0) {
+      const outX0 = 472;
+      const outX1 = 556;
+      const outH = Math.min(22, segH);
+      let outTargetY = 220;
+      let outTone = key;
+      if (key === "product") {
+        outTargetY = 69;
+        outTone = "product";
+      } else if (key === "service") {
+        outTargetY = 146;
+        outTone = "service";
+      }
+      const syTop = bCenterY - outH / 2;
+      const syBot = bCenterY + outH / 2;
+      const tyTop = outTargetY - outH / 2;
+      const tyBot = outTargetY + outH / 2;
+      const outD = `M ${outX0} ${syTop} C 512 ${syTop}, 516 ${tyTop}, ${outX1} ${tyTop} L ${outX1} ${tyBot} C 516 ${tyBot}, 512 ${syBot}, ${outX0} ${syBot} Z`;
+      const outRibbon = createSvgEl("path", {
+        d: outD,
+        class: `journey-ribbon journey-ribbon-out ribbon-${outTone}`,
+      });
+      ribbonsLayer.append(outRibbon);
+      bucketEls.push({ el: outRibbon, baseClass: `journey-ribbon journey-ribbon-out ribbon-${outTone}` });
+    }
+
+    interactiveByBucket.set(key, bucketEls);
+  }
+
+  // Column 3: 3 Output cards
+  const outProductClass = data.counts.product > 0 ? "journey-out-box journey-out-ok" : "journey-out-box is-empty";
+  cardsLayer.append(
+    createSvgEl("rect", { x: 556, y: 32, width: 192, height: 74, rx: 10, class: outProductClass }),
+    createSvgEl("text", { x: 570, y: 54, class: "journey-out-title journey-out-title--ok" }, "Bằng chứng sản phẩm"),
+    createSvgEl("text", { x: 570, y: 74, class: "journey-out-stat" }, `${totalClaims} nhận định đạt ngưỡng ≥ 2`),
+    createSvgEl("text", { x: 570, y: 92, class: "journey-sub" }, `${productPairCount} câu trích khía cạnh`),
+  );
+
+  const outServiceClass = data.counts.service > 0 ? "journey-out-box journey-out-service" : "journey-out-box is-empty";
+  cardsLayer.append(
+    createSvgEl("rect", { x: 556, y: 116, width: 192, height: 60, rx: 10, class: outServiceClass }),
+    createSvgEl("text", { x: 570, y: 137, class: "journey-out-title journey-out-title--service" }, "Dịch vụ tách riêng"),
+    createSvgEl("text", { x: 570, y: 155, class: "journey-out-stat" }, `${data.service.reviews} đánh giá shop`),
+    createSvgEl("text", { x: 570, y: 169, class: "journey-sub" }, `${serviceClaims} nhận định dịch vụ`),
+  );
+
+  const outFilteredClass = filteredOut > 0 ? "journey-out-box journey-out-muted" : "journey-out-box is-empty";
+  const thirdNote = mismatches.length
+    ? `+${mismatches.length} cờ khớp SP tham khảo`
+    : "Không gộp vào phần sản phẩm";
+  cardsLayer.append(
+    createSvgEl("rect", { x: 556, y: 186, width: 192, height: 68, rx: 10, class: outFilteredClass }),
+    createSvgEl("text", { x: 570, y: 208, class: "journey-out-title" }, "Tách lọc & đối chiếu"),
+    createSvgEl("text", { x: 570, y: 227, class: "journey-out-stat" }, `${filteredOut} đánh giá ngoài tổng hợp`),
+    createSvgEl("text", { x: 570, y: 244, class: mismatches.length ? "journey-sub-context" : "journey-sub" }, thirdNote),
+  );
+
+  return { svg, interactiveByBucket };
 }
 
 function addFilter(parent, label, values, empty) {
@@ -222,7 +504,7 @@ function addFilter(parent, label, values, empty) {
 function openTraceInExplorer(tracePayload, titleText) {
   const tab = window.open("/explore.html", "_blank");
   if (!tab) {
-    status.textContent = "Trình duyệt đã chặn mở tab theo dõi chi tiết.";
+    setStatus("Trình duyệt đã chặn mở tab theo dõi chi tiết.", "error");
     return;
   }
   function sendTrace(event) {
@@ -249,47 +531,38 @@ function formatProductStageDuration(stage) {
 
 function appendEmbeddedTrace(parent, data) {
   if (!isRecord(data.trace) || !Array.isArray(data.trace.stages)) return;
-  const details = node("details");
-  details.className = "trace-collapsible";
+  const details = createEl("details", "trace-collapsible");
 
   const summary = node("summary");
   const modeLabel = data.trace.execution_model === "per_review_aggregated"
     ? "tổng thời gian cộng dồn theo loại công việc"
     : "tuần tự";
   const sumText = node("span", `Nhật ký thực thi trực tiếp (${data.trace.stages.length} bước, ${modeLabel})`);
-  const badge = node("span", `THỰC THI TRỰC TIẾP: ${data.trace.total_ms} ms`);
-  badge.className = "badge badge-actual mono";
+  const badge = createEl("span", "badge badge-actual mono", `${data.trace.total_ms} ms`);
   summary.append(sumText, badge);
   details.append(summary);
 
-  const body = node("div");
-  body.className = "trace-collapsible-body";
-  const head = node("div");
-  head.className = "trace-card-head";
-  const hint = node(
+  const body = createEl("div", "trace-collapsible-body");
+  const head = createEl("div", "trace-card-head");
+  const hint = createEl(
     "span",
+    "hint",
     data.trace.timing_note || "Thời gian đo thực tế cho lượt phân tích vừa chạy (không lưu văn bản gốc).",
   );
-  hint.className = "hint";
-  const openBtn = node("button", "Mở trong trình theo dõi chi tiết →");
+  const openBtn = createEl("button", "btn-chip", "Mở trong trình theo dõi chi tiết →");
   openBtn.type = "button";
   openBtn.addEventListener("click", () => openTraceInExplorer(data.trace, data.product.name || "Báo cáo sản phẩm"));
   head.append(hint, openBtn);
   body.append(head);
 
-  const list = node("div");
-  list.className = "trace-stage-list";
+  const list = createEl("div", "trace-stage-list");
   for (const stage of data.trace.stages) {
-    const item = node("div");
-    item.className = "trace-stage-item";
+    const item = createEl("div", "trace-stage-item");
     item.setAttribute("data-status", stage.status);
-    const title = node("span", stage.label);
-    title.className = "trace-stage-title";
+    const title = createEl("span", "trace-stage-title", stage.label);
     const statusVi = stage.status === "completed" ? "Hoàn thành" : stage.status === "skipped" ? "Bỏ qua" : stage.status;
-    const meta = node("span", `${statusVi}, ${formatProductStageDuration(stage)}`);
-    meta.className = "trace-stage-meta mono";
-    const stageSummary = node("span", stage.summary);
-    stageSummary.className = "trace-stage-summary";
+    const meta = createEl("span", "trace-stage-meta mono", `${statusVi}, ${formatProductStageDuration(stage)}`);
+    const stageSummary = createEl("span", "trace-stage-summary", stage.summary);
     item.append(title, meta, stageSummary);
     list.append(item);
   }
@@ -300,102 +573,127 @@ function appendEmbeddedTrace(parent, data) {
 
 function render(data, rows) {
   if (modelStatus) {
-    modelStatus.textContent = `${data.versions.guard_model_id} + ${data.versions.insight_model_id}, bundle ${data.bundle_id}`;
+    const models = data.versions.guard_model_id && data.versions.insight_model_id
+      ? `${data.versions.guard_model_id} + ${data.versions.insight_model_id}`
+      : (data.versions.guard_model_id || "VietTrust");
+    modelStatus.textContent = `VietTrust - ${models}, bundle ${data.bundle_id}`;
   }
   const originals = new Map(rows.map((row, i) => [row.review_id ?? `r${i + 1}`, row.text]));
   report.replaceChildren();
   report.hidden = false;
+  report.className = "report-shell";
+  if (homePrimer) homePrimer.hidden = true;
 
-  // 1. Report Summary Header (clean, user-first; internal IDs moved to Technical Details below)
-  const header = section(data.product.name || "Báo cáo sản phẩm", "panel-report-hero");
-  const headerHeading = header.querySelector?.("h2");
-  if (headerHeading) headerHeading.setAttribute("tabindex", "-1");
-
-  const metaRow = node("div");
-  metaRow.className = "report-meta-row";
-  const catPill = node("span", `Danh mục: ${data.product.category}`);
-  catPill.className = "report-meta-pill";
-  const countPill = node("span", `${data.counts.valid} hợp lệ / ${data.counts.submitted} đã gửi`);
-  countPill.className = "report-meta-pill report-meta-pill--emerald";
-  metaRow.append(catPill, countPill);
-  header.append(metaRow);
-
-  const kpiStrip = node("div");
-  kpiStrip.className = "report-kpi-strip";
   const totalClaims = data.strengths.length + data.weaknesses.length;
   const filteredOut = data.counts.flagged + data.counts.uncertain + data.counts.context_mismatch;
-  for (const [kLabel, kVal, kMod] of [
-    ["Đánh giá sản phẩm dùng tổng hợp", String(data.counts.product), "kpi-emerald"],
-    ["Nhận xét dịch vụ / giao hàng", String(data.counts.service), "kpi-brand"],
-    ["Tách riêng (rác / chưa rõ)", String(filteredOut), "kpi-rose"],
-    ["Nhận định đạt ngưỡng ≥ 2", String(totalClaims), "kpi-violet"],
-  ]) {
-    const box = node("div");
-    box.className = `report-kpi-box ${kMod}`;
-    box.append(node("span", kLabel), node("strong", kVal));
-    kpiStrip.append(box);
+  const mismatches = data.reviews.filter((review) => review.match?.status === "MISMATCH");
+
+  // 1. Editorial Report Header & 4-Cell Hairline Ledger
+  const header = createEl("section", "panel panel-report-hero");
+  header.append(createEl("p", "eyebrow", "Báo cáo tổng hợp đánh giá"));
+  const headerHeading = createEl("h2", "report-title", data.product.name || "Báo cáo sản phẩm");
+  headerHeading.setAttribute("tabindex", "-1");
+  header.append(headerHeading);
+  report.append(header);
+
+  const metaRow = createEl("div", "report-meta-row");
+  metaRow.append(
+    createEl("span", "tag tag-muted", `Danh mục: ${data.product.category}`),
+    createEl("span", "tag tag-ok", `${data.counts.valid} hợp lệ / ${data.counts.submitted} đã gửi`),
+  );
+  if (data.errors.length > 0) {
+    metaRow.append(createEl("span", "tag tag-warn", `${data.errors.length} dòng bỏ qua`));
   }
-  header.append(kpiStrip);
+  header.append(metaRow);
+
+  const ledger = createEl("div", "ledger-strip");
+  const ledgerItems = [
+    ["Dùng tổng hợp sản phẩm", String(data.counts.product), `trên ${data.counts.valid} đánh giá hợp lệ`, "ledger-cell--ok"],
+    ["Tách riêng dịch vụ", String(data.counts.service), "giao hàng & người bán", "ledger-cell--service"],
+    ["Nội dung cần lưu ý", String(filteredOut), "nhiễu, chưa rõ hoặc cờ khác", "ledger-cell--flag"],
+    ["Nhận định đủ ngưỡng", String(totalClaims), `${data.strengths.length} điểm mạnh, ${data.weaknesses.length} điểm yếu`, "ledger-cell--context"],
+  ];
+  for (const [kLabel, kVal, kSub, kMod] of ledgerItems) {
+    const cell = createEl("div", `ledger-cell ${kMod}`);
+    cell.append(
+      createEl("span", "ledger-label", kLabel),
+      createEl("span", "ledger-value", kVal),
+      createEl("span", "ledger-sub", kSub),
+    );
+    ledger.append(cell);
+  }
+  header.append(ledger);
 
   const activeWarnings = data.warnings.filter((item) => item !== "NO_CLAIMS");
   if (activeWarnings.length) {
-    const warnWrap = node("div");
-    warnWrap.className = "report-warnings-wrap";
+    const warnWrap = createEl("div", "report-warnings-wrap");
     for (const warning of activeWarnings) {
-      const warnP = node("p", warningText[warning] ?? warning);
-      warnP.className = "warning-line";
-      warnWrap.append(warnP);
+      warnWrap.append(createEl("p", "warning-line", warningText[warning] ?? warning));
     }
     header.append(warnWrap);
   }
 
   // 2. Primary Results FIRST: Product Strengths & Weaknesses with verbatim evidence
-  const claims = section("Điểm mạnh & điểm yếu về sản phẩm", "panel-claims-primary");
+  const { element: claims } = createSection("Điểm mạnh & điểm yếu về sản phẩm", "panel-claims-primary");
   const noClaims = data.warnings.includes("NO_CLAIMS");
   if (noClaims) {
-    claims.append(node("p", warningText.NO_CLAIMS));
+    claims.append(createEl("p", "empty-claims-notice", warningText.NO_CLAIMS));
   } else {
-    const cols = node("div");
-    cols.className = "claims-columns";
-    drawClaims(cols, "Điểm mạnh nổi bật", data.strengths, originals);
-    drawClaims(cols, "Điểm yếu cần lưu ý", data.weaknesses, originals);
+    claims.append(createEl(
+      "p",
+      "section-sub",
+      "Mỗi nhận định chỉ được tổng hợp khi có ít nhất 2 đánh giá độc lập cùng nêu và gắn trực tiếp về câu gốc.",
+    ));
+    const cols = createEl("div", "claims-columns");
+    drawClaims(cols, "Điểm mạnh nổi bật", "pos", data.strengths, originals);
+    drawClaims(cols, "Điểm yếu cần lưu ý", "neg", data.weaknesses, originals);
     claims.append(cols);
   }
 
-  // 3. Quality Source Bar, Interactive Filter & Clear MatchGate Explanation
-  const quality = section("Chất lượng nguồn đánh giá & cờ khớp sản phẩm");
-  const bar = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  bar.setAttribute("viewBox", "0 0 100 5");
-  bar.setAttribute("preserveAspectRatio", "none");
-  bar.setAttribute("class", "quality-bar-svg");
-  bar.setAttribute("role", "img");
-  bar.setAttribute("aria-label", "Thanh phân bố tỷ lệ nhóm đánh giá");
+  // 3. Signature Experience: Review-to-Evidence Journey SVG + Interactive Quality Filter + MatchGate
+  const { element: quality } = createSection("Hành trình từ đánh giá đến bằng chứng", "panel-journey");
+  quality.append(createEl(
+    "p",
+    "section-sub",
+    `Theo dõi cách ${data.counts.valid} đánh giá hợp lệ được phân nhóm, tách dịch vụ và hình thành nhận định có trích dẫn. Chọn một nhóm để lọc nhanh danh sách bên dưới.`,
+  ));
+
+  let applyBucketQuickFilter = () => {};
+  const journeyWrap = createEl("div", "journey-svg-wrap");
+  const { svg: journeySvg, interactiveByBucket } = buildJourneySvg(data, mismatches, (key) => applyBucketQuickFilter(key));
+  journeyWrap.append(journeySvg);
+  quality.append(journeyWrap);
+
+  const bar = createSvgEl("svg", {
+    viewBox: "0 0 100 5",
+    preserveAspectRatio: "none",
+    class: "quality-bar-svg",
+    role: "img",
+    "aria-label": "Thanh phân bố tỷ lệ nhóm đánh giá",
+  });
   let offset = 0;
-  const legend = node("ul");
-  legend.className = "quality-legend";
+  const legend = createEl("ul", "quality-legend");
   const qualityButtons = new Map();
   const qualitySegments = new Map();
-  let applyBucketQuickFilter = () => {};
   for (const [bucketKey, labelText] of Object.entries(buckets)) {
     const count = data.counts[bucketKey];
-    const width = 100 * count / data.counts.valid;
-    const segment = document.createElementNS(bar.namespaceURI, "rect");
-    segment.setAttribute("x", String(offset));
-    segment.setAttribute("width", String(width));
-    segment.setAttribute("height", "5");
-    segment.setAttribute("class", `bucket-${bucketKey} quality-bar-seg`);
+    const width = (100 * count) / data.counts.valid;
+    const segment = createSvgEl("rect", {
+      x: offset,
+      width,
+      height: 5,
+      class: `bucket-${bucketKey} quality-bar-seg`,
+    });
     segment.addEventListener("click", () => applyBucketQuickFilter(bucketKey));
     bar.append(segment);
     qualitySegments.set(bucketKey, segment);
     offset += width;
 
     const li = node("li");
-    const pillBtn = node("button");
+    const pillBtn = createEl("button", "quality-pill");
     pillBtn.type = "button";
-    pillBtn.className = "quality-pill";
     pillBtn.setAttribute("aria-pressed", "false");
-    const swatch = node("span");
-    swatch.className = `quality-swatch swatch-${bucketKey}`;
+    const swatch = createEl("span", `quality-swatch swatch-${bucketKey}`);
     swatch.setAttribute("aria-hidden", "true");
     pillBtn.append(swatch, node("span", `${labelText}: ${count}`));
     pillBtn.addEventListener("click", () => applyBucketQuickFilter(bucketKey));
@@ -403,149 +701,210 @@ function render(data, rows) {
     li.append(pillBtn);
     legend.append(li);
   }
-  const filterHint = node("p", "Nhấn vào một nhóm trên thanh chất lượng để lọc nhanh danh sách đánh giá bên dưới.");
-  filterHint.className = "quality-filter-hint";
+  const filterHint = createEl("p", "quality-filter-hint", "Nhấn vào một nhóm trên sơ đồ hoặc thanh lọc để xem ngay các đánh giá tương ứng bên dưới.");
   quality.append(bar, legend, filterHint);
 
-  const mismatches = data.reviews.filter((review) => review.match?.status === "MISMATCH");
   if (data.versions.relevance_mode === "display_only") {
-    const clarify = node(
+    const clarify = createEl(
       "p",
+      "matchgate-clarification",
       mismatches.length
-        ? `Phân biệt số liệu MatchGate (chế độ chỉ gắn cờ tham khảo): nhóm tách riêng «Có thể nói về sản phẩm khác» trên thanh chất lượng giữ ở mức ${data.counts.context_mismatch} vì hệ thống không tự loại bài viết; có ${mismatches.length} đánh giá được MatchGate gắn cờ tham khảo bên dưới và vẫn nằm trong nhóm đánh giá sản phẩm.`
-        : "Kiểm tra khớp sản phẩm (MatchGate) đang chạy ở chế độ chỉ gắn cờ tham khảo: nhóm tách riêng «Có thể nói về sản phẩm khác» luôn bằng 0, mọi cờ nghi sai sản phẩm (nếu có) sẽ hiển thị riêng để bạn tự đối chiếu.",
+        ? `Kiểm tra độ khớp sản phẩm đang ở chế độ gắn cờ tham khảo: nhóm «Có thể nói về sản phẩm khác» trên biểu đồ vẫn giữ mức ${data.counts.context_mismatch} để không tự ý loại bài viết; ${mismatches.length} đánh giá nghi lệch sản phẩm được liệt kê riêng bên dưới.`
+        : "Kiểm tra độ khớp sản phẩm đang ở chế độ gắn cờ tham khảo: hệ thống không tự loại đánh giá mà chỉ gắn cờ riêng nếu phát hiện dấu hiệu nói về loại sản phẩm khác.",
     );
-    clarify.className = "matchgate-clarification";
     quality.append(clarify);
   }
+
   if (mismatches.length) {
-    const details = node("details");
-    details.className = "mismatch-callout";
-    details.append(node("summary", `Cờ tham khảo từ MatchGate: ${mismatches.length} đánh giá nghi nói về sản phẩm khác (không đổi nhãn spam)`));
-    details.append(node("p", "Đây là kiểm tra tự động theo loại sản phẩm, không phải kết luận review gian lận và không thay đổi nhãn lọc spam."));
+    const details = createEl("details", "mismatch-callout");
+    details.append(node("summary", `Có thể nói về sản phẩm khác: ${mismatches.length} đánh giá được gắn cờ tham khảo (không đổi nhãn spam)`));
+    details.append(node("p", "Đây là kiểm tra tự động theo loại sản phẩm, không phải kết luận gian lận và không thay đổi nhãn lọc nội dung."));
     for (const review of mismatches) {
-      const item = node("p", `${review.review_id}: ${matchReasons[review.match.reason]} `);
+      const item = createEl("p", "mismatch-item", `${review.review_id}: ${matchReasons[review.match.reason] ?? review.match.reason} `);
       if (review.match.evidence) item.append(node("mark", review.match.evidence));
       details.append(item);
     }
     quality.append(details);
   }
 
-  const disclaimer = node("p", "Phạm vi đọc báo cáo: kết quả tổng hợp tự động từ các đánh giá bạn cung cấp sau khi lọc nhiễu và trích khía cạnh. Đây không phải điểm tin cậy, không phải kiểm định chất lượng hàng hóa hay xác minh người mua; mỗi nhận định đều gắn câu gốc để bạn tự đối chiếu.");
-  disclaimer.className = "report-disclaimer-box";
-  quality.append(disclaimer);
+  quality.append(createEl(
+    "p",
+    "report-disclaimer-box callout-quiet",
+    "Phạm vi đọc báo cáo: kết quả tổng hợp tự động từ các đánh giá bạn cung cấp sau khi lọc nhiễu và trích khía cạnh. VietTrust không chấm điểm sao, không đánh giá chất lượng thực tế hay xác minh người mua; mỗi nhận định đều gắn câu trích dẫn gốc để bạn tự đối chiếu.",
+  ));
 
-  // 4. Service & Seller Separation + Aspect Breakdown Table
-  const service = section("Dịch vụ và người bán (tách riêng khỏi chất lượng sản phẩm)", "panel-service");
-  service.append(node("p", `${data.service.reviews} đánh giá về shop & giao hàng (${data.service.ser_acc_positive} tích cực, ${data.service.ser_acc_negative} tiêu cực)`));
-  const svcCols = node("div");
-  svcCols.className = "claims-columns";
-  drawClaims(svcCols, "Điểm mạnh dịch vụ", data.service.strengths, originals);
-  drawClaims(svcCols, "Điểm yếu dịch vụ", data.service.weaknesses, originals);
+  // 4a. Service & Seller Separation
+  const { element: service } = createSection("Dịch vụ và người bán (tách riêng khỏi chất lượng sản phẩm)", "panel-service");
+  service.append(createEl(
+    "p",
+    "section-sub",
+    `${data.service.reviews} đánh giá về shop và giao hàng (${data.service.ser_acc_positive} tích cực, ${data.service.ser_acc_negative} tiêu cực)`,
+  ));
+  const svcCols = createEl("div", "claims-columns");
+  drawClaims(svcCols, "Điểm mạnh dịch vụ", "pos", data.service.strengths, originals);
+  drawClaims(svcCols, "Điểm yếu dịch vụ", "neg", data.service.weaknesses, originals);
   service.append(svcCols);
 
-  const aspects = section("Thống kê theo từng khía cạnh");
-  const tableWrapper = node("div");
-  tableWrapper.className = "aspect-table";
-  const table = node("table");
-  const headings = node("tr");
-  for (const heading of ["Khía cạnh", "Tích cực", "Trung tính", "Tiêu cực", "Tổng đánh giá", "Tỷ lệ đếm"]) headings.append(node("th", heading));
-  table.append(headings);
-  for (const aspect of data.aspects) {
-    const row = node("tr");
-    row.append(node("th", aspect.aspect_vi));
-    for (const key of ["positive", "neutral", "negative"]) {
-      const percent = aspect.support >= 10 ? ` (${Math.round(100 * aspect[key] / aspect.support)}%)` : "";
-      row.append(node("td", `${aspect[key]}${percent}`));
+  // 4b. Aspect Breakdown Table
+  const { element: aspects } = createSection("Thống kê theo từng khía cạnh", "panel-aspects");
+  if (!data.aspects.length) {
+    aspects.append(createEl("p", "hint", "Chưa có khía cạnh nào được trích xuất từ nhóm đánh giá dùng tổng hợp."));
+  } else {
+    const tableWrapper = createEl("div", "table-wrap aspect-table");
+    const table = createEl("table", "data-table");
+    const thead = node("thead");
+    const headings = node("tr");
+    for (const heading of ["Khía cạnh", "Tích cực", "Trung tính", "Tiêu cực", "Tổng đánh giá", "Tỷ lệ đếm"]) {
+      headings.append(node("th", heading));
     }
-    row.append(node("td", aspect.support));
-    const barCell = node("td");
-    const miniSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    miniSvg.setAttribute("viewBox", "0 0 100 10");
-    miniSvg.setAttribute("class", "aspect-mini-bar");
-    miniSvg.setAttribute("aria-hidden", "true");
-    const denom = Math.max(1, aspect.positive + aspect.neutral + aspect.negative);
-    let xPos = 0;
-    for (const [k, cls] of [["positive", "aspect-bar-pos"], ["neutral", "aspect-bar-neu"], ["negative", "aspect-bar-neg"]]) {
-      const w = (100 * aspect[k]) / denom;
-      if (w > 0) {
-        const rect = document.createElementNS(miniSvg.namespaceURI, "rect");
-        rect.setAttribute("x", String(xPos));
-        rect.setAttribute("y", "0");
-        rect.setAttribute("width", String(w));
-        rect.setAttribute("height", "10");
-        rect.setAttribute("class", cls);
-        miniSvg.append(rect);
-        xPos += w;
+    thead.append(headings);
+    table.append(thead);
+    const tbody = node("tbody");
+    for (const aspect of data.aspects) {
+      const row = node("tr");
+      row.append(node("th", aspect.aspect_vi));
+      for (const key of ["positive", "neutral", "negative"]) {
+        const percent = aspect.support >= 10 ? ` (${Math.round((100 * aspect[key]) / aspect.support)}%)` : "";
+        row.append(node("td", `${aspect[key]}${percent}`));
       }
+      row.append(node("td", String(aspect.support)));
+      const barCell = node("td");
+      const miniSvg = createSvgEl("svg", {
+        viewBox: "0 0 100 10",
+        class: "aspect-mini-bar",
+        "aria-hidden": "true",
+      });
+      const denom = Math.max(1, aspect.positive + aspect.neutral + aspect.negative);
+      let xPos = 0;
+      for (const [k, cls] of [["positive", "aspect-bar-pos"], ["neutral", "aspect-bar-neu"], ["negative", "aspect-bar-neg"]]) {
+        const w = (100 * aspect[k]) / denom;
+        if (w > 0) {
+          miniSvg.append(createSvgEl("rect", { x: xPos, y: 0, width: w, height: 10, class: cls }));
+          xPos += w;
+        }
+      }
+      barCell.append(miniSvg);
+      row.append(barCell);
+      tbody.append(row);
     }
-    barCell.append(miniSvg);
-    row.append(barCell);
-    table.append(row);
+    table.append(tbody);
+    tableWrapper.append(table);
+    aspects.append(tableWrapper);
   }
-  tableWrapper.append(table);
-  aspects.append(tableWrapper);
 
-  // 5. Full Review Explorer (keeps .product-filters as first <select> elements inside #product-report)
-  const all = section("Tất cả review");
-  const filters = node("div");
-  filters.className = "product-filters";
-  const codes = (values) => [...new Set(values.filter(Boolean))].sort().map((value) => [value, value]);
+  // 5. Full Review Explorer (MUST be the last <section> inside #product-report, with .product-filters as first <select> group)
+  const { element: all } = createSection("Tất cả review", "panel-explorer");
+  const explorerBar = createEl("div", "explorer-header-bar");
+  const explorerCount = createEl("p", "explorer-count hint");
+  const clearFiltersBtn = createEl("button", "btn-chip", "Xóa bộ lọc");
+  clearFiltersBtn.type = "button";
+  clearFiltersBtn.hidden = true;
+  explorerBar.append(explorerCount, clearFiltersBtn);
+
+  const filters = createEl("div", "product-filters");
+  const uniqueSorted = (values) => [...new Set(values.filter(Boolean))].sort();
   const bucket = addFilter(filters, "Lọc theo nhóm review", Object.entries(buckets), "Tất cả nhóm");
-  const label = addFilter(filters, "Lọc theo nhãn", codes(data.reviews.map((r) => r.label)), "Tất cả nhãn");
-  const state = addFilter(filters, "Lọc theo trạng thái", codes(data.reviews.map((r) => r.decision_state)), "Tất cả trạng thái");
-  const match = addFilter(filters, "Lọc theo MatchGate", codes(data.reviews.map((r) => r.match?.status)), "Tất cả cờ MatchGate");
-  const pair = addFilter(filters, "Lọc theo cặp khía cạnh và sắc thái",
-    codes(data.reviews.flatMap((r) => r.pairs.map((item) => item.pair))), "Tất cả cặp khía cạnh");
-  const list = node("ul");
-  list.className = "review-explorer-list";
+  const label = addFilter(
+    filters,
+    "Lọc theo nhãn",
+    uniqueSorted(data.reviews.map((r) => r.label)).map((v) => [v, `${guardClassLabels[v] ?? v} (${v})`]),
+    "Tất cả nhãn",
+  );
+  const state = addFilter(
+    filters,
+    "Lọc theo trạng thái",
+    uniqueSorted(data.reviews.map((r) => r.decision_state)).map((v) => [v, stateLabelsVi[v] ?? v]),
+    "Tất cả trạng thái",
+  );
+  const match = addFilter(
+    filters,
+    "Lọc theo MatchGate",
+    uniqueSorted(data.reviews.map((r) => r.match?.status)).map((v) => [v, matchStatusLabels[v] ?? v]),
+    "Tất cả cờ MatchGate",
+  );
+  const pair = addFilter(
+    filters,
+    "Lọc theo cặp khía cạnh và sắc thái",
+    uniqueSorted(data.reviews.flatMap((r) => r.pairs.map((item) => item.pair))).map((v) => [v, v]),
+    "Tất cả cặp khía cạnh",
+  );
+
+  const list = createEl("ul", "review-explorer-list");
   function drawReviews() {
     list.replaceChildren();
-    for (const review of data.reviews.filter((item) =>
-      (!bucket.value || item.bucket === bucket.value) &&
-      (!label.value || item.label === label.value) &&
-      (!state.value || item.decision_state === state.value) &&
-      (!match.value || item.match?.status === match.value) &&
-      (!pair.value || item.pairs.some((entry) => entry.pair === pair.value)))) {
-      const item = node("li");
+    const matched = data.reviews.filter((item) =>
+      (!bucket.value || item.bucket === bucket.value)
+      && (!label.value || item.label === label.value)
+      && (!state.value || item.decision_state === state.value)
+      && (!match.value || item.match?.status === match.value)
+      && (!pair.value || item.pairs.some((entry) => entry.pair === pair.value)));
+
+    const hasActiveFilter = [bucket, label, state, match, pair].some((el) => Boolean(el.value));
+    clearFiltersBtn.hidden = !hasActiveFilter;
+    explorerCount.textContent = hasActiveFilter
+      ? `Đang hiển thị ${matched.length} / ${data.reviews.length} đánh giá khớp bộ lọc`
+      : `Tổng cộng ${data.reviews.length} đánh giá hợp lệ`;
+
+    for (const review of matched) {
+      const item = createEl("li", `review-item review-item--${review.bucket}`);
       const excerpt = node("details");
       const clsVi = guardClassLabels[review.label] ?? review.label;
       const stVi = stateLabelsVi[review.decision_state] ?? review.decision_state;
       const rawText = String(originals.get(review.review_id) ?? "").trim();
       const snippet = rawText.length > 76 ? `${rawText.slice(0, 76)}…` : rawText;
-      const previewPart = snippet ? ` | “${snippet}”` : "";
+      const previewPart = snippet ? ` - "${snippet}"` : "";
       excerpt.append(node("summary", `${review.review_id}: ${buckets[review.bucket]} (${clsVi}, ${stVi})${previewPart}`));
-      excerpt.append(node("p", originals.get(review.review_id)));
-      if (review.match) excerpt.append(node("p", `Kiểm tra khớp sản phẩm (${review.match.status}): ${matchReasons[review.match.reason]}`));
-      for (const pairItem of review.pairs) excerpt.append(node("p", `Khía cạnh ${pairItem.pair}: ${pairItem.clause}`));
-      const open = node("button", "Kiểm tra chi tiết & giải thích từng từ →");
+
+      const detailBody = createEl("div", "review-detail-body");
+      detailBody.append(createEl("blockquote", "review-full-text", originals.get(review.review_id)));
+      if (review.match) {
+        detailBody.append(createEl(
+          "p",
+          "review-meta-line",
+          `Kiểm tra khớp sản phẩm (${review.match.status}): ${matchReasons[review.match.reason] ?? review.match.reason}`,
+        ));
+      }
+      if (Array.isArray(review.pairs) && review.pairs.length) {
+        const pairsList = createEl("div", "review-pairs-list");
+        for (const pairItem of review.pairs) {
+          pairsList.append(createEl("p", "review-pair-chip", `Khía cạnh ${pairItem.pair}: ${pairItem.clause}`));
+        }
+        detailBody.append(pairsList);
+      }
+
+      const open = createEl("button", "btn-chip review-inspect-btn", "Kiểm tra chi tiết & giải thích từng từ →");
       open.type = "button";
       open.addEventListener("click", () => {
         const tab = window.open("/review.html", "_blank");
         if (!tab) {
-          status.textContent = "Trình duyệt đã chặn mở trang kiểm tra review.";
+          setStatus("Trình duyệt đã chặn mở trang kiểm tra review.", "error");
           return;
         }
         function sendDraft(event) {
-          if (event.origin !== location.origin || event.source !== tab ||
-              event.data?.type !== "viettrust-review-ready") return;
+          if (event.origin !== location.origin || event.source !== tab
+              || event.data?.type !== "viettrust-review-ready") return;
           window.removeEventListener("message", sendDraft);
           tab.postMessage({ type: "viettrust-review-draft", text: originals.get(review.review_id) }, location.origin);
         }
         window.addEventListener("message", sendDraft);
         window.setTimeout(() => window.removeEventListener("message", sendDraft), 10_000);
       });
-      excerpt.append(open);
+      detailBody.append(open);
+      excerpt.append(detailBody);
       item.append(excerpt);
       list.append(item);
     }
-    if (!list.childElementCount) list.append(node("li", "Không có review khớp bộ lọc."));
-    if (!Array.from(filters.children).some((filter) => filter.value)) {
+
+    if (!list.childElementCount) {
+      list.append(createEl("li", "review-empty", "Không có review khớp bộ lọc."));
+    }
+    if (!hasActiveFilter) {
       for (const error of data.errors) {
-        list.append(node("li", `${error.review_id}: ${itemErrors[error.code] ?? error.code}`));
+        list.append(createEl("li", "review-error-item", `${error.review_id}: ${itemErrors[error.code] ?? error.code}`));
       }
     }
   }
+
   function syncQualityFilterUi() {
     const selected = bucket.value;
     for (const [bucketKey, btn] of qualityButtons.entries()) {
@@ -557,44 +916,75 @@ function render(data, rows) {
         : `bucket-${bucketKey} quality-bar-seg`;
       seg.setAttribute("class", cls);
     }
+    for (const [bucketKey, entries] of interactiveByBucket.entries()) {
+      for (const { el, baseClass } of entries) {
+        if (!selected) el.setAttribute("class", baseClass);
+        else if (selected === bucketKey) el.setAttribute("class", `${baseClass} is-active`);
+        else el.setAttribute("class", `${baseClass} is-dimmed`);
+      }
+    }
     filterHint.textContent = selected
       ? `Đang lọc danh sách đánh giá theo nhóm: ${buckets[selected] ?? selected} (nhấn lại để xem tất cả).`
-      : "Nhấn vào một nhóm trên thanh chất lượng để lọc nhanh danh sách đánh giá bên dưới.";
+      : "Nhấn vào một nhóm trên sơ đồ hoặc thanh lọc để xem ngay các đánh giá tương ứng bên dưới.";
   }
+
   applyBucketQuickFilter = (bucketKey) => {
     bucket.value = bucket.value === bucketKey ? "" : bucketKey;
     syncQualityFilterUi();
     drawReviews();
-    if (bucket.value) all.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+    if (bucket.value) scrollIntoViewSafely(all, "nearest");
   };
+
+  clearFiltersBtn.addEventListener("click", () => {
+    bucket.value = "";
+    label.value = "";
+    state.value = "";
+    match.value = "";
+    pair.value = "";
+    syncQualityFilterUi();
+    drawReviews();
+  });
+
   filters.addEventListener("change", () => {
     syncQualityFilterUi();
     drawReviews();
   });
   syncQualityFilterUi();
   drawReviews();
-  all.append(filters, list);
+  all.append(explorerBar, filters, list);
 
-  // 6. Collapsible Technical Details & Execution Trace (internal IDs, 4-class guard distribution, live trace)
-  const techSec = section("Chi tiết kỹ thuật & Nhật ký thực thi", "panel-tech-details");
-  const techDetails = node("details");
-  techDetails.className = "tech-collapsible";
-  techDetails.append(node("summary", "Phiên bản mô hình, phân bố 4 lớp ReviewGuard & định danh kỹ thuật"));
-  const techBody = node("div");
-  techBody.className = "trace-collapsible-body";
-  const guardSummary = node(
+  // 6. Collapsible Technical Details & Execution Trace (<aside> keeps Section 5 as the last <section> in #product-report)
+  const techSec = createEl("aside", "panel panel-tech-details");
+  techSec.setAttribute("aria-label", "Chi tiết kỹ thuật và nhật ký thực thi");
+  techSec.append(createEl("h3", "tech-section-heading", "Chi tiết kỹ thuật & Nhật ký thực thi"));
+  const techDetails = createEl("details", "tech-collapsible");
+  const techSummary = node("summary");
+  techSummary.append(
+    node("span", "Phiên bản mô hình, phân bố 4 lớp & định danh kỹ thuật"),
+    createEl("span", "tech-summary-meta mono", `bundle ${data.bundle_id}`),
+  );
+  techDetails.append(techSummary);
+
+  const techBody = createEl("div", "trace-collapsible-body");
+  const guardSummary = createEl(
     "p",
+    "guard-class-line",
     `Phân bố 4 nhãn bộ lọc: ${Object.entries(data.guard_classes).map(([key, count]) => `${guardClassLabels[key] ?? key} (${key}): ${count}`).join(", ")}`,
   );
-  guardSummary.className = "guard-class-line";
-  const techLine = node("p", `Phiên bản kỹ thuật: ${Object.values(data.versions).join(", ")}, bundle ${data.bundle_id}`);
-  techLine.className = "report-tech-line mono";
+  const techLine = createEl(
+    "p",
+    "report-tech-line mono",
+    `Phiên bản kỹ thuật: ${Object.values(data.versions).join(", ")}`,
+  );
   techBody.append(guardSummary, techLine);
   techDetails.append(techBody);
   techSec.append(techDetails);
   appendEmbeddedTrace(techSec, data);
+  report.append(techSec);
 
-  if (headerHeading) headerHeading.focus?.();
+  triggerReveal(report);
+  scrollIntoViewSafely(header, "start");
+  headerHeading.focus?.({ preventScroll: true });
 }
 
 function validateImportResponse(data) {
@@ -616,7 +1006,8 @@ function resetReport() {
   report.replaceChildren();
   report.hidden = true;
   report.removeAttribute("aria-busy");
-  status.textContent = "";
+  if (homePrimer) homePrimer.hidden = false;
+  setStatus("");
 }
 
 function cancelImport() {
@@ -645,6 +1036,7 @@ function applySample(sample) {
   get("reviews").value = sample.reviews.join("\n");
   get("csv").value = "";
   clearImportNotice();
+  updateReviewCounter();
 }
 
 form.addEventListener("input", (event) => {
@@ -658,12 +1050,14 @@ form.addEventListener("input", (event) => {
     importNotice.hidden = csv.files.length > 0 || !importNotice.textContent;
     importStatus.textContent = "";
   }
+  updateReviewCounter();
 });
 
 if (demoBtn) {
   demoBtn.addEventListener("click", () => {
     applySample(samples[0]);
-    status.textContent = "Đã nạp 12 đánh giá mẫu (SmartX Pro 5G). Nhấn nút Phân tích bên dưới để chạy mô hình.";
+    setStatus("Đã nạp 12 đánh giá mẫu (SmartX Pro 5G). Nhấn nút Phân tích để xem báo cáo có bằng chứng.", "success");
+    scrollIntoViewSafely(form, "nearest");
   });
 }
 
@@ -705,6 +1099,7 @@ if (importForm && importUrl && importBtn && importStatus && importNotice) {
       importNotice.textContent = data.notice;
       importNotice.hidden = false;
       importStatus.textContent = `Đã nhập ${data.reviews.length} review mới nhất từ Tiki. Hãy kiểm tra rồi nhấn Phân tích.`;
+      updateReviewCounter();
     } catch (error) {
       if (!importSlot.current(ticket)) return;
       importStatus.textContent = `Không thể nhập từ link: ${errorMessage(error)} Bạn vẫn có thể dán review hoặc chọn tệp CSV.`;
@@ -737,11 +1132,11 @@ form.addEventListener("submit", async (event) => {
   report.replaceChildren();
   report.hidden = true;
   report.setAttribute("aria-busy", "true");
-  status.textContent = "Đang phân tích…";
+  setStatus("Đang phân tích…", "loading");
   const timeout = setTimeout(() => {
     if (!slot.current(ticket)) return;
     resetReport();
-    status.textContent = "Yêu cầu đã hết thời gian. Hãy thử phân tích lại.";
+    setStatus("Yêu cầu đã hết thời gian. Hãy thử phân tích lại.", "error");
   }, 100_000);
   let rows;
   try {
@@ -752,10 +1147,11 @@ form.addEventListener("submit", async (event) => {
     if (!rows.length) throw new Error("Nhập ít nhất một review.");
   } catch (error) {
     if (slot.current(ticket)) {
-      status.textContent = error.message;
+      setStatus(error.message, "error");
       slot.finish(ticket);
       button.disabled = false;
       report.removeAttribute("aria-busy");
+      if (homePrimer) homePrimer.hidden = false;
     }
     clearTimeout(timeout);
     return;
@@ -764,7 +1160,8 @@ form.addEventListener("submit", async (event) => {
     if (!slot.current(ticket)) return;
     const url = traceToggle?.checked === true ? "/api/v1/product/analyze?include_trace=1" : "/api/v1/product/analyze";
     const data = validateProductResponse(await requestJson(url, {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       signal: ticket.signal,
       body: JSON.stringify({
         product: Object.fromEntries(["name", "category", "description"].map((key) => [key, get(key).value || null])),
@@ -778,12 +1175,13 @@ form.addEventListener("submit", async (event) => {
       ? `${data.versions.guard_model_id} + ${data.versions.insight_model_id}`
       : (data.versions.guard_model_id || "VietTrust");
     setFooterStatus(`VietTrust - ${models}, bundle ${data.bundle_id}`);
-    status.textContent = "Đã phân tích xong.";
+    setStatus("Đã phân tích xong.", "success");
   } catch (error) {
     if (slot.current(ticket)) {
       report.hidden = true;
       report.replaceChildren();
-      status.textContent = errorMessage(error);
+      if (homePrimer) homePrimer.hidden = false;
+      setStatus(errorMessage(error), "error");
       if (error.status === 503) void loadModel();
     }
   } finally {
@@ -795,4 +1193,6 @@ form.addEventListener("submit", async (event) => {
     }
   }
 });
+
+updateReviewCounter();
 void loadModel();

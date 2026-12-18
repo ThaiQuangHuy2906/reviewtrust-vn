@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VietTrust: lọc nội dung nhiễu và tổng hợp đánh giá sản phẩm tiếng Việt có câu bằng chứng gốc.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpolygon points='0,0 32,0 32,26 16,36 0,26' fill='%231a4cd8'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='white'%3EV%3C/text%3E%3C/svg%3E">
-  <title>VietTrust: Phân tích đánh giá sản phẩm</title>
+  <meta name="description" content="VietTrust: trợ lý đọc đánh giá sản phẩm tiếng Việt có trích dẫn câu gốc, lọc nhiễu và tách riêng nhận xét giao hàng.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='7' fill='%230E5A4C'/%3E%3Cpath d='M8 9.5H20M10.5 14H17.5M12.5 18.5H15.5' stroke='%23F6F3EC' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>VietTrust: Phân tích đánh giá sản phẩm có bằng chứng</title>
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/app.css">
   <link rel="stylesheet" href="/css/product.css">
@@ -16,125 +16,201 @@
   <div class="site-header-wrap">
     <header class="site-header">
       <a class="brand" href="/index.html" aria-label="VietTrust, trang chủ">
-        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="#0E5A4C"/>
+            <path d="M8 9.5H20M10.5 14H17.5M12.5 18.5H15.5" stroke="#F6F3EC" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
         <span>Viet<span class="brand-accent">Trust</span></span>
       </a>
       <nav aria-label="Điều hướng chính">
-        <div class="nav-group nav-group--primary">
-          <a href="/index.html" aria-current="page">Phân tích sản phẩm</a>
-          <a href="/review.html">Kiểm tra một review</a>
-          <a href="/batch.html">Phân tích lô CSV</a>
-        </div>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <div class="nav-group nav-group--explore">
-          <a href="/explore.html">Cách hoạt động</a>
-          <a href="/model.html">Nghiên cứu &amp; Đánh giá</a>
-          <a href="/about.html">Giới thiệu</a>
-        </div>
+        <a href="/index.html" aria-current="page">Phân tích</a>
+        <a href="/explore.html">Khám phá AI</a>
+        <a href="/model.html">Nghiên cứu</a>
+        <a href="/about.html">Giới thiệu</a>
       </nav>
     </header>
   </div>
 
   <main id="main" class="shell">
-    <section class="hero-banner hero-banner--compact" aria-labelledby="hero-title">
-      <div class="hero-compact-main">
-        <p class="eyebrow">PHÂN TÍCH ĐÁNH GIÁ SẢN PHẨM CÓ BẰNG CHỨNG</p>
-        <h1 id="hero-title">Đọc đánh giá sản phẩm sạch spam và rõ bằng chứng</h1>
-        <p class="lead">Tự động lọc quảng cáo và rác, tách riêng lời khen giao hàng khỏi chất lượng máy và chỉ tổng hợp điểm mạnh, điểm yếu gắn trực tiếp với câu nhận xét gốc. Không chấm điểm tin cậy cảm tính.</p>
-        <ol class="hero-steps-strip" aria-label="Tóm tắt 4 bước xử lý">
-          <li><strong>1.</strong> Lọc nhiễu 4 lớp</li>
-          <li><strong>2.</strong> Phân nhóm tự động</li>
-          <li><strong>3.</strong> Trích khía cạnh &amp; cờ khớp SP</li>
-          <li><strong>4.</strong> Tổng hợp ≥ 2 ý kiến kèm câu gốc</li>
-        </ol>
+    <div class="mode-bar-wrap">
+      <div class="mode-bar" role="navigation" aria-label="Chọn chế độ phân tích">
+        <a href="/index.html" aria-current="page">Báo cáo sản phẩm</a>
+        <a href="/review.html">Kiểm tra 1 đánh giá</a>
+        <a href="/batch.html">Xử lý lô CSV</a>
       </div>
-      <div class="hero-compact-actions">
-        <button id="load-defense-demo" type="button" class="primary">Thử 12 đánh giá mẫu</button>
-        <div class="hero-secondary-links">
-          <a class="btn-secondary" href="/review.html">Kiểm tra 1 đánh giá</a>
-          <a class="btn-secondary" href="/explore.html">Cách hoạt động</a>
+      <p class="mode-bar-note">Tổng hợp nhiều nhận xét của cùng một sản phẩm kèm trích dẫn gốc</p>
+    </div>
+
+    <section class="workspace-hero" aria-labelledby="hero-title">
+      <div class="hero-editorial">
+        <p class="eyebrow">Trợ lý đọc đánh giá có bằng chứng</p>
+        <h1 id="hero-title">Hiểu rõ hơn những đánh giá bạn đọc.</h1>
+        <p class="lead">VietTrust lọc nội dung quảng cáo và nhiễu, tách riêng nhận xét về giao hàng khỏi chất lượng sản phẩm, rồi chỉ lập điểm mạnh hoặc điểm yếu khi có từ 2 đánh giá trở lên kèm câu trích dẫn gốc.</p>
+
+        <div class="hero-actions">
+          <button id="load-defense-demo" type="button" class="primary">Thử ngay với 12 đánh giá mẫu</button>
+          <a class="btn-ghost" href="/explore.html">Xem cách hoạt động</a>
         </div>
+
+        <figure class="hero-figure">
+          <svg class="hero-illustration" viewBox="0 0 460 166" role="img" aria-label="Minh họa hành trình từ đánh giá thô qua bộ lọc phân nhóm đến bằng chứng sản phẩm và mục dịch vụ tách riêng">
+            <rect class="illu-card" x="8" y="16" width="122" height="36" rx="8"/>
+            <circle class="illu-dot-ok" cx="22" cy="34" r="4"/>
+            <rect class="illu-line" x="33" y="27" width="84" height="5" rx="2.5"/>
+            <rect class="illu-line-soft" x="33" y="37" width="60" height="4" rx="2"/>
+
+            <rect class="illu-card" x="8" y="65" width="122" height="36" rx="8"/>
+            <circle class="illu-dot-service" cx="22" cy="83" r="4"/>
+            <rect class="illu-line" x="33" y="76" width="76" height="5" rx="2.5"/>
+            <rect class="illu-line-soft" x="33" y="86" width="66" height="4" rx="2"/>
+
+            <rect class="illu-card" x="8" y="114" width="122" height="36" rx="8"/>
+            <circle class="illu-dot-flag" cx="22" cy="132" r="4"/>
+            <rect class="illu-line" x="33" y="125" width="80" height="5" rx="2.5"/>
+            <rect class="illu-line-soft" x="33" y="135" width="48" height="4" rx="2"/>
+
+            <path class="illu-path illu-path-ok flow-animated" d="M 130 34 C 160 34, 162 66, 188 66"/>
+            <path class="illu-path illu-path-service flow-animated" d="M 130 83 L 188 83"/>
+            <path class="illu-path illu-path-flag flow-animated" d="M 130 132 C 160 132, 162 100, 188 100"/>
+
+            <rect class="illu-gate" x="188" y="42" width="86" height="82" rx="12"/>
+            <path class="illu-gate-glyph" d="M 214 66 H 248 M 220 76 H 242 M 226 86 H 236"/>
+            <text class="illu-gate-label" x="231" y="109" text-anchor="middle">Lọc &amp; chia</text>
+
+            <path class="illu-path illu-path-ok flow-animated" d="M 274 64 C 296 64, 296 42, 316 42"/>
+            <path class="illu-path illu-path-service flow-animated" d="M 274 86 C 296 86, 296 104, 316 104"/>
+            <path class="illu-path illu-path-muted" d="M 274 106 C 296 106, 296 140, 316 140"/>
+
+            <rect class="illu-out-ok" x="316" y="14" width="136" height="58" rx="10"/>
+            <text class="illu-out-title" x="328" y="33">Bằng chứng sản phẩm</text>
+            <rect class="illu-mark" x="328" y="42" width="66" height="8" rx="3"/>
+            <rect class="illu-line-soft" x="398" y="44" width="42" height="4" rx="2"/>
+            <text class="illu-out-sub" x="328" y="63">Từ 2 câu gốc trở lên</text>
+
+            <rect class="illu-out-service" x="316" y="84" width="136" height="36" rx="8"/>
+            <text class="illu-out-label-service" x="328" y="106">Dịch vụ tách riêng</text>
+
+            <rect class="illu-out-muted" x="316" y="128" width="136" height="26" rx="7"/>
+            <text class="illu-out-label-muted" x="328" y="145">Nhiễu &amp; rác đã lọc</text>
+          </svg>
+          <figcaption>Hành trình từ đánh giá thô đến nhận định có trích dẫn nguyên văn, không chấm điểm sao hay kết luận gian lận.</figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-composer">
+        <section id="import-panel" class="composer-import" aria-labelledby="import-heading" hidden>
+          <h2 id="import-heading">Nhập nhanh từ liên kết sản phẩm Tiki</h2>
+          <form id="import-form" novalidate>
+            <label for="import-url">Liên kết sản phẩm Tiki</label>
+            <div class="import-row">
+              <input id="import-url" type="url" maxlength="2048" placeholder="https://tiki.vn/...-p12345678.html" autocomplete="off">
+              <button id="import-btn" type="submit">Nhập từ Tiki</button>
+            </div>
+            <p class="hint">Hệ thống lấy tên, danh mục, mô tả và tối đa 50 đánh giá mới nhất (đã ẩn số điện thoại, email, liên kết và thông tin người dùng). Không lưu dữ liệu.</p>
+          </form>
+          <p id="import-status" class="hint" role="status" aria-live="polite"></p>
+          <p id="import-notice" class="notice" hidden></p>
+        </section>
+
+        <form id="product-form" class="composer-card">
+          <div class="composer-label-row">
+            <label for="reviews" class="composer-label-primary">Danh sách đánh giá <span class="hint-inline">(mỗi dòng một nhận xét)</span></label>
+            <span id="reviews-count" class="composer-counter mono" aria-live="polite">0 / 100 đánh giá</span>
+          </div>
+          <textarea id="reviews" rows="5" placeholder="Dán các đánh giá tiếng Việt của cùng một sản phẩm vào đây (mỗi dòng một đánh giá, tối đa 100 dòng)..."></textarea>
+
+          <div class="composer-row">
+            <div class="composer-field">
+              <label for="sample">Chọn bộ mẫu có sẵn</label>
+              <select id="sample"><option value="">Chọn bộ dữ liệu mẫu</option></select>
+            </div>
+            <div class="composer-field">
+              <label for="csv">Hoặc tải tệp CSV</label>
+              <input id="csv" type="file" accept=".csv,text/csv">
+              <span class="composer-field-hint">Cột <code>review_text</code>, tùy chọn <code>review_id</code></span>
+            </div>
+          </div>
+
+          <div class="composer-row">
+            <div class="composer-field">
+              <label for="name">Tên sản phẩm <span class="hint-inline">(tùy chọn)</span></label>
+              <input id="name" type="text" maxlength="300" placeholder="Ví dụ: Điện thoại SmartX Pro 5G">
+            </div>
+            <div class="composer-field">
+              <label for="category">Danh mục <span class="hint-inline">(tùy chọn)</span></label>
+              <select id="category">
+                <option value="">Không rõ</option>
+                <option>Thời Trang</option>
+                <option>Điện Tử</option>
+                <option>Khác</option>
+                <option>Điện Thoai - Máy Tính</option>
+                <option>Sắc Đẹp</option>
+                <option>Nhà Cửa - Đời Sống</option>
+                <option>Đồ Chơi</option>
+                <option>Thể Thao</option>
+                <option>Máy Ảnh</option>
+                <option>Phương Tiện</option>
+                <option>Giày Dép</option>
+                <option>Sách</option>
+              </select>
+            </div>
+          </div>
+
+          <details class="composer-optional">
+            <summary>Thêm mô tả sản phẩm &amp; tùy chọn nâng cao</summary>
+            <div class="composer-optional-body">
+              <label for="description">Mô tả sản phẩm <span class="hint-inline">(giúp nhận diện loại sản phẩm khi kiểm tra độ khớp)</span></label>
+              <textarea id="description" rows="2" maxlength="20000" placeholder="Mô tả ngắn gọn tính năng chính của sản phẩm…"></textarea>
+              <div class="trace-toggle-row">
+                <input id="include-trace" type="checkbox">
+                <label for="include-trace">Ghi nhận nhật ký thời gian từng bước xử lý để theo dõi luồng chạy (không lưu văn bản)</label>
+              </div>
+            </div>
+          </details>
+
+          <div class="form-submit-bar">
+            <span class="privacy-note">Xử lý trực tiếp, không lưu nội dung đánh giá</span>
+            <button type="submit" class="primary">Phân tích</button>
+          </div>
+        </form>
       </div>
     </section>
-
-    <section id="import-panel" class="panel import-panel" aria-labelledby="import-heading" hidden>
-      <h2 id="import-heading">Nhập nhanh từ liên kết sản phẩm (Tiki)</h2>
-      <form id="import-form" novalidate>
-        <label for="import-url">Liên kết sản phẩm Tiki</label>
-        <div class="import-row">
-          <input id="import-url" type="url" maxlength="2048" placeholder="https://tiki.vn/...-p12345678.html" autocomplete="off">
-          <button id="import-btn" type="submit">Nhập từ Tiki</button>
-        </div>
-        <p class="hint">Hệ thống lấy tên, danh mục, mô tả và tối đa 50 đánh giá mới nhất (đã ẩn số điện thoại, email, liên kết và thông tin người dùng). Không lưu dữ liệu.</p>
-      </form>
-      <p id="import-status" class="hint" role="status" aria-live="polite"></p>
-      <p id="import-notice" class="notice" hidden></p>
-    </section>
-
-    <form id="product-form" class="panel">
-      <h2>Bắt đầu phân tích sản phẩm</h2>
-      <p class="hint">Nhập thông tin sản phẩm và dán các câu nhận xét (hoặc chọn nhanh bộ mẫu bên dưới).</p>
-      <div class="panel-form-grid">
-        <div>
-          <label for="name">Tên sản phẩm</label>
-          <input id="name" type="text" maxlength="300" placeholder="Ví dụ: Điện thoại SmartX Pro 5G">
-        </div>
-        <div>
-          <label for="category">Danh mục</label>
-          <select id="category">
-            <option value="">Không rõ</option>
-            <option>Thời Trang</option>
-            <option>Điện Tử</option>
-            <option>Khác</option>
-            <option>Điện Thoai - Máy Tính</option>
-            <option>Sắc Đẹp</option>
-            <option>Nhà Cửa - Đời Sống</option>
-            <option>Đồ Chơi</option>
-            <option>Thể Thao</option>
-            <option>Máy Ảnh</option>
-            <option>Phương Tiện</option>
-            <option>Giày Dép</option>
-            <option>Sách</option>
-          </select>
-        </div>
-        <div class="panel-form-full">
-          <label for="description">Mô tả sản phẩm <span class="hint">(tùy chọn, giúp nhận diện loại sản phẩm khi kiểm tra độ khớp)</span></label>
-          <textarea id="description" rows="2" maxlength="20000" placeholder="Mô tả ngắn gọn tính năng chính của sản phẩm…"></textarea>
-        </div>
-        <div class="panel-form-full">
-          <label for="reviews">Danh sách đánh giá (mỗi đánh giá trên một dòng)</label>
-          <textarea id="reviews" rows="5" placeholder="Dán danh sách đánh giá tiếng Việt tại đây (tối đa 100 đánh giá mỗi lượt)…"></textarea>
-        </div>
-        <div>
-          <label for="csv">Hoặc tải tệp CSV (cột <code>review_text</code>, tùy chọn <code>review_id</code>)</label>
-          <input id="csv" type="file" accept=".csv,text/csv">
-        </div>
-        <div>
-          <label for="sample">Hoặc chọn sản phẩm mẫu có sẵn</label>
-          <select id="sample"><option value="">Chọn bộ dữ liệu mẫu</option></select>
-        </div>
-      </div>
-
-      <div class="trace-toggle-row">
-        <input id="include-trace" type="checkbox" checked>
-        <label for="include-trace">Ghi nhận nhật ký thời gian từng bước xử lý để theo dõi luồng chạy (không lưu văn bản)</label>
-      </div>
-
-      <div class="form-submit-bar">
-        <span class="hint">Xử lý trực tiếp, không lưu nội dung nhận xét (tối đa 100 dòng mỗi lượt)</span>
-        <button type="submit" class="primary">Phân tích</button>
-      </div>
-    </form>
 
     <p id="product-status" role="status" aria-live="polite"></p>
     <article id="product-report" hidden></article>
+
+    <section id="home-primer" class="home-primer" aria-label="Nguyên tắc tổng hợp của VietTrust">
+      <div class="primer-grid">
+        <div class="primer-col">
+          <span class="primer-num" aria-hidden="true">01</span>
+          <h2>Nhận định gắn với câu gốc</h2>
+          <p>Điểm mạnh hoặc điểm yếu chỉ xuất hiện khi có ít nhất 2 đánh giá độc lập cùng nhắc đến một khía cạnh, luôn kèm đoạn trích nguyên văn để bạn tự kiểm chứng.</p>
+        </div>
+        <div class="primer-col">
+          <span class="primer-num" aria-hidden="true">02</span>
+          <h2>Tách giao hàng khỏi chất lượng</h2>
+          <p>Lời khen hay phàn nàn về đóng gói, tốc độ giao hàng và chăm sóc khách hàng được đặt vào khu vực riêng thay vì trộn lẫn vào nhận xét phần cứng sản phẩm.</p>
+        </div>
+        <div class="primer-col">
+          <span class="primer-num" aria-hidden="true">03</span>
+          <h2>Minh bạch giới hạn phân tích</h2>
+          <p>Hệ thống không chấm điểm sao, không kết luận gian lận hay xác minh người mua, và chỉ dùng mẫu câu cố định dựa trên dữ liệu bạn cung cấp.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <span id="model-status" role="status">Đang kiểm tra phiên bản mô hình…</span>
+    <div class="footer-meta">
+      <span>VietTrust, hỗ trợ đọc đánh giá sản phẩm có bằng chứng</span>
+      <span id="model-status" class="hint" role="status">Đang kiểm tra trạng thái hệ thống…</span>
+    </div>
     <div class="footer-links">
-      <a href="/explore.html">Cách hoạt động</a>
-      <a href="/model.html">Nghiên cứu &amp; Đánh giá</a>
+      <a href="/explore.html">Khám phá AI</a>
+      <a href="/model.html">Nghiên cứu</a>
+      <a href="/about.html">Giới thiệu</a>
       <a href="/docs">Tài liệu API</a>
     </div>
   </footer>

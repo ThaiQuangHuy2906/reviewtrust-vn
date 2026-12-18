@@ -3,101 +3,198 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Giới thiệu dự án VietTrust, định nghĩa bốn nhóm đánh giá ViSpamReviews, giới hạn khoa học và cam kết quyền riêng tư.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpolygon points='0,0 32,0 32,26 16,36 0,26' fill='%231a4cd8'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='white'%3EV%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Giới thiệu VietTrust, cam kết minh bạch, bốn nhóm đánh giá ViSpamReviews, ba trạng thái xác suất và nguyên tắc quyền riêng tư.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='7' fill='%230E5A4C'/%3E%3Cpath d='M8 9.5H20M10.5 14H17.5M12.5 18.5H15.5' stroke='%23F6F3EC' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>VietTrust: Giới thiệu</title>
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/research.css">
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
   <div class="site-header-wrap">
     <header class="site-header">
       <a class="brand" href="/index.html" aria-label="VietTrust, trang chủ">
-        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="#0E5A4C"/>
+            <path d="M8 9.5H20M10.5 14H17.5M12.5 18.5H15.5" stroke="#F6F3EC" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
         <span>Viet<span class="brand-accent">Trust</span></span>
       </a>
       <nav aria-label="Điều hướng chính">
-        <div class="nav-group nav-group--primary">
-          <a href="/index.html">Phân tích sản phẩm</a>
-          <a href="/review.html">Kiểm tra một review</a>
-          <a href="/batch.html">Phân tích lô CSV</a>
-        </div>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <div class="nav-group nav-group--explore">
-          <a href="/explore.html">Cách hoạt động</a>
-          <a href="/model.html">Nghiên cứu &amp; Đánh giá</a>
-          <a href="/about.html" aria-current="page">Giới thiệu</a>
-        </div>
+        <a href="/index.html">Phân tích</a>
+        <a href="/explore.html">Khám phá AI</a>
+        <a href="/model.html">Nghiên cứu</a>
+        <a href="/about.html" aria-current="page">Giới thiệu</a>
       </nav>
     </header>
   </div>
 
-  <main id="main" class="about">
-    <p class="eyebrow">VỀ DỰ ÁN VIETTRUST (KHOA CNTT, ĐH KHTN - ĐHQG-HCM)</p>
-    <h1>Đọc đánh giá có bằng chứng.<br>Giữ quyền quyết định của bạn.</h1>
-    <p class="lead">VietTrust giúp người mua và giảng viên lọc bỏ nội dung nhiễu trong đánh giá sản phẩm tiếng Việt, đồng thời tổng hợp điểm mạnh, điểm yếu gắn trực tiếp với từng câu nhận xét gốc.</p>
+  <main id="main" class="about-page">
+    <header class="about-hero">
+      <p class="eyebrow">VỀ VIETTRUST</p>
+      <h1>Đọc đánh giá có bằng chứng.<br>Giữ quyền quyết định của bạn.</h1>
+      <p class="lead">VietTrust là công cụ học máy hỗ trợ người mua và người nghiên cứu lọc bỏ nội dung nhiễu trong đánh giá sản phẩm tiếng Việt. Hệ thống tách rõ nhận xét về chất lượng sản phẩm khỏi dịch vụ giao hàng và luôn gắn mỗi tổng hợp với các câu nhận xét gốc.</p>
+    </header>
 
-    <section>
-      <h2>Ứng dụng giúp bạn làm gì?</h2>
-      <p>Hệ thống cung cấp ba công cụ chính: <strong>Phân tích sản phẩm</strong> (tổng hợp điểm mạnh, điểm yếu khi có ít nhất 2 đánh giá đồng thuận kèm câu trích dẫn gốc), <strong>Kiểm tra một review</strong> (xem xác suất 4 nhóm nội dung và mức nhạy của từng từ) và <strong>Phân tích lô CSV</strong> (xử lý đồng bộ tối đa 200 dòng).</p>
-      <p class="notice">Hệ thống triển khai mô hình ngôn ngữ tiếng Việt <strong>PhoBERT-base</strong> cho hai nhiệm vụ: lọc spam chỉ đọc nội dung đánh giá (<strong>M4</strong>, đã hiệu chỉnh xác suất với <code>T = 1,212</code>) và trích xuất 30 cặp khía cạnh và cảm xúc (<strong>I2</strong>), cùng bộ kiểm tra khớp loại sản phẩm (MatchGate) ở chế độ cảnh báo tham khảo. Mô hình thử nghiệm có thêm mô tả sản phẩm (<strong>M5</strong>) chỉ dùng cho nghiên cứu đối chứng vì chưa có đủ bằng chứng cải thiện khả năng tổng quát hóa trên sản phẩm mới (+0,30 điểm phần trăm, 95% CI chứa 0, p = 0,673).</p>
+    <section class="about-section" aria-labelledby="sec-commitment">
+      <h2 id="sec-commitment">Cam kết thiết kế &amp; Ranh giới minh bạch</h2>
+      <p class="about-section-lead">Mọi quyết định kỹ thuật của VietTrust xoay quanh nguyên tắc không phóng đại kết quả mô hình và để người đọc kiểm chứng trực tiếp trên câu gốc.</p>
+      <div class="commitment-grid">
+        <article class="commitment-card commitment-card--do">
+          <h3 class="commitment-title">VietTrust làm</h3>
+          <ul class="commitment-list">
+            <li>Lọc nhiễu bốn lớp trên đánh giá tiếng Việt và công bố xác suất đã hiệu chỉnh nhiệt độ (T = 1,212).</li>
+            <li>Tách riêng nhận xét về shop, khâu đóng gói và giao hàng sang mục «Dịch vụ và người bán» thay vì xóa bỏ.</li>
+            <li>Chỉ tổng hợp điểm mạnh, điểm yếu khi có ít nhất 2 nhận xét đồng thuận (m_min = 2), luôn kèm câu trích dẫn gốc.</li>
+            <li>Mở công khai toàn bộ bộ dữ liệu, kiểm định độc lập trên tập kiểm tra cố định và mọi giới hạn khoa học.</li>
+          </ul>
+        </article>
+
+        <article class="commitment-card commitment-card--dont">
+          <h3 class="commitment-title">VietTrust không làm</h3>
+          <ul class="commitment-list">
+            <li>Không chấm điểm tin cậy, điểm chất lượng sản phẩm hay quy đổi thành thang sao cảm tính.</li>
+            <li>Không kết luận pháp lý về hành vi gian lận và không xác minh danh tính người mua thật.</li>
+            <li>Không dùng mô hình ngôn ngữ lớn (LLM) để viết đoạn tóm tắt tự do ngoài bằng chứng có sẵn.</li>
+            <li>Không lưu trữ nội dung nhận xét, mô tả sản phẩm hay lịch sử kiểm tra của người dùng.</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>Bốn nhóm nội dung trong bộ dữ liệu ViSpamReviews</h2>
-      <dl class="definitions">
-        <dt>NO-SPAM: Đánh giá bình thường về sản phẩm</dt>
-        <dd>Nhận xét trực tiếp về trải nghiệm sản phẩm theo quy chuẩn bộ dữ liệu. Nhãn này không xác minh danh tính người mua thật hay chất lượng khách quan của hàng hóa.</dd>
-        <dt>SPAM-1: Nội dung quảng cáo hoặc gây hiểu nhầm</dt>
-        <dd>Bộ dữ liệu dùng nhãn này cho nhận xét có dấu hiệu quảng bá, sao chép mô tả sản phẩm hoặc gây hiểu nhầm. Dự đoán mô hình không phải kết luận pháp lý về hành vi gian lận.</dd>
-        <dt>SPAM-2: Chỉ nói về thương hiệu, người bán hoặc giao hàng</dt>
-        <dd>Nội dung chỉ khen hoặc chê shop, khâu đóng gói hay tốc độ giao hàng. Vì đây vẫn là thông tin hữu ích cho người mua, VietTrust tách sang mục «Dịch vụ và người bán» thay vì xóa bỏ.</dd>
-        <dt>SPAM-3: Không phải đánh giá sản phẩm</dt>
-        <dd>Nội dung rác như chuỗi ký tự vô nghĩa, hàng loạt biểu tượng cảm xúc hoặc lời nhận xu không liên quan tới sản phẩm.</dd>
-      </dl>
+    <section class="about-section" aria-labelledby="sec-taxonomy">
+      <h2 id="sec-taxonomy">Hiểu 4 nhóm nội dung &amp; 3 trạng thái kết quả</h2>
+      <p class="about-section-lead">Mô hình lọc spam phân loại mỗi đánh giá vào bốn nhóm theo bộ nhãn ViSpamReviews, sau đó ánh xạ thành ba trạng thái định tuyến trên xác suất đã hiệu chỉnh.</p>
+
+      <div class="taxonomy-grid" aria-label="Bốn nhóm nội dung ViSpamReviews">
+        <article class="taxonomy-card taxonomy-card--ok">
+          <div class="taxonomy-head">
+            <h3 class="taxonomy-name">Đánh giá bình thường</h3>
+            <span class="taxonomy-code">NO-SPAM</span>
+          </div>
+          <p class="taxonomy-desc">Nhận xét trực tiếp về trải nghiệm và chất lượng sản phẩm theo quy chuẩn bộ dữ liệu. Nhãn này không xác minh người mua thật hay chất lượng khách quan của hàng hóa.</p>
+        </article>
+
+        <article class="taxonomy-card taxonomy-card--flag">
+          <div class="taxonomy-head">
+            <h3 class="taxonomy-name">Quảng cáo hoặc gây hiểu nhầm</h3>
+            <span class="taxonomy-code">SPAM-1</span>
+          </div>
+          <p class="taxonomy-desc">Nội dung có dấu hiệu quảng bá, sao chép mô tả sản phẩm hoặc gây hiểu nhầm cho người mua. Dự đoán mô hình chỉ hỗ trợ tham khảo, không phải kết luận gian lận.</p>
+        </article>
+
+        <article class="taxonomy-card taxonomy-card--service">
+          <div class="taxonomy-head">
+            <h3 class="taxonomy-name">Chỉ nói về shop và giao hàng</h3>
+            <span class="taxonomy-code">SPAM-2</span>
+          </div>
+          <p class="taxonomy-desc">Lời khen hoặc chê tập trung vào người bán, đóng gói hay tốc độ giao hàng. Vì đây vẫn là thông tin hữu ích, VietTrust tách sang mục «Dịch vụ và người bán».</p>
+        </article>
+
+        <article class="taxonomy-card taxonomy-card--flag">
+          <div class="taxonomy-head">
+            <h3 class="taxonomy-name">Nội dung rác không phải đánh giá</h3>
+            <span class="taxonomy-code">SPAM-3</span>
+          </div>
+          <p class="taxonomy-desc">Chuỗi ký tự rời rạc, hàng loạt biểu tượng cảm xúc hoặc câu nhận xu không mang thông tin đánh giá về sản phẩm.</p>
+        </article>
+      </div>
+
+      <h3>Ba trạng thái xác suất khi định tuyến</h3>
+      <div class="state-grid" aria-label="Ba trạng thái xác suất">
+        <article class="state-card">
+          <span class="tag tag-ok">NO_SPAM_TOP</span>
+          <h4 class="state-name">Nghiêng về đánh giá bình thường</h4>
+          <p class="state-desc">Lớp bình thường đứng đầu và tổng xác suất ba nhóm spam không vượt quá 50%.</p>
+        </article>
+
+        <article class="state-card">
+          <span class="tag tag-flag">SPAM_TOP</span>
+          <h4 class="state-name">Nghiêng về nhóm cần lọc</h4>
+          <p class="state-desc">Một trong ba nhóm <code>SPAM-1</code>, <code>SPAM-2</code> hoặc <code>SPAM-3</code> có xác suất cao nhất.</p>
+        </article>
+
+        <article class="state-card">
+          <span class="tag tag-warn">MIXED_EVIDENCE</span>
+          <h4 class="state-name">Kết quả chưa rõ ràng</h4>
+          <p class="state-desc">Lớp bình thường đứng đầu nhưng tổng ba nhóm spam vẫn lớn hơn 50%; câu được tách riêng để người xem tự cân nhắc.</p>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>Ba trạng thái xác suất &amp; nguyên tắc không phóng đại</h2>
-      <dl class="definitions">
-        <dt>NO_SPAM_TOP: Nghiêng về đánh giá bình thường</dt>
-        <dd>Lớp bình thường có xác suất cao nhất và tổng xác suất ba lớp spam không vượt quá 50%.</dd>
-        <dt>SPAM_TOP: Nghiêng về một loại nội dung cần lọc</dt>
-        <dd>Một trong ba nhóm <code>SPAM-1</code>, <code>SPAM-2</code> hoặc <code>SPAM-3</code> có xác suất cao nhất.</dd>
-        <dt>MIXED_EVIDENCE: Kết quả chưa rõ ràng</dt>
-        <dd>Lớp bình thường đứng đầu nhưng tổng ba lớp spam vẫn lớn hơn 50%. Các câu này được tách vào nhóm «Chưa rõ ràng» để người xem tự đánh giá.</dd>
-      </dl>
-      <p>VietTrust <strong>không</strong> chấm điểm tin cậy, điểm sản phẩm hay số sao, <strong>không</strong> coi xác suất bình thường là độ khớp sản phẩm, và <strong>không</strong> dùng mô hình ngôn ngữ lớn để viết tóm tắt tự do. Xem toàn bộ số liệu kiểm định tại <a href="/model.html">Nghiên cứu &amp; Đánh giá</a> và cơ chế xử lý tại <a href="/explore.html">Cách hoạt động</a>.</p>
+    <section class="about-section" aria-labelledby="sec-architecture">
+      <h2 id="sec-architecture">Kiến trúc kỹ thuật ngắn gọn &amp; Quyền riêng tư</h2>
+      <div class="about-split-grid">
+        <article class="about-panel">
+          <h3>Chuỗi xử lý mô hình</h3>
+          <p>Hệ thống triển khai hai mô hình <strong>PhoBERT-base</strong> độc lập: <strong>M4</strong> lọc spam 4 lớp chỉ đọc nội dung đánh giá (hiệu chỉnh nhiệt độ <code>T = 1,212031</code>) và <strong>I2</strong> trích xuất 30 cặp khía cạnh và cảm xúc. Bộ kiểm tra khớp loại sản phẩm (<strong>MatchGate</strong>) chạy ở chế độ <code>display_only</code> để gắn cờ tham khảo và không tự loại đánh giá.</p>
+          <p>Mô hình thử nghiệm có thêm mô tả sản phẩm (<strong>M5</strong>) chỉ dùng làm đối chứng nghiên cứu vì chưa đạt ngưỡng tổng quát hóa trên sản phẩm mới trước khi mở tập kiểm tra.</p>
+          <div class="about-inline-links">
+            <a class="btn-secondary" href="/explore.html">Khám phá cơ chế AI</a>
+            <a class="btn-secondary" href="/model.html">Xem báo cáo nghiên cứu</a>
+          </div>
+        </article>
+
+        <article class="about-panel">
+          <h3>Quyền riêng tư &amp; Bảo mật</h3>
+          <p>VietTrust không vận hành cơ sở dữ liệu và không lưu văn bản nhận xét, mô tả sản phẩm hay lịch sử kiểm tra sau khi trả kết quả.</p>
+          <p>Giao diện tuân thủ chính sách bảo mật nội dung nghiêm ngặt: không dùng <code>localStorage</code>, <code>sessionStorage</code>, cookie theo dõi hay tài nguyên CDN từ máy chủ bên ngoài. Mọi yêu cầu được xử lý trực tiếp cùng nguồn; vui lòng không nhập thông tin cá nhân nhạy cảm.</p>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>Quyền riêng tư &amp; bảo mật</h2>
-      <p>Ứng dụng không có cơ sở dữ liệu và không lưu trữ văn bản nhận xét, mô tả sản phẩm hay lịch sử kiểm tra. Giao diện không dùng <code>localStorage</code>, <code>sessionStorage</code>, cookie theo dõi hay tài nguyên CDN bên ngoài. Mọi yêu cầu được xử lý trực tiếp trên máy chủ cùng nguồn; vui lòng không nhập thông tin cá nhân nhạy cảm.</p>
-    </section>
+    <section class="about-section" aria-labelledby="sec-team">
+      <h2 id="sec-team">Nhóm thực hiện &amp; Nguồn học thuật</h2>
+      <div class="team-ledger">
+        <p>Đồ án môn <strong>Nhập môn Học Máy</strong>, lớp <strong>24KHMT2</strong>, Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (Học kỳ 1, 2026–2027).</p>
 
-    <section>
-      <h2>Nhóm nghiên cứu &amp; nguồn tham khảo</h2>
-      <p>Đồ án môn <strong>Nhập môn Học Máy</strong>, lớp <strong>24KHMT2</strong>, Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (Học kỳ 1, 2026–2027).</p>
-      <ul>
-        <li><strong>Nhóm thực hiện:</strong> Thái Quang Huy (24127177) &amp; Nguyễn Văn Minh (24127205)</li>
-        <li><strong>Giảng viên hướng dẫn:</strong> TS. Bùi Tiến Lên</li>
-        <li><a href="https://github.com/sonlam1102/vispamdetection" rel="noreferrer">ViSpamReviews: Dữ liệu và mã nguồn công bố</a></li>
-        <li><a href="https://arxiv.org/abs/2405.13292" rel="noreferrer">Metadata Integration for Spam Reviews Detection on Vietnamese E-Commerce Websites (2024)</a></li>
-        <li><a href="https://arxiv.org/abs/2207.14636" rel="noreferrer">Detecting Spam Reviews on Vietnamese E-Commerce Websites (2022)</a></li>
-        <li><a href="/api/v1/model">Metadata JSON đang phục vụ</a>, <a href="/docs">Tài liệu OpenAPI</a></li>
-      </ul>
+        <div class="team-meta-grid">
+          <div class="team-meta-cell">
+            <span class="team-meta-label">Thành viên 1</span>
+            <span class="team-meta-value">Thái Quang Huy</span>
+            <span class="team-meta-sub">MSSV: 24127177</span>
+          </div>
+          <div class="team-meta-cell">
+            <span class="team-meta-label">Thành viên 2</span>
+            <span class="team-meta-value">Nguyễn Văn Minh</span>
+            <span class="team-meta-sub">MSSV: 24127205</span>
+          </div>
+          <div class="team-meta-cell">
+            <span class="team-meta-label">Giảng viên hướng dẫn</span>
+            <span class="team-meta-value">TS. Bùi Tiến Lên</span>
+            <span class="team-meta-sub">Khoa CNTT, ĐH KHTN</span>
+          </div>
+        </div>
+
+        <h3>Tài liệu &amp; Giao diện kỹ thuật</h3>
+        <ul class="ref-list">
+          <li><a href="https://github.com/sonlam1102/vispamdetection" rel="noreferrer">ViSpamReviews: Bộ dữ liệu và mã nguồn công bố</a></li>
+          <li><a href="https://arxiv.org/abs/2405.13292" rel="noreferrer">Metadata Integration for Spam Reviews Detection on Vietnamese E-Commerce Websites (2024)</a></li>
+          <li><a href="https://arxiv.org/abs/2207.14636" rel="noreferrer">Detecting Spam Reviews on Vietnamese E-Commerce Websites (2022)</a></li>
+          <li>Giao diện máy chủ: <a href="/api/v1/model">Metadata JSON đang phục vụ (/api/v1/model)</a>, <a href="/docs">Tài liệu OpenAPI (/docs)</a></li>
+        </ul>
+      </div>
     </section>
 
     <p class="disclaimer">Kết quả là dự đoán của mô hình học máy theo bộ nhãn ViSpamReviews và UIT-ViSD4SA, chỉ dùng để hỗ trợ xem xét. Không phải kết luận pháp lý về hành vi gian lận.</p>
-    <a class="primary back" href="/index.html">Quay về Phân tích sản phẩm →</a>
+
+    <div class="about-cta-row">
+      <a class="btn-primary" href="/index.html">Bắt đầu phân tích sản phẩm →</a>
+      <a class="btn-secondary" href="/model.html">Đọc báo cáo nghiên cứu</a>
+    </div>
   </main>
 
   <footer>
-    <span>VietTrust, công cụ hỗ trợ đọc đánh giá sản phẩm</span>
+    <div class="footer-meta">
+      <span>VietTrust, công cụ hỗ trợ đọc đánh giá sản phẩm có bằng chứng</span>
+    </div>
     <div class="footer-links">
-      <a href="/explore.html">Cách hoạt động</a>
-      <a href="/model.html">Nghiên cứu &amp; Đánh giá</a>
+      <a href="/index.html">Phân tích</a>
+      <a href="/explore.html">Khám phá AI</a>
+      <a href="/model.html">Nghiên cứu</a>
       <a href="/docs">Tài liệu API</a>
     </div>
   </footer>
