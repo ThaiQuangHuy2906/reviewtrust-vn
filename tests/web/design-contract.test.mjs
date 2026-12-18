@@ -79,3 +79,80 @@ test("ui-motion helpers degrade cleanly in minimal headless DOM doubles", () => 
     globalThis.document = prevDoc;
   }
 });
+
+test("AI Explorer studio contract: 5 tabs, 7 single-concept labs, shared sim-math, postMessage, and scientific hygiene", () => {
+  const exploreHtml = fs.readFileSync(path.join(webDir, "explore.html"), "utf8");
+  const exploreJs = fs.readFileSync(path.join(webDir, "js", "explore.js"), "utf8");
+
+  for (const tabId of ["tab-journey", "tab-arch", "tab-trace", "tab-playground", "tab-explain"]) {
+    assert.ok(exploreHtml.includes(`id="${tabId}"`), `explore.html missing ${tabId}`);
+  }
+  for (const labId of ["norm", "temp", "route", "matchgate", "consensus", "ngram", "windows"]) {
+    assert.ok(exploreHtml.includes(`data-lab="${labId}"`), `explore.html missing lab ${labId}`);
+    assert.ok(exploreHtml.includes(`data-lab-panel="${labId}"`), `explore.html missing lab panel ${labId}`);
+  }
+  // Exact T = 1.212 slider alignment (1.212 - 0.4 = 0.812 = 406 * 0.002)
+  assert.ok(
+    exploreHtml.includes('id="lab-temp-range" type="range" min="0.4" max="2.8" step="0.002" value="1.212"'),
+    "Temperature slider must align cleanly with T = 1.212",
+  );
+  // Shared sim-math import and opener trace handshake preserved
+  assert.ok(exploreJs.includes('from "./sim-math.mjs"'), "explore.js must import shared sim-math.mjs");
+  assert.ok(exploreJs.includes("viettrust-explore-ready"), "explore.js must preserve opener ready handshake");
+  assert.ok(exploreJs.includes("viettrust-actual-trace"), "explore.js must preserve opener actual trace handler");
+  // Interactive architecture SVG uses role="group" (not role="img") for ARIA 1.2 compliance
+  assert.ok(exploreJs.includes('role: "group"'), "Architecture SVG with interactive child buttons must use role='group'");
+  // Scientific overclaim & artificial bar floor guardrails
+  for (const forbidden of [
+    "không bao giờ lọt vào bằng chứng",
+    "chọn đúng mệnh đề",
+    "chính xác tuyệt đối",
+    "Math.max(3,",
+    "Math.max(4,",
+  ]) {
+    assert.equal(exploreJs.includes(forbidden), false, `explore.js contains forbidden phrase/pattern: ${forbidden}`);
+    assert.equal(exploreHtml.includes(forbidden), false, `explore.html contains forbidden phrase/pattern: ${forbidden}`);
+  }
+});
+
+test("Research reader contract: 8 focused chapters, dedicated RQ1 chapter, VT-09 separation, and about.html CSS preservation", () => {
+  const modelHtml = fs.readFileSync(path.join(webDir, "model.html"), "utf8");
+  const modelJs = fs.readFileSync(path.join(webDir, "js", "model.js"), "utf8");
+  const researchCss = fs.readFileSync(path.join(webDir, "css", "research.css"), "utf8");
+
+  const expectedChapters = [
+    "overview",
+    "method",
+    "spam-filter",
+    "product-context",
+    "aspect-insight",
+    "report-impact",
+    "real-world-limits",
+    "runtime-verify",
+  ];
+  for (const ch of expectedChapters) {
+    assert.ok(modelHtml.includes(`data-chapter="${ch}"`), `model.html missing rail chapter ${ch}`);
+    assert.ok(modelHtml.includes(`data-chapter-panel="${ch}"`), `model.html missing panel ${ch}`);
+  }
+  // Dedicated RQ1 chapter & VT-09 separated robustness containers
+  assert.ok(modelHtml.includes('id="rq1-forest-chart"'), "model.html missing dedicated RQ1 forest chart");
+  assert.ok(modelHtml.includes('id="robustness-macro-chart"'), "model.html missing Macro-F1 robustness chart");
+  assert.ok(modelHtml.includes('id="robustness-recall-stage"'), "model.html missing separated NO-SPAM Recall robustness stage");
+  // No observation-independence overclaims, no Claim Recall mislabeling, no artificial bar floors
+  for (const forbidden of [
+    "đánh giá độc lập",
+    "đánh giá kiểm tra độc lập",
+    "30 sản phẩm độc lập",
+    "chính xác tuyệt đối",
+    "độ bao phủ",
+    "Math.max(3,",
+    "Math.max(4,",
+  ]) {
+    assert.equal(modelHtml.includes(forbidden), false, `model.html contains forbidden wording: ${forbidden}`);
+    assert.equal(modelJs.includes(forbidden), false, `model.js contains forbidden wording: ${forbidden}`);
+  }
+  // Preserve web/about.html styling contract in web/css/research.css
+  for (const selector of [".about-page", ".about-hero", ".commitment-grid", ".commitment-card--do", ".commitment-card--dont", ".taxonomy-grid"]) {
+    assert.ok(researchCss.includes(selector), `research.css missing preserved about.html selector ${selector}`);
+  }
+});

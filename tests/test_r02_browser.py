@@ -257,12 +257,29 @@ def test_model_page_renders_live_card_not_ready_and_mobile(r02_app, browser) -> 
     page.goto(f"{url}/model.html")
     page.locator("#model-content").wait_for(state="visible")
     assert page.get_by_text("a94fecde69ca", exact=False).first.is_visible()
-    assert page.get_by_text("vinai/phobert-base", exact=False).first.is_visible()
     assert "undefined" not in page.locator("#model-content").inner_text()
     assert "NaN" not in page.locator("#model-content").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth") <= 360
+
+    # Focused single-chapter reader: navigate chapters and open supporting details
+    page.locator('.rail-link[data-chapter="runtime-verify"]').click()
+    page.locator("#runtime-verify").wait_for(state="visible")
+    assert page.get_by_text("vinai/phobert-base", exact=False).first.is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth") <= 360
+
+    page.locator('.rail-link[data-chapter="spam-filter"]').click()
+    page.locator("#spam-filter").wait_for(state="visible")
+    page.locator("#spam-filter details.research-details summary").first.click()
     assert page.locator("#confusion-body tr").count() == 4
     assert page.get_by_text("2.796", exact=False).is_visible()
-    assert page.get_by_text("display_only", exact=False).first.is_visible()
+
+    page.locator('.rail-link[data-chapter="report-impact"]').click()
+    page.locator("#report-impact").wait_for(state="visible")
+    assert page.locator("#report-impact").get_by_text("display_only", exact=False).first.is_visible()
+
+    page.locator('.rail-link[data-chapter="aspect-insight"]').click()
+    page.locator("#aspect-insight").wait_for(state="visible")
+    page.locator("#aspect-insight details.research-details summary").first.click()
     assert page.locator("#insight-eval-primary-body").get_by_text("214", exact=True).is_visible()
     assert page.locator("#insight-eval-body").get_by_text("302", exact=True).is_visible()
     assert page.evaluate("document.documentElement.scrollWidth") <= 360
