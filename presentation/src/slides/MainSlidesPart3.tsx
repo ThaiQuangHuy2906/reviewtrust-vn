@@ -518,6 +518,7 @@ export function Slide13InsightAndMatchGate({ step }: { step: number }) {
 
   // Step 1: MatchGate Deterministic Decision Flow SVG + 3 Editorial KPI Rows
   const mg = EV.matchgate;
+  const devP = mg.devPolicy;
   return (
     <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.06fr 0.94fr", gap: 42, height: "100%", alignItems: "center" }}>
       <div className="stage-canvas" style={{ padding: "26px 30px", gap: 18, background: "#ffffff" }}>
@@ -555,8 +556,8 @@ export function Slide13InsightAndMatchGate({ step }: { step: number }) {
               y: 272,
               n: "03",
               title: "Hiển thị cờ tham khảo (display_only)",
-              l1: "Không xóa đánh giá, không sửa nhãn spam; để người đọc",
-              l2: "tự đối chiếu vì Recall phát triển chưa đạt ngưỡng cắt tự động.",
+              l1: "Không xóa đánh giá, không sửa nhãn spam; khóa display_only vì trên",
+              l2: `${devP.products} SP Dev (N19): FRR ${fmtVi(devP.falseRejection)} (${devP.goldMatchRejected}/${devP.goldMatch}) vượt ≤ 5% dù Swap Recall đạt ${fmtVi(devP.swapRecall)}.`,
               fill: "#f5f3ff",
               stroke: "#c4b5fd",
             },
@@ -576,7 +577,7 @@ export function Slide13InsightAndMatchGate({ step }: { step: number }) {
 
       {/* Right: 3 Monumental Proportional KPIs */}
       <div className="editorial-col" style={{ gap: 18 }}>
-        <p className="editorial-kicker">KẾT QUẢ KIỂM ĐỊNH THỰC TẾ VÀ BÀI THỬ TRÁO SẢN PHẨM</p>
+        <p className="editorial-kicker">KẾT QUẢ TEST ĐỘC LẬP E09 (TÁCH BIỆT CỔNG DEV N19)</p>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div className="editorial-kpi-row">

@@ -613,7 +613,7 @@
 
               <div class="finding-prose">
                 <p>Trên 302 đánh giá tự nhiên, tỷ lệ báo nhầm (FRR) của MatchGate rất thấp ở mức <strong>1,21%</strong>. Trên bài thử hoán đổi sản phẩm (VietTrust-Swap, 302 cặp), quy tắc đạt Precision <strong>85,19%</strong> và FRR <strong>0,00%</strong>, nhưng Recall chỉ đạt <strong>25,84%</strong> vì nhiều bình luận ngắn không nêu tên loại sản phẩm. Khi chèn 89 đánh giá sai sản phẩm vào báo cáo 30 sản phẩm, bật lọc chủ động (<code>P1+R</code>) giảm tỷ lệ bằng chứng sai sản phẩm từ <strong>29,71% xuống 22,67%</strong> (chênh −7,04 đ%, 95% CI [−10,74; −3,47] đ%).</p>
-                <p>Vì Recall trên văn bản tự nhiên còn khiêm tốn và chưa đạt ngưỡng tự động loại bỏ, VietTrust triển khai MatchGate ở chế độ <strong><code>display_only</code></strong>: chỉ cảnh báo để người đọc tự cân nhắc, không tự xóa đánh giá và không bao giờ thay đổi nhãn spam.</p>
+                <p>Quyết định giữ chế độ <strong><code>display_only</code></strong> được chốt trước khi mở Test tại cổng chính sách N19 (<code>D-113</code>) trên 5 sản phẩm Dev giữ lại (78 mục): Swap Recall đạt <strong>38,46%</strong> (5/13, đạt ngưỡng ≥ 30%), nhưng tỷ lệ báo nhầm trên gold-MATCH đạt <strong>FRR = 5,56%</strong> (3/54, vượt ngưỡng tối đa ≤ 5%). Vì không đạt điều kiện FRR trên Dev, VietTrust chỉ gắn cờ cảnh báo tham khảo để người đọc tự cân nhắc, không tự xóa đánh giá và không bao giờ thay đổi nhãn spam (tách biệt với kết quả Test độc lập E09 ở trên: Natural FRR 1,21%, Swap Recall 25,84%).</p>
               </div>
 
               <div class="table-wrap">

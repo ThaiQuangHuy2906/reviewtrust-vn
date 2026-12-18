@@ -405,7 +405,7 @@ export function AppendixD() {
         <div className="card card-accent-blue">
           <div className="card-title">Quy tắc chọn B* &amp; Giấy phép (ML_SPEC §7.3)</div>
           <ul className="clean-list" style={{ gap: 8 }}>
-            <li style={{ fontSize: 15.5 }}><span className="list-dot" /><span><strong>vinai/phobert-base</strong> (MIT, 135M tham số) đạt cao nhất <strong>74,84%</strong> ở <code>lr = 2e-5</code>, vượt <strong>BamiBERT</strong> (73,41%, +1,43 pp) và <strong>ViSoBERT</strong> (69,87%, +4,97 pp).</span></li>
+            <li style={{ fontSize: 15.5 }}><span className="list-dot" /><span><strong>vinai/phobert-base</strong> (MIT, 135M tham số) đạt cao nhất <strong>{fmtPct(rows.find((r) => r.backbone === "phobert" && r.selected)?.macroF1 ?? 0)}</strong> ở <code>lr = 2e-5</code>, vượt <strong>BamiBERT</strong> ({fmtPct(rows.find((r) => r.backbone === "bamibert" && r.selected)?.macroF1 ?? 0)}, +{(((rows.find((r) => r.backbone === "phobert" && r.selected)?.macroF1 ?? 0) - (rows.find((r) => r.backbone === "bamibert" && r.selected)?.macroF1 ?? 0)) * 100).toFixed(2).replace(".", ",")} pp) và <strong>ViSoBERT</strong> ({fmtPct(rows.find((r) => r.backbone === "visobert" && r.selected)?.macroF1 ?? 0)}, +{(((rows.find((r) => r.backbone === "phobert" && r.selected)?.macroF1 ?? 0) - (rows.find((r) => r.backbone === "visobert" && r.selected)?.macroF1 ?? 0)) * 100).toFixed(2).replace(".", ",")} pp).</span></li>
             <li style={{ fontSize: 15.5 }}><span className="list-dot" /><span>Biên phân định đăng ký trước: <strong>0,50 pp</strong> (0,005); PhoBERT thắng rõ biên nên được chọn làm B* cho cả M4 và M5.</span></li>
             <li style={{ fontSize: 15.5 }}><span className="list-dot" /><span>Xác nhận trên Test sau này: M4 PhoBERT <strong>77,18%</strong> &gt; M4-B BamiBERT <strong>76,53%</strong> &gt; M4-V ViSoBERT <strong>73,37%</strong>.</span></li>
           </ul>
@@ -665,7 +665,7 @@ export function AppendixG() {
         <div className="col-5 card card-accent-blue">
           <div className="card-title" style={{ fontSize: 16 }}>Cấu hình tối ưu hóa cố định (ML_SPEC §7.1)</div>
           <ul className="clean-list" style={{ gap: 6 }}>
-            <li style={{ fontSize: 14.5 }}><span className="list-dot" /><span><strong>Optimizer:</strong> AdamW (weight decay 0,01), linear warmup 10%, clip grad norm 1,0, batch hiệu dụng 32.</span></li>
+            <li style={{ fontSize: 14.5 }}><span className="list-dot" /><span><strong>Optimizer:</strong> AdamW (weight decay 0,01), linear warmup 10%, clip grad norm 1,0, batch hiệu dụng <strong>{EV.reviewguard.architectureParams.effectiveBatchSize}</strong>.</span></li>
             <li style={{ fontSize: 14.5 }}><span className="list-dot" /><span><strong>Seed khóa chuẩn:</strong> Production seed <strong>42</strong>; đa seed đánh giá bất ổn định &#123;13, 42, 2026&#125;, <strong>không chọn best seed</strong>.</span></li>
             <li style={{ fontSize: 14.5 }}><span className="list-dot" /><span><strong>Biên đổi loss:</strong> yêu cầu thắng L0 &gt; max(0,50 pp, SD_L0 = <strong>{(ls.margin * 100).toFixed(2)} pp</strong>).</span></li>
           </ul>

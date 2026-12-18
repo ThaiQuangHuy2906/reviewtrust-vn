@@ -424,6 +424,22 @@ export const VIETTRUST_EVIDENCE = {
     "verifiedFrom": "e06_error_analysis_v1"
   },
   "matchgate": {
+    "devPolicy": {
+      "candidateMode": "display_only",
+      "decision": "D-113",
+      "falseRejection": 0.055556,
+      "goldMatch": 54,
+      "goldMatchRejected": 3,
+      "items": 78,
+      "naturalFalseRejection": 0.054054,
+      "products": 5,
+      "swapFalseRejection": 0.058824,
+      "swapGoldMismatch": 13,
+      "swapGoldMismatchDetected": 5,
+      "swapPrecision": 0.714286,
+      "swapRecall": 0.384615,
+      "typeAccuracy": 1.0
+    },
     "injectedStress": {
       "P1Precision": 0.673077,
       "P1RPrecision": 0.73913,
@@ -553,13 +569,17 @@ export const VIETTRUST_EVIDENCE = {
     "sourceFilesSha16": {
       "DATA_FACTS.json": "95c158c8772c9793",
       "INSIGHT_DATA_FACTS.json": "fe45dbd2d05b25d3",
+      "backbone_screen.json": "4c29fff201aa5872",
       "calibration.json": "4a469cebe93ba404",
+      "classical_cv.json": "e418b708c4826b79",
+      "e01_refit.json": "9a2f78051e38faa8",
       "e03_guard_test.json": "286d4208054eb407",
       "e04_guard_stats.json": "ec1c7cc342707d20",
       "e06_error_analysis.json": "0099e7374f997dc4",
       "e07_insight_test.json": "b6f6ae16fcf12e28",
       "e08_endtoend_test.json": "8d631061bf4c5a8b",
       "e09_matchgate_test.json": "ff9235516e0df71c",
+      "matchgate_dev_d113_20261208.json": "7a9a172249908089",
       "rq1_cv.json": "efb1df6c664719f7"
     }
   },
@@ -575,7 +595,8 @@ export const VIETTRUST_EVIDENCE = {
         "minCoverage": 0.3211,
         "totalWindows": 3402,
         "uniqueDescriptions": 1637
-      }
+      },
+      "effectiveBatchSize": 16
     },
     "backboneScreen": {
       "candidates": [
@@ -690,10 +711,13 @@ export const VIETTRUST_EVIDENCE = {
           "spam2F1": 0.545092
         }
       ],
+      "manifest": "cv3_row",
       "mean3SeedsL0": 0.738071,
+      "productionSeed": 42,
       "sdL0": 0.011028,
       "selectedBackbone": "phobert",
-      "selectedLr": 2e-05
+      "selectedLr": 2e-05,
+      "totalFits": 39
     },
     "calibration": {
       "devInSample": {
@@ -2967,6 +2991,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": null,
         "accuracy": 0.735578,
+        "foldMean": 0.211912,
+        "foldSd": 3e-05,
         "macroF1": 0.211912,
         "manifest": "cv5_row",
         "model": "M0"
@@ -2974,6 +3000,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": null,
         "accuracy": 0.735578,
+        "foldMean": 0.211912,
+        "foldSd": 9.1e-05,
         "macroF1": 0.211912,
         "manifest": "gcv5_product",
         "model": "M0"
@@ -2981,6 +3009,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 2.0,
         "accuracy": 0.872795,
+        "foldMean": 0.673034,
+        "foldSd": 0.009649,
         "macroF1": 0.673294,
         "manifest": "cv5_row",
         "model": "M1"
@@ -2988,6 +3018,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 2.0,
         "accuracy": 0.871815,
+        "foldMean": 0.674189,
+        "foldSd": 0.013189,
         "macroF1": 0.675584,
         "manifest": "gcv5_product",
         "model": "M1"
@@ -2995,6 +3027,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 2.0,
         "accuracy": 0.83485,
+        "foldMean": 0.694256,
+        "foldSd": 0.010153,
         "macroF1": 0.694379,
         "manifest": "cv5_row",
         "model": "M1w"
@@ -3002,6 +3036,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 2.0,
         "accuracy": 0.83569,
+        "foldMean": 0.694206,
+        "foldSd": 0.017792,
         "macroF1": 0.694367,
         "manifest": "gcv5_product",
         "model": "M1w"
@@ -3009,6 +3045,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 2.0,
         "accuracy": 0.869714,
+        "foldMean": 0.687769,
+        "foldSd": 0.009958,
         "macroF1": 0.688095,
         "manifest": "cv5_row",
         "model": "M2"
@@ -3016,6 +3054,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 2.0,
         "accuracy": 0.868664,
+        "foldMean": 0.680227,
+        "foldSd": 0.019093,
         "macroF1": 0.681237,
         "manifest": "gcv5_product",
         "model": "M2"
@@ -3023,6 +3063,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 0.5,
         "accuracy": 0.872095,
+        "foldMean": 0.723505,
+        "foldSd": 0.013859,
         "macroF1": 0.723293,
         "manifest": "cv5_row",
         "model": "M2w"
@@ -3030,6 +3072,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 0.5,
         "accuracy": 0.872375,
+        "foldMean": 0.721343,
+        "foldSd": 0.017533,
         "macroF1": 0.721788,
         "manifest": "gcv5_product",
         "model": "M2w"
@@ -3037,6 +3081,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": null,
         "accuracy": 0.840661,
+        "foldMean": 0.514694,
+        "foldSd": 0.015115,
         "macroF1": 0.515215,
         "manifest": "cv5_row",
         "model": "M3"
@@ -3044,6 +3090,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": null,
         "accuracy": 0.838561,
+        "foldMean": 0.504141,
+        "foldSd": 0.029294,
         "macroF1": 0.504012,
         "manifest": "gcv5_product",
         "model": "M3"
@@ -3051,6 +3099,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 0.5,
         "accuracy": 0.870484,
+        "foldMean": 0.715791,
+        "foldSd": 0.007549,
         "macroF1": 0.715778,
         "manifest": "cv3_row",
         "model": "M2w"
@@ -3058,6 +3108,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 2.0,
         "accuracy": 0.873075,
+        "foldMean": 0.683693,
+        "foldSd": 0.00844,
         "macroF1": 0.684153,
         "manifest": "cv3_row",
         "model": "M1c"
@@ -3065,6 +3117,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 0.5,
         "accuracy": 0.869224,
+        "foldMean": 0.712896,
+        "foldSd": 0.008866,
         "macroF1": 0.712684,
         "manifest": "gcv3_product",
         "model": "M2w"
@@ -3072,6 +3126,8 @@ export const VIETTRUST_EVIDENCE = {
       {
         "C": 2.0,
         "accuracy": 0.873425,
+        "foldMean": 0.689734,
+        "foldSd": 0.014042,
         "macroF1": 0.689933,
         "manifest": "gcv3_product",
         "model": "M1c"

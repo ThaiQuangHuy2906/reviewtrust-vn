@@ -187,12 +187,12 @@ export const DEFENSE_QA: readonly DefenseQaItem[] = [
     id: "qa-13",
     category: "ReviewInsight & MatchGate",
     question: "MatchGate hoạt động thế nào, có hạn chế gì và vì sao chạy ở chế độ display_only?",
-    keywords: ["MatchGate", "relevance_v1", "display_only", "VietTrust-Swap", "sai sản phẩm"],
+    keywords: ["MatchGate", "relevance_v1", "display_only", "VietTrust-Swap", "sai sản phẩm", "FRR", "D-113"],
     shortAnswer:
-      "MatchGate là bộ luật tất định theo danh sách loại sản phẩm (`product_types_v1.yaml`), chạy display_only vì chưa đạt ngưỡng Recall ≥ 30% trên 5 sản phẩm dev giữ lại trước G2a.",
+      "MatchGate là bộ luật tất định theo danh sách loại sản phẩm (`product_types_v1.yaml`), bị khóa ở display_only tại cổng N19 trên 5 sản phẩm Dev vì tỷ lệ báo nhầm FRR = 3/54 (5,56%) vượt ngưỡng ≤ 5%, dù Swap Recall đạt 5/13 (38,46% ≥ 30%).",
     detailedAnswer:
-      "MatchGate xác định loại sản phẩm mục tiêu τ từ tên và mô tả (bỏ phần sau dấu hiệu tặng kèm 'tặng', 'kèm', '+'), rồi kiểm tra review có nêu loại sản phẩm xung đột ngoài O(τ) hoặc khía cạnh bất tương thích ngoài A(τ) hay không. Trên Test tự nhiên, tỷ lệ loại nhầm gold-MATCH rất thấp (1,21%). Trên stress test VietTrust-Swap, Precision đạt 85,19% nhưng Recall chỉ đạt 25,84% (66/89 ca bị sót chủ yếu do không nêu tên loại sản phẩm cụ thể: 37 ca NO_SIGNAL, 15 ca trùng khía cạnh tương thích).",
-    evidence: "PROJECT_SPEC §6.2; ML_SPEC §17.7; e09_matchgate_test.json; e06_error_analysis.json",
+      "MatchGate xác định loại sản phẩm mục tiêu τ từ tên và mô tả (bỏ phần sau dấu hiệu tặng kèm 'tặng', 'kèm', '+'), rồi kiểm tra review có nêu loại sản phẩm xung đột ngoài O(τ) hoặc khía cạnh bất tương thích ngoài A(τ) hay không. Tại cổng chính sách N19 trước G2a (5 sản phẩm Dev giữ lại, 78 mục, D-113), điều kiện bật active đòi hỏi đồng thời FRR ≤ 5%, ≥ 10 cặp swap và Swap Recall ≥ 30%: thực đo Dev cho Swap Recall = 5/13 (38,46%, đạt) nhưng FRR trên gold-MATCH = 3/54 (5,56%; natural 2/37 = 5,41%, swap 1/17 = 5,88%, vượt ngưỡng ≤ 5%) nên khóa display_only. Tách biệt với quyết định Dev này, kiểm tra độc lập Test E09 ghi nhận Natural FRR rất thấp 1,21% (3/247), Swap Precision 85,19% và Swap Recall 25,84% (23/89; 66/89 ca sót chủ yếu do 37 ca NO_SIGNAL và 15 ca trùng khía cạnh tương thích).",
+    evidence: "PROJECT_SPEC §6.2; ML_SPEC §17.7; D-113; matchgate_dev_d113_20261208.json; e09_matchgate_test.json; e06_error_analysis.json",
     jumpId: "aM",
     limitation: "VietTrust-Swap là stress test có kiểm soát với tỷ lệ ghép lệch nhân tạo, không phản ánh tần suất review sai sản phẩm ngoài thực tế.",
   },

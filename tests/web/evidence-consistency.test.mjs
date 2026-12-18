@@ -110,3 +110,62 @@ test("EV.reviewguard.rq1ContextCv matches frozen rq1_cv.json and context_probe.j
   assert.equal(probe.goldNoSpamRows, frozenProbe.n_nospam_rows);
   assert.ok(Math.abs(probe.changedStatePct - frozenProbe.decision_state_changed_rate * 100) < 1e-3);
 });
+
+test("EV.matchgate.devPolicy and architectureParams match frozen D-113 and E01 artifacts", () => {
+  const devJson = JSON.parse(
+    fs.readFileSync(path.join(root, "reproducibility", "metrics", "matchgate_dev_d113_20261208.json"), "utf8"),
+  );
+  const e01Json = JSON.parse(
+    fs.readFileSync(path.join(root, "reproducibility", "metrics", "e01_refit.json"), "utf8"),
+  );
+  const bsJson = JSON.parse(
+    fs.readFileSync(path.join(root, "reproducibility", "metrics", "backbone_screen.json"), "utf8"),
+  );
+
+  const dp = EV.matchgate.devPolicy;
+  const frozen = devJson.last_five_policy;
+  assert.equal(dp.products, 5);
+  assert.equal(dp.items, 78);
+  assert.equal(dp.candidateMode, "display_only");
+  assert.equal(dp.goldMatch, frozen.rule_counts.gold_match);
+  assert.equal(dp.goldMatchRejected, frozen.rule_counts.gold_match_rejected);
+  assert.ok(Math.abs(dp.falseRejection - 3 / 54) < 1e-5);
+  assert.equal(dp.swapGoldMismatch, frozen.rule_counts.swap_gold_mismatch);
+  assert.equal(dp.swapGoldMismatchDetected, frozen.rule_counts.swap_gold_mismatch_detected);
+  assert.ok(Math.abs(dp.swapRecall - 5 / 13) < 1e-5);
+
+  assert.equal(EV.reviewguard.architectureParams.effectiveBatchSize, e01Json.effective_batch_size);
+  assert.equal(EV.reviewguard.architectureParams.effectiveBatchSize, 16);
+  assert.equal(EV.reviewguard.backboneScreen.totalFits, bsJson.execution.total_fits);
+  assert.equal(EV.reviewguard.backboneScreen.totalFits, 39);
+});
+
+test("Presentation and web/model.html do not contain retracted scientific errata strings", () => {
+  const slide07 = fs.readFileSync(path.join(root, "presentation", "src", "slides", "MainSlidesPart2.tsx"), "utf8");
+  for (const stale of ["0.6860", "0.6644", "0.5174"]) {
+    assert.equal(slide07.includes(stale), false, `Found stale hardcoded Slide 07 literal ${stale}`);
+  }
+
+  const app1 = fs.readFileSync(path.join(root, "presentation", "src", "slides", "AppendicesPart1.tsx"), "utf8");
+  assert.equal(app1.includes("batch hiệu dụng 32"), false, "Found retracted batch hiệu dụng 32 in AppendicesPart1.tsx");
+
+  const matchgateFiles = [
+    path.join(root, "presentation", "src", "slides", "MainSlidesPart3.tsx"),
+    path.join(root, "presentation", "src", "slides", "AppendicesPart2.tsx"),
+    path.join(root, "presentation", "src", "data", "defenseQa.ts"),
+    path.join(root, "presentation", "src", "data", "slidesMeta.ts"),
+    path.join(root, "web", "model.html"),
+  ];
+  const retracted = [
+    "chưa đạt ngưỡng Recall ≥ 30% trên dev",
+    "Recall phát triển chưa đạt ngưỡng cắt tự động",
+    "độ nhạy trên tập phát triển chưa đạt ngưỡng tự động loại",
+    "Vì Recall trên văn bản tự nhiên còn khiêm tốn và chưa đạt ngưỡng tự động loại bỏ",
+  ];
+  for (const filePath of matchgateFiles) {
+    const src = fs.readFileSync(filePath, "utf8");
+    for (const phrase of retracted) {
+      assert.equal(src.includes(phrase), false, `Found retracted MatchGate phrase in ${path.basename(filePath)}: ${phrase}`);
+    }
+  }
+});
