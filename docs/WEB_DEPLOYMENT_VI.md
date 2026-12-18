@@ -1,6 +1,6 @@
 # Vận hành Web App, đóng gói bundle `M4 + I2` và triển khai Azure Container Apps
 
-Tài liệu hợp nhất hướng dẫn chạy Web App local, xây dựng và kiểm chứng bundle phát hành `M4 + I2`, đóng gói Docker và vận hành dịch vụ công khai trên Azure Container Apps. Mọi thông số triển khai và kết quả tải chính thức được đối chiếu tại [hồ sơ phát hành](../reproducibility/release.md) và [PROJECT_STATUS](PROJECT_STATUS.md).
+Tài liệu hợp nhất hướng dẫn chạy Web App local, xây dựng và kiểm chứng bundle phát hành `M4 + I2`, đóng gói Docker và vận hành dịch vụ công khai trên Azure Container Apps. Mọi thông số triển khai và kết quả tải chính thức được đối chiếu tại [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-17122026), [release2_azure_acceptance.json](../reproducibility/release/release2_azure_acceptance.json), [release2_r05_load_test.json](../reproducibility/release/release2_r05_load_test.json) và [PROJECT_STATUS](PROJECT_STATUS.md).
 
 ## 1. Trạng thái triển khai hiện hành
 
@@ -8,8 +8,8 @@ Tài liệu hợp nhất hướng dẫn chạy Web App local, xây dựng và ki
 
 - **URL công khai:** [https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/)
 - **Trạng thái đối chiếu ngày 17/12/2026:** bản `release-2` (build từ tag `release-2` tại commit `c506451831ecb6a358ac2085efd3c9a8da64655d`) đang chạy công khai ở chế độ `Single` (100% traffic, `viettrust-demo--latest`), HTTPS-only (`allowInsecure = false`), không giới hạn IP allowlist, `2 vCPU / 4 GiB`, `minReplicas = 0 / maxReplicas = 2`, **`VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`** (tắt nhập link Tiki trên cloud, `/api/v1/product/import` trả `404`).
-- **Định danh artifact:** `bundle_id = 2377ef1b19bb` (`M4 + I2`, `T = 1,212031`), OCI index `sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea`, platform manifest `linux/amd64` `sha256:ffa396ad5c5d10024d479f1da7a12461e168be4d6437d6f1ed78a36299c1b8e9`.
-- **Hồ sơ nghiệm thu local/public:** lưu tại `build/release-2-official-c506451/` và `build/release-2-minh-acceptance/` (ngoài Git). Chi tiết các lượt đo R03–R06/R08 xem [hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-công-khai-17122026).
+- **Định danh artifact:** `bundle_id = 2377ef1b19bb` (`M4 + I2`, `T = 1,212031`), OCI index `sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea`, platform manifest `linux/amd64` `sha256:ffa396ad5c5d10024d479f1da7a12461e168be4d6437d6f1ed78a36299c1b8e9`, config `sha256:cedc65dafed204f55dd4a5acba48b730fb63c73638ef038cf995a9afd1629f15`.
+- **Hồ sơ nghiệm thu công khai và cục bộ:** bằng chứng đã kiểm soát trong Git tại [hồ sơ phát hành `release-2`](../reproducibility/release.md#phát-hành-g5--release-2-17122026), [release2_azure_acceptance.json](../reproducibility/release/release2_azure_acceptance.json) và [release2_r05_load_test.json](../reproducibility/release/release2_r05_load_test.json); biên bản chi tiết ngoài Git tại `build/release-2-official-c506451/` và `build/release-2-minh-acceptance/`.
 
 ### 1.2 Web Application local nâng cấp (nhánh `feature/presentation-and-web-v2`)
 
