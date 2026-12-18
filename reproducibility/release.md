@@ -1,5 +1,15 @@
 # Hồ sơ chuẩn bị phát hành
 
+## Chuẩn bị ứng viên cục bộ `release-3-candidate` (18/12/2026, chưa phát hành)
+
+*(Bản công khai hiện hành trên Azure Container Apps vẫn là **`release-2`** `bundle_id = 2377ef1b19bb` bên dưới. Ứng viên `release-3-candidate` chỉ được kiểm định ở mức bundle và staged container context cục bộ trên nhánh `feature/presentation-and-web-v2`; chưa build image Docker và chưa triển khai Azure.)*
+
+- **Thư mục cục bộ ngoài Git:** `models/bundles/release-3-candidate` (không ghi đè `models/bundles/release-2-final-20261211/`).
+- **Định danh ứng viên:** `bundle_id = 8091c5b08ba1`, `stage = release_bundle_verified_g4`, `manifest.json` SHA-256 `8091c5b08ba1c02c300402213a2618fd0db33b81bac44d34428b7b6b0c763001`, `base_commit = 752b8876da5fa657a3b578fcf5645771571df04c`, `source_sha256` khớp `181/181` tệp `src/reviewtrust/` + `web/` (gồm `48` tệp `web/` và `23` tệp `web/fonts/`).
+- **Kiểm định offline (`scripts/smoke_test.py --offline`, đối chiếu `artifacts/predictions/test_event`):** `M4` khớp `5/5` argmax với `max_abs_probability_difference = 2,41e-8 <= 1e-4`; `I2` UIT khớp `5/5` cặp và span (`18` cặp); `I2` VietTrust-Eval khớp `5/5` cặp và span (`7` cặp).
+- **Kiểm định staged context (`scripts/prepare_container.py --mode release` + `reviewtrust.serving.container --verify-only`):** `229` tệp runtime, mã thoát `0` (thư mục context tạm đã dọn sau khi xác minh).
+- **Trạng thái Docker và Azure:** `docker buildx` và `docker run` bị chặn cục bộ do máy thiếu runtime Docker/WSL distro và phiên làm việc không có quyền Administrator UAC (`IsAdmin = False`); chưa thực hiện kiểm định container Linux hay triển khai Azure.
+
 ## Phát hành G5 — release-2 (17/12/2026)
 
 Ngày 17/12/2026, sau khi Huy và Minh đối chiếu trọn gói bàn giao 41 tệp (D-128/D-129, commit `c506451831ecb6a358ac2085efd3c9a8da64655d`, annotated tag `release-2`, tag object `fccf3cd7a1dbec30844caf50ff76e22fce3613ed`), Minh triển khai và nghiệm thu **R03, R04, R05, R06 và R08** cho `release-2` dưới ingress hạn chế, hai thành viên xác nhận **ACCEPT có điều kiện** cho cả 8 nhóm rủi ro (`RISK_DECISIONS_VI.md`; hồ sơ chi tiết ngoài Git tại `build/release-2-official-c506451/` và `build/release-2-minh-acceptance/`) và phê duyệt **mở public** (giữ HTTPS-only và `VIETTRUST_ENABLE_PRODUCT_IMPORT=0`). Toàn bộ 61 mục đóng băng G2a/G2 và dữ liệu Test G4 giữ nguyên (`0` sai khác).
