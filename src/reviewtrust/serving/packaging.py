@@ -21,8 +21,19 @@ BundleMode = Literal["release", "legacy"]
 _APP_EXTENSIONS = {
     "src/reviewtrust/": {".py", ".typed"},
     "web/": {".html", ".css", ".js", ".mjs"},
+    "web/fonts/": {".woff2"},
 }
+_APP_EXACT_FILES = frozenset({"web/fonts/OFL-1.1.txt"})
 _BUNDLE_SOURCE_FILES = ("scripts/build_bundle.py", "requirements.lock", "requirements-serving.lock")
+
+
+def _is_app_source(name: str) -> bool:
+    if name in _APP_EXACT_FILES:
+        return True
+    return any(
+        name.startswith(prefix) and Path(name).suffix in suffixes
+        for prefix, suffixes in _APP_EXTENSIONS.items()
+    )
 
 
 def tracked_app_sources(root: Path) -> tuple[str, ...]:
@@ -30,11 +41,7 @@ def tracked_app_sources(root: Path) -> tuple[str, ...]:
     names = subprocess.check_output(
         ["git", "-C", str(root), "ls-files", "-z", "--", "src/reviewtrust", "web"]
     ).decode("utf-8")
-    return tuple(
-        name for name in names.split("\0")
-        if any(name.startswith(prefix) and Path(name).suffix in suffixes
-               for prefix, suffixes in _APP_EXTENSIONS.items())
-    )
+    return tuple(name for name in names.split("\0") if _is_app_source(name))
 
 
 def bundle_source_fingerprints(root: Path, sources: tuple[str, ...]) -> dict[str, str]:

@@ -30,6 +30,9 @@
 !web/**/*.css
 !web/**/*.js
 !web/**/*.mjs
+!web/fonts/
+!web/fonts/*.woff2
+!web/fonts/OFL-1.1.txt
 !models/
 !models/runtime/
 !models/runtime/**

@@ -55,10 +55,16 @@ function drawHorizontalBars(items, maxVal = 1.0, width = 520) {
     svg.append(svgEl("rect", {
       x: padL, y: y + 8, width: barW, height: 16, rx: 8, fill: "#e6edf6",
     }));
-    const w = Math.max(4, Math.min(barW, (item.value / maxVal) * barW));
-    svg.append(svgEl("rect", {
-      x: padL, y: y + 8, width: w, height: 16, rx: 8, fill: item.color,
-    }));
+    const w = item.value > 0 ? Math.min(barW, (item.value / maxVal) * barW) : 0;
+    if (w > 0) {
+      svg.append(svgEl("rect", {
+        x: padL, y: y + 8, width: w, height: 16, rx: Math.min(8, w / 2), fill: item.color,
+      }));
+    } else {
+      svg.append(svgEl("circle", {
+        cx: padL + 4, cy: y + 16, r: 4, fill: item.color,
+      }));
+    }
     svg.append(svgEl("text", {
       x: padL + barW + 10, y: y + 20,
       "font-family": "Plus Jakarta Sans, Inter, sans-serif", "font-size": 13, "font-weight": 800, fill: item.color,
@@ -503,9 +509,12 @@ function renderGuard(guard) {
   const robBody = byId("robustness-body");
   robBody.replaceChildren();
   for (const item of guard.robustness || []) {
+    const metricLabel = item.metric === "NO-SPAM recall"
+      ? "NO-SPAM Recall (chỉ 2.911 mẫu gold NO-SPAM)"
+      : "Macro-F1 (toàn bộ 3.963 mẫu Test)";
     appendRow(robBody, [
       item.label_vi,
-      item.metric,
+      metricLabel,
       fmtPct(item.benchmark),
       fmtPct(item.perturbed),
       fmtSignedPct(item.delta),

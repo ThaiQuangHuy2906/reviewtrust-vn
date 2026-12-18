@@ -1,5 +1,6 @@
 """Static integration and privacy boundaries; model behavior stays in B04 tests."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -96,3 +97,47 @@ def test_frontend_has_no_unsafe_sinks_or_runtime_third_party_assets() -> None:
         assert 'src="https://' not in text
         assert 'href="https://' not in text if path.suffix == ".css" else True
         assert 'url("https://' not in text and "url('https://" not in text if path.suffix == ".css" else True
+
+
+def test_self_hosted_woff2_fonts_and_license_served_with_canonical_headers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fonts_css = (ROOT / "web/css/fonts.css").read_text(encoding="utf-8")
+    font_urls = re.findall(r'url\("(/fonts/[^"]+\.woff2)"\)', fonts_css)
+    assert len(font_urls) == 22
+
+    platform_guess = responses.guess_type
+
+    def guess_type(path: str | Path) -> tuple[str | None, str | None]:
+        if Path(path).suffix.lower() == ".woff2":
+            return "application/octet-stream", None
+        return platform_guess(path)
+
+    monkeypatch.setattr(responses, "guess_type", guess_type)
+
+    with TestClient(create_app(tmp_path / "missing")) as client:
+        first_etag: str | None = None
+        for idx, url in enumerate(font_urls):
+            reply = client.get(url)
+            assert reply.status_code == 200, f"Failed to fetch font: {url}"
+            assert reply.headers["content-type"] == "font/woff2"
+            assert reply.headers["x-content-type-options"] == "nosniff"
+            assert "default-src 'self'" in reply.headers["content-security-policy"]
+            assert reply.content[:4] == b"wOF2", f"Invalid WOFF2 magic bytes for {url}"
+            if idx == 0:
+                first_etag = reply.headers["etag"]
+
+        head = client.head(font_urls[0])
+        assert head.status_code == 200 and head.content == b""
+        assert head.headers["content-type"] == "font/woff2"
+        assert first_etag is not None
+        cached = client.get(font_urls[0], headers={"If-None-Match": first_etag})
+        assert cached.status_code == 304 and cached.content == b""
+
+        license_reply = client.get("/fonts/OFL-1.1.txt")
+        assert license_reply.status_code == 200
+        assert license_reply.headers["x-content-type-options"] == "nosniff"
+        assert "SIL OPEN FONT LICENSE Version 1.1" in license_reply.text
+        assert "The Inter Project Authors" in license_reply.text
+        assert "The Plus Jakarta Sans Project Authors" in license_reply.text
+        assert "The JetBrains Mono Project Authors" in license_reply.text

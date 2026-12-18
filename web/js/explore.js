@@ -283,12 +283,21 @@ function renderTraceFlowSvg(stages) {
       fill: "#e2e8f0",
     }));
     if (share > 0) {
-      g.append(svgEl("rect", {
-        x: x + 12,
-        y: y + 70,
-        width: Math.max(4, barW * share),
-        height: 5,
-        rx: 3,
+      const fillW = barW * share;
+      if (fillW > 0) {
+        g.append(svgEl("rect", {
+          x: x + 12,
+          y: y + 70,
+          width: fillW,
+          height: 5,
+          rx: 2.5,
+          fill: strokeColor,
+        }));
+      }
+      g.append(svgEl("circle", {
+        cx: x + 12 + fillW,
+        cy: y + 72.5,
+        r: 2.5,
         fill: strokeColor,
       }));
     }
@@ -585,19 +594,19 @@ const ARCH_VIEWS = {
         failure: "Khi mất mạng khi thuyết trình → có thể xem ngay bản chạy ghi sẵn tại tab Theo dõi xử lý." },
       { id: "aca", label: "Container ứng dụng", sub: "Azure 2 vCPU, 4 GiB RAM", x: 254, y: 84, w: 204, h: 78, color: "#0284c7",
         module: "Dockerfile non-root (FastAPI + Uvicorn + PyTorch CPU + OpenJDK 17)",
-        role: "Đóng gói gọn toàn bộ giao diện web, API và hai mô hình học sâu trong một container duy nhất chạy trên CPU, đạt 100% ngân sách tốc độ kiểm tải thực tế.",
-        io: "Khởi động nguội 26,4 giây; RAM đỉnh 2,70 GiB; báo cáo 50 đánh giá mất 6,7 giây (0 lỗi máy chủ).",
-        failure: "Chế độ tự ngủ khi nhàn rỗi khiến yêu cầu đầu tiên cần ~26 giây khởi động; sẵn sàng nhận tải chỉ sau khi kiểm tra mã băm." },
+        role: "Đóng gói giao diện web, API và hai mô hình M4 + I2 trong một container CPU. Bản Azure công khai hiện chạy release-2 (bundle 2377ef1b19bb); giao diện khám phá mới trên nhánh phát triển hiện kiểm thử local, chưa triển khai lại lên Azure.",
+        io: "Kiểm tải lịch sử 5 phút (release-1, 2 người dùng đồng thời, 2 vCPU / 4 GiB): khởi động nguội 26,4 giây; RAM đỉnh 2,70 GiB; báo cáo 50 đánh giá p95 6,7 giây (102 HTTP 200, 23 HTTP 429 chống quá tải, 0 lỗi HTTP 5xx/timeout); release-2 đã tái kiểm tải 5 phút riêng trước khi mở công khai.",
+        failure: "Chế độ tự ngủ khi nhàn rỗi (minReplicas = 0) khiến yêu cầu đầu tiên cần ~26–28 giây khởi động; sẵn sàng nhận tải chỉ sau khi kiểm tra mã băm SHA-256." },
       { id: "bundle", label: "Gói mô hình đóng băng", sub: "Safetensors + Kiểm SHA-256", x: 506, y: 24, w: 210, h: 76, color: "#0d8a6a",
         module: "models/bundles/release-2-final-20261211",
         role: "Chứa trọng số mô hình lọc spam M4 và trích khía cạnh I2 ở định dạng safetensors an toàn cùng cấu hình luật MatchGate, nạp hoàn toàn từ đĩa cục bộ.",
-        io: "Không tải trọng số từ Internet khi khởi động, đảm bảo tái lập tuyệt đối.",
+        io: "Không tải trọng số từ Internet khi khởi động, giúp tái lập nhất quán trên cùng gói mô hình.",
         failure: "Nếu sai lệch dù chỉ 1 byte mã băm SHA-256 → cổng /readyz lập tức từ chối phục vụ." },
       { id: "stateless", label: "Không lưu dữ liệu", sub: "Stateless, không có DB", x: 506, y: 140, w: 210, h: 76, color: "#6d28d9",
         module: "Kiến trúc không trạng thái (không PostgreSQL / Redis)",
         role: "Không sử dụng cơ sở dữ liệu hay bộ nhớ lưu trữ nội dung bình luận. Cổng nhập link ngoài được tắt mặc định trên bản công khai để loại bỏ rủi ro SSRF.",
         io: "Nhật ký máy chủ chỉ ghi mã yêu cầu và thời gian chạy, không ghi văn bản đánh giá.",
-        failure: "Đảm bảo riêng tư tuyệt đối cho người dùng khi thử nghiệm đánh giá thực tế." },
+        failure: "Không lưu văn bản đánh giá hay dữ liệu cá nhân trên máy chủ khi người dùng thử nghiệm." },
     ],
     edges: [["client", "aca"], ["aca", "bundle"], ["aca", "stateless"]],
   },

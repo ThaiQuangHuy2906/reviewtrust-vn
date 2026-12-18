@@ -236,14 +236,22 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
     rob_raw = e03["metrics"]["robustness"]
     robustness_models = ("M4", "M5", "M4-B", "M4-V")
     robustness_perts = (
-        ("no_diacritics", "Bỏ toàn bộ dấu tiếng Việt", "macro_f1"),
-        ("spacing_punctuation", "Khoảng trắng & dấu câu", "macro_f1"),
-        ("teencode", "Từ điển teencode", "macro_f1"),
-        ("repeated_characters", "Ký tự lặp (trên gold NO-SPAM)", "NO-SPAM recall"),
+        ("no_diacritics", "Bỏ toàn bộ dấu tiếng Việt", "macro_f1", "Macro-F1", "3.963 mẫu Test", 3963),
+        ("spacing_punctuation", "Khoảng trắng & dấu câu", "macro_f1", "Macro-F1", "3.963 mẫu Test", 3963),
+        ("teencode", "Từ điển teencode", "macro_f1", "Macro-F1", "3.963 mẫu Test", 3963),
+        ("repeated_characters", "Ký tự lặp (trên gold NO-SPAM)", "NO-SPAM recall", "NO-SPAM Recall", "2.911 mẫu gold NO-SPAM", 2911),
     )
     robustness_matrix: list[dict[str, Any]] = []
-    for pkey, plabel, pmetric in robustness_perts:
-        entry_row: dict[str, Any] = {"perturbation": pkey, "labelVi": plabel, "metric": pmetric, "models": {}}
+    for pkey, plabel, pmetric, pmetric_vi, ppop_vi, prows in robustness_perts:
+        entry_row: dict[str, Any] = {
+            "perturbation": pkey,
+            "labelVi": plabel,
+            "metric": pmetric,
+            "metricLabelVi": pmetric_vi,
+            "evaluationPopulationVi": ppop_vi,
+            "evaluationRows": prows,
+            "models": {},
+        }
         for mid in robustness_models:
             item = rob_raw.get(f"guard-robustness-{pkey}.{mid}.seed42.jsonl")
             if item:
@@ -824,7 +832,8 @@ def build_evidence(root: Path = ROOT) -> dict[str, Any]:
                 "batch200": {"p50s": 2.9692, "maxS": 2.9692, "budgetS": 60.0},
             },
             "referenceRelease": r04.get("release_tag", "release-1"),
-            "measurementContext": "R05 measured on Azure Container Apps 2 vCPU / 4 GiB (release-1); release-2 updated serving security pins and passed R03/R06/R08/fresh R05 (PR #181).",
+            "referenceBundleId": r05.get("bundle_id", "8d0004773519"),
+            "measurementContext": "R05 measured on Azure Container Apps 2 vCPU / 4 GiB over 5 min with 2 concurrent users on release-1 (bundle 8d0004773519: 102 HTTP 200, 23 HTTP 429 rate-limit, 0 HTTP 5xx/timeout). Public Azure currently serves release-2 (bundle 2377ef1b19bb, commit c506451, re-verified via PR #181). Local feature/presentation-and-web-v2 UI/trace upgrades are pre-release and not yet deployed to Azure.",
         },
     }
 

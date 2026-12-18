@@ -190,6 +190,17 @@
   margin-top: 0.85rem;
 }
 
+.panel .trace-card-head button {
+  margin-top: 0;
+}
+
+#product-status:not(:empty) {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-800);
+  margin: 0.6rem 0 1rem;
+}
+
 .panel svg {
   display: block;
   width: 100%;
@@ -544,5 +555,10 @@
   }
   .report-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-submit-bar button[type="submit"],
+  .import-row button {
+    width: 100%;
+    min-width: 0;
   }
 }

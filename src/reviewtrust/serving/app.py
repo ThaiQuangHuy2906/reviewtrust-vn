@@ -103,15 +103,19 @@ T = TypeVar("T")
 
 
 class _WebStaticFiles(StaticFiles):
-    """Serve ES modules with a JavaScript media type on every platform."""
+    """Serve ES modules and WOFF2 fonts with canonical media types on every platform."""
 
     def file_response(
         self, full_path: str | os.PathLike[str], stat_result: os.stat_result, scope: Scope,
         status_code: int = 200,
     ) -> Response:
         response = super().file_response(full_path, stat_result, scope, status_code)
-        if isinstance(response, FileResponse) and Path(full_path).suffix.lower() == ".mjs":
-            response.headers["Content-Type"] = "text/javascript; charset=utf-8"
+        if isinstance(response, FileResponse):
+            suffix = Path(full_path).suffix.lower()
+            if suffix == ".mjs":
+                response.headers["Content-Type"] = "text/javascript; charset=utf-8"
+            elif suffix == ".woff2":
+                response.headers["Content-Type"] = "font/woff2"
         return response
 
 
