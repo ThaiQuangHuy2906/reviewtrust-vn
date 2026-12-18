@@ -13,7 +13,7 @@ Tài liệu hợp nhất hướng dẫn chạy Web App local, xây dựng và ki
 
 ### 1.2 Web Application local nâng cấp (nhánh `feature/presentation-and-web-v2`)
 
-Nhánh `feature/presentation-and-web-v2` chứa bản nâng cấp giao diện Web App (`web/`, gồm 6 trang `/`, `/review.html`, `/batch.html`, `/explore.html`, `/model.html`, `/about.html`) và Execution Trace tùy chọn (`?include_trace=1` trên `POST /api/v1/analyze` và `POST /api/v1/product/analyze`), chưa merge vào `main` và chưa build/deploy lại lên Azure.
+Nhánh `feature/presentation-and-web-v2` chứa bản nâng cấp giao diện Web App (`web/`, gồm 6 trang `/`, `/review.html`, `/batch.html`, `/explore.html`, `/model.html`, `/about.html`), Execution Trace tùy chọn (`?include_trace=1` trên `POST /api/v1/analyze` và `POST /api/v1/product/analyze`), đóng gói đủ 22 tệp font tự chủ `web/fonts/*.woff2` cùng `web/fonts/OFL-1.1.txt` với `Content-Type: font/woff2` (`VT-11`, `VT-12`). Nhánh này chưa merge vào `main` và chưa build/deploy lại lên Azure. Vì `stage_context()` ở chế độ `release` kiểm tra chặt `source_sha256` giữa mã nguồn và `card.json` (`VT-14`), mọi bản phát hành container kế tiếp từ nhánh mới phải dựng lại một bundle `M4 + I2` mới từ đúng commit sạch bằng `scripts/build_bundle.py` (không ghi đè `models/bundles/release-2-final-20261211/`).
 
 ## 2. Chạy Web Application tại máy local (`M4 + I2`)
 
@@ -91,7 +91,7 @@ $env:VIETTRUST_PLAYWRIGHT_CHANNEL = "msedge"
 
 ### 4.1 Build container Linux/amd64 và kiểm tra bảo mật (R03 / R06)
 
-*(Lưu ý môi trường local ngày 18/12/2026: Docker Desktop đã được gỡ cài đặt theo chấp thuận của chủ dự án, nên bước build container yêu cầu máy có Docker hoặc môi trường build tương đương.)*
+*(Lưu ý môi trường local ngày 18/12/2026: máy phát triển hiện chưa cài Docker Desktop hoặc container runtime khác, WSL 2 chưa có bản phân phối Linux, và tiến trình không có quyền Administrator UAC để tự cài đặt. Bước `prepare_container.py --mode release` đã xác minh cục bộ; bước `docker buildx` và `docker run` cần thực hiện trên máy có Docker sau khi chủ máy cấp quyền cài đặt hoặc chạy trên host build Linux.)*
 
 ```bat
 .venv\Scripts\python.exe -X utf8 -I scripts\prepare_container.py --mode release --bundle models\bundles\release-2 --output build\release-2

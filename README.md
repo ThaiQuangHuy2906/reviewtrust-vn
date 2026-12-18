@@ -78,7 +78,7 @@ From `presentation\` in Command Prompt:
 OPEN-PRESENTATION.cmd
 ```
 
-Or open the standalone offline HTML file directly without Node or Internet: `presentation/deliverables/VietTrust-Presentation-Offline.html`. Static submission exports (26-page PDF, 26-slide PPTX with speaker notes, 16-page technical appendix PDF, and 42-page combined PDF) live in `presentation/deliverables/`. For shortcuts and rebuild commands, refer to [presentation/README.md](presentation/README.md).
+Or open the standalone offline HTML file directly without Node or Internet: `presentation/deliverables/VietTrust-Presentation-Offline.html` (embeds `Be Vietnam Pro`, `JetBrains Mono`, and `KaTeX` fonts with verbatim SIL OFL 1.1 and MIT notices). Static submission exports (26-page PDF, 26-slide rasterized PPTX with speaker notes, 16-page technical appendix PDF, and 42-page combined PDF) live in `presentation/deliverables/`. For shortcuts and reproducible `npm ci` rebuild commands, refer to [presentation/README.md](presentation/README.md).
 
 ## Development setup and verification
 
@@ -129,9 +129,9 @@ node --test tests\web\*.test.mjs
 ```text
 reviewtrust-vn/
 |- README.md  AGENTS.md  CONTRIBUTING.md  CHANGELOG.md  OPEN-WEB-APP.cmd
-|- .github/                 # CI workflows (ruff, mypy, pytest, web tests, validate_docs)
+|- .github/                 # CI workflows (ruff, mypy, pytest, web tests, presentation build/test, validate_docs)
 |- src/reviewtrust/         # Core package: data, text, features, models, training, evaluation, explain, insight, aggregation, product, serving
-|- web/                     # Static Vietnamese Web App (6 HTML pages, strict CSP, zero CDN, ES modules)
+|- web/                     # Static Vietnamese Web App (6 HTML pages, strict CSP, self-hosted OFL fonts + license, ES modules)
 |- presentation/            # React/Vite Web Presentation, offline/PDF/PPTX exporters, and 5 deliverables
 |- configs/                 # Versioned YAML configs (frozen backbones, lexicon, MatchGate, serving, robustness)
 |- scripts/                 # Data verification, training/eval runners, bundle builder, presentation evidence exporter, validate_docs

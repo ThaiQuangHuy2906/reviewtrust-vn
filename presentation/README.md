@@ -21,7 +21,7 @@ node tools\serve-offline.mjs
 - Màn hình thuyết trình (Presenter Console): `http://127.0.0.1:4173/?mode=presenter` (hoặc nhấn phím `P` từ màn chiếu chính)
 
 ### Cách B: Mở hoàn toàn offline không cần Node / không cần Internet
-Mở trực tiếp file đơn tự chứa (toàn bộ font `Be Vietnam Pro`, `JetBrains Mono`, `KaTeX` CSS và dữ liệu đã nhúng):
+Mở trực tiếp file đơn tự chứa (toàn bộ font `Be Vietnam Pro`, `JetBrains Mono`, `KaTeX` CSS, dữ liệu và đầy đủ giấy phép SIL OFL 1.1 / MIT đã được nhúng sẵn):
 - `deliverables\VietTrust-Presentation-Offline.html`
 
 > Lưu ý: Một số trình duyệt chặn `BroadcastChannel` giữa hai tab mở qua `file://`. Khi cần đồng bộ Presenter Console hai màn hình, dùng Cách A (`serve-offline.mjs`).
@@ -48,15 +48,17 @@ Mở trực tiếp file đơn tự chứa (toàn bộ font `Be Vietnam Pro`, `Je
 
 - `VietTrust-Presentation-Offline.html`: Bản trình chiếu tương tác 16 slide chính + 16 phụ lục A–P đóng gói một tệp duy nhất, chạy không cần Internet (dùng cho buổi bảo vệ trực tiếp).
 - `VietTrust-Submission-Static.pdf`: Bản PDF tĩnh đầy đủ nội dung (26 trang 16:9, tách sạch các trạng thái thay thế nội dung và gộp trang tĩnh có cấu trúc cho S02, S03, S09, S14 để không mất dữ liệu hay phụ thuộc hoạt ảnh).
-- `VietTrust-Submission-Static.pptx`: Bản PPTX tĩnh tương ứng 26 trang 16:9 kết xuất độ phân giải cao kèm đủ 26 trang ghi chú thuyết trình (không bảo toàn tương tác/hoạt ảnh của bản web).
+- `VietTrust-Submission-Static.pptx`: Bản PPTX tĩnh dạng ảnh kết xuất độ phân giải cao (raster-based) tương ứng 26 trang 16:9 kèm đủ 26 trang ghi chú thuyết trình (không chỉnh sửa trực tiếp từng chữ/hình trên slide và không bảo toàn tương tác/hoạt ảnh của bản web).
 - `VietTrust-Defense-Appendix-A-P.pdf`: Bản PDF 16 phụ lục kỹ thuật A–P.
 - `VietTrust-Submission-Complete.pdf`: Bản PDF gộp hoàn chỉnh 42 trang (26 trang chính tĩnh + 16 phụ lục A–P).
 
-## 4. Lệnh dựng và kiểm thử từ mã nguồn
+## 4. Lệnh dựng, kiểm thử và giấy phép font
+
+Bản trình chiếu tái lập hoàn toàn từ `package-lock.json` mà không phụ thuộc đường dẫn cá nhân hay tệp tham chiếu cục bộ. Giấy phép đầy đủ cho `Be Vietnam Pro`, `JetBrains Mono` (SIL OFL 1.1) và `KaTeX` (MIT) được lưu tại `src/assets/fonts/OFL-1.1.txt` và nhúng nguyên văn trong `VietTrust-Presentation-Offline.html`.
 
 ```bat
 cd presentation
-npm install
+npm ci
 npm run typecheck
 npm test
 npm run build

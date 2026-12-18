@@ -28,7 +28,7 @@ Theo [đề môn học](course/course_requirements.pdf) và [DELIVERABLES §1](D
 - [ ] **Báo cáo (`02-model-report.pdf`, tiếng Anh).** Nhóm duyệt báo cáo W01 theo [đề ml-model.pdf](course/ml-model.pdf) ngày 10/12 ([D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01)). [Hướng dẫn báo cáo](reports/model_report/README.md) liên kết bằng chứng phần API và triển khai. Khi làm W04, đối chiếu bảy bước của đề và gắn đúng bằng chứng phát hành vào gói nộp.
 - [ ] **Mã nguồn (ZIP).** Gồm tiền xử lý, huấn luyện và ứng dụng web; không có dữ liệu thô, nhãn, trọng số, secret. Cần: R06, W04.
 - [ ] **Mô hình đã huấn luyện.** Bundle `safetensors` + `manifest.json`, đúng bundle đã chấm ở sự kiện Test, gửi qua kênh riêng tư. Cần: E01, R01.
-- [ ] **Slide bảo vệ (PDF và PPTX).** Bản dự thảo đầy đủ sau đợt sửa `VT-01`–`VT-07` đã có tại `presentation/deliverables/` (`VietTrust-Submission-Static.pdf` 26 trang, `VietTrust-Submission-Static.pptx` 26 trang + 26 ghi chú, `VietTrust-Submission-Complete.pdf` 42 trang, `VietTrust-Presentation-Offline.html`) trên nhánh `feature/presentation-and-web-v2`; chờ Prompt 7 và nghiệm thu cuối trước khi nộp. Cần: W02.
+- [ ] **Slide bảo vệ (PDF và PPTX).** Bản đầy đủ sau các đợt khắc phục `VT-01`–`VT-14` đã có tại `presentation/deliverables/` (`VietTrust-Submission-Static.pdf` 26 trang, `VietTrust-Submission-Static.pptx` 26 trang dạng ảnh + 26 ghi chú, `VietTrust-Defense-Appendix-A-P.pdf` 16 trang, `VietTrust-Submission-Complete.pdf` 42 trang, `VietTrust-Presentation-Offline.html`) trên nhánh `feature/presentation-and-web-v2`; chờ nghiệm thu cuối và merge trước khi nộp. Cần: W02.
 - [ ] **URL ứng dụng web công khai.** Bản `release-2` (`bundle_id = 2377ef1b19bb`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`) đã mở công khai ngày 17/12/2026 tại `https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/`, qua R03–R06 và R08 công khai ([hồ sơ phát hành](../reproducibility/release.md#phát-hành-g5--release-2-công-khai-17122026)); sẵn sàng nộp nhưng chưa nộp W04.
 
 ## 2. Việc còn lại theo thứ tự gate
@@ -101,7 +101,7 @@ Bản phát hành công khai hiện hành trên Azure Container Apps là **`rele
 - [x] R06 — quét secret, dữ liệu và phụ thuộc trên đúng digest triển khai · Huy + Minh · TT (hoàn tất trên `release-2` ngày 17/12: `0` credential trên 14 layer / `47.113` tệp, duyệt rủi ro song phương trong `build/release-2-minh-acceptance/RISK_DECISIONS_VI-2026-12-17-public.md`; PR #181 ghi nhận đóng `#146` trên remote)
 - [ ] R07 — video demo dự phòng · Huy + Minh · TT
 - [x] W01 — báo cáo cuối · Huy + Minh · TT (xong 10/12 theo [D-123](../reproducibility/decisions.md#d-123--chỉ-nộp-báo-cáo-tiếng-anh-cho-w01): báo cáo tiếng Anh `02-model-report.pdf`, nhóm đã duyệt)
-- [ ] W02 — slide · Huy + Minh · TT (5 tệp bàn giao đã dựng tại `presentation/deliverables/` trên `feature/presentation-and-web-v2`; chờ Prompt 7 và nghiệm thu cuối)
+- [ ] W02 — slide · Huy + Minh · TT (5 tệp bàn giao đã dựng lại tại `presentation/deliverables/` trên `feature/presentation-and-web-v2` sau Prompt 7 `VT-08`–`VT-14`; chờ nghiệm thu cuối của chủ dự án)
 - [ ] W03 — tập demo và câu hỏi phản biện · Huy + Minh · TT
 - [ ] W04 — đóng gói và nộp `02-model-report.pdf` cùng năm sản phẩm trước hạn Moodle (Model report: `19/12/2026 23:30`; lịch cũ `12/12/2026 23:30`) · Huy + Minh · TT
 
