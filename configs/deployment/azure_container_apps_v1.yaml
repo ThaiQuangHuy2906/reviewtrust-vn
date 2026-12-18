@@ -1,22 +1,24 @@
-version: g5_release_2_azure_container_apps_v1
-status: deployed_release_2_public_verified
-decision: D-129
+version: g5_release_3_azure_container_apps_v1
+status: deployed_release_3_public_verified
+decision: D-130
 provider: azure
 service: container_apps
-# Verified with Azure CLI; details in reproducibility/release/release2_azure_acceptance.json and release2_r05_load_test.json.
-release_tag: release-2
-release_commit: c506451831ecb6a358ac2085efd3c9a8da64655d
-bundle_id: 2377ef1b19bb
+# Verified with Azure CLI; details in reproducibility/release/release3_azure_acceptance.json and release3_r05_load_test.json.
+release_tag: release-3
+release_commit: ebc7b5979eafa77324a8608d9baf5c323a80b736
+bundle_id: 0f54d7e49fa0
 subscription_id: cf34d9af-681d-49aa-97a2-022b0720bd89
 resource_group: rg-viettrust-demo
 region: malaysiawest
 environment_name: env-viettrust-demo
 app_name: viettrust-demo
 registry_name: viettrustminhcf34d9af
-image_digest: sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea
-platform_manifest_digest: sha256:ffa396ad5c5d10024d479f1da7a12461e168be4d6437d6f1ed78a36299c1b8e9
-config_digest: sha256:cedc65dafed204f55dd4a5acba48b730fb63c73638ef038cf995a9afd1629f15
-recovery_policy: restrict_ingress_or_stop_app_release_1_excluded_r06_fail
+image_digest: sha256:be8c04c54540e17435a67f4fd051ff95a75258be704ac8369e9c64c539e022ea
+platform_manifest_digest: sha256:5c31047d97620c4ee1175be9014e30de4df9f356ca491d3178326d46821c73b6
+config_digest: sha256:4049663e64cbc643d49d19497cf2c07eb12cc432e545a55d1b54f525973c76c3
+rollback_image_digest: sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea
+rollback_bundle_id: 2377ef1b19bb
+recovery_policy: rollback_to_release_2_digest_or_restrict_ingress_or_stop_app_release_1_excluded_r06_fail
 budget_amount: 10
 budget_currency: USD
 plan: Consumption
