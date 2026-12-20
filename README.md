@@ -55,7 +55,7 @@ For the complete 30-page English scientific model report, refer to [`docs/report
 
 ### Public cloud deployment (`release-3`)
 
-The official `release-3` container (Web App v2 + D-131 errata, built from `main` commit `ebc7b59` / local tag `release-3`, `bundle_id = 0f54d7e49fa0`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`, with `release-2` `2377ef1b19bb` retained in ACR as approved rollback) is deployed on Azure Container Apps:
+The official `release-3` container (Web App v2 + D-131 errata, built from `main` commit `ebc7b59` / annotated tag `release-3`, `bundle_id = 0f54d7e49fa0`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`, with `release-2` `2377ef1b19bb` retained in ACR as approved rollback) is deployed on Azure Container Apps:
 
 - Public URL: [https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/)
 - Verification and operational runbook: [WEB_DEPLOYMENT_VI.md](docs/WEB_DEPLOYMENT_VI.md) and [release.md](reproducibility/release.md#phát-hành-g5--release-3-18122026).

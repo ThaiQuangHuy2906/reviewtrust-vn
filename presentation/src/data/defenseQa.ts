@@ -214,12 +214,12 @@ export const DEFENSE_QA: readonly DefenseQaItem[] = [
     id: "qa-15",
     category: "Hệ thống & Đạo đức",
     question: "Hệ thống triển khai thực tế khác mô hình thực nghiệm ở những điểm nào?",
-    keywords: ["serving", "deployment", "release-2", "Java", "parity", "D-129", "fp32"],
+    keywords: ["serving", "deployment", "release-3", "release-2", "Java", "parity", "D-129", "fp32"],
     shortAnswer:
       "Trọng số M4 và I2, nhiệt độ T = 1,212031 và tiền xử lý giống hệt bản đánh giá G4 (chạy CPU fp32, parity sai lệch ≤ 2,41e-8); chỉ thay thư viện Java phục vụ tách từ đã vá lỗ hổng bảo mật (D-129) và tắt tính năng import Tiki mặc định.",
     detailedAnswer:
-      "Mọi trọng số `.safetensors` và tệp cấu hình đều đóng gói thành bundle bất biến (`2377ef1b19bb` trên bản Azure công khai `release-2`, commit `c506451`), xác minh SHA-256 trước khi `/readyz` trả 200. Khác biệt duy nhất ở runtime so với đánh giá G4 được ghi nhận qua D-128 và D-129 là tách JAR phục vụ tách từ với Log4j và Guava cập nhật sau khi kiểm định khớp 100% đầu ra tách từ và điểm số trên 60 review hợp lệ, đồng thời giữ nguyên 67/67 hash đóng băng nghiên cứu. Các cải tiến giao diện Web App mới và Execution Trace (`?include_trace=1`) trên nhánh phát triển hiện chạy local để demo/kiểm chứng và chưa build container triển khai lại lên Azure. Các mô hình thực nghiệm như M5, M4-V, M4-B, R1 không có mặt trong container triển khai.",
-    evidence: "SYSTEM_SPEC §2, §7; D-128, D-129; reproducibility/release.md; r05_load_test.json",
+      "Mọi trọng số `.safetensors` và tệp cấu hình đều đóng gói thành bundle bất biến (`0f54d7e49fa0` trên bản Azure công khai `release-3`, commit `ebc7b59`, kèm Web App v2, Execution Trace `?include_trace=1` và đính chính D-131), xác minh SHA-256 trước khi `/readyz` trả 200 (tamper 1 byte fail-closed). Khác biệt duy nhất ở runtime so với đánh giá G4 được ghi nhận qua D-128 và D-129 là tách JAR phục vụ tách từ với Log4j và Guava cập nhật sau khi kiểm định khớp 100% đầu ra tách từ và điểm số trên 60 review hợp lệ, đồng thời giữ nguyên 67/67 hash đóng băng nghiên cứu và giữ `release-2` (`2377ef1b19bb`) trong ACR làm rollback đã duyệt. Các mô hình thực nghiệm như M5, M4-V, M4-B, R1 không có mặt trong container triển khai.",
+    evidence: "SYSTEM_SPEC §2, §7; D-128, D-129, D-132; reproducibility/release.md; release3_azure_acceptance.json; release3_r05_load_test.json",
     jumpId: "aP",
     limitation: "Một số cảnh báo quét container cấp hệ điều hành (3 Critical mức nền Debian GLib, SQLite, MiniZip) được ghi nhận rủi ro kèm biện pháp kiểm soát trong Audit Ledger.",
   },

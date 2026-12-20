@@ -260,16 +260,16 @@ export const MAIN_SLIDES: readonly SlideMeta[] = [
     badge: "16",
     variant: "main",
     title: "Hệ thống thực tế, giới hạn và kết luận",
-    subtitle: "Đối chiếu kiến trúc vận hành trên Azure (release-2), kiểm tải 5 phút (release-1/2), nâng cấp local và giới hạn",
+    subtitle: "Kiến trúc vận hành trên Azure (release-3), kiểm tải 5 phút, đóng góp định lượng và giới hạn",
     eyebrow: "TRIỂN KHAI VÀ KẾT LUẬN",
     speaker: "Huy & Minh",
     durationSec: 60,
     stepLabels: ["Triển khai & Demo", "Đóng góp & Kết luận"],
-    objective: "Kết nối bằng chứng khoa học với sản phẩm web vận hành thực tế, phân biệt bản Azure công khai với bản nâng cấp local, và khép lại bằng tuyên bố trung thực.",
-    takeaway: "VietTrust chứng minh hiệu quả định lượng và đáp ứng 6/6 ngưỡng tải 5 phút (2 vCPU, 0 lỗi HTTP 5xx/timeout trên release-1/2) cùng cam kết trung thực về giới hạn.",
-    evidenceRef: "r04_azure_deployment.json; r05_load_test.json; release.md (release-2); W01",
+    objective: "Kết nối bằng chứng khoa học với bản công khai Azure release-3 (Web App v2 + D-131), phương án rollback và tuyên bố trung thực về giới hạn.",
+    takeaway: "VietTrust chứng minh hiệu quả định lượng và đáp ứng 6/6 ngưỡng tải 5 phút trên Azure release-3 (bundle 0f54d7e49fa0, 0 lỗi HTTP 5xx/timeout) cùng cam kết trung thực về giới hạn.",
+    evidenceRef: "release3_azure_acceptance.json; release3_r05_load_test.json; release.md (release-3); W01",
     speakerNotes:
-      "Bước 1 phân biệt rõ ba trạng thái sản phẩm: bản công khai hiện chạy trên Azure Container Apps là release-2 (bundle 2377ef1b19bb, commit c506451, 2 vCPU / 4 GiB RAM, HTTPS-only, tắt import Tiki); bảng kiểm tải 5 phút hiển thị số đo R05 lưu trong nhánh này (release-1, 2 người dùng đồng thời: 102/125 HTTP 200, 23 phản hồi 429 theo quy tắc chống quá tải, 0 lỗi 5xx/timeout, p95 báo cáo 50 đánh giá 6,70 giây, RAM đỉnh 2,70 GiB), và release-2 cũng đã qua lượt kiểm tải 5 phút độc lập trước khi mở công khai; còn giao diện mới kèm Execution Trace và Playground đang chạy trên nhánh local cho buổi demo hôm nay và chưa triển khai lên Azure. Nhóm có thể nhấn phím L để mở ngay phiên Demo trực tiếp 5 phút. Sang bước 2, khép lại bài báo cáo với ba đóng góp định lượng rõ ràng (+5,15 pp vượt cổ điển, giảm 68,7% sai số hiệu chỉnh xác suất, cắt 2/3 bằng chứng nhiễm spam) cùng cam kết trung thực về những điều chưa được xác lập: nhánh ngữ cảnh dùng bộ mã hóa mô tả đóng băng chưa vượt mô hình chỉ đọc đánh giá trên sản phẩm mới, và hệ thống còn nhạy cảm với văn bản mất dấu cũng như bình luận siêu ngắn. Nhóm xin cảm ơn thầy đã lắng nghe và sẵn sàng trả lời câu hỏi phản biện.",
+      "Bước 1 trình bày bản phát hành công khai hiện hành trên Azure Container Apps là release-3 (Web App v2 + D-131, bundle 0f54d7e49fa0, commit ebc7b59, M4 + I2, 2 vCPU / 4 GiB RAM, HTTPS-only, tắt import Tiki), đồng thời giữ release-2 (2377ef1b19bb) trong ACR làm rollback đã duyệt và máy local OPEN-WEB-APP.cmd làm dự phòng offline. Bảng bên phải hiển thị lượt kiểm tải R05 5 phút chính thức trên Azure release-3 (2 người dùng đồng thời: 103/124 HTTP 200, 21 HTTP 429 chống quá tải, 0 lỗi 5xx/timeout, p95 báo cáo 50 đánh giá 10,39 giây <= 20 giây, cold start từ 0 replica 26,5 giây <= 120 giây, bộ nhớ đỉnh VmHWM 2,13 GiB / cgroup 1,29 GiB <= 3,6 GiB), cùng xác minh công khai 6/6 trang Web App v2. Nhóm có thể nhấn phím L để mở ngay phiên Demo trực tiếp 5 phút. Sang bước 2, khép lại bài báo cáo với ba đóng góp định lượng rõ ràng (+5,15 pp vượt cổ điển, giảm 68,7% sai số hiệu chỉnh xác suất, cắt 2/3 bằng chứng nhiễm spam) cùng cam kết trung thực về những điều chưa được xác lập: nhánh ngữ cảnh dùng bộ mã hóa mô tả đóng băng chưa vượt mô hình chỉ đọc đánh giá trên sản phẩm mới, và hệ thống còn nhạy cảm với văn bản mất dấu cũng như bình luận siêu ngắn. Nhóm xin cảm ơn thầy đã lắng nghe và sẵn sàng trả lời câu hỏi phản biện.",
   },
 ];
 
@@ -473,6 +473,6 @@ export const APPENDICES: readonly AppendixMeta[] = [
     subtitle: "Chuỗi xác minh SHA-256 bundle, bảo mật container, chính sách CSP, quyền riêng tư và kết quả kiểm tải",
     group: "Pipeline & System",
     defendsQuestion: "Hệ thống thực tế khác mô hình thực nghiệm ở điểm nào? Xử lý bảo mật, giới hạn tải và XSS ra sao?",
-    evidenceRef: "SYSTEM_SPEC §2, §6–§7; Dockerfile; r04/r05 JSON",
+    evidenceRef: "SYSTEM_SPEC §2, §6–§7; Dockerfile; release3_azure_acceptance.json; release3_r05_load_test.json",
   },
 ];

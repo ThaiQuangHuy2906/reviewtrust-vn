@@ -12,6 +12,7 @@ import {
   selectDescriptionWindows,
   softmaxWithTemp,
 } from "../src/lib/math.ts";
+import { RELEASE3_DEPLOYED } from "../src/data/release3.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const evSrc = fs.readFileSync(path.join(__dirname, "../src/data/evidence.generated.ts"), "utf8");
@@ -93,4 +94,56 @@ test("evidence layer invariants match frozen checkpoints", () => {
   assert.equal(EV.reviewguard.calibration.devInSample.M4.temperature.toFixed(6), "1.212031");
   assert.equal(EV.matchgate.runtimeMode, "display_only");
   assert.equal(EV.project.deployedRelease.bundleId, "2377ef1b19bb");
+});
+
+test("RELEASE3_DEPLOYED matches committed release3 acceptance and R05 JSONs exactly", () => {
+  const acceptance = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "../../reproducibility/release/release3_azure_acceptance.json"), "utf8"),
+  );
+  const load = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "../../reproducibility/release/release3_r05_load_test.json"), "utf8"),
+  );
+
+  assert.equal(RELEASE3_DEPLOYED.tag, acceptance.release_tag);
+  assert.equal(RELEASE3_DEPLOYED.sourceCommit, acceptance.source_commit);
+  assert.equal(RELEASE3_DEPLOYED.shortCommit, acceptance.source_commit.slice(0, 7));
+  assert.equal(RELEASE3_DEPLOYED.bundleId, acceptance.bundle_id);
+  assert.equal(RELEASE3_DEPLOYED.ociIndexDigest, acceptance.oci_index_digest);
+  assert.equal(RELEASE3_DEPLOYED.publicUrl, acceptance.azure_target.url);
+  assert.equal(RELEASE3_DEPLOYED.rollback.tag, acceptance.azure_target.rollback_target.release_tag);
+  assert.equal(RELEASE3_DEPLOYED.rollback.bundleId, acceptance.azure_target.rollback_target.bundle_id);
+  assert.equal(RELEASE3_DEPLOYED.coldStartS, acceptance.r04_cold_start_zero_replicas.cold_start_s);
+  assert.equal(
+    RELEASE3_DEPLOYED.memory.cgroupPeakGiB,
+    acceptance.r03_local_docker_verification.memory_under_2user_load_60s.cgroup_v2_peak_gib,
+  );
+  assert.equal(
+    RELEASE3_DEPLOYED.memory.procSumVmHwmGiB,
+    acceptance.r03_local_docker_verification.memory_under_2user_load_60s.proc_sum_vmhwm_gib,
+  );
+  assert.equal(RELEASE3_DEPLOYED.audit.appFilesAllowed, acceptance.r03_local_docker_verification.app_audit.app_actual);
+  assert.equal(RELEASE3_DEPLOYED.audit.layersScanned, acceptance.r06_streaming_oci_credential_scan.layers_scanned);
+  assert.equal(
+    RELEASE3_DEPLOYED.audit.layerFilesScanned,
+    acceptance.r06_streaming_oci_credential_scan.layer_files_scanned,
+  );
+  assert.equal(
+    RELEASE3_DEPLOYED.audit.credentialMatchesOutsideHfXet,
+    acceptance.r06_streaming_oci_credential_scan.credential_matches_outside_hf_xet_elf_symbols,
+  );
+
+  assert.equal(RELEASE3_DEPLOYED.r05.durationS, load.duration_s);
+  assert.equal(RELEASE3_DEPLOYED.r05.concurrentUsers, load.concurrent_users);
+  assert.equal(RELEASE3_DEPLOYED.r05.totalRequests, load.overall.total_requests);
+  assert.equal(RELEASE3_DEPLOYED.r05.http200, load.overall.ok_count);
+  assert.equal(RELEASE3_DEPLOYED.r05.http429, load.overall.status_counts["429"]);
+  assert.equal(RELEASE3_DEPLOYED.r05.http5xx, 0);
+  assert.equal(RELEASE3_DEPLOYED.r05.endpoints.analyze.p50s, load.endpoints.analyze.p50_s);
+  assert.equal(RELEASE3_DEPLOYED.r05.endpoints.analyze.p95s, load.endpoints.analyze.p95_s);
+  assert.equal(RELEASE3_DEPLOYED.r05.endpoints.explain.p50s, load.endpoints.explain.p50_s);
+  assert.equal(RELEASE3_DEPLOYED.r05.endpoints.explain.p95s, load.endpoints.explain.p95_s);
+  assert.equal(RELEASE3_DEPLOYED.r05.endpoints.product50.p50s, load.endpoints.product_50.p50_s);
+  assert.equal(RELEASE3_DEPLOYED.r05.endpoints.product50.p95s, load.endpoints.product_50.p95_s);
+  assert.equal(RELEASE3_DEPLOYED.r05.endpoints.batch200.p50s, load.endpoints.batch_200.p50_s);
+  assert.equal(RELEASE3_DEPLOYED.r05.endpoints.batch200.maxS, load.endpoints.batch_200.max_s);
 });

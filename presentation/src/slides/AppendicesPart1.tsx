@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { LearningCurveChart } from "../components/Charts";
 import { MathTex } from "../components/MathTex";
 import { VIETTRUST_EVIDENCE as EV } from "../data/evidence.generated";
+import { RELEASE3_DEPLOYED as R3 } from "../data/release3";
 import {
   computeMetricsFromConfusion,
   copyContainment5Gram,
@@ -456,7 +457,7 @@ export function AppendixE() {
           </div>
           <ul className="clean-list" style={{ gap: 10 }}>
             <li style={{ fontSize: 15.5 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Cơ chế:</strong> lần lượt thay từng đơn vị từ hiển thị <code>display_text</code> (tối đa 128 đơn vị theo <code>MAX_EVALUATED_WORDS</code>) bằng token mặt nạ <code>&lt;mask&gt;</code>, chạy lại M4 với <strong>cùng nhiệt độ T = 1,212031</strong> và đo độ sụt xác suất lớp dự đoán <MathTex tex="c^*" />.</span></li>
-            <li style={{ fontSize: 15.5 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Độ phức tạp thực đo (R05):</strong> 1 lượt gọi <code>/api/v1/explain</code> có p50 = <strong className="mono">{EV.servingPerformance.endpoints.explain.p50s}s</strong>, p95 = <strong className="mono">{EV.servingPerformance.endpoints.explain.p95s}s</strong> (ngân sách ≤ {EV.servingPerformance.endpoints.explain.budgetS}s).</span></li>
+            <li style={{ fontSize: 15.5 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Độ phức tạp thực đo (R05, {R3.tag}):</strong> 1 lượt gọi <code>/api/v1/explain</code> có p50 = <strong className="mono">{R3.r05.endpoints.explain.p50s.toFixed(4).replace(".", ",")}s</strong>, p95 = <strong className="mono">{R3.r05.endpoints.explain.p95s.toFixed(4).replace(".", ",")}s</strong> (ngân sách ≤ {R3.r05.endpoints.explain.budgetS}s).</span></li>
             <li style={{ fontSize: 15.5 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Giới hạn bắt buộc (ML_SPEC §14):</strong> Occlusion chỉ là <em>độ nhạy cục bộ bậc một</em> (bỏ qua tương tác đa từ), <strong>không phải quan hệ nhân quả</strong> và hoàn toàn khác với <em>mệnh đề bằng chứng khía cạnh</em> của ReviewInsight I2.</span></li>
           </ul>
         </div>

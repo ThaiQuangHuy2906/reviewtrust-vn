@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { DEFENSE_QA, type DefenseQaItem } from "../data/defenseQa";
-import { VIETTRUST_EVIDENCE as EV } from "../data/evidence.generated";
+import { RELEASE3_DEPLOYED as R3 } from "../data/release3";
 import { APPENDICES, MAIN_SLIDES, type SlideMeta } from "../data/slidesMeta";
 import { MathTex } from "./MathTex";
 
@@ -344,27 +344,32 @@ export function LiveDemoModal({ onClose }: { onClose: () => void }) {
         <div className="modal-body" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div className="grid-2" style={{ gap: 14 }}>
             <div className="card card-accent-emerald">
-              <div className="card-title">1. Máy chủ cục bộ: bản nâng cấp nhánh hiện hành (Ưu tiên khi thuyết trình)</div>
+              <div className="card-title">1. Bản công khai Azure Container Apps ({R3.tag}, Ưu tiên khi thuyết trình)</div>
               <p className="card-text" style={{ fontSize: 14.5, marginBottom: 12 }}>
-                Chạy trực tiếp bundle thật <code>release-2-final-20261211</code> (M4 + I2) cùng giao diện mới, <strong>Execution Trace Explorer</strong> và <strong>Model Playground</strong> ở chế độ local (chưa deploy lên Azure).
+                Phiên bản chính thức đang chạy công khai với giao diện Web App v2 + đính chính D-131, <strong>Execution Trace</strong> (<code>?include_trace=1</code>) và bundle <code>{R3.bundleId}</code> (commit <code>{R3.shortCommit}</code>, <strong>M4 + I2</strong>, 2 vCPU / 4 GiB, Malaysia West, HTTPS-only, tắt import Tiki). Mở trước 30 giây nếu container đang nghỉ (<code>minReplicas = 0</code>).
               </p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <a className="btn-chip btn-chip-emerald" href="http://127.0.0.1:8000/" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
-                  <ExternalLink size={14} /> Mở App Local (:8000)
+                <a className="btn-chip btn-chip-emerald" href={`${R3.publicUrl}/`} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+                  <ExternalLink size={14} /> Mở Azure Demo công khai ({R3.tag})
                 </a>
-                <a className="btn-chip" href="http://127.0.0.1:8000/explore.html" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+                <a className="btn-chip" href={`${R3.publicUrl}/explore.html`} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
                   <ExternalLink size={14} /> Execution Trace &amp; Architecture
                 </a>
               </div>
             </div>
             <div className="card card-accent-blue">
-              <div className="card-title">2. Bản công khai Azure Container Apps (release-2 ổn định)</div>
+              <div className="card-title">2. Máy chủ cục bộ dự phòng offline (OPEN-WEB-APP.cmd, :8000)</div>
               <p className="card-text" style={{ fontSize: 14.5, marginBottom: 12 }}>
-                Phiên bản chính thức đang chạy công khai với bundle <code>{EV.project.deployedRelease.bundleId}</code> (commit <code>c506451</code>, 2 vCPU, 4 GiB, Malaysia West, chưa gồm giao diện local v2). Nếu container đang nghỉ (minReplicas = 0), mở trước 30 giây để khởi động.
+                Dự phòng khi mất mạng hoặc cần trình diễn nhập link Tiki từ IP Việt Nam: chạy cùng mã nguồn Web App v2 và gói <strong>M4 + I2</strong> cục bộ (<code>release-2-final-20261211</code>); ACR giữ <code>{R3.rollback.tag}</code> (<code>{R3.rollback.bundleId}</code>) làm rollback.
               </p>
-              <a className="btn-chip" href={EV.project.publicUrl} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
-                <ExternalLink size={14} /> Mở Azure Demo công khai
-              </a>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <a className="btn-chip" href="http://127.0.0.1:8000/" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+                  <ExternalLink size={14} /> Mở App Local (:8000)
+                </a>
+                <a className="btn-chip" href="http://127.0.0.1:8000/explore.html" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+                  <ExternalLink size={14} /> Explore Local (:8000)
+                </a>
+              </div>
             </div>
           </div>
 
