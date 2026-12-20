@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ForestPlot, ReliabilityDiagram } from "../components/Charts";
 import { MathTex } from "../components/MathTex";
 import { VIETTRUST_EVIDENCE as EV } from "../data/evidence.generated";
+import { RELEASE3_DEPLOYED as R3 } from "../data/release3";
 import {
   fmtInt,
   fmtPct,
@@ -591,36 +592,35 @@ export function AppendixO() {
 }
 
 /* =========================================================================
-   APPENDIX P: System Architecture, Security & Azure Release-2 Operations
+   APPENDIX P: System Architecture, Security & Azure Release-3 Operations
    ========================================================================= */
 export function AppendixP() {
-  const sp = EV.servingPerformance;
-  const rel = EV.project.deployedRelease;
+  const sp = R3.r05;
 
   return (
     <div className="grid-12" style={{ flex: 1, alignItems: "stretch" }}>
       <div className="col-6 card" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div>
-          <span className="pill pill-blue" style={{ marginBottom: 10 }}>CHUỖI BẢO MẬT &amp; ĐÓNG GÓI RELEASE-2 ({rel.bundleId})</span>
+          <span className="pill pill-blue" style={{ marginBottom: 10 }}>CHUỖI BẢO MẬT &amp; ĐÓNG GÓI RELEASE-3 ({R3.bundleId})</span>
           <ul className="clean-list" style={{ gap: 9 }}>
-            <li style={{ fontSize: 15 }}><span className="list-dot" /><span><strong>Trọng số an toàn:</strong> chỉ nạp <code>safetensors</code> (không pickle) và mảng cổ điển <code>.npy</code> với <code>allow_pickle=False</code>. Kiểm chứng SHA-256 toàn bundle trước khi <code>/readyz</code> trả HTTP 200.</span></li>
-            <li style={{ fontSize: 15 }}><span className="list-dot" /><span><strong>Bảo vệ XSS &amp; CSP chặt:</strong> header <code>default-src &apos;self&apos;; object-src &apos;none&apos;; frame-ancestors &apos;none&apos;</code>; giao diện tuyệt đối không dùng <code>innerHTML</code>, không CDN, thêm tiền tố công thức khi xuất CSV.</span></li>
-            <li style={{ fontSize: 15 }}><span className="list-dot" /><span><strong>Bản vá bảo mật D-128/D-129:</strong> khắc phục toàn bộ mục phát hiện audit (validation chặt <code>extra=&quot;forbid&quot;</code>, cờ <code>VIETTRUST_ENABLE_PRODUCT_IMPORT=0</code> tắt SSRF bề mặt khi triển khai công khai, chạy non-root UID 10001).</span></li>
+            <li style={{ fontSize: 15 }}><span className="list-dot" /><span><strong>Trọng số an toàn:</strong> chỉ nạp <code>safetensors</code> (không pickle) và mảng cổ điển <code>.npy</code> với <code>allow_pickle=False</code>. Kiểm chứng SHA-256 toàn bundle trước khi <code>/readyz</code> trả HTTP 200 (tamper 1 byte fail-closed).</span></li>
+            <li style={{ fontSize: 15 }}><span className="list-dot" /><span><strong>Bảo vệ XSS &amp; CSP chặt:</strong> header <code>default-src &apos;self&apos;; object-src &apos;none&apos;; frame-ancestors &apos;none&apos;</code>; giao diện tuyệt đối không dùng <code>innerHTML</code>, tự chủ font <code>woff2</code> (0 CDN), thêm tiền tố công thức khi xuất CSV.</span></li>
+            <li style={{ fontSize: 15 }}><span className="list-dot" /><span><strong>Bản vá bảo mật D-128/D-129 &amp; R06:</strong> <code>{R3.audit.appFilesAllowed}/{R3.audit.appFilesAllowed}</code> tệp <code>/app</code> khớp allowlist, non-root UID 10001, quét <code>{R3.audit.layersScanned}</code> lớp OCI / <code>{fmtInt(R3.audit.layerFilesScanned)}</code> tệp cho <code>{R3.audit.credentialMatchesOutsideHfXet}</code> credential, <code>VIETTRUST_ENABLE_PRODUCT_IMPORT=0</code> tắt SSRF trên cloud.</span></li>
             <li style={{ fontSize: 15 }}><span className="list-dot" /><span><strong>Quyền riêng tư (SYSTEM_SPEC §6):</strong> không lưu database, không ghi văn bản review của người dùng vào log container.</span></li>
           </ul>
         </div>
         <div className="card-subtle" style={{ padding: 12, fontSize: 14.5 }}>
-          <strong>Phân biệt phiên bản triển khai:</strong> Bản Azure công khai hiện là <strong>release-2</strong> (<code>{rel.bundleId}</code>, <code>c506451</code>, cố định <strong>M4 + I2</strong>, MatchGate <code>display_only</code>). Giao diện Web App v2 và <code>?include_trace=1</code> trên nhánh hiện tại đang ở trạng thái kiểm chứng local, chưa build container triển khai mới lên Azure.
+          <strong>Phiên bản công khai &amp; Rollback:</strong> Azure Container Apps đang chạy <strong>{R3.tag}</strong> (<code>{R3.bundleId}</code>, commit <code>{R3.shortCommit}</code>, Web App v2 + D-131, <strong>M4 + I2</strong>, MatchGate <code>display_only</code>, 6/6 trang xanh). ACR giữ nguyên <strong>{R3.rollback.tag}</strong> (<code>{R3.rollback.bundleId}</code>) làm rollback đã duyệt (loại <code>release-1</code>).
         </div>
       </div>
 
       <div className="col-6 card card-accent-emerald" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <div>
-          <span className="pill pill-emerald" style={{ marginBottom: 8 }}>KIỂM TẢI LỊCH SỬ R05 ({sp.referenceRelease}, AZURE 2 vCPU / 4 GiB, 5 PHÚT)</span>
+          <span className="pill pill-emerald" style={{ marginBottom: 8 }}>KIỂM TẢI CHÍNH THỨC R05 ({R3.tag}, AZURE 2 vCPU / 4 GiB, 5 PHÚT)</span>
           <table className="vt-table" style={{ fontSize: 14.5 }}>
             <thead>
               <tr>
-                <th>Hạng mục kiểm đo ({sp.referenceRelease})</th>
+                <th>Hạng mục kiểm đo ({R3.tag})</th>
                 <th className="num">Thực đo</th>
                 <th className="num">Ngân sách</th>
                 <th>Đạt?</th>
@@ -628,38 +628,38 @@ export function AppendixP() {
             </thead>
             <tbody>
               <tr>
-                <td>Cold start container → <code>/readyz</code></td>
-                <td className="num"><strong>{sp.coldStartS}s</strong></td>
-                <td className="num">≤ {sp.coldStartBudgetS}s</td>
+                <td>Cold start từ 0 replica → <code>/readyz</code></td>
+                <td className="num"><strong>{R3.coldStartS.toFixed(2).replace(".", ",")}s</strong></td>
+                <td className="num">≤ {R3.coldStartBudgetS}s</td>
                 <td><span className="pill pill-emerald" style={{ fontSize: 12 }}>PASS</span></td>
               </tr>
               <tr>
-                <td>RAM đỉnh (Peak RSS)</td>
-                <td className="num"><strong>{sp.peakRssGiB} GiB</strong></td>
-                <td className="num">≤ {sp.peakRssBudgetGiB} GiB</td>
+                <td>Bộ nhớ đỉnh (<code>VmHWM</code> / <code>cgroup</code>)</td>
+                <td className="num"><strong>{R3.memory.procSumVmHwmGiB.toFixed(2).replace(".", ",")} GiB</strong> ({R3.memory.cgroupPeakGiB.toFixed(2).replace(".", ",")} GiB)</td>
+                <td className="num">≤ {R3.memory.budgetGiB.toFixed(1).replace(".", ",")} GiB</td>
                 <td><span className="pill pill-emerald" style={{ fontSize: 12 }}>PASS</span></td>
               </tr>
               <tr>
                 <td><code>/api/v1/analyze</code> p95</td>
-                <td className="num"><strong>{sp.endpoints.analyze.p95s}s</strong> (p50 {sp.endpoints.analyze.p50s}s)</td>
-                <td className="num">≤ {sp.endpoints.analyze.budgetS}s</td>
+                <td className="num"><strong>{sp.endpoints.analyze.p95s.toFixed(4).replace(".", ",")}s</strong> (p50 {sp.endpoints.analyze.p50s.toFixed(4).replace(".", ",")}s)</td>
+                <td className="num">≤ {sp.endpoints.analyze.budgetS.toFixed(1).replace(".", ",")}s</td>
                 <td><span className="pill pill-emerald" style={{ fontSize: 12 }}>PASS</span></td>
               </tr>
               <tr>
                 <td><code>/api/v1/explain</code> p95</td>
-                <td className="num"><strong>{sp.endpoints.explain.p95s}s</strong> (p50 {sp.endpoints.explain.p50s}s)</td>
+                <td className="num"><strong>{sp.endpoints.explain.p95s.toFixed(4).replace(".", ",")}s</strong> (p50 {sp.endpoints.explain.p50s.toFixed(4).replace(".", ",")}s)</td>
                 <td className="num">≤ {sp.endpoints.explain.budgetS}s</td>
                 <td><span className="pill pill-emerald" style={{ fontSize: 12 }}>PASS</span></td>
               </tr>
               <tr>
                 <td><code>/api/v1/product/analyze</code> (50 review) p95</td>
-                <td className="num"><strong>{sp.endpoints.product50.p95s}s</strong> (p50 {sp.endpoints.product50.p50s}s)</td>
+                <td className="num"><strong>{sp.endpoints.product50.p95s.toFixed(4).replace(".", ",")}s</strong> (p50 {sp.endpoints.product50.p50s.toFixed(4).replace(".", ",")}s)</td>
                 <td className="num">≤ {sp.endpoints.product50.budgetS}s</td>
                 <td><span className="pill pill-emerald" style={{ fontSize: 12 }}>PASS</span></td>
               </tr>
               <tr>
                 <td><code>/api/v1/batch</code> (200 review) max</td>
-                <td className="num"><strong>{sp.endpoints.batch200.maxS}s</strong> (p50 {sp.endpoints.batch200.p50s}s)</td>
+                <td className="num"><strong>{sp.endpoints.batch200.maxS.toFixed(4).replace(".", ",")}s</strong> (p50 {sp.endpoints.batch200.p50s.toFixed(4).replace(".", ",")}s)</td>
                 <td className="num">≤ {sp.endpoints.batch200.budgetS}s</td>
                 <td><span className="pill pill-emerald" style={{ fontSize: 12 }}>PASS</span></td>
               </tr>
@@ -668,7 +668,7 @@ export function AppendixP() {
         </div>
 
         <div className="card-subtle" style={{ padding: 12, fontSize: 14 }}>
-          <strong>Phạm vi đo ({sp.referenceRelease}, 5 phút, {sp.concurrentUsers} người dùng đồng thời):</strong> {sp.totalRequests} yêu cầu → <strong className="mono">{sp.http200}</strong> HTTP 200, <strong className="mono">{sp.http429}</strong> HTTP 429 (rate-limit), <strong className="mono">{sp.http5xx}</strong> lỗi 5xx/timeout. Bản công khai <strong>release-2</strong> (<code>{rel.bundleId}</code>) đã tái kiểm tải sạch 5 phút riêng (PR #181) trước khi mở public tại <span className="mono" style={{ fontSize: 12.5 }}>{EV.project.publicUrl}</span>; số đo không đại diện trực tiếp cho source v2 chưa triển khai.
+          <strong>Phạm vi đo ({R3.tag}, 5 phút, {sp.concurrentUsers} người dùng đồng thời):</strong> {sp.totalRequests} yêu cầu → <strong className="mono">{sp.http200}</strong> HTTP 200, <strong className="mono">{sp.http429}</strong> HTTP 429 (rate-limit), <strong className="mono">{sp.http5xx}</strong> lỗi 5xx/timeout tại <span className="mono" style={{ fontSize: 12.5 }}>{R3.publicUrl}</span>; xác minh công khai 6/6 trang Web App v2 và đính chính D-131.
         </div>
       </div>
     </div>

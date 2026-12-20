@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ForestPlot, ReliabilityDiagram } from "../components/Charts";
 import { VIETTRUST_EVIDENCE as EV } from "../data/evidence.generated";
+import { RELEASE3_DEPLOYED as R3 } from "../data/release3";
 import {
   computeProportionalBarPct,
   formatSignedPpVi,
@@ -1287,14 +1288,14 @@ export function Slide16SystemAndConclusion({
   onOpenDemo: () => void;
   onOpenDefense: () => void;
 }) {
-  const perf = EV.servingPerformance;
+  const perf = R3.r05;
   const budgets = [
-    { label: "Phân tích 1 đánh giá (p95)", actual: perf.endpoints.analyze.p95s, limit: 1.5, unit: "s" },
-    { label: "Giải thích độ nhạy từng từ (p95)", actual: perf.endpoints.explain.p95s, limit: 10.0, unit: "s" },
-    { label: "Báo cáo 50 đánh giá (p95)", actual: perf.endpoints.product50.p95s, limit: 20.0, unit: "s", hi: true },
-    { label: "Lô CSV 200 dòng (tối đa)", actual: perf.endpoints.batch200.maxS, limit: 60.0, unit: "s" },
-    { label: "Khởi động nguội container", actual: perf.coldStartS, limit: 120.0, unit: "s" },
-    { label: "Bộ nhớ đỉnh (Peak RSS)", actual: perf.peakRssGiB, limit: 3.6, unit: " GiB" },
+    { label: "Phân tích 1 đánh giá (p95)", actual: perf.endpoints.analyze.p95s, limit: perf.endpoints.analyze.budgetS, unit: "s" },
+    { label: "Giải thích độ nhạy từng từ (p95)", actual: perf.endpoints.explain.p95s, limit: perf.endpoints.explain.budgetS, unit: "s" },
+    { label: "Báo cáo 50 đánh giá (p95)", actual: perf.endpoints.product50.p95s, limit: perf.endpoints.product50.budgetS, unit: "s", hi: true },
+    { label: "Lô CSV 200 dòng (tối đa)", actual: perf.endpoints.batch200.maxS, limit: perf.endpoints.batch200.budgetS, unit: "s" },
+    { label: "Khởi động nguội từ 0 replica", actual: R3.coldStartS, limit: R3.coldStartBudgetS, unit: "s" },
+    { label: `Bộ nhớ đỉnh VmHWM (cgroup ${R3.memory.cgroupPeakGiB.toFixed(2).replace(".", ",")} GiB)`, actual: R3.memory.procSumVmHwmGiB, limit: R3.memory.budgetGiB, unit: " GiB" },
   ];
 
   if (step === 0) {
@@ -1349,36 +1350,36 @@ export function Slide16SystemAndConclusion({
             <text x="714" y="220" textAnchor="middle" fontSize="15" fontWeight="700" fill="#046c50">Hoạt động 100% offline</text>
           </svg>
 
-          {/* VT-10 Deployment Distinction Strip: Public Azure release-2 vs Local v2 Demo */}
+          {/* Deployment Status Strip: Public Azure release-3 + Approved Rollback / Local Backup */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             <div style={{ padding: "12px 14px", borderRadius: 12, background: "var(--blue-bg)", border: "1.5px solid var(--blue-border)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, marginBottom: 5 }}>
                 <span style={{ fontFamily: "var(--font-display)", fontSize: 12.5, fontWeight: 800, color: "var(--blue-700)", letterSpacing: "0.05em" }}>
                   AZURE CÔNG KHAI HIỆN HÀNH
                 </span>
-                <span className="pill pill-blue mono" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>release-2</span>
+                <span className="pill pill-blue mono" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>{R3.tag}</span>
               </div>
               <div style={{ fontSize: 14, color: "var(--ink-800)", lineHeight: 1.42 }}>
-                Bundle <code className="mono" style={{ fontWeight: 700 }}>2377ef1b19bb</code> (commit <code className="mono" style={{ fontWeight: 700 }}>c506451</code>): <strong>M4 + I2</strong>, 2 vCPU / 4 GiB, HTTPS-only, tắt import Tiki.
+                Bundle <code className="mono" style={{ fontWeight: 700 }}>{R3.bundleId}</code> (commit <code className="mono" style={{ fontWeight: 700 }}>{R3.shortCommit}</code>, Web App v2 + D-131): <strong>M4 + I2</strong>, 2 vCPU / 4 GiB, HTTPS-only, tắt import Tiki.
               </div>
             </div>
 
-            <div style={{ padding: "12px 14px", borderRadius: 12, background: "var(--amber-bg)", border: "1.5px solid var(--amber-border)" }}>
+            <div style={{ padding: "12px 14px", borderRadius: 12, background: "var(--emerald-bg)", border: "1.5px solid var(--emerald-border)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, marginBottom: 5 }}>
-                <span style={{ fontFamily: "var(--font-display)", fontSize: 12.5, fontWeight: 800, color: "var(--amber-700)", letterSpacing: "0.05em" }}>
-                  DEMO LOCAL HÔM NAY
+                <span style={{ fontFamily: "var(--font-display)", fontSize: 12.5, fontWeight: 800, color: "var(--emerald-700)", letterSpacing: "0.05em" }}>
+                  ROLLBACK &amp; DỰ PHÒNG DEMO
                 </span>
-                <span className="pill pill-amber" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>Chưa đẩy Azure</span>
+                <span className="pill pill-emerald" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>Sẵn sàng</span>
               </div>
               <div style={{ fontSize: 14, color: "var(--ink-800)", lineHeight: 1.42 }}>
-                Nhánh <code className="mono" style={{ fontWeight: 700 }}>feature/presentation-and-web-v2</code>: bổ sung giao diện mới, Execution Trace (<code className="mono">?include_trace=1</code>) &amp; Playground, <strong>chưa triển khai lại lên Azure</strong>.
+                ACR giữ <code className="mono" style={{ fontWeight: 700 }}>{R3.rollback.tag}</code> (<code className="mono" style={{ fontWeight: 700 }}>{R3.rollback.bundleId}</code>) làm rollback đã duyệt; bản local (<code className="mono">OPEN-WEB-APP.cmd</code>) dự phòng offline và import Tiki.
               </div>
             </div>
           </div>
 
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-            <span style={{ fontSize: 16.5, color: "var(--ink-600)" }}>
-              Tích hợp Trình theo dõi thực thi từng bước &amp; kiểm tra độ nhạy từng từ.
+            <span style={{ fontSize: 16, color: "var(--ink-600)" }}>
+              Xanh đủ 6/6 trang Web App v2, Execution Trace (<code className="mono" style={{ whiteSpace: "nowrap" }}>?include_trace=1</code>) &amp; giải thích từ.
             </span>
             <button type="button" className="btn-chip btn-chip-emerald" style={{ padding: "11px 20px", fontSize: 16.5, whiteSpace: "nowrap", flexShrink: 0 }} onClick={onOpenDemo}>
               ▶ Mở kịch bản Demo trực tiếp (L)
@@ -1386,10 +1387,10 @@ export function Slide16SystemAndConclusion({
           </div>
         </div>
 
-        {/* Right: Historical R05 Load-Test Latency Budget Bullet-Bars (VT-10) */}
+        {/* Right: Official R05 Load-Test Latency Budget Bullet-Bars (release-3) */}
         <div className="canvas-open" style={{ justifyContent: "space-between", gap: 16, padding: "4px 0" }}>
           <div>
-            <p className="editorial-kicker editorial-kicker--emerald">KIỂM TẢI LỊCH SỬ R05 (RELEASE-1, 5 PHÚT, 2 USER, 2 vCPU / 4 GiB)</p>
+            <p className="editorial-kicker editorial-kicker--emerald">KIỂM TẢI R05 CHÍNH THỨC (RELEASE-3, 5 PHÚT, 2 USER, 2 vCPU / 4 GiB)</p>
             <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 6 }}>
               Đạt 6/6 ngưỡng ngân sách SYSTEM_SPEC §7
             </h2>
@@ -1416,7 +1417,7 @@ export function Slide16SystemAndConclusion({
           </div>
 
           <div className="callout-strip callout-strip--emerald" style={{ fontSize: 16, lineHeight: 1.45, padding: "13px 18px" }}>
-            <strong>Độ ổn định (bundle <span className="mono">{perf.referenceBundleId}</span>):</strong> {perf.http200}/{perf.totalRequests} phản hồi HTTP 200, {perf.http429} HTTP 429 (chống quá tải đúng thiết kế), 0 lỗi HTTP 5xx hoặc timeout. Bản công khai <strong>release-2</strong> đã tái kiểm tải sạch 5 phút riêng (PR #181); mã v2 local chưa triển khai Azure.
+            <strong>Độ ổn định (<span className="mono">{R3.tag}</span>, bundle <span className="mono">{R3.bundleId}</span>):</strong> {perf.http200}/{perf.totalRequests} phản hồi HTTP 200, {perf.http429} HTTP 429 (chống quá tải đúng thiết kế), {perf.http5xx} lỗi HTTP 5xx hoặc timeout; xác minh công khai 6/6 trang Web App v2.
           </div>
         </div>
       </div>

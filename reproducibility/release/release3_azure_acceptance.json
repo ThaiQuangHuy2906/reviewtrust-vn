@@ -21,6 +21,10 @@
     "serving_segmenter_jars_verified": 6,
     "serving_segmenter_jar_sha256": "9bf26b8d6e1387c291012d8300ad1f10339ae5ffc7cd1f38abcf72d9b824f76b",
     "frozen_files_checked": 59,
+    "frozen_g2a_g2_unique_files": 59,
+    "frozen_freeze_md_entries": 67,
+    "frozen_freeze_md_unique_files": 65,
+    "frozen_all_67_entries_bad": 0,
     "frozen_files_bad": 0
   },
   "azure_target": {
@@ -187,7 +191,8 @@
       "explain": {
         "status": 200,
         "latency_ms": 375.0,
-        "explanation_status": null
+        "explanation_status": null,
+        "explanation_status_note": "Smoke extractor read top-level key instead of explanation.status; live API verified independently on 2026-12-20 returns explanation.status = 'complete' (19/19 words)."
       },
       "product_analyze_8_trace": {
         "status": 200,
@@ -268,5 +273,45 @@
         "runningState": "Running"
       }
     ]
+  },
+  "independent_verification_huy": {
+    "verified_by": "Huy (SV1)",
+    "verified_at": "2026-12-20T23:13:00+07:00",
+    "tag_on_origin_verified": true,
+    "pr_185_merged": true,
+    "public_url_reachable": true,
+    "readyz_status": 200,
+    "readyz_bundle_id": "0f54d7e49fa0",
+    "model_status": 200,
+    "model_bundle_id": "0f54d7e49fa0",
+    "model_stage": "release_bundle_verified_g4",
+    "capabilities_product_import": false,
+    "security_headers_verified": true,
+    "font_woff2_content_type": "font/woff2",
+    "pages_verified_zero_console_and_network_errors": [
+      "/",
+      "/explore.html",
+      "/review.html",
+      "/batch.html",
+      "/model.html",
+      "/about.html"
+    ],
+    "dashboard_sample_12_status": 200,
+    "dashboard_sample_12_timing_ms": 1800,
+    "dashboard_sample_12_marks": 18,
+    "explore_tabs_verified": 5,
+    "review_analyze_trace_status": 200,
+    "review_analyze_trace_timing_ms": 99,
+    "review_explain_status": 200,
+    "review_explain_timing_ms": 395,
+    "review_explain_explanation_status": "complete",
+    "review_explain_evaluated_words": 19,
+    "model_page_d131_frr_5_56_verified": true,
+    "model_page_retracted_recall_absent": true,
+    "dockerfile_and_lockfile_diff_from_release2": 0,
+    "inherits_release2_dual_risk_signoff": true,
+    "http_redirect_browser_note": "Chrome applied client-side 307 HttpsUpgrades; server-side 301 remains evidenced by Minh's HTTP smoke check.",
+    "predictions_saved": false,
+    "corpus_used": false
   }
 }
