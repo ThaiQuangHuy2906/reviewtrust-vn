@@ -1,0 +1,272 @@
+{
+  "version": "release_3_azure_acceptance_v1",
+  "recorded_at_utc": "2026-12-18T16:10:41.454475+00:00",
+  "release_tag": "release-3",
+  "tag_object_sha1": "c445895d90bc4b3d8c83eb05a0553f94ca3d1fad",
+  "source_commit": "ebc7b5979eafa77324a8608d9baf5c323a80b736",
+  "bundle_id": "0f54d7e49fa0",
+  "bundle_manifest_sha256": "0f54d7e49fa0a823cca91b62ae3c32518855b34e471bb71c8d20112e05312ef2",
+  "runtime_manifest_sha256": "cb5936c94d40df2aaa4284668232e8179b221a42c550ad8d555e02c7920106ca",
+  "acr_image_ref": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:be8c04c54540e17435a67f4fd051ff95a75258be704ac8369e9c64c539e022ea",
+  "oci_index_digest": "sha256:be8c04c54540e17435a67f4fd051ff95a75258be704ac8369e9c64c539e022ea",
+  "platform_manifest_digest": "sha256:5c31047d97620c4ee1175be9014e30de4df9f356ca491d3178326d46821c73b6",
+  "config_digest": "sha256:4049663e64cbc643d49d19497cf2c07eb12cc432e545a55d1b54f525973c76c3",
+  "bundle_build_verification": {
+    "deterministic_two_build_manifest_match": true,
+    "stage": "release_bundle_verified_g4",
+    "test_status": "evaluated",
+    "payload_files": 38,
+    "source_sha256_entries": 181,
+    "serving_segmenter_version": "vncorenlp-serving-v1",
+    "serving_segmenter_jars_verified": 6,
+    "serving_segmenter_jar_sha256": "9bf26b8d6e1387c291012d8300ad1f10339ae5ffc7cd1f38abcf72d9b824f76b",
+    "frozen_files_checked": 59,
+    "frozen_files_bad": 0
+  },
+  "azure_target": {
+    "subscription": "Azure for Students (Enabled, spendingLimit=On)",
+    "resource_group": "rg-viettrust-demo",
+    "region": "malaysiawest",
+    "environment": "env-viettrust-demo (log_destination=null)",
+    "app_name": "viettrust-demo",
+    "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+    "active_revisions_mode": "Single",
+    "revision_receiving_traffic": "viettrust-demo--latest",
+    "resources": {
+      "cpu": 2,
+      "memory": "4Gi",
+      "ephemeralStorage": "8Gi"
+    },
+    "scale": {
+      "minReplicas": 0,
+      "maxReplicas": 2,
+      "http_concurrentRequests": 2
+    },
+    "env": {
+      "PORT": "8080",
+      "VIETTRUST_ENABLE_PRODUCT_IMPORT": "0"
+    },
+    "allow_insecure": false,
+    "external": true,
+    "ip_security_restrictions": null,
+    "dapr": null,
+    "volumes": null,
+    "init_containers": null,
+    "budget_monthly_usd": 10.0,
+    "current_spend_usd_at_deploy": 2.8946981574,
+    "acr_storage_used_bytes_before_push": 3314356066,
+    "acr_storage_used_bytes_after_push": 4853036821,
+    "acr_storage_limit_bytes": 10737418240,
+    "rollback_target": {
+      "release_tag": "release-2",
+      "bundle_id": "2377ef1b19bb",
+      "acr_image_ref": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:71b741212d0904c0186aa08ae50fbdc9d035e3ae4c39ecb5e9362a69c1f43bea",
+      "verified_present_in_acr": true,
+      "excluded_release": "release-1 excluded (R06 credential FAIL)"
+    }
+  },
+  "r03_local_docker_verification": {
+    "recorded_at_utc": "2026-12-18T15:47:53.493098+00:00",
+    "verify_only_rc": 0,
+    "uid_gid": "uid=10001(viettrust) gid=10001(viettrust) groups=10001(viettrust)",
+    "pip_check_rc": 0,
+    "pip_check_out": "No broken requirements found.",
+    "app_audit": {
+      "runtime_manifest_entries": 229,
+      "app_expected": 230,
+      "app_actual": 230,
+      "extra_files": [],
+      "missing_files": [],
+      "transformers_testing_utils_hits": [],
+      "ensurepip_exists": false,
+      "wheel_installed": false,
+      "old_log4j12_guava18_hits": [
+        "/app/models/runtime/segmenter/log4j-1.2-api-2.25.6.jar"
+      ]
+    },
+    "tamper_1byte_fail_closed": true,
+    "offline_warmup_s": 16.312,
+    "local_startup_readyz_s": 16.171,
+    "memory_under_2user_load_60s": {
+      "cgroup_v2_peak_bytes": 1381011456,
+      "cgroup_v2_current_bytes": 922750976,
+      "proc_sum_vmhwm_kib": 2235648,
+      "cgroup_v2_peak_gib": 1.2862,
+      "proc_sum_vmhwm_gib": 2.1321,
+      "within_3_6_gib_budget": true
+    },
+    "local_playwright_edge_r08": {
+      "page_errors": [],
+      "non_favicon_4xx": [],
+      "dashboard": {
+        "footer_bundle_match": true,
+        "report_bundle_match": true,
+        "import_panel_hidden_flag_0": true,
+        "evidence_toggles": 5,
+        "marks_visible": 18
+      },
+      "explore_page": {
+        "loaded": true,
+        "tabs": 5
+      },
+      "review_page": {
+        "status_bundle_match": true,
+        "result_visible": true,
+        "explain_body_visible": true
+      },
+      "batch_page": {
+        "status_bundle_match": true
+      },
+      "model_page": {
+        "bundle_id_shown_in_runtime_verify": true,
+        "d131_frr_5_56_present": true,
+        "d131_retracted_recall_absent": true
+      },
+      "about_page": {
+        "loaded": true
+      }
+    }
+  },
+  "r06_streaming_oci_credential_scan": {
+    "layers_scanned": 14,
+    "layer_files_scanned": 47147,
+    "metadata_files_scanned": 9,
+    "credential_matches_outside_hf_xet_elf_symbols": 0,
+    "hf_xet_abi3_so_elf_symbol_regex_hits": 104,
+    "github_pat_hits": 0,
+    "aws_key_hits": 0,
+    "pem_header_literal_system_shared_libs": [
+      "usr/lib/x86_64-linux-gnu/libgnutls.so.30.34.3",
+      "usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.7400.6"
+    ],
+    "transformers_testing_utils_hits": 0,
+    "ensurepip_exists": false,
+    "wheel_installed": false
+  },
+  "r04_r08_public_azure_smoke": {
+    "recorded_at_utc": "2026-12-18T16:03:17.979413+00:00",
+    "url": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io",
+    "expected_bundle_id": "0f54d7e49fa0",
+    "http_to_https_redirect": {
+      "status": 301,
+      "location": "https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/readyz"
+    },
+    "http_smoke": {
+      "healthz": 200,
+      "readyz": 200,
+      "readyz_bundle_id": "0f54d7e49fa0",
+      "model_status": 200,
+      "model_bundle_id": "0f54d7e49fa0",
+      "capabilities_product_import": false,
+      "security_headers": {
+        "csp_present": true,
+        "nosniff": true,
+        "referrer_no_referrer": true,
+        "api_no_store": true
+      },
+      "pages": {
+        "/": 200,
+        "/review.html": 200,
+        "/batch.html": 200,
+        "/explore.html": 200,
+        "/model.html": 200,
+        "/about.html": 200,
+        "/docs": 200
+      },
+      "font_woff2": {
+        "status": 200,
+        "content_type": "font/woff2"
+      },
+      "product_import_disabled_status": 404,
+      "analyze_trace": {
+        "status": 200,
+        "latency_ms": 328.0,
+        "bundle_id": "0f54d7e49fa0",
+        "trace_present": true
+      },
+      "explain": {
+        "status": 200,
+        "latency_ms": 375.0,
+        "explanation_status": null
+      },
+      "product_analyze_8_trace": {
+        "status": 200,
+        "latency_ms": 1110.0,
+        "submitted": 8,
+        "valid": 8,
+        "bundle_id": "0f54d7e49fa0",
+        "trace_present": true
+      },
+      "contract_errors": {
+        "unknown_field_status": 422,
+        "unknown_field_code": "UNKNOWN_FIELD",
+        "empty_review_status": 422,
+        "empty_review_code": "EMPTY_REVIEW",
+        "duplicate_review_id_status": 422,
+        "duplicate_review_id_code": "DUPLICATE_REVIEW_ID"
+      }
+    },
+    "playwright_edge_r08": {
+      "page_errors": [],
+      "non_favicon_4xx": [],
+      "dashboard": {
+        "footer_bundle_match": true,
+        "report_bundle_match": true,
+        "import_panel_hidden_flag_0": true,
+        "evidence_toggles": 5,
+        "marks_visible": 18
+      },
+      "explore_page": {
+        "loaded": true,
+        "tabs": 5
+      },
+      "review_page": {
+        "status_bundle_match": true,
+        "result_visible": true,
+        "explain_body_visible": true
+      },
+      "batch_page": {
+        "status_bundle_match": true
+      },
+      "model_page": {
+        "bundle_id_shown_in_runtime_verify": true,
+        "d131_frr_5_56_present": true,
+        "d131_retracted_recall_absent": true
+      },
+      "about_page": {
+        "loaded": true
+      }
+    }
+  },
+  "r04_cold_start_zero_replicas": {
+    "recorded_at_utc": "2026-12-18T16:10:14.440900+00:00",
+    "started_wait_utc": "2026-12-18T16:03:35.358843+00:00",
+    "zero_replicas_confirmed_utc": "2026-12-18T16:09:44.179170+00:00",
+    "polls_until_zero": 17,
+    "revisions_at_zero": [
+      {
+        "active": true,
+        "image": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:be8c04c54540e17435a67f4fd051ff95a75258be704ac8369e9c64c539e022ea",
+        "name": "viettrust-demo--latest",
+        "replicas": 0,
+        "runningState": "ScaledToZero"
+      }
+    ],
+    "http_status": 200,
+    "response_body": {
+      "status": "ready",
+      "bundle_id": "0f54d7e49fa0"
+    },
+    "cold_start_s": 26.462,
+    "within_120s_budget": true,
+    "revisions_after_wake": [
+      {
+        "active": true,
+        "image": "viettrustminhcf34d9af.azurecr.io/viettrust@sha256:be8c04c54540e17435a67f4fd051ff95a75258be704ac8369e9c64c539e022ea",
+        "name": "viettrust-demo--latest",
+        "replicas": 1,
+        "runningState": "Running"
+      }
+    ]
+  }
+}

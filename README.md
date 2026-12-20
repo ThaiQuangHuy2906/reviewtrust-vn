@@ -53,16 +53,16 @@ For the complete 30-page English scientific model report, refer to [`docs/report
 
 ## Running the products
 
-### Public cloud deployment (`release-2`)
+### Public cloud deployment (`release-3`)
 
-The official `release-2` container (built from tag `release-2` at `c506451`, `bundle_id = 2377ef1b19bb`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`) is deployed on Azure Container Apps:
+The official `release-3` container (Web App v2 + D-131 errata, built from `main` commit `ebc7b59` / local tag `release-3`, `bundle_id = 0f54d7e49fa0`, `M4 + I2`, HTTPS-only, `VIETTRUST_ENABLE_PRODUCT_IMPORT = 0`, with `release-2` `2377ef1b19bb` retained in ACR as approved rollback) is deployed on Azure Container Apps:
 
 - Public URL: [https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/](https://viettrust-demo.politestone-bae26a99.malaysiawest.azurecontainerapps.io/)
-- Verification and operational runbook: [WEB_DEPLOYMENT_VI.md](docs/WEB_DEPLOYMENT_VI.md) and [release.md](reproducibility/release.md#phát-hành-g5--release-2-17122026).
+- Verification and operational runbook: [WEB_DEPLOYMENT_VI.md](docs/WEB_DEPLOYMENT_VI.md) and [release.md](reproducibility/release.md#phát-hành-g5--release-3-18122026).
 
 ### Local Web Application (Windows, `M4 + I2`, upgraded UI merged on `main`)
 
-The upgraded Web Application (`web/`, including the Editorial Paper & Forest Ink design system, the 5-tab AI Explorer Studio at `/explore.html`, and the 8-chapter Research Reader at `/model.html`) completed engineering verification and is merged into `main` (PR #182, commit `56a6ce4`). The public Azure Container Apps deployment remains `release-2` (`bundle_id = 2377ef1b19bb`, commit `c506451`), and `release-3` containerization and deployment are owned by Minh. Running locally requires Python 3.11 (`.venv`), Java 17, and a verified local `M4 + I2` release bundle (default `models/bundles/release-2-final-20261211/`). Run from the repository root in Command Prompt:
+The upgraded Web Application (`web/`, including the Editorial Paper & Forest Ink design system, the 5-tab AI Explorer Studio at `/explore.html`, and the 8-chapter Research Reader at `/model.html`) completed engineering verification (PR #182, PR #184) and is deployed as `release-3` (`bundle_id = 0f54d7e49fa0`, commit `ebc7b59`) on Azure Container Apps. Running locally requires Python 3.11 (`.venv`), Java 17, and a verified local `M4 + I2` release bundle (default `models/bundles/release-2-final-20261211/` or `models/bundles/release-3/`). Run from the repository root in Command Prompt:
 
 ```bat
 OPEN-WEB-APP.cmd
