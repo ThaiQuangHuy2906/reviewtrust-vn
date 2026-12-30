@@ -106,7 +106,7 @@ export function AppendixA() {
             <div className="card-title" style={{ fontSize: 16 }}>Kiểm định trùng lặp & biên độ đồng thuận</div>
             <ul className="clean-list" style={{ gap: 6 }}>
               <li style={{ fontSize: 14.5 }}><span className="list-dot" /><span>Trùng khớp chính xác ViSpam ↔ UIT-ViSD4SA: <strong className="mono">{uit.vispamExactOverlap}</strong> dòng.</span></li>
-              <li style={{ fontSize: 14.5 }}><span className="list-dot" /><span>Trần đồng thuận gốc tác giả ViSpam: κ nhị phân <strong className="mono">{vs.kappaBinaryAuthor}</strong>, κ 4 lớp <strong className="mono">{vs.kappaFourClassAuthor}</strong>.</span></li>
+              <li style={{ fontSize: 14.5 }}><span className="list-dot" /><span>Điểm tham chiếu đồng thuận ViSpam (D-36): κ nhị phân <strong className="mono">{vs.kappaBinaryAuthor}</strong>, κ 4 lớp <strong className="mono">{vs.kappaFourClassAuthor}</strong> (không gọi là “trần tuyệt đối”).</span></li>
               <li style={{ fontSize: 14.5 }}><span className="list-dot" /><span>Hiệu chuẩn gán nhãn nhóm trên UIT-ViSD4SA: F1 <strong className="mono">{fmtPct(ve.calibAnnotatorUitF1.annotatorA, 1)}</strong> &amp; <strong className="mono">{fmtPct(ve.calibAnnotatorUitF1.annotatorB, 1)}</strong>.</span></li>
             </ul>
           </div>
@@ -115,27 +115,27 @@ export function AppendixA() {
 
       <div className="col-5" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div className="card card-accent-rose">
-          <div className="card-title" style={{ color: "var(--rose-700)" }}>3 phát hiện kiểm toán chống rò rỉ</div>
-          <ul className="clean-list" style={{ gap: 10 }}>
-            <li style={{ fontSize: 15.5 }}>
+          <div className="card-title" style={{ color: "var(--rose-700)" }}>3 phát hiện kiểm toán (tách cấu trúc, rò rỉ &amp; tiền xử lý)</div>
+          <ul className="clean-list" style={{ gap: 9 }}>
+            <li style={{ fontSize: 15 }}>
               <span className="list-dot" style={{ background: "var(--rose-600)" }} />
-              <span><strong>19.870 thô → 19.836 P_bench:</strong> {vs.droppedStopwordRows} dòng bị rỗng sau bộ lọc stopword của tác giả. Nhóm giữ quần thể chuẩn 19.836 nhưng <strong>chỉ đọc cột raw</strong> (không huấn luyện trên <code>clean_*</code>).</span>
+              <span><strong>Chồng lấn sản phẩm 99,3% (cấu trúc split):</strong> {fmtInt(vs.overlapWithTrain.testRows)}/{fmtInt(vs.overlapWithTrain.testTotal)} dòng Test ({String(vs.overlapWithTrain.testPct).replace(".", ",")}%) thuộc sản phẩm có trong Train; không tự chứng minh leakage/học thuộc nhưng buộc dùng Group CV (1.637 nhóm, D-23) cho sản phẩm mới.</span>
             </li>
-            <li style={{ fontSize: 15.5 }}>
+            <li style={{ fontSize: 15 }}>
               <span className="list-dot" style={{ background: "var(--rose-600)" }} />
-              <span><strong>Chồng lấn sản phẩm 99,3%:</strong> {fmtInt(vs.overlapWithTrain.testRows)}/{fmtInt(vs.overlapWithTrain.testTotal)} dòng Test ({vs.overlapWithTrain.testPct}%) thuộc sản phẩm đã có trong Train; 25 nhóm sản phẩm dùng chung mô tả mẫu (tối đa {vs.maxProductsSharingDescription} SP/mô tả) → gom nhóm theo D-23.</span>
+              <span><strong>Cấm UIT-ViSFD (rủi ro rò rỉ trực tiếp):</strong> {fmtInt(uit.visfdOverlapTexts)}/{fmtInt(uit.splits.total)} câu UIT-ViSD4SA trùng với UIT-ViSFD nhưng chỉ {fmtInt(uit.visfdSameSplitTexts)} nằm cùng tập chia → trộn thêm gây rò rỉ Test trực tiếp.</span>
             </li>
-            <li style={{ fontSize: 15.5 }}>
-              <span className="list-dot" style={{ background: "var(--rose-600)" }} />
-              <span><strong>Cấm UIT-ViSFD:</strong> {fmtInt(uit.visfdOverlapTexts)}/{fmtInt(uit.splits.total)} câu UIT-ViSD4SA trùng với UIT-ViSFD nhưng chỉ {fmtInt(uit.visfdSameSplitTexts)} nằm cùng tập chia → trộn thêm sẽ gây rò rỉ Test trực tiếp.</span>
+            <li style={{ fontSize: 15 }}>
+              <span className="list-dot" style={{ background: "var(--amber-600)" }} />
+              <span><strong>19.870 thô → 19.836 P_bench (lỗi tiền xử lý):</strong> {vs.droppedStopwordRows} dòng bị rỗng sau bộ lọc stopword gốc. Nhóm giữ quần thể chuẩn 19.836 nhưng <strong>chỉ đọc cột raw</strong> (không huấn luyện trên <code>clean_*</code>).</span>
             </li>
           </ul>
         </div>
         <div className="card card-accent-amber" style={{ flex: 1 }}>
-          <div className="card-title" style={{ color: "var(--amber-700)" }}>Giới hạn & điểm giảng viên thường hỏi</div>
-          <p className="card-text" style={{ fontSize: 15.5 }}>
-            1. <strong>Bất đối xứng sàn (Shopee vs Tiki):</strong> <code>platform</code> bị cấm làm đầu vào ReviewGuard (chỉ dùng phân tích lỗi) vì chênh lệch tỷ lệ SPAM-3 tới 5,2× (27,3% vs 5,25%).<br />
-            2. <strong>UIT-ViSD4SA xung đột cực tính:</strong> có {fmtInt(uit.conflictingPolarityTrain)} dòng Train cùng khía cạnh mang ≥ 2 cực tính và {uit.invalidSpans.train}/{uit.invalidSpans.dev}/{uit.invalidSpans.test} span vượt biên; do đó ReviewInsight dùng công thức đa nhãn 30 cặp độc lập.
+          <div className="card-title" style={{ color: "var(--amber-700)" }}>Công khai quy trình gán nhãn (D-119/D-120) &amp; giới hạn</div>
+          <p className="card-text" style={{ fontSize: 14.8 }}>
+            1. <strong>Quy trình gán nhãn minh bạch (D-119, D-120):</strong> A04 (Eval Dev, 10 SP / 84 review) gán mù 2 người; A05/A06 (Eval Test 30 SP, Swap, Live, Anchor) SV1 gán độc lập, SV2 rà từng dòng bản nháp AI local, 570 bất đồng thống nhất từ đề xuất AI đã hai thành viên duyệt.<br />
+            2. <strong>Bất đối xứng sàn &amp; UIT-ViSD4SA:</strong> cấm dùng <code>platform</code> làm đầu vào ReviewGuard (SPAM-3 Shopee 27,3% vs Tiki 5,25%); UIT-ViSD4SA có {fmtInt(uit.conflictingPolarityTrain)} dòng Train xung đột cực tính → dùng đa nhãn 30 cặp độc lập.
           </p>
         </div>
       </div>
@@ -287,7 +287,7 @@ export function AppendixC() {
       <div className="card" style={{ flex: 1 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
           <span className="pill pill-blue">TOÀN BỘ THANG CỔ ĐIỂN TRÊN 4 CHẾ ĐỘ CV (TRAIN) &amp; TEST HELD-OUT</span>
-          <span className="pill pill-slate mono">Vectorizer + Scaler fit thuần trong từng fold</span>
+          <span className="pill pill-slate mono">Vectorizer + Normalizer fit thuần trong từng fold</span>
         </div>
         <table className="vt-table" style={{ fontSize: 15.5 }}>
           <thead>
@@ -313,7 +313,7 @@ export function AppendixC() {
                 <tr key={m} className={m === "M2w" ? "row-highlight" : ""}>
                   <td><strong>{m}</strong></td>
                   <td>{labels[m]}</td>
-                  <td className="num">{r5?.C ?? "-"}</td>
+                  <td className="num">{r5?.C ?? r3?.C ?? "-"}</td>
                   <td className="num">{r5 ? fmtPct(r5.macroF1) : "-"}</td>
                   <td className="num">{g5 ? fmtPct(g5.macroF1) : "-"}</td>
                   <td className="num">{r3 ? fmtPct(r3.macroF1) : "-"}</td>
@@ -433,7 +433,7 @@ export function AppendixE() {
         <div>
           <span className="pill pill-blue" style={{ marginBottom: 10 }}>CHI TIẾT KIẾN TRÚC M4 (src/reviewtrust/models/neural.py)</span>
           <div className="formula-box" style={{ marginBottom: 12, padding: "12px 16px" }}>
-            <MathTex display tex={"\\begin{aligned}\\mathbf{r} &= \\frac{\\sum_{i=1}^{L} m_i \\mathbf{h}_i}{\\max\\!\\left(\\sum_{i=1}^{L} m_i,\\, 1\\right)} \\in \\mathbb{R}^{768} \\\\[6pt] \\mathbf{u} &= \\text{GELU}(\\text{LayerNorm}(\\mathbf{W}_p \\mathbf{r})) \\in \\mathbb{R}^{256}\\end{aligned}"} />
+            <MathTex display tex={"\\begin{aligned}\\mathbf{h}_r &= \\frac{\\sum_{i=1}^{L} m_i \\mathbf{h}_i}{\\max\\!\\left(\\sum_{i=1}^{L} m_i,\\, 1\\right)} \\in \\mathbb{R}^{768} \\\\[6pt] \\mathbf{u} &= \\text{Dropout}_{0,2}\\!\\left(\\text{GELU}\\!\\left(\\text{LayerNorm}(\\mathbf{W}_p \\mathbf{h}_r + \\mathbf{b}_p)\\right)\\right) \\in \\mathbb{R}^{256}\\end{aligned}"} />
           </div>
           <ul className="clean-list" style={{ gap: 10 }}>
             <li style={{ fontSize: 15.5 }}><span className="list-dot" /><span><strong>Masked Mean Pooling vs <code>&lt;s&gt;</code>/pooler_output (R1):</strong> bỏ qua token đặc biệt (<code>&lt;s&gt;</code>, <code>&lt;/s&gt;</code>, <code>&lt;pad&gt;</code>) bằng <code>content_mask</code> <MathTex tex="m_i \in \{0,1\}" /> giúp gom tín hiệu đều trên review dài thay vì chỉ dồn vào một token đầu.</span></li>
@@ -456,7 +456,7 @@ export function AppendixE() {
             <MathTex display tex={"\\begin{aligned}s_j &= p_{c^*}(x) - p_{c^*}\\!\\left(x_{\\setminus j}\\right) \\\\[4pt] p_{c^*}(x) &= \\text{softmax}\\!\\left(\\frac{\\mathbf{z}(x)}{T}\\right)_{c^*}\\end{aligned}"} />
           </div>
           <ul className="clean-list" style={{ gap: 10 }}>
-            <li style={{ fontSize: 15.5 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Cơ chế:</strong> lần lượt thay từng đơn vị từ hiển thị <code>display_text</code> (tối đa 128 đơn vị theo <code>MAX_EVALUATED_WORDS</code>) bằng token mặt nạ <code>&lt;mask&gt;</code>, chạy lại M4 với <strong>cùng nhiệt độ T = 1,212031</strong> và đo độ sụt xác suất lớp dự đoán <MathTex tex="c^*" />.</span></li>
+            <li style={{ fontSize: 15.5 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Cơ chế:</strong> lần lượt thay từng đơn vị từ hiển thị <code>display_text</code> (tối đa 128 đơn vị theo <code>MAX_EVALUATED_WORDS</code>) bằng token mặt nạ <code>&lt;mask&gt;</code>, chạy lại M4 với <strong>cùng nhiệt độ T = 1,212031</strong> và đo độ sụt xác suất lớp mục tiêu (lớp <MathTex tex="c^*" /> với <code>NO_SPAM_TOP</code>/<code>SPAM_TOP</code>; hoặc tổng xác suất spam <MathTex tex="q = 1 - p_{\text{NO}}" /> với <code>MIXED_EVIDENCE</code>).</span></li>
             <li style={{ fontSize: 15.5 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Độ phức tạp thực đo (R05, {R3.tag}):</strong> 1 lượt gọi <code>/api/v1/explain</code> có p50 = <strong className="mono">{R3.r05.endpoints.explain.p50s.toFixed(4).replace(".", ",")}s</strong>, p95 = <strong className="mono">{R3.r05.endpoints.explain.p95s.toFixed(4).replace(".", ",")}s</strong> (ngân sách ≤ {R3.r05.endpoints.explain.budgetS}s).</span></li>
             <li style={{ fontSize: 15.5 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Giới hạn bắt buộc (ML_SPEC §14):</strong> Occlusion chỉ là <em>độ nhạy cục bộ bậc một</em> (bỏ qua tương tác đa từ), <strong>không phải quan hệ nhân quả</strong> và hoàn toàn khác với <em>mệnh đề bằng chứng khía cạnh</em> của ReviewInsight I2.</span></li>
           </ul>
@@ -522,7 +522,7 @@ export function AppendixF() {
               })}
             </div>
             <div className="mono" style={{ fontSize: 13.5, color: "var(--ink-700)" }}>
-              Chỉ số được chọn: <strong>[{selected.join(", ")}]</strong>. Tỷ lệ phủ mô tả: <strong>{fmtPct(Math.min(J, K) / J, 1)}</strong> (ví dụ kiểm thử chuẩn: J=6, K=3 → [0, 3, 5]).
+              Chỉ số được chọn: <strong>[{selected.join(", ")}]</strong>. Tỷ lệ cửa sổ được chọn: <strong>{fmtPct(Math.min(J, K) / J, 1)}</strong> (phủ token thật tính theo số token mỗi cửa sổ; kiểm thử chuẩn: J=6, K=3 → [0, 3, 5]).
             </div>
           </div>
         </div>
@@ -561,7 +561,7 @@ export function AppendixF() {
               <tr><td><strong>M4 (review-only)</strong></td><td>Không mô tả, không danh mục, không copy_scalar</td><td className="num">{fmtPct(probe.controlsCv3Seed42.M4)}</td></tr>
               <tr className="row-highlight"><td><strong>M5 đầy đủ</strong></td><td>Mô tả + danh mục + copy_containment + tương tác</td><td className="num"><strong>{fmtPct(probe.controlsCv3Seed42.M5_full)}</strong></td></tr>
               <tr><td>M5 chỉ mô tả</td><td>Tắt danh mục (category embedding)</td><td className="num">{fmtPct(probe.controlsCv3Seed42.description_only)}</td></tr>
-              <tr><td>M5 chỉ danh mục</td><td>Tắt toàn bộ nhánh mô tả</td><td className="num">{fmtPct(probe.controlsCv3Seed42.category_only)}</td></tr>
+              <tr><td>M5 chỉ danh mục</td><td>Tắt toàn bộ nhánh mô tả và zero copy_containment</td><td className="num">{fmtPct(probe.controlsCv3Seed42.category_only)}</td></tr>
               <tr><td>M5 bỏ copy_scalar</td><td>Tắt tỷ lệ trùng char 5-gram</td><td className="num">{fmtPct(probe.controlsCv3Seed42.no_copy_signal)}</td></tr>
             </tbody>
           </table>
@@ -572,7 +572,7 @@ export function AppendixF() {
             Kiểm tra đổi ngữ cảnh ngẫu nhiên (Context Probe N16)
           </div>
           <p className="card-text" style={{ fontSize: 15 }}>
-            Đo trên toàn bộ <strong className="mono">{fmtInt(probe.goldNoSpamRows)}</strong> dòng <code>gold NO-SPAM</code> của Train bằng mô hình M5 OOF <code>gcv3_product</code> (seed 42, chưa hiệu chỉnh): khi tráo mô tả + danh mục sang sản phẩm ngẫu nhiên khác danh mục, chỉ <strong className="mono">{probe.changedStateRows}</strong> dòng (<strong>{probe.changedStatePct.toFixed(3)}%</strong>) đổi trạng thái quyết định (<code>decision_state</code>) và 50 dòng (0,476%) đổi nhãn <code>argmax</code>. Phép thử cho thấy độ nhạy thấp của M5 trước biến đổi tráo ngữ cảnh ở tập con này, không suy ra mô hình bỏ qua hoàn toàn nhánh ngữ cảnh.
+            Đo trên toàn bộ <strong className="mono">{fmtInt(probe.goldNoSpamRows)}</strong> dòng <code>gold NO-SPAM</code> của Train bằng mô hình M5 OOF <code>gcv3_product</code> (seed 42, chưa hiệu chỉnh): khi tráo mô tả + danh mục sang sản phẩm ngẫu nhiên khác danh mục, chỉ <strong className="mono">{probe.changedStateRows}</strong> dòng (<strong>{probe.changedStatePct.toFixed(3).replace(".", ",")}%</strong>) đổi trạng thái quyết định (<code>decision_state</code>) và 50 dòng (0,476%) đổi nhãn <code>argmax</code>. Phép thử cho thấy độ nhạy thấp của M5 trước biến đổi tráo ngữ cảnh ở tập con này, không suy ra mô hình bỏ qua hoàn toàn nhánh ngữ cảnh.
           </p>
         </div>
 
@@ -602,21 +602,21 @@ export function AppendixG() {
         <div className="card" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <LearningCurveChart
             points={lc.M4_cv3_row}
-            title="M4 (PhoBERT-base), cv3_row (TB 9 lượt)"
+            title="M4 (PhoBERT-base), cv3_row (Ep 1–4, đủ 9/9 lượt)"
             bestEpoch={EV.reviewguard.architectureParams.M4FinalEpochs}
           />
-          <p style={{ margin: "6px 0 0", fontSize: 14, color: "var(--ink-600)" }}>
-            Inner stop NLL (10% tách từ train-fold) chạm đáy rõ tại <strong>Epoch 2 ({m4RowEp2?.stopNllMean.toFixed(4)})</strong> rồi tăng sang Epoch 3–4 ({m4RowEp3?.stopNllMean.toFixed(4)} → {m4RowEp4?.stopNllMean.toFixed(4)}) khi train loss giảm về {m4RowEp4?.trainLossMean.toFixed(4)} → <code>final_epochs = 2</code> chặn overfitting mà không chạm Dev.
+          <p style={{ margin: "6px 0 0", fontSize: 13.8, color: "var(--ink-600)", lineHeight: 1.44 }}>
+            Inner stop NLL (10% tách từ train-fold) chạm đáy tại <strong>Epoch 2 ({m4RowEp2?.stopNllMean.toFixed(4).replace(".", ",")})</strong> rồi tăng ở Ep 3–4 ({m4RowEp3?.stopNllMean.toFixed(4).replace(".", ",")} → {m4RowEp4?.stopNllMean.toFixed(4).replace(".", ",")}) khi train loss giảm về {m4RowEp4?.trainLossMean.toFixed(4).replace(".", ",")}. Ep 5 chỉ còn 2/9 lượt sống sót sau <code>patience = 2</code> nên loại khỏi đường TB để tránh thiên lệch sống sót → khóa <code>final_epochs = 2</code>.
           </p>
         </div>
         <div className="card" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <LearningCurveChart
             points={lc.M5_cv3_row}
-            title="M5 (ContextTrust), cv3_row (TB 9 lượt)"
+            title="M5 (ContextTrust), cv3_row (Ep 1–4, đủ 9/9 lượt)"
             bestEpoch={EV.reviewguard.architectureParams.M5FinalEpochs}
           />
-          <p style={{ margin: "6px 0 0", fontSize: 14, color: "var(--ink-600)" }}>
-            M5 đạt đáy inner stop NLL tại <strong>Epoch 2 ({m5RowEp2?.stopNllMean.toFixed(4)})</strong> rồi tăng ở Epoch 3–4 (tương tự M4 trên <code>gcv3_product</code>: đáy Epoch 2 ở <strong>{m4GrpEp2?.stopNllMean.toFixed(4)}</strong>) → cả M4 và M5 cùng khóa <code>final_epochs = 2</code>.
+          <p style={{ margin: "6px 0 0", fontSize: 13.8, color: "var(--ink-600)", lineHeight: 1.44 }}>
+            M5 đạt đáy inner stop NLL tại <strong>Epoch 2 ({m5RowEp2?.stopNllMean.toFixed(4).replace(".", ",")})</strong> rồi tăng đều sang Ep 3–4 (tương tự M4 trên <code>gcv3_product</code>: đáy Ep 2 ở <strong>{m4GrpEp2?.stopNllMean.toFixed(4).replace(".", ",")}</strong>). Ep 5 chỉ còn 3/9 lượt trước dừng sớm nên loại khỏi đường TB tránh survivorship bias → cùng khóa <code>final_epochs = 2</code>.
           </p>
         </div>
       </div>

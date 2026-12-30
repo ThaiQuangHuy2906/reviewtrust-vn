@@ -30,7 +30,7 @@ export function AppendixI() {
       lower: b.m5MinusM4Row.ciLower,
       upper: b.m5MinusM4Row.ciUpper,
       color: "#2563eb",
-      tag: `p = ${b.m5MinusM4Row.pValue.toFixed(3)}`,
+      tag: `p = ${b.m5MinusM4Row.pValue.toFixed(3).replace(".", ",")}`,
     },
     {
       label: "M5 − M4 (gcv3_product)",
@@ -39,7 +39,7 @@ export function AppendixI() {
       lower: b.m5MinusM4Group.ciLower,
       upper: b.m5MinusM4Group.ciUpper,
       color: "#dc264f",
-      tag: `p = ${b.m5MinusM4Group.pValue.toFixed(3)} (n.s.)`,
+      tag: `p = ${b.m5MinusM4Group.pValue.toFixed(3).replace(".", ",")} (n.s.)`,
     },
     {
       label: "M5 − M5_shuffled (row)",
@@ -48,7 +48,7 @@ export function AppendixI() {
       lower: b.m5MinusShuffled.ciLower,
       upper: b.m5MinusShuffled.ciUpper,
       color: "#7c3aed",
-      tag: `p = ${b.m5MinusShuffled.pValue.toFixed(3)}`,
+      tag: `p = ${b.m5MinusShuffled.pValue.toFixed(3).replace(".", ",")}`,
     },
     {
       label: "ΔRow − ΔGroup (M5−M4)",
@@ -57,7 +57,7 @@ export function AppendixI() {
       lower: b.rowMinusGroup.ciLower,
       upper: b.rowMinusGroup.ciUpper,
       color: "#ea580c",
-      tag: `p = ${b.rowMinusGroup.pValue.toFixed(3)} (CI chứa 0)`,
+      tag: `p = ${b.rowMinusGroup.pValue.toFixed(3).replace(".", ",")} (CI chứa 0)`,
     },
   ];
 
@@ -65,7 +65,7 @@ export function AppendixI() {
     <div className="grid-12" style={{ flex: 1, alignItems: "stretch" }}>
       <div className="col-7 card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12 }}>
         <div>
-          <span className="pill pill-violet" style={{ marginBottom: 8 }}>KẾT QUẢ BOOTSTRAP KHÔNG THIÊN LỆCH (SEED &#123;13, 2026&#125;, B = 2.000)</span>
+          <span className="pill pill-violet" style={{ marginBottom: 8 }}>BOOTSTRAP GỘP XÁC SUẤT 2 SEED &#123;13, 2026&#125; (B = 2.000) vs TRUNG BÌNH ĐIỂM 3 SEED</span>
           <ForestPlot items={forestItems} minX={-0.02} maxX={0.03} ticks={[-0.02, -0.01, 0, 0.01, 0.02, 0.03]} />
         </div>
         <table className="vt-table" style={{ fontSize: 15 }}>
@@ -80,14 +80,14 @@ export function AppendixI() {
           <tbody>
             <tr className="row-highlight">
               <td><strong>M4 (review-only)</strong></td>
-              <td className="num">{fmtPct(rq1.m4Cv3RowMean)} ± {(rq1.m4Cv3RowSd * 100).toFixed(2)}</td>
-              <td className="num">{fmtPct(rq1.m4Gcv3ProductMean)} ± {(rq1.m4Gcv3ProductSd * 100).toFixed(2)}</td>
+              <td className="num">{fmtPct(rq1.m4Cv3RowMean)} ± {(rq1.m4Cv3RowSd * 100).toFixed(2).replace(".", ",")}</td>
+              <td className="num">{fmtPct(rq1.m4Gcv3ProductMean)} ± {(rq1.m4Gcv3ProductSd * 100).toFixed(2).replace(".", ",")}</td>
               <td className="num">{fmtPp(rq1.m4Gcv3ProductMean - rq1.m4Cv3RowMean)}</td>
             </tr>
             <tr>
               <td><strong>M5 (ContextTrust)</strong></td>
-              <td className="num">{fmtPct(rq1.m5Cv3RowMean)} ± {(rq1.m5Cv3RowSd * 100).toFixed(2)}</td>
-              <td className="num">{fmtPct(rq1.m5Gcv3ProductMean)} ± {(rq1.m5Gcv3ProductSd * 100).toFixed(2)}</td>
+              <td className="num">{fmtPct(rq1.m5Cv3RowMean)} ± {(rq1.m5Cv3RowSd * 100).toFixed(2).replace(".", ",")}</td>
+              <td className="num">{fmtPct(rq1.m5Gcv3ProductMean)} ± {(rq1.m5Gcv3ProductSd * 100).toFixed(2).replace(".", ",")}</td>
               <td className="num" style={{ color: "var(--rose-700)", fontWeight: 800 }}>
                 {fmtPp(rq1.m5Gcv3ProductMean - rq1.m5Cv3RowMean)}
               </td>
@@ -107,7 +107,8 @@ export function AppendixI() {
           <div className="card-title" style={{ color: "var(--rose-700)" }}>Đánh giá đối chứng mô tả xáo &amp; Quy tắc D-116</div>
           <ul className="clean-list" style={{ gap: 8 }}>
             <li style={{ fontSize: 15 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Bắt buộc tính lại <code>copy_containment</code> khi xáo mô tả (ML_SPEC §7.6):</strong> nếu giữ nguyên scalar copy thật khi xáo mô tả sẽ gây rò rỉ gián tiếp từ mô tả thật.</span></li>
-            <li style={{ fontSize: 15 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Kết quả quy tắc promote M5:</strong> <code>cv3_row</code> chỉ +{ (rq1.promotionCvInputs.cv3_row.macro_f1_gain * 100).toFixed(2) } pp (&lt; 1,0 pp); <code>gcv3_product</code> tụt {fmtPp(rq1.promotionCvInputs.gcv3_product.macro_f1_gain)} và SPAM-2 tụt {fmtPp(rq1.promotionCvInputs.gcv3_product.spam2_f1_change)} (vượt ngưỡng −3,0 pp) → <strong>không promote M5</strong>.</span></li>
+            <li style={{ fontSize: 15 }}><span className="list-dot" style={{ background: "var(--rose-600)" }} /><span><strong>Kết quả quy tắc promote M5 (trung bình điểm 3 seed):</strong> <code>cv3_row</code> chỉ +{(rq1.promotionCvInputs.cv3_row.macro_f1_gain * 100).toFixed(2).replace(".", ",")} pp (&lt; 1,00 pp); <code>gcv3_product</code> tụt {fmtPp(rq1.promotionCvInputs.gcv3_product.macro_f1_gain)} và SPAM-2 tụt {fmtPp(rq1.promotionCvInputs.gcv3_product.spam2_f1_change)} (vượt biên −3,00 pp) → <strong>chốt M4 trước Test (D-116)</strong>.</span></li>
+            <li style={{ fontSize: 15 }}><span className="list-dot" style={{ background: "var(--blue-600)" }} /><span><strong>Phân biệt hai thống kê:</strong> bảng dưới là trung bình điểm 3 seed &#123;13, 42, 2026&#125; dùng cho cổng D-116; forest plot trên là bootstrap gộp xác suất trung bình 2 seed không thiên lệch &#123;13, 2026&#125; (loại seed 42 đã dùng chọn LR).</span></li>
           </ul>
         </div>
       </div>
@@ -126,9 +127,9 @@ export function AppendixJ() {
     <div className="grid-12" style={{ flex: 1, alignItems: "stretch" }}>
       <div className="col-6 card" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div>
-          <span className="pill pill-blue" style={{ marginBottom: 10 }}>CLUSTER BOOTSTRAP THEO NHÓM SẢN PHẨM (ML_SPEC §12.1)</span>
+          <span className="pill pill-blue" style={{ marginBottom: 10 }}>CLUSTER BOOTSTRAP THEO NHÓM SẢN PHẨM (src/reviewtrust/evaluation/bootstrap.py)</span>
           <div className="formula-box" style={{ marginBottom: 12, padding: "12px 16px" }}>
-            <MathTex display tex={"\\begin{aligned}\\Delta^{(b)} &= M_A\\!\\left(\\mathcal{G}^{(b)}\\right) - M_B\\!\\left(\\mathcal{G}^{(b)}\\right) \\\\[6pt] p_{\\text{2-sided}} &= \\frac{2\\,\\min\\!\\left(\\#\\{\\Delta^{(b)} \\le 0\\},\\;\\#\\{\\Delta^{(b)} \\ge 0\\}\\right) + 1}{B + 1}\\end{aligned}"} />
+            <MathTex display tex={"\\begin{aligned}\\Delta^{(b)} &= M_A\\!\\left(\\mathcal{G}^{(b)}\\right) - M_B\\!\\left(\\mathcal{G}^{(b)}\\right) \\\\[6pt] p_{\\text{2-sided}} &= \\min\\!\\left(1,\\; \\frac{2}{B}\\,\\#\\!\\left\\{\\Delta^{(b)} \\text{ ngược dấu } \\hat{\\Delta}\\right\\}\\right)\\end{aligned}"} />
           </div>
           <ul className="clean-list" style={{ gap: 10 }}>
             <li style={{ fontSize: 15.5 }}><span className="list-dot" /><span><strong>Đơn vị lấy mẫu lại là cụm sản phẩm</strong> (<strong className="mono">{fmtInt(c1.clusters)}</strong> cụm trên Test, <code>B = {fmtInt(c1.replicates)}</code>, seed 2026) thay vì dòng độc lập, tránh đánh giá quá lạc quan do tương quan nội bộ trong cùng một sản phẩm.</span></li>
@@ -160,16 +161,16 @@ export function AppendixJ() {
                 <td><strong>C1: M4 − M2w</strong></td>
                 <td className="num" style={{ color: "var(--emerald-700)", fontWeight: 800 }}>{fmtPp(c1.estimate)}</td>
                 <td className="num">[{fmtPp(c1.ciLower, 2).replace(" pp", "")}; {fmtPp(c1.ciUpper, 2).replace(" pp", "")}]</td>
-                <td className="num">{c1.pValue.toFixed(4)}</td>
-                <td className="num"><strong>{c1.pHolm.toFixed(4)}</strong></td>
+                <td className="num">{c1.pValue.toFixed(4).replace(".", ",")}</td>
+                <td className="num"><strong>{c1.pHolm.toFixed(4).replace(".", ",")}</strong></td>
                 <td><span className="pill pill-emerald" style={{ fontSize: 12 }}>Có ý nghĩa</span></td>
               </tr>
               <tr>
                 <td><strong>C2: M5 − M4</strong></td>
                 <td className="num" style={{ color: "var(--rose-700)", fontWeight: 800 }}>{fmtPp(c2.estimate)}</td>
-                <td className="num">[{fmtPp(c2.ciLower, 2).replace(" pp", "")}; {fmtPp(c2.ciUpper, 2).replace(" pp", "")}]</td>
-                <td className="num">{c2.pValue.toFixed(4)}</td>
-                <td className="num"><strong>{c2.pHolm.toFixed(4)}</strong></td>
+                <td className="num">[{fmtPp(c2.ciLower, 2).replace(" pp", "")}; {fmtPp(c2.ciUpper, 3).replace(" pp", "")}]</td>
+                <td className="num">{c2.pValue.toFixed(4).replace(".", ",")}</td>
+                <td className="num"><strong>{c2.pHolm.toFixed(4).replace(".", ",")}</strong></td>
                 <td><span className="pill pill-rose" style={{ fontSize: 12 }}>Không ý nghĩa</span></td>
               </tr>
             </tbody>
@@ -178,10 +179,10 @@ export function AppendixJ() {
 
         <div className="card-subtle" style={{ padding: 14, background: "var(--rose-bg)", borderColor: "var(--rose-border)" }}>
           <div className="card-title" style={{ color: "var(--rose-700)", fontSize: 16 }}>
-            Điểm tinh tế giảng viên hay hỏi ở C2: vì sao CI nằm âm nhưng <code>p_holm = 0,0500</code>?
+            Điểm tinh tế ở C2: vì sao 95% CI là [−3,51; −0,003] pp nhưng <code>p_holm = 0,0500</code>?
           </div>
-          <p className="card-text" style={{ fontSize: 15 }}>
-            Trên 2.000 mẫu bootstrap, ước lượng C2 là <strong>−1,60 pp</strong> (âm, ngược hẳn chiều giả thuyết rằng ngữ cảnh cải thiện M4) với <code>p_raw = 0,0500</code> đúng ranh giới quy tắc nghiêm ngặt <code>p &lt; 0,05</code>. Dù nhìn theo hướng nào (bác bỏ nghiêm ngặt hay biên), dữ liệu Test <strong>hoàn toàn không hỗ trợ</strong> kết luận M5 tốt hơn M4.
+          <p className="card-text" style={{ fontSize: 14.8 }}>
+            Trong <code>bootstrap.py</code> (không cộng làm mịn +1/(B+1)), trên B = 2.000 lượt có đúng 50 lượt <MathTex tex="\Delta^{(b)} \ge 0" /> nên <code>p_raw = 2 × 50 / 2.000 = 0,0500</code> (và <code>p_holm = 0,0500</code>), không thỏa quy tắc nghiêm ngặt <code>p_holm &lt; 0,05</code>. Cận trên <code>−0,003 pp</code> (−0,0027 pp) xuất phát từ nội suy tuyến tính <code>np.quantile(..., 0,975)</code> giữa phần tử thứ 1.950 (âm) và 1.951 (≥ 0). Dù nhìn theo biên nào, Test hoàn toàn không hỗ trợ kết luận M5 tốt hơn M4.
           </p>
         </div>
       </div>
@@ -330,18 +331,43 @@ export function AppendixL() {
         </table>
       </div>
 
-      <div className="col-5" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-        <div className="card card-accent-blue">
-          <div className="card-title">Bản chất dịch chuyển miền của I2</div>
-          <p className="card-text" style={{ fontSize: 15.5 }}>
-            I2 được huấn luyện trên UIT-ViSD4SA (thuần smartphone) rồi áp sang VietTrust-Eval (hàng TMĐT đa danh mục). Kết quả là <strong>Precision giữ tốt</strong> (<strong className="mono">{fmtPct(shift.uitPrecision)} → {fmtPct(shift.evalPrimaryPrecision)}</strong>), trong khi <strong>Recall tụt mạnh</strong> (<strong className="mono">{fmtPct(shift.uitRecall)} → {fmtPct(shift.evalPrimaryRecall)}</strong>, −24,97 pp) vì từ vựng mô tả chất lượng/tính năng ở các ngành hàng ngoài điện thoại khác biệt.
+      <div className="col-5" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div className="card card-accent-blue" style={{ padding: "14px 18px" }}>
+          <div className="card-title" style={{ fontSize: 16 }}>So sánh 4 mô hình ReviewInsight (Pair Micro-F1, 30 cặp)</div>
+          <table className="vt-table" style={{ fontSize: 13.8, marginTop: 6 }}>
+            <thead>
+              <tr>
+                <th>Mô hình</th>
+                <th className="num">UIT Test (2.225)</th>
+                <th className="num">Eval Primary (214)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(["I2", "I1", "I0", "IB"] as const).map((id) => {
+                const u = EV.reviewinsight.uitTest.find((x) => x.model === id);
+                const e = EV.reviewinsight.evalPrimaryGoldNoSpam.find((x) => x.model === id);
+                return (
+                  <tr key={id} className={id === "I2" ? "row-highlight" : ""}>
+                    <td><strong>{id}</strong> {id === "I2" ? "(PhoBERT Sigmoid/BCE)" : id === "I1" ? "(TF-IDF)" : id === "I0" ? "(Từ điển)" : "(Majority)"}</td>
+                    <td className="num">{u ? fmtPct(u.pairMicroF1) : "-"}</td>
+                    <td className="num"><strong>{e ? fmtPct(e.pairMicroF1) : "-"}</strong></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className="card card-accent-amber" style={{ padding: "14px 18px" }}>
+          <div className="card-title" style={{ fontSize: 16 }}>Bản chất dịch chuyển miền của I2</div>
+          <p className="card-text" style={{ fontSize: 14.5 }}>
+            I2 huấn luyện trên UIT-ViSD4SA (điện thoại, đa nhãn 30 Sigmoid + BCEWithLogitsLoss, τ = 0,50) rồi áp sang VietTrust-Eval (đa loại sản phẩm trong danh mục <em>Điện Thoai - Máy Tính</em>). <strong>Precision giảm vừa phải</strong> (<strong className="mono">{fmtPct(shift.uitPrecision)} → {fmtPct(shift.evalPrimaryPrecision)}</strong>, −8,34 pp), còn <strong>Recall sụt mạnh</strong> (<strong className="mono">{fmtPct(shift.uitRecall)} → {fmtPct(shift.evalPrimaryRecall)}</strong>, −24,97 pp).
           </p>
         </div>
-        <div className="card card-accent-violet" style={{ flex: 1 }}>
-          <div className="card-title">Cơ chế chọn mệnh đề bằng chứng &amp; Baseline I0</div>
-          <ul className="clean-list" style={{ gap: 8 }}>
-            <li style={{ fontSize: 15 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Chọn mệnh đề bằng chứng (D-113):</strong> tách câu theo dấu câu/liên từ đối lập, chấm điểm từng mệnh đề bằng <strong>raw logit</strong> của cặp nhãn dương và chọn mệnh đề cao nhất → độ trúng mệnh đề trên Eval Primary đạt <strong>90,43%</strong> (312/345; 95,9% ở câu 2–3 mệnh đề, 87,2% ở câu ≥ 4 mệnh đề).</span></li>
-            <li style={{ fontSize: 15 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Baseline từ điển I0 (D-49):</strong> kiểm tra phủ định cửa sổ 3 từ (<em>không, chưa, chẳng</em>) dùng <code>configs/insight/lexicon_v1.yaml</code> khóa trước G2a (không bao giờ sửa từ Eval).</span></li>
+        <div className="card card-accent-violet" style={{ flex: 1, padding: "14px 18px" }}>
+          <div className="card-title" style={{ fontSize: 16 }}>Chọn mệnh đề bằng chứng &amp; Baseline I0</div>
+          <ul className="clean-list" style={{ gap: 6 }}>
+            <li style={{ fontSize: 14.2 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Chọn mệnh đề (D-113):</strong> chấm raw logit từng mệnh đề con → trúng <strong>95,50%</strong> trên UIT Test (5.013/5.249) và <strong>90,43%</strong> trên Eval Primary (312/345).</span></li>
+            <li style={{ fontSize: 14.2 }}><span className="list-dot" style={{ background: "var(--violet-600)" }} /><span><strong>Baseline I0 (D-49):</strong> kiểm tra phủ định cửa sổ 3 từ dùng <code>lexicon_v1.yaml</code> khóa trước G2a (không sửa từ Eval).</span></li>
           </ul>
         </div>
       </div>
@@ -439,7 +465,7 @@ export function AppendixM() {
         <div className="card-subtle" style={{ padding: 14 }}>
           <div className="card-title" style={{ fontSize: 16 }}>Vì sao giữ MatchGate ở chế độ <code>display_only</code> (ML_SPEC §17.7)?</div>
           <p className="card-text" style={{ fontSize: 14.5 }}>
-            Cổng chính sách N19 trước G2a trên <strong>{mg.devPolicy.products} sản phẩm Dev</strong> giữ lại ({mg.devPolicy.items} mục) yêu cầu đồng thời <strong>FRR ≤ 5%</strong>, <strong>≥ 10 cặp swap</strong> và <strong>Swap Recall ≥ 30%</strong> để bật <code>active</code>. Thực đo Dev: Swap Recall đạt <strong>{fmtPct(mg.devPolicy.swapRecall)}</strong> ({mg.devPolicy.swapGoldMismatchDetected}/{mg.devPolicy.swapGoldMismatch}, <strong>đạt</strong> ≥ 30%), nhưng tỷ lệ báo nhầm gold-MATCH là <strong>FRR = {fmtPct(mg.devPolicy.falseRejection)}</strong> ({mg.devPolicy.goldMatchRejected}/{mg.devPolicy.goldMatch}, <strong>vượt</strong> ≤ 5%) nên khóa <code>display_only</code> (D-113). Tách biệt với cổng Dev, đánh giá độc lập <strong>Test E09</strong> đạt nhận diện loại SP <strong>{fmtPct(mg.targetTypesTest30.accuracy)}</strong> (22/30 SP), Swap Precision <strong>{fmtPct(mg.swap.precision)}</strong>, Swap Recall <strong>{fmtPct(mg.swap.recall)}</strong> và Natural FRR <strong>{fmtPct(mg.natural.false_rejection)}</strong>.
+            Cổng chính sách N19 trước G2a trên <strong>{mg.devPolicy.products} sản phẩm Dev</strong> giữ lại ({mg.devPolicy.items} mục) yêu cầu đồng thời <strong>FRR ≤ 5%</strong>, <strong>≥ 10 cặp swap</strong> và <strong>Swap Recall ≥ 30%</strong> để bật <code>active</code>. Thực đo Dev: Swap Recall đạt <strong>{fmtPct(mg.devPolicy.swapRecall)}</strong> ({mg.devPolicy.swapGoldMismatchDetected}/{mg.devPolicy.swapGoldMismatch}, <strong>đạt</strong> ≥ 30%), nhưng tỷ lệ báo nhầm gold-MATCH là <strong>FRR = {fmtPct(mg.devPolicy.falseRejection)}</strong> ({mg.devPolicy.goldMatchRejected}/{mg.devPolicy.goldMatch}, <strong>vượt</strong> ≤ 5%) nên khóa <code>display_only</code> (<strong>D-114</strong>). Tách biệt với cổng Dev, đánh giá độc lập <strong>Test E09</strong> đạt nhận diện loại SP <strong>{fmtPct(mg.targetTypesTest30.accuracy)}</strong> (22/30 SP), Swap Precision <strong>{fmtPct(mg.swap.precision)}</strong>, Swap Recall <strong>{fmtPct(mg.swap.recall)}</strong> và Natural FRR <strong>{fmtPct(mg.natural.false_rejection)}</strong>; mức giảm −7,04 pp sai SP là thử nghiệm giả định active (<code>P1+R</code>).
           </p>
         </div>
       </div>
@@ -454,52 +480,81 @@ export function AppendixN() {
   const e2e = EV.endToEnd;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1 }}>
-      <div className="card">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <span className="pill pill-blue">BẢNG ĐẦY ĐỦ CÁC CHÍNH SÁCH ĐẦU CUỐI (30 SẢN PHẨM TEST, m_min = 2, GUARD = M4 gcv3 OOF)</span>
-        </div>
-        <table className="vt-table" style={{ fontSize: 15 }}>
-          <thead>
-            <tr>
-              <th>Chính sách (Chuẩn tham chiếu C* spam)</th>
-              <th className="num">Nhiễm spam</th>
-              <th className="num">Hỗ trợ bằng chứng</th>
-              <th className="num">Claim Precision</th>
-              <th className="num">Claim Recall</th>
-              <th className="num">Claim F1</th>
-              <th className="num">Abstention</th>
-            </tr>
-          </thead>
-          <tbody>
-            {e2e.spamReference.map((p) => (
-              <tr key={p.policy} className={p.policy === "P1" ? "row-highlight" : ""}>
-                <td><strong>{p.policy}</strong>: {p.labelVi}</td>
-                <td className="num" style={{ color: p.contamination > 0.1 ? "var(--rose-700)" : "var(--emerald-700)", fontWeight: 800 }}>
-                  {fmtPct(p.contamination)}
-                </td>
-                <td className="num">{fmtPct(p.evidenceSupport)}</td>
-                <td className="num">{fmtPct(p.precision)}</td>
-                <td className="num">{fmtPct(p.recall)}</td>
-                <td className="num"><strong>{fmtPct(p.f1)}</strong></td>
-                <td className="num">{fmtPct(p.abstention)}</td>
+    <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
+      <div className="grid-12" style={{ gap: 14, alignItems: "stretch" }}>
+        <div className="col-7 card" style={{ padding: "16px 20px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span className="pill pill-blue">CHUẨN 1: C* SPAM (85 NHẬN ĐỊNH, 30 SP TEST, m_min = 2)</span>
+          </div>
+          <table className="vt-table" style={{ fontSize: 14 }}>
+            <thead>
+              <tr>
+                <th>Chính sách (C* spam)</th>
+                <th className="num">Nhiễm spam</th>
+                <th className="num">Precision</th>
+                <th className="num">Recall</th>
+                <th className="num">Claim F1</th>
+                <th className="num">Abst.</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {e2e.spamReference.map((p) => (
+                <tr key={p.policy} className={p.policy === "P1" ? "row-highlight" : ""}>
+                  <td><strong>{p.policy}</strong>: {p.labelVi}</td>
+                  <td className="num" style={{ color: p.contamination > 0.1 ? "var(--rose-700)" : "var(--emerald-700)", fontWeight: 800 }}>
+                    {fmtPct(p.contamination)}
+                  </td>
+                  <td className="num">{fmtPct(p.precision)}</td>
+                  <td className="num">{fmtPct(p.recall)}</td>
+                  <td className="num"><strong>{fmtPct(p.f1)}</strong></td>
+                  <td className="num">{fmtPct(p.abstention)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="col-5 card card-accent-violet" style={{ padding: "16px 20px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 10 }}>
+          <div>
+            <span className="pill pill-violet" style={{ marginBottom: 8 }}>CHUẨN 2: C*_rel MATCH (91 NHẬN ĐỊNH)</span>
+            <table className="vt-table" style={{ fontSize: 14 }}>
+              <thead>
+                <tr>
+                  <th>Chính sách</th>
+                  <th className="num">Precision</th>
+                  <th className="num">Recall</th>
+                  <th className="num">Claim F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                {e2e.matchReference.map((p) => (
+                  <tr key={p.policy} className={p.policy === "P1" ? "row-highlight" : ""}>
+                    <td><strong>{p.policy}</strong> ({p.displayed} hiển thị)</td>
+                    <td className="num">{fmtPct(p.precision)}</td>
+                    <td className="num">{fmtPct(p.recall)}</td>
+                    <td className="num"><strong>{fmtPct(p.f1)}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="card-subtle" style={{ padding: 10, fontSize: 13.8, color: "var(--ink-700)" }}>
+            <strong>Phân biệt 2 chuẩn (F06):</strong> Recall giữ nguyên 75,29% chỉ đúng trên chuẩn <code>C* spam</code> (85 nhận định); trên chuẩn <code>C*_rel match</code> (91 nhận định), Recall P1 giảm nhẹ −1,10 pp (74,73% → 73,63%) trong khi Precision tăng lên 88,16% và F1 tăng lên 80,24%.
+          </div>
+        </div>
       </div>
 
       <div className="grid-2" style={{ flex: 1 }}>
-        <div className="card card-accent-amber">
-          <div className="card-title" style={{ color: "var(--amber-700)" }}>Phân biệt quan trọng: Aggregate Δ vs Paired Δ (29 SP)</div>
-          <p className="card-text" style={{ fontSize: 15.5 }}>
-            Nhìn bảng tổng hợp, Precision tăng từ 80,00% (P0) → 84,21% (P1), tức hiệu hai ước lượng điểm tổng hợp là <strong>+4,21 pp</strong>. Tuy nhiên, khi ghép cặp theo từng sản phẩm (29/30 SP có ít nhất 1 nhận định ở cả hai chính sách), chênh lệch ghép cặp là <strong>+{ (e2e.pairedSpam["P1-P0"].precision.estimate * 100).toFixed(2) } pp</strong> [0,00; +5,82]. Hai con số khác mẫu số không được đánh tráo.
+        <div className="card card-accent-amber" style={{ padding: "16px 20px" }}>
+          <div className="card-title" style={{ color: "var(--amber-700)", fontSize: 16 }}>Phân biệt quan trọng: Aggregate Δ vs Paired Δ (29 SP)</div>
+          <p className="card-text" style={{ fontSize: 14.8 }}>
+            Trên chuẩn <code>C* spam</code>, Precision gộp 30 SP tăng từ 80,00% (P0) → 84,21% (P1), tức hiệu tổng hợp <strong>+4,21 pp</strong> (P1 có 1/30 SP bỏ trống). Khi ghép cặp theo từng sản phẩm (29/30 SP có ít nhất 1 nhận định ở cả hai chính sách), chênh lệch ghép cặp là <strong>+{(e2e.pairedSpam["P1-P0"].precision.estimate * 100).toFixed(2).replace(".", ",")} pp</strong> [0,00; +5,82]. Giao thức C4 chỉ báo 95% CI mô tả, không chạy p-value.
           </p>
         </div>
-        <div className="card card-accent-emerald">
-          <div className="card-title">Tại sao P_rand vẫn có Precision cao nhưng Recall sụp −10,12 pp?</div>
-          <p className="card-text" style={{ fontSize: 15.5 }}>
-            Bỏ ngẫu nhiên 24,5% review làm giảm mạnh số nhận định đạt ngưỡng <code>m_min = 2</code> (từ 76 xuống 66,55 nhận định), khiến Recall tụt sâu (75,29% → <strong>65,18%</strong>) trong khi tỷ lệ nhiễm spam vẫn cao gấp 2,3× P1 (<strong>10,46% vs 4,59%</strong>). So với Oracle P* (F1 80,25%), chênh lệch P* − P1 là +0,75 pp với 95% CI [−1,73; +3,77] chứa 0 (C4 không kiểm định giả thuyết và CI chứa 0 không chứng minh tương đương trên 30 SP); kiểm toán lỗi E06 trực tiếp chỉ ra 9/12 nhận định sai và 19/21 nhận định bị sót gắn với thành phần nhận diện khía cạnh I2.
+        <div className="card card-accent-emerald" style={{ padding: "16px 20px" }}>
+          <div className="card-title" style={{ fontSize: 16 }}>Tại sao P_rand sụp Recall −10,12 pp và Oracle P* chỉ đạt F1 80,25%?</div>
+          <p className="card-text" style={{ fontSize: 14.8 }}>
+            Bỏ ngẫu nhiên 24,5% review làm giảm mạnh số nhận định đạt ngưỡng <code>m_min = 2</code> (76 → 66,55), kéo Recall sụt sâu (75,29% → <strong>65,18%</strong>) trong khi nhiễm spam vẫn gấp 2,3× P1 (<strong>10,46% vs 4,59%</strong>). Oracle P* chỉ tăng nhẹ F1 (+0,75 pp, CI [−1,73; +3,77] chứa 0) vì nút thắt chính nằm ở ReviewInsight I2 (28/33 lỗi đơn độc theo E06).
           </p>
         </div>
       </div>
@@ -571,19 +626,52 @@ export function AppendixO() {
         </table>
       </div>
 
-      <div className="grid-2" style={{ flex: 1 }}>
-        <div className="card card-accent-blue">
-          <div className="card-title">Lát cắt theo sàn TMĐT (E06): vì sao M5 tụt mạnh trên Tiki?</div>
-          <p className="card-text" style={{ fontSize: 15.5 }}>
+      <div className="grid-3" style={{ flex: 1, gap: 14 }}>
+        <div className="card card-accent-violet" style={{ padding: "14px 18px" }}>
+          <div className="card-title" style={{ fontSize: 15.5, color: "var(--violet-700)" }}>Phân rã 33 lỗi đầu cuối E06 (F05)</div>
+          <table className="vt-table" style={{ fontSize: 13.5, marginTop: 6 }}>
+            <thead>
+              <tr>
+                <th>Nhóm nguyên nhân</th>
+                <th className="num">Sai (12)</th>
+                <th className="num">Sót (21)</th>
+                <th className="num">Tổng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="row-highlight">
+                <td><strong>Chỉ I2</strong></td>
+                <td className="num">9</td>
+                <td className="num">19</td>
+                <td className="num"><strong>28 (84,8%)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Phối hợp I2+M4</strong></td>
+                <td className="num">1 (U10)</td>
+                <td className="num">2 (both)</td>
+                <td className="num"><strong>3 (9,1%)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Chỉ M4</strong></td>
+                <td className="num">2 (U02,U09)</td>
+                <td className="num">0</td>
+                <td className="num"><strong>2 (6,1%)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="card card-accent-blue" style={{ padding: "14px 18px" }}>
+          <div className="card-title" style={{ fontSize: 15.5 }}>Lát cắt sàn TMĐT (E06)</div>
+          <p className="card-text" style={{ fontSize: 14.5 }}>
             • <strong>Shopee (n={fmtInt(e06.platformTestMacroF1.shopee.n)}):</strong> M4 <strong>{fmtPct(e06.platformTestMacroF1.shopee.M4)}</strong> vs M5 {fmtPct(e06.platformTestMacroF1.shopee.M5)} (−1,28 pp).<br />
             • <strong>Tiki (n={fmtInt(e06.platformTestMacroF1.tiki.n)}):</strong> M4 <strong>{fmtPct(e06.platformTestMacroF1.tiki.M4)}</strong> vs M5 <strong style={{ color: "var(--rose-700)" }}>{fmtPct(e06.platformTestMacroF1.tiki.M5)} (−7,94 pp)</strong>.<br />
-            Mô tả sản phẩm trên Tiki thường rất dài và mang mẫu thông số kỹ thuật chuẩn hóa, khiến bộ mã hóa mô tả đóng băng sinh nhiễu trên lớp hiếm SPAM-1 (Tiki chỉ có 0,26% SPAM-1).
+            Mô tả Tiki thường dài và theo khuôn thông số, đi kèm SPAM-1 rất hiếm (0,26% trên Train Tiki).
           </p>
         </div>
-        <div className="card card-accent-amber">
-          <div className="card-title">Giải phẫu cú rơi trên VietTrust-Live 2026 (E06)</div>
-          <p className="card-text" style={{ fontSize: 15.5 }}>
-            Trên Live v1 (178 review mới, 49 lỗi), <strong>35/49 lỗi</strong> là review thật bị gắn nhầm <code>SPAM-3</code>. Phân tách theo độ dài làm rõ nguyên nhân: nhóm review siêu ngắn <strong>≤ 5 từ ({e06.anchorAndLiveInsight.liveShortLe5Rows} dòng)</strong> chỉ đạt Accuracy <strong>{fmtPct(e06.anchorAndLiveInsight.liveShortLe5Acc)}</strong>, trong khi review trung bình <strong>6–20 từ ({e06.anchorAndLiveInsight.liveMid6To20Rows} dòng)</strong> vẫn đạt <strong>{fmtPct(e06.anchorAndLiveInsight.liveMid6To20Acc)}</strong>.
+        <div className="card card-accent-amber" style={{ padding: "14px 18px" }}>
+          <div className="card-title" style={{ fontSize: 15.5 }}>Chẩn đoán mô tả Live 2026 (E06)</div>
+          <p className="card-text" style={{ fontSize: 14.5 }}>
+            Trên Live v1 (178 dòng, 49 lỗi), <strong>35/49 lỗi</strong> là NO-SPAM bị xếp <code>SPAM-3</code>. Phân tách mô tả theo độ dài: câu siêu ngắn <strong>≤ 5 từ ({e06.anchorAndLiveInsight.liveShortLe5Rows} dòng)</strong> đạt Accuracy <strong>{fmtPct(e06.anchorAndLiveInsight.liveShortLe5Acc)}</strong>, trong khi <strong>6–20 từ ({e06.anchorAndLiveInsight.liveMid6To20Rows} dòng)</strong> đạt <strong>{fmtPct(e06.anchorAndLiveInsight.liveMid6To20Acc)}</strong> (mối liên hệ mô tả, không kết luận nhân quả đơn lẻ).
           </p>
         </div>
       </div>
@@ -667,8 +755,8 @@ export function AppendixP() {
           </table>
         </div>
 
-        <div className="card-subtle" style={{ padding: 12, fontSize: 14 }}>
-          <strong>Phạm vi đo ({R3.tag}, 5 phút, {sp.concurrentUsers} người dùng đồng thời):</strong> {sp.totalRequests} yêu cầu → <strong className="mono">{sp.http200}</strong> HTTP 200, <strong className="mono">{sp.http429}</strong> HTTP 429 (rate-limit), <strong className="mono">{sp.http5xx}</strong> lỗi 5xx/timeout tại <span className="mono" style={{ fontSize: 12.5 }}>{R3.publicUrl}</span>; xác minh công khai 6/6 trang Web App v2 và đính chính D-131.
+        <div className="card-subtle" style={{ padding: 12, fontSize: 13.8, lineHeight: 1.44 }}>
+          <strong>Phạm vi &amp; diễn giải đúng R05 ({R3.tag}, 5 phút, {sp.concurrentUsers} user đồng thời):</strong> {sp.totalRequests} yêu cầu → <strong className="mono">{sp.http200}</strong> HTTP 200 thành công, <strong className="mono">{sp.http429}</strong> HTTP 429 (chủ động từ chối do rate-limit chống quá tải, không gọi là “100% thành công”), <strong className="mono">{sp.http5xx}</strong> lỗi 5xx/timeout; chỉ chứng minh tải nhẹ 2 user trong 5 phút, chưa đo tải lớn sản xuất.
         </div>
       </div>
     </div>

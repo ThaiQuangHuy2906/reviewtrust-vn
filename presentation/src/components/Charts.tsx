@@ -551,30 +551,36 @@ export function LearningCurveChart({
   width = 620,
   height = 272,
 }: {
-  points: readonly { epoch: number; trainLossMean: number; stopNllMean: number }[];
+  points: readonly { epoch: number; runs?: number; trainLossMean: number; stopNllMean: number }[];
   title: string;
   bestEpoch?: number;
   width?: number;
   height?: number;
 }) {
+  // Filter to balanced common epochs (all runs present, e.g., n = 9 for Ep 1-4)
+  // to avoid survivorship bias when early stopping (patience = 2) halts most folds at Ep 4.
+  const maxRuns = Math.max(...points.map((p) => p.runs ?? 0));
+  const balancedPoints = maxRuns > 0 ? points.filter((p) => (p.runs ?? maxRuns) === maxRuns) : points;
+  const plotPoints = balancedPoints.length >= 2 ? balancedPoints : points;
+
   const padL = 58;
   const padR = 24;
   const padT = 34;
   const padB = 40;
   const pw = width - padL - padR;
   const ph = height - padT - padB;
-  const maxEp = Math.max(...points.map((p) => p.epoch), 4);
+  const maxEp = Math.max(...plotPoints.map((p) => p.epoch), 4);
   const minY = 0.1;
   const maxY = 0.7;
   const sx = (ep: number) => padL + ((ep - 1) / Math.max(1, maxEp - 1)) * pw;
   const sy = (v: number) => padT + (1 - (v - minY) / (maxY - minY)) * ph;
 
-  const trainPath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.epoch)} ${sy(p.trainLossMean)}`).join(" ");
-  const valPath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.epoch)} ${sy(p.stopNllMean)}`).join(" ");
+  const trainPath = plotPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.epoch)} ${sy(p.trainLossMean)}`).join(" ");
+  const valPath = plotPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.epoch)} ${sy(p.stopNllMean)}`).join(" ");
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{ display: "block" }} role="img" aria-label={title}>
-      <text x={padL} y={20} fontFamily="var(--font-display)" fontSize="16" fontWeight="700" fill="#0c172a">
+      <text x={padL} y={20} fontFamily="var(--font-display)" fontSize="15.5" fontWeight="700" fill="#0c172a">
         {title}
       </text>
       {[0.1, 0.25, 0.4, 0.55, 0.7].map((t) => (
@@ -587,11 +593,11 @@ export function LearningCurveChart({
       ))}
       <line x1={sx(bestEpoch)} x2={sx(bestEpoch)} y1={padT} y2={height - padB} stroke="#0a8465" strokeWidth="2.2" strokeDasharray="5 4" />
       <text x={sx(bestEpoch) + 8} y={padT + 18} fontSize="14.5" fontWeight="700" fill="#046c50">
-        Dừng tối ưu: epoch {bestEpoch}
+        Dừng tối ưu: Ep {bestEpoch}
       </text>
       <path d={trainPath} fill="none" stroke="#1b4fd8" strokeWidth="3.5" />
       <path d={valPath} fill="none" stroke="#d91c48" strokeWidth="3.5" />
-      {points.map((p) => (
+      {plotPoints.map((p) => (
         <g key={p.epoch}>
           <circle cx={sx(p.epoch)} cy={sy(p.trainLossMean)} r="5.5" fill="#1b4fd8" stroke="#fff" strokeWidth="1.8" />
           <circle cx={sx(p.epoch)} cy={sy(p.stopNllMean)} r="5.5" fill="#d91c48" stroke="#fff" strokeWidth="1.8" />
@@ -600,12 +606,12 @@ export function LearningCurveChart({
           </text>
         </g>
       ))}
-      <g transform={`translate(${width - 242}, ${padT + 4})`}>
-        <rect width="218" height="56" rx="10" fill="rgba(255,255,255,0.95)" stroke="#d7e1ee" />
-        <line x1="14" x2="36" y1="20" y2="20" stroke="#1b4fd8" strokeWidth="3.5" />
-        <text x="46" y="25" fontSize="14.5" fontWeight="600" fill="#1540b8">Train loss (TB fold)</text>
-        <line x1="14" x2="36" y1="42" y2="42" stroke="#d91c48" strokeWidth="3.5" />
-        <text x="46" y="47" fontSize="14.5" fontWeight="600" fill="#b3123a">Validation NLL (10%)</text>
+      <g transform={`translate(${width - 216}, ${padT + 4})`}>
+        <rect width="194" height="56" rx="10" fill="rgba(255,255,255,0.95)" stroke="#d7e1ee" />
+        <line x1="12" x2="32" y1="20" y2="20" stroke="#1b4fd8" strokeWidth="3.5" />
+        <text x="40" y="25" fontSize="14" fontWeight="600" fill="#1540b8">Train loss ({maxRuns || 9} lượt)</text>
+        <line x1="12" x2="32" y1="42" y2="42" stroke="#d91c48" strokeWidth="3.5" />
+        <text x="40" y="47" fontSize="14" fontWeight="600" fill="#b3123a">Val NLL (10%)</text>
       </g>
     </svg>
   );

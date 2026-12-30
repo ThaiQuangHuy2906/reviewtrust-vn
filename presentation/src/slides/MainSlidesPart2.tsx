@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ConfusionHeatmap, DeltaDotPlot, ForestPlot } from "../components/Charts";
+import { ConfusionHeatmap, DeltaDotPlot, ForestPlot, LearningCurveChart } from "../components/Charts";
 import { MathTex } from "../components/MathTex";
 import { VIETTRUST_EVIDENCE as EV } from "../data/evidence.generated";
 import { LABELS, projectLightV2, routeReviewV1, softmaxWithTemp } from "../lib/math";
@@ -77,10 +77,10 @@ export function Slide07ModelSelection({ step }: { step: number }) {
       highlight: false,
     },
     {
-      name: "LightGBM (12 đặc trưng thủ công)",
+      name: "LightGBM (12 đặc trưng phong cách)",
       code: "M3",
       val: m3Cv5?.macroF1 ?? 0,
-      meta: `Độ dài, emoji, copy (TB fold ${fmtVi(m3Cv5?.foldMean ?? 0)})`,
+      meta: `Độ dài, emoji, dấu câu, lặp ký tự (TB fold ${fmtVi(m3Cv5?.foldMean ?? 0)})`,
       color: "#a3b1c4",
       highlight: false,
     },
@@ -187,70 +187,46 @@ export function Slide07ModelSelection({ step }: { step: number }) {
           </p>
         </div>
 
-        {/* Right: Soft Insight Panel with Visual Vietnamese Word Segmentation Demo */}
-        <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "flex-start", gap: 24, padding: "28px 32px" }}>
+        {/* Right: Learning Curve (How the Model Learns & Stops Overfitting) + Compact RDRSegmenter Strip */}
+        <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "space-between", gap: 14, padding: "20px 24px" }}>
           <div>
-            <p className="editorial-kicker editorial-kicker--emerald">VÌ SAO PHOBERT-BASE THẮNG?</p>
-            <h2 className="editorial-heading" style={{ fontSize: 30, marginTop: 8 }}>
-              Tách từ ghép tiếng Việt giữ trọn cụm nghĩa
+            <p className="editorial-kicker editorial-kicker--emerald">QUÁ TRÌNH HỌC &amp; NGĂN OVERFITTING (M4)</p>
+            <h2 className="editorial-heading" style={{ fontSize: 25, marginTop: 4 }}>
+              Validation NLL chạm đáy ở epoch 2 → khóa final_epochs = 2
             </h2>
           </div>
 
-          {/* Concrete Visual Comparison: Raw vs RDRSegmenter */}
-          <div style={{ background: "#ffffff", borderRadius: 14, border: "1px solid var(--slate-border)", padding: "16px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
-            <div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--ink-500)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
-                Âm tiết rời (chưa tách từ)
-              </div>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                {["Shop", "giao", "hàng", "nhanh,", "màn", "hình", "đẹp"].map((t) => (
-                  <span key={t} style={{ padding: "4px 9px", borderRadius: 6, background: "var(--slate-soft)", color: "var(--ink-700)", fontSize: 15, fontWeight: 500 }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
+          <div style={{ background: "#ffffff", borderRadius: 14, border: "1px solid var(--slate-border)", padding: "10px 12px" }}>
+            <LearningCurveChart
+              points={EV.reviewguard.learningCurves.M4_cv3_row}
+              title="Đường cong học M4 trên cv3_row (Ep 1–4, đủ 9/9 lượt)"
+              bestEpoch={EV.reviewguard.architectureParams.M4FinalEpochs}
+              height={244}
+            />
+          </div>
+
+          {/* Compact RDRSegmenter visual cue explaining why PhoBERT leads */}
+          <div style={{ background: "#ffffff", borderRadius: 12, border: "1px solid var(--blue-border)", padding: "10px 14px", display: "flex", flexDirection: "column", gap: 7 }}>
+            <div style={{ fontSize: 12, fontWeight: 800, color: "var(--blue-700)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+              Lợi thế ngôn ngữ của PhoBERT-base: Tách từ ghép RDRSegmenter
             </div>
-            <div style={{ height: 1, background: "var(--slate-line)" }} />
-            <div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--blue-700)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
-                Sau RDRSegmenter (PhoBERT-base)
-              </div>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                {[
-                  { t: "Shop", hi: false },
-                  { t: "giao_hàng", hi: true },
-                  { t: "nhanh", hi: false },
-                  { t: "màn_hình", hi: true },
-                  { t: "đẹp", hi: false },
-                ].map((x) => (
-                  <span
-                    key={x.t}
-                    className={x.hi ? "mono" : ""}
-                    style={{
-                      padding: "4px 10px",
-                      borderRadius: 6,
-                      background: x.hi ? "var(--blue-bg)" : "var(--slate-soft)",
-                      border: x.hi ? "1px solid var(--blue-border)" : "1px solid transparent",
-                      color: x.hi ? "var(--blue-700)" : "var(--ink-700)",
-                      fontSize: 15,
-                      fontWeight: x.hi ? 700 : 500,
-                    }}
-                  >
-                    {x.t}
-                  </span>
-                ))}
-              </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", fontSize: 14.5 }}>
+              <span style={{ color: "var(--ink-600)", fontWeight: 600 }}>“giao hàng nhanh, màn hình đẹp” →</span>
+              <span className="mono" style={{ padding: "2px 8px", borderRadius: 6, background: "var(--blue-bg)", border: "1px solid var(--blue-border)", color: "var(--blue-700)", fontWeight: 700 }}>giao_hàng</span>
+              <span style={{ color: "var(--ink-700)" }}>nhanh ,</span>
+              <span className="mono" style={{ padding: "2px 8px", borderRadius: 6, background: "var(--blue-bg)", border: "1px solid var(--blue-border)", color: "var(--blue-700)", fontWeight: 700 }}>màn_hình</span>
+              <span style={{ color: "var(--ink-700)" }}>đẹp</span>
             </div>
           </div>
 
-          <ul className="clean-list clean-list--compact" style={{ gap: 16, marginTop: "auto" }}>
-            <li>
-              <span className="list-dot" style={{ background: "var(--blue-brand)" }} />
-              <span><strong>Dẫn đầu cùng giao thức cv3_row:</strong> đạt <strong>{fmtVi(m4Val)}</strong>, vượt BamiBERT (+{fmtPp(m4Val - m4bVal)} pp), SVM cân bằng M2w (+{fmtPp(m4Val - m2w3Val)} pp) và ViSoBERT (+{fmtPp(m4Val - m4vVal)} pp).</span>
-            </li>
-            <li>
+          <ul className="clean-list clean-list--compact" style={{ gap: 10 }}>
+            <li style={{ fontSize: 15.5 }}>
               <span className="list-dot" style={{ background: "var(--emerald-600)" }} />
-              <span><strong>Gọn nhẹ và mở:</strong> giấy phép MIT, chạy ổn định trên 2 vCPU, không gửi bình luận ra API bên thứ ba.</span>
+              <span><strong>Tối ưu hóa:</strong> AdamW (<code>lr = 2e-5</code>, warmup 10%, batch 16), dừng sớm trên 10% tập nội bộ (<code>patience = 2</code>; 2/9 lượt chạy tới Ep 5 không gộp vào TB để tránh thiên lệch sống sót) → refit 2 epoch.</span>
+            </li>
+            <li style={{ fontSize: 15.5 }}>
+              <span className="list-dot" style={{ background: "var(--blue-brand)" }} />
+              <span><strong>Vượt BamiBERT (+{fmtPp(m4Val - m4bVal)} pp) &amp; M2w (+{fmtPp(m4Val - m2w3Val)} pp):</strong> giấy phép MIT, chạy ổn định trên 2 vCPU offline.</span>
             </li>
           </ul>
         </div>
@@ -340,7 +316,7 @@ export function Slide07ModelSelection({ step }: { step: number }) {
           <ul className="clean-list" style={{ gap: 16 }}>
             <li style={{ fontSize: 19 }}>
               <span className="list-dot" style={{ background: "var(--amber-600)" }} />
-              <span><strong>L1 (trọng số cân bằng):</strong> giảm <strong>−0,82 pp</strong> vì đẩy nhiều đánh giá thật sang SPAM-1, làm tụt Precision và tăng NLL (0,299 → 0,333).</span>
+              <span><strong>L1 (trọng số cân bằng):</strong> giảm <strong>−0,82 pp</strong> vì đẩy nhiều đánh giá bình thường (NO-SPAM) sang SPAM-1, làm tụt Precision và tăng NLL (0,299 → 0,333).</span>
             </li>
             <li style={{ fontSize: 19 }}>
               <span className="list-dot" style={{ background: "var(--violet-600)" }} />
@@ -768,7 +744,7 @@ export function Slide08NeuralArchitecture({ step }: { step: number }) {
 
         <div style={{ fontSize: 14.5, color: "var(--ink-700)", paddingTop: 6, borderTop: "1px solid var(--slate-line)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
           <span>
-            <strong style={{ color: "var(--violet-700)" }}>Vì sao chỉ đóng băng bộ mã hóa mô tả?</strong> Cache trước {dc.uniqueDescriptions.toLocaleString("vi-VN")} mô tả ({dc.totalWindows.toLocaleString("vi-VN")} cửa sổ) giữ ngân sách GPU 8 GiB ngang M4; tầng chiếu mô tả 768→256, chú ý và đầu hợp nhất vẫn được huấn luyện trọn vẹn.
+            <strong style={{ color: "var(--violet-700)" }}>Động cơ thử nghiệm RQ1:</strong> M5 thêm +469k tham số huấn luyện và cache đóng băng {dc.uniqueDescriptions.toLocaleString("vi-VN")} mô tả ({dc.totalWindows.toLocaleString("vi-VN")} cửa sổ) giữ vừa GPU 8 GiB; độ phức tạp này có giúp tổng quát hóa sang sản phẩm mới không được kiểm chứng tại Slide 11.
           </span>
           <span className="mono" style={{ fontSize: 13.5, fontWeight: 700, color: "var(--emerald-700)", whiteSpace: "nowrap" }}>
             M4: 135,20M (triển khai) | M5: 135,67M (RQ1)
@@ -789,7 +765,7 @@ export function Slide08NeuralArchitecture({ step }: { step: number }) {
         </div>
         <div className="formula-box" style={{ padding: "10px 16px", fontSize: 16.5, display: "flex", flexDirection: "column", gap: 3, justifyContent: "center" }}>
           <div style={{ fontFamily: "var(--font-display)", fontSize: 12, fontWeight: 700, color: "var(--emerald-700)", textTransform: "uppercase", letterSpacing: "0.07em" }}>
-            Hợp nhất 6 khối (D ∈ ℝ^(K×256), r ∈ ℝ^256)
+            Hợp nhất 6 khối (<span style={{ textTransform: "none" }}>D ∈ ℝ^(K×256), r ∈ ℝ^256</span>)
           </div>
           <MathTex
             display
@@ -812,8 +788,8 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
 
   const scenarios = [
     {
-      title: "Kịch bản 1: Nhận xét sản phẩm thật",
-      short: "Nhận xét thật",
+      title: "Kịch bản 1: Nhận xét về sản phẩm",
+      short: "Nhận xét sản phẩm",
       raw: "Pin dùng cả ngày ổn, màn hình sáng đẹp nhưng loa ngoài hơi nhỏ.",
       cues: [
         { label: "Pin dùng cả ngày ổn", tone: "emerald" as const },
@@ -1018,10 +994,10 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
 
           <div className={connClass(1)} style={{ display: "grid", placeItems: "center", fontSize: 22, fontWeight: 800, color: "var(--blue-500)" }} aria-hidden="true">→</div>
 
-          {/* Stage 2: Segmented Tokens + Token Budget Meter */}
+          {/* Stage 2: Segmented Word Units (RDRSegmenter) + BPE Token Budget Note */}
           <div className={stageClass(2)} style={{ padding: "16px 15px", borderRadius: 15, background: "var(--slate-bg)", border: "1.5px solid var(--slate-border)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <span className="mono" style={{ fontSize: 12.5, fontWeight: 800, color: "var(--blue-700)" }}>2. TÁCH TỪ PHOBERT</span>
+              <span className="mono" style={{ fontSize: 12.5, fontWeight: 800, color: "var(--blue-700)" }}>2. TÁCH TỪ RDRSegmenter</span>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                 {sc.tokens.map((tok, i) => {
                   const compound = tok.includes("_");
@@ -1059,14 +1035,14 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
 
             <div style={{ padding: "10px 12px", borderRadius: 10, background: "#ffffff", border: "1px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 13 }}>
-                <span style={{ fontWeight: 700, color: "var(--ink-700)" }}>Độ dài chuỗi</span>
-                <span className="mono" style={{ fontWeight: 800, color: "var(--blue-700)" }}>{sc.tokens.length} / 256 token</span>
+                <span style={{ fontWeight: 700, color: "var(--ink-700)" }}>Đơn vị từ minh họa</span>
+                <span className="mono" style={{ fontWeight: 800, color: "var(--blue-700)" }}>{sc.tokens.length} đơn vị từ</span>
               </div>
               <div style={{ height: 8, borderRadius: 99, background: "#e2e8f0", overflow: "hidden" }}>
                 <div style={{ width: `${(sc.tokens.length / 256) * 100}%`, height: "100%", borderRadius: 99, background: "var(--blue-brand)" }} />
               </div>
               <div style={{ fontSize: 12.5, color: "var(--ink-600)", lineHeight: 1.35 }}>
-                Nằm gọn trong giới hạn nội dung L = 254 (+ &lt;s&gt;, &lt;/s&gt;); cắt nguyên đơn vị từ.
+                Tách từ trước bước subword BPE của PhoBERT (giới hạn L = 254 BPE + &lt;s&gt;, &lt;/s&gt; = 256).
               </div>
             </div>
           </div>
@@ -1269,7 +1245,7 @@ export function Slide09WorkedExampleGuard({ step, staticMode = false }: { step: 
         {staticMode && (
           <div style={{ padding: "11px 16px", borderRadius: 12, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", fontSize: 14.5, color: "var(--ink-800)", lineHeight: 1.45 }}>
             <strong>Hai nhánh minh họa khác (T = 1,212):</strong><br />
-            • Nhận xét thật → p_NO {fmtVi(staticSc0Cal.probs[0])} (<code>product</code>)<br />
+            • Nhận xét sản phẩm → p_NO {fmtVi(staticSc0Cal.probs[0])} (<code>product</code>)<br />
             • Khen giao hàng → p_S2 {fmtVi(staticSc1Cal.probs[2])} (<code>service</code>, tách riêng)
           </div>
         )}
@@ -1347,16 +1323,16 @@ export function Slide10GuardTestResults({ step }: { step: number }) {
             })}
           </div>
 
-          <div style={{ marginTop: "auto", fontSize: 16.5, color: "var(--ink-600)", paddingTop: 12, borderTop: "1px solid var(--slate-line)" }}>
-            Độ ổn định qua 3 hạt giống (13, 42, 2026):{" "}
-            <strong className="num-tabular" style={{ color: "var(--blue-700)" }}>M4: 77,07% ± 0,36%</strong>{" "}
-            so với <span className="num-tabular">M5: 75,68% ± 1,25%</span> (M4 ổn định gấp 3,5 lần).
+          <div style={{ marginTop: "auto", fontSize: 15.5, color: "var(--ink-600)", paddingTop: 12, borderTop: "1px solid var(--slate-line)", lineHeight: 1.45 }}>
+            <strong>Trung bình 3 hạt giống &#123;13, 42, 2026&#125;:</strong>{" "}
+            <strong className="num-tabular" style={{ color: "var(--blue-700)" }}>M4 77,07% ± 0,36%</strong>{" "}
+            vs <span className="num-tabular">M5 75,68% ± 1,25%</span>. Lưu ý 99,3% dòng Test trùng sản phẩm Train (đánh giá <em>held-out reviews</em>, chưa phải SP mới).
           </div>
         </div>
 
-        {/* Right: Generously Scaled Bootstrap Forest Plot + Protocol Integrity */}
+        {/* Right: Generously Scaled Bootstrap Forest Plot + Exact CI Strip + Protocol Integrity */}
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 22 }}>
-          <div className="stage-canvas" style={{ padding: "26px 28px", flex: 1, justifyContent: "flex-start", gap: 24, background: "#ffffff" }}>
+          <div className="stage-canvas" style={{ padding: "26px 28px", flex: 1, justifyContent: "space-between", gap: 18, background: "#ffffff" }}>
             <div>
               <p className="editorial-kicker editorial-kicker--emerald">KIỂM ĐỊNH BOOTSTRAP CỤM SẢN PHẨM (2.000 LƯỢT, HOLM)</p>
               <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 8 }}>
@@ -1364,38 +1340,49 @@ export function Slide10GuardTestResults({ step }: { step: number }) {
               </h2>
             </div>
 
-            <ForestPlot
-              items={[
-                {
-                  label: "M4 vs Cổ điển tốt nhất",
-                  sublabel: "PhoBERT − SVM cân bằng M2w",
-                  estimate: c1.estimate,
-                  lower: c1.ciLower,
-                  upper: c1.ciUpper,
-                  color: "#0a8465",
-                  tag: "p = 0,0020 (có ý nghĩa)",
-                },
-                {
-                  label: "Ngữ cảnh vs Chỉ đọc",
-                  sublabel: "M5 − M4 (kiểm chứng RQ1)",
-                  estimate: c2.estimate,
-                  lower: c2.ciLower,
-                  upper: c2.ciUpper,
-                  color: "#d91c48",
-                  tag: "p = 0,0500 (CI sát 0)",
-                },
-              ]}
-              minX={-0.05}
-              maxX={0.095}
-              ticks={[-0.04, 0, 0.04, 0.08]}
-              width={920}
-              rowHeight={116}
-              leftPad={305}
-              rightPad={265}
-              showGuide
-            />
+            <div style={{ display: "flex", flexDirection: "column", gap: 14, justifyContent: "center", flex: 1 }}>
+              <ForestPlot
+                items={[
+                  {
+                    label: "M4 vs Cổ điển tốt nhất",
+                    sublabel: "PhoBERT − SVM cân bằng M2w",
+                    estimate: c1.estimate,
+                    lower: c1.ciLower,
+                    upper: c1.ciUpper,
+                    color: "#0a8465",
+                    tag: "p = 0,0020 (có ý nghĩa)",
+                  },
+                  {
+                    label: "Ngữ cảnh vs Chỉ đọc",
+                    sublabel: "M5 − M4 (kiểm chứng RQ1)",
+                    estimate: c2.estimate,
+                    lower: c2.ciLower,
+                    upper: c2.ciUpper,
+                    color: "#d91c48",
+                    tag: "p = 0,0500 (CI sát 0)",
+                  },
+                ]}
+                minX={-0.05}
+                maxX={0.095}
+                ticks={[-0.04, 0, 0.04, 0.08]}
+                width={920}
+                rowHeight={116}
+                leftPad={305}
+                rightPad={265}
+                showGuide
+              />
 
-            <div style={{ marginTop: "auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <div style={{ padding: "10px 14px", borderRadius: 10, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", fontSize: 14.5, color: "var(--ink-700)" }}>
+                  <strong style={{ color: "var(--emerald-700)" }}>C1 (M4 − M2w):</strong> +5,15 pp, 95% CI [+2,22; +8,03], <code>p_holm = 0,0020</code>.
+                </div>
+                <div style={{ padding: "10px 14px", borderRadius: 10, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", fontSize: 14.5, color: "var(--ink-700)" }}>
+                  <strong style={{ color: "var(--rose-700)" }}>C2 (M5 − M4):</strong> −1,60 pp, 95% CI [−3,51; −0,003], <code>p_holm = 0,0500</code> (chưa đạt &lt; 0,05).
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
               <div style={{ padding: "12px 16px", borderRadius: 12, background: "var(--emerald-bg)", border: "1px solid var(--emerald-border)" }}>
                 <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--emerald-700)" }}>SO VỚI BÀI BÁO GỐC</div>
                 <div style={{ fontSize: 16.5, color: "var(--ink-800)", marginTop: 4 }}>M4 (<strong>77,18%</strong>) vượt tái lập công thức gốc R1 (67,84%) tới +9,34 pp.</div>
@@ -1437,23 +1424,27 @@ export function Slide10GuardTestResults({ step }: { step: number }) {
           <h2 className="editorial-heading" style={{ fontSize: 31, marginTop: 8 }}>SPAM-1 và SPAM-2 dễ lọt vào Bình thường</h2>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 15 }}>
           {perClass.map((c) => (
-            <div key={c.code} style={{ display: "grid", gridTemplateColumns: "196px 1fr 86px", gap: 14, alignItems: "center" }}>
+            <div key={c.code} style={{ display: "grid", gridTemplateColumns: "238px 1fr 80px", gap: 14, alignItems: "center" }}>
               <div>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: 18.5, fontWeight: 700, color: "var(--ink-950)" }}>{c.name}</div>
-                <div className="num-tabular" style={{ fontSize: 14, color: "var(--ink-500)" }}>Recall {fmtVi(c.recall, 1)} (n = {c.support.toLocaleString("vi-VN")})</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 700, color: "var(--ink-950)" }}>
+                  {c.name} <span className="num-tabular" style={{ fontSize: 13.5, fontWeight: 500, color: "var(--ink-500)" }}>(n={c.support.toLocaleString("vi-VN")})</span>
+                </div>
+                <div className="num-tabular" style={{ fontSize: 13.5, color: "var(--ink-600)", marginTop: 2 }}>
+                  P {fmtVi(c.precision, 1)} | R {fmtVi(c.recall, 1)}
+                </div>
               </div>
               <div style={{ height: 18, borderRadius: 99, background: "#e2e8f0", overflow: "hidden" }}>
                 <div className="bar-grow" style={{ width: `${c.f1 * 100}%`, height: "100%", borderRadius: 99, background: c.color }} />
               </div>
-              <div className="num-display" style={{ textAlign: "right", fontSize: 22, color: c.color }}>{fmtVi(c.f1, 1)}</div>
+              <div className="num-display" style={{ textAlign: "right", fontSize: 21.5, color: c.color }}>{fmtVi(c.f1, 1)}</div>
             </div>
           ))}
         </div>
 
-        <div className="callout-strip callout-strip--rose" style={{ fontSize: 18 }}>
-          <strong>Cặp lỗi lớn nhất (ô viền đỏ):</strong> 117 đánh giá giao hàng (SPAM-2) có kèm một cụm khen ngắn về sản phẩm bị xếp thành Bình thường (chiếm 32,8% tổng lỗi).
+        <div className="callout-strip callout-strip--rose" style={{ fontSize: 17, lineHeight: 1.46 }}>
+          <strong>Cặp lỗi lớn nhất (ô viền đỏ):</strong> 117/309 đánh giá SPAM-2 bị xếp thành NO-SPAM (chiếm 32,8% tổng lỗi); kiểm mẫu định tính 10 ca tự tin cao (E06) ghi nhận nhiều câu pha trộn khen shop với nhận xét ngắn về sản phẩm/giá.
         </div>
       </div>
     </div>
@@ -1471,14 +1462,14 @@ export function Slide11ContextFinding({ step }: { step: number }) {
   if (step === 0) {
     return (
       <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.18fr 0.82fr", gap: 36, height: "100%", alignItems: "stretch" }}>
-        {/* Left: Crystal-clear 4-Row Bootstrap Forest Plot with explicit reading guide (VT-02) */}
-        <div className="stage-canvas" style={{ padding: "24px 26px", justifyContent: "space-between", background: "#ffffff" }}>
-          <p className="editorial-kicker">BỐN SO SÁNH ĐỐI CHỨNG TRÊN TẬP HUẤN LUYỆN (CÙNG MẪU TRAIN, 2 HẠT GIỐNG &#123;13, 2026&#125;)</p>
+        {/* Left: Crystal-clear 4-Row Bootstrap Forest Plot distinguishing 2-seed pooled bootstrap vs 3-seed promotion */}
+        <div className="stage-canvas" style={{ padding: "22px 26px", justifyContent: "space-between", background: "#ffffff" }}>
+          <p className="editorial-kicker">BOOTSTRAP GỘP XÁC SUẤT 2 SEED KHÔNG THIÊN LỆCH &#123;13, 2026&#125; TRÊN TRAIN (B = 2.000)</p>
           <ForestPlot
             items={[
               {
-                label: "Chia theo dòng (SP đã thấy)",
-                sublabel: "M5 − M4 (trùng 99% sản phẩm)",
+                label: "Chia theo dòng (cv3_row)",
+                sublabel: "M5 − M4 (cùng SP ở cả hai phía)",
                 estimate: b.m5MinusM4Row.estimate,
                 lower: b.m5MinusM4Row.ciLower,
                 upper: b.m5MinusM4Row.ciUpper,
@@ -1486,7 +1477,7 @@ export function Slide11ContextFinding({ step }: { step: number }) {
                 tag: "p = 0,002 (nhỉnh nhẹ)",
               },
               {
-                label: "Chia nhóm SP (SP chưa thấy)",
+                label: "Chia nhóm SP (gcv3_product)",
                 sublabel: "M5 − M4 (1.637 nhóm độc lập)",
                 estimate: b.m5MinusM4Group.estimate,
                 lower: b.m5MinusM4Group.ciLower,
@@ -1522,8 +1513,9 @@ export function Slide11ContextFinding({ step }: { step: number }) {
             rightPad={255}
             showGuide
           />
-          <p className="editorial-sub" style={{ fontSize: 16.5, paddingTop: 10, borderTop: "1px solid var(--slate-line)" }}>
-            Trung bình 3 hạt giống: <strong>M4</strong> 73,81% → 73,53% (−0,28 pp); <strong>M5</strong> 74,19% → 72,59% (−1,60 pp).
+          <p className="editorial-sub" style={{ fontSize: 15.5, paddingTop: 10, borderTop: "1px solid var(--slate-line)", lineHeight: 1.44 }}>
+            <strong>Phân biệt với thống kê promotion 3 seed &#123;13, 42, 2026&#125; (trung bình điểm):</strong>{" "}
+            M4 73,81% → 73,53% (−0,28 pp); M5 74,19% → 72,59% (−1,59 pp); M5 − M4 = +0,38 pp (Row) / −0,93 pp (Group).
           </p>
         </div>
 
@@ -1571,45 +1563,125 @@ export function Slide11ContextFinding({ step }: { step: number }) {
     );
   }
 
-  // Step 1: Why Deploying M4 is the Scientifically & Practically Superior Decision
-  const rows = [
-    { metric: "Macro-F1 kiểm tra độc lập (3.963 mẫu)", m4: "77,18%", m5: "75,58%", win: "M4 (+1,60 pp)" },
-    { metric: "Độ ổn định qua 3 hạt giống (SD)", m4: "± 0,36%", m5: "± 1,25%", win: "M4 (ổn định 3,5×)" },
-    { metric: "Hiệu năng trên Tiki (mô tả thông số dài)", m4: "63,66%", m5: "55,72%", win: "M4 (+7,94 pp)" },
-    { metric: "Chi phí bộ nhớ và độ trễ máy chủ CPU", m4: "1 encoder, nhanh", m5: "2 encoder + cache", win: "M4 (nhẹ hơn)" },
+  // Step 1: Chronologically Exact Model Selection Decision (P0 F03: Pre-Test Gate D-116 vs Post-Hoc Test Confirmation)
+  const prom = rq1.promotionCvInputs;
+  const preTestRules = [
+    {
+      rule: "M5 − M4 trên cv3_row (TB 3 seed)",
+      actual: `+${(prom.cv3_row.macro_f1_gain * 100).toFixed(2).replace(".", ",")} pp`,
+      target: "≥ +1,00 pp",
+      pass: false,
+      verdict: "Không đạt",
+    },
+    {
+      rule: "M5 − M4 trên gcv3_product (1.637 nhóm)",
+      actual: `−${Math.abs(prom.gcv3_product.macro_f1_gain * 100).toFixed(2).replace(".", ",")} pp`,
+      target: "≥ +1,00 pp",
+      pass: false,
+      verdict: "Không đạt",
+    },
+    {
+      rule: "Thay đổi SPAM-2 trên gcv3_product",
+      actual: `−${Math.abs(prom.gcv3_product.spam2_f1_change * 100).toFixed(2).replace(".", ",")} pp`,
+      target: "≥ −3,00 pp",
+      pass: false,
+      verdict: "Vượt biên",
+    },
+    {
+      rule: "Ngân sách vận hành CPU (2 vCPU / 4 GiB)",
+      actual: "M4 + I2: 1 encoder guard",
+      target: "p95 ≤ 20s, RSS ≤ 3,6 GiB",
+      pass: true,
+      verdict: "Chốt M4",
+    },
+  ];
+
+  const postHocRows = [
+    { metric: "Test held-out Macro-F1 (seed 42, n=3.963)", m4: "77,18%", m5: "75,58%", note: "C2: −1,60 pp (p_holm = 0,0500, n.s.)" },
+    { metric: "Trung bình ± SD qua 3 seed Test {13, 42, 2026}", m4: "77,07% ± 0,36%", m5: "75,68% ± 1,25%", note: "Biến động SD của M5 lớn hơn" },
+    { metric: "Lát cắt sàn Tiki (n=1.777, mô tả thông số dài)", m4: "63,66%", m5: "55,72%", note: "M4 cao hơn +7,94 pp trên Tiki" },
   ];
 
   return (
-    <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 22 }}>
-      <div className="stage-canvas" style={{ flex: 1, justifyContent: "flex-start", padding: "32px 38px", gap: 26, background: "#ffffff" }}>
-        <div>
-          <p className="editorial-kicker editorial-kicker--emerald">VÌ SAO CHỌN MÔ HÌNH CHỈ ĐỌC ĐÁNH GIÁ (M4) ĐỂ TRIỂN KHAI?</p>
-          <h2 className="editorial-heading" style={{ fontSize: 33, marginTop: 8 }}>M4 vượt trội đồng đều ở cả bốn tiêu chí triển khai</h2>
-        </div>
-        <table className="vt-table">
-          <thead>
-            <tr>
-              <th>Tiêu chí đánh giá thực tế</th>
-              <th className="num">M4 (Chỉ đọc đánh giá)</th>
-              <th className="num">M5 (Kết hợp ngữ cảnh)</th>
-              <th>Ưu thế xác minh</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.metric}>
-                <td style={{ padding: "22px 14px", fontSize: 20 }}><strong>{r.metric}</strong></td>
-                <td className="num" style={{ padding: "22px 14px", fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--emerald-700)", fontSize: 23 }}>{r.m4}</td>
-                <td className="num" style={{ padding: "22px 14px", color: "var(--ink-600)", fontSize: 21 }}>{r.m5}</td>
-                <td style={{ padding: "22px 14px" }}><span className="pill pill-emerald">{r.win}</span></td>
+    <div className="reveal-block" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", gap: 18 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1.12fr 0.88fr", gap: 28, flex: 1, alignItems: "stretch" }}>
+        {/* Phase 1 (Left): Pre-Test Decision Basis (Gate G2 / D-116) */}
+        <div className="stage-canvas" style={{ padding: "24px 28px", justifyContent: "space-between", gap: 16, background: "#ffffff", borderTop: "5px solid var(--blue-brand)" }}>
+          <div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+              <p className="editorial-kicker">GIAI ĐOẠN 1 (TRƯỚC TEST): CĂN CỨ CHỐT M4</p>
+              <span className="pill pill-blue mono" style={{ fontSize: 13 }}>Gate G2 / D-116</span>
+            </div>
+            <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 6 }}>
+              M5 không vượt cả 3 điều kiện thăng hạng trên Train CV
+            </h2>
+            <p style={{ margin: "6px 0 0", fontSize: 15.5, color: "var(--ink-600)" }}>
+              Thống kê trung bình điểm 3 seed &#123;13, 42, 2026&#125; đăng ký trước (ML_SPEC §7.4) trước khi mở Dev và Test:
+            </p>
+          </div>
+
+          <table className="vt-table vt-table--compact">
+            <thead>
+              <tr>
+                <th>Tiêu chí đăng ký trước (D-116)</th>
+                <th className="num">Thực đo</th>
+                <th className="num">Ngưỡng</th>
+                <th>Kết quả</th>
               </tr>
+            </thead>
+            <tbody>
+              {preTestRules.map((r) => (
+                <tr key={r.rule} className={r.pass ? "row-highlight" : ""}>
+                  <td style={{ fontSize: 16 }}><strong>{r.rule}</strong></td>
+                  <td className="num mono" style={{ fontSize: 16, fontWeight: 800, color: r.pass ? "var(--emerald-700)" : "var(--rose-700)" }}>{r.actual}</td>
+                  <td className="num mono" style={{ fontSize: 15, color: "var(--ink-600)" }}>{r.target}</td>
+                  <td><span className={`pill ${r.pass ? "pill-emerald" : "pill-rose"}`} style={{ fontSize: 12.5 }}>{r.verdict}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div style={{ padding: "11px 16px", borderRadius: 12, background: "var(--emerald-bg)", border: "1.5px solid var(--emerald-border)", fontSize: 16, color: "var(--emerald-700)", fontWeight: 700 }}>
+            Kết luận trước design-freeze: Chọn M4 (chỉ đọc đánh giá) triển khai; giữ M5 làm đối chứng RQ1.
+          </div>
+        </div>
+
+        {/* Phase 2 (Right): Post-Hoc Test Confirmation (Explicitly NOT selection basis!) */}
+        <div className="stage-canvas stage-canvas--tinted" style={{ padding: "24px 26px", justifyContent: "space-between", gap: 16, borderTop: "5px solid var(--slate-500)" }}>
+          <div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+              <p className="editorial-kicker editorial-kicker--slate">GIAI ĐOẠN 2 (SAU KHÓA THIẾT KẾ)</p>
+              <span className="pill pill-amber" style={{ fontSize: 12.5 }}>Xác nhận hậu nghiệm</span>
+            </div>
+            <h2 className="editorial-heading" style={{ fontSize: 25, marginTop: 6 }}>
+              Kết quả Test held-out khớp với quyết định D-116
+            </h2>
+            <p style={{ margin: "6px 0 0", fontSize: 15, color: "var(--ink-600)" }}>
+              Các số liệu dưới đây <strong>không</strong> phải căn cứ chọn M4 (chỉ thu được sau khi niêm phong G2):
+            </p>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, justifyContent: "center" }}>
+            {postHocRows.map((r) => (
+              <div key={r.metric} style={{ padding: "14px 16px", borderRadius: 13, background: "#ffffff", border: "1px solid var(--slate-border)", display: "flex", flexDirection: "column", gap: 6 }}>
+                <div style={{ fontSize: 15.5, fontWeight: 700, color: "var(--ink-900)" }}>{r.metric}</div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+                  <span style={{ fontSize: 16.5, fontWeight: 800, color: "var(--emerald-700)" }}>M4: {r.m4}</span>
+                  <span style={{ fontSize: 15.5, fontWeight: 600, color: "var(--ink-600)" }}>vs M5: {r.m5}</span>
+                </div>
+                <div style={{ fontSize: 14, color: "var(--ink-600)" }}>{r.note}</div>
+              </div>
             ))}
-          </tbody>
-        </table>
+          </div>
+
+          <div style={{ fontSize: 14.5, color: "var(--ink-700)", borderTop: "1px solid var(--slate-line)", paddingTop: 10, lineHeight: 1.44 }}>
+            <strong>Giới hạn âm tính cần nêu:</strong> kết quả áp dụng cho M5 dùng bộ mã hóa mô tả đóng băng; biến thể mở khóa tinh chỉnh hai encoder (M5-ft) chưa chạy do giới hạn GPU 8 GiB.
+          </div>
+        </div>
       </div>
 
-      <div className="callout-strip callout-strip--emerald" style={{ fontSize: 20 }}>
-        <strong>Bài học khoa học:</strong> Tách chéo theo nhóm sản phẩm giúp tránh triển khai một mô hình phức tạp hơn nhưng kém ổn định hơn trên sản phẩm mới. M5 được giữ làm đối chứng khoa học cho RQ1.
+      <div className="callout-strip callout-strip--emerald" style={{ fontSize: 18 }}>
+        <strong>Bài học phương pháp luận:</strong> Khóa tiêu chí thăng hạng trước Test (D-116) và tách bạch Group CV với Row CV giúp tránh triển khai mô hình phức tạp hơn nhưng chưa chứng minh được lợi ích trên sản phẩm mới.
       </div>
     </div>
   );

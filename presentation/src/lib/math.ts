@@ -57,8 +57,11 @@ export function computeMetricsFromConfusion(matrix: readonly (readonly number[])
   return { total, correct, errors: total - correct, accuracy, macroF1, perClass };
 }
 
-export const fmtPct = (v: number, digits = 2) => `${(v * 100).toFixed(digits)}%`;
-export const fmtSignedPp = (v: number, digits = 2) =>
-  `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(digits)} pp`;
-export const fmtDec = (v: number, digits = 4) => v.toFixed(digits);
+export const fmtPct = (v: number, digits = 2) => `${(v * 100).toFixed(digits).replace(".", ",")}%`;
+export const fmtSignedPp = (v: number, digits = 2) => {
+  const scaled = Math.abs(v * 100);
+  if (scaled < 0.5 * 10 ** -digits) return `${(0).toFixed(digits).replace(".", ",")} pp`;
+  return `${v >= 0 ? "+" : "−"}${scaled.toFixed(digits).replace(".", ",")} pp`;
+};
+export const fmtDec = (v: number, digits = 4) => v.toFixed(digits).replace(".", ",");
 export const fmtInt = (v: number) => v.toLocaleString("vi-VN");

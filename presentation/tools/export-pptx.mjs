@@ -107,11 +107,14 @@ async function main() {
             ? `Phần ${spec.step + 1}/${slideMeta.stepLabels.length}: ${slideMeta.stepLabels[spec.step]}`
             : "Trang đơn";
         slide.addNotes(
-          `[Trang ${spec.pageLabel} (${partInfo}) | ${slideMeta.speaker}, ~${slideMeta.durationSec}s]\n`
-          + `${slideMeta.speakerNotes}\n\n`
+          `[Trang ${spec.pageLabel} (${partInfo}) | ${slideMeta.speaker}, ~${slideMeta.durationSec}s | ${slideMeta.section}]\n`
+          + `KỊCH BẢN NÓI (DELIVERY SCRIPT):\n${slideMeta.deliveryScript}\n\n`
+          + `CHUYỂN TIẾP: ${slideMeta.transitionCue}\n`
+          + `RÚT GỌN KHI CHẬM NHỊP: ${slideMeta.shortPathCue}\n\n`
+          + `TÀI LIỆU TRA CỨU (PRESENTER REFERENCE):\n${slideMeta.presenterReference}\n\n`
           + `Takeaway: ${slideMeta.takeaway}\n`
           + `Evidence: ${slideMeta.evidenceRef}\n`
-          + `(Bản nộp tĩnh đầy đủ nội dung không phụ thuộc animation; bản trình chiếu tương tác 16 slide nằm ở VietTrust-Presentation-Offline.html.)`,
+          + `(Bản nộp tĩnh raster 1920x1080 đầy đủ nội dung không phụ thuộc animation; bản trình chiếu tương tác 16 slide nằm ở VietTrust-Presentation-Offline.html.)`,
         );
       }
     }

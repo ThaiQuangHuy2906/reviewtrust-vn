@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { DEFENSE_QA, type DefenseQaItem } from "../data/defenseQa";
-import { RELEASE3_DEPLOYED as R3 } from "../data/release3";
+import { LIVE_DEMO_5MIN_STEPS, RELEASE3_DEPLOYED as R3 } from "../data/release3";
 import { APPENDICES, MAIN_SLIDES, type SlideMeta } from "../data/slidesMeta";
 import { MathTex } from "./MathTex";
 
@@ -114,12 +114,28 @@ export function SpeakerNotesDrawer({
         </button>
       </div>
       {slideMeta ? (
-        <>
-          <p style={{ margin: "0 0 8px", fontSize: 15.5, lineHeight: 1.55, color: "#f8fafc" }}>{slideMeta.speakerNotes}</p>
-          <div style={{ fontSize: 13.5, color: "#93c5fd" }}>
-            <strong>Key takeaway:</strong> {slideMeta.takeaway}
+        <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: 18, alignItems: "start" }}>
+          <div>
+            <div style={{ fontSize: 11.5, fontWeight: 800, color: "#60a5fa", textTransform: "uppercase", marginBottom: 4 }}>
+              Lớp A: Kịch bản nói ({slideMeta.speaker}, ~{slideMeta.durationSec}s)
+            </div>
+            <p style={{ margin: "0 0 6px", fontSize: 15, lineHeight: 1.52, color: "#f8fafc" }}>{slideMeta.deliveryScript}</p>
+            <div style={{ fontSize: 13, color: "#6ee7b7" }}>
+              <strong>Chuyển tiếp:</strong> {slideMeta.transitionCue}
+            </div>
           </div>
-        </>
+          <div style={{ borderLeft: "1px solid #334155", paddingLeft: 14 }}>
+            <div style={{ fontSize: 11.5, fontWeight: 800, color: "#cbd5e1", textTransform: "uppercase", marginBottom: 4 }}>
+              Lớp B: Tra cứu nhanh &amp; Rút gọn
+            </div>
+            <div style={{ fontSize: 12.8, lineHeight: 1.46, color: "#cbd5e1", whiteSpace: "pre-line", maxHeight: 118, overflowY: "auto" }}>
+              {slideMeta.presenterReference}
+            </div>
+            <div style={{ fontSize: 12.5, color: "#fde68a", marginTop: 6 }}>
+              <strong>Rút gọn:</strong> {slideMeta.shortPathCue}
+            </div>
+          </div>
+        </div>
       ) : (
         <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.55, color: "#f8fafc" }}>
           <strong>Phản biện trực tiếp câu hỏi:</strong> {appendixDefend?.defendsQuestion}
@@ -148,7 +164,7 @@ export function OverviewModal({
         <div className="modal-body" style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div>
             <div style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>
-              {MAIN_SLIDES.length} Slide chính (khoảng 14 phút thuyết trình + 5 phút Demo)
+              {MAIN_SLIDES.length} Slide chính (kế hoạch 13 phút 25 giây + 1 phút 35 giây dự phòng; Huy S01–S08, Minh S09–S16 + Demo 5 phút)
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: 10 }}>
               {MAIN_SLIDES.map((s) => (
@@ -242,6 +258,7 @@ export function DefenseNavigatorModal({
         item.question.toLowerCase().includes(q) ||
         item.shortAnswer.toLowerCase().includes(q) ||
         item.detailedAnswer.toLowerCase().includes(q) ||
+        item.evidence.toLowerCase().includes(q) ||
         item.keywords.some((k) => k.toLowerCase().includes(q))
       );
     });
@@ -292,17 +309,30 @@ export function DefenseNavigatorModal({
                       {item.question}
                     </h3>
                   </div>
-                  <button
-                    type="button"
-                    className="btn-chip btn-chip-violet"
-                    style={{ flexShrink: 0 }}
-                    onClick={() => {
-                      onJump(item.jumpId, item.jumpStep ?? 0);
-                      onClose();
-                    }}
-                  >
-                    Mở {item.jumpId.startsWith("a") ? `Phụ lục ${item.jumpId.slice(1)}` : `Slide ${item.jumpId.slice(1)}`} →
-                  </button>
+                  <div style={{ display: "flex", gap: 8, flexShrink: 0, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    <button
+                      type="button"
+                      className="btn-chip btn-chip-violet"
+                      onClick={() => {
+                        onJump(item.jumpId, item.jumpStep ?? 0);
+                        onClose();
+                      }}
+                    >
+                      Mở {item.jumpId.startsWith("a") ? `Phụ lục ${item.jumpId.slice(1)}` : `Slide ${item.jumpId.slice(1)}`} →
+                    </button>
+                    {item.appendixId && item.appendixId !== item.jumpId && (
+                      <button
+                        type="button"
+                        className="btn-chip"
+                        onClick={() => {
+                          onJump(item.appendixId!, 0);
+                          onClose();
+                        }}
+                      >
+                        Phụ lục {item.appendixId.slice(1)} →
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <p style={{ margin: "0 0 8px", fontSize: 15, fontWeight: 700, color: "var(--blue-700)", lineHeight: 1.45 }}>
                   Trả lời nhanh: {item.shortAnswer}
@@ -336,35 +366,35 @@ export function DefenseNavigatorModal({
 export function LiveDemoModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Kịch bản chuyển sang Live Demo">
+      <div className="modal-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Kịch bản Live Demo 5 phút (Nguyễn Văn Minh)">
         <div className="modal-header">
-          <h2><Play size={20} color="#0d8a6a" /> Chuyển sang trình diễn trực tiếp ứng dụng VietTrust (5 phút)</h2>
+          <h2><Play size={20} color="#0d8a6a" /> Kịch bản Live Demo 5 phút (Phụ trách toàn bộ: Nguyễn Văn Minh)</h2>
           <button type="button" className="btn-chip" onClick={onClose}><X size={16} /> Đóng (Esc)</button>
         </div>
-        <div className="modal-body" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div className="modal-body" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div className="grid-2" style={{ gap: 14 }}>
-            <div className="card card-accent-emerald">
-              <div className="card-title">1. Bản công khai Azure Container Apps ({R3.tag}, Ưu tiên khi thuyết trình)</div>
-              <p className="card-text" style={{ fontSize: 14.5, marginBottom: 12 }}>
-                Phiên bản chính thức đang chạy công khai với giao diện Web App v2 + đính chính D-131, <strong>Execution Trace</strong> (<code>?include_trace=1</code>) và bundle <code>{R3.bundleId}</code> (commit <code>{R3.shortCommit}</code>, <strong>M4 + I2</strong>, 2 vCPU / 4 GiB, Malaysia West, HTTPS-only, tắt import Tiki). Mở trước 30 giây nếu container đang nghỉ (<code>minReplicas = 0</code>).
+            <div className="card card-accent-emerald" style={{ padding: "14px 16px" }}>
+              <div className="card-title">1. Luồng chính: Azure Container Apps ({R3.tag})</div>
+              <p className="card-text" style={{ fontSize: 14, marginBottom: 10 }}>
+                Chạy công khai gói <strong>M4 + I2</strong> (<code>{R3.bundleId}</code>, 2 vCPU / 4 GiB, HTTPS-only, tắt import Tiki). Mở làm ấm trước 30 giây nếu container ngủ (<code>minReplicas = 0</code>).
               </p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <a className="btn-chip btn-chip-emerald" href={`${R3.publicUrl}/`} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
-                  <ExternalLink size={14} /> Mở Azure Demo công khai ({R3.tag})
+                  <ExternalLink size={14} /> Mở Azure Demo ({R3.tag})
                 </a>
                 <a className="btn-chip" href={`${R3.publicUrl}/explore.html`} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
-                  <ExternalLink size={14} /> Execution Trace &amp; Architecture
+                  <ExternalLink size={14} /> Execution Trace
                 </a>
               </div>
             </div>
-            <div className="card card-accent-blue">
-              <div className="card-title">2. Máy chủ cục bộ dự phòng offline (OPEN-WEB-APP.cmd, :8000)</div>
-              <p className="card-text" style={{ fontSize: 14.5, marginBottom: 12 }}>
-                Dự phòng khi mất mạng hoặc cần trình diễn nhập link Tiki từ IP Việt Nam: chạy cùng mã nguồn Web App v2 và gói <strong>M4 + I2</strong> cục bộ (<code>release-2-final-20261211</code>); ACR giữ <code>{R3.rollback.tag}</code> (<code>{R3.rollback.bundleId}</code>) làm rollback.
+            <div className="card card-accent-blue" style={{ padding: "14px 16px" }}>
+              <div className="card-title">2. Dự phòng (Fallback ghi rõ, không giả vờ là cloud live)</div>
+              <p className="card-text" style={{ fontSize: 14, marginBottom: 10 }}>
+                Nếu mạng phòng bảo vệ chập chờn: chuyển sang máy chủ cục bộ offline (<code>OPEN-WEB-APP.cmd</code>, <code>127.0.0.1:8000</code>) hoặc chế độ <strong>Bản ghi đã lưu</strong> trong <code>/explore.html</code> và công khai rõ với hội đồng.
               </p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <a className="btn-chip" href="http://127.0.0.1:8000/" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
-                  <ExternalLink size={14} /> Mở App Local (:8000)
+                  <ExternalLink size={14} /> Dự phòng Local (:8000)
                 </a>
                 <a className="btn-chip" href="http://127.0.0.1:8000/explore.html" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
                   <ExternalLink size={14} /> Explore Local (:8000)
@@ -373,13 +403,14 @@ export function LiveDemoModal({ onClose }: { onClose: () => void }) {
             </div>
           </div>
 
-          <div className="card">
-            <div className="card-title" style={{ marginBottom: 8 }}>Kịch bản 4 bước Demo trực tiếp (5 phút, chuẩn bị sẵn dữ liệu mẫu tự viết)</div>
-            <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8, fontSize: 15, color: "var(--ink-800)", lineHeight: 1.5 }}>
-              <li><strong>Trang Phân tích sản phẩm (<code>/</code>):</strong> bấm <em>“Thử 12 đánh giá mẫu”</em> → bấm <em>“Phân tích”</em> → chỉ ra tỷ lệ sạch/nhiễu, Điểm mạnh/yếu kèm câu bằng chứng gốc, phần Dịch vụ tách riêng và cảnh báo MatchGate tham khảo.</li>
-              <li><strong>Theo dõi xử lý (<code>/explore.html</code>):</strong> bấm <em>“Mở trong trình theo dõi chi tiết →”</em> → tua từng bước thực thi thật kèm thời gian đo thực tế, nhánh rẽ và kiến trúc 5 mức.</li>
-              <li><strong>Phân tích 1 đánh giá (<code>/review.html</code>):</strong> thử một đánh giá biên / chỉ khen giao hàng / không dấu → bấm <em>“Giải thích dự đoán”</em> theo từng từ và nhấn mạnh câu miễn trừ nhân quả.</li>
-              <li><strong>Dự phòng khi mất mạng:</strong> mở chế độ <strong>Bản ghi thực tế đã lưu</strong> ngay trong <code>/explore.html</code> hoặc quay về Slide 09 và Slide 14 trong bộ slide này.</li>
+          <div className="card" style={{ padding: "14px 18px" }}>
+            <div className="card-title" style={{ marginBottom: 8 }}>Lộ trình 5 phút chuẩn của Minh (dữ liệu mẫu đã xác minh trước trên M4 + I2)</div>
+            <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 7, fontSize: 14.5, color: "var(--ink-800)", lineHeight: 1.48 }}>
+              {LIVE_DEMO_5MIN_STEPS.map((st) => (
+                <li key={st.stepNumber}>
+                  <strong>{st.window} ({st.shortTitle}):</strong> {st.modalDetail}
+                </li>
+              ))}
             </ol>
           </div>
         </div>
@@ -459,7 +490,7 @@ export function ShortcutsModal({ onClose }: { onClose: () => void }) {
     ["1 … 9, Home, End", `Nhảy nhanh tới Slide 1–9, Slide đầu (01), Slide cuối (${MAIN_SLIDES.length})`],
     ["G", `Mở hộp thoại nhảy nhanh tới bất kỳ slide (1–${MAIN_SLIDES.length}) hoặc phụ lục (A–P)`],
     ["O", `Mở Tổng quan (${MAIN_SLIDES.length} Slide chính + ${APPENDICES.length} Phụ lục A–P)`],
-    ["V", "Mở Defense Navigator (tìm kiếm 20 câu hỏi phản biện Q&A)"],
+    ["V", `Mở Defense Navigator (tìm kiếm ${DEFENSE_QA.length} câu hỏi phản biện Q&A)`],
     ["L", "Mở hướng dẫn chuyển sang Live Demo 5 phút"],
     ["N", "Bật / tắt khung ghi chú thuyết trình ngay trên màn hình"],
     ["P", "Mở cửa sổ Presenter Console đồng bộ hai màn hình"],

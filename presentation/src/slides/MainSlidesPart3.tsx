@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ForestPlot, ReliabilityDiagram } from "../components/Charts";
 import { VIETTRUST_EVIDENCE as EV } from "../data/evidence.generated";
-import { RELEASE3_DEPLOYED as R3 } from "../data/release3";
+import { LIVE_DEMO_5MIN_STEPS } from "../data/release3";
 import {
   computeProportionalBarPct,
   formatSignedPpVi,
@@ -54,8 +54,8 @@ export function Slide12ReliabilityAndLive({ step }: { step: number }) {
               <span className="num-display" style={{ fontSize: 78, color: "var(--emerald-600)" }}>−68,7%</span>
               <span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, color: "var(--ink-900)" }}>sai số ECE</span>
             </div>
-            <p className="editorial-sub" style={{ marginTop: 8, fontSize: 18 }}>
-              Đường xác suất sau hiệu chỉnh bám sát đường lý tưởng trên toàn bộ dải độ tự tin.
+            <p className="editorial-sub" style={{ marginTop: 8, fontSize: 17.5, lineHeight: 1.46 }}>
+              Giảm sai số hiệu chỉnh tổng hợp ECE-15 và NLL trên Test held-out (T = 1,212 khớp in-sample trên Dev; một số khoảng trung gian thưa vẫn còn độ lệch).
             </p>
           </div>
 
@@ -343,9 +343,9 @@ export function Slide12ReliabilityAndLive({ step }: { step: number }) {
           <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 6 }}>Bốn mốc dữ liệu khác nhau và các yếu tố đi kèm</h2>
         </div>
 
-        <svg viewBox="0 0 780 340" width="100%" role="img" aria-label="So sánh mô tả 4 mốc Macro-F1: Test 2021, Anchor nhãn corpus, Anchor nhãn nhóm và Tiki Live 2026">
+        <svg viewBox="0 0 780 356" width="100%" role="img" aria-label="So sánh mô tả 4 mốc Macro-F1: Test 2021, Anchor nhãn corpus, Anchor nhãn nhóm và Tiki Live 2026">
           {[0, 0.2, 0.4, 0.6, 0.8].map((t) => {
-            const y = 266 - (t / 0.88) * 224;
+            const y = 286 - (t / 0.88) * 194;
             return (
               <g key={t}>
                 <line x1="56" x2="764" y1={y} y2={y} stroke="#e2e8f0" strokeWidth="1.2" />
@@ -354,11 +354,11 @@ export function Slide12ReliabilityAndLive({ step }: { step: number }) {
             );
           })}
           {(() => {
-            const sy = (v: number) => 266 - (v / 0.88) * 224;
+            const sy = (v: number) => 286 - (v / 0.88) * 194;
             const bars = [
               { x: 78, val: rq3c.aTest.macroF1, pct: "77,18%", t1: "a. Test 2021", t2: "3.963 mẫu", c: "#1b4fd8" },
-              { x: 256, val: rq3c.bAnchorCorpus.macroF1, pct: "76,45%", t1: "b. Anchor (corpus)", t2: "167 mẫu OOF", c: "#3b71f6" },
-              { x: 434, val: rq3c.cAnchorTeam.macroF1, pct: "56,69%", t1: "c. Anchor (nhóm)", t2: "Cùng 167 mẫu", c: "#d97706" },
+              { x: 256, val: rq3c.bAnchorCorpus.macroF1, pct: "76,45%", t1: "b. Anchor (corpus)", t2: "167 OOF (trọng số pool)", c: "#3b71f6" },
+              { x: 434, val: rq3c.cAnchorTeam.macroF1, pct: "56,69%", t1: "c. Anchor (nhóm)", t2: "Cùng 167 (trọng số pool)", c: "#d97706" },
               { x: 612, val: rq3c.dLiveV1.macroF1, pct: "37,63%", t1: "d. Live Tiki 2026", t2: "178 mẫu, 16 SP", c: "#d91c48" },
             ];
             return (
@@ -367,32 +367,32 @@ export function Slide12ReliabilityAndLive({ step }: { step: number }) {
                   const y = sy(b.val);
                   return (
                     <g key={b.t1}>
-                      <rect x={b.x} y={y} width="112" height={266 - y} rx="9" fill={b.c} />
+                      <rect x={b.x} y={y} width="112" height={286 - y} rx="9" fill={b.c} />
                       <text x={b.x + 56} y={y - 10} textAnchor="middle" fontFamily="var(--font-display)" fontSize="19.5" fontWeight="800" fill={b.c}>{b.pct}</text>
-                      <text x={b.x + 56} y="292" textAnchor="middle" fontSize="14.5" fontWeight="700" fill="#0c172a">{b.t1}</text>
-                      <text x={b.x + 56} y="313" textAnchor="middle" fontSize="13.5" fill="#4c5f79">{b.t2}</text>
+                      <text x={b.x + 56} y="312" textAnchor="middle" fontSize="14.5" fontWeight="700" fill="#0c172a">{b.t1}</text>
+                      <text x={b.x + 56} y="333" textAnchor="middle" fontSize="13.5" fill="#4c5f79">{b.t2}</text>
                     </g>
                   );
                 })}
-                {/* Bracketed descriptive deltas between distinct comparisons */}
-                <path d="M 312 36 H 490" fill="none" stroke="#b45309" strokeWidth="2.2" />
-                <line x1="312" y1="36" x2="312" y2="52" stroke="#b45309" strokeWidth="2.2" />
-                <line x1="490" y1="36" x2="490" y2="52" stroke="#b45309" strokeWidth="2.2" />
-                <rect x="336" y="10" width="130" height="24" rx="6" fill="#fffbeb" stroke="#fcd34d" />
-                <text x="401" y="27" textAnchor="middle" fontSize="14" fontWeight="800" fill="#b45309">c − b: −19,76 pp</text>
+                {/* Non-overlapping bracketed descriptive deltas cleanly ABOVE every bar value label */}
+                <path d="M 312 54 H 490" fill="none" stroke="#b45309" strokeWidth="2.2" />
+                <line x1="312" y1="54" x2="312" y2="80" stroke="#b45309" strokeWidth="2.2" />
+                <line x1="490" y1="54" x2="490" y2="128" stroke="#b45309" strokeWidth="2.2" />
+                <rect x="332" y="24" width="138" height="25" rx="6" fill="#fffbeb" stroke="#fcd34d" />
+                <text x="401" y="41" textAnchor="middle" fontSize="14" fontWeight="800" fill="#b45309">c − b: −19,76 pp</text>
 
-                <path d="M 490 74 H 668" fill="none" stroke="#b3123a" strokeWidth="2.2" />
-                <line x1="490" y1="74" x2="490" y2="88" stroke="#b3123a" strokeWidth="2.2" />
-                <line x1="668" y1="74" x2="668" y2="96" stroke="#b3123a" strokeWidth="2.2" />
-                <rect x="514" y="48" width="130" height="24" rx="6" fill="#fff1f3" stroke="#fda4af" />
-                <text x="579" y="65" textAnchor="middle" fontSize="14" fontWeight="800" fill="#b3123a">d − c: −19,06 pp</text>
+                <path d="M 502 108 H 668" fill="none" stroke="#b3123a" strokeWidth="2.2" />
+                <line x1="502" y1="108" x2="502" y2="132" stroke="#b3123a" strokeWidth="2.2" />
+                <line x1="668" y1="108" x2="668" y2="168" stroke="#b3123a" strokeWidth="2.2" />
+                <rect x="516" y="78" width="138" height="25" rx="6" fill="#fff1f3" stroke="#fda4af" />
+                <text x="585" y="95" textAnchor="middle" fontSize="14" fontWeight="800" fill="#b3123a">d − c: −19,06 pp</text>
               </g>
             );
           })()}
         </svg>
 
-        <div className="callout-strip callout-strip--amber" style={{ fontSize: 16, lineHeight: 1.45 }}>
-          <strong>Yếu tố quan sát &amp; giới hạn:</strong> (1) Trên 125/167 mẫu Anchor đồng thuận nhãn, M4 đạt accuracy <strong>94,4%</strong>; 37/42 bất đồng là câu ngắn kèm đệm nhận xu. (2) Live 2026 có tỷ lệ câu ≤ 5 từ cao (67/178, acc 44,8%, 35/49 lỗi NO-SPAM → SPAM-3), <strong>0 mẫu SPAM-1</strong>, chỉ 1 sàn Tiki và κ nội bộ thấp (<strong>0,236</strong>) nên chỉ dùng mô tả, không kết luận tỷ trọng nhân quả.
+        <div className="callout-strip callout-strip--amber" style={{ fontSize: 15.5, lineHeight: 1.44 }}>
+          <strong>Yếu tố quan sát &amp; giới hạn:</strong> (1) Trên 125/167 mẫu Anchor đồng thuận nhãn, M4 đạt accuracy <strong>94,4%</strong>; 37/42 bất đồng là dịch chuyển corpus SPAM-* → team NO-SPAM (mẫu kiểm 10 ca SPAM-3 có đệm nhận xu/lặp ký tự). (2) Live 2026 có tỷ lệ câu ≤ 5 từ cao (67/178, acc 44,8%, 35/49 lỗi NO-SPAM → SPAM-3), <strong>0 mẫu SPAM-1</strong>, chỉ 1 sàn Tiki và κ thấp (<strong>0,236</strong>) nên chỉ dùng mô tả, không phân rã nhân quả.
         </div>
       </div>
     </div>
@@ -428,8 +428,8 @@ export function Slide13InsightAndMatchGate({ step }: { step: number }) {
             <div style={{ fontSize: 16.5, fontWeight: 600, color: "var(--ink-900)", marginTop: 4 }}>Chỉ chạy trên đánh giá nhóm Sản phẩm &amp; Dịch vụ để trích cặp khía cạnh × sắc thái.</div>
           </div>
           <div style={{ padding: "12px 18px", borderRadius: 13, background: "#ffffff", border: "1.5px solid var(--slate-border)" }}>
-            <div style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)", letterSpacing: "0.06em" }}>2. CƠ CHẾ DỰ ĐOÁN 30 CẶP</div>
-            <div style={{ fontSize: 16.5, fontWeight: 600, color: "var(--ink-900)", marginTop: 4 }}>PhoBERT-base đa nhãn (10 khía cạnh × 3 cực, ngưỡng sigmoid 0,50) huấn luyện trên UIT-ViSD4SA.</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: "var(--blue-700)", letterSpacing: "0.06em" }}>2. ĐA NHÃN SIGMOID / BCE (KHÁC M4)</div>
+            <div style={{ fontSize: 16, fontWeight: 600, color: "var(--ink-900)", marginTop: 4 }}>30 đầu ra Sigmoid độc lập + BCEWithLogitsLoss (τ = 0,50), khác Softmax 4 lớp của ReviewGuard.</div>
           </div>
           <div style={{ padding: "12px 18px", borderRadius: 13, background: "var(--emerald-bg)", border: "1.5px solid var(--emerald-border)" }}>
             <div style={{ fontSize: 13, fontWeight: 800, color: "var(--emerald-700)", letterSpacing: "0.06em" }}>3. TRÍCH MỆNH ĐỀ BẰNG CHỨNG</div>
@@ -477,39 +477,39 @@ export function Slide13InsightAndMatchGate({ step }: { step: number }) {
             </div>
           </div>
 
-          {/* Right: Soft Diagnostic Panel for Precision vs Recall */}
-          <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "space-between", gap: 16, padding: "22px 26px" }}>
+          {/* Right: Honest Diagnostic Panel for Precision (−8,34 pp) vs Recall (−24,97 pp) */}
+          <div className="stage-canvas stage-canvas--tinted" style={{ justifyContent: "space-between", gap: 14, padding: "22px 26px" }}>
             <div>
               <p className="editorial-kicker editorial-kicker--amber">CHẨN ĐOÁN CHUYỂN MIỀN CỦA I2</p>
-              <h2 className="editorial-heading" style={{ fontSize: 28, marginTop: 6 }}>Precision giữ vững, Recall sụt ngoài điện thoại</h2>
+              <h2 className="editorial-heading" style={{ fontSize: 26, marginTop: 6 }}>Precision giảm vừa, Recall sụt mạnh (−24,97 pp)</h2>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              <div style={{ padding: "15px 18px", borderRadius: 13, background: "#ffffff", border: "1.5px solid var(--emerald-border)", borderLeft: "5px solid var(--emerald-600)" }}>
+              <div style={{ padding: "14px 18px", borderRadius: 13, background: "#ffffff", border: "1.5px solid var(--amber-border)", borderLeft: "5px solid var(--emerald-600)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: "var(--emerald-700)", textTransform: "uppercase" }}>Precision (Độ chính xác)</span>
-                  <span className="pill pill-emerald" style={{ fontSize: 13.5 }}>Giữ ổn định</span>
+                  <span className="pill pill-amber" style={{ fontSize: 13.5 }}>−8,34 pp</span>
                 </div>
-                <div className="num-display" style={{ fontSize: 34, color: "var(--emerald-700)", marginTop: 6 }}>
-                  {fmtVi(bd.uitPrecision, 1)} → {fmtVi(bd.evalPrimaryPrecision, 1)}
+                <div className="num-display" style={{ fontSize: 32, color: "var(--emerald-700)", marginTop: 6 }}>
+                  {fmtVi(bd.uitPrecision, 2)} → {fmtVi(bd.evalPrimaryPrecision, 2)}
                 </div>
-                <div style={{ fontSize: 16, color: "var(--ink-700)", marginTop: 4 }}>Khi I2 báo một khía cạnh, đa số nhận định đều đúng.</div>
+                <div style={{ fontSize: 15.5, color: "var(--ink-700)", marginTop: 4 }}>Giảm vừa phải khi chuyển miền; đa số nhận định báo ra vẫn chính xác.</div>
               </div>
 
-              <div style={{ padding: "15px 18px", borderRadius: 13, background: "#ffffff", border: "1.5px solid var(--rose-border)", borderLeft: "5px solid var(--rose-600)" }}>
+              <div style={{ padding: "14px 18px", borderRadius: 13, background: "#ffffff", border: "1.5px solid var(--rose-border)", borderLeft: "5px solid var(--rose-600)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: "var(--rose-700)", textTransform: "uppercase" }}>Recall (Độ bao phủ)</span>
-                  <span className="pill pill-rose" style={{ fontSize: 13.5 }}>−25,0 pp</span>
+                  <span className="pill pill-rose" style={{ fontSize: 13.5 }}>−24,97 pp</span>
                 </div>
-                <div className="num-display" style={{ fontSize: 34, color: "var(--rose-600)", marginTop: 6 }}>
-                  {fmtVi(bd.uitRecall, 1)} → {fmtVi(bd.evalPrimaryRecall, 1)}
+                <div className="num-display" style={{ fontSize: 32, color: "var(--rose-600)", marginTop: 6 }}>
+                  {fmtVi(bd.uitRecall, 2)} → {fmtVi(bd.evalPrimaryRecall, 2)}
                 </div>
-                <div style={{ fontSize: 16, color: "var(--ink-700)", marginTop: 4 }}>Thiếu từ vựng cho tính năng, lưu trữ trên SSD, router, phụ kiện.</div>
+                <div style={{ fontSize: 15.5, color: "var(--ink-700)", marginTop: 4 }}>Thiếu từ vựng cho đa loại sản phẩm (SSD, router, phụ kiện) trong danh mục Điện Thoai - Máy Tính.</div>
               </div>
             </div>
 
-            <div style={{ fontSize: 16, color: "var(--ink-700)", lineHeight: 1.44, borderTop: "1px solid var(--slate-line)", paddingTop: 12 }}>
-              <strong>Bảo vệ người dùng:</strong> Dịch vụ (85,6%) và Giá cả (75,0%) giữ vững; giao diện tự bật cảnh báo khi sản phẩm nằm ngoài danh mục đã kiểm định.
+            <div style={{ fontSize: 15.5, color: "var(--ink-700)", lineHeight: 1.44, borderTop: "1px solid var(--slate-line)", paddingTop: 12 }}>
+              <strong>Bảo vệ người dùng:</strong> Dịch vụ (85,6%) và Giá cả (75,0%) giữ cao; giao diện tự bật cảnh báo khi sản phẩm nằm ngoài danh mục đã kiểm định.
             </div>
           </div>
         </div>
@@ -556,7 +556,7 @@ export function Slide13InsightAndMatchGate({ step }: { step: number }) {
             {
               y: 272,
               n: "03",
-              title: "Hiển thị cờ tham khảo (display_only)",
+              title: "Hiển thị cờ tham khảo (display_only, D-114)",
               l1: "Không xóa đánh giá, không sửa nhãn spam; khóa display_only vì trên",
               l2: `${devP.products} SP Dev (N19): FRR ${fmtVi(devP.falseRejection)} (${devP.goldMatchRejected}/${devP.goldMatch}) vượt ≤ 5% dù Swap Recall đạt ${fmtVi(devP.swapRecall)}.`,
               fill: "#f5f3ff",
@@ -598,8 +598,8 @@ export function Slide13InsightAndMatchGate({ step }: { step: number }) {
           <div className="editorial-kpi-row">
             <div className="editorial-kpi-num" style={{ color: "var(--blue-brand)" }}>−7,04 pp</div>
             <div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 21.5, fontWeight: 700, color: "var(--ink-950)" }}>Giảm bằng chứng sai sản phẩm</div>
-              <div style={{ fontSize: 17.5, color: "var(--ink-600)", marginTop: 4 }}>Từ 29,7% xuống 22,7% khi bật lọc chủ động trong bài thử chèn 89 ca tráo.</div>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 20.5, fontWeight: 700, color: "var(--ink-950)" }}>Giả định bật active (counterfactual P1+R)</div>
+              <div style={{ fontSize: 16.5, color: "var(--ink-600)", marginTop: 4 }}>Bài thử chèn 89 ca tráo giảm tỷ lệ sai SP 29,7% → 22,7% (chế độ runtime thực tế khóa display_only).</div>
             </div>
           </div>
         </div>
@@ -856,7 +856,7 @@ export function Slide14WorkedExampleE2E({ step, staticMode = false }: { step: nu
                 <span className="pill pill-emerald" style={{ fontSize: 13.5 }}>Không xóa ngầm đánh giá</span>
               </div>
               <p style={{ margin: "10px 0 0", fontSize: 15.5, color: "var(--ink-700)", lineHeight: 1.44 }}>
-                Trang sản phẩm trộn trải nghiệm thật (<span className="mono">r1, r2, r3</span>), khen shop (<span className="mono">r4</span>), rác nhận xu (<span className="mono">r5</span>) và nhận xét sai loại sản phẩm (<span className="mono">r6</span>).
+                Trang sản phẩm trộn nhận xét về sản phẩm (<span className="mono">r1, r2, r3</span>), khen shop (<span className="mono">r4</span>), rác nhận xu (<span className="mono">r5</span>) và nhận xét sai loại sản phẩm (<span className="mono">r6</span>).
               </p>
             </div>
 
@@ -950,7 +950,7 @@ export function Slide14WorkedExampleE2E({ step, staticMode = false }: { step: nu
                   <span className="pill pill-slate mono" style={{ fontSize: 13 }}>0 câu</span>
                 </div>
                 <div style={{ fontSize: 14.5, color: "var(--ink-600)", marginTop: 3, lineHeight: 1.36 }}>
-                  Dự phòng cho ca biên xác suất (p_NO cao nhất nhưng P(spam) ≥ 50%); không câu nào rơi vào nhánh này.
+                  Dự phòng cho ca biên xác suất (p_NO cao nhất nhưng P(spam) &gt; 50%); không câu nào rơi vào nhánh này.
                 </div>
               </div>
 
@@ -1048,8 +1048,8 @@ export function Slide14WorkedExampleE2E({ step, staticMode = false }: { step: nu
               </tbody>
             </table>
 
-            <div style={{ padding: "9px 14px", borderRadius: 10, background: "var(--blue-bg)", border: "1px solid var(--blue-border)", fontSize: 14.5, color: "var(--ink-800)", lineHeight: 1.4 }}>
-              <strong>Cam kết đầu ra:</strong> không chấm điểm tin cậy số, không sinh tóm tắt tự do; mọi nhận định truy ngược 1-1 tới câu đánh giá gốc.
+            <div style={{ padding: "9px 14px", borderRadius: 10, background: "var(--blue-bg)", border: "1px solid var(--blue-border)", fontSize: 14, color: "var(--ink-800)", lineHeight: 1.4 }}>
+              <strong>Cam kết đầu ra:</strong> mỗi nhận định liên kết tới các câu đánh giá hỗ trợ (≥ 2 câu, tối đa 3 trích dẫn); số review ủng hộ không phải kiểm định thống kê chất lượng sản phẩm thực tế.
             </div>
           </div>
         )}
@@ -1074,23 +1074,26 @@ export function Slide15EndToEndAndErrors({ step }: { step: number }) {
     "P*": "Lọc theo nhãn chuẩn (Oracle)",
   };
 
+  const matchP0 = EV.endToEnd.matchReference.find((r) => r.policy === "P0");
+  const matchP1 = EV.endToEnd.matchReference.find((r) => r.policy === "P1");
+
   if (step === 0) {
     return (
-      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.12fr 0.88fr", gap: 40, height: "100%", alignItems: "stretch" }}>
-        {/* Left: Open Canvas Impact Metric + Clean Hairline Table */}
-        <div className="canvas-open" style={{ justifyContent: "flex-start", gap: 30, padding: "8px 0" }}>
+      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.12fr 0.88fr", gap: 38, height: "100%", alignItems: "stretch" }}>
+        {/* Left: Open Canvas Impact Metric + Clean Hairline Table (C* spam + C*_rel match distinction, F06) */}
+        <div className="canvas-open" style={{ justifyContent: "space-between", gap: 18, padding: "6px 0" }}>
           <div>
-            <p className="editorial-kicker editorial-kicker--emerald">SO SÁNH 4 CHIẾN LƯỢC TRÊN 30 SẢN PHẨM (DỰ ĐOÁN KHÔNG RÒ RỈ)</p>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 10 }}>
-              <span className="num-display" style={{ fontSize: 56, color: "var(--emerald-600)" }}>13,74% → 4,59%</span>
-              <span style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "var(--ink-800)" }}>bằng chứng nhiễm spam (cắt 2/3)</span>
+            <p className="editorial-kicker editorial-kicker--emerald">SO SÁNH 4 CHIẾN LƯỢC TRÊN 30 SẢN PHẨM (M4 OOF NHÓM SP)</p>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginTop: 8 }}>
+              <span className="num-display" style={{ fontSize: 54, color: "var(--emerald-600)" }}>13,74% → 4,59%</span>
+              <span style={{ fontFamily: "var(--font-display)", fontSize: 19.5, fontWeight: 700, color: "var(--ink-800)" }}>bằng chứng nhiễm spam (cắt 2/3)</span>
             </div>
           </div>
 
           <table className="vt-table">
             <thead>
               <tr>
-                <th>Chiến lược lọc</th>
+                <th>Chiến lược (Chuẩn C* spam, 85 nhận định)</th>
                 <th className="num">Nhiễm spam</th>
                 <th className="num">Precision</th>
                 <th className="num">Recall</th>
@@ -1102,23 +1105,31 @@ export function Slide15EndToEndAndErrors({ step }: { step: number }) {
                 const isP1 = r.policy === "P1";
                 return (
                   <tr key={r.policy} className={isP1 ? "row-highlight" : ""}>
-                    <td style={{ padding: "18px 14px" }}><strong>{policyNames[r.policy] ?? r.labelVi}</strong></td>
-                    <td className="num" style={{ padding: "18px 14px", fontFamily: "var(--font-display)", fontWeight: 800, color: r.contamination < 0.05 ? "var(--emerald-700)" : "var(--rose-600)" }}>
+                    <td style={{ padding: "15px 12px" }}><strong>{policyNames[r.policy] ?? r.labelVi}</strong></td>
+                    <td className="num" style={{ padding: "15px 12px", fontFamily: "var(--font-display)", fontWeight: 800, color: r.contamination < 0.05 ? "var(--emerald-700)" : "var(--rose-600)" }}>
                       {fmtVi(r.contamination)}
                     </td>
-                    <td className="num" style={{ padding: "18px 14px" }}>{fmtVi(r.precision)}</td>
-                    <td className="num" style={{ padding: "18px 14px", fontWeight: r.policy === "P_rand" ? 800 : 600, color: r.policy === "P_rand" ? "var(--rose-600)" : undefined }}>
+                    <td className="num" style={{ padding: "15px 12px" }}>{fmtVi(r.precision)}</td>
+                    <td className="num" style={{ padding: "15px 12px", fontWeight: r.policy === "P_rand" ? 800 : 600, color: r.policy === "P_rand" ? "var(--rose-600)" : undefined }}>
                       {fmtVi(r.recall)}
                     </td>
-                    <td className="num" style={{ padding: "18px 14px", fontWeight: 800 }}>{fmtVi(r.f1)}</td>
+                    <td className="num" style={{ padding: "15px 12px", fontWeight: 800 }}>{fmtVi(r.f1)}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
 
-          <div className="callout-strip callout-strip--emerald" style={{ marginTop: "auto", fontSize: 18 }}>
-            <strong>Vượt xa lọc ngẫu nhiên:</strong> lọc ngẫu nhiên cùng tỷ lệ làm tụt Recall mất <strong style={{ color: "var(--rose-700)" }}>−10,12 pp</strong>, còn ReviewGuard giữ trọn Recall ở <strong>75,29%</strong>.
+          {/* Explicit Second Reference Standard Summary (C*_rel match, F06) */}
+          {matchP0 && matchP1 && (
+            <div style={{ padding: "11px 16px", borderRadius: 12, background: "var(--blue-bg)", border: "1.5px solid var(--blue-border)", fontSize: 15.5, color: "var(--ink-800)", lineHeight: 1.44 }}>
+              <strong style={{ color: "var(--blue-700)" }}>Đối chiếu chuẩn độc lập C*_rel theo khớp sản phẩm (91 nhận định, Phụ lục N):</strong>{" "}
+              P0 → P1 tăng Precision <strong>{fmtVi(matchP0.precision)} → {fmtVi(matchP1.precision)}</strong>, giảm nhẹ Recall <strong>{fmtVi(matchP0.recall)} → {fmtVi(matchP1.recall)} (−1,10 pp)</strong>, Claim F1 <strong>{fmtVi(matchP0.f1)} → {fmtVi(matchP1.f1)}</strong>.
+            </div>
+          )}
+
+          <div className="callout-strip callout-strip--emerald" style={{ fontSize: 17, lineHeight: 1.44 }}>
+            <strong>Vượt lọc ngẫu nhiên (chuẩn C* spam):</strong> P_rand cùng tỷ lệ bỏ làm tụt Recall <strong style={{ color: "var(--rose-700)" }}>−10,12 pp</strong>, còn ReviewGuard giữ nguyên Recall ở <strong>75,29%</strong>.
           </div>
         </div>
 
@@ -1186,89 +1197,110 @@ export function Slide15EndToEndAndErrors({ step }: { step: number }) {
     );
   }
 
-  // Step 1: SIGNATURE CUSTOM SANKEY FLOW DIAGRAM for Error Root-Cause Attribution (E06)
+  // Step 1: P0 F05: 3 Mutually Exclusive Root-Cause Nodes in Bespoke Sankey Flow (28 I2-only / 3 Combined / 2 Guard-only)
   return (
-    <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.16fr 0.84fr", gap: 40, height: "100%", alignItems: "stretch" }}>
-      {/* Left: Bespoke Sankey Flow SVG */}
-      <div className="stage-canvas" style={{ padding: "26px 30px", justifyContent: "flex-start", gap: 18, background: "#ffffff" }}>
+    <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.20fr 0.80fr", gap: 36, height: "100%", alignItems: "stretch" }}>
+      {/* Left: Exact 3-Group Mutually Exclusive Sankey Flow SVG matching e06_error_analysis.json */}
+      <div className="stage-canvas" style={{ padding: "22px 26px", justifyContent: "space-between", gap: 14, background: "#ffffff" }}>
         <div>
-          <p className="editorial-kicker editorial-kicker--violet">SƠ ĐỒ DÒNG NGUYÊN NHÂN LỖI TRÊN BÁO CÁO ĐẦU CUỐI (30 SẢN PHẨM)</p>
-          <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 6 }}>
-            28/33 lỗi (85%) quy về nhận diện khía cạnh I2, không chỉ riêng domain shift
+          <p className="editorial-kicker editorial-kicker--violet">PHÂN RÃ 33 LỖI NHẬN ĐỊNH THÀNH 3 NHÓM LOẠI TRỪ NHAU (E06, 30 SẢN PHẨM)</p>
+          <h2 className="editorial-heading" style={{ fontSize: 26, marginTop: 6 }}>
+            28/33 lỗi (84,8%) chỉ thuộc I2; 3 ca phối hợp và chỉ 2 ca riêng M4
           </h2>
         </div>
 
-        <svg viewBox="0 0 980 385" width="100%" style={{ flex: 1 }} role="img" aria-label="Sơ đồ Sankey phân rã 12 nhận định chưa đủ cơ sở và 21 nhận định bị sót theo nguyên nhân gốc">
-          {/* Left source bars: False Claims (12) and Missed Claims (21) */}
-          <rect x="24" y="28" width="22" height="108" rx="6" fill="#d91c48" />
-          <text x="58" y="64" fontFamily="var(--font-display)" fontSize="20" fontWeight="800" fill="#9f1239">12 nhận định sai</text>
-          <text x="58" y="88" fontSize="15.5" fontWeight="600" fill="#647690">False Claims (76 hiển thị)</text>
-          <text x="58" y="112" fontSize="14.5" fontWeight="600" fill="#b3123a">{e06.atMMinBoundary}/12 tại ranh giới m_min = 2</text>
+        <svg viewBox="0 0 990 398" width="100%" style={{ flex: 1 }} role="img" aria-label="Sơ đồ Sankey phân rã 12 nhận định sai và 21 nhận định sót thành ba nhóm loại trừ nhau: 28 chỉ do I2, 3 phối hợp I2 và M4, 2 chỉ do M4">
+          {/* Left Source Bar 1: 12 Unsupported Claims (height = 12 * 9 = 108px, y = 24..132) */}
+          <rect x="20" y="24" width="22" height="108" rx="6" fill="#d91c48" />
+          <text x="54" y="56" fontFamily="var(--font-display)" fontSize="19.5" fontWeight="800" fill="#9f1239">12 nhận định sai</text>
+          <text x="54" y="80" fontSize="15" fontWeight="600" fill="#647690">Unsupported (76 hiển thị)</text>
+          <text x="54" y="103" fontSize="14" fontWeight="600" fill="#b3123a">{e06.atMMinBoundary}/12 tại biên m_min = 2</text>
 
-          <rect x="24" y="168" width="22" height="190" rx="6" fill="#d97706" />
-          <text x="58" y="246" fontFamily="var(--font-display)" fontSize="20" fontWeight="800" fill="#92400e">21 nhận định bị sót</text>
-          <text x="58" y="272" fontSize="15.5" fontWeight="600" fill="#647690">Missed Claims (85 chuẩn)</text>
+          {/* Left Source Bar 2: 21 Missed Claims (height = 21 * 9 = 189px, y = 176..365) */}
+          <rect x="20" y="176" width="22" height="189" rx="6" fill="#d97706" />
+          <text x="54" y="254" fontFamily="var(--font-display)" fontSize="19.5" fontWeight="800" fill="#92400e">21 nhận định bị sót</text>
+          <text x="54" y="278" fontSize="15" fontWeight="600" fill="#647690">Missed (85 chuẩn C* spam)</text>
 
-          {/* Smooth Sankey Bezier Ribbons (Proportional widths: 9px per case!) */}
-          {/* 9/12 False Claims -> I2 domain shift (height 81px) */}
-          <path d="M 310 28 C 460 28, 490 28, 636 28 L 636 109 C 490 109, 460 109, 310 109 Z" fill="#8b5cf6" fillOpacity="0.28" />
-          {/* 19/21 Missed Claims -> I2 aspect miss (height 171px) */}
-          <path d="M 310 168 C 460 168, 490 112, 636 112 L 636 283 C 490 283, 460 339, 310 339 Z" fill="#7c3aed" fillOpacity="0.34" />
-          {/* 3/12 False Claims -> Guard miss / combined (height 27px) */}
-          <path d="M 310 109 C 460 109, 490 302, 636 302 L 636 329 C 490 329, 460 136, 310 136 Z" fill="#f43f5e" fillOpacity="0.38" />
-          {/* 2/21 Missed Claims -> Both M4+I2 (height 18px) */}
-          <path d="M 310 339 C 460 339, 490 332, 636 332 L 636 350 C 490 350, 460 357, 310 357 Z" fill="#f59e0b" fillOpacity="0.48" />
+          {/* Proportional Mid-Left Split Markers (9px per case!) */}
+          {/* Unsupported 12 = 9 (I2-only: y 24..105) + 1 (Combined U10: y 105..114) + 2 (Guard-only U02/U09: y 114..132) */}
+          <rect x="296" y="24" width="12" height="81" rx="4" fill="#6d28d9" />
+          <rect x="296" y="105" width="12" height="9" rx="2" fill="#d97706" />
+          <rect x="296" y="114" width="12" height="18" rx="3" fill="#d91c48" />
 
-          {/* Flow link bars on mid-left */}
-          <rect x="298" y="28" width="12" height="81" rx="4" fill="#7c3aed" />
-          <rect x="298" y="109" width="12" height="27" rx="4" fill="#d91c48" />
-          <rect x="298" y="168" width="12" height="171" rx="4" fill="#6d28d9" />
-          <rect x="298" y="339" width="12" height="18" rx="4" fill="#d97706" />
+          {/* Missed 21 = 19 (I2-only: y 176..347) + 2 (Combined both: y 347..365) + 0 (Guard-only) */}
+          <rect x="296" y="176" width="12" height="171" rx="4" fill="#7c3aed" />
+          <rect x="296" y="347" width="12" height="18" rx="3" fill="#f59e0b" />
 
-          {/* Inline flow count pills */}
-          <text x="472" y="72" textAnchor="middle" fontFamily="var(--font-display)" fontSize="16" fontWeight="800" fill="#5b21b6">9 / 12 (75%)</text>
-          <text x="472" y="218" textAnchor="middle" fontFamily="var(--font-display)" fontSize="17" fontWeight="800" fill="#4c1d95">19 / 21 (90,5%)</text>
-          <text x="472" y="314" textAnchor="middle" fontFamily="var(--font-display)" fontSize="14.5" fontWeight="800" fill="#b3123a">3 ca lọt spam + 2 ca phối hợp</text>
+          {/* Right Target Nodes (Exact 3 mutually exclusive groups: 28, 3, 2; 9px/case + clean 24px gaps) */}
+          {/* Node 1: 28 I2-only (y = 20..272, height 252px) */}
+          {/* Node 2: 3 Combined I2+M4 (y = 296..323, height 27px) */}
+          {/* Node 3: 2 M4-only (y = 352..370, height 18px) */}
 
-          {/* Right Target Nodes */}
-          <rect x="636" y="28" width="22" height="255" rx="6" fill="#6d28d9" />
-          <text x="672" y="128" fontFamily="var(--font-display)" fontSize="22" fontWeight="800" fill="#4c1d95">28 / 33 ca (85%)</text>
-          <text x="672" y="156" fontSize="17" fontWeight="700" fill="#0c172a">Lỗi nhận diện khía cạnh I2</text>
-          <text x="672" y="182" fontSize="14.5" fill="#4c5f79">9 sai + 19 sót (lệch miền,</text>
-          <text x="672" y="202" fontSize="14.5" fill="#4c5f79">lỗi nội miền &amp; biên m_min = 2)</text>
+          {/* Ribbon 1: 9/12 Unsupported -> Node 1 top (y 20..101) */}
+          <path d="M 308 24 C 460 24, 490 20, 626 20 L 626 101 C 490 101, 460 105, 308 105 Z" fill="#8b5cf6" fillOpacity="0.28" />
+          {/* Ribbon 2: 19/21 Missed -> Node 1 bottom (y 101..272) */}
+          <path d="M 308 176 C 460 176, 490 101, 626 101 L 626 272 C 490 272, 460 347, 308 347 Z" fill="#6d28d9" fillOpacity="0.33" />
+          {/* Ribbon 3: 1/12 Unsupported (U10) -> Node 2 top (y 296..305) */}
+          <path d="M 308 105 C 455 105, 485 296, 626 296 L 626 305 C 485 305, 455 114, 308 114 Z" fill="#d97706" fillOpacity="0.52" />
+          {/* Ribbon 4: 2/21 Missed (both) -> Node 2 bottom (y 305..323) */}
+          <path d="M 308 347 C 465 347, 495 305, 626 305 L 626 323 C 495 323, 465 365, 308 365 Z" fill="#f59e0b" fillOpacity="0.50" />
+          {/* Ribbon 5: 2/12 Unsupported (U02, U09) -> Node 3 (y 352..370) */}
+          <path d="M 308 114 C 442 114, 472 352, 626 352 L 626 370 C 472 370, 442 132, 308 132 Z" fill="#d91c48" fillOpacity="0.46" />
 
-          <rect x="636" y="302" width="22" height="48" rx="6" fill="#d91c48" />
-          <text x="672" y="324" fontFamily="var(--font-display)" fontSize="18" fontWeight="800" fill="#9f1239">5 / 33 ca (15%)</text>
-          <text x="672" y="348" fontSize="15" fontWeight="600" fill="#4c5f79">Có liên quan lọt spam M4</text>
+          {/* Crisp Flow Labels */}
+          <text x="470" y="66" textAnchor="middle" fontFamily="var(--font-display)" fontSize="15.5" fontWeight="800" fill="#5b21b6">9 / 12 (75,0%)</text>
+          <rect x="398" y="196" width="144" height="27" rx="7" fill="rgba(255,255,255,0.92)" stroke="#c4b5fd" />
+          <text x="470" y="215" textAnchor="middle" fontFamily="var(--font-display)" fontSize="16" fontWeight="800" fill="#4c1d95">19 / 21 (90,5%)</text>
+          <rect x="404" y="294" width="174" height="24" rx="6" fill="#fffbeb" stroke="#fcd34d" />
+          <text x="491" y="311" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="800" fill="#b45309">1 sai (U10) + 2 sót</text>
+          <rect x="414" y="352" width="166" height="24" rx="6" fill="#fff1f3" stroke="#fda4af" />
+          <text x="497" y="369" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="800" fill="#b3123a">2 sai (U02, U09) + 0 sót</text>
+
+          {/* Right Target Node 1: 28 I2-only */}
+          <rect x="626" y="20" width="22" height="252" rx="6" fill="#6d28d9" />
+          <text x="662" y="122" fontFamily="var(--font-display)" fontSize="21.5" fontWeight="800" fill="#4c1d95">28 / 33 ca (84,8%)</text>
+          <text x="662" y="149" fontSize="16.5" fontWeight="700" fill="#0c172a">Chỉ do ReviewInsight (I2)</text>
+          <text x="662" y="174" fontSize="14.5" fill="#4c5f79">9 sai (7 biên m_min + 2 sai khía cạnh)</text>
+          <text x="662" y="195" fontSize="14.5" fill="#4c5f79">+ 19 sót (lệch miền &amp; lớp hiếm)</text>
+
+          {/* Right Target Node 2: 3 Combined */}
+          <rect x="626" y="296" width="22" height="27" rx="5" fill="#d97706" />
+          <text x="662" y="309" fontFamily="var(--font-display)" fontSize="17" fontWeight="800" fill="#b45309">3 / 33 ca (9,1%): Phối hợp I2 + M4</text>
+          <text x="662" y="330" fontSize="13.5" fontWeight="600" fill="#4c5f79">1 sai (U10) + 2 sót (M4 lọc quá + I2 sót)</text>
+
+          {/* Right Target Node 3: 2 Guard-only */}
+          <rect x="626" y="352" width="22" height="18" rx="5" fill="#d91c48" />
+          <text x="662" y="364" fontFamily="var(--font-display)" fontSize="17" fontWeight="800" fill="#b3123a">2 / 33 ca (6,1%): Chỉ do M4</text>
+          <text x="662" y="385" fontSize="13.5" fontWeight="600" fill="#4c5f79">2 sai lọt spam biên m_min = 2; 0/21 sót</text>
         </svg>
 
-        <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 18px", borderRadius: 12, background: "var(--emerald-bg)", border: "1.5px solid var(--emerald-border)" }}>
-          <span style={{ fontSize: 17, fontWeight: 600, color: "var(--ink-900)" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "11px 18px", borderRadius: 12, background: "var(--emerald-bg)", border: "1.5px solid var(--emerald-border)" }}>
+          <span style={{ fontSize: 16.5, fontWeight: 600, color: "var(--ink-900)" }}>
             Số nhận định đúng bị mất do riêng bộ lọc spam M4 lọc quá tay:
           </span>
-          <span className="num-display" style={{ fontSize: 28, color: "var(--emerald-700)" }}>0 / 21 ca</span>
+          <span className="num-display" style={{ fontSize: 27, color: "var(--emerald-700)" }}>0 / 21 ca</span>
         </div>
       </div>
 
       {/* Right: Actionable Bottleneck Priorities */}
-      <div className="editorial-col" style={{ gap: 24 }}>
+      <div className="editorial-col" style={{ gap: 22 }}>
         <div>
           <p className="editorial-kicker editorial-kicker--emerald">Ý NGHĨA HÀNH ĐỘNG CHO CẢI TIẾN TIẾP THEO</p>
-          <h2 className="editorial-heading" style={{ fontSize: 31, marginTop: 8 }}>Biết chính xác cần nâng cấp mắt xích nào</h2>
+          <h2 className="editorial-heading" style={{ fontSize: 29, marginTop: 8 }}>Biết chính xác cần nâng cấp mắt xích nào</h2>
         </div>
 
-        <ul className="clean-list" style={{ gap: 20 }}>
-          <li>
-            <span className="list-dot" style={{ background: "var(--emerald-600)" }} />
-            <span><strong>Không ghi nhận mất nhận định đúng do riêng M4:</strong> trong 21 ca bỏ sót được phân tích trên 30 sản phẩm Test (E06), 0/21 ca do riêng M4 lọc quá tay; tỷ lệ bằng chứng nhiễm spam còn 9/196 (4,59%).</span>
-          </li>
-          <li>
+        <ul className="clean-list" style={{ gap: 18 }}>
+          <li style={{ fontSize: 18.5 }}>
             <span className="list-dot" style={{ background: "var(--violet-600)" }} />
-            <span><strong>Ưu tiên số 1 là thành phần khía cạnh I2:</strong> gồm cả thiếu từ vựng ngoài miền, nhầm lẫn nội miền (như lớp STORAGE hiếm 0/34 ngay trên UIT) và 7/12 ca do I2 sát biên m_min = 2.</span>
+            <span><strong>Ưu tiên số 1 là ReviewInsight I2 (28/33 lỗi đơn độc):</strong> gồm thiếu từ vựng ngoài điện thoại, lớp hiếm như STORAGE (0/34 trên UIT) và 7/12 ca sai tại biên m_min = 2.</span>
           </li>
-          <li>
+          <li style={{ fontSize: 18.5 }}>
             <span className="list-dot" style={{ background: "var(--amber-600)" }} />
-            <span><strong>Ưu tiên số 2 là ranh giới SPAM-2 và câu ngắn:</strong> tăng cường bình luận thực tế ≤ 5 từ và văn bản không dấu tiếng Việt.</span>
+            <span><strong>Nhóm phối hợp I2 + M4 (3/33):</strong> tách bạch 1 ca sai (U10) và 2 ca sót do cả lọc quá tay của M4 lẫn I2 bỏ sót, không gộp chung với nhóm lọt spam.</span>
+          </li>
+          <li style={{ fontSize: 18.5 }}>
+            <span className="list-dot" style={{ background: "var(--emerald-600)" }} />
+            <span><strong>Chỉ 2/33 lỗi thuộc riêng M4 (0/21 sót):</strong> khẳng định bộ lọc spam giảm mạnh bằng chứng nhiễu mà không phá hủy độ bao phủ nhận định.</span>
           </li>
         </ul>
       </div>
@@ -1277,7 +1309,8 @@ export function Slide15EndToEndAndErrors({ step }: { step: number }) {
 }
 
 /* ============================================================================
-   SLIDE 16: PRODUCTION SYSTEM, LATENCY BUDGET BARS & SIGNATURE EDITORIAL FINALE
+   SLIDE 16: ACADEMIC RESEARCH CONCLUSION, RQ1-RQ5 MATRIX & LIVE DEMO HANDOFF
+   Clean Academic Finale (DevOps IDs/hashes/VmHWM moved cleanly to Appendix P)
    ============================================================================ */
 export function Slide16SystemAndConclusion({
   step,
@@ -1288,305 +1321,271 @@ export function Slide16SystemAndConclusion({
   onOpenDemo: () => void;
   onOpenDefense: () => void;
 }) {
-  const perf = R3.r05;
-  const budgets = [
-    { label: "Phân tích 1 đánh giá (p95)", actual: perf.endpoints.analyze.p95s, limit: perf.endpoints.analyze.budgetS, unit: "s" },
-    { label: "Giải thích độ nhạy từng từ (p95)", actual: perf.endpoints.explain.p95s, limit: perf.endpoints.explain.budgetS, unit: "s" },
-    { label: "Báo cáo 50 đánh giá (p95)", actual: perf.endpoints.product50.p95s, limit: perf.endpoints.product50.budgetS, unit: "s", hi: true },
-    { label: "Lô CSV 200 dòng (tối đa)", actual: perf.endpoints.batch200.maxS, limit: perf.endpoints.batch200.budgetS, unit: "s" },
-    { label: "Khởi động nguội từ 0 replica", actual: R3.coldStartS, limit: R3.coldStartBudgetS, unit: "s" },
-    { label: `Bộ nhớ đỉnh VmHWM (cgroup ${R3.memory.cgroupPeakGiB.toFixed(2).replace(".", ",")} GiB)`, actual: R3.memory.procSumVmHwmGiB, limit: R3.memory.budgetGiB, unit: " GiB" },
+  const rqAnswers = [
+    {
+      rq: "RQ1",
+      title: "Ngữ cảnh sản phẩm trên SP mới",
+      ans: "Chưa đủ bằng chứng M5 (encoder mô tả đóng băng) cải thiện Group CV (+0,30 pp, p = 0,673); chốt M4 trước Test (D-116).",
+      color: "var(--blue-brand)",
+      bg: "var(--blue-bg)",
+      border: "var(--blue-border)",
+    },
+    {
+      rq: "RQ2",
+      title: "Mô hình & Hàm mất mát",
+      ans: "PhoBERT-base M4 vượt SVM cân bằng M2w +5,15 pp trên Test (p_holm = 0,0020); giữ Cross-Entropy chuẩn L0 (D-103).",
+      color: "var(--violet-600)",
+      bg: "var(--violet-bg)",
+      border: "var(--violet-border)",
+    },
+    {
+      rq: "RQ3",
+      title: "Hiệu chỉnh & Độ vững nhiễu",
+      ans: "Temperature Scaling (T = 1,212) giảm 68,7% Test ECE-15 (giữ argmax); điểm yếu chính là bỏ dấu (−32,31 pp) và câu ≤ 5 từ.",
+      color: "var(--amber-600)",
+      bg: "var(--amber-bg)",
+      border: "var(--amber-border)",
+    },
+    {
+      rq: "RQ4",
+      title: "Chuyển miền khía cạnh I2",
+      ans: "Đạt 84,11% trên điện thoại UIT → 65,78% trên Eval (Precision −8,34 pp, Recall −24,97 pp); trích trúng mệnh đề 90,43%.",
+      color: "var(--emerald-600)",
+      bg: "var(--emerald-bg)",
+      border: "var(--emerald-border)",
+    },
+    {
+      rq: "RQ5",
+      title: "Báo cáo đầu cuối & MatchGate",
+      ans: "Cắt 2/3 bằng chứng nhiễm spam (−9,15 pp), giữ Recall 75,29% (chuẩn C* spam); MatchGate khóa display_only (D-114).",
+      color: "var(--rose-600)",
+      bg: "var(--rose-bg)",
+      border: "var(--rose-border)",
+    },
   ];
 
   if (step === 0) {
     return (
-      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.06fr 0.94fr", gap: 38, height: "100%", alignItems: "stretch" }}>
-        {/* Left: Crisp Production Architecture + Deployment Environment Distinction (VT-10) + Demo Trigger */}
-        <div className="stage-canvas" style={{ padding: "20px 26px", justifyContent: "space-between", gap: 14, background: "#ffffff" }}>
+      <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "0.96fr 1.04fr", gap: 38, height: "100%", alignItems: "stretch" }}>
+        {/* Left: Three Academic High Points */}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 14 }}>
           <div>
-            <p className="editorial-kicker">KIẾN TRÚC TRIỂN KHAI THỰC TẾ (1 CONTAINER, KHÔNG TRẠNG THÁI)</p>
-            <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 6 }}>
-              Gọn nhẹ, không cơ sở dữ liệu, kiểm toàn vẹn SHA-256
+            <p className="editorial-kicker">BA CAO TRÀO HỌC THUẬT ĐÃ KIỂM CHỨNG</p>
+            <h2 className="editorial-heading" style={{ fontSize: 30, marginTop: 6 }}>
+              Kết quả định lượng trọng tâm của nghiên cứu
             </h2>
           </div>
 
-          <svg viewBox="0 0 880 286" width="100%" role="img" aria-label="Sơ đồ triển khai thực tế của VietTrust trên Azure Container Apps">
-            <defs>
-              <marker id="arDep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M0 1 L10 5 L0 9 Z" fill="#1b4fd8" />
-              </marker>
-            </defs>
-
-            {/* Browser */}
-            <rect x="8" y="42" width="218" height="196" rx="16" fill="#ffffff" stroke="#1b4fd8" strokeWidth="2.4" />
-            <rect x="8" y="42" width="218" height="38" rx="16" fill="#eff5ff" />
-            <rect x="8" y="66" width="218" height="14" fill="#eff5ff" />
-            <text x="117" y="66" textAnchor="middle" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700" fill="#1540b8">TRÌNH DUYỆT</text>
-            <text x="117" y="112" textAnchor="middle" fontFamily="var(--font-display)" fontSize="20" fontWeight="800" fill="#0c172a">Web App tĩnh</text>
-            <text x="117" y="144" textAnchor="middle" fontSize="15" fontWeight="500" fill="#4c5f79">Tự chủ font, 0 CDN</text>
-            <text x="117" y="172" textAnchor="middle" fontSize="15" fontWeight="500" fill="#4c5f79">CSP chặt, textContent</text>
-            <text x="117" y="200" textAnchor="middle" fontSize="15" fontWeight="700" fill="#046c50">Không localStorage</text>
-
-            <line x1="228" y1="140" x2="258" y2="140" stroke="#1b4fd8" strokeWidth="3.2" className="flow-dash" markerEnd="url(#arDep)" />
-
-            {/* Azure Container Boundary */}
-            <rect x="262" y="8" width="606" height="270" rx="20" fill="#f7faff" stroke="#1b4fd8" strokeWidth="2.4" strokeDasharray="8 5" />
-            <text x="286" y="38" fontFamily="var(--font-display)" fontSize="14" fontWeight="700" fill="#1540b8">AZURE CONTAINER APPS (2 vCPU, 4 GiB RAM, NON-ROOT)</text>
-
-            <rect x="286" y="58" width="254" height="196" rx="14" fill="#ffffff" stroke="#93c5fd" strokeWidth="2" />
-            <text x="413" y="94" textAnchor="middle" fontFamily="var(--font-display)" fontSize="19.5" fontWeight="800" fill="#0c172a">FastAPI + Uvicorn</text>
-            <text x="413" y="128" textAnchor="middle" fontSize="15.5" fill="#33455e">Giới hạn tải &amp; hàng đợi</text>
-            <text x="413" y="158" textAnchor="middle" fontSize="15.5" fill="#33455e">Kiểm tra schema chặt</text>
-            <text x="413" y="188" textAnchor="middle" fontSize="15.5" fontWeight="700" fill="#046c50">Không ghi log bình luận</text>
-            <text x="413" y="220" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="700" fill="#1b4fd8">OpenAPI tại /docs</text>
-
-            <line x1="542" y1="156" x2="578" y2="156" stroke="#1b4fd8" strokeWidth="3.2" markerEnd="url(#arDep)" />
-
-            <rect x="584" y="58" width="260" height="196" rx="14" fill="#ecfdf6" stroke="#6ee7b7" strokeWidth="2.2" />
-            <text x="714" y="94" textAnchor="middle" fontFamily="var(--font-display)" fontSize="19.5" fontWeight="800" fill="#064e3b">Gói mô hình đóng băng</text>
-            <text x="714" y="128" textAnchor="middle" fontSize="16" fontWeight="700" fill="#0c172a">M4 + I2 (safetensors)</text>
-            <text x="714" y="158" textAnchor="middle" fontSize="15.5" fill="#33455e">Tách từ RDRSegmenter</text>
-            <text x="714" y="188" textAnchor="middle" fontSize="15.5" fill="#33455e">Kiểm SHA-256 trước /readyz</text>
-            <text x="714" y="220" textAnchor="middle" fontSize="15" fontWeight="700" fill="#046c50">Hoạt động 100% offline</text>
-          </svg>
-
-          {/* Deployment Status Strip: Public Azure release-3 + Approved Rollback / Local Backup */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <div style={{ padding: "12px 14px", borderRadius: 12, background: "var(--blue-bg)", border: "1.5px solid var(--blue-border)" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, marginBottom: 5 }}>
-                <span style={{ fontFamily: "var(--font-display)", fontSize: 12.5, fontWeight: 800, color: "var(--blue-700)", letterSpacing: "0.05em" }}>
-                  AZURE CÔNG KHAI HIỆN HÀNH
-                </span>
-                <span className="pill pill-blue mono" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>{R3.tag}</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1, justifyContent: "center" }}>
+            <div className="stagger-1" style={{ padding: "18px 22px", borderRadius: 16, background: "#ffffff", border: "1.5px solid var(--blue-border)", borderLeft: "6px solid var(--blue-brand)", boxShadow: "var(--shadow-card)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+                <span className="num-display" style={{ fontSize: 42, color: "var(--blue-brand)" }}>+5,15 pp</span>
+                <span className="pill pill-blue" style={{ fontSize: 13 }}>Cao trào 1 (p_holm = 0,0020)</span>
               </div>
-              <div style={{ fontSize: 14, color: "var(--ink-800)", lineHeight: 1.42 }}>
-                Bundle <code className="mono" style={{ fontWeight: 700 }}>{R3.bundleId}</code> (commit <code className="mono" style={{ fontWeight: 700 }}>{R3.shortCommit}</code>, Web App v2 + D-131): <strong>M4 + I2</strong>, 2 vCPU / 4 GiB, HTTPS-only, tắt import Tiki.
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 19.5, fontWeight: 800, color: "var(--ink-950)", marginTop: 6 }}>
+                M4 vượt cổ điển mạnh nhất &amp; giảm 68,7% ECE-15
+              </div>
+              <div style={{ fontSize: 15.5, color: "var(--ink-600)", marginTop: 4, lineHeight: 1.42 }}>
+                Đạt 77,18% Macro-F1 trên 3.963 đánh giá held-out Test (M2w: 72,03%); hiệu chỉnh T = 1,212 giảm ECE từ 0,0356 → 0,0112.
               </div>
             </div>
 
-            <div style={{ padding: "12px 14px", borderRadius: 12, background: "var(--emerald-bg)", border: "1.5px solid var(--emerald-border)" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, marginBottom: 5 }}>
-                <span style={{ fontFamily: "var(--font-display)", fontSize: 12.5, fontWeight: 800, color: "var(--emerald-700)", letterSpacing: "0.05em" }}>
-                  ROLLBACK &amp; DỰ PHÒNG DEMO
-                </span>
-                <span className="pill pill-emerald" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>Sẵn sàng</span>
+            <div className="stagger-2" style={{ padding: "18px 22px", borderRadius: 16, background: "#ffffff", border: "1.5px solid var(--rose-border)", borderLeft: "6px solid var(--rose-600)", boxShadow: "var(--shadow-card)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+                <span className="num-display" style={{ fontSize: 42, color: "var(--rose-600)" }}>+0,30 pp</span>
+                <span className="pill pill-rose" style={{ fontSize: 13 }}>Cao trào 2 (RQ1, p = 0,673)</span>
               </div>
-              <div style={{ fontSize: 14, color: "var(--ink-800)", lineHeight: 1.42 }}>
-                ACR giữ <code className="mono" style={{ fontWeight: 700 }}>{R3.rollback.tag}</code> (<code className="mono" style={{ fontWeight: 700 }}>{R3.rollback.bundleId}</code>) làm rollback đã duyệt; bản local (<code className="mono">OPEN-WEB-APP.cmd</code>) dự phòng offline và import Tiki.
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 19.5, fontWeight: 800, color: "var(--ink-950)", marginTop: 6 }}>
+                Kết quả âm tính có kiểm soát trên 1.637 nhóm SP mới
+              </div>
+              <div style={{ fontSize: 15.5, color: "var(--ink-600)", marginTop: 4, lineHeight: 1.42 }}>
+                Chưa đủ bằng chứng M5 cải thiện tổng quát hóa theo nhóm sản phẩm; chốt triển khai M4 trước Test theo tiêu chí D-116.
               </div>
             </div>
-          </div>
 
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-            <span style={{ fontSize: 16, color: "var(--ink-600)" }}>
-              Xanh đủ 6/6 trang Web App v2, Execution Trace (<code className="mono" style={{ whiteSpace: "nowrap" }}>?include_trace=1</code>) &amp; giải thích từ.
-            </span>
-            <button type="button" className="btn-chip btn-chip-emerald" style={{ padding: "11px 20px", fontSize: 16.5, whiteSpace: "nowrap", flexShrink: 0 }} onClick={onOpenDemo}>
-              ▶ Mở kịch bản Demo trực tiếp (L)
-            </button>
+            <div className="stagger-3" style={{ padding: "18px 22px", borderRadius: 16, background: "#ffffff", border: "1.5px solid var(--emerald-border)", borderLeft: "6px solid var(--emerald-600)", boxShadow: "var(--shadow-card)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+                <span className="num-display" style={{ fontSize: 42, color: "var(--emerald-600)" }}>−9,15 pp</span>
+                <span className="pill pill-emerald" style={{ fontSize: 13 }}>Cao trào 3 (30 SP đầu cuối)</span>
+              </div>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 19.5, fontWeight: 800, color: "var(--ink-950)", marginTop: 6 }}>
+                Cắt 2/3 bằng chứng nhiễm spam, giữ Recall 75,29%
+              </div>
+              <div style={{ fontSize: 15.5, color: "var(--ink-600)", marginTop: 4, lineHeight: 1.42 }}>
+                Hạ nhiễm spam 13,74% → 4,59% (CI không chứa 0) trên chuẩn C* spam; kiểm toán E06 xác định 28/33 lỗi chỉ thuộc I2.
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Right: Official R05 Load-Test Latency Budget Bullet-Bars (release-3) */}
-        <div className="canvas-open" style={{ justifyContent: "space-between", gap: 16, padding: "4px 0" }}>
+        {/* Right: Direct 5-RQ Answer Matrix */}
+        <div className="stage-canvas stage-canvas--tinted" style={{ padding: "24px 28px", justifyContent: "space-between", gap: 14 }}>
           <div>
-            <p className="editorial-kicker editorial-kicker--emerald">KIỂM TẢI R05 CHÍNH THỨC (RELEASE-3, 5 PHÚT, 2 USER, 2 vCPU / 4 GiB)</p>
+            <p className="editorial-kicker editorial-kicker--violet">TỔNG HỢP TRẢ LỜI 5 CÂU HỎI NGHIÊN CỨU</p>
             <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 6 }}>
-              Đạt 6/6 ngưỡng ngân sách SYSTEM_SPEC §7
+              Mỗi câu hỏi gắn trực tiếp với bằng chứng kiểm định
             </h2>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 15 }}>
-            {budgets.map((b) => {
-              const pct = Math.min(100, (b.actual / b.limit) * 100);
-              return (
-                <div key={b.label} style={{ padding: b.hi ? "10px 14px" : "2px 0", borderRadius: 12, background: b.hi ? "var(--emerald-bg)" : "transparent", border: b.hi ? "1px solid var(--emerald-border)" : "none" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
-                    <span style={{ fontSize: 17, fontWeight: b.hi ? 700 : 600, color: "var(--ink-900)" }}>{b.label}</span>
-                    <span>
-                      <strong className="num-display" style={{ fontSize: 20.5, color: "var(--emerald-700)" }}>{b.actual.toFixed(b.unit === " GiB" ? 2 : b.actual >= 10 ? 1 : 2).replace(".", ",")}{b.unit}</strong>
-                      <span className="num-tabular" style={{ fontSize: 15, color: "var(--ink-500)", marginLeft: 8 }}>/ ≤ {b.limit.toFixed(b.limit >= 10 ? 0 : 1).replace(".", ",")}{b.unit}</span>
-                    </span>
-                  </div>
-                  <div style={{ height: 11, borderRadius: 99, background: "#e2e8f0", overflow: "hidden" }}>
-                    <div className="bar-grow" style={{ width: `${pct}%`, height: "100%", borderRadius: 99, background: b.hi ? "var(--emerald-600)" : "var(--blue-600)" }} />
-                  </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, justifyContent: "space-between" }}>
+            {rqAnswers.map((item) => (
+              <div
+                key={item.rq}
+                style={{
+                  padding: "13px 16px",
+                  borderRadius: 13,
+                  background: "#ffffff",
+                  border: `1.5px solid ${item.border}`,
+                  borderLeft: `5px solid ${item.color}`,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 4,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <span className="mono" style={{ fontSize: 13.5, fontWeight: 800, color: "#ffffff", background: item.color, padding: "2px 9px", borderRadius: 6 }}>
+                    {item.rq}
+                  </span>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 800, color: "var(--ink-950)" }}>
+                    {item.title}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
-
-          <div className="callout-strip callout-strip--emerald" style={{ fontSize: 16, lineHeight: 1.45, padding: "13px 18px" }}>
-            <strong>Độ ổn định (<span className="mono">{R3.tag}</span>, bundle <span className="mono">{R3.bundleId}</span>):</strong> {perf.http200}/{perf.totalRequests} phản hồi HTTP 200, {perf.http429} HTTP 429 (chống quá tải đúng thiết kế), {perf.http5xx} lỗi HTTP 5xx hoặc timeout; xác minh công khai 6/6 trang Web App v2.
+                <div style={{ fontSize: 15, color: "var(--ink-700)", lineHeight: 1.42 }}>
+                  {item.ans}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     );
   }
 
-  // Step 1: SIGNATURE EDITORIAL CONCLUSION (Lab 3 V5 Slide 08 Polish + Full-Circle Evidence Sheet, Zero Dead Voids)
+  // Step 1: Honest Limitations, Evidence-Driven Research Roadmap & Clean Live Demo 5-Min Handoff (Minh)
   return (
-    <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.12fr 0.88fr", gap: 40, height: "100%", alignItems: "stretch" }}>
-      {/* Left: 3 Quantitative Contributions + Offline Application Strip + Structured Limitations */}
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12 }}>
-        <div>
-          <p className="editorial-kicker">BA ĐÓNG GÓP ĐỊNH LƯỢNG ĐÃ KIỂM CHỨNG</p>
-
-          <div className="editorial-kpi-row stagger-1" style={{ padding: "12px 0" }}>
-            <div className="editorial-kpi-num" style={{ color: "var(--blue-brand)" }}>+5,15 pp</div>
-            <div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 21.5, fontWeight: 800, color: "var(--ink-950)" }}>Vượt trội mô hình cổ điển mạnh nhất</div>
-              <div style={{ fontSize: 16.5, color: "var(--ink-600)", marginTop: 3 }}>
-                M4 đạt 77,18% Macro-F1 trên 3.963 đánh giá độc lập (p = 0,0020, ổn định ± 0,36%).
-              </div>
-            </div>
-          </div>
-
-          <div className="editorial-kpi-row stagger-2" style={{ padding: "12px 0" }}>
-            <div className="editorial-kpi-num" style={{ color: "var(--emerald-600)" }}>−68,7%</div>
-            <div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 21.5, fontWeight: 800, color: "var(--ink-950)" }}>Giảm sai số hiệu chỉnh xác suất (ECE-15)</div>
-              <div style={{ fontSize: 16.5, color: "var(--ink-600)", marginTop: 3 }}>
-                Từ 0,0356 xuống 0,0112 cấp tập kiểm tra nhờ Temperature Scaling (giữ nguyên argmax).
-              </div>
-            </div>
-          </div>
-
-          <div className="editorial-kpi-row stagger-3" style={{ padding: "12px 0" }}>
-            <div className="editorial-kpi-num" style={{ color: "var(--violet-600)" }}>−9,15 pp</div>
-            <div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 21.5, fontWeight: 800, color: "var(--ink-950)" }}>Cắt 2/3 bằng chứng nhiễm spam trên báo cáo</div>
-              <div style={{ fontSize: 16.5, color: "var(--ink-600)", marginTop: 3 }}>
-                Từ 13,74% xuống 4,59% trên 30 SP (95% CI [−15,02; −4,84] không chứa 0, giữ Recall 75,29%).
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 4th Concise Application-Value Strip */}
+    <div className="reveal-block" style={{ display: "grid", gridTemplateColumns: "1.08fr 0.92fr", gap: 38, height: "100%", alignItems: "stretch" }}>
+      {/* Left: Honest Limitations + Evidence-Driven Future Work */}
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 18 }}>
         <div
-          className="stagger-3"
           style={{
-            padding: "12px 18px",
-            borderRadius: 13,
-            background: "var(--blue-bg)",
-            border: "1.5px solid var(--blue-border)",
-            display: "grid",
-            gridTemplateColumns: "212px 1fr",
-            alignItems: "center",
-            gap: 20,
+            padding: "22px 26px",
+            borderRadius: 18,
+            background: "var(--rose-bg)",
+            border: "1.5px solid var(--rose-border)",
+            borderTop: "5px solid var(--rose-600)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            flex: 1,
           }}
         >
           <div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: 22.5, fontWeight: 800, color: "var(--blue-700)", lineHeight: 1.15 }}>
-              M4 + I2 offline
-            </div>
-            <div className="mono" style={{ fontSize: 13, fontWeight: 700, color: "var(--emerald-700)", marginTop: 3 }}>
-              2 vCPU / 4 GiB RAM
-            </div>
+            <p className="editorial-kicker editorial-kicker--rose">GIỚI HẠN TRỌNG TÂM CẦN CÔNG KHAI</p>
+            <h2 className="editorial-heading" style={{ fontSize: 27, marginTop: 6 }}>Những điều nghiên cứu chưa giải quyết trọn vẹn</h2>
           </div>
-          <div style={{ fontSize: 15.5, color: "var(--ink-800)", lineHeight: 1.42 }}>
-            <strong>Giá trị ứng dụng:</strong> vận hành độc lập trên 2 vCPU không gọi API ngoài, không lưu PII hay ghi log bình luận, xác minh SHA-256 trước khi phục vụ.
-          </div>
+
+          <ul className="clean-list" style={{ gap: 15, marginTop: 6 }}>
+            <li style={{ fontSize: 18 }}>
+              <span className="list-dot" style={{ background: "var(--rose-600)" }} />
+              <span><strong>Nhạy nhiễu văn bản:</strong> xóa dấu tiếng Việt kéo M4 tụt <strong>−32,31 pp</strong>; câu ngắn ≤ 5 từ trên Live 2026 chỉ đạt Accuracy 44,8%.</span>
+            </li>
+            <li style={{ fontSize: 18 }}>
+              <span className="list-dot" style={{ background: "var(--rose-600)" }} />
+              <span><strong>Chuyển miền ReviewInsight I2:</strong> Recall giảm từ <strong>81,62% → 56,65%</strong> khi rời nhóm điện thoại (nguồn của 28/33 lỗi đầu cuối).</span>
+            </li>
+            <li style={{ fontSize: 18 }}>
+              <span className="list-dot" style={{ background: "var(--rose-600)" }} />
+              <span><strong>Phạm vi thử nghiệm ngữ cảnh:</strong> M5 đóng băng bộ mã hóa mô tả để vừa GPU 8 GiB; biến thể mở khóa hai encoder (M5-ft) chưa thử.</span>
+            </li>
+            <li style={{ fontSize: 18 }}>
+              <span className="list-dot" style={{ background: "var(--rose-600)" }} />
+              <span><strong>Ranh giới sản phẩm:</strong> chỉ hỗ trợ người đọc đối chiếu trích dẫn gốc, không kết luận gian lận hay kiểm định chất lượng thật của hàng hóa.</span>
+            </li>
+          </ul>
         </div>
 
-        {/* Cleanly Spaced Rose-Accented Limitations Block */}
         <div
-          className="reveal-scale"
           style={{
-            padding: "13px 18px",
-            borderRadius: 14,
-            background: "var(--rose-bg)",
-            border: "1.5px solid var(--rose-border)",
-            borderLeft: "5px solid var(--rose-600)",
+            padding: "20px 26px",
+            borderRadius: 18,
+            background: "var(--blue-bg)",
+            border: "1.5px solid var(--blue-border)",
+            borderLeft: "6px solid var(--blue-brand)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 10,
           }}
         >
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 12.5, fontWeight: 800, color: "var(--rose-700)", letterSpacing: "0.07em", textTransform: "uppercase", marginBottom: 8 }}>
-            GIỚI HẠN QUAN TRỌNG &amp; PHẠM VI KHOA HỌC
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px 18px", fontSize: 15, color: "var(--ink-900)", lineHeight: 1.4 }}>
-            <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-              <span className="list-dot" style={{ background: "var(--rose-600)", marginTop: 6 }} />
-              <span><strong>M5 (encoder mô tả đóng băng)</strong> chưa vượt M4 trên SP mới (gcv3 +0,30 pp, p = 0,673).</span>
+          <p className="editorial-kicker">HƯỚNG PHÁT TRIỂN CÓ CĂN CỨ TỪ KIỂM TOÁN LỖI E06</p>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <div style={{ padding: "12px 14px", borderRadius: 12, background: "#ffffff", border: "1px solid var(--blue-border)" }}>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 16.5, fontWeight: 800, color: "var(--violet-700)" }}>1. Ưu tiên cao nhất (I2)</div>
+              <div style={{ fontSize: 15, color: "var(--ink-700)", marginTop: 4, lineHeight: 1.42 }}>
+                Mở rộng dữ liệu gán nhãn khía cạnh đa danh mục ngoài điện thoại để khắc phục sụt Recall và lớp hiếm.
+              </div>
             </div>
-            <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-              <span className="list-dot" style={{ background: "var(--rose-600)", marginTop: 6 }} />
-              <span><strong>Nhạy nhiễu:</strong> bỏ dấu tiếng Việt (−32,31 pp) và câu ngắn ≤ 5 từ.</span>
-            </div>
-            <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-              <span className="list-dot" style={{ background: "var(--rose-600)", marginTop: 6 }} />
-              <span><strong>Sụt Recall I2</strong> ngoài nhóm điện thoại (81,6% → 56,7% trên Eval).</span>
-            </div>
-            <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-              <span className="list-dot" style={{ background: "var(--rose-600)", marginTop: 6 }} />
-              <span><strong>Phạm vi:</strong> chỉ hỗ trợ người đọc đối chiếu, không kết luận gian lận.</span>
+            <div style={{ padding: "12px 14px", borderRadius: 12, background: "#ffffff", border: "1px solid var(--blue-border)" }}>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 16.5, fontWeight: 800, color: "var(--blue-700)" }}>2. Gia cố ReviewGuard (M4/M5)</div>
+              <div style={{ fontSize: 15, color: "var(--ink-700)", marginTop: 4, lineHeight: 1.42 }}>
+                Tăng cường văn bản không dấu &amp; bình luận ≤ 5 từ; thử nghiệm M5 mở khóa encoder trên Group CV khi có GPU lớn hơn.
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Right: Full-Circle Callback + Balanced Verified Folded-Corner Sheet + Attribution */}
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 11 }}>
-        {/* Original messy quote echoed from Slide 01 */}
-        <div style={{ padding: "11px 16px", borderRadius: 13, background: "#ffffff", border: "1.5px solid var(--blue-border)", boxShadow: "var(--shadow-card)" }}>
-          <div className="editorial-kicker" style={{ fontSize: 11.5, marginBottom: 3 }}>TỪ CÂU ĐÁNH GIÁ MỞ ĐẦU (SLIDE 01)</div>
-          <div style={{ fontSize: 18, fontWeight: 600, color: "var(--ink-900)", lineHeight: 1.35 }}>
+      {/* Right: Full-Circle Callback + Clean Live Demo 5-Min Handoff Card (Minh) */}
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}>
+        {/* Full-circle callback to Slide 01 */}
+        <div style={{ padding: "14px 18px", borderRadius: 14, background: "#ffffff", border: "1.5px solid var(--blue-border)", boxShadow: "var(--shadow-card)" }}>
+          <div className="editorial-kicker" style={{ fontSize: 12, marginBottom: 4 }}>KHÉP LẠI VÒNG TRÒN TỪ SLIDE 01</div>
+          <div style={{ fontSize: 18, fontWeight: 600, color: "var(--ink-900)", lineHeight: 1.38 }}>
             “<strong style={{ color: "var(--emerald-700)" }}>Pin dùng cả ngày ổn</strong>, màn hình sắc nét nhưng{" "}
-            <strong style={{ color: "var(--rose-700)" }}>loa hơi nhỏ</strong>.”
+            <strong style={{ color: "var(--rose-700)" }}>loa hơi nhỏ</strong>.” → Lọc sạch nhiễu, tách Dịch vụ, mọi nhận định gắn trích dẫn gốc.
           </div>
         </div>
 
-        {/* Balanced Verified Folded-Corner Product Report Sheet */}
-        <div className="evidence-sheet stagger-2" style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 9, padding: "14px 20px" }}>
+        {/* Dedicated Clean Live Demo 5-Min Handoff Card (paddingRight clears 38px folded corner triangle) */}
+        <div className="evidence-sheet" style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12, padding: "20px 26px" }}>
           <div>
-            <div className="editorial-kicker editorial-kicker--emerald" style={{ fontSize: 11.5 }}>BÁO CÁO ĐẦU RA CÓ BẰNG CHỨNG VIETTRUST</div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 800, color: "var(--ink-950)", marginTop: 3 }}>
-              Mọi nhận định đều truy ngược 1-1 tới câu gốc
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, paddingRight: 44 }}>
+              <span className="editorial-kicker editorial-kicker--emerald">TIẾP NỐI: TRÌNH DIỄN TRỰC TIẾP (5 PHÚT)</span>
+              <span className="pill pill-emerald" style={{ fontSize: 13 }}>Phụ trách: Nguyễn Văn Minh</span>
             </div>
+            <h2 className="editorial-heading" style={{ fontSize: 26, marginTop: 6 }}>
+              Ứng dụng VietTrust sẵn sàng vận hành thực tế
+            </h2>
+            <p style={{ margin: "6px 0 0", fontSize: 15.5, color: "var(--ink-700)", lineHeight: 1.44 }}>
+              Chạy độc lập <strong>M4 + I2</strong> trên 2 vCPU / 4 GiB RAM (đạt 6/6 ngưỡng tải R05, không gọi API ngoài, không lưu dữ liệu cá nhân; chi tiết vận hành tại <strong>Phụ lục P</strong>).
+            </p>
           </div>
 
-          <div style={{ height: 1, background: "var(--slate-line)" }} />
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "10px 14px", borderRadius: 10, background: "var(--emerald-bg)", border: "1px solid var(--emerald-border)", fontSize: 15.5, color: "var(--ink-900)", lineHeight: 1.4 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 3 }}>
-                <strong style={{ color: "var(--emerald-700)" }}>✓ Điểm mạnh (Pin, Màn hình)</strong>
-                <span className="pill pill-emerald" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>Ngưỡng ≥ 2</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+            {LIVE_DEMO_5MIN_STEPS.map((item) => (
+              <div key={item.stepNumber} style={{ display: "grid", gridTemplateColumns: "118px 1fr", gap: 10, padding: "7px 11px", borderRadius: 9, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", alignItems: "center" }}>
+                <span className="mono" style={{ fontSize: 12.5, fontWeight: 800, color: "var(--emerald-700)" }}>{item.window}</span>
+                <span style={{ fontSize: 14, color: "var(--ink-800)", lineHeight: 1.35 }}>
+                  <strong>B{item.stepNumber}.</strong> {item.slideSummary}
+                </span>
               </div>
-              Gắn trích dẫn nguyên văn từ các đánh giá đồng thuận; không chấm điểm tin cậy số và không sinh tóm tắt tự do.
-            </div>
+            ))}
+          </div>
 
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "10px 14px", borderRadius: 10, background: "var(--amber-bg)", border: "1px solid var(--amber-border)", fontSize: 15.5, color: "var(--ink-900)", lineHeight: 1.4 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 3 }}>
-                <strong style={{ color: "var(--amber-700)" }}>✓ Dịch vụ tách riêng (SPAM-2)</strong>
-                <span className="pill pill-amber" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>Không trộn SP</span>
-              </div>
-              Lời khen giao hàng và đóng gói đứng riêng mục Dịch vụ để không làm lệch chất lượng sản phẩm.
-            </div>
-
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "10px 14px", borderRadius: 10, background: "var(--violet-bg)", border: "1px solid var(--violet-border)", fontSize: 15.5, color: "var(--ink-900)", lineHeight: 1.4 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 3 }}>
-                <strong style={{ color: "var(--violet-700)" }}>⚑ Cờ MatchGate tham khảo</strong>
-                <span className="pill pill-violet" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>display_only</span>
-              </div>
-              Cảnh báo đánh giá nghi nhầm loại sản phẩm một cách minh bạch, không xóa ngầm và không sửa nhãn spam.
-            </div>
-
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "10px 14px", borderRadius: 10, background: "var(--slate-bg)", border: "1px solid var(--slate-border)", fontSize: 15.5, color: "var(--ink-900)", lineHeight: 1.4 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 3 }}>
-                <strong style={{ color: "var(--blue-700)" }}>→ Hướng phát triển tiếp theo</strong>
-                <span className="pill pill-blue" style={{ fontSize: 12, padding: "1px 8px", background: "#ffffff" }}>Ưu tiên E06</span>
-              </div>
-              Tăng cường dữ liệu tiếng Việt không dấu và câu ≤ 5 từ cho M4; mở rộng nhãn khía cạnh đa danh mục cho I2.
-            </div>
+          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+            <button type="button" className="btn-chip btn-chip-emerald" style={{ flex: 1, justifyContent: "center", padding: "12px 18px", fontSize: 16 }} onClick={onOpenDemo}>
+              ▶ Mở kịch bản Live Demo 5 phút (L)
+            </button>
+            <button type="button" className="btn-chip btn-chip-violet" style={{ padding: "12px 18px", fontSize: 16, whiteSpace: "nowrap" }} onClick={onOpenDefense}>
+              Cổng Q&amp;A (V)
+            </button>
           </div>
         </div>
 
-        {/* Clean Closing Attribution & Q&A Navigator */}
+        {/* Clean Closing Attribution */}
         <div
           style={{
-            padding: "10px 16px",
-            borderRadius: 13,
+            padding: "13px 18px",
+            borderRadius: 14,
             background: "var(--slate-bg)",
             border: "1px solid var(--slate-border)",
             display: "flex",
@@ -1596,16 +1595,14 @@ export function Slide16SystemAndConclusion({
           }}
         >
           <div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 800, color: "var(--blue-brand)" }}>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: 23, fontWeight: 800, color: "var(--blue-brand)" }}>
               Cảm ơn thầy đã lắng nghe!
             </div>
-            <div style={{ fontSize: 14, color: "var(--ink-600)", marginTop: 2 }}>
-              Thái Quang Huy (24127177) &amp; Nguyễn Văn Minh (24127205), FIT-HCMUS
+            <div style={{ fontSize: 13.5, color: "var(--ink-600)", marginTop: 2 }}>
+              Thái Quang Huy (24127177) &amp; Nguyễn Văn Minh (24127205) | GVHD: TS. Bùi Tiến Lên, FIT&#8209;HCMUS
             </div>
           </div>
-          <button type="button" className="btn-chip btn-chip-violet" style={{ padding: "9px 16px", fontSize: 15.5, whiteSpace: "nowrap" }} onClick={onOpenDefense}>
-            Cổng Q&amp;A (V)
-          </button>
+          <span className="pill pill-slate mono" style={{ fontSize: 13 }}>24KHMT2</span>
         </div>
       </div>
     </div>
