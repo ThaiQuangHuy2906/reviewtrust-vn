@@ -17,6 +17,7 @@ const MIME = {
   ".png": "image/png",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
+  ".ttf": "font/ttf",
   ".json": "application/json; charset=utf-8",
 };
 

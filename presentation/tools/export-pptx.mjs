@@ -6,6 +6,12 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import PptxGenJS from "pptxgenjs";
 import { MAIN_SLIDES, STATIC_SUBMISSION_PAGES } from "../src/data/slidesMeta.ts";
+import {
+  extractStepSpokenScript,
+  getStaticPageTiming,
+  resolvePresenterTransitionCue,
+  stripStepMarkers,
+} from "../src/lib/routeNav.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -63,15 +69,15 @@ async function main() {
   const { server, port } = await startServer();
   const browser = await chromium.launch({ executablePath: findBrowser(), headless: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+    // 1600x900 logical stage at 1.2x deviceScaleFactor produces exact 1920x1080 crisp raster PNGs
+    const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.2 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     const pptx = new PptxGenJS();
     pptx.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 in (16:9)
     pptx.author = "Thái Quang Huy & Nguyễn Văn Minh (24KHMT2, FIT-HCMUS)";
-    pptx.title = "VietTrust: Static Submission Deck (26 Content-Complete Pages)";
+    pptx.title = `VietTrust: Static Submission Deck (${STATIC_SUBMISSION_PAGES.length} Content-Complete Pages)`;
     pptx.subject = "Machine Learning Final Project Defense";
 
-    // Render directly from ?print=submission so PPTX matches VietTrust-Submission-Static.pdf 1-to-1 (VT-07)
     const url = `http://127.0.0.1:${port}/?print=submission`;
     await page.goto(url, { waitUntil: "networkidle" });
     await page.evaluate(async () => {
@@ -101,20 +107,43 @@ async function main() {
         h: "100%",
       });
       if (slideMeta) {
-        const partInfo = spec.staticVariant === "unified"
+        const nextSpec = STATIC_SUBMISSION_PAGES[i + 1];
+        const resolvedTransition = resolvePresenterTransitionCue({
+          currentId: spec.slideId,
+          currentStep: spec.step,
+          currentSubStep: 0,
+          routeId: "full",
+          nextTarget: nextSpec ? { id: nextSpec.slideId, step: nextSpec.step, subStep: 0 } : null,
+          isCurrentOnRoute: true,
+        });
+        const isUnified = spec.staticVariant === "unified";
+        const pageScript = isUnified
+          ? stripStepMarkers(slideMeta.deliveryScript)
+          : extractStepSpokenScript(slideMeta, spec.step);
+        const partInfo = isUnified
           ? "Bố cục tĩnh đầy đủ"
           : slideMeta.stepLabels.length > 1
             ? `Phần ${spec.step + 1}/${slideMeta.stepLabels.length}: ${slideMeta.stepLabels[spec.step]}`
             : "Trang đơn";
+        const pageTiming = getStaticPageTiming(spec);
+        const nextSlideMeta = nextSpec ? byId.get(nextSpec.slideId) : undefined;
+        const navCueForStatic =
+          nextSpec?.staticVariant === "unified" && nextSlideMeta
+            ? `Slide ${nextSlideMeta.badge}: ${nextSlideMeta.title}.`
+            : resolvedTransition.navCue;
+        const spokenBridgeLine = resolvedTransition.spokenTransition
+          ? `LỚP B - CÂU NỐI NÓI TỰ NHIÊN:\n${resolvedTransition.spokenTransition}\n\n`
+          : "";
         slide.addNotes(
-          `[Trang ${spec.pageLabel} (${partInfo}) | ${slideMeta.speaker}, ~${slideMeta.durationSec}s | ${slideMeta.section}]\n`
-          + `KỊCH BẢN NÓI (DELIVERY SCRIPT):\n${slideMeta.deliveryScript}\n\n`
-          + `CHUYỂN TIẾP: ${slideMeta.transitionCue}\n`
+          `[Trang ${spec.pageLabel} (${partInfo}) | ${slideMeta.speaker} | ${pageTiming.label} | ${slideMeta.section}]\n`
+          + `LỚP A - LỜI THOẠI TRANG NÀY:\n${pageScript}\n\n`
+          + spokenBridgeLine
+          + `LỚP C - ĐIỀU HƯỚNG (${resolvedTransition.heading}): ${navCueForStatic}\n`
           + `RÚT GỌN KHI CHẬM NHỊP: ${slideMeta.shortPathCue}\n\n`
           + `TÀI LIỆU TRA CỨU (PRESENTER REFERENCE):\n${slideMeta.presenterReference}\n\n`
           + `Takeaway: ${slideMeta.takeaway}\n`
           + `Evidence: ${slideMeta.evidenceRef}\n`
-          + `(Bản nộp tĩnh raster 1920x1080 đầy đủ nội dung không phụ thuộc animation; bản trình chiếu tương tác 16 slide nằm ở VietTrust-Presentation-Offline.html.)`,
+          + `(Tổng cộng dồn 34 trang tĩnh: lộ trình 15p = 820s [Huy 440s + Minh 380s; +80s dự phòng = 900s] | bản Full = 1.285s [Huy 695s + Minh 590s]; Live Demo & S18 tính riêng. Bản trình chiếu tương tác 18 slide chính + 17 phụ lục A–Q nằm ở VietTrust-Presentation-Offline.html.)`,
         );
       }
     }

@@ -60,9 +60,45 @@ export interface LiveDemoStep {
   readonly modalDetail: string;
 }
 
+export interface AdaptiveDemoPath {
+  readonly id: "quick" | "standard" | "extended";
+  readonly label: string;
+  readonly durationHint: string;
+  readonly steps: readonly number[];
+  readonly summary: string;
+}
+
 /**
- * Single Source of Truth for Minh's 5-minute Live Demo schedule, shared by
- * Slide 16 Step 1 (MainSlidesPart3.tsx) and LiveDemoModal (Overlays.tsx).
+ * Reference Live Demo paths for Nguyễn Văn Minh (adaptable to actual announced time slot;
+ * 5 minutes is a preparation reference, NOT an official course constraint).
+ */
+export const ADAPTIVE_DEMO_PATHS: readonly AdaptiveDemoPath[] = [
+  {
+    id: "quick",
+    label: "Nhanh (2–3 phút)",
+    durationHint: "2–3 phút tham chiếu",
+    steps: [2, 3, 4],
+    summary: "Chạy ngay 12 đánh giá mẫu (định tuyến 4 nhóm + trích dẫn m_min = 2) và 1 ca biên MIXED_EVIDENCE trên /review.html.",
+  },
+  {
+    id: "standard",
+    label: "Chuẩn tham chiếu (5 phút)",
+    durationHint: "5 phút tham chiếu",
+    steps: [1, 2, 3, 4, 5],
+    summary: "Đủ 5 bước B1–B5: xác nhận release-3 → 12 đánh giá mẫu → Execution Trace → ca biên MIXED_EVIDENCE & Occlusion → /model.html & Q&A.",
+  },
+  {
+    id: "extended",
+    label: "Mở rộng (7+ phút / Q&A)",
+    durationHint: "7+ phút tham chiếu",
+    steps: [1, 2, 3, 4, 5],
+    summary: "Đủ B1–B5 cộng thêm nhập thử câu đánh giá trực tiếp từ giảng viên, kiểm tra cờ MatchGate và thử so sánh câu mất dấu tiếng Việt.",
+  },
+] as const;
+
+/**
+ * Single Source of Truth for Minh's reference 5-step Live Demo flow, shared by
+ * PresenterConsole.tsx and LiveDemoModal (Overlays.tsx).
  */
 export const LIVE_DEMO_5MIN_STEPS: readonly LiveDemoStep[] = [
   {

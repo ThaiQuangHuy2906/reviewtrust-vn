@@ -17,6 +17,28 @@ import {
 import { SlideFrame } from "./components/SlideFrame";
 import { APPENDICES, MAIN_SLIDES, STATIC_SUBMISSION_PAGES } from "./data/slidesMeta";
 import {
+  DEFAULT_EXPLORE_STATE,
+  getDefaultSummarySubStep,
+  getFirstStopInRouteForSlide,
+  getInitialSubStepForReveal,
+  getInternalStepSpec,
+  getNearestReturnStop,
+  getNextRouteStop,
+  getPrevRouteStop,
+  getRouteById,
+  getRouteStop,
+  getSlideStepCount,
+  getSubStepCount,
+  hasExploreControls,
+  isStopInRoute,
+  isValidRouteId,
+  resolvePresenterSpokenCue,
+  resolvePresenterTransitionCue,
+  type DeckPosition,
+  type DeliveryRouteId,
+  type ExploreState,
+} from "./lib/routeNav";
+import {
   AppendixA,
   AppendixB,
   AppendixC,
@@ -35,56 +57,75 @@ import {
   AppendixN,
   AppendixO,
   AppendixP,
+  AppendixQ,
 } from "./slides/AppendicesPart2";
 import {
   Slide01Hero,
   Slide02Problem,
-  Slide03ResearchQuestions,
-  Slide04SystemSolution,
-  Slide05DatasetsAudit,
-  Slide06MetricsAndProtocol,
+  Slide03FormulationAndRQ,
+  Slide04DatasetsAndChallenges,
+  Slide05Methodology,
 } from "./slides/MainSlidesPart1";
 import {
-  Slide07ModelSelection,
-  Slide08NeuralArchitecture,
-  Slide09WorkedExampleGuard,
-  Slide10GuardTestResults,
-  Slide11ContextFinding,
+  Slide06NeuralArchitecture,
+  Slide07TrainingAndScreening,
+  Slide08GuardTestResults,
+  Slide09ContextFinding,
 } from "./slides/MainSlidesPart2";
 import {
-  Slide12ReliabilityAndLive,
+  Slide10CalibrationMechanism,
+  Slide11RobustnessAndLive,
+  Slide12ApplicationPipeline,
   Slide13InsightAndMatchGate,
   Slide14WorkedExampleE2E,
   Slide15EndToEndAndErrors,
-  Slide16SystemAndConclusion,
+  Slide16ConclusionAndLimits,
+  Slide17DemoTransition,
+  Slide18ThankYouQA,
 } from "./slides/MainSlidesPart3";
 
 const MAIN_IDS = MAIN_SLIDES.map((s) => s.id);
 const APPENDIX_IDS = APPENDICES.map((a) => a.id);
 const ALL_VALID_IDS = new Set([...MAIN_IDS, ...APPENDIX_IDS]);
-const LAST_MAIN_ID = MAIN_IDS[MAIN_IDS.length - 1] ?? "s16";
+const LAST_MAIN_ID = MAIN_IDS[MAIN_IDS.length - 1] ?? "s18";
 
 function getStepCount(id: string): number {
-  const m = MAIN_SLIDES.find((s) => s.id === id);
-  return m ? m.stepLabels.length : 1;
+  return getSlideStepCount(id);
 }
 
-function parseHashLocation(): { id: string; step: number } {
+function parseHashLocation(): {
+  id: string;
+  step: number;
+  subStep: number;
+  routeId: DeliveryRouteId;
+} {
   const raw = window.location.hash.replace(/^#/, "");
   const params = new URLSearchParams(raw);
+  const q = new URLSearchParams(window.location.search);
   const id = params.get("slide") ?? "s01";
   const safeId = ALL_VALID_IDS.has(id) ? id : "s01";
   const maxStep = getStepCount(safeId) - 1;
-  const parsed = Number(params.get("step") ?? "0");
-  const safeStep = Number.isFinite(parsed) ? Math.max(0, Math.min(maxStep, Math.floor(parsed))) : 0;
-  return { id: safeId, step: safeStep };
+  const parsedStep = Number(params.get("step") ?? "0");
+  const safeStep = Number.isFinite(parsedStep)
+    ? Math.max(0, Math.min(maxStep, Math.floor(parsedStep)))
+    : 0;
+  const rawRoute = params.get("route") ?? q.get("route");
+  const safeRoute: DeliveryRouteId = isValidRouteId(rawRoute) ? rawRoute : "15m";
+  const maxSub = getSubStepCount(safeId, safeStep) - 1;
+  const rawSub = params.get("sub");
+  const safeSub =
+    rawSub !== null && Number.isFinite(Number(rawSub))
+      ? Math.max(0, Math.min(maxSub, Math.floor(Number(rawSub))))
+      : getInitialSubStepForReveal(safeId, safeStep, safeRoute);
+  return { id: safeId, step: safeStep, subStep: safeSub, routeId: safeRoute };
 }
 
 function getQueryFlags() {
   const q = new URLSearchParams(window.location.search);
   return {
-    mode: q.get("mode"), // "presenter" | null
-    print: q.get("print"), // "main" | "appendix" | "steps" | "full" | null
+    mode: q.get("mode"), // "presenter" | "single" | null
+    print: q.get("print"), // "submission" | "main" | "appendix" | "steps" | "full" | null
+    singleFallback: q.get("fallback") === "single" || q.get("mode") === "single",
   };
 }
 
@@ -94,18 +135,70 @@ export function App() {
 
   const [currentId, setCurrentId] = useState<string>(initial.id);
   const [currentStep, setCurrentStep] = useState<number>(initial.step);
+  const [currentSubStep, setCurrentSubStep] = useState<number>(initial.subStep);
+  const [activeRouteId, setActiveRouteId] = useState<DeliveryRouteId>(initial.routeId);
+  const [lastOnRouteStop, setLastOnRouteStop] = useState<DeckPosition | null>(() =>
+    isStopInRoute(initial.id, initial.step, initial.subStep, initial.routeId)
+      ? { id: initial.id, step: initial.step, subStep: initial.subStep }
+      : null,
+  );
   const [transitionDir, setTransitionDir] = useState<"forward" | "backward" | "step">("forward");
-  const [returnStack, setReturnStack] = useState<Array<{ id: string; step: number }>>([]);
+  const [returnStack, setReturnStack] = useState<DeckPosition[]>([]);
   const [replayKey, setReplayKey] = useState(0);
+  const [exploreState, setExploreState] = useState<ExploreState>(DEFAULT_EXPLORE_STATE);
+  // Optional on-stage exploration toolbar is hidden by default for a clean Audience screen (toggle with I or U dock).
+  const [exploreBarOpen, setExploreBarOpen] = useState(false);
 
   const [modal, setModal] = useState<"none" | "overview" | "defense" | "demo" | "shortcuts" | "goto">("none");
   const [notesOpen, setNotesOpen] = useState(false);
-  const [dockPinned, setDockPinned] = useState(false);
+  // Strict Audience Mode by default: L/V/N private presenter overlays are disabled unless explicitly switched to single-screen fallback (?fallback=single or Alt+Shift+P).
+  const [singleScreenFallback, setSingleScreenFallback] = useState(flags.singleFallback);
+  // Controls are strictly hidden by default on audience screen (never pointer-triggered); toggle explicitly with U.
+  const [dockVisible, setDockVisible] = useState(false);
 
   const [scale, setScale] = useState(1);
   const bcRef = useRef<BroadcastChannel | null>(null);
   const presenterWinRef = useRef<Window | null>(null);
-  const isRemoteUpdateRef = useRef(false);
+  const senderIdRef = useRef<string>(`vt-${Math.random().toString(36).slice(2, 10)}`);
+  const lastAppliedSigRef = useRef<string>("");
+  const latestRouteRef = useRef<DeliveryRouteId>(activeRouteId);
+  const latestExploreRef = useRef<ExploreState>(exploreState);
+  const latestReplayRef = useRef<number>(replayKey);
+  latestRouteRef.current = activeRouteId;
+  latestExploreRef.current = exploreState;
+  latestReplayRef.current = replayKey;
+
+  const handleExploreChange = useCallback((patch: Partial<ExploreState>) => {
+    setExploreState((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  // Guaranteed invariant (B01 defense-in-depth): disabling singleScreenFallback immediately closes ALL private overlays.
+  const toggleSingleScreenFallback = useCallback(() => {
+    setSingleScreenFallback((prev) => {
+      const next = !prev;
+      if (!next) {
+        setNotesOpen(false);
+        setModal((m) => (m === "defense" || m === "demo" ? "none" : m));
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+      }
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!singleScreenFallback) {
+      setNotesOpen(false);
+      setModal((m) => (m === "defense" || m === "demo" ? "none" : m));
+    }
+  }, [singleScreenFallback]);
+
+  useEffect(() => {
+    if (!hasExploreControls(currentId, currentStep)) {
+      setExploreBarOpen(false);
+    }
+  }, [currentId, currentStep]);
 
   useEffect(() => {
     document.body.classList.remove("mode-stage", "mode-print", "mode-presenter");
@@ -123,9 +216,8 @@ export function App() {
     const recalc = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const pad = vw >= 1920 && vh >= 1080 ? 0 : 12;
-      const sx = (vw - pad * 2) / 1920;
-      const sy = (vh - pad * 2) / 1080;
+      const sx = vw / 1600;
+      const sy = vh / 900;
       setScale(Math.max(0.2, Math.min(sx, sy)));
     };
     recalc();
@@ -133,42 +225,101 @@ export function App() {
     return () => window.removeEventListener("resize", recalc);
   }, [flags.mode, flags.print]);
 
-  const broadcastState = useCallback((id: string, step: number) => {
-    if (isRemoteUpdateRef.current) return;
-    const payload: PresenterStatePayload = { id, step, updatedAt: Date.now() };
-    try {
-      bcRef.current?.postMessage(payload);
-    } catch {
-      // BroadcastChannel unavailable
-    }
-    try {
-      window.localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Storage blocked on strict file:// origin
-    }
-    try {
-      const msg = { type: SYNC_CHANNEL, ...payload };
-      if (presenterWinRef.current && !presenterWinRef.current.closed) {
-        presenterWinRef.current.postMessage(msg, "*");
+  const serializeSyncSig = (
+    id: string,
+    step: number,
+    subStep: number,
+    routeId: DeliveryRouteId,
+    explore: ExploreState,
+    syncReplayKey: number,
+  ) => JSON.stringify([id, step, subStep, routeId, explore, syncReplayKey]);
+
+  const broadcastState = useCallback(
+    (
+      id: string,
+      step: number,
+      subStep: number,
+      routeId: DeliveryRouteId,
+      explore: ExploreState,
+      syncReplayKey: number,
+    ) => {
+      const sig = serializeSyncSig(id, step, subStep, routeId, explore, syncReplayKey);
+      if (sig === lastAppliedSigRef.current) {
+        lastAppliedSigRef.current = "";
+        return;
       }
-      if (window.opener && !window.opener.closed) {
-        window.opener.postMessage(msg, "*");
+      const payload: PresenterStatePayload = {
+        senderId: senderIdRef.current,
+        id,
+        step,
+        subStep,
+        routeId,
+        explore,
+        replayKey: syncReplayKey,
+        updatedAt: Date.now(),
+      };
+      try {
+        bcRef.current?.postMessage(payload);
+      } catch {
+        // BroadcastChannel unavailable
       }
-    } catch {
-      // Cross-window postMessage unavailable
-    }
-  }, []);
+      try {
+        window.localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(payload));
+      } catch {
+        // Storage blocked on strict file:// origin
+      }
+      try {
+        const msg = { type: SYNC_CHANNEL, ...payload };
+        if (presenterWinRef.current && !presenterWinRef.current.closed) {
+          presenterWinRef.current.postMessage(msg, "*");
+        }
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(msg, "*");
+        }
+      } catch {
+        // Cross-window postMessage unavailable
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     if (flags.print) return;
     const applyRemote = (data: PresenterStatePayload | null | undefined) => {
       if (!data || !ALL_VALID_IDS.has(data.id)) return;
-      isRemoteUpdateRef.current = true;
+      if (data.senderId && data.senderId === senderIdRef.current) return;
+      const safeStep = Math.max(0, Math.min(getStepCount(data.id) - 1, data.step));
+      const maxSub = getSubStepCount(data.id, safeStep) - 1;
+      const safeSub =
+        typeof data.subStep === "number" && Number.isFinite(data.subStep)
+          ? Math.max(0, Math.min(maxSub, Math.floor(data.subStep)))
+          : 0;
+      const nextRoute: DeliveryRouteId = isValidRouteId(data.routeId) ? data.routeId : latestRouteRef.current;
+      const nextExplore: ExploreState = data.explore ?? latestExploreRef.current;
+      const nextReplay =
+        typeof data.replayKey === "number" && Number.isFinite(data.replayKey)
+          ? data.replayKey
+          : latestReplayRef.current;
+      lastAppliedSigRef.current = serializeSyncSig(
+        data.id,
+        safeStep,
+        safeSub,
+        nextRoute,
+        nextExplore,
+        nextReplay,
+      );
       setCurrentId(data.id);
-      setCurrentStep(Math.max(0, Math.min(getStepCount(data.id) - 1, data.step)));
-      window.setTimeout(() => {
-        isRemoteUpdateRef.current = false;
-      }, 0);
+      setCurrentStep(safeStep);
+      setCurrentSubStep(safeSub);
+      if (isValidRouteId(data.routeId)) {
+        setActiveRouteId(data.routeId);
+      }
+      if (data.explore) {
+        setExploreState(data.explore);
+      }
+      if (typeof data.replayKey === "number" && Number.isFinite(data.replayKey)) {
+        setReplayKey(data.replayKey);
+      }
     };
     try {
       const bc = new BroadcastChannel(SYNC_CHANNEL);
@@ -202,13 +353,31 @@ export function App() {
   }, [flags.print]);
 
   useEffect(() => {
+    if (!currentId.startsWith("a") && isStopInRoute(currentId, currentStep, currentSubStep, activeRouteId)) {
+      setLastOnRouteStop({ id: currentId, step: currentStep, subStep: currentSubStep });
+    }
+  }, [currentId, currentStep, currentSubStep, activeRouteId]);
+
+  useEffect(() => {
     if (flags.print) return;
-    const targetHash = `#slide=${currentId}&step=${currentStep}`;
+    const subSuffix =
+      getSubStepCount(currentId, currentStep) > 1 || currentSubStep > 0
+        ? `&sub=${currentSubStep}`
+        : "";
+    const routeSuffix = activeRouteId !== "15m" ? `&route=${activeRouteId}` : "";
+    const targetHash = `#slide=${currentId}&step=${currentStep}${subSuffix}${routeSuffix}`;
     if (window.location.hash !== targetHash) {
       window.history.replaceState(null, "", targetHash);
     }
-    broadcastState(currentId, currentStep);
-  }, [currentId, currentStep, flags.print, broadcastState]);
+    const meta = MAIN_SLIDES.find((s) => s.id === currentId);
+    const app = APPENDICES.find((a) => a.id === currentId);
+    document.title = meta
+      ? `VietTrust | ${meta.badge}/${MAIN_SLIDES.length}`
+      : app
+        ? `VietTrust | Phụ lục ${app.code}`
+        : "VietTrust | Bảo vệ Đồ án Học máy";
+    broadcastState(currentId, currentStep, currentSubStep, activeRouteId, exploreState, replayKey);
+  }, [currentId, currentStep, currentSubStep, activeRouteId, exploreState, replayKey, flags.print, broadcastState]);
 
   useEffect(() => {
     if (flags.print) return;
@@ -216,18 +385,20 @@ export function App() {
       const loc = parseHashLocation();
       setCurrentId(loc.id);
       setCurrentStep(loc.step);
+      setCurrentSubStep(loc.subStep);
+      setActiveRouteId(loc.routeId);
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, [flags.print]);
 
   const navigateTo = useCallback(
-    (targetId: string, targetStep = 0) => {
+    (targetId: string, targetStep = 0, targetSubStep?: number) => {
       if (!ALL_VALID_IDS.has(targetId)) return;
       const goingToAppendix = targetId.startsWith("a");
       const currentlyInMain = !currentId.startsWith("a");
       if (goingToAppendix && currentlyInMain) {
-        setReturnStack((prev) => [...prev, { id: currentId, step: currentStep }]);
+        setReturnStack((prev) => [...prev, { id: currentId, step: currentStep, subStep: currentSubStep }]);
       }
       if (targetId === currentId) {
         setTransitionDir("step");
@@ -238,10 +409,19 @@ export function App() {
         setTransitionDir(oldIdx >= 0 && newIdx >= 0 && newIdx < oldIdx ? "backward" : "forward");
       }
       const clampedStep = Math.max(0, Math.min(getStepCount(targetId) - 1, targetStep));
+      const maxSub = getSubStepCount(targetId, clampedStep) - 1;
+      const resolvedSub =
+        typeof targetSubStep === "number"
+          ? Math.max(0, Math.min(maxSub, targetSubStep))
+          : getInitialSubStepForReveal(targetId, clampedStep, activeRouteId);
       setCurrentId(targetId);
       setCurrentStep(clampedStep);
+      setCurrentSubStep(resolvedSub);
+      if (targetId === "s10" && clampedStep === 0) {
+        setExploreState((prev) => (prev.s10aTemp === null ? prev : { ...prev, s10aTemp: null }));
+      }
     },
-    [currentId, currentStep],
+    [currentId, currentStep, currentSubStep, activeRouteId],
   );
 
   const returnFromAppendix = useCallback(() => {
@@ -250,50 +430,90 @@ export function App() {
       if (prev.length === 0) {
         setCurrentId(LAST_MAIN_ID);
         setCurrentStep(0);
+        setCurrentSubStep(0);
         return prev;
       }
       const last = prev[prev.length - 1];
       setCurrentId(last.id);
       setCurrentStep(last.step);
+      setCurrentSubStep(last.subStep);
       return prev.slice(0, -1);
     });
   }, []);
 
   const stepNext = useCallback(
     (skipInnerSteps = false) => {
-      const isApp = currentId.startsWith("a");
-      const list = isApp ? APPENDIX_IDS : MAIN_IDS;
-      const idx = list.indexOf(currentId);
-      const maxStep = getStepCount(currentId) - 1;
-      if (!skipInnerSteps && currentStep < maxStep) {
+      const nextPos = getNextRouteStop(currentId, currentStep, currentSubStep, activeRouteId, skipInnerSteps);
+      if (!nextPos) return;
+      if (nextPos.id === currentId) {
         setTransitionDir("step");
-        setCurrentStep((s) => s + 1);
-      } else if (idx >= 0 && idx < list.length - 1) {
+      } else {
         setTransitionDir("forward");
-        setCurrentId(list[idx + 1]);
-        setCurrentStep(0);
+      }
+      setCurrentId(nextPos.id);
+      setCurrentStep(nextPos.step);
+      setCurrentSubStep(nextPos.subStep);
+      if (nextPos.id === "s10" && nextPos.step === 0) {
+        setExploreState((prev) => (prev.s10aTemp === null ? prev : { ...prev, s10aTemp: null }));
       }
     },
-    [currentId, currentStep],
+    [currentId, currentStep, currentSubStep, activeRouteId],
   );
 
   const stepPrev = useCallback(
     (skipInnerSteps = false) => {
-      const isApp = currentId.startsWith("a");
-      const list = isApp ? APPENDIX_IDS : MAIN_IDS;
-      const idx = list.indexOf(currentId);
-      if (!skipInnerSteps && currentStep > 0) {
+      const prevPos = getPrevRouteStop(currentId, currentStep, currentSubStep, activeRouteId, skipInnerSteps);
+      if (!prevPos) return;
+      if (prevPos.id === currentId) {
         setTransitionDir("step");
-        setCurrentStep((s) => s - 1);
-      } else if (idx > 0) {
+      } else {
         setTransitionDir("backward");
-        const prevId = list[idx - 1];
-        setCurrentId(prevId);
-        setCurrentStep(skipInnerSteps ? 0 : getStepCount(prevId) - 1);
+      }
+      setCurrentId(prevPos.id);
+      setCurrentStep(prevPos.step);
+      setCurrentSubStep(prevPos.subStep);
+      if (prevPos.id === "s10" && prevPos.step === 0) {
+        setExploreState((prev) => (prev.s10aTemp === null ? prev : { ...prev, s10aTemp: null }));
       }
     },
-    [currentId, currentStep],
+    [currentId, currentStep, currentSubStep, activeRouteId],
   );
+
+  const handleReplay = useCallback(() => {
+    setReplayKey((k) => k + 1);
+  }, []);
+
+  const handleResetSlide = useCallback(() => {
+    setTransitionDir("step");
+    const firstPos = currentId.startsWith("a")
+      ? { id: currentId, step: 0, subStep: 0 }
+      : getFirstStopInRouteForSlide(currentId, activeRouteId);
+    setCurrentStep(firstPos.step);
+    setCurrentSubStep(firstPos.subStep);
+    setExploreState(DEFAULT_EXPLORE_STATE);
+    setExploreBarOpen(false);
+    setReplayKey((k) => k + 1);
+  }, [currentId, activeRouteId]);
+
+  const handleSubStepSelect = useCallback((nextSub: number) => {
+    const maxSub = getSubStepCount(currentId, currentStep) - 1;
+    const clamped = Math.max(0, Math.min(maxSub, nextSub));
+    setTransitionDir("step");
+    setCurrentSubStep(clamped);
+    if (currentId === "s10" && currentStep === 0) {
+      setExploreState((prev) => (prev.s10aTemp === null ? prev : { ...prev, s10aTemp: null }));
+    }
+  }, [currentId, currentStep]);
+
+  const returnToRoute = useCallback(() => {
+    const target = getNearestReturnStop(currentId, currentStep, currentSubStep, activeRouteId, lastOnRouteStop);
+    navigateTo(target.id, target.step, target.subStep);
+  }, [currentId, currentStep, currentSubStep, activeRouteId, lastOnRouteStop, navigateTo]);
+
+  const handleSelectRoute = useCallback((nextRouteId: DeliveryRouteId) => {
+    // Switching route updates navigation behavior & metadata WITHOUT auto-jumping slides.
+    setActiveRouteId(nextRouteId);
+  }, []);
 
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
@@ -306,13 +526,26 @@ export function App() {
   const openPresenterWindow = useCallback(() => {
     const url = new URL(window.location.href);
     url.searchParams.set("mode", "presenter");
-    url.hash = `#slide=${currentId}&step=${currentStep}`;
+    const subSuffix =
+      getSubStepCount(currentId, currentStep) > 1 || currentSubStep > 0
+        ? `&sub=${currentSubStep}`
+        : "";
+    const routeSuffix = activeRouteId !== "15m" ? `&route=${activeRouteId}` : "";
+    url.hash = `#slide=${currentId}&step=${currentStep}${subSuffix}${routeSuffix}`;
     presenterWinRef.current = window.open(url.toString(), "viettrust-presenter", "width=1360,height=820");
-  }, [currentId, currentStep]);
+  }, [currentId, currentStep, currentSubStep, activeRouteId]);
 
   useEffect(() => {
     if (flags.print || flags.mode === "presenter") return;
     const onKey = (e: KeyboardEvent) => {
+      // B01 FIX: Global presenter-isolation kill-switch MUST run BEFORE input-focus and modal guards.
+      if ((e.key === "p" || e.key === "P" || e.code === "KeyP") && e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleSingleScreenFallback();
+        return;
+      }
+
       if (e.key === "Escape") {
         if (modal !== "none") {
           setModal("none");
@@ -320,6 +553,14 @@ export function App() {
         }
         if (notesOpen) {
           setNotesOpen(false);
+          return;
+        }
+        if (exploreBarOpen) {
+          setExploreBarOpen(false);
+          return;
+        }
+        if (dockVisible) {
+          setDockVisible(false);
           return;
         }
         if (e.target instanceof HTMLElement) e.target.blur();
@@ -338,29 +579,51 @@ export function App() {
         stepPrev(e.shiftKey);
       } else if (e.key === "Home") {
         e.preventDefault();
-        navigateTo("s01", 0);
+        navigateTo("s01", 0, 0);
       } else if (e.key === "End") {
         e.preventDefault();
-        navigateTo(LAST_MAIN_ID, 0);
+        navigateTo(LAST_MAIN_ID, 0, 0);
       } else if (e.key === "Backspace" && currentId.startsWith("a")) {
         e.preventDefault();
         returnFromAppendix();
+      } else if (e.key === "a" || e.key === "A") {
+        e.preventDefault();
+        const lastStep = getStepCount(currentId) - 1;
+        const lastSub = getSubStepCount(currentId, lastStep) - 1;
+        setTransitionDir("step");
+        setCurrentStep(lastStep);
+        setCurrentSubStep(lastSub);
+        if (currentId === "s10") {
+          setExploreState((prev) => ({ ...prev, s10aTemp: null }));
+        }
+      } else if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        if (e.shiftKey) {
+          handleResetSlide();
+        } else {
+          handleReplay();
+        }
+      } else if ((e.key === "i" || e.key === "I") && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault();
+        if (hasExploreControls(currentId, currentStep)) {
+          setExploreBarOpen((v) => !v);
+        }
       } else if (e.key === "o" || e.key === "O") {
         e.preventDefault();
         setModal("overview");
       } else if (e.key === "g" || e.key === "G") {
         e.preventDefault();
         setModal("goto");
-      } else if (e.key === "v" || e.key === "V") {
+      } else if (singleScreenFallback && (e.key === "v" || e.key === "V")) {
         e.preventDefault();
         setModal("defense");
-      } else if (e.key === "l" || e.key === "L") {
+      } else if (singleScreenFallback && (e.key === "l" || e.key === "L")) {
         e.preventDefault();
         setModal("demo");
-      } else if (e.key === "n" || e.key === "N") {
+      } else if (singleScreenFallback && (e.key === "n" || e.key === "N")) {
         e.preventDefault();
         setNotesOpen((v) => !v);
-      } else if (e.key === "p" || e.key === "P") {
+      } else if ((e.key === "p" || e.key === "P") && !e.altKey && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         openPresenterWindow();
       } else if (e.key === "f" || e.key === "F") {
@@ -368,41 +631,116 @@ export function App() {
         toggleFullscreen();
       } else if (e.key === "u" || e.key === "U") {
         e.preventDefault();
-        setDockPinned((v) => !v);
-      } else if (e.key === "r" || e.key === "R") {
-        e.preventDefault();
-        setReplayKey((k) => k + 1);
+        setDockVisible((v) => !v);
       } else if (e.key === "?") {
         e.preventDefault();
         setModal("shortcuts");
       } else if (/^[1-9]$/.test(e.key) && !e.ctrlKey && !e.altKey && !e.metaKey) {
         e.preventDefault();
-        navigateTo(`s0${e.key}`, 0);
+        const targetSlideId = `s0${e.key}`;
+        const stop = getFirstStopInRouteForSlide(targetSlideId, activeRouteId);
+        navigateTo(stop.id, stop.step, stop.subStep);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [flags.mode, flags.print, modal, notesOpen, currentId, stepNext, stepPrev, navigateTo, returnFromAppendix, openPresenterWindow, toggleFullscreen]);
+  }, [
+    flags.mode,
+    flags.print,
+    modal,
+    notesOpen,
+    exploreBarOpen,
+    dockVisible,
+    singleScreenFallback,
+    currentId,
+    currentStep,
+    activeRouteId,
+    stepNext,
+    stepPrev,
+    navigateTo,
+    returnFromAppendix,
+    handleReplay,
+    handleResetSlide,
+    openPresenterWindow,
+    toggleFullscreen,
+    toggleSingleScreenFallback,
+  ]);
 
   const renderSlideBody = useCallback(
-    (id: string, step: number, staticMode = false): ReactNode => {
+    (
+      id: string,
+      step: number,
+      subStep = 0,
+      staticMode = false,
+      allowStageControls = false,
+    ): ReactNode => {
+      const effectiveSub = staticMode ? getDefaultSummarySubStep(id, step) : subStep;
+      const showControls = !staticMode && allowStageControls;
       switch (id) {
-        case "s01": return <Slide01Hero onJump={(t) => navigateTo(t, 0)} />;
+        case "s01": return <Slide01Hero />;
         case "s02": return <Slide02Problem step={step} staticMode={staticMode} />;
-        case "s03": return <Slide03ResearchQuestions step={step} staticMode={staticMode} />;
-        case "s04": return <Slide04SystemSolution step={step} />;
-        case "s05": return <Slide05DatasetsAudit step={step} />;
-        case "s06": return <Slide06MetricsAndProtocol step={step} />;
-        case "s07": return <Slide07ModelSelection step={step} />;
-        case "s08": return <Slide08NeuralArchitecture step={step} />;
-        case "s09": return <Slide09WorkedExampleGuard step={step} staticMode={staticMode} />;
-        case "s10": return <Slide10GuardTestResults step={step} />;
-        case "s11": return <Slide11ContextFinding step={step} />;
-        case "s12": return <Slide12ReliabilityAndLive step={step} />;
+        case "s03": return <Slide03FormulationAndRQ step={step} />;
+        case "s04": return <Slide04DatasetsAndChallenges step={step} />;
+        case "s05":
+          return (
+            <Slide05Methodology
+              step={step}
+              subStep={effectiveSub}
+              onSubStepChange={showControls ? handleSubStepSelect : undefined}
+              showExploreControls={showControls}
+              staticMode={staticMode}
+            />
+          );
+        case "s06":
+          return (
+            <Slide06NeuralArchitecture
+              step={step}
+              subStep={effectiveSub}
+              onSubStepChange={showControls ? handleSubStepSelect : undefined}
+              exploreState={exploreState}
+              onExploreChange={staticMode ? undefined : handleExploreChange}
+              showExploreControls={showControls}
+              staticMode={staticMode}
+            />
+          );
+        case "s07": return <Slide07TrainingAndScreening step={step} />;
+        case "s08":
+          return (
+            <Slide08GuardTestResults
+              step={step}
+              exploreState={exploreState}
+              onExploreChange={showControls ? handleExploreChange : undefined}
+              showExploreControls={showControls}
+              staticMode={staticMode}
+            />
+          );
+        case "s09": return <Slide09ContextFinding step={step} />;
+        case "s10":
+          return (
+            <Slide10CalibrationMechanism
+              step={step}
+              subStep={effectiveSub}
+              onSubStepChange={showControls ? handleSubStepSelect : undefined}
+              exploreState={exploreState}
+              onExploreChange={showControls ? handleExploreChange : undefined}
+              showExploreControls={showControls}
+              staticMode={staticMode}
+            />
+          );
+        case "s11": return <Slide11RobustnessAndLive step={step} />;
+        case "s12":
+          return (
+            <Slide12ApplicationPipeline
+              step={step}
+              staticMode={staticMode || ((activeRouteId === "5m" || activeRouteId === "10m") && step === 2)}
+            />
+          );
         case "s13": return <Slide13InsightAndMatchGate step={step} />;
         case "s14": return <Slide14WorkedExampleE2E step={step} staticMode={staticMode} />;
         case "s15": return <Slide15EndToEndAndErrors step={step} />;
-        case "s16": return <Slide16SystemAndConclusion step={step} onOpenDemo={() => setModal("demo")} onOpenDefense={() => setModal("defense")} />;
+        case "s16": return <Slide16ConclusionAndLimits step={step} />;
+        case "s17": return <Slide17DemoTransition />;
+        case "s18": return <Slide18ThankYouQA />;
         case "aA": return <AppendixA />;
         case "aB": return <AppendixB />;
         case "aC": return <AppendixC />;
@@ -419,58 +757,57 @@ export function App() {
         case "aN": return <AppendixN />;
         case "aO": return <AppendixO />;
         case "aP": return <AppendixP />;
-        default: return <Slide01Hero onJump={(t) => navigateTo(t, 0)} />;
+        case "aQ": return <AppendixQ />;
+        default: return <Slide01Hero />;
       }
     },
-    [navigateTo],
+    [activeRouteId, exploreState, handleExploreChange, handleSubStepSelect],
   );
 
   const renderDeckItem = useCallback(
     (
       id: string,
       step: number,
-      allowStepClick = true,
+      subStep = 0,
       staticOpts?: { pageLabel: string; pageIdx: number; totalPages: number; unified?: boolean },
+      allowStageControls = false,
     ): ReactNode => {
       const mainIdx = MAIN_SLIDES.findIndex((s) => s.id === id);
       if (mainIdx >= 0) {
         const meta = MAIN_SLIDES[mainIdx];
         const totalSteps = meta.stepLabels.length;
         const isStatic = Boolean(staticOpts);
-        const progress = isStatic && staticOpts
-          ? ((staticOpts.pageIdx + 1) / staticOpts.totalPages) * 100
-          : ((mainIdx + (step + 1) / totalSteps) / MAIN_SLIDES.length) * 100;
-        const partLabel = isStatic && staticOpts && !staticOpts.unified && totalSteps > 1
-          ? `Phần ${step + 1}/${totalSteps}: ${meta.stepLabels[step] ?? ""}`
-          : undefined;
+        const frameVariant =
+          meta.variant === "hero" || meta.variant === "transition" || meta.variant === "close"
+            ? meta.variant
+            : "main";
+        const partLabel =
+          isStatic && staticOpts && !staticOpts.unified && totalSteps > 1
+            ? `Phần ${step + 1}/${totalSteps}`
+            : undefined;
+        const effectiveTitle =
+          !staticOpts?.unified && meta.stepTitles?.[step] ? meta.stepTitles[step] : meta.title;
+        const effectiveSubtitle = staticOpts?.unified
+          ? meta.subtitle
+          : meta.stepSubtitles
+            ? (meta.stepSubtitles[step] ?? "")
+            : meta.subtitle;
+        const effectiveFooter = staticOpts?.unified
+          ? meta.footerSource
+          : meta.stepFooters
+            ? (meta.stepFooters[step] ?? "")
+            : meta.footerSource;
         return (
           <SlideFrame
-            badge={staticOpts?.pageLabel ?? meta.badge}
-            badgeVariant={meta.variant}
-            title={meta.title}
-            subtitle={meta.subtitle}
-            eyebrow={meta.eyebrow}
-            stepLabels={meta.stepLabels}
-            activeStep={step}
-            totalSteps={totalSteps}
-            onSelectStep={(st) => {
-              if (allowStepClick) {
-                setTransitionDir("step");
-                setCurrentStep(st);
-              }
-            }}
-            counterLabel={
-              isStatic && staticOpts
-                ? `${String(staticOpts.pageIdx + 1).padStart(2, "0")} / ${String(staticOpts.totalPages).padStart(2, "0")}`
-                : `${meta.badge} / ${String(MAIN_SLIDES.length).padStart(2, "0")}`
-            }
-            footerNote={<span>{meta.takeaway}</span>}
-            progressPct={progress}
-            isHero={meta.id === "s01"}
-            isStaticExport={isStatic}
+            pageNumber={staticOpts?.pageLabel ?? meta.badge}
+            variant={frameVariant}
+            title={effectiveTitle}
+            subtitle={effectiveSubtitle || undefined}
+            sectionLabel={meta.sectionLabel}
+            footerLeft={effectiveFooter}
             staticPartLabel={partLabel}
           >
-            {renderSlideBody(id, step, Boolean(staticOpts?.unified))}
+            {renderSlideBody(id, step, subStep, Boolean(staticOpts?.unified || isStatic), allowStageControls)}
           </SlideFrame>
         );
       }
@@ -479,36 +816,33 @@ export function App() {
       const appMeta = APPENDICES[Math.max(0, appIdx)];
       return (
         <SlideFrame
-          badge={`A-${appMeta.code}`}
-          badgeVariant="appendix"
+          pageNumber={`Phụ lục ${appMeta.code}`}
+          variant="appendix"
           title={appMeta.title}
           subtitle={appMeta.subtitle}
-          eyebrow={`PHỤ LỤC KỸ THUẬT: ${appMeta.group.toUpperCase()}`}
-          activeStep={0}
-          totalSteps={1}
-          onSelectStep={() => {}}
-          counterLabel={`Phụ lục ${appMeta.code} (${appIdx + 1}/${APPENDICES.length})`}
-          footerNote={
+          sectionLabel={`Phụ lục ${appMeta.code} / ${appMeta.group}`}
+          footerLeft={
             <span>
               <strong>Phản biện:</strong> {appMeta.defendsQuestion}{" "}
-              <span className="mono" style={{ color: "var(--ink-500)" }}>({appMeta.evidenceRef})</span>
+              <span className="mono">({appMeta.evidenceRef})</span>
             </span>
           }
-          progressPct={((appIdx + 1) / APPENDICES.length) * 100}
-          headerRightExtra={
-            allowStepClick && returnStack.length > 0 ? (
-              <button type="button" className="btn-chip btn-chip-violet" onClick={returnFromAppendix}>
-                ← Về slide chính (Backspace)
-              </button>
-            ) : undefined
-          }
         >
-          {renderSlideBody(id, 0)}
+          {renderSlideBody(id, 0, 0, Boolean(staticOpts), false)}
         </SlideFrame>
       );
     },
-    [renderSlideBody, returnFromAppendix, returnStack.length],
+    [renderSlideBody],
   );
+
+  const nextPointer = useMemo(() => {
+    const nxt = getNextRouteStop(currentId, currentStep, currentSubStep, activeRouteId, false);
+    return nxt ? { id: nxt.id, step: nxt.step, subStep: nxt.subStep } : { id: null, step: 0, subStep: 0 };
+  }, [currentId, currentStep, currentSubStep, activeRouteId]);
+
+  const prevPointer = useMemo(() => {
+    return getPrevRouteStop(currentId, currentStep, currentSubStep, activeRouteId, false);
+  }, [currentId, currentStep, currentSubStep, activeRouteId]);
 
   if (flags.print) {
     const pages: Array<{
@@ -548,98 +882,188 @@ export function App() {
     return (
       <div className="print-deck">
         {pages.map((p) => (
-          <div key={p.key} className="print-page" data-slide-id={p.id} data-step={p.step} data-page-label={p.staticOpts?.pageLabel ?? p.id}>
-            {renderDeckItem(p.id, p.step, false, p.staticOpts)}
+          <div
+            key={p.key}
+            className="print-page"
+            data-slide-id={p.id}
+            data-step={p.step}
+            data-page-label={p.staticOpts?.pageLabel ?? p.id}
+          >
+            {renderDeckItem(p.id, p.step, getDefaultSummarySubStep(p.id, p.step), p.staticOpts, false)}
           </div>
         ))}
       </div>
     );
   }
 
-  const nextPointer = useMemo(() => {
-    const isApp = currentId.startsWith("a");
-    const list = isApp ? APPENDIX_IDS : MAIN_IDS;
-    const idx = list.indexOf(currentId);
-    const maxStep = getStepCount(currentId) - 1;
-    if (currentStep < maxStep) return { id: currentId, step: currentStep + 1 };
-    if (idx >= 0 && idx < list.length - 1) return { id: list[idx + 1], step: 0 };
-    return { id: null, step: 0 };
-  }, [currentId, currentStep]);
-
   if (flags.mode === "presenter") {
     return (
       <PresenterConsole
         currentId={currentId}
         currentStep={currentStep}
+        currentSubStep={currentSubStep}
+        activeRouteId={activeRouteId}
         nextId={nextPointer.id}
         nextStep={nextPointer.step}
-        renderDeckItem={(id, st) => renderDeckItem(id, st, false)}
-        onNavigate={navigateTo}
-        onPrev={() => stepPrev(false)}
-        onNext={() => stepNext(false)}
+        nextSubStep={nextPointer.subStep}
+        exploreState={exploreState}
+        canPrev={Boolean(prevPointer)}
+        canNext={Boolean(nextPointer.id)}
+        isAppendix={currentId.startsWith("a")}
+        hasReturnStack={returnStack.length > 0}
+        appendixReturnTarget={returnStack[returnStack.length - 1] ?? null}
+        returnToRouteTarget={getNearestReturnStop(
+          currentId,
+          currentStep,
+          currentSubStep,
+          activeRouteId,
+          lastOnRouteStop,
+        )}
+        renderDeckItem={(id, st, sub = 0) => renderDeckItem(id, st, sub, undefined, false)}
+        onNavigate={(id, st = 0, sub) => navigateTo(id, st, sub)}
+        onSelectSubStep={handleSubStepSelect}
+        onExploreChange={handleExploreChange}
+        onReplay={handleReplay}
+        onResetSlide={handleResetSlide}
+        onSelectRoute={handleSelectRoute}
+        onReturnToRoute={returnToRoute}
+        onReturnFromAppendix={returnFromAppendix}
+        onPrev={(skip = false) => stepPrev(skip)}
+        onNext={(skip = false) => stepNext(skip)}
       />
     );
   }
 
   const isAppendix = currentId.startsWith("a");
-  const list = isAppendix ? APPENDIX_IDS : MAIN_IDS;
-  const idx = list.indexOf(currentId);
-  const canPrev = currentStep > 0 || idx > 0;
-  const canNext = currentStep < getStepCount(currentId) - 1 || (idx >= 0 && idx < list.length - 1);
+  const canPrev = Boolean(prevPointer);
+  const canNext = Boolean(nextPointer.id);
+  const activeRouteMeta = getRouteById(activeRouteId);
+  const activeRouteStop = getRouteStop(currentId, currentStep, currentSubStep, activeRouteId);
+  const activeSubSpec = getInternalStepSpec(currentId, currentStep);
+  const activeHasExplore = hasExploreControls(currentId, currentStep);
+  const activeResolvedCue = resolvePresenterSpokenCue({
+    id: currentId,
+    step: currentStep,
+    subStep: currentSubStep,
+    routeId: activeRouteId,
+    exploreState,
+  });
+  const activeIsOnRoute = !isAppendix && isStopInRoute(currentId, currentStep, currentSubStep, activeRouteId);
+  const activeResolvedTransition = resolvePresenterTransitionCue({
+    currentId,
+    currentStep,
+    currentSubStep,
+    routeId: activeRouteId,
+    nextTarget: nextPointer.id ? { id: nextPointer.id, step: nextPointer.step, subStep: nextPointer.subStep } : null,
+    isCurrentOnRoute: activeIsOnRoute,
+    appendixReturnTarget: returnStack[returnStack.length - 1] ?? null,
+  });
 
   const activeMainMeta = MAIN_SLIDES.find((s) => s.id === currentId);
   const activeAppMeta = APPENDICES.find((a) => a.id === currentId);
 
   return (
-    <main className="app-root">
+    <main
+      className="app-root"
+      data-presenter-isolation={singleScreenFallback ? "single-window-fallback" : "audience-strict"}
+      data-delivery-route={activeRouteMeta.id}
+      aria-label="VietTrust, bài trình bày bảo vệ đồ án Học máy"
+    >
       <div
         className="stage-viewport"
         style={{ transform: `scale(${scale})` }}
         data-slide-id={currentId}
         data-step={currentStep}
+        data-sub-step={currentSubStep}
+        data-sub-count={getSubStepCount(currentId, currentStep)}
+        data-explore-open={exploreBarOpen ? "true" : "false"}
+        data-delivery-route={activeRouteMeta.id}
+        data-presenter-isolation={singleScreenFallback ? "single-window-fallback" : "audience-strict"}
       >
         <div key={`${currentId}-${replayKey}`} className={`slide-layer dir-${transitionDir}`}>
-          {renderDeckItem(currentId, currentStep, true)}
+          {renderDeckItem(currentId, currentStep, currentSubStep, undefined, exploreBarOpen)}
         </div>
       </div>
 
-      {notesOpen && (
+      {singleScreenFallback && notesOpen && (
         <SpeakerNotesDrawer
           slideMeta={activeMainMeta}
+          routeStopCue={activeResolvedCue.text || activeRouteStop?.spokenCue}
+          spokenTransition={activeResolvedTransition.spokenTransition}
+          navHeading={activeResolvedTransition.heading}
+          navCue={activeResolvedTransition.navCue}
+          routeStopDurationSec={activeRouteStop?.durationSec}
+          routeLabel={activeRouteMeta.shortLabel}
+          subStepLabel={activeSubSpec?.labels[currentSubStep]}
           appendixDefend={activeAppMeta}
           onClose={() => setNotesOpen(false)}
         />
       )}
 
-      <ControlDock
-        pinned={dockPinned}
-        canPrev={canPrev}
-        canNext={canNext}
-        isAppendix={isAppendix}
-        hasReturnStack={returnStack.length > 0}
-        notesOpen={notesOpen}
-        onPrev={() => stepPrev(false)}
-        onNext={() => stepNext(false)}
-        onReplayStep={() => setReplayKey((k) => k + 1)}
-        onReturnFromAppendix={returnFromAppendix}
-        onOpenOverview={() => setModal("overview")}
-        onOpenDefense={() => setModal("defense")}
-        onOpenDemo={() => setModal("demo")}
-        onToggleNotes={() => setNotesOpen((v) => !v)}
-        onOpenPresenter={openPresenterWindow}
-        onToggleFullscreen={toggleFullscreen}
-        onOpenShortcuts={() => setModal("shortcuts")}
-      />
+      {dockVisible && (
+        <ControlDock
+          canPrev={canPrev}
+          canNext={canNext}
+          isAppendix={isAppendix}
+          hasReturnStack={returnStack.length > 0}
+          hasExplore={activeHasExplore}
+          exploreBarOpen={exploreBarOpen}
+          singleScreenFallback={singleScreenFallback}
+          notesOpen={notesOpen}
+          onPrev={() => stepPrev(false)}
+          onNext={() => stepNext(false)}
+          onReplayStep={handleReplay}
+          onToggleExplore={() => { if (activeHasExplore) setExploreBarOpen((v) => !v); }}
+          onReturnFromAppendix={returnFromAppendix}
+          onOpenOverview={() => setModal("overview")}
+          onOpenDefense={() => { if (singleScreenFallback) setModal("defense"); }}
+          onOpenDemo={() => { if (singleScreenFallback) setModal("demo"); }}
+          onToggleNotes={() => { if (singleScreenFallback) setNotesOpen((v) => !v); }}
+          onToggleSingleFallback={toggleSingleScreenFallback}
+          onOpenPresenter={openPresenterWindow}
+          onToggleFullscreen={toggleFullscreen}
+          onOpenShortcuts={() => setModal("shortcuts")}
+          onHideDock={() => setDockVisible(false)}
+        />
+      )}
 
       {modal === "overview" && (
-        <OverviewModal currentId={currentId} onSelect={navigateTo} onClose={() => setModal("none")} />
+        <OverviewModal
+          currentId={currentId}
+          onSelect={(id) => {
+            if (id.startsWith("a")) {
+              navigateTo(id, 0, 0);
+            } else {
+              const first = getFirstStopInRouteForSlide(id, activeRouteId);
+              navigateTo(first.id, first.step, first.subStep);
+            }
+          }}
+          onClose={() => setModal("none")}
+        />
       )}
-      {modal === "defense" && (
-        <DefenseNavigatorModal onJump={navigateTo} onClose={() => setModal("none")} />
+      {singleScreenFallback && modal === "defense" && (
+        <DefenseNavigatorModal
+          onJump={(id, st) => navigateTo(id, st ?? 0)}
+          onClose={() => setModal("none")}
+        />
       )}
-      {modal === "demo" && <LiveDemoModal onClose={() => setModal("none")} />}
-      {modal === "shortcuts" && <ShortcutsModal onClose={() => setModal("none")} />}
-      {modal === "goto" && <GoToSlideModal onJump={navigateTo} onClose={() => setModal("none")} />}
+      {singleScreenFallback && modal === "demo" && <LiveDemoModal onClose={() => setModal("none")} />}
+      {modal === "shortcuts" && (
+        <ShortcutsModal singleScreenFallback={singleScreenFallback} onClose={() => setModal("none")} />
+      )}
+      {modal === "goto" && (
+        <GoToSlideModal
+          onJump={(id) => {
+            if (id.startsWith("a")) {
+              navigateTo(id, 0, 0);
+            } else {
+              const first = getFirstStopInRouteForSlide(id, activeRouteId);
+              navigateTo(first.id, first.step, first.subStep);
+            }
+          }}
+          onClose={() => setModal("none")}
+        />
+      )}
     </main>
   );
 }
