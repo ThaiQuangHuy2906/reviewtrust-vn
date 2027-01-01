@@ -22,7 +22,7 @@ Theo phân công bàn giao ([D-130](../reproducibility/decisions.md#d-130--đón
 
 ### 2.1 Khởi chạy nhanh trên Windows
 
-Yêu cầu: `.venv` (Python 3.11 theo `requirements.lock`), Java 17 và bundle cục bộ tại `models/bundles/release-2-final-20261211/`. Từ thư mục gốc repository trong Command Prompt:
+Yêu cầu: `.venv` (Python 3.11 theo `requirements.lock`), Java 17 và bundle cục bộ tại `models/bundles/release-3/` (có thể ghi đè đường dẫn bằng biến môi trường `VIETTRUST_BUNDLE`; bản lịch sử `models/bundles/release-2-final-20261211/` được giữ nguyên riêng). Từ thư mục gốc repository trong Command Prompt:
 
 ```bat
 OPEN-WEB-APP.cmd
@@ -35,7 +35,7 @@ OPEN-WEB-APP.cmd
 ```powershell
 $env:PYTHONPATH = "$PWD\src"
 $env:VIETTRUST_BUNDLE_MODE = "release"
-$env:VIETTRUST_BUNDLE = "$PWD\models\bundles\release-2-final-20261211"
+$env:VIETTRUST_BUNDLE = "$PWD\models\bundles\release-3"
 $env:HF_HUB_OFFLINE = "1"
 $env:TRANSFORMERS_OFFLINE = "1"
 .\.venv\Scripts\python.exe -X utf8 -m uvicorn reviewtrust.serving.app:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers --log-config configs/serving/logging_v1.yaml
@@ -67,8 +67,8 @@ Từ thư mục gốc repository trên Command Prompt, đặt các biến môi t
 git status --porcelain
 git rev-parse HEAD
 .venv\Scripts\python.exe -X utf8 scripts\build_serving_segmenter.py "%VIETTRUST_RESEARCH_JAR%" "%VIETTRUST_JAVA_DEPS%" build\vncorenlp-serving-v1
-.venv\Scripts\python.exe -X utf8 scripts\build_bundle.py --out models\bundles\release-2 --tokenizer-snapshot "%VIETTRUST_TOKENIZER_SNAPSHOT%" --serving-segmenter build\vncorenlp-serving-v1
-.venv\Scripts\python.exe -X utf8 scripts\smoke_test.py --bundle models\bundles\release-2 --handoff "<PATH_TO_HANDOFF_ZIP>" --samples 5 --offline
+.venv\Scripts\python.exe -X utf8 scripts\build_bundle.py --out models\bundles\release-3 --tokenizer-snapshot "%VIETTRUST_TOKENIZER_SNAPSHOT%" --serving-segmenter build\vncorenlp-serving-v1
+.venv\Scripts\python.exe -X utf8 scripts\smoke_test.py --bundle models\bundles\release-3 --handoff "<PATH_TO_HANDOFF_ZIP>" --samples 5 --offline
 ```
 
 *(Thay `<PATH_TO_HANDOFF_ZIP>` bằng đường dẫn cục bộ tới gói handoff G4/G5 riêng tư.)* Vì `card.json` ghi `base_commit` và `source_sha256`, mọi bundle phát hành chính thức phải được build từ commit sạch có tag phát hành.
@@ -97,9 +97,9 @@ $env:VIETTRUST_PLAYWRIGHT_CHANNEL = "msedge"
 *(Lưu ý môi trường local ngày 18/12/2026: máy phát triển hiện chưa cài Docker Desktop hoặc container runtime khác, WSL 2 chưa có bản phân phối Linux, và tiến trình không có quyền Administrator UAC để tự cài đặt. Bước `prepare_container.py --mode release` đã xác minh cục bộ; bước `docker buildx` và `docker run` cần thực hiện trên máy có Docker sau khi chủ máy cấp quyền cài đặt hoặc chạy trên host build Linux.)*
 
 ```bat
-.venv\Scripts\python.exe -X utf8 -I scripts\prepare_container.py --mode release --bundle models\bundles\release-2 --output build\release-2
-docker buildx build --platform linux/amd64 --load --metadata-file build\release-2-build.json -t viettrust:release-2 build\release-2
-docker run --rm --network none --cpus=2 --memory=4g --entrypoint python viettrust:release-2 -m reviewtrust.serving.container --verify-only
+.venv\Scripts\python.exe -X utf8 -I scripts\prepare_container.py --mode release --bundle models\bundles\release-3 --output build\release-3
+docker buildx build --platform linux/amd64 --load --metadata-file build\release-3-build.json -t viettrust:release-3 build\release-3
+docker run --rm --network none --cpus=2 --memory=4g --entrypoint python viettrust:release-3 -m reviewtrust.serving.container --verify-only
 ```
 
 - Không dùng gốc repository làm Docker build context; luôn dựng context tách biệt qua `scripts/prepare_container.py`.

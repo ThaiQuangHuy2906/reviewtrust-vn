@@ -62,7 +62,7 @@ The official `release-3` container (Web App v2 + D-131 errata, built from `main`
 
 ### Local Web Application (Windows, `M4 + I2`, upgraded UI merged on `main`)
 
-The upgraded Web Application (`web/`, including the Editorial Paper & Forest Ink design system, the 5-tab AI Explorer Studio at `/explore.html`, and the 8-chapter Research Reader at `/model.html`) completed engineering verification (PR #182, PR #184) and is deployed as `release-3` (`bundle_id = 0f54d7e49fa0`, commit `ebc7b59`) on Azure Container Apps. Running locally requires Python 3.11 (`.venv`), Java 17, and a verified local `M4 + I2` release bundle (default `models/bundles/release-2-final-20261211/` or `models/bundles/release-3/`). Run from the repository root in Command Prompt:
+The upgraded Web Application (`web/`, including the Editorial Paper & Forest Ink design system, the 5-tab AI Explorer Studio at `/explore.html`, and the 8-chapter Research Reader at `/model.html`) completed engineering verification (PR #182, PR #184) and is deployed as `release-3` (`bundle_id = 0f54d7e49fa0`, commit `ebc7b59`) on Azure Container Apps. Running locally requires Python 3.11 (`.venv`), Java 17, and a verified local `M4 + I2` release bundle (default `models/bundles/release-3/`, or override with `VIETTRUST_BUNDLE`). Run from the repository root in Command Prompt:
 
 ```bat
 OPEN-WEB-APP.cmd
