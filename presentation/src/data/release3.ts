@@ -51,3 +51,89 @@ export const RELEASE3_DEPLOYED = {
     },
   },
 } as const;
+
+export interface LiveDemoStep {
+  readonly stepNumber: number;
+  readonly window: string;
+  readonly shortTitle: string;
+  readonly slideSummary: string;
+  readonly modalDetail: string;
+}
+
+export interface AdaptiveDemoPath {
+  readonly id: "quick" | "standard" | "extended";
+  readonly label: string;
+  readonly durationHint: string;
+  readonly steps: readonly number[];
+  readonly summary: string;
+}
+
+/**
+ * Reference Live Demo paths for Nguyễn Văn Minh (adaptable to actual announced time slot;
+ * 5 minutes is a preparation reference, NOT an official course constraint).
+ */
+export const ADAPTIVE_DEMO_PATHS: readonly AdaptiveDemoPath[] = [
+  {
+    id: "quick",
+    label: "Nhanh (2–3 phút)",
+    durationHint: "2–3 phút tham chiếu",
+    steps: [2, 3, 4],
+    summary: "Chạy ngay 12 đánh giá mẫu (định tuyến 4 nhóm + trích dẫn m_min = 2) và 1 ca biên MIXED_EVIDENCE trên /review.html.",
+  },
+  {
+    id: "standard",
+    label: "Chuẩn tham chiếu (5 phút)",
+    durationHint: "5 phút tham chiếu",
+    steps: [1, 2, 3, 4, 5],
+    summary: "Đủ 5 bước B1–B5: xác nhận release-3 → 12 đánh giá mẫu → Execution Trace → ca biên MIXED_EVIDENCE & Occlusion → /model.html & Q&A.",
+  },
+  {
+    id: "extended",
+    label: "Mở rộng (7+ phút / Q&A)",
+    durationHint: "7+ phút tham chiếu",
+    steps: [1, 2, 3, 4, 5],
+    summary: "Đủ B1–B5 cộng thêm nhập thử câu đánh giá trực tiếp từ giảng viên, kiểm tra cờ MatchGate và thử so sánh câu mất dấu tiếng Việt.",
+  },
+] as const;
+
+/**
+ * Single Source of Truth for Minh's reference 5-step Live Demo flow, shared by
+ * PresenterConsole.tsx and LiveDemoModal (Overlays.tsx).
+ */
+export const LIVE_DEMO_5MIN_STEPS: readonly LiveDemoStep[] = [
+  {
+    stepNumber: 1,
+    window: "00:00 – 00:30",
+    shortTitle: "Mở đầu & sẵn sàng",
+    slideSummary: "Mở Azure release-3 (2 vCPU / 4 GiB, /readyz 200), không gọi API ngoài, không lưu PII.",
+    modalDetail: "Mở / trên Azure release-3, xác nhận trạng thái sẵn sàng (2 vCPU / 4 GiB), không gọi API ngoài và không lưu hay ghi log bình luận.",
+  },
+  {
+    stepNumber: 2,
+    window: "00:30 – 02:00",
+    shortTitle: "Phân loại & định tuyến",
+    slideSummary: "Chạy 12 đánh giá mẫu: thanh phân bố các nhóm công khai (Sản phẩm, Dịch vụ, Thận trọng, Chưa rõ).",
+    modalDetail: "Bấm “Thử 12 đánh giá mẫu” → “Phân tích” → chỉ ra thanh phân bố nhóm công khai (Sản phẩm, Dịch vụ tách riêng, Cần thận trọng, Chưa rõ ràng), không xóa ngầm.",
+  },
+  {
+    stepNumber: 3,
+    window: "02:00 – 03:30",
+    shortTitle: "Khía cạnh, MatchGate & Trace",
+    slideSummary: "Điểm mạnh/yếu kèm câu gốc (m_min = 2), cờ MatchGate display_only và Execution Trace đo thật.",
+    modalDetail: "Chỉ ra Điểm mạnh/yếu kèm câu trích dẫn gốc (m_min = 2), cờ MatchGate display_only; bấm “Mở trong trình theo dõi chi tiết” (/explore.html) tua từng bước ?include_trace=1 với độ trễ đo thật.",
+  },
+  {
+    stepNumber: 4,
+    window: "03:30 – 04:30",
+    shortTitle: "Ca biên MIXED_EVIDENCE & Occlusion",
+    slideSummary: "Chạy ca MIXED_EVIDENCE thật trên /review.html và Giải thích độ nhạy theo từ (phi nhân quả).",
+    modalDetail: "Mở /review.html, dán câu đã kiểm chứng: “Mới khui hộp thấy giống ảnh, giao hàng nhanh đóng gói kỹ, chưa test pin, 5 sao lấy xu.” (M4 thật: NO-SPAM 49,15%, SPAM-2 48,83%, q = 50,85% → MIXED_EVIDENCE); bấm “Giải thích dự đoán” và đọc câu rào phi nhân quả.",
+  },
+  {
+    stepNumber: 5,
+    window: "04:30 – 05:00",
+    shortTitle: "Tổng kết & Phản biện",
+    slideSummary: "Chốt ranh giới hỗ trợ đối chiếu, kiểm tra /model.html và mở phiên Q&A.",
+    modalDetail: "Đối chiếu nhanh /model.html (bundle 0f54d7e49fa0, D-131 FRR 5,56%), chốt ranh giới hỗ trợ đối chiếu (không chấm điểm tin cậy, không kết tội gian lận) và mời hội đồng đặt câu hỏi phản biện.",
+  },
+] as const;

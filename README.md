@@ -62,7 +62,7 @@ The official `release-3` container (Web App v2 + D-131 errata, built from `main`
 
 ### Local Web Application (Windows, `M4 + I2`, upgraded UI merged on `main`)
 
-The upgraded Web Application (`web/`, including the Editorial Paper & Forest Ink design system, the 5-tab AI Explorer Studio at `/explore.html`, and the 8-chapter Research Reader at `/model.html`) completed engineering verification (PR #182, PR #184) and is deployed as `release-3` (`bundle_id = 0f54d7e49fa0`, commit `ebc7b59`) on Azure Container Apps. Running locally requires Python 3.11 (`.venv`), Java 17, and a verified local `M4 + I2` release bundle (default `models/bundles/release-2-final-20261211/` or `models/bundles/release-3/`). Run from the repository root in Command Prompt:
+The upgraded Web Application (`web/`, including the Editorial Paper & Forest Ink design system, the 5-tab AI Explorer Studio at `/explore.html`, and the 8-chapter Research Reader at `/model.html`) completed engineering verification (PR #182, PR #184) and is deployed as `release-3` (`bundle_id = 0f54d7e49fa0`, commit `ebc7b59`) on Azure Container Apps. Running locally requires Python 3.11 (`.venv`), Java 17, and a verified local `M4 + I2` release bundle (default `models/bundles/release-3/`, or override with `VIETTRUST_BUNDLE`). Run from the repository root in Command Prompt:
 
 ```bat
 OPEN-WEB-APP.cmd
@@ -78,7 +78,7 @@ From `presentation\` in Command Prompt:
 OPEN-PRESENTATION.cmd
 ```
 
-Or open the standalone offline HTML file directly without Node or Internet: `presentation/deliverables/VietTrust-Presentation-Offline.html` (embeds `Be Vietnam Pro`, `JetBrains Mono`, and `KaTeX` fonts with verbatim SIL OFL 1.1 and MIT notices). Static submission exports (26-page PDF, 26-slide rasterized PPTX with speaker notes, 16-page technical appendix PDF, and 42-page combined PDF) live in `presentation/deliverables/`. For shortcuts and reproducible `npm ci` rebuild commands, refer to [presentation/README.md](presentation/README.md).
+Or open the standalone offline HTML file directly without Node or Internet: `presentation/deliverables/VietTrust-Presentation-Offline.html` (embeds `Inter`, `JetBrains Mono`, and self-hosted `KaTeX` math fonts with structured MathML accessibility and verbatim SIL OFL 1.1 and MIT notices, plus seamless 3-level keyboard navigation across 2D Masked Mean Pooling, synthetic 3D Softmax Attention, Group CV morph, and Temperature Scaling). Static submission exports (34-page PDF, 34-slide rasterized PPTX with 3-layer SSOT-timed speaker notes totaling `820s` for `15p` and `1,285s` for `Full`, 17-page technical appendix PDF `A-Q`, and 51-page combined PDF) plus route-aware 3-level adaptive delivery (`5p: 12/290s`, `10p: 20/560s`, `15p: 38/820s`, `20p: 43/1,120s`, `Full: 46/1,285s`) live in `presentation/deliverables/` and `outputs/defense-prep/`. For shortcuts and reproducible `npm ci` rebuild commands, refer to [presentation/README.md](presentation/README.md).
 
 ## Development setup and verification
 

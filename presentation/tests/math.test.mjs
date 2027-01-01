@@ -5,13 +5,19 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  S06B_QUERY_PRESETS,
+  S06B_WINDOW_KEYS,
+  computeMaskedMeanPooling,
   computeMetricsFromConfusion,
+  computeS06bAttention,
+  computeScaledDotAttention,
   copyContainment5Gram,
   projectLightV2,
   routeReviewV1,
   selectDescriptionWindows,
   softmaxWithTemp,
 } from "../src/lib/math.ts";
+import { isConvexCombination3D, project3D } from "../src/lib/proj3d.ts";
 import { RELEASE3_DEPLOYED } from "../src/data/release3.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -146,4 +152,139 @@ test("RELEASE3_DEPLOYED matches committed release3 acceptance and R05 JSONs exac
   assert.equal(RELEASE3_DEPLOYED.r05.endpoints.product50.p95s, load.endpoints.product_50.p95_s);
   assert.equal(RELEASE3_DEPLOYED.r05.endpoints.batch200.p50s, load.endpoints.batch_200.p50_s);
   assert.equal(RELEASE3_DEPLOYED.r05.endpoints.batch200.maxS, load.endpoints.batch_200.max_s);
+});
+
+test("computeMaskedMeanPooling excludes special and padding tokens with exact arithmetic", () => {
+  const vectors = [
+    [0.9, -0.4, 0.6], // <s> (special -> excluded)
+    [0.9, 0.3, -0.3], // Pin (kept)
+    [0.3, 0.6, 0.0], // dùng (kept)
+    [0.6, 0.3, 0.6], // ổn (kept)
+    [0.0, 0.0, 0.0], // <pad> (padding -> excluded)
+  ];
+  const res = computeMaskedMeanPooling(vectors, [1, 1, 1, 1, 0], [1, 0, 0, 0, 0]);
+  assert.deepEqual(res.keepMask, [0, 1, 1, 1, 0]);
+  assert.equal(res.keptCount, 3);
+  assert.equal(res.denom, 3);
+  assert.ok(Math.abs(res.pooled[0] - 0.6) < 1e-12);
+  assert.ok(Math.abs(res.pooled[1] - 0.4) < 1e-12);
+  assert.ok(Math.abs(res.pooled[2] - 0.1) < 1e-12);
+
+  // Empty content mask clamps denominator to 1 and yields zero vector (neural.py parity)
+  const emptyRes = computeMaskedMeanPooling([[1, 2], [3, 4]], [1, 0], [1, 0]);
+  assert.equal(emptyRes.keptCount, 0);
+  assert.equal(emptyRes.denom, 1);
+  assert.deepEqual(emptyRes.pooled, [0, 0]);
+});
+
+test("computeScaledDotAttention masks padding with -Infinity and returns weighted sum (not argmax)", () => {
+  const query = [1.1, 0.3];
+  const keys = [
+    [1.2, 0.2], // W1
+    [0.4, 1.0], // W2
+    [-0.2, 0.3], // W3
+    [9.9, 9.9], // W4 (<pad>, masked out despite huge values)
+  ];
+  const res = computeScaledDotAttention(query, keys, [1, 1, 1, 0], Math.SQRT2);
+  assert.equal(res.scaledScores[3], -Infinity);
+  assert.equal(res.weights[3], 0);
+  const weightSum = res.weights.reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(weightSum - 1) < 1e-12);
+  // Proves weighted aggregation: all valid windows contribute and result differs from argmax window W1
+  assert.ok(res.weights[0] > res.weights[1] && res.weights[1] > res.weights[2] && res.weights[2] > 0.1);
+  assert.ok(Math.abs(res.weightedSum[0] - keys[0][0]) > 0.2);
+  // Verify exact linear combination
+  const expected0 =
+    res.weights[0] * keys[0][0] + res.weights[1] * keys[1][0] + res.weights[2] * keys[2][0];
+  const expected1 =
+    res.weights[0] * keys[0][1] + res.weights[1] * keys[1][1] + res.weights[2] * keys[2][1];
+  assert.ok(Math.abs(res.weightedSum[0] - expected0) < 1e-12);
+  assert.ok(Math.abs(res.weightedSum[1] - expected1) < 1e-12);
+});
+
+test("project3D produces deterministic finite coordinates and responds to spherical camera orbit", () => {
+  const camDefault = { azimuthDeg: 42, elevationDeg: 24, distance: 9.2, scale: 186, cx: 356, cy: 318 };
+  const camTop = { ...camDefault, azimuthDeg: 44, elevationDeg: 54 };
+  const camSide = { ...camDefault, azimuthDeg: 16, elevationDeg: 16 };
+
+  const oDef = project3D([0, 0, 0], camDefault);
+  const w1Def = project3D([1.4, 0.2, 0.1], camDefault);
+  const w3Def = project3D([0.1, 0.2, 1.3], camDefault);
+  const w3Top = project3D([0.1, 0.2, 1.3], camTop);
+  const w1Side = project3D([1.4, 0.2, 0.1], camSide);
+
+  for (const p of [oDef, w1Def, w3Def, w3Top, w1Side]) {
+    assert.ok(Number.isFinite(p.u) && Number.isFinite(p.v) && Number.isFinite(p.depth));
+    assert.ok(p.persp > 0);
+  }
+  assert.equal(oDef.depth, 0);
+  assert.ok(w1Def.depth > 0 && w3Def.depth > 0);
+  // +Z axis must project higher on screen (smaller SVG y) than origin
+  assert.ok(w3Def.v < oDef.v);
+  // Orbiting camera changes projected screen positions
+  assert.ok(Math.hypot(w3Def.u - w3Top.u, w3Def.v - w3Top.v) > 10);
+  assert.ok(Math.hypot(w1Def.u - w1Side.u, w1Def.v - w1Side.v) > 10);
+});
+
+test("S06b 3D attention presets use exact 1-decimal inputs with zero display/computation discrepancy and convex hull closure", () => {
+  const expected = [
+    { label: "Nhắc Pin", expS: [1.01, 0.39, 0.18], expA: [0.51, 0.27, 0.22], expD: [0.79, 0.53, 0.39] },
+    { label: "Nhắc Chống ồn", expS: [0.39, 1.02, 0.23], expA: [0.27, 0.50, 0.23], expD: [0.50, 0.80, 0.43] },
+    { label: "Nhắc Bảo hành", expS: [0.25, 0.38, 0.80], expA: [0.26, 0.29, 0.45], expD: [0.47, 0.55, 0.66] },
+    { label: "Pin + Chống ồn", expS: [0.93, 0.94, 0.25], expA: [0.40, 0.40, 0.20], expD: [0.66, 0.68, 0.38] },
+  ];
+  assert.equal(S06B_QUERY_PRESETS.length, expected.length);
+  const keys = S06B_WINDOW_KEYS.map((w) => w.vec);
+  const outputs = expected.map((p, idx) => {
+    const { preset, result: res } = computeS06bAttention(idx);
+    assert.equal(preset.label, p.label);
+    // Every input coordinate must be exact at 1 decimal place (zero hidden truncation between display and computation)
+    for (const v of preset.r) {
+      assert.equal(Number(v.toFixed(1)), v, `Preset ${p.label} coordinate ${v} must be exact 1-decimal`);
+    }
+    assert.equal(res.scaledScores[3], -Infinity);
+    assert.equal(res.weights[3], 0);
+    assert.ok(Math.abs(res.weights.reduce((a, b) => a + b, 0) - 1) < 1e-12);
+    // Displayed 2-decimal weights must sum exactly to 1.00 across all 4 queries
+    const displayedAlphaSum = res.weights
+      .slice(0, 3)
+      .reduce((acc, w) => acc + Number(w.toFixed(2)), 0);
+    assert.ok(
+      Math.abs(displayedAlphaSum - 1.0) < 1e-9,
+      `Preset ${p.label} rounded weights sum to ${displayedAlphaSum} != 1.00`,
+    );
+    assert.deepEqual(
+      res.scaledScores.slice(0, 3).map((x) => Number(x.toFixed(2))),
+      p.expS,
+      `Preset ${p.label} s_k mismatch`,
+    );
+    assert.deepEqual(
+      res.weights.slice(0, 3).map((x) => Number(x.toFixed(2))),
+      p.expA,
+      `Preset ${p.label} alpha_k mismatch`,
+    );
+    assert.deepEqual(
+      res.weightedSum.map((x) => Number(x.toFixed(2))),
+      p.expD,
+      `Preset ${p.label} d mismatch`,
+    );
+    assert.equal(
+      isConvexCombination3D(
+        [res.weightedSum[0], res.weightedSum[1], res.weightedSum[2]],
+        [
+          [keys[0][0], keys[0][1], keys[0][2]],
+          [keys[1][0], keys[1][1], keys[1][2]],
+          [keys[2][0], keys[2][1], keys[2][2]],
+        ],
+        [res.weights[0], res.weights[1], res.weights[2]],
+      ),
+      true,
+    );
+    return res;
+  });
+  // Dominant weight tracks aligned synthetic axis
+  assert.ok(outputs[0].weights[0] > outputs[0].weights[1] && outputs[0].weights[0] > outputs[0].weights[2]);
+  assert.ok(outputs[1].weights[1] > outputs[1].weights[0] && outputs[1].weights[1] > outputs[1].weights[2]);
+  assert.ok(outputs[2].weights[2] > outputs[2].weights[0] && outputs[2].weights[2] > outputs[2].weights[1]);
+  assert.ok(outputs[3].weights[0] > outputs[3].weights[2] && outputs[3].weights[1] > outputs[3].weights[2]);
 });

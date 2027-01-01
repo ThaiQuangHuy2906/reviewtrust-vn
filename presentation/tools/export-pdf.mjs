@@ -60,17 +60,18 @@ function startServer() {
 }
 
 async function printUrlToPdf(browser, url, outPath) {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
   try {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(url, { waitUntil: "networkidle" });
     await page.evaluate(async () => {
       await document.fonts.ready;
     });
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(260);
     await page.pdf({
       path: outPath,
-      width: "1920px",
-      height: "1080px",
+      width: "1600px",
+      height: "900px",
       printBackground: true,
       preferCSSPageSize: true,
       margin: { top: 0, right: 0, bottom: 0, left: 0 },
@@ -91,12 +92,12 @@ async function main() {
     console.log("Copied VietTrust-Presentation-Offline.html");
   }
 
-  // Remove legacy incomplete exports so old files are never mistaken for current deliverables (VT-07)
   for (const stale of [
     "VietTrust-Defense-Main-16-Slides.pdf",
     "VietTrust-Defense-Main-16-Slides.pptx",
     "VietTrust-Defense-Steps.pdf",
     "VietTrust-Defense-Complete.pdf",
+    "VietTrust-Defense-Appendix-A-P.pdf",
   ]) {
     const stalePath = path.join(outDir, stale);
     if (fs.existsSync(stalePath)) fs.unlinkSync(stalePath);
@@ -107,7 +108,7 @@ async function main() {
   try {
     const base = `http://127.0.0.1:${port}/`;
     const submissionPdf = path.join(outDir, "VietTrust-Submission-Static.pdf");
-    const appPdf = path.join(outDir, "VietTrust-Defense-Appendix-A-P.pdf");
+    const appPdf = path.join(outDir, "VietTrust-Defense-Appendix-A-Q.pdf");
     const fullPdf = path.join(outDir, "VietTrust-Submission-Complete.pdf");
 
     const subPages = await printUrlToPdf(browser, `${base}?print=submission`, submissionPdf);
@@ -116,7 +117,6 @@ async function main() {
     const appPages = await printUrlToPdf(browser, `${base}?print=appendix`, appPdf);
     console.log(`Exported ${path.basename(appPdf)} (${appPages} pages)`);
 
-    // Merge static submission + technical appendices cleanly with pdf-lib
     const merged = await PDFDocument.create();
     for (const srcPath of [submissionPdf, appPdf]) {
       const srcDoc = await PDFDocument.load(fs.readFileSync(srcPath));
